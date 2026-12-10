@@ -619,6 +619,10 @@
     'bach_hac_nu_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bach_hac_nu_hug.webp',
     'bach_hac_so_canh.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bach_hac_so_canh.webp',
     'bach_hac_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bach_hac_xoa_dau.webp',
+    'ly_long_hoa_hinh_nu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ly_long_hoa_hinh_nu_xoa_dau.webp',
+    'ly_long_hoa_hinh_nu_vuot_sung.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ly_long_hoa_hinh_nu_vuot_sung.webp',
+    'ly_long_nu_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ly_long_nu_hug.webp',
+    'ly_long_nu_lap.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ly_long_nu_lap.webp',
     'bach_trach_hoa_hinh_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bach_trach_hoa_hinh_nam.webp',
     'bach_trach_hoa_hinh_nam_so_duoi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bach_trach_hoa_hinh_nam_so_duoi.webp',
     'bach_trach_hoa_hinh_nam_so_tai.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bach_trach_hoa_hinh_nam_so_tai.webp',
@@ -1553,6 +1557,17 @@
   const BEAST20_LY_LONG = Object.freeze({
     'enemy.ly_long_au_tu': 'Ly Long Ấu Tử',
     'enemy.ly_long': 'Ly Long'
+  });
+  // RC51: Tri giác Ly Long (Mộng Ảnh dạng người, nữ). Ảnh trên Cloudinary; ngưỡng theo Tín Nhiệm Tâm Giao.
+  const LY_LONG_TRI_GIAC = Object.freeze({
+    xoa_dau:Object.freeze({label:'Xoa đầu',min:0,art:'ly_long_hoa_hinh_nu_xoa_dau.webp',
+      text:'Mộng Ảnh hiện lên: Ly Long trong dáng thiếu nữ khẽ nhắm mắt khi bạn xoa đầu, cặp sừng bạc ánh lên dưới trăng.'}),
+    vuot_sung:Object.freeze({label:'Vuốt sừng',min:30,art:'ly_long_hoa_hinh_nu_vuot_sung.webp',
+      text:'Bạn chạm nhẹ lên cặp sừng bạc. Ly Long thoáng run, rồi tựa vào tay bạn như đã quen hơi ấm ấy.'}),
+    om:Object.freeze({label:'Ôm',min:50,art:'ly_long_nu_hug.webp',
+      text:'Ly Long khẽ tựa vào lòng bạn. Hơi nước Long Đàm mát lạnh, nhưng vòng tay thì ấm.'}),
+    goi_dui:Object.freeze({label:'Gối đùi',min:70,art:'ly_long_nu_lap.webp',
+      text:'Bạn gối đầu lên đùi Ly Long. Nàng dịu dàng vuốt tóc bạn, tiếng nước hồ đều như hơi thở.'})
   });
   const BEAST20_CHAPTER1 = 'long_due_01_chau_nuoc';
   const BEAST20_CHAPTER2 = 'long_due_02_vay_duoi_trang';
@@ -4352,7 +4367,44 @@
       vkt36BeastButtons.append(b);
     }
     const vkt36BeastNote=document.createElement('small');vkt36BeastNote.textContent='Mỗi cá thể 1 lượt/tháng. Ghi ký ức và tăng Tín Nhiệm trong mod, không giả lập Tri Giác gốc, không cộng tu vi/vật phẩm.';
-    vkt36BeastBox.append(vkt36BeastTitle,vkt36BeastSelect,vkt36BeastStatus,vkt36BeastButtons,vkt36BeastNote);
+    // RC51: Tri giác riêng cho Ly Long (chỉ hiện khi chọn Ly Long).
+    const vkt51Tg=document.createElement('div');vkt51Tg.id='vkt51-ly-long-tri-giac';vkt51Tg.hidden=true;vkt51Tg.style.cssText='margin:8px 0 4px;padding-top:7px;border-top:1px dashed #ab9077';
+    const vkt51TgTitle=document.createElement('strong');vkt51TgTitle.textContent='Tri giác · Ly Long (Mộng Ảnh)';
+    const vkt51TgStatus=document.createElement('p');vkt51TgStatus.style.cssText='margin:4px 0;font-size:12px';
+    const vkt51TgButtons=document.createElement('div');vkt51TgButtons.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px';
+    for(const [kind,scene] of Object.entries(LY_LONG_TRI_GIAC)){
+      const b=document.createElement('button');b.type='button';b.dataset.vkt51Tg=kind;b.textContent=scene.label;
+      b.style.cssText='padding:7px 4px;min-height:36px;cursor:pointer;border:1px solid #9e8570;border-radius:4px;background:#efe0f0;color:#542b24;white-space:normal';
+      vkt51TgButtons.append(b);
+    }
+    vkt51Tg.append(vkt51TgTitle,vkt51TgStatus,vkt51TgButtons);
+    const vkt51Show=(scene,pet)=>{
+      const kit=mod.ui?.kit||tt.ui?.kit;
+      if(typeof kit?.modal!=='function'){mod.ui?.toast?.(scene.text);return;}
+      kit.modal({title:`${String(pet.name||'Ly Long').slice(0,40)} · ${scene.label}`,size:'md',mount(host){
+        host.style.maxHeight='min(80vh,680px)';host.style.overflowY='auto';
+        const img=document.createElement('img');img.alt=`Ly Long · ${scene.label}`;img.src=artSource(scene.art)||'';
+        img.style.cssText='display:block;width:100%;max-height:min(50vh,460px);object-fit:contain;border-radius:8px;margin:0 auto 8px';
+        const miss=document.createElement('p');miss.hidden=true;miss.textContent='Chưa tải được ảnh (kiểm tra mạng hoặc ảnh trên cloud).';miss.style.cssText='font-size:12px;opacity:.8';
+        img.onerror=()=>{img.remove();miss.hidden=false;};
+        const p=document.createElement('p');p.textContent=scene.text;p.style.cssText='margin:6px 0;line-height:1.55';
+        const note=document.createElement('small');note.textContent='Mộng Ảnh minh họa — Ly Long vẫn là Ngự thú, chưa Hóa Hình thật.';note.style.opacity='.75';
+        host.append(img,miss,p,note);
+      }});
+    };
+    vkt51TgButtons.addEventListener('click',async(event)=>{
+      const button=event.target.closest('button[data-vkt51-tg]');if(!button||vkt36BeastBusy)return;
+      const run=getState()?.run,pet=vkt36BeastPets().find(p=>p.id===vkt36BeastSelect.value);
+      if(!pet||!run||run.tran)return;
+      const scene=LY_LONG_TRI_GIAC[button.dataset.vkt51Tg];
+      vkt36BeastBusy=true;vkt36BeastRefresh();
+      try{const ok=await tt.game.modAction(MOD_ID,'ly_long_tri_giac_rc51',{id:pet.id,template:pet.template,kind:button.dataset.vkt51Tg,expectedSeed:run.seed,expectedKiep:run.kiep});
+        if(!vktActionAccepted(ok))mod.ui?.toast?.('Game từ chối Tri giác Ly Long.');
+        else vkt51Show(scene,pet);
+      }catch(error){mod.ui?.toast?.('Chưa Tri giác được: '+String(error?.message||error).slice(0,120));}
+      finally{vkt36BeastBusy=false;vkt36BeastRefresh();}
+    });
+    vkt36BeastBox.append(vkt36BeastTitle,vkt36BeastSelect,vkt36BeastStatus,vkt36BeastButtons,vkt51Tg,vkt36BeastNote);
     portal.append(vkt36BeastBox);
     let vkt36BeastOpen=false,vkt36BeastBusy=false;
     const vkt36BeastPets=()=>((getState()?.run?.nhanVat?.familiars)||[])
@@ -4376,6 +4428,17 @@
         `${pet.name||pet.template} · Tín Nhiệm ${Math.max(0,Math.min(100,Number(valid?.trust)||0))}/100`+
         (month===null?' · Chưa có API tháng game':used?' · Đã tương tác trong tháng':' · Còn lượt tương tác');
       for(const button of vkt36BeastButtons.children)button.disabled=vkt36BeastBusy||!pet||used||month===null||!!run?.tran;
+      const isLong=!!pet&&Object.prototype.hasOwnProperty.call(BEAST20_LY_LONG,String(pet.template));
+      vkt51Tg.hidden=!isLong;
+      if(isLong){
+        const tRow=run?.modData?.[MOD_ID]?.beastTrustV1?.[pet.id],tgRow=run?.modData?.[MOD_ID]?.lyLongTriGiacRc51?.[pet.id];
+        const lt=tRow?.scope===scope?Math.max(0,Math.min(100,Math.floor(Number(tRow.trust)||0))):0;
+        const tgUsed=tgRow?.scope===scope&&tgRow.month===month;
+        vkt51TgStatus.textContent=`Tín Nhiệm Tâm Giao ${lt}/100`+(month===null?' · Chưa có API tháng game':tgUsed?' · Đã Tri giác tháng này':' · Còn 1 lượt tháng này');
+        for(const b of vkt51TgButtons.children){const sc=LY_LONG_TRI_GIAC[b.dataset.vkt51Tg];
+          b.textContent=lt>=sc.min?sc.label:`${sc.label} · cần ${sc.min}`;
+          b.disabled=vkt36BeastBusy||tgUsed||month===null||!!run?.tran||lt<sc.min;}
+      }
     }
     vkt36BeastSelect.addEventListener('change',vkt36BeastRefresh);
     vkt36BeastButtons.addEventListener('click',async(event)=>{
@@ -4410,7 +4473,8 @@
     tayApply.style.cssText='padding:7px 9px;border:1px solid #918068;border-radius:5px;background:#e6d5b5;color:#542d28;cursor:pointer;font:600 12px Georgia,serif';
     tayBox.append(tayTitle,taySelect,tayStatus,tayApply);
     // RC37: hide redundant old bloodline button by default, retain item IDs/save.
-    if(mod.options?.legacy_tay_huyet!==true)tayButton.hidden=true;
+    // RC51: cssText có display:block nên thuộc tính hidden không có tác dụng -> ẩn bằng style.
+    if(mod.options?.legacy_tay_huyet!==true){tayButton.hidden=true;tayButton.style.display='none';}
     portal.append(tayButton,tayBox);
     document.body.append(portal);
     let tayOpen=false,tayBusy=false;
@@ -9188,6 +9252,25 @@
       // No NPC creation, world teleportation, cultivation XP injection, or foreign mod keys.
       // RC36 · validated, single monthly interaction for one owned Ngự thú.
       // Standalone receipt; no NPC changes, inventory reward, combat or save-schema migration.
+      // RC51 · Tri giác Ly Long: 1 lượt/tháng/cá thể, cần Tín Nhiệm Tâm Giao đủ ngưỡng, +1 Tín Nhiệm.
+      // Không đổi danh phận, không vật phẩm, không Hóa Hình thật. Biên nhận riêng: lyLongTriGiacRc51.
+      mod.addAction('ly_long_tri_giac_rc51',(ctx,args,h)=>{
+        const {run,pet,id,month,scope}=beast20CheckAction(tt,ctx,args,petCore);
+        const kind=String(args?.kind||''),scene=Object.prototype.hasOwnProperty.call(LY_LONG_TRI_GIAC,kind)?LY_LONG_TRI_GIAC[kind]:null;
+        if(!scene)userError(tt,'Tương tác Tri giác không hợp lệ.');
+        const data=readModData(h),trustAll=beast20CopyObject(data.beastTrustV1);
+        const prev=trustAll[id]?.scope===scope?beast20CopyObject(trustAll[id]):{scope,template:pet.template};
+        const trust=Math.max(0,Math.min(100,Math.floor(Number(prev.trust)||0)));
+        if(trust<scene.min)userError(tt,`Cần Tín Nhiệm ${scene.min} để ${scene.label} (hiện ${trust}).`);
+        const receipts=beast20CopyObject(data.lyLongTriGiacRc51);
+        const old=receipts[id]?.scope===scope?receipts[id]:null;
+        if(old&&old.month===month)userError(tt,'Ly Long đã Tri giác trong tháng này.');
+        const next=Math.min(100,trust+1);
+        h.setData({...data,beastTrustV1:{...trustAll,[id]:{...prev,trust:next}},
+          lyLongTriGiacRc51:{...receipts,[id]:{scope,month,kind,year:Math.floor(Number(run.nam)||0)}}});
+        appendJourney(h,ctx,'ngu_thu',`${String(pet.name||pet.template).slice(0,60)}: Tri giác · ${scene.label} · Tín Nhiệm ${next}/100`.slice(0,145));
+        return 'khong_tick';
+      });
       mod.addAction('ngu_thu_tuong_tac_rc36',(ctx,args,h)=>{
         const run=ctx?.run;
         if(!run?.nhanVat || run.tran || run.active)userError(tt,'Hãy kết thúc sự kiện/chiến đấu trước.');

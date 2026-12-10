@@ -1,17 +1,17 @@
 # Vạn Kiếp · Tiên Duyên — mod cho Vạn Kiếp Tu Tiên / Myriad Fates
 
-Mod ID: `van_kiep_tien_tai` · Phiên bản: `2.0.0-beta.2-rc.50`
+Mod ID: `van_kiep_tien_tai` · Phiên bản: `2.0.0-beta.2-rc.51`
 
 ## Cài đặt
-Tải [`dist/tien_duyen_rc50_cai_dat.zip`](dist/tien_duyen_rc50_cai_dat.zip) và cài vào game như mod thường. Mã SHA256 ở `dist/SHA256_RC50.txt`.
+Tải [`dist/tien_duyen_rc51_cai_dat.zip`](dist/tien_duyen_rc51_cai_dat.zip) và cài vào game như mod thường. Mã SHA256 ở `dist/SHA256_RC51.txt`.
 
 > Bản thử nghiệm: đã chạy kiểm thử tự động (Chromium + mô phỏng game), **chưa kiểm tra đầy đủ trong game thật / điện thoại**.
 
 ## Ngôn ngữ
 Tiếng Việt (gốc), English, 简体中文 — tự theo ngôn ngữ của game. Có bảng **Bản dịch · Translation** trong menu mod để tự sửa câu dịch.
 
-## Có gì mới ở RC50
-Xem [`KET_QUA_RC50.md`](KET_QUA_RC50.md): bảng **Tàng Phương Các** (đổi đan phương/bí phương bằng linh thạch, chỉ nơi kiếm đan phương); nút Ngự Linh thu gọn trên điện thoại và tự ẩn khi hộp thoại game che cốt truyện. RC49: xem `KET_QUA_RC49.md`.
+## Có gì mới ở RC51
+Xem [`KET_QUA_RC51.md`](KET_QUA_RC51.md): **Tri giác Ly Long** (Xoa đầu, Vuốt sừng, Ôm, Gối đùi; ảnh trên Cloudinary). RC50 ([`KET_QUA_RC50.md`](KET_QUA_RC50.md)): bảng **Tàng Phương Các** (đổi đan phương/bí phương bằng linh thạch, chỉ nơi kiếm đan phương); nút Ngự Linh thu gọn trên điện thoại và tự ẩn khi hộp thoại game che cốt truyện. RC49: xem `KET_QUA_RC49.md`.
 
 ## Dành cho người phát triển
 Đọc trước: [`docs/00_DOC_DAU_TIEN.md`](docs/00_DOC_DAU_TIEN.md).

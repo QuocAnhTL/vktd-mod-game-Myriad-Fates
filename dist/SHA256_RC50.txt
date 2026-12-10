@@ -1,1 +1,0 @@
-62467c7e63cc1acef951f8901d5f19ee17c17261660c648d3cac23ee6d27e6d8  dist/tien_duyen_rc50_cai_dat.zip
