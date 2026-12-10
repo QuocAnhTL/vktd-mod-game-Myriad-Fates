@@ -1,0 +1,1311 @@
+{
+ "lo": "ui_05",
+ "huong_dan": "Dịch từng \"vi\" sang ngôn ngữ đích. Trả về JSON phẳng {\"k\": \"bản dịch\"} đủ mọi k, giữ nguyên {bien}, thẻ <...>, \\n, các ký hiệu như · → ★ và khoảng trắng đầu/cuối. Xem HUONG_DAN_CHO_AI.md.",
+ "thuat_ngu": [
+  {
+   "vi": "Tiên Duyên",
+   "en": "Immortal Affinity",
+   "zh": "仙缘"
+  },
+  {
+   "vi": "Tiên Lộ",
+   "en": "Immortal Path",
+   "zh": "仙路"
+  },
+  {
+   "vi": "Đạo lữ",
+   "en": "Dao companion",
+   "zh": "道侣"
+  },
+  {
+   "vi": "Song tu",
+   "en": "Dual Cultivation",
+   "zh": "双修"
+  },
+  {
+   "vi": "Linh thú",
+   "en": "spirit beast",
+   "zh": "灵兽"
+  },
+  {
+   "vi": "Hóa Hình",
+   "en": "Transformation (beast takes human form)",
+   "zh": "化形"
+  },
+  {
+   "vi": "Ngự Linh",
+   "en": "Familiars",
+   "zh": "御灵"
+  },
+  {
+   "vi": "Hảo cảm",
+   "en": "Favor",
+   "zh": "好感"
+  },
+  {
+   "vi": "Tu vi",
+   "en": "cultivation",
+   "zh": "修为"
+  },
+  {
+   "vi": "Linh căn",
+   "en": "Spiritual Root",
+   "zh": "灵根"
+  },
+  {
+   "vi": "kiếp (một lượt chơi/đời)",
+   "en": "life",
+   "zh": "世"
+  },
+  {
+   "vi": "NPC",
+   "en": "NPC",
+   "zh": "NPC"
+  },
+  {
+   "vi": "save",
+   "en": "save",
+   "zh": "存档"
+  },
+  {
+   "vi": "mod",
+   "en": "mod",
+   "zh": "模组"
+  },
+  {
+   "vi": "Chưa có",
+   "en": "None yet",
+   "zh": "尚无"
+  },
+  {
+   "vi": "Không có",
+   "en": "None",
+   "zh": "无"
+  },
+  {
+   "vi": "Huyền Quy",
+   "en": "Mystic Tortoise",
+   "zh": "玄龟"
+  },
+  {
+   "vi": "Thế giới sống",
+   "en": "Living World",
+   "zh": "活世界"
+  },
+  {
+   "vi": "Gia đình",
+   "en": "Family",
+   "zh": "家人"
+  },
+  {
+   "vi": "Kết giao",
+   "en": "Befriend",
+   "zh": "结交"
+  },
+  {
+   "vi": "Xác nhận",
+   "en": "Confirm",
+   "zh": "确认"
+  },
+  {
+   "vi": "Nhập môn",
+   "en": "Initiate",
+   "zh": "入门"
+  },
+  {
+   "vi": "Thân thiết",
+   "en": "Closeness",
+   "zh": "亲密"
+  },
+  {
+   "vi": "Dữ liệu",
+   "en": "Data",
+   "zh": "数据"
+  },
+  {
+   "vi": "Thể chất",
+   "en": "Physique",
+   "zh": "体质"
+  },
+  {
+   "vi": "Gợi ý",
+   "en": "Hint",
+   "zh": "提示"
+  },
+  {
+   "vi": "Trạng thái",
+   "en": "State",
+   "zh": "状态"
+  },
+  {
+   "vi": "Bản game",
+   "en": "Game build",
+   "zh": "游戏版本"
+  },
+  {
+   "vi": "Khôi phục",
+   "en": "Restore",
+   "zh": "恢复"
+  },
+  {
+   "vi": "Nguyên liệu",
+   "en": "Material",
+   "zh": "材料"
+  },
+  {
+   "vi": "Nói chuyện",
+   "en": "Talk",
+   "zh": "交谈"
+  },
+  {
+   "vi": "Quan hệ",
+   "en": "Relation",
+   "zh": "关系"
+  },
+  {
+   "vi": "Địa điểm",
+   "en": "Places",
+   "zh": "地点"
+  },
+  {
+   "vi": "Chưa rõ",
+   "en": "Unknown",
+   "zh": "未明"
+  },
+  {
+   "vi": "Danh phận",
+   "en": "Bond",
+   "zh": "名分"
+  },
+  {
+   "vi": "Giao dịch",
+   "en": "Trade",
+   "zh": "交易"
+  },
+  {
+   "vi": "Quen biết",
+   "en": "Acquaintance",
+   "zh": "相识"
+  },
+  {
+   "vi": "Mặc định",
+   "en": "Default",
+   "zh": "默认"
+  },
+  {
+   "vi": "Nhân vật",
+   "en": "Character",
+   "zh": "人物"
+  },
+  {
+   "vi": "Tối đa",
+   "en": "Max",
+   "zh": "最多"
+  },
+  {
+   "vi": "Cố nhân",
+   "en": "An Old Acquaintance",
+   "zh": "故人"
+  },
+  {
+   "vi": "Luận đạo",
+   "en": "Discussing the Dao",
+   "zh": "论道"
+  },
+  {
+   "vi": "Gia tộc",
+   "en": "Family",
+   "zh": "家族"
+  },
+  {
+   "vi": "Lân Hỏa",
+   "en": "Will-o'-Wisp",
+   "zh": "磷火"
+  },
+  {
+   "vi": "Bắt đầu",
+   "en": "Start",
+   "zh": "开始"
+  },
+  {
+   "vi": "Huyết mạch",
+   "en": "Bloodline",
+   "zh": "血脉"
+  },
+  {
+   "vi": "Sơ khuy",
+   "en": "Glimpse",
+   "zh": "初窥"
+  },
+  {
+   "vi": "Đã tới",
+   "en": "Visited",
+   "zh": "已到过"
+  },
+  {
+   "vi": "Kỳ Lân",
+   "en": "Qilin",
+   "zh": "麒麟"
+  },
+  {
+   "vi": "Ngắm trăng",
+   "en": "Moon Viewing",
+   "zh": "赏月"
+  },
+  {
+   "vi": "Hỏa Vân",
+   "en": "Fire Cloud",
+   "zh": "火云"
+  },
+  {
+   "vi": "Tri kỷ",
+   "en": "Soulmate",
+   "zh": "知己"
+  },
+  {
+   "vi": "Nhân duyên",
+   "en": "Fated Bond",
+   "zh": "姻缘"
+  }
+ ],
+ "muc": [
+  {
+   "k": "u0976",
+   "vi": "Không mở được bộ nhớ ảnh."
+  },
+  {
+   "k": "u0977",
+   "vi": "Không ghi được ảnh."
+  },
+  {
+   "k": "u0978",
+   "vi": "Giao dịch ảnh bị hủy."
+  },
+  {
+   "k": "u0979",
+   "vi": "Không đọc được ảnh."
+  },
+  {
+   "k": "u0980",
+   "vi": "Ảnh không hợp lệ hoặc quá lớn."
+  },
+  {
+   "k": "u0981",
+   "vi": "Chỉ nhận PNG, JPG hoặc WebP tối đa 8 MB."
+  },
+  {
+   "k": "u0982",
+   "vi": "Không đọc được tệp ảnh."
+  },
+  {
+   "k": "u0983",
+   "vi": "Không giải mã được ảnh."
+  },
+  {
+   "k": "u0984",
+   "vi": "Kích thước ảnh không hợp lệ."
+  },
+  {
+   "k": "u0985",
+   "vi": "Trình duyệt không có Canvas."
+  },
+  {
+   "k": "u0986",
+   "vi": "Ảnh đã nén vẫn quá lớn."
+  },
+  {
+   "k": "u0987",
+   "vi": "Ngự Linh"
+  },
+  {
+   "k": "u0988",
+   "vi": "Nhân Mạch"
+  },
+  {
+   "k": "u0989",
+   "vi": "Chọn NPC hoặc Ngự Linh"
+  },
+  {
+   "k": "u0990",
+   "vi": "Ảnh tùy chỉnh"
+  },
+  {
+   "k": "u0991",
+   "vi": "Khôi phục ảnh mặc định"
+  },
+  {
+   "k": "u0992",
+   "vi": "Đọc lại ảnh đã lưu"
+  },
+  {
+   "k": "u0993",
+   "vi": "Hướng dẫn và giới hạn"
+  },
+  {
+   "k": "u0994",
+   "vi": "Vào kiếp để chọn nhân vật."
+  },
+  {
+   "k": "u0995",
+   "vi": "Đã có ảnh riêng cho "
+  },
+  {
+   "k": "u0996",
+   "vi": "Chưa có ảnh riêng cho "
+  },
+  {
+   "k": "u0997",
+   "vi": "NPC/Ngự Linh không còn trong save."
+  },
+  {
+   "k": "u0998",
+   "vi": "Ảnh riêng đã lưu trên thiết bị này."
+  },
+  {
+   "k": "u0999",
+   "vi": "Không lưu được ảnh: "
+  },
+  {
+   "k": "u1000",
+   "vi": "Không xóa được ảnh: "
+  },
+  {
+   "k": "u1001",
+   "vi": "Ảnh riêng"
+  },
+  {
+   "k": "u1002",
+   "vi": "Người chơi đang mang thai"
+  },
+  {
+   "k": "u1003",
+   "vi": "NPC nữ đang mang thai"
+  },
+  {
+   "k": "u1004",
+   "vi": "{who} · dự sinh năm {dueYear}.",
+   "bien": {
+    "who": "who",
+    "dueYear": "expecting.dueYear"
+   }
+  },
+  {
+   "k": "u1005",
+   "vi": "Đang có Đồng Sinh Ấn chờ song tu kích hoạt."
+  },
+  {
+   "k": "u1006",
+   "vi": "Chưa có thai kỳ hoặc Đồng Sinh Ấn trên đối tượng này."
+  },
+  {
+   "k": "u1007",
+   "vi": "Chỉ hỗ trợ Gia đình Thế giới sống."
+  },
+  {
+   "k": "u1008",
+   "vi": "Đang trong trận hoặc sự kiện."
+  },
+  {
+   "k": "u1009",
+   "vi": "ID hậu duệ không hợp lệ."
+  },
+  {
+   "k": "u1010",
+   "vi": "Không có NPC này trong Gia đình game gốc."
+  },
+  {
+   "k": "u1011",
+   "vi": "Hậu duệ không còn sống hoặc không có hồ sơ NPC."
+  },
+  {
+   "k": "u1012",
+   "vi": "Chỉ xét con trực tiếp, có đúng hai cha mẹ trong NPC game."
+  },
+  {
+   "k": "u1013",
+   "vi": "Cha/mẹ còn lại không hợp lệ."
+  },
+  {
+   "k": "u1014",
+   "vi": "Game chưa lưu năm sinh hợp lệ; không thể xét trưởng thành."
+  },
+  {
+   "k": "u1015",
+   "vi": "Hậu duệ chưa đủ 18 tuổi."
+  },
+  {
+   "k": "u1016",
+   "vi": "Thể chất không thuộc bảy huyết duệ Tiên Duyên, không can thiệp thể chất khác."
+  },
+  {
+   "k": "u1017",
+   "vi": "Đã thức tỉnh; không thể dùng nghi thức lần hai."
+  },
+  {
+   "k": "u1018",
+   "vi": "Sổ nghi thức đã ghi nhận NPC này, không thức tỉnh trùng."
+  },
+  {
+   "k": "u1019",
+   "vi": "Thiếu biên nhận di truyền đúng NPC / save / kiếp."
+  },
+  {
+   "k": "u1020",
+   "vi": "Game chưa nạp đủ hai định nghĩa thể chất; không tiêu nguyên liệu."
+  },
+  {
+   "k": "u1021",
+   "vi": "Thiếu linh căn NPC để tính phẩm chất sau thức tỉnh."
+  },
+  {
+   "k": "u1022",
+   "vi": "Game chưa nạp nguyên liệu nghi thức."
+  },
+  {
+   "k": "u1023",
+   "vi": "Thiếu nguyên liệu: "
+  },
+  {
+   "k": "u1024",
+   "vi": "Sổ nghi thức đã đạt giới hạn 256 hồ sơ trong kiếp."
+  },
+  {
+   "k": "u1025",
+   "vi": "Người chơi"
+  },
+  {
+   "k": "u1026",
+   "vi": "Chưa có hồ sơ"
+  },
+  {
+   "k": "u1027",
+   "vi": "Linh thú Hóa Hình"
+  },
+  {
+   "k": "u1028",
+   "vi": "Thể chất đã ở dạng thức tỉnh nhưng thiếu biên nhận nghi thức, không thao tác trùng"
+  },
+  {
+   "k": "u1029",
+   "vi": "Đã thức tỉnh thật qua nghi thức Tiên Duyên năm {year}",
+   "bien": {
+    "year": "record.year"
+   }
+  },
+  {
+   "k": "u1030",
+   "vi": "Chưa có biên nhận di truyền thể chất Tiên Duyên"
+  },
+  {
+   "k": "u1031",
+   "vi": "Hậu duệ đã khuất; không mở khảo sát"
+  },
+  {
+   "k": "u1032",
+   "vi": "Chưa đủ năm sinh để xét tuổi"
+  },
+  {
+   "k": "u1033",
+   "vi": "Chưa trưởng thành; chỉ theo dõi huyết mạch"
+  },
+  {
+   "k": "u1034",
+   "vi": "Chưa rõ tên"
+  },
+  {
+   "k": "u1036",
+   "vi": "Chưa có năm sinh"
+  },
+  {
+   "k": "u1037",
+   "vi": "Chưa trưởng thành"
+  },
+  {
+   "k": "u1038",
+   "vi": "Đã trưởng thành"
+  },
+  {
+   "k": "u1039",
+   "vi": "Cửu Vĩ Ánh Nguyệt"
+  },
+  {
+   "k": "u1040",
+   "vi": "Bóng chín đuôi hồ ly thoáng ẩn hiện trong ánh trăng bạc."
+  },
+  {
+   "k": "u1041",
+   "vi": "Lang Khiếu Nguyệt Minh"
+  },
+  {
+   "k": "u1042",
+   "vi": "Ánh trăng phủ xuống vết chân lang ảnh trên núi cao."
+  },
+  {
+   "k": "u1043",
+   "vi": "Bích Xà Triền Mạch"
+  },
+  {
+   "k": "u1044",
+   "vi": "Linh vụ xanh nhạt cuộn quanh đường vân như một linh xà."
+  },
+  {
+   "k": "u1045",
+   "vi": "Huyền Quy Trấn Thủy"
+  },
+  {
+   "k": "u1046",
+   "vi": "Hình mai cổ hiện giữa sương và sóng nước phẳng lặng."
+  },
+  {
+   "k": "u1047",
+   "vi": "Long Ảnh Giáng Trần"
+  },
+  {
+   "k": "u1048",
+   "vi": "Một bóng rồng lướt qua màn mây bên dòng thủy triều bạc."
+  },
+  {
+   "k": "u1049",
+   "vi": "Kỳ Lân Hỏa Vân"
+  },
+  {
+   "k": "u1050",
+   "vi": "Áng mây hỏa sắc hiện lên rồi tan trong ngọn lửa hiền hòa."
+  },
+  {
+   "k": "u1051",
+   "vi": "Loan Vũ Thiên Quang"
+  },
+  {
+   "k": "u1052",
+   "vi": "Lông vũ sáng bạc nhẹ nhàng rơi xuống giữa tầng không."
+  },
+  {
+   "k": "u1053",
+   "vi": "Năm {bornYear}: {name} chào đời · cha mẹ: {v1} (theo hồ sơ game).",
+   "bien": {
+    "bornYear": "row.bornYear",
+    "name": "row.name",
+    "v1": "row.parents.join(' và ')"
+   }
+  },
+  {
+   "k": "u1054",
+   "vi": "Năm sinh chưa được game ghi nhận; không suy đoán thời điểm chào đời."
+  },
+  {
+   "k": "u1055",
+   "vi": "Hồ sơ có biên nhận hậu sinh Đồng Sinh / Dưỡng Thai đúng cá thể."
+  },
+  {
+   "k": "u1056",
+   "vi": " · huyết thống Linh thú "
+  },
+  {
+   "k": "u1057",
+   "vi": "Thể chất di truyền đã xác minh: {bodyName}{v1}.",
+   "bien": {
+    "bodyName": "row.bodyName",
+    "v1": "row.petLine?' · huyết thống Linh thú '+row.petLine:''"
+   }
+  },
+  {
+   "k": "u1058",
+   "vi": "Thể chất hiện ghi: {bodyName}; không có biên nhận di truyền Tiên Duyên tương ứng.",
+   "bien": {
+    "bodyName": "row.bodyName"
+   }
+  },
+  {
+   "k": "u1059",
+   "vi": "Năm {awakeningYear}: đã thức tỉnh thể chất qua giao dịch Tiên Duyên có ghi nhận đúng NPC.",
+   "bien": {
+    "awakeningYear": "row.awakeningYear"
+   }
+  },
+  {
+   "k": "u1060",
+   "vi": "Hiện {age} tuổi, chưa tới mốc khảo sát 18 tuổi.",
+   "bien": {
+    "age": "row.age"
+   }
+  },
+  {
+   "k": "u1061",
+   "vi": "Trạng thái hiện tại: còn sống."
+  },
+  {
+   "k": "u1062",
+   "vi": "Trạng thái hiện tại: đã khuất (theo game)."
+  },
+  {
+   "k": "u1063",
+   "vi": "Chính Thất (game)"
+  },
+  {
+   "k": "u1064",
+   "vi": "Thiếp Thất (Tiên Duyên)"
+  },
+  {
+   "k": "u1065",
+   "vi": "Gia tộc đã xác nhận; xếp danh xưng Thiếp Thất chỉ sau khi NPC trở thành Đạo Lữ của game."
+  },
+  {
+   "k": "u1066",
+   "vi": "Một bước trên tiên lộ"
+  },
+  {
+   "k": "u1067",
+   "vi": "Tin buồn từ cố nhân"
+  },
+  {
+   "k": "u1068",
+   "vi": "kết giao"
+  },
+  {
+   "k": "u1069",
+   "vi": "kết oán"
+  },
+  {
+   "k": "u1070",
+   "vi": "kết thành Đạo Lữ"
+  },
+  {
+   "k": "u1071",
+   "vi": "Nhân duyên của cố nhân"
+  },
+  {
+   "k": "u1072",
+   "vi": "Một mối oán mới"
+  },
+  {
+   "k": "u1073",
+   "vi": "Bằng hữu mới"
+  },
+  {
+   "k": "u1074",
+   "vi": "Tin từ Nhân Mạch: {v1} và {v2} đã {v3}. Đời người vẫn có những ngả rẽ riêng.",
+   "bien": {
+    "v1": "named(idA)",
+    "v2": "named(idB)",
+    "v3": "labels[evt.bond]"
+   }
+  },
+  {
+   "k": "u1075",
+   "vi": "Một cuộc giao đấu"
+  },
+  {
+   "k": "u1076",
+   "vi": ", người thua đã bỏ mạng"
+  },
+  {
+   "k": "u1077",
+   "vi": "bạn giành được cơ duyên"
+  },
+  {
+   "k": "u1078",
+   "vi": "đối phương giữ được cơ duyên"
+  },
+  {
+   "k": "u1079",
+   "vi": "đối phương thua rồi bỏ chạy"
+  },
+  {
+   "k": "u1080",
+   "vi": "hai bên thương lượng giá"
+  },
+  {
+   "k": "u1081",
+   "vi": "hai bên liên thủ chia sẻ"
+  },
+  {
+   "k": "u1082",
+   "vi": "bạn nhường cơ duyên"
+  },
+  {
+   "k": "u1083",
+   "vi": "bạn đi trước một bước"
+  },
+  {
+   "k": "u1084",
+   "vi": "Cơ duyên gặp cố nhân"
+  },
+  {
+   "k": "u1085",
+   "vi": "Lần tranh cơ duyên với {v1} có kết cục: {v2}. Một chuyện mới được ghi lại giữa hai người.",
+   "bien": {
+    "v1": "named(npcId)",
+    "v2": "outcomes[evt.outcome]"
+   }
+  },
+  {
+   "k": "u1086",
+   "vi": "Trà ấm sau màn sương"
+  },
+  {
+   "k": "u1087",
+   "vi": "Lời hẹn dưới trăng"
+  },
+  {
+   "k": "u1088",
+   "vi": "Rèm trúc khép hờ"
+  },
+  {
+   "k": "u1089",
+   "vi": "Khi linh tức lắng xuống"
+  },
+  {
+   "k": "u1090",
+   "vi": "Giọt sương đầu canh"
+  },
+  {
+   "k": "u1091",
+   "vi": "Bên cửa sổ gió xuân"
+  },
+  {
+   "k": "u1092",
+   "vi": "Chén trà còn ấm"
+  },
+  {
+   "k": "u1093",
+   "vi": "Chuyện ngày mai"
+  },
+  {
+   "k": "u1094",
+   "vi": "Hẹn ước trong hình người"
+  },
+  {
+   "k": "u1095",
+   "vi": "Cử chỉ quen thuộc"
+  },
+  {
+   "k": "u1096",
+   "vi": "Lần đầu chạm tay"
+  },
+  {
+   "k": "u1097",
+   "vi": "Tiếng gọi quen thuộc"
+  },
+  {
+   "k": "u1098",
+   "vi": "Nghe tiếng bạn gọi, linh thú chủ động tiến lại, dịu dàng đón lấy cái xoa đầu thân thuộc."
+  },
+  {
+   "k": "u1099",
+   "vi": "Bóng dưới trăng"
+  },
+  {
+   "k": "u1100",
+   "vi": "Bộ lông bạc bắt ánh trăng. Nó nghiêng đầu, im lặng đón nhận sự quan tâm như đã hiểu ý bạn."
+  },
+  {
+   "k": "u1101",
+   "vi": "Nắng trên lớp vảy"
+  },
+  {
+   "k": "u1102",
+   "vi": "Đôi cánh khép lại"
+  },
+  {
+   "k": "u1103",
+   "vi": "Vị khách nhỏ tinh nghịch"
+  },
+  {
+   "k": "u1104",
+   "vi": "Im lặng cũng là tin tưởng"
+  },
+  {
+   "k": "u1105",
+   "vi": "Giữa hai tiếng tim"
+  },
+  {
+   "k": "u1106",
+   "vi": "Một khoảng trời yên"
+  },
+  {
+   "k": "u1107",
+   "vi": "Vẫn nhớ đường về"
+  },
+  {
+   "k": "u1108",
+   "vi": "Tính tình khó đoán"
+  },
+  {
+   "k": "u1109",
+   "vi": "Ngày cũ dưới mái hiên"
+  },
+  {
+   "k": "u1110",
+   "vi": "Chưa vận công"
+  },
+  {
+   "k": "u1112",
+   "vi": "Sơ khuy / Nhập môn"
+  },
+  {
+   "k": "u1116",
+   "vi": "Chưa học"
+  },
+  {
+   "k": "u1124",
+   "vi": "Duyên Ký"
+  },
+  {
+   "k": "u1125",
+   "vi": "Kỷ niệm"
+  },
+  {
+   "k": "u1126",
+   "vi": "Các Đạo Lữ"
+  },
+  {
+   "k": "u1128",
+   "vi": "Bằng Hữu"
+  },
+  {
+   "k": "u1129",
+   "vi": "Kết Nghĩa"
+  },
+  {
+   "k": "u1132",
+   "vi": "Hảo cảm {v1}",
+   "bien": {
+    "v1": "Math.max(-100,Math.min(100,Math.floor(friendship)))"
+   }
+  },
+  {
+   "k": "u1133",
+   "vi": "Hảo cảm chưa rõ"
+  },
+  {
+   "k": "u1134",
+   "vi": "Người trọng nghĩa thường quý lời hứa và sự hiện diện đúng lúc."
+  },
+  {
+   "k": "u1135",
+   "vi": "Người thực tế xem trọng sự tin cậy được chứng minh qua thời gian."
+  },
+  {
+   "k": "u1136",
+   "vi": "Người kín đáo không dễ bộc lộ tâm tư; thân thiết cần sự kiên nhẫn."
+  },
+  {
+   "k": "u1137",
+   "vi": "Tính cách vẫn còn những điều cần tìm hiểu."
+  },
+  {
+   "k": "u1138",
+   "vi": "Cố nhân đã khuất; chỉ còn có thể ôn lại những dấu mốc được lưu."
+  },
+  {
+   "k": "u1139",
+   "vi": "Đã là Tri Kỷ, đôi khi một chén trà cũng đủ để thấu hiểu lòng nhau."
+  },
+  {
+   "k": "u1140",
+   "vi": "Đã có danh phận bằng hữu; nghĩa tình nên được gìn giữ qua những lần gặp gỡ."
+  },
+  {
+   "k": "u1141",
+   "vi": "Mối quen biết còn có thể tiến xa nếu cả hai đủ duyên và các điều kiện game cho phép."
+  },
+  {
+   "k": "u1142",
+   "vi": "Duyên phận hiện tại do Nhân Mạch game xác định."
+  },
+  {
+   "k": "u1143",
+   "vi": "Game gốc"
+  },
+  {
+   "k": "u1144",
+   "vi": "Năm đầu tiên ghi nhận gặp người chơi."
+  },
+  {
+   "k": "u1145",
+   "vi": "Nhận danh phận hiện tại: {v1}.",
+   "bien": {
+    "v1": "labels[relation]"
+   }
+  },
+  {
+   "k": "u1146",
+   "vi": "Lần gần nhất có chuyện với người chơi được game ghi nhận."
+  },
+  {
+   "k": "u1147",
+   "vi": "Lần tặng quà gần nhất được game ghi nhận."
+  },
+  {
+   "k": "u1148",
+   "vi": "Trà Hội"
+  },
+  {
+   "k": "u1149",
+   "vi": "Trà Hội Kết Giao đã được ghi nhận thành công."
+  },
+  {
+   "k": "u1150",
+   "vi": "Tin Nhân Mạch"
+  },
+  {
+   "k": "u1151",
+   "vi": "Duyên Ký Song Tu"
+  },
+  {
+   "k": "u1152",
+   "vi": "Lời chào nơi gặp gỡ"
+  },
+  {
+   "k": "u1153",
+   "vi": "Hỏi thăm đường tu"
+  },
+  {
+   "k": "u1154",
+   "vi": "Chén trà làm quen"
+  },
+  {
+   "k": "u1155",
+   "vi": "Trà đàm bằng hữu"
+  },
+  {
+   "k": "u1156",
+   "vi": "Bên bàn trà, hai người có thể trao đổi chuyện tu luyện và những điều mắt thấy tai nghe."
+  },
+  {
+   "k": "u1157",
+   "vi": "Bằng hữu đánh cờ"
+  },
+  {
+   "k": "u1158",
+   "vi": "Luận đạo dưới hiên"
+  },
+  {
+   "k": "u1159",
+   "vi": "Một câu hỏi về đạo lý có thể mở ra cuộc bàn luận thẳng thắn giữa những người đã kết giao."
+  },
+  {
+   "k": "u1160",
+   "vi": "Lời hẹn tái ngộ"
+  },
+  {
+   "k": "u1161",
+   "vi": "Trước khi ai nấy trở về con đường riêng, có thể dành cho nhau một lời chúc bình an."
+  },
+  {
+   "k": "u1162",
+   "vi": "Luận đạo tri kỷ"
+  },
+  {
+   "k": "u1163",
+   "vi": "Hai người có thể cùng trải thư quyển, bàn những điều lĩnh ngộ trên con đường tu đạo."
+  },
+  {
+   "k": "u1164",
+   "vi": "Tri kỷ xem thư dưới mưa"
+  },
+  {
+   "k": "u1165",
+   "vi": "Tĩnh tọa tri kỷ"
+  },
+  {
+   "k": "u1166",
+   "vi": "Không nhất thiết phải nói nhiều; hai người có thể cùng ngồi yên thưởng trà và ngắm mây."
+  },
+  {
+   "k": "u1167",
+   "vi": "Chuyện chưa thành lời"
+  },
+  {
+   "k": "u1168",
+   "vi": "Có thể cùng suy ngẫm về một lựa chọn khó mà không vội phân định đúng sai."
+  },
+  {
+   "k": "u1169",
+   "vi": "Trăng qua cửa sổ"
+  },
+  {
+   "k": "u1170",
+   "vi": "Một vầng trăng sáng là dịp để chia sẻ hoài bão trên đường tu hành."
+  },
+  {
+   "k": "u1171",
+   "vi": "Nghĩa khí đồng hành"
+  },
+  {
+   "k": "u1172",
+   "vi": "Có thể bàn cách giữ lời hứa và giúp đỡ nhau lúc khó khăn, không cần lời thề mới."
+  },
+  {
+   "k": "u1173",
+   "vi": "Luận kiếm bên suối"
+  },
+  {
+   "k": "u1174",
+   "vi": "Một buổi trao đổi kinh nghiệm chiến đấu có thể giúp đôi bên hiểu cách nghĩ của nhau."
+  },
+  {
+   "k": "u1175",
+   "vi": "Hẹn ngày gặp lại"
+  },
+  {
+   "k": "u1176",
+   "vi": "Lời từ biệt chân thành cũng là cách gìn giữ tình nghĩa đã có trong Nhân Mạch."
+  },
+  {
+   "k": "u1177",
+   "vi": "Ngắm trăng đạo lữ"
+  },
+  {
+   "k": "u1178",
+   "vi": "Đôi đạo lữ có thể ngồi bên hồ sen, kể chuyện tu hành và cùng ngắm vầng trăng tĩnh lặng."
+  },
+  {
+   "k": "u1179",
+   "vi": "Cùng dạo Linh Cư"
+  },
+  {
+   "k": "u1180",
+   "vi": "Song tu dưới đèn"
+  },
+  {
+   "k": "u1181",
+   "vi": "Gối đùi đạo lữ"
+  },
+  {
+   "k": "u1182",
+   "vi": "Đạo lữ ngắm tuyết"
+  },
+  {
+   "k": "u1183",
+   "vi": "Đồng tâm luận đạo"
+  },
+  {
+   "k": "u1184",
+   "vi": "Hai người có thể cùng trao đổi tâm đắc tu luyện, xem khác biệt là dịp hiểu nhau hơn."
+  },
+  {
+   "k": "u1185",
+   "vi": "Tản bộ đêm trăng"
+  },
+  {
+   "k": "u1186",
+   "vi": "Bước chậm bên nhau, hai người có thể kể về những dự định trong chặng đường sắp tới."
+  },
+  {
+   "k": "u1187",
+   "vi": "Một chén trà bên cửa"
+  },
+  {
+   "k": "u1188",
+   "vi": "Gợi ý: hãy bắt đầu từ lời hứa và sự tín nhiệm."
+  },
+  {
+   "k": "u1189",
+   "vi": "Gợi ý: nói chuyện cụ thể, tôn trọng lựa chọn thực tế của đối phương."
+  },
+  {
+   "k": "u1190",
+   "vi": "Gợi ý: tránh thúc ép những tâm sự chưa muốn chia sẻ."
+  },
+  {
+   "k": "u1191",
+   "vi": "Gợi ý: lắng nghe và tôn trọng tính cách riêng của đối phương."
+  },
+  {
+   "k": "u1192",
+   "vi": "Kiếp cũ: dùng giao tiếp của kiếp đang chơi. Không áp dụng quy trình Nhân Mạch 0.3.0."
+  },
+  {
+   "k": "u1193",
+   "vi": "Quan hệ hiện tại do game quản lý. Không thể tự thay đổi danh phận qua Duyên Ký."
+  },
+  {
+   "k": "u1194",
+   "vi": "Hảo cảm chưa xác định"
+  },
+  {
+   "k": "u1195",
+   "vi": "Hảo cảm đạt ngưỡng tham chiếu"
+  },
+  {
+   "k": "u1196",
+   "vi": "Còn {v1} hảo cảm để đạt mốc {min}",
+   "bien": {
+    "v1": "Math.ceil(min-have)",
+    "min": "min"
+   }
+  },
+  {
+   "k": "u1197",
+   "vi": "Chưa đủ dữ liệu năm gặp để xác nhận điều kiện thời gian"
+  },
+  {
+   "k": "u1198",
+   "vi": "Số năm quen đạt ngưỡng tham chiếu"
+  },
+  {
+   "k": "u1199",
+   "vi": "Còn {v1} năm quen biết để đạt mốc {years} năm",
+   "bien": {
+    "v1": "Math.ceil(years-elapsed)",
+    "years": "years"
+   }
+  },
+  {
+   "k": "u1200",
+   "vi": "Có thể tổ chức Trà Hội khi ở cùng địa điểm để tăng hảo cảm (tuân thủ hồi chiêu)."
+  },
+  {
+   "k": "u1201",
+   "vi": "Trà Hội: "
+  },
+  {
+   "k": "u1202",
+   "vi": " Mốc tham chiếu 0.3.0; bản game này chưa cung cấp đủ hằng số để đối chiếu."
+  },
+  {
+   "k": "u1207",
+   "vi": "Khí huyết tối đa"
+  },
+  {
+   "k": "u1209",
+   "vi": "Pháp lực tối đa"
+  },
+  {
+   "k": "u1211",
+   "vi": "Trà Hội chỉ có ở kiếp Thế giới sống 0.3.0."
+  },
+  {
+   "k": "u1212",
+   "vi": "Không xác minh được căn cước save hoặc kiếp hiện tại."
+  },
+  {
+   "k": "u1213",
+   "vi": "Hãy chọn một NPC có thật trong Nhân Mạch."
+  },
+  {
+   "k": "u1214",
+   "vi": "NPC chưa gặp, đã qua đời hoặc đã mất hồ sơ."
+  },
+  {
+   "k": "u1215",
+   "vi": "NPC do mod khác quản lý; Trà Hội không can thiệp."
+  },
+  {
+   "k": "u1216",
+   "vi": "Chỉ dùng Trà Hội với người Quen biết; đã có danh phận thì dùng giao tiếp game gốc."
+  },
+  {
+   "k": "u1217",
+   "vi": "Hảo cảm chưa hợp lệ hoặc quan hệ lạnh nhạt; hãy hòa giải qua game trước."
+  },
+  {
+   "k": "u1218",
+   "vi": "Hảo cảm đã đạt trần Trà Hội; hãy bấm Kết giao trong game."
+  },
+  {
+   "k": "u1219",
+   "vi": "Năm trong save không hợp lệ."
+  },
+  {
+   "k": "u1220",
+   "vi": "Đã trà đàm với người này; còn {v1} năm hồi duyên.",
+   "bien": {
+    "v1": "Math.max(0,VKT_FRIEND_TEA_COOLDOWN-(year-last))"
+   }
+  },
+  {
+   "k": "u1221",
+   "vi": "Năm nay đã tổ chức đủ 3 buổi Trà Hội."
+  },
+  {
+   "k": "u1222",
+   "vi": "Sổ Trà Hội đã tới giới hạn 256 người, không ghi tràn vào save."
+  },
+  {
+   "k": "u1223",
+   "vi": "Chỉ hỗ trợ Thế giới sống 0.3.0."
+  },
+  {
+   "k": "u1224",
+   "vi": "Không xác minh được seed/kiếp hiện tại."
+  },
+  {
+   "k": "u1225",
+   "vi": "Chưa chọn NPC có hồ sơ Nhân Mạch thật."
+  },
+  {
+   "k": "u1226",
+   "vi": "NPC chưa gặp, đã mất hồ sơ hoặc qua đời."
+  },
+  {
+   "k": "u1227",
+   "vi": "NPC do mod khác tạo; không can thiệp."
+  },
+  {
+   "k": "u1228",
+   "vi": "Không thể hóa giải khi đang trong trận."
+  },
+  {
+   "k": "u1229",
+   "vi": "Hảo cảm NPC không hợp lệ."
+  },
+  {
+   "k": "u1230",
+   "vi": "Chỉ dành cho kẻ thù hoặc người quen có hảo cảm âm."
+  },
+  {
+   "k": "u1231",
+   "vi": "Đã tới trần Hóa Oán; thay đổi danh phận phải theo sự kiện game gốc."
+  },
+  {
+   "k": "u1232",
+   "vi": "Cần chờ {v1} năm để Hóa Oán lần tiếp theo.",
+   "bien": {
+    "v1": "VKT_OAN_GIA_COOLDOWN-(year-last)"
+   }
+  },
+  {
+   "k": "u1233",
+   "vi": "Năm nay đã hết 3 lượt Hóa Oán."
+  },
+  {
+   "k": "u1234",
+   "vi": "Sổ Oan Gia đã đủ 256 người; không ghi tràn save."
+  },
+  {
+   "k": "u1235",
+   "vi": "Chỉ cần đồng bộ thủ công ở kiếp Thế giới sống 0.3.0 trở lên."
+  },
+  {
+   "k": "u1236",
+   "vi": "Hãy hoàn thành trận chiến rồi mới đồng bộ tu vi."
+  },
+  {
+   "k": "u1237",
+   "vi": "Chỉ đồng bộ Linh thú thuộc Ngự Linh Đại."
+  },
+  {
+   "k": "u1238",
+   "vi": "Linh thú cần Hóa Hình hợp lệ trước khi đồng bộ."
+  },
+  {
+   "k": "u1239",
+   "vi": "Chưa có liên kết NPC độc quyền và hợp lệ của Tiên Duyên; không tự tạo người mới."
+  },
+  {
+   "k": "u1240",
+   "vi": "NPC liên kết không còn sống hoặc đã mất hồ sơ; không tự phục hồi."
+  },
+  {
+   "k": "u1241",
+   "vi": "NPC do mod khác quản lý; không sửa tu vi."
+  },
+  {
+   "k": "u1242",
+   "vi": "Chưa xác minh NPC do Tiên Duyên tạo; không tác động NPC của game/mod khác."
+  }
+ ]
+}

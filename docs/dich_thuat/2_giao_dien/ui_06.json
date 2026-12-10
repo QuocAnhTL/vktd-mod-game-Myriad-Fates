@@ -1,0 +1,1235 @@
+{
+ "lo": "ui_06",
+ "huong_dan": "Dịch từng \"vi\" sang ngôn ngữ đích. Trả về JSON phẳng {\"k\": \"bản dịch\"} đủ mọi k, giữ nguyên {bien}, thẻ <...>, \\n, các ký hiệu như · → ★ và khoảng trắng đầu/cuối. Xem HUONG_DAN_CHO_AI.md.",
+ "thuat_ngu": [
+  {
+   "vi": "Tiên Duyên",
+   "en": "Immortal Affinity",
+   "zh": "仙缘"
+  },
+  {
+   "vi": "Đạo lữ",
+   "en": "Dao companion",
+   "zh": "道侣"
+  },
+  {
+   "vi": "Song tu",
+   "en": "Dual Cultivation",
+   "zh": "双修"
+  },
+  {
+   "vi": "Linh thú",
+   "en": "spirit beast",
+   "zh": "灵兽"
+  },
+  {
+   "vi": "Hóa Hình",
+   "en": "Transformation (beast takes human form)",
+   "zh": "化形"
+  },
+  {
+   "vi": "Ngự Linh",
+   "en": "Familiars",
+   "zh": "御灵"
+  },
+  {
+   "vi": "Gia thất",
+   "en": "Household",
+   "zh": "家室"
+  },
+  {
+   "vi": "Tu vi",
+   "en": "cultivation",
+   "zh": "修为"
+  },
+  {
+   "vi": "Cảnh giới",
+   "en": "realm",
+   "zh": "境界"
+  },
+  {
+   "vi": "Linh thạch",
+   "en": "spirit stones",
+   "zh": "灵石"
+  },
+  {
+   "vi": "Linh căn",
+   "en": "Spiritual Root",
+   "zh": "灵根"
+  },
+  {
+   "vi": "Đan phương / Bí phương",
+   "en": "pill recipe / recipe",
+   "zh": "丹方"
+  },
+  {
+   "vi": "Tẩy Huyết Đan",
+   "en": "Blood Cleansing Pill",
+   "zh": "洗血丹"
+  },
+  {
+   "vi": "Đồng Sinh Đan",
+   "en": "Shared Life Pill",
+   "zh": "同生丹"
+  },
+  {
+   "vi": "kiếp (một lượt chơi/đời)",
+   "en": "life",
+   "zh": "世"
+  },
+  {
+   "vi": "NPC",
+   "en": "NPC",
+   "zh": "NPC"
+  },
+  {
+   "vi": "save",
+   "en": "save",
+   "zh": "存档"
+  },
+  {
+   "vi": "mod",
+   "en": "mod",
+   "zh": "模组"
+  },
+  {
+   "vi": "Chưa có",
+   "en": "None yet",
+   "zh": "尚无"
+  },
+  {
+   "vi": "Không có",
+   "en": "None",
+   "zh": "无"
+  },
+  {
+   "vi": "Nhật ký",
+   "en": "Journal",
+   "zh": "日志"
+  },
+  {
+   "vi": "Thế giới sống",
+   "en": "Living World",
+   "zh": "活世界"
+  },
+  {
+   "vi": "Gia đình",
+   "en": "Family",
+   "zh": "家人"
+  },
+  {
+   "vi": "Bí phương",
+   "en": "Recipe",
+   "zh": "丹方"
+  },
+  {
+   "vi": "Xác nhận",
+   "en": "Confirm",
+   "zh": "确认"
+  },
+  {
+   "vi": "Huyết Linh Chi",
+   "en": "Blood Lingzhi",
+   "zh": "血灵芝"
+  },
+  {
+   "vi": "Tam Giai Yêu Đan",
+   "en": "Third-Rank Beast Core",
+   "zh": "三阶妖丹"
+  },
+  {
+   "vi": "Thân thiết",
+   "en": "Closeness",
+   "zh": "亲密"
+  },
+  {
+   "vi": "Vật phẩm",
+   "en": "Items",
+   "zh": "物品"
+  },
+  {
+   "vi": "Dữ liệu",
+   "en": "Data",
+   "zh": "数据"
+  },
+  {
+   "vi": "Thể chất",
+   "en": "Physique",
+   "zh": "体质"
+  },
+  {
+   "vi": "Luyện chế",
+   "en": "Crafting",
+   "zh": "炼制"
+  },
+  {
+   "vi": "Trạng thái",
+   "en": "State",
+   "zh": "状态"
+  },
+  {
+   "vi": "Giới tính",
+   "en": "Gender",
+   "zh": "性别"
+  },
+  {
+   "vi": "Khôi phục",
+   "en": "Restore",
+   "zh": "恢复"
+  },
+  {
+   "vi": "Tiếp tục",
+   "en": "Continue",
+   "zh": "继续"
+  },
+  {
+   "vi": "Vong Xuyên",
+   "en": "Wangchuan",
+   "zh": "忘川"
+  },
+  {
+   "vi": "Bến Vong Xuyên",
+   "en": "Wangchuan Ferry",
+   "zh": "忘川渡口"
+  },
+  {
+   "vi": "Chưa mở",
+   "en": "Unopened",
+   "zh": "未开"
+  },
+  {
+   "vi": "Công pháp",
+   "en": "Techniques",
+   "zh": "功法"
+  },
+  {
+   "vi": "Nguyên liệu",
+   "en": "Material",
+   "zh": "材料"
+  },
+  {
+   "vi": "Quan hệ",
+   "en": "Relation",
+   "zh": "关系"
+  },
+  {
+   "vi": "Tùy chọn",
+   "en": "Options",
+   "zh": "选项"
+  },
+  {
+   "vi": "Đan dược",
+   "en": "Pills",
+   "zh": "丹药"
+  },
+  {
+   "vi": "Đan trong túi",
+   "en": "Pills in pouch",
+   "zh": "储物袋中的丹药"
+  },
+  {
+   "vi": "Đã chọn",
+   "en": "Selected",
+   "zh": "已选"
+  },
+  {
+   "vi": "Danh phận",
+   "en": "Bond",
+   "zh": "名分"
+  },
+  {
+   "vi": "Giao dịch",
+   "en": "Trade",
+   "zh": "交易"
+  },
+  {
+   "vi": "Hiệu ứng",
+   "en": "Effect",
+   "zh": "效果"
+  },
+  {
+   "vi": "Không dùng",
+   "en": "Never",
+   "zh": "不用"
+  },
+  {
+   "vi": "Không nhận",
+   "en": "Decline",
+   "zh": "不接"
+  },
+  {
+   "vi": "Giữ nguyên",
+   "en": "Unchanged",
+   "zh": "不变"
+  },
+  {
+   "vi": "Mặc định",
+   "en": "Default",
+   "zh": "默认"
+  },
+  {
+   "vi": "Nhân vật",
+   "en": "Character",
+   "zh": "人物"
+  },
+  {
+   "vi": "Số lượng",
+   "en": "Quantity",
+   "zh": "数量"
+  },
+  {
+   "vi": "Trong túi",
+   "en": "In pouch",
+   "zh": "袋中"
+  },
+  {
+   "vi": "Chưa nhận",
+   "en": "None yet",
+   "zh": "尚未领受"
+  },
+  {
+   "vi": "Huyết mạch",
+   "en": "Bloodline",
+   "zh": "血脉"
+  },
+  {
+   "vi": "Song linh căn",
+   "en": "Dual Spiritual Root",
+   "zh": "双灵根"
+  },
+  {
+   "vi": "Thiên linh căn",
+   "en": "Heavenly Spiritual Root",
+   "zh": "天灵根"
+  }
+ ],
+ "muc": [
+  {
+   "k": "u1243",
+   "vi": "NPC đang được hơn một Linh thú liên kết; không đồng bộ để tránh sửa nhầm."
+  },
+  {
+   "k": "u1244",
+   "vi": "Dữ liệu tu vi hoặc cảnh giới chưa hợp lệ; đã dừng an toàn."
+  },
+  {
+   "k": "u1245",
+   "vi": "Ngưỡng tu vi bất thường; không sửa NPC."
+  },
+  {
+   "k": "u1246",
+   "vi": "NPC đã tu không kém Linh thú; giữ nguyên tiến độ để không hạ cảnh giới hoặc mất tu vi."
+  },
+  {
+   "k": "u1247",
+   "vi": "Tiên Duyên"
+  },
+  {
+   "k": "u1248",
+   "vi": "Mod khác"
+  },
+  {
+   "k": "u1249",
+   "vi": "Hồ sơ cũ"
+  },
+  {
+   "k": "u1250",
+   "vi": "Tiên Duyên · Linh khế"
+  },
+  {
+   "k": "u1251",
+   "vi": "Đã Hóa Hình"
+  },
+  {
+   "k": "u1252",
+   "vi": "Đạo Lữ gốc"
+  },
+  {
+   "k": "u1253",
+   "vi": "Chưa có danh phận Đạo Lữ"
+  },
+  {
+   "k": "u1254",
+   "vi": " · Tâm Khế xuyên kiếp"
+  },
+  {
+   "k": "u1255",
+   "vi": "{name} · Thân thiết {bond}/100 · {v1} · {v2}{v3} · {owner}",
+   "bien": {
+    "name": "row.name",
+    "bond": "row.bond",
+    "v1": "row.transformed?'Đã Hóa Hình':'Dạng thú'",
+    "v2": "row.daoLu?'Đạo Lữ gốc':'Chưa có danh phận Đạo Lữ'",
+    "v3": "row.seal?' · Tâm Khế xuyên kiếp':''",
+    "owner": "row.owner"
+   }
+  },
+  {
+   "k": "u1257",
+   "vi": "Chưa ghim"
+  },
+  {
+   "k": "u1258",
+   "vi": "đã tặng năm nay"
+  },
+  {
+   "k": "u1259",
+   "vi": "qua nút Tặng quà"
+  },
+  {
+   "k": "u1260",
+   "vi": "đủ chênh cảnh giới"
+  },
+  {
+   "k": "u1261",
+   "vi": "cần NPC cao hơn ít nhất 1 đại cảnh"
+  },
+  {
+   "k": "u1262",
+   "vi": "NPC gốc: {v1} · Quà {v2} · Dò căn cốt {v3}.",
+   "bien": {
+    "v1": "row.native.pinned?'Đã ghim':'Chưa ghim'",
+    "v2": "row.native.giftedThisYear?'đã tặng năm nay':'qua nút Tặng quà'",
+    "v3": "row.native.probeEligible?'đủ chênh cảnh giới':'cần NPC cao hơn ít nhất 1 đại cảnh'"
+   }
+  },
+  {
+   "k": "u1263",
+   "vi": "Mở Tiên Duyên"
+  },
+  {
+   "k": "u1264",
+   "vi": "Tiên Duyên: duplicate content file "
+  },
+  {
+   "k": "u1265",
+   "vi": "Tiên Duyên: invalid content document "
+  },
+  {
+   "k": "u1266",
+   "vi": "không khả dụng"
+  },
+  {
+   "k": "u1267",
+   "vi": "NPC liên kết đã mất hoặc qua đời; chưa trả thưởng."
+  },
+  {
+   "k": "u1268",
+   "vi": "Nguồn giao dịch song tu chưa được hỗ trợ."
+  },
+  {
+   "k": "u1269",
+   "vi": "Đối tượng này đã nhận thưởng song tu trong năm hiện tại."
+  },
+  {
+   "k": "u1270",
+   "vi": "Bình Yên đã ghi nhận song tu với đối tượng này trong năm hiện tại."
+  },
+  {
+   "k": "u1271",
+   "vi": "Giao dịch song tu đang xử lý."
+  },
+  {
+   "k": "u1272",
+   "vi": "Mức thưởng cơ bản không hợp lệ."
+  },
+  {
+   "k": "u1273",
+   "vi": "Giới tính Đạo Lữ chưa xác định."
+  },
+  {
+   "k": "u1274",
+   "vi": "Âm Dương Bổ Nguyên Quyết yêu cầu hai người khác giới (đủ âm và dương)."
+  },
+  {
+   "k": "u1275",
+   "vi": "Không tính được tu vi Song Tu an toàn theo cảnh giới."
+  },
+  {
+   "k": "u1276",
+   "vi": "Biên nhận song tu không hợp lệ hoặc đã xử lý."
+  },
+  {
+   "k": "u1277",
+   "vi": "Thưởng song tu đã được xử lý."
+  },
+  {
+   "k": "u1278",
+   "vi": "Duyên Cảnh · {v1}",
+   "bien": {
+    "v1": "partner.ten||'Đạo Lữ'"
+   }
+  },
+  {
+   "k": "u1279",
+   "vi": " ×{extraPercent}% duyên ngộ",
+   "bien": {
+    "extraPercent": "100+extraPercent"
+   }
+  },
+  {
+   "k": "u1280",
+   "vi": " Duyên ngộ: "
+  },
+  {
+   "k": "u1281",
+   "vi": "Tiên Duyên: Song Tu +{add} tu vi; cảnh giới {v1}% × công pháp {v2}%{v3}.{v4}",
+   "bien": {
+    "add": "add",
+    "v1": "Math.round(dualRealmRate(run).factor*100)",
+    "v2": "Math.round(factors.factor*100)",
+    "v3": "extraPercent?` ×${100+extraPercent}% duyên ngộ`:''",
+    "v4": "reward.messages.length?' Duyên ngộ: '+reward.messages.join('; '):''"
+   }
+  },
+  {
+   "k": "u1282",
+   "vi": "Tiên Duyên Song Tu: +{add} tu vi bổ sung (cảnh giới {v1}% × công pháp {v2}%).",
+   "bien": {
+    "add": "add",
+    "v1": "Math.round(dualRealmRate(run).factor*100)",
+    "v2": "Math.round(factors.factor*100)"
+   }
+  },
+  {
+   "k": "u1283",
+   "vi": "Gia thất: {npcName} và bạn đã có tin vui sau song tu. Dự sinh sau 1 năm game.",
+   "bien": {
+    "npcName": "result.npcName"
+   }
+  },
+  {
+   "k": "u1284",
+   "vi": "Cần vào kiếp trước khi uống đan."
+  },
+  {
+   "k": "u1285",
+   "vi": "Người chơi đang mang thai. Hãy chờ sinh con trước khi dùng Âm Dương Chuyển Linh Đan."
+  },
+  {
+   "k": "u1286",
+   "vi": "Đã có 3 Đồng Sinh Ấn, hãy sử dụng trước khi uống thêm."
+  },
+  {
+   "k": "u1287",
+   "vi": "Lưỡng Nghi Linh Chi"
+  },
+  {
+   "k": "u1288",
+   "vi": "Nhân Yêu Đồng Sinh Đan"
+  },
+  {
+   "k": "u1289",
+   "vi": "Âm Dương Chuyển Linh Đan"
+  },
+  {
+   "k": "u1290",
+   "vi": "Nhân Yêu Đồng Sinh Đan phương"
+  },
+  {
+   "k": "u1291",
+   "vi": "Học để luyện Nhân Yêu Đồng Sinh Đan. Cần dung hợp Lưỡng Nghi Linh Chi và yêu khí."
+  },
+  {
+   "k": "u1292",
+   "vi": "Âm Dương Chuyển Linh Đan phương"
+  },
+  {
+   "k": "u1293",
+   "vi": "Lấy băng thủy làm âm, xích hỏa làm dương, dùng Lưỡng Nghi Linh Chi dung hợp hai khí."
+  },
+  {
+   "k": "u1294",
+   "vi": "Dưỡng thai: nâng một bậc linh căn thường khi NPC con thật ra đời; không vượt "
+  },
+  {
+   "k": "u1295",
+   "vi": "Song Linh Căn"
+  },
+  {
+   "k": "u1296",
+   "vi": "Thiên Linh Căn"
+  },
+  {
+   "k": "u1297",
+   "vi": ". Không đổi phẩm linh căn đặc biệt. Chỉ dùng tại Gia thất."
+  },
+  {
+   "k": "u1298",
+   "vi": " · Đan phương"
+  },
+  {
+   "k": "u1299",
+   "vi": "Học bí phương "
+  },
+  {
+   "k": "u1300",
+   "vi": "; luyện bằng hệ Luyện Đan game gốc."
+  },
+  {
+   "k": "u1301",
+   "vi": "Luyện dược dưỡng thai. Hiệu ứng chỉ áp dụng qua Gia thất, không dùng trong Túi."
+  },
+  {
+   "k": "u1302",
+   "vi": "Thanh Viêm Đồng Tâm Thần Kinh"
+  },
+  {
+   "k": "u1303",
+   "vi": "Hóa Hình Thảo"
+  },
+  {
+   "k": "u1304",
+   "vi": "Tâm Giao Đan"
+  },
+  {
+   "k": "u1305",
+   "vi": "Hóa Hình Đan"
+  },
+  {
+   "k": "u1306",
+   "vi": "Tâm Giao Đan phương"
+  },
+  {
+   "k": "u1307",
+   "vi": "Đan phương để luyện Tâm Giao Đan, tăng nhanh thân thiết linh thú."
+  },
+  {
+   "k": "u1308",
+   "vi": "Hóa Hình Đan phương"
+  },
+  {
+   "k": "u1309",
+   "vi": "Cổ phương ghi cách luyện Hóa Hình Đan. Chỉ người đã học Luyện Đan mới có thể lĩnh hội."
+  },
+  {
+   "k": "u1310",
+   "vi": "Âm Dương Bổ Nguyên Quyết"
+  },
+  {
+   "k": "u1311",
+   "vi": "Lưỡng Nghi Tục Căn Đan"
+  },
+  {
+   "k": "u1312",
+   "vi": "Lưỡng Nghi Tục Căn Đan phương"
+  },
+  {
+   "k": "u1313",
+   "vi": "Học để luyện Lưỡng Nghi Tục Căn Đan. Cần Lưỡng Nghi Linh Chi và linh dược bổ nguyên."
+  },
+  {
+   "k": "u1314",
+   "vi": " · Bí phương"
+  },
+  {
+   "k": "u1315",
+   "vi": ". Sau khi học, tới Luyện chế → Luyện Bảo để luyện bằng nguyên liệu thật. "
+  },
+  {
+   "k": "u1316",
+   "vi": "Tẩy Huyết Đan phương"
+  },
+  {
+   "k": "u1317",
+   "vi": "Luyện Tẩy Huyết Đan từ Lưỡng Nghi Linh Chi, Huyết Linh Chi và Tam Giai Yêu Đan."
+  },
+  {
+   "k": "u1318",
+   "vi": "Hàn Thủy Liên Tâm Quyết"
+  },
+  {
+   "k": "u1319",
+   "vi": "Âm Dương Lưỡng Nghi Kinh"
+  },
+  {
+   "k": "u1320",
+   "vi": "{v1} linh thú {v2} hóa hình",
+   "bien": {
+    "v1": "gender === 'nu' ? 'nữ' : 'nam'",
+    "v2": "PET_NPC_SPECIES[species] || 'Linh thú'"
+   }
+  },
+  {
+   "k": "u1321",
+   "vi": "{title} mong được đồng hành và tu luyện với người kết linh khế.",
+   "bien": {
+    "title": "title"
+   }
+  },
+  {
+   "k": "u1322",
+   "vi": "{title} nhẹ cúi đầu, linh tức của {petName} tỏa quanh người.",
+   "bien": {
+    "title": "title",
+    "petName": "petName"
+   }
+  },
+  {
+   "k": "u1323",
+   "vi": "Linh thú cần Hóa Hình theo luật gốc hoặc dùng Hóa Hình Đan ở Tam giai trước."
+  },
+  {
+   "k": "u1324",
+   "vi": "NPC liên kết xung đột hoặc trùng với Linh thú khác; không sửa save."
+  },
+  {
+   "k": "u1325",
+   "vi": "NPC đã liên kết với Linh thú khác; không dùng chung ID."
+  },
+  {
+   "k": "u1326",
+   "vi": "Chưa nhận diện giới tính của linh thú."
+  },
+  {
+   "k": "u1327",
+   "vi": "Linh thú hóa hình"
+  },
+  {
+   "k": "u1328",
+   "vi": "Save vượt giới hạn kiểm tra quan hệ. Chưa thể xác nhận ID trống để tạo NPC."
+  },
+  {
+   "k": "u1329",
+   "vi": "Có hồ sơ NPC cùng dấu nhận diện. Hãy dùng Khôi phục NPC cũ để kiểm tra, không tạo trùng."
+  },
+  {
+   "k": "u1330",
+   "vi": "rỗng"
+  },
+  {
+   "k": "u1331",
+   "vi": "taoNpc không ghi NPC vào run.npc (id={v1})",
+   "bien": {
+    "v1": "String(candidateId || 'rỗng')"
+   }
+  },
+  {
+   "k": "u1332",
+   "vi": "taoNpc lỗi: {v1}",
+   "bien": {
+    "v1": "String(e?.message || e).slice(0,120)"
+   }
+  },
+  {
+   "k": "u1333",
+   "vi": "; createDevNpc lỗi: {v1}",
+   "bien": {
+    "v1": "String(e?.message || e).slice(0,100)"
+   }
+  },
+  {
+   "k": "u1334",
+   "vi": "Không nhận được NPC trong run.npc."
+  },
+  {
+   "k": "u1335",
+   "vi": "Hồ sơ NPC liên kết đã qua đời; mod không tự hồi sinh NPC."
+  },
+  {
+   "k": "u1336",
+   "vi": "Giá trị điểm Luân Hồi của vật phẩm không hợp lệ."
+  },
+  {
+   "k": "u1337",
+   "vi": "Không tìm thấy dữ liệu Luân Hồi."
+  },
+  {
+   "k": "u1338",
+   "vi": "Đan Luân Hồi phát huy tác dụng: +{amount} điểm Luân Hồi.",
+   "bien": {
+    "amount": "amount"
+   }
+  },
+  {
+   "k": "u1339",
+   "vi": "Đan Luân Hồi"
+  },
+  {
+   "k": "u1340",
+   "vi": "Đan dược kỳ dị do Tiên Tài tạo ra. Khi dùng, cộng 1 điểm Luân Hồi vào meta."
+  },
+  {
+   "k": "u1341",
+   "vi": "Tiên Tài · Quyền Tiện ích vĩnh viễn"
+  },
+  {
+   "k": "u1342",
+   "vi": "Mở Tiện ích tu luyện vĩnh viễn (không cộng linh thạch trực tiếp)"
+  },
+  {
+   "k": "u1343",
+   "vi": "Đã khắc quyền sử dụng Tiên Tài vào chân linh. Các kiếp sau không cần mua lại."
+  },
+  {
+   "k": "u1344",
+   "vi": "Chọn Nam, Nữ hoặc Mặc định."
+  },
+  {
+   "k": "u1345",
+   "vi": "Mặc định theo game"
+  },
+  {
+   "k": "u1346",
+   "vi": "Đã lưu lựa chọn giới tính kiếp sau: {v1}.",
+   "bien": {
+    "v1": "gender === 'nu' ? 'Nữ' : gender === 'nam' ? 'Nam' : 'Mặc định theo game'"
+   }
+  },
+  {
+   "k": "u1347",
+   "vi": "Tiên Tài: giới tính kiếp mới được đặt thành {v1}.",
+   "bien": {
+    "v1": "setting === 'nu' ? 'Nữ' : 'Nam'"
+   }
+  },
+  {
+   "k": "u1348",
+   "vi": "Trạng thái mang thai tự nhiên không hợp lệ."
+  },
+  {
+   "k": "u1349",
+   "vi": "Tùy chọn giao diện không hợp lệ."
+  },
+  {
+   "k": "u1350",
+   "vi": "Tiện ích chưa mở: mua tại Bến Vong Xuyên (2.500 điểm luân hồi), hoặc nhập mã trong mod."
+  },
+  {
+   "k": "u1351",
+   "vi": "Chế độ lời kể không hợp lệ."
+  },
+  {
+   "k": "u1352",
+   "vi": "Mã kích hoạt không đúng. Vui lòng kiểm tra chữ hoa, chữ thường."
+  },
+  {
+   "k": "u1353",
+   "vi": "Không tìm thấy dữ liệu xuyên kiếp để ghi quyền mở khóa."
+  },
+  {
+   "k": "u1354",
+   "vi": "NPC không tồn tại hoặc đã qua đời."
+  },
+  {
+   "k": "u1355",
+   "vi": "NPC này chưa có giới tính hợp lệ để chuyển đổi."
+  },
+  {
+   "k": "u1356",
+   "vi": "NPC này đang liên kết nhiều linh thú. Hãy xử lý liên kết trùng trước khi chuyển giới."
+  },
+  {
+   "k": "u1357",
+   "vi": "{v1} dùng Âm Dương Chuyển Linh Đan: {v2} → {v3}",
+   "bien": {
+    "v1": "npc.ten || 'NPC'",
+    "v2": "oldGender === 'nam' ? 'nam' : 'nữ'",
+    "v3": "nextGender === 'nam' ? 'nam' : 'nữ'"
+   }
+  },
+  {
+   "k": "u1358",
+   "vi": "Túi không có Âm Dương Chuyển Linh Đan. Hãy luyện hoặc thêm vật phẩm trước."
+  },
+  {
+   "k": "u1359",
+   "vi": "Không tìm thấy linh thú đã chọn trong Ngự Linh."
+  },
+  {
+   "k": "u1360",
+   "vi": "Chưa xác định giới tính của linh thú. Hãy đồng bộ giới tính/Hóa Hình trước rồi thử lại."
+  },
+  {
+   "k": "u1361",
+   "vi": "Cần xác nhận đổi giới tính của đúng linh thú trước khi dùng đan."
+  },
+  {
+   "k": "u1362",
+   "vi": "Mod đi kèm đang quản lý giới tính khác với Tiên Duyên. Dừng để không ghi đè dữ liệu."
+  },
+  {
+   "k": "u1363",
+   "vi": "Phát hiện liên kết NPC không thống nhất giữa các mod. Chưa dùng đan."
+  },
+  {
+   "k": "u1364",
+   "vi": "Hồ sơ NPC liên kết đã mất hoặc qua đời. Hãy khôi phục liên kết trước khi đổi giới tính."
+  },
+  {
+   "k": "u1365",
+   "vi": "NPC này đang mang thai; cần chờ sinh trước khi dùng Chuyển Linh Đan."
+  },
+  {
+   "k": "u1366",
+   "vi": "Không có Âm Dương Chuyển Linh Đan trong túi; chưa thay đổi gì."
+  },
+  {
+   "k": "u1367",
+   "vi": "{template} đổi giới tính {oldGender} → {nextGender}",
+   "bien": {
+    "template": "pet.name || pet.template",
+    "oldGender": "oldGender",
+    "nextGender": "nextGender"
+   }
+  },
+  {
+   "k": "u1368",
+   "vi": "Kiếp 0.3.0: dùng mục Đồng Sinh Đan · Cầu tự trong Tiên Tài."
+  },
+  {
+   "k": "u1369",
+   "vi": "Chỉ Đạo Lữ còn sống mới có thể nhận Đồng Sinh Đan."
+  },
+  {
+   "k": "u1370",
+   "vi": "Không tìm thấy nhân vật đang chơi."
+  },
+  {
+   "k": "u1371",
+   "vi": "Chỉ cặp khác giới mới có thể mang thai bằng Đồng Sinh Ấn."
+  },
+  {
+   "k": "u1372",
+   "vi": "Đạo Lữ này"
+  },
+  {
+   "k": "u1373",
+   "vi": "{v1} đã có Đồng Sinh Ấn rồi.",
+   "bien": {
+    "v1": "npc.ten || 'Đạo Lữ này'"
+   }
+  },
+  {
+   "k": "u1374",
+   "vi": "Đã có Đồng Sinh Ấn gắn với {npcName}. Hãy song tu hoặc sinh con trước khi đổi đối tượng.",
+   "bien": {
+    "npcName": "seal.npcName"
+   }
+  },
+  {
+   "k": "u1375",
+   "vi": "Trong túi không có Nhân Yêu Đồng Sinh Đan."
+  },
+  {
+   "k": "u1376",
+   "vi": "Tặng Nhân Yêu Đồng Sinh Đan cho {v1} · nhận Đồng Sinh Ấn",
+   "bien": {
+    "v1": "npc.ten || 'Đạo Lữ'"
+   }
+  },
+  {
+   "k": "u1377",
+   "vi": "{v1} đã nhận Đồng Sinh Ấn. Song tu khác giới lần sau sẽ bảo đảm thụ thai 100%.",
+   "bien": {
+    "v1": "npc.ten || 'Đạo Lữ'"
+   }
+  },
+  {
+   "k": "u1378",
+   "vi": "Sai save/kiếp hoặc không phải Thế giới sống; mở lại Gia thất."
+  },
+  {
+   "k": "u1379",
+   "vi": "Chỉ được xếp Thiếp Thất cho NPC Đạo Lữ thật còn sống, không phải Chính Thất."
+  },
+  {
+   "k": "u1380",
+   "vi": "Đạo Lữ chính đã thay đổi. Mở lại Gia thất trước khi tiếp tục."
+  },
+  {
+   "k": "u1381",
+   "vi": "Đã đủ 6 danh xưng Thiếp Thất của Tiên Duyên trong kiếp này."
+  },
+  {
+   "k": "u1382",
+   "vi": "Đã ghi "
+  },
+  {
+   "k": "u1383",
+   "vi": " là Thiếp Thất trong sổ Tiên Duyên. Quan hệ game không thay đổi."
+  },
+  {
+   "k": "u1384",
+   "vi": "Sai save/kiếp; mở lại Gia thất."
+  },
+  {
+   "k": "u1385",
+   "vi": "NPC không có danh xưng Thiếp Thất hợp lệ ở kiếp này."
+  },
+  {
+   "k": "u1386",
+   "vi": "Đã bỏ danh xưng Thiếp Thất trong sổ Tiên Duyên, không thay đổi Đạo Lữ game."
+  },
+  {
+   "k": "u1387",
+   "vi": "Save/kiếp đã đổi; mở lại Gia thất."
+  },
+  {
+   "k": "u1388",
+   "vi": "Dưỡng Thai chỉ áp dụng Gia đình Thế giới sống, không sửa Gia Phả kiếp cũ."
+  },
+  {
+   "k": "u1389",
+   "vi": "Thai kỳ này đã đăng ký dưỡng thai; hãy hủy hoặc chờ sinh."
+  },
+  {
+   "k": "u1390",
+   "vi": "Vật phẩm dưỡng thai chưa được game nạp. Kiểm tra Nhật ký Mods."
+  },
+  {
+   "k": "u1391",
+   "vi": "Cần đúng một thai kỳ có thật trong Gia đình game; không đoán người mang thai."
+  },
+  {
+   "k": "u1392",
+   "vi": "Thai kỳ thiếu đối tượng/năm sinh hợp lệ."
+  },
+  {
+   "k": "u1393",
+   "vi": "Gia đình quá lớn để chốt chính xác hồ sơ con trước khi sinh."
+  },
+  {
+   "k": "u1394",
+   "vi": "Trong túi chưa có "
+  },
+  {
+   "k": "u1395",
+   "vi": ". Chưa tiêu vật phẩm."
+  },
+  {
+   "k": "u1396",
+   "vi": "Đã đăng ký "
+  },
+  {
+   "k": "u1397",
+   "vi": ". Chưa trừ vật phẩm; chỉ trừ khi đúng NPC con sinh thật và có hiệu ứng hợp lệ."
+  },
+  {
+   "k": "u1398",
+   "vi": "Save/kiếp đã đổi."
+  },
+  {
+   "k": "u1399",
+   "vi": "Không có lượt dưỡng thai chờ hủy."
+  },
+  {
+   "k": "u1400",
+   "vi": "Đã hủy dưỡng thai; chưa từng trừ nguyên liệu."
+  },
+  {
+   "k": "u1401",
+   "vi": "Đã sinh con, nhưng dưỡng thai không có hiệu ứng hợp lệ. Vật phẩm vẫn nguyên."
+  },
+  {
+   "k": "u1402",
+   "vi": "Lúc sinh thiếu "
+  },
+  {
+   "k": "u1403",
+   "vi": " trong túi; không thay NPC con và không ghi nợ vật phẩm."
+  },
+  {
+   "k": "u1404",
+   "vi": "Dưỡng Thai thành công với "
+  },
+  {
+   "k": "u1405",
+   "vi": "hậu duệ"
+  },
+  {
+   "k": "u1406",
+   "vi": ": đã dùng 1 "
+  },
+  {
+   "k": "u1407",
+   "vi": "Save, kiếp hoặc năm đã thay đổi; hãy mở lại nghi thức."
+  },
+  {
+   "k": "u1408",
+   "vi": "Thể chất NPC đã thay đổi; dừng để tránh ghi nhầm."
+  },
+  {
+   "k": "u1409",
+   "vi": "Game không cung cấp hàm tính phẩm chất NPC, chưa tiêu nguyên liệu."
+  },
+  {
+   "k": "u1410",
+   "vi": "Không tính được phẩm chất thức tỉnh; chưa tiêu nguyên liệu."
+  },
+  {
+   "k": "u1411",
+   "vi": "Không đủ nguyên liệu ở thời điểm xác nhận."
+  },
+  {
+   "k": "u1412",
+   "vi": "Lỗi trừ nguyên liệu, giao dịch cần hoàn tác."
+  },
+  {
+   "k": "u1413",
+   "vi": "Hậu duệ {v1} đã thức tỉnh thể chất. Đã tiêu 2 Huyết Linh Chi và 1 Tam Giai Yêu Đan.",
+   "bien": {
+    "v1": "String(child.ten||'').slice(0,60)"
+   }
+  },
+  {
+   "k": "u1414",
+   "vi": "Không đọc được tỉ lệ Cầu tự gốc, chưa trừ đan."
+  },
+  {
+   "k": "u1415",
+   "vi": "Cặp đôi không có cơ hội Cầu tự theo luật game."
+  },
+  {
+   "k": "u1416",
+   "vi": "Không có Nhân Yêu Đồng Sinh Đan trong túi."
+  },
+  {
+   "k": "u1417",
+   "vi": "Đã có tin vui, sau 1 năm sẽ sinh theo Gia đình game gốc."
+  },
+  {
+   "k": "u1418",
+   "vi": "Chưa có duyên lần này."
+  },
+  {
+   "k": "u1419",
+   "vi": "Đồng Sinh Đan: {v1} Tỷ lệ {v2}%.",
+   "bien": {
+    "v1": "success?'Đã có tin vui, sau 1 năm sẽ sinh theo Gia đình game gốc.':'Chưa có duyên lần này.'",
+    "v2": "Math.round(chance*1000)/10"
+   }
+  },
+  {
+   "k": "u1420",
+   "vi": "Đồng Sinh Ấn đang thuộc về {npcName}, không thể chuyển ấn khi vẫn còn hiệu lực.",
+   "bien": {
+    "npcName": "existing.npcName"
+   }
+  },
+  {
+   "k": "u1421",
+   "vi": "{v1} nhận Nhân Yêu Đồng Sinh Đan qua hộp Tặng đồ gốc",
+   "bien": {
+    "v1": "npc.ten || 'Đạo Lữ'"
+   }
+  },
+  {
+   "k": "u1422",
+   "vi": "{v1} đã có Đồng Sinh Ấn. Lần song tu khác giới hợp lệ tới bảo đảm 100% thụ thai.",
+   "bien": {
+    "v1": "npc.ten || 'Đạo Lữ'"
+   }
+  },
+  {
+   "k": "u1423",
+   "vi": "Không tìm thấy linh thú phù hợp."
+  },
+  {
+   "k": "u1424",
+   "vi": "Linh thú phải Hóa Hình rồi mới có thể nhận Đồng Sinh Đan."
+  },
+  {
+   "k": "u1425",
+   "vi": "Linh thú cần được kết Đạo Lữ và có hồ sơ NPC hợp lệ trước."
+  },
+  {
+   "k": "u1426",
+   "vi": "Chỉ cặp khác giới mới có thể mang thai."
+  },
+  {
+   "k": "u1427",
+   "vi": "{template} đã có Đồng Sinh Ấn rồi.",
+   "bien": {
+    "template": "familiar.name || familiar.template"
+   }
+  },
+  {
+   "k": "u1428",
+   "vi": "{template} nhận Nhân Yêu Đồng Sinh Đan trong mục Dưỡng",
+   "bien": {
+    "template": "familiar.name || familiar.template"
+   }
+  },
+  {
+   "k": "u1429",
+   "vi": "{template} đã có Đồng Sinh Ấn. Song tu khác giới lần sau sẽ bảo đảm thụ thai 100%.",
+   "bien": {
+    "template": "familiar.name || familiar.template"
+   }
+  },
+  {
+   "k": "u1430",
+   "vi": "Đã hoàn Đồng Sinh Đan: kiếp 0.3.0 hãy dùng nút Cầu tự trong Gia thất/tiện ích NPC."
+  },
+  {
+   "k": "u1431",
+   "vi": "Nhân Yêu Đồng Sinh Đan chỉ có tác dụng sau khi linh thú Hóa Hình. Đan đã được hoàn trả."
+  },
+  {
+   "k": "u1432",
+   "vi": "Đồng Sinh Ấn trên linh thú này vẫn còn; các viên đan vừa cho thêm đã được hoàn lại."
+  },
+  {
+   "k": "u1433",
+   "vi": "Đã có Đồng Sinh Ấn gắn với {npcName}. Đan đã được hoàn trả.",
+   "bien": {
+    "npcName": "seal.npcName"
+   }
+  },
+  {
+   "k": "u1434",
+   "vi": "{template} nhận Nhân Yêu Đồng Sinh Đan tại tab Dưỡng",
+   "bien": {
+    "template": "familiar.name || familiar.template"
+   }
+  },
+  {
+   "k": "u1435",
+   "vi": "Gia Phả đã đầy."
+  },
+  {
+   "k": "u1436",
+   "vi": "Linh Quân"
+  },
+  {
+   "k": "u1437",
+   "vi": "huyết mạch Nhân–Yêu"
+  },
+  {
+   "k": "u1438",
+   "vi": "nhân tộc"
+  },
+  {
+   "k": "u1439",
+   "vi": "{name} chào đời (năm {year}; {v1})",
+   "bien": {
+    "name": "child.name",
+    "year": "year",
+    "v1": "child.lineage === 'nhan_yeu' ? 'huyết mạch Nhân–Yêu' : 'nhân tộc'"
+   }
+  },
+  {
+   "k": "u1440",
+   "vi": "Tin vui: {name} đã ra đời! Mở Tiên Tài → Gia thất để xem Gia Phả.",
+   "bien": {
+    "name": "child.name"
+   }
+  },
+  {
+   "k": "u1441",
+   "vi": "Chưa mở Tiện ích tu luyện vĩnh viễn."
+  },
+  {
+   "k": "u1442",
+   "vi": "ID vật phẩm không hợp lệ."
+  },
+  {
+   "k": "u1443",
+   "vi": "Số lượng mỗi lần phải từ 1 đến {MAX_ITEM_COUNT}.",
+   "bien": {
+    "MAX_ITEM_COUNT": "MAX_ITEM_COUNT"
+   }
+  }
+ ]
+}

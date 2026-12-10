@@ -1,0 +1,48 @@
+"""Rebuild the single game entry from the three versioned upstream snapshots."""
+import json, re
+from pathlib import Path
+root = Path(__file__).resolve().parent
+VERSION = re.search(r"^version:\s*(\S+)", (root.parent / 'mod.yaml').read_text(encoding='utf-8'), re.M).group(1)
+parts = ["(function () {\n'use strict';\nlet readCustomNpcPortrait;\n"]
+for name, variable, marker in [
+    ('base','base','window.tuTienMods.push('),
+    ('ta_mach','taMach','(window.tuTienMods ??= []).push('),
+    ('khai_tong','khaiTong','(window.tuTienMods ??= []).push('),
+    ('am_thuc','amThuc','(window.tuTienMods ??= []).push('),
+    ('phi_thang','phiThang','(window.tuTienMods??=[]).push('),
+]:
+    source = (root / (name+'.js.part')).read_text()
+    assert source.count(marker)==1, 'Upstream loader changed: '+name
+    source=source.replace(marker, 'capture(')
+    if name=='base':
+        source = source.replace('  capture({', "  readCustomNpcPortrait = id => vkt36ImageOf('npc', id);\n  capture({", 1)
+        source=source.replace('2.0.0-beta.2-rc.30',VERSION)
+        anchor = '          // The HUD may clip a mod panel.'
+        assert source.count(anchor) == 1, 'Tiên Tài panel mount changed'
+        source = source.replace(anchor, '          installModuleShortcut(el, mod.ui, mod.options);\n          vkt36InstallArtShortcut(el, mod.ui);\n          installVkt39HubShortcut(el);\n' + anchor)
+        old_dock = "el.querySelectorAll('button')[0]?.addEventListener('click', () => mod.ui.openPanel('bang_tien_tai'));"
+        assert source.count(old_dock)==1, 'Tiên Duyên dock changed'
+        source=source.replace(old_dock,"el.querySelectorAll('button')[0]?.addEventListener('click', () => (window.vktTienDuyenHub?.open || (() => mod.ui.openPanel('bang_tien_tai')))());")
+        source=source.replace('>Mở Tiên Tài</button>', '>Mở Trung tâm Tiên Duyên</button>')
+        tabs = '    const nativeTabs = () => {'
+        assert source.count(tabs) == 1, 'Ngự Linh tab lookup changed'
+        source = source.replace(tabs, tabs + '\n' + (root/'familiar_tabs.js.part').read_text())
+        old_layout = '@media(min-width:630px){.vkt-ui-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}'
+        assert source.count(old_layout) == 1, 'Tiên Tài tab layout changed'
+        source = source.replace(old_layout, '.vkt-panel{container:tdpanel / inline-size}.vkt-panel .vkt-ui-tabs button{white-space:normal;overflow:visible;overflow-wrap:anywhere}@container tdpanel (min-width:490px){.vkt-ui-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}')
+    parts.extend(['let '+variable+';\n', '(function(capture){\n',source,
+                  '\n})(entry => { '+variable+' = entry; });\n'])
+parts.append((root/'module_menu.js.part').read_text())
+parts.append((root/'rc37_extensions.js.part').read_text())
+update_src = (root/'update_check.js.part').read_text(encoding='utf-8')
+update_cfg = json.loads((root/'update_config.json').read_text(encoding='utf-8'))
+update_src = update_src.replace('__VKT_UPDATE_CONFIG__', json.dumps(update_cfg, ensure_ascii=False)).replace('__VKT_VERSION__', VERSION)
+parts.append(update_src)
+parts.append((root/'nghi_su.js.part').read_text(encoding='utf-8'))
+parts.append((root/'rc39_hub.js.part').read_text())
+i18n_src = (root/'i18n.js.part').read_text(encoding='utf-8')
+i18n_data = (root/'i18n_data.json').read_text(encoding='utf-8')
+assert i18n_src.count('__VKT_I18N_DATA__')==1
+parts.append(i18n_src.replace('__VKT_I18N_DATA__', json.dumps(i18n_data, ensure_ascii=False)))
+parts.extend([(root/'compose.js.part').read_text(),'\n})();\n'])
+(root.parent/'main.js').write_text(''.join(parts))

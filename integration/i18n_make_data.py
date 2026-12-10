@@ -1,0 +1,26 @@
+"""Tạo integration/i18n_data.json từ bộ dịch (docs/dich_thuat). Chạy lại sau khi sửa bản dịch, rồi chạy build.py."""
+import json
+from pathlib import Path
+root = Path(__file__).resolve().parent
+kit = root.parent / 'docs' / 'dich_thuat'
+cat = json.loads((kit / '_catalog.json').read_text(encoding='utf-8'))
+en = json.loads((kit / 'ket_qua' / 'ban_dich_en.json').read_text(encoding='utf-8'))
+zh = json.loads((kit / 'ket_qua' / 'ban_dich_zh.json').read_text(encoding='utf-8'))
+T = {'chuoi': 0, 'mau_co_bien': 1, 'doan_trong_html': 2}
+u = []
+for e in sorted(cat['ui'], key=lambda e: (e['uu_tien'], e['k'])):
+    k = e['k']
+    if k not in en or k not in zh: continue
+    u.append([e['vi'], en[k], zh[k], 1 if e['loai'] == 'mau_co_bien' else 0])
+extra = kit / 'bo_sung_rc49.json'
+if extra.exists():  # câu mới thêm sau khi bộ dịch chốt (RC49+)
+    have = {r[0].strip() for r in u}
+    for row in json.loads(extra.read_text(encoding='utf-8')):
+        if row[0].strip() not in have: u.append(row)
+c = []
+for e in cat['content']:
+    k = e['k']
+    if k not in en or k not in zh: continue
+    c.append([e['tep'], e['id'], e['truong'], e['vi'], en[k], zh[k]])
+(root / 'i18n_data.json').write_text(json.dumps({'u': u, 'c': c}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+print('ui', len(u), 'content', len(c))

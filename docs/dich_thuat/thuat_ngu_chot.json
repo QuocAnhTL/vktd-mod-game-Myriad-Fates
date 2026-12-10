@@ -1,0 +1,960 @@
+[
+ {
+  "vi": "Đạo Lữ",
+  "en": "Dao Companion",
+  "zh": "道侣",
+  "en_ok": [
+   "dao companion"
+  ],
+  "zh_ok": [
+   "道侣"
+  ],
+  "ghi_chu": "luôn viết hoa C"
+ },
+ {
+  "vi": "Linh thú",
+  "en": "Spirit Beast",
+  "zh": "灵兽",
+  "en_ok": [
+   "spirit beast",
+   "beast"
+  ],
+  "zh_ok": [
+   "灵兽"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Ngự Linh",
+  "en": "Familiars",
+  "zh": "御灵",
+  "en_ok": [
+   "familiar"
+  ],
+  "zh_ok": [
+   "御灵"
+  ],
+  "ghi_chu": "Ngự Linh Đại = Familiar Pouch / 御灵袋"
+ },
+ {
+  "vi": "Ngự thú",
+  "en": "Beast Taming / tamed beast",
+  "zh": "御兽",
+  "en_ok": [
+   "beast",
+   "tamed",
+   "taming"
+  ],
+  "zh_ok": [
+   "御兽"
+  ],
+  "ghi_chu": "tính năng = Beast Taming; cá thể = tamed beast"
+ },
+ {
+  "vi": "Hóa Hình",
+  "en": "Shapeshifting",
+  "zh": "化形",
+  "en_ok": [
+   "shapeshift"
+  ],
+  "zh_ok": [
+   "化形"
+  ],
+  "ghi_chu": "KHÔNG dùng Transformation"
+ },
+ {
+  "vi": "Tri Giác",
+  "en": "Perception",
+  "zh": "知觉",
+  "en_ok": [
+   "perception"
+  ],
+  "zh_ok": [
+   "知觉"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Tâm Giao",
+  "en": "Heartbond",
+  "zh": "心交",
+  "en_ok": [
+   "heartbond"
+  ],
+  "zh_ok": [
+   "心交"
+  ],
+  "ghi_chu": "Tâm Giao Đan = Heartbond Pill"
+ },
+ {
+  "vi": "Tâm Khế",
+  "en": "Soul Pact",
+  "zh": "心契",
+  "en_ok": [
+   "soul pact"
+  ],
+  "zh_ok": [
+   "心契"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Nhân Mạch",
+  "en": "Bond Web",
+  "zh": "人脉",
+  "en_ok": [
+   "bond web"
+  ],
+  "zh_ok": [
+   "人脉"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Gia Phả",
+  "en": "Family Tree",
+  "zh": "家谱",
+  "en_ok": [
+   "family tree"
+  ],
+  "zh_ok": [
+   "家谱"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Gia thất",
+  "en": "Household",
+  "zh": "家室",
+  "en_ok": [
+   "household"
+  ],
+  "zh_ok": [
+   "家室"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Thế giới sống",
+  "en": "Living World",
+  "zh": "活世界",
+  "en_ok": [
+   "living world"
+  ],
+  "zh_ok": [
+   "活世界"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Tiên Tài",
+  "en": "Immortal Wealth",
+  "zh": "仙财",
+  "en_ok": [
+   "immortal wealth"
+  ],
+  "zh_ok": [
+   "仙财"
+  ],
+  "ghi_chu": "tên bảng tiện ích của mod"
+ },
+ {
+  "vi": "Tiên Duyên",
+  "en": "Immortal Affinity",
+  "zh": "仙缘",
+  "en_ok": [
+   "immortal affinity"
+  ],
+  "zh_ok": [
+   "仙缘"
+  ],
+  "ghi_chu": "tên mod"
+ },
+ {
+  "vi": "Duyên Ký",
+  "en": "Affinity Journal",
+  "zh": "缘记",
+  "en_ok": [
+   "journal"
+  ],
+  "zh_ok": [
+   "缘记"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Song Tu",
+  "en": "Dual Cultivation",
+  "zh": "双修",
+  "en_ok": [
+   "dual cultivation"
+  ],
+  "zh_ok": [
+   "双修"
+  ],
+  "ghi_chu": "Đồng tu = Joint Cultivation / 同修"
+ },
+ {
+  "vi": "Đồng Sinh Ấn",
+  "en": "Shared Life Seal",
+  "zh": "同生印",
+  "en_ok": [
+   "shared life seal"
+  ],
+  "zh_ok": [
+   "同生印"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Tẩy Huyết",
+  "en": "Blood Cleansing",
+  "zh": "洗血",
+  "en_ok": [
+   "cleans"
+  ],
+  "zh_ok": [
+   "洗血"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Khảo Huyết",
+  "en": "Bloodline Test",
+  "zh": "考血",
+  "en_ok": [
+   "bloodline test"
+  ],
+  "zh_ok": [
+   "考血"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Phản Tổ",
+  "en": "Atavism",
+  "zh": "返祖",
+  "en_ok": [
+   "atavism"
+  ],
+  "zh_ok": [
+   "返祖"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Căn Cốt",
+  "en": "Constitution",
+  "zh": "根骨",
+  "en_ok": [
+   "constitution"
+  ],
+  "zh_ok": [
+   "根骨"
+  ],
+  "ghi_chu": "chỉ số game: bản chính thức"
+ },
+ {
+  "vi": "Thần Thức",
+  "en": "Divine Sense",
+  "zh": "神识",
+  "en_ok": [
+   "divine sense"
+  ],
+  "zh_ok": [
+   "神识"
+  ],
+  "ghi_chu": "bản chính thức"
+ },
+ {
+  "vi": "Thân Pháp",
+  "en": "Agility",
+  "zh": "身法",
+  "en_ok": [
+   "agility"
+  ],
+  "zh_ok": [
+   "身法"
+  ],
+  "ghi_chu": "bản chính thức (khác 'movement art')"
+ },
+ {
+  "vi": "Tà Mạch",
+  "en": "Heterodox Lineage",
+  "zh": "邪脉",
+  "en_ok": [
+   "heterodox lineage"
+  ],
+  "zh_ok": [
+   "邪脉"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Tà Đạo",
+  "en": "Heterodox Path",
+  "zh": "邪道",
+  "en_ok": [
+   "heterodox path"
+  ],
+  "zh_ok": [
+   "邪道"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Chính Đạo",
+  "en": "Righteous Path",
+  "zh": "正道",
+  "en_ok": [
+   "righteous path"
+  ],
+  "zh_ok": [
+   "正道"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Khai Tông Lập Thành",
+  "en": "Sect Founding",
+  "zh": "开宗立城",
+  "en_ok": [
+   "sect founding"
+  ],
+  "zh_ok": [
+   "开宗立城"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Cơ nghiệp",
+  "en": "Estate",
+  "zh": "基业",
+  "en_ok": [
+   "estate"
+  ],
+  "zh_ok": [
+   "基业"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Lãnh địa",
+  "en": "Territory",
+  "zh": "领地",
+  "en_ok": [
+   "territor"
+  ],
+  "zh_ok": [
+   "领地"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Hảo cảm",
+  "en": "Favor",
+  "zh": "好感",
+  "en_ok": [
+   "favor"
+  ],
+  "zh_ok": [
+   "好感"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Thân thiết",
+  "en": "Closeness",
+  "zh": "亲密度",
+  "en_ok": [
+   "closeness",
+   "close"
+  ],
+  "zh_ok": [
+   "亲密"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Tín nhiệm",
+  "en": "Trust",
+  "zh": "信任",
+  "en_ok": [
+   "trust"
+  ],
+  "zh_ok": [
+   "信任"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Tư chất",
+  "en": "Aptitude",
+  "zh": "资质",
+  "en_ok": [
+   "aptitude"
+  ],
+  "zh_ok": [
+   "资质"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Bình cảnh",
+  "en": "Bottleneck",
+  "zh": "瓶颈",
+  "en_ok": [
+   "bottleneck"
+  ],
+  "zh_ok": [
+   "瓶颈"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Kết giao",
+  "en": "Bond",
+  "zh": "结交",
+  "en_ok": [
+   "bond",
+   "befriend"
+  ],
+  "zh_ok": [
+   "结交",
+   "结缘"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Tỏ lòng",
+  "en": "Confess",
+  "zh": "表明心意",
+  "en_ok": [
+   "confess"
+  ],
+  "zh_ok": [
+   "表明心意",
+   "表白"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Ngỏ ý",
+  "en": "Propose",
+  "zh": "提亲",
+  "en_ok": [
+   "propos"
+  ],
+  "zh_ok": [
+   "提亲"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Hóa Oán",
+  "en": "Grudge Resolution",
+  "zh": "化怨",
+  "en_ok": [
+   "grudge"
+  ],
+  "zh_ok": [
+   "化怨"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Trà Hội",
+  "en": "Tea Gathering",
+  "zh": "茶会",
+  "en_ok": [
+   "tea gathering"
+  ],
+  "zh_ok": [
+   "茶会"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Chính Thất",
+  "en": "Principal Consort",
+  "zh": "正室",
+  "en_ok": [
+   "principal consort"
+  ],
+  "zh_ok": [
+   "正室"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Thiếp Thất",
+  "en": "Secondary Consort",
+  "zh": "侧室",
+  "en_ok": [
+   "secondary consort"
+  ],
+  "zh_ok": [
+   "侧室"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Cầu tự",
+  "en": "Seek an Heir",
+  "zh": "求嗣",
+  "en_ok": [
+   "heir"
+  ],
+  "zh_ok": [
+   "求嗣"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Mộng Ảnh",
+  "en": "Dream Image",
+  "zh": "梦影",
+  "en_ok": [
+   "dream image"
+  ],
+  "zh_ok": [
+   "梦影"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Họa Quyển",
+  "en": "Painted Scroll",
+  "zh": "画卷",
+  "en_ok": [
+   "painted scroll"
+  ],
+  "zh_ok": [
+   "画卷"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Linh Cư",
+  "en": "Spirit Abode",
+  "zh": "灵居",
+  "en_ok": [
+   "spirit abode"
+  ],
+  "zh_ok": [
+   "灵居"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Động phủ",
+  "en": "cave abode",
+  "zh": "洞府",
+  "en_ok": [
+   "cave abode"
+  ],
+  "zh_ok": [
+   "洞府"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Long Đàm",
+  "en": "Dragon Pool",
+  "zh": "龙潭",
+  "en_ok": [
+   "dragon pool"
+  ],
+  "zh_ok": [
+   "龙潭"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Ly Long",
+  "en": "Chi Dragon",
+  "zh": "螭龙",
+  "en_ok": [
+   "chi dragon"
+  ],
+  "zh_ok": [
+   "螭龙"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Thanh Loan",
+  "en": "Azure Luan",
+  "zh": "青鸾",
+  "en_ok": [
+   "azure luan"
+  ],
+  "zh_ok": [
+   "青鸾"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Hỏa Loan",
+  "en": "Fire Luan",
+  "zh": "火鸾",
+  "en_ok": [
+   "fire luan"
+  ],
+  "zh_ok": [
+   "火鸾"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Huyền Quy",
+  "en": "Mystic Tortoise",
+  "zh": "玄龟",
+  "en_ok": [
+   "mystic tortoise"
+  ],
+  "zh_ok": [
+   "玄龟"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Hỏa Lân",
+  "en": "Fire Qilin",
+  "zh": "火麟",
+  "en_ok": [
+   "fire qilin"
+  ],
+  "zh_ok": [
+   "火麟"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Thiên Hồ",
+  "en": "Celestial Fox",
+  "zh": "天狐",
+  "en_ok": [
+   "celestial fox"
+  ],
+  "zh_ok": [
+   "天狐"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Bạch Hạc",
+  "en": "White Crane",
+  "zh": "白鹤",
+  "en_ok": [
+   "white crane"
+  ],
+  "zh_ok": [
+   "白鹤"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Bạch Trạch",
+  "en": "Baize",
+  "zh": "白泽",
+  "en_ok": [
+   "baize"
+  ],
+  "zh_ok": [
+   "白泽"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Kim Mao Thử",
+  "en": "Golden-Furred Rat",
+  "zh": "金毛鼠",
+  "en_ok": [
+   "golden-furred rat"
+  ],
+  "zh_ok": [
+   "金毛鼠"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Huyền phẩm",
+  "en": "Mystic Grade",
+  "zh": "玄品",
+  "en_ok": [
+   "mystic grade"
+  ],
+  "zh_ok": [
+   "玄品"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Địa phẩm",
+  "en": "Earth Grade",
+  "zh": "地品",
+  "en_ok": [
+   "earth grade"
+  ],
+  "zh_ok": [
+   "地品"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Thiên phẩm",
+  "en": "Heaven Grade",
+  "zh": "天品",
+  "en_ok": [
+   "heaven grade"
+  ],
+  "zh_ok": [
+   "天品"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Thần phẩm",
+  "en": "Divine Grade",
+  "zh": "神品",
+  "en_ok": [
+   "divine grade"
+  ],
+  "zh_ok": [
+   "神品"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Tâm pháp",
+  "en": "Mind Art",
+  "zh": "心法",
+  "en_ok": [
+   "mind art"
+  ],
+  "zh_ok": [
+   "心法"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Kinh Mạch",
+  "en": "Meridian",
+  "zh": "经脉",
+  "en_ok": [
+   "meridian"
+  ],
+  "zh_ok": [
+   "经脉"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Bến Vong Xuyên",
+  "en": "Wangchuan Ferry",
+  "zh": "忘川渡口",
+  "en_ok": [
+   "wangchuan"
+  ],
+  "zh_ok": [
+   "忘川"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Điểm luân hồi",
+  "en": "reincarnation points",
+  "zh": "轮回点数",
+  "en_ok": [
+   "reincarnation point"
+  ],
+  "zh_ok": [
+   "轮回点"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Truy xét",
+  "en": "Scrutiny",
+  "zh": "追查",
+  "en_ok": [
+   "scrutiny"
+  ],
+  "zh_ok": [
+   "追查"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Ma ấn",
+  "en": "Demon Seal",
+  "zh": "魔印",
+  "en_ok": [
+   "demon seal",
+   "demonic seal"
+  ],
+  "zh_ok": [
+   "魔印"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Thương Phường",
+  "en": "Merchant Quarter",
+  "zh": "商坊",
+  "en_ok": [
+   "merchant quarter"
+  ],
+  "zh_ok": [
+   "商坊"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Giảng Võ Đường",
+  "en": "Martial Lecture Hall",
+  "zh": "讲武堂",
+  "en_ok": [
+   "martial lecture hall"
+  ],
+  "zh_ok": [
+   "讲武堂"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Đoạt Xá",
+  "en": "Soul Seizure",
+  "zh": "夺舍",
+  "en_ok": [
+   "soul seizure"
+  ],
+  "zh_ok": [
+   "夺舍"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Phi Thăng",
+  "en": "Ascension",
+  "zh": "飞升",
+  "en_ok": [
+   "ascension"
+  ],
+  "zh_ok": [
+   "飞升"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Tiên Lộ",
+  "en": "Immortal Path",
+  "zh": "仙路",
+  "en_ok": [
+   "immortal path"
+  ],
+  "zh_ok": [
+   "仙路"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Tứ Hung",
+  "en": "Four Calamities",
+  "zh": "四凶",
+  "en_ok": [
+   "four calamities"
+  ],
+  "zh_ok": [
+   "四凶"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Sơn Hải",
+  "en": "Shanhai",
+  "zh": "山海",
+  "en_ok": [
+   "shanhai",
+   "mountains and seas"
+  ],
+  "zh_ok": [
+   "山海"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Chân truyền",
+  "en": "Core Disciple",
+  "zh": "真传",
+  "en_ok": [
+   "core disciple"
+  ],
+  "zh_ok": [
+   "真传"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Nội môn",
+  "en": "Inner Sect",
+  "zh": "内门",
+  "en_ok": [
+   "inner"
+  ],
+  "zh_ok": [
+   "内门"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Ngoại môn",
+  "en": "Outer Sect",
+  "zh": "外门",
+  "en_ok": [
+   "outer"
+  ],
+  "zh_ok": [
+   "外门"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Linh thạch",
+  "en": "spirit stones (viết tắt LT = SS)",
+  "zh": "灵石",
+  "en_ok": [
+   "spirit stone",
+   "ss"
+  ],
+  "zh_ok": [
+   "灵石"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Nhật ký mod",
+  "en": "Mod Log",
+  "zh": "模组日志",
+  "en_ok": [
+   "mod log"
+  ],
+  "zh_ok": [
+   "模组日志"
+  ],
+  "ghi_chu": ""
+ },
+ {
+  "vi": "Cấu hình Mods",
+  "en": "Game Mod Settings",
+  "zh": "游戏模组设置",
+  "en_ok": [
+   "mod settings"
+  ],
+  "zh_ok": [
+   "模组设置"
+  ],
+  "ghi_chu": ""
+ }
+]

@@ -1,0 +1,561 @@
+{
+ "lo": "mt_02",
+ "huong_dan": "Dịch từng \"vi\" sang ngôn ngữ đích. Trả về JSON phẳng {\"k\": \"bản dịch\"} đủ mọi k, giữ nguyên {bien}, thẻ <...>, \\n, các ký hiệu như · → ★ và khoảng trắng đầu/cuối. Xem HUONG_DAN_CHO_AI.md.",
+ "thuat_ngu": [
+  {
+   "vi": "Tiên Duyên",
+   "en": "Immortal Affinity",
+   "zh": "仙缘"
+  },
+  {
+   "vi": "Đạo lữ",
+   "en": "Dao companion",
+   "zh": "道侣"
+  },
+  {
+   "vi": "Linh thú",
+   "en": "spirit beast",
+   "zh": "灵兽"
+  },
+  {
+   "vi": "Hóa Hình",
+   "en": "Transformation (beast takes human form)",
+   "zh": "化形"
+  },
+  {
+   "vi": "Ngự Linh",
+   "en": "Familiars",
+   "zh": "御灵"
+  },
+  {
+   "vi": "Ngự thú",
+   "en": "beast taming",
+   "zh": "御兽"
+  },
+  {
+   "vi": "Hảo cảm",
+   "en": "Favor",
+   "zh": "好感"
+  },
+  {
+   "vi": "Tu vi",
+   "en": "cultivation",
+   "zh": "修为"
+  },
+  {
+   "vi": "Cảnh giới",
+   "en": "realm",
+   "zh": "境界"
+  },
+  {
+   "vi": "Đột phá",
+   "en": "breakthrough",
+   "zh": "突破"
+  },
+  {
+   "vi": "Động phủ",
+   "en": "Cave Abode",
+   "zh": "洞府"
+  },
+  {
+   "vi": "Truyền thừa",
+   "en": "inheritance",
+   "zh": "传承"
+  },
+  {
+   "vi": "kiếp (một lượt chơi/đời)",
+   "en": "life",
+   "zh": "世"
+  },
+  {
+   "vi": "NPC",
+   "en": "NPC",
+   "zh": "NPC"
+  },
+  {
+   "vi": "save",
+   "en": "save",
+   "zh": "存档"
+  },
+  {
+   "vi": "Chưa có",
+   "en": "None yet",
+   "zh": "尚无"
+  },
+  {
+   "vi": "Ly Long",
+   "en": "Chi Dragon",
+   "zh": "螭龙"
+  },
+  {
+   "vi": "Không có",
+   "en": "None",
+   "zh": "无"
+  },
+  {
+   "vi": "Huyền Quy",
+   "en": "Mystic Tortoise",
+   "zh": "玄龟"
+  },
+  {
+   "vi": "Hỏa Loan",
+   "en": "Fire Luan",
+   "zh": "火鸾"
+  },
+  {
+   "vi": "Nhật ký",
+   "en": "Journal",
+   "zh": "日志"
+  },
+  {
+   "vi": "Thanh Loan",
+   "en": "Azure Luan",
+   "zh": "青鸾"
+  },
+  {
+   "vi": "Kết giao",
+   "en": "Befriend",
+   "zh": "结交"
+  },
+  {
+   "vi": "Tỏ lòng",
+   "en": "Confess",
+   "zh": "表明心意"
+  },
+  {
+   "vi": "Xác nhận",
+   "en": "Confirm",
+   "zh": "确认"
+  },
+  {
+   "vi": "Kim Mao Thử",
+   "en": "Golden-Furred Rat",
+   "zh": "金毛鼠"
+  },
+  {
+   "vi": "Thân thiết",
+   "en": "Closeness",
+   "zh": "亲密"
+  },
+  {
+   "vi": "Vật phẩm",
+   "en": "Items",
+   "zh": "物品"
+  },
+  {
+   "vi": "Dữ liệu",
+   "en": "Data",
+   "zh": "数据"
+  },
+  {
+   "vi": "Gợi ý",
+   "en": "Hint",
+   "zh": "提示"
+  },
+  {
+   "vi": "Tiếp tục",
+   "en": "Continue",
+   "zh": "继续"
+  },
+  {
+   "vi": "Ngỏ ý",
+   "en": "Propose",
+   "zh": "吐露心声"
+  },
+  {
+   "vi": "Pháp bảo",
+   "en": "Treasure",
+   "zh": "法宝"
+  },
+  {
+   "vi": "Quan hệ",
+   "en": "Relation",
+   "zh": "关系"
+  },
+  {
+   "vi": "Tư chất",
+   "en": "Aptitude",
+   "zh": "资质"
+  },
+  {
+   "vi": "Quay lại",
+   "en": "Turn back",
+   "zh": "折返"
+  },
+  {
+   "vi": "Chưa rõ",
+   "en": "Unknown",
+   "zh": "未明"
+  },
+  {
+   "vi": "Mỗi năm",
+   "en": "Per year",
+   "zh": "每年"
+  },
+  {
+   "vi": "Quen biết",
+   "en": "Acquaintance",
+   "zh": "相识"
+  },
+  {
+   "vi": "Tầm bảo",
+   "en": "Treasure Seeker",
+   "zh": "寻宝"
+  },
+  {
+   "vi": "Giữ nguyên",
+   "en": "Unchanged",
+   "zh": "不变"
+  },
+  {
+   "vi": "Tối đa",
+   "en": "Max",
+   "zh": "最多"
+  },
+  {
+   "vi": "Dấu vết",
+   "en": "Traces",
+   "zh": "踪迹"
+  },
+  {
+   "vi": "Hoạt động",
+   "en": "Active",
+   "zh": "生效"
+  },
+  {
+   "vi": "Huyết mạch",
+   "en": "Bloodline",
+   "zh": "血脉"
+  },
+  {
+   "vi": "Quan sát",
+   "en": "Observe",
+   "zh": "观察"
+  },
+  {
+   "vi": "Thanh Loan Vũ",
+   "en": "Azure Luan Feather",
+   "zh": "青鸾羽"
+  },
+  {
+   "vi": "Hỏa Vân",
+   "en": "Fire Cloud",
+   "zh": "火云"
+  },
+  {
+   "vi": "Quay về",
+   "en": "Turn back",
+   "zh": "回去"
+  }
+ ],
+ "muc": [
+  {
+   "k": "u4046",
+   "vi": "Bạn để Thanh Loan nghỉ bên gốc cây, dưỡng sức qua buổi sớm thay vì ép thử một nghi lễ chưa biết rõ."
+  },
+  {
+   "k": "u4047",
+   "vi": "Ngày trở lại dòng suối cũ, tán cây non đã thành bóng mát. Thanh Loan dang đôi cánh xanh giữa gió trong, gọi vang như chào người bạn đồng hành."
+  },
+  {
+   "k": "u4048",
+   "vi": "Bạn ở lại một lúc bên bờ suối, lưu giữ khoảnh khắc bình yên mà không cần lời hứa về sức mạnh."
+  },
+  {
+   "k": "u4049",
+   "vi": "Thanh Loan đậu trên cành thấp, phủi nhẹ giọt sương khỏi bộ lông xanh. Bóng lá chập chờn dưới nắng sớm; đây là cảnh sinh hoạt gợi ý."
+  },
+  {
+   "k": "u4050",
+   "vi": "Nó dang cánh đón làn gió từ mặt suối. Những chiếc lá trôi theo dòng nước, không phải vật phẩm hay bằng chứng tiến hóa."
+  },
+  {
+   "k": "u4051",
+   "vi": "Thanh Loan nhìn những đường gân lá dưới ánh chiều rồi khẽ kêu. Vệt sáng chỉ là hình ảnh quan sát, không phải huyết mạch đã thức tỉnh."
+  },
+  {
+   "k": "u4052",
+   "vi": "4 chương theo cá thể Thanh Loan đang sở hữu, tối đa 1 chương/năm. Cảnh sinh hoạt chỉ là lời kể xem tại thời điểm mở, không ghi vào lịch sử. Không tăng sức mạnh, không cấp Thanh Loan Vũ, không thay đổi tiến hóa."
+  },
+  {
+   "k": "u4053",
+   "vi": "Ghi chương Thanh Loan vào đúng kiếp và đúng cá thể; không thưởng vật phẩm, chỉ số hoặc tiến hóa."
+  },
+  {
+   "k": "u4054",
+   "vi": "Trên ngọn ngô đồng cuối rừng, một chiếc lông đỏ rơi xuống mà không bén lửa. Hỏa Loan nép cánh, nhìn cành cây già đang chờ mùa mới."
+  },
+  {
+   "k": "u4055",
+   "vi": "Bạn đứng im dưới tán cây, để Hỏa Loan tự chọn lúc cất tiếng hót. Ánh than hồng lấp lánh trong bộ lông non."
+  },
+  {
+   "k": "u4056",
+   "vi": "Bạn nhặt chiếc lông rơi và đặt lại bên gốc cây, không xem đó là chiến lợi phẩm. Hỏa Loan chớp mắt, rồi đáp gần hơn."
+  },
+  {
+   "k": "u4057",
+   "vi": "Một luồng gió bỏng thổi qua khe đá. Hỏa Loan giương cánh che những mầm ngô đồng bé nhỏ, đôi cánh đỏ chao nghiêng trước gió."
+  },
+  {
+   "k": "u4058",
+   "vi": "Bạn cùng nó dựng một vòng chắn gió, giữ lửa ở xa các mầm cây. Sức mạnh được dùng để bảo vệ thay vì thiêu rụi."
+  },
+  {
+   "k": "u4059",
+   "vi": "Bạn dẫn Hỏa Loan vòng qua sườn núi lặng gió. Khi quay lại, những mầm cây đã đứng vững dưới nắng đầu ngày."
+  },
+  {
+   "k": "u4060",
+   "vi": "Giữa lớp tro cũ, một tia hỏa quang phản chiếu trên cánh Loan. Người đời gọi đó là huyết mạch Phượng Hoàng, nhưng một ánh sáng không đủ để xác nhận niết bàn."
+  },
+  {
+   "k": "u4061",
+   "vi": "Bạn ghi lại màu sắc và thời điểm của hỏa quang trong sổ, chưa vội thử nghi thức Phản Tổ chưa rõ hậu quả."
+  },
+  {
+   "k": "u4062",
+   "vi": "Bạn dành thời gian cho Hỏa Loan nghỉ ngơi, không ép nó chứng minh truyền thừa. Tro bụi lặng xuống, cánh Loan cũng dần bình ổn."
+  },
+  {
+   "k": "u4063",
+   "vi": "Khi trở lại cây ngô đồng, nhánh non năm xưa đã vươn cao. Hỏa Loan cất tiếng hót giữa gió, một âm thanh vừa mạnh mẽ vừa dịu dàng."
+  },
+  {
+   "k": "u4064",
+   "vi": "Bạn hẹn Hỏa Loan sẽ còn cùng đi qua những miền trời khác, dù phía trước chưa có pháp bảo hay vinh quang được định sẵn."
+  },
+  {
+   "k": "u4065",
+   "vi": "Bạn ở lại cùng nó đến khi chiều tàn. Ánh lửa trên cánh không hứa sự bất tử, chỉ soi sáng một kỷ niệm đồng hành."
+  },
+  {
+   "k": "u4066",
+   "vi": "Hỏa Loan đậu trên cành ngô đồng, rũ nhẹ lông cánh. Hơi ấm lan qua thân cây, nhưng không làm cháy một chiếc lá."
+  },
+  {
+   "k": "u4067",
+   "vi": "Một cơn gió đi qua vách đá. Hỏa Loan xoay cánh cho luồng khí nóng tan đều, để hai người cùng nhìn dãy núi xa."
+  },
+  {
+   "k": "u4068",
+   "vi": "Hỏa Loan nhìn lớp tro dưới gốc cây rồi cất tiếng gọi rất khẽ. Đó là một cảnh sinh hoạt có thể quan sát, không phải chứng cứ đã Niết Bàn."
+  },
+  {
+   "k": "u4069",
+   "vi": "4 chương theo cá thể Hỏa Loan đang sở hữu, tối đa 1 chương/năm. Cảnh sinh hoạt là gợi ý xem tại thời điểm mở, không ghi vào lịch sử. Không tăng sức mạnh, không cấp lông Loan, không thay đổi tiến hóa."
+  },
+  {
+   "k": "u4070",
+   "vi": "Ghi chương Hỏa Loan vào đúng kiếp và đúng cá thể; không thưởng vật phẩm, chỉ số hoặc tiến hóa."
+  },
+  {
+   "k": "u4071",
+   "vi": "Trên mặt hồ tĩnh lặng, Huyền Quy khẽ nghiêng mai, để lộ vân giáp như đường nước của năm tháng. Đuôi xà chậm rãi khuấy mặt nước xanh đen."
+  },
+  {
+   "k": "u4072",
+   "vi": "Bạn ngồi xuống cạnh bờ hồ, lắng nghe nhịp thở chậm của Huyền Quy. Có những điều không thể hiểu chỉ bằng một cái nhìn."
+  },
+  {
+   "k": "u4073",
+   "vi": "Bạn giữ một khoảng cách để nó an tâm quan sát. Đến khi trăng lên, Huyền Quy mới chậm rãi tiến về phía bạn."
+  },
+  {
+   "k": "u4074",
+   "vi": "Mưa dâng làm dòng thủy mạch đổi hướng. Mai Huyền Quy che một khe đá nhỏ, như bảo vệ thứ gì đó đang ngủ bên dưới."
+  },
+  {
+   "k": "u4075",
+   "vi": "Bạn chọn chờ nước rút rồi mới đi tiếp. Huyền Quy đứng chắn gió suốt đêm, không hấp tấp một khắc."
+  },
+  {
+   "k": "u4076",
+   "vi": "Dưới ánh bình minh, vân giáp phát ra một vệt sáng nhạt. Đó có thể là dấu vết tổ huyết, cũng có thể chỉ là thủy linh khí phản chiếu; chưa thể kết luận truyền thừa đã thức tỉnh."
+  },
+  {
+   "k": "u4077",
+   "vi": "Bạn để Huyền Quy nghỉ ngơi, giữ mạch linh khí ổn định. Nó khép mắt, bình thản như mặt hồ lúc không gió."
+  },
+  {
+   "k": "u4078",
+   "vi": "Một năm nữa trôi qua, trên mỏm đá cũ, Huyền Quy vẫn đợi người bạn từng cùng vượt mưa. Dấu vết chân xưa đã phủ rêu xanh."
+  },
+  {
+   "k": "u4079",
+   "vi": "Bạn hứa sẽ trân trọng từng mùa bên Huyền Quy. Mai già lặng lẽ, nhưng sự tin tưởng đã hiện rõ."
+  },
+  {
+   "k": "u4080",
+   "vi": "Bốn chương ghi theo đúng Huyền Quy sở hữu, một chương mỗi năm. Quan sát huyết mạch chỉ đọc khuôn/thuộc tính game thực có; không phải Phản Tổ hay tiến hóa. Không có thưởng."
+  },
+  {
+   "k": "u4081",
+   "vi": "Muốn đổi nhánh tiến hóa, dùng nghi thức Ngự Linh gốc; sổ truyện không mở khóa hay tăng huyết mạch."
+  },
+  {
+   "k": "u4082",
+   "vi": "Kim Mao Thử nhanh nhẹn chạy dọc hành lang bên hồ sen, chiếc đuôi vàng khẽ lượn theo ánh trăng."
+  },
+  {
+   "k": "u4083",
+   "vi": "Nó khịt mũi tìm quanh những khe đá và rương cũ, ra hiệu nơi có linh châu hoặc mảnh bảo vật nhỏ."
+  },
+  {
+   "k": "u4084",
+   "vi": "Trong khe núi phủ tro nguội, Hỏa Lân dừng trước một vết móng cổ. Ngọn lửa nơi bờm chợt bùng lên, rồi lắng xuống như đang lắng nghe."
+  },
+  {
+   "k": "u4085",
+   "vi": "Bạn ngồi bên Hỏa Lân, đợi nó chủ động kể câu chuyện của mình. Không có lời thề ràng buộc, chỉ có ngọn lửa nhỏ đủ sưởi ấm đêm dài."
+  },
+  {
+   "k": "u4086",
+   "vi": "Bạn lùi một bước, để Hỏa Lân tự tìm hiểu vết móng. Khi quay về, nó chạm nhẹ đầu vào tay bạn, như cảm ơn vì được tin tưởng."
+  },
+  {
+   "k": "u4087",
+   "vi": "Một đường hỏa mạch nứt qua nền đá. Hỏa Lân đứng trước lối đi nóng bỏng, ngập ngừng giữa bản năng tiến lên và nỗi lo làm bạn bị thương."
+  },
+  {
+   "k": "u4088",
+   "vi": "Bạn chọn sải bước bên cạnh, giữ một khoảng cách an toàn. Hỏa Lân điều hòa ngọn lửa trên lưng và hai người vượt qua lối hẹp cùng nhau."
+  },
+  {
+   "k": "u4089",
+   "vi": "Bạn tìm đường vòng bớt nguy hiểm. Hỏa Lân kiên nhẫn chờ, nhận ra sự can đảm không nhất thiết là lao vào nơi lửa mạnh nhất."
+  },
+  {
+   "k": "u4090",
+   "vi": "Trên đỉnh đồi, mây lửa lấp lánh như một dấu ấn truyền thừa. Không ai biết đó là huyết mạch cổ xưa hay chỉ là linh khí trời đất ngưng tụ."
+  },
+  {
+   "k": "u4091",
+   "vi": "Bạn ghi nhớ đường vân trong mây và cùng Hỏa Lân quan sát. Nó học cách giữ lửa bình ổn, không cần chứng minh huyết thống bằng một nghi thức nguy hiểm."
+  },
+  {
+   "k": "u4092",
+   "vi": "Bạn nhắc Hỏa Lân rằng nó không cần trở thành thần thú để xứng đáng được đồng hành. Vệt hỏa vân tan đi, để lại sự bình yên giữa hai người."
+  },
+  {
+   "k": "u4093",
+   "vi": "Sau nhiều mùa vượt núi, Hỏa Lân quay lại nơi từng phủ tro lạnh. Nơi ấy giờ đã mọc cỏ mới; ngọn lửa không còn là điều nó phải sợ."
+  },
+  {
+   "k": "u4094",
+   "vi": "Bạn và Hỏa Lân chọn bước tiếp trên con đường dài. Không có linh bảo từ trên trời rơi xuống, chỉ có dấu mốc đồng hành được ghi lại."
+  },
+  {
+   "k": "u4095",
+   "vi": "Bạn hứa sẽ tiếp tục chăm nom Hỏa Lân khi có thể. Nó khẽ cúi đầu, để vệt lửa nơi bờm soi sáng lối về."
+  },
+  {
+   "k": "u4096",
+   "vi": "Truyện 4 chương cho Hỏa Lân thật đang sở hữu. Mỗi năm ghi tối đa một chương/cá thể; đọc lại miễn phí. Không cộng chỉ số, không phát bảo vật và không mở khóa tiến hóa."
+  },
+  {
+   "k": "u4097",
+   "vi": "Qua một khúc quanh phủ sương, bạn cùng nó tìm thấy một khoảng trời trong xanh rồi yên lặng ngắm cảnh."
+  },
+  {
+   "k": "u4098",
+   "vi": "Một vệt sáng thoắt ẩn trong bụi cỏ; bạn cùng nó dò xét cẩn thận, không vội kết luận có bảo vật."
+  },
+  {
+   "k": "u4099",
+   "vi": "Ở ven khe nước, nó nhận ra dấu vết lạ trên phiến đá; hành trình vẫn đáng nhớ dù tay không trở về."
+  },
+  {
+   "k": "u4100",
+   "vi": "Sau một hồi tĩnh tọa, tiếng gió xa dần; bạn cảm nhận sự kiên nhẫn trong nhịp thở của bạn đồng hành."
+  },
+  {
+   "k": "u4101",
+   "vi": "Khi buổi đồng tu khép lại, hai người cùng lắng nghe thanh âm cuối ngày, không nóng vội cầu đột phá."
+  },
+  {
+   "k": "u4102",
+   "vi": "Tối đa 1 hoạt động/linh thú/tháng; không tiêu lượt Tri Giác. Điểm tâm đắc là nhật ký nội bộ, chưa cộng tu vi. Du ngoạn có thể +1 thân thiết, Tầm bảo có cơ hội được 1 vật phẩm từ bảng rơi gốc của loài. Đây chưa phải du hành trên bản đồ. Chỉ xem không ghi save."
+  },
+  {
+   "k": "u4103",
+   "vi": "Trong {length} bản ghi gần nhất: Du ngoạn {wander} · Tầm bảo {treasure} · Đồng tu {meditate}. Không suy ra tổng số lần lịch sử.",
+   "bien": {
+    "length": "history.length",
+    "wander": "counts.wander",
+    "treasure": "counts.treasure",
+    "meditate": "counts.meditate"
+   }
+  },
+  {
+   "k": "u4104",
+   "vi": "Tư chất, nhánh tiến hóa và bình cảnh lấy từ game. Khảo Huyết chỉ ghi dấu mốc đã quan sát trong save Tiên Duyên; miễn phí, không tăng tư chất, không mở khóa tiến hóa và không phải Phản Tổ Đan."
+  },
+  {
+   "k": "u4105",
+   "vi": "{name} · {kind}\nTư chất: {v1}/5 · Đại cảnh giới: {v2}\nThần thú huyết duệ theo tag game: {v3}\nBình cảnh: {v4}\nNhánh tiến hóa hợp lệ:\n{branchText}\n\nSổ Khảo Huyết (dữ liệu thực đã ghi):\n{history}\n\n{reason}\nPhản Tổ Đan chưa phát hành; không tự thay template hoặc cấp sức mạnh.",
+   "bien": {
+    "name": "live.name",
+    "kind": "live.kind",
+    "v1": "live.aptitude??'Chưa biết'",
+    "v2": "live.realm??'Chưa biết'",
+    "v3": "live.divine?'Có':'Không xác định'",
+    "v4": "live.bottleneck===null?'API chưa công bố':live.bottleneck?'Đã tới':'Chưa tới'",
+    "branchText": "branchText",
+    "history": "history",
+    "reason": "check.ok?'Có thể ghi lại cảnh giới đang quan sát.':check.reason"
+   }
+  },
+  {
+   "k": "u4106",
+   "vi": "Ghi một bản quan sát cho cá thể này trong đại cảnh giới hiện tại. Không tiêu vật phẩm, không tăng tư chất, không tiến hóa, không thay đổi NPC."
+  },
+  {
+   "k": "u4107",
+   "vi": "Bậc mới chỉ mở cảnh trang trí và lời kể trong Tiên Duyên. Không nâng cấp động phủ, không tăng tu vi, chiến lực hoặc hảo cảm."
+  },
+  {
+   "k": "u4108",
+   "vi": "Chỉ đọc các cá thể đang sở hữu trong kiếp này; không tự ghi loài đã gặp, không đổi tiến hóa, NPC hay chỉ số. Ngự thú hiện chỉ ghi nhận Ly Long do Tiên Duyên hỗ trợ."
+  },
+  {
+   "k": "u4109",
+   "vi": "Khuôn: {species}\nTâm tính: {temperament} · Thân thiết: {v1}/100\nHóa Hình: {v2} · Nơi nghỉ: {residence}\nNhật ký đồng hành: {memories} mục gần nhất",
+   "bien": {
+    "species": "row.species",
+    "temperament": "row.temperament",
+    "v1": "row.bond??'Chưa rõ'",
+    "v2": "row.humanForm?'Đã có':'Chưa có'",
+    "residence": "row.residence",
+    "memories": "row.memories"
+   }
+  },
+  {
+   "k": "u4110",
+   "vi": "Cảnh minh họa theo thời điểm và cư dân hiện tại; không phải kỷ niệm đã lưu, không đổi hảo cảm hoặc tu vi."
+  },
+  {
+   "k": "u4111",
+   "vi": "NPC {known} đã mất. Giữ nguyên ID để bảo vệ Gia Phả; dùng Cứu hộ NPC cùng ID, không ghép sang người trùng tên.",
+   "bien": {
+    "known": "known"
+   }
+  },
+  {
+   "k": "u4112",
+   "vi": "Không tìm thấy hồ sơ NPC cũ còn sống có dấu liên kết chắc chắn. Không tạo NPC thay thế để tránh mất quan hệ."
+  },
+  {
+   "k": "u4113",
+   "vi": "Không xác minh được đúng thẻ NPC liên kết. Hãy tới nơi NPC đang ở, dùng Người ở đây để gặp mặt rồi Kết giao/Tỏ lòng/Ngỏ ý."
+  },
+  {
+   "k": "u4114",
+   "vi": "Game chưa đưa ra bước kết duyên tiếp theo. Kiểm tra quan hệ, vị trí và điều kiện trên thẻ NPC gốc."
+  },
+  {
+   "k": "u4115",
+   "vi": "NPC cũ không có bản sao. Có thể lập hiện thân MỚI (ID mới, Quen biết), không phục hồi Đạo Lữ cũ."
+  }
+ ]
+}

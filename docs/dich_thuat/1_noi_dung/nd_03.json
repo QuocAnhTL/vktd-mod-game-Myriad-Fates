@@ -1,0 +1,853 @@
+{
+ "lo": "nd_03",
+ "huong_dan": "Dịch từng \"vi\" sang ngôn ngữ đích. Trả về JSON phẳng {\"k\": \"bản dịch\"} đủ mọi k, giữ nguyên {bien}, thẻ <...>, \\n, các ký hiệu như · → ★ và khoảng trắng đầu/cuối. Xem HUONG_DAN_CHO_AI.md.",
+ "thuat_ngu": [
+  {
+   "vi": "Linh thú",
+   "en": "spirit beast",
+   "zh": "灵兽"
+  },
+  {
+   "vi": "Hóa Hình",
+   "en": "Transformation (beast takes human form)",
+   "zh": "化形"
+  },
+  {
+   "vi": "Long Đàm",
+   "en": "Dragon Pool",
+   "zh": "龙潭"
+  },
+  {
+   "vi": "Gia thất",
+   "en": "Household",
+   "zh": "家室"
+  },
+  {
+   "vi": "Cảnh giới",
+   "en": "realm",
+   "zh": "境界"
+  },
+  {
+   "vi": "Đan phương / Bí phương",
+   "en": "pill recipe / recipe",
+   "zh": "丹方"
+  },
+  {
+   "vi": "Truyền thừa",
+   "en": "inheritance",
+   "zh": "传承"
+  },
+  {
+   "vi": "Tẩy Huyết Đan",
+   "en": "Blood Cleansing Pill",
+   "zh": "洗血丹"
+  },
+  {
+   "vi": "Đồng Sinh Đan",
+   "en": "Shared Life Pill",
+   "zh": "同生丹"
+  },
+  {
+   "vi": "Huyền Quy",
+   "en": "Mystic Tortoise",
+   "zh": "玄龟"
+  },
+  {
+   "vi": "Hỏa Loan",
+   "en": "Fire Luan",
+   "zh": "火鸾"
+  },
+  {
+   "vi": "Bí phương",
+   "en": "Recipe",
+   "zh": "丹方"
+  },
+  {
+   "vi": "Huyết Linh Chi",
+   "en": "Blood Lingzhi",
+   "zh": "血灵芝"
+  },
+  {
+   "vi": "Tam Giai Yêu Đan",
+   "en": "Third-Rank Beast Core",
+   "zh": "三阶妖丹"
+  },
+  {
+   "vi": "Tử Điện Hầu",
+   "en": "Purple Lightning Monkey",
+   "zh": "紫电猴"
+  },
+  {
+   "vi": "Hỏa Nha",
+   "en": "Fire Crow",
+   "zh": "火鸦"
+  },
+  {
+   "vi": "Kim Mao Thử",
+   "en": "Golden-Furred Rat",
+   "zh": "金毛鼠"
+  },
+  {
+   "vi": "Thanh Ngưu",
+   "en": "Azure Ox",
+   "zh": "青牛"
+  },
+  {
+   "vi": "Thân thiết",
+   "en": "Closeness",
+   "zh": "亲密"
+  },
+  {
+   "vi": "Cùng Kỳ",
+   "en": "Qiongqi",
+   "zh": "穷奇"
+  },
+  {
+   "vi": "Cẩm Lý",
+   "en": "Brocade Carp",
+   "zh": "锦鲤"
+  },
+  {
+   "vi": "Xích Diễm Câu",
+   "en": "Crimson Flame Steed",
+   "zh": "赤焰驹"
+  },
+  {
+   "vi": "Tầm Bảo Điêu",
+   "en": "Treasure-Seeking Sable",
+   "zh": "寻宝貂"
+  },
+  {
+   "vi": "Bạch Văn Hổ",
+   "en": "White-Striped Tiger",
+   "zh": "白纹虎"
+  },
+  {
+   "vi": "Hiệu ứng",
+   "en": "Effect",
+   "zh": "效果"
+  },
+  {
+   "vi": "Không dùng",
+   "en": "Never",
+   "zh": "不用"
+  },
+  {
+   "vi": "Tầm bảo",
+   "en": "Treasure Seeker",
+   "zh": "寻宝"
+  },
+  {
+   "vi": "Hồ Bì",
+   "en": "Fox Pelt",
+   "zh": "狐皮"
+  },
+  {
+   "vi": "Trong túi",
+   "en": "In pouch",
+   "zh": "袋中"
+  },
+  {
+   "vi": "Lân Hỏa",
+   "en": "Will-o'-Wisp",
+   "zh": "磷火"
+  },
+  {
+   "vi": "Huyết mạch",
+   "en": "Bloodline",
+   "zh": "血脉"
+  },
+  {
+   "vi": "Băng Phách Liên",
+   "en": "Ice Soul Lotus",
+   "zh": "冰魄莲"
+  },
+  {
+   "vi": "Xích Tinh Quả",
+   "en": "Red Essence Fruit",
+   "zh": "赤精果"
+  },
+  {
+   "vi": "Đạo tâm",
+   "en": "Dao Heart",
+   "zh": "道心"
+  },
+  {
+   "vi": "Băng Phách",
+   "en": "Ice Soul",
+   "zh": "冰魄"
+  },
+  {
+   "vi": "Linh Ngư",
+   "en": "Spirit Fish",
+   "zh": "灵鱼"
+  }
+ ],
+ "muc": [
+  {
+   "k": "c0260",
+   "vi": "Cùng Kỳ tu luyện thành hình người, nàng mang linh tức của yêu tộc, thân phận là linh thú đồng hành. Dung mạo tùy tuổi, cảnh giới và Định Nhan.",
+   "ngu_canh": "npc.van_kiep_tien_tai_tu_hung_cung_ky_nu → tinh"
+  },
+  {
+   "k": "c0261",
+   "vi": "Nàng mong được đồng hành và tu luyện cùng người đã kết linh khế.",
+   "ngu_canh": "npc.van_kiep_tien_tai_tu_hung_cung_ky_nu → muon"
+  },
+  {
+   "k": "c0262",
+   "vi": "Nàng khẽ hành lễ, hơi thở còn mang khí tức của Cùng Kỳ.",
+   "ngu_canh": "npc.van_kiep_tien_tai_tu_hung_cung_ky_nu → loi_gap"
+  },
+  {
+   "k": "c0263",
+   "vi": "nam linh thú Thao Thiết hóa hình",
+   "ngu_canh": "npc.van_kiep_tien_tai_tu_hung_thao_thiet_nam → goi"
+  },
+  {
+   "k": "c0264",
+   "vi": "chàng",
+   "ngu_canh": "npc.van_kiep_tien_tai_tu_hung_thao_thiet_nam → ngoi"
+  },
+  {
+   "k": "c0265",
+   "vi": "Thao Thiết tu luyện thành hình người, chàng mang linh tức của yêu tộc, thân phận là linh thú đồng hành. Dung mạo tùy tuổi, cảnh giới và Định Nhan.",
+   "ngu_canh": "npc.van_kiep_tien_tai_tu_hung_thao_thiet_nam → tinh"
+  },
+  {
+   "k": "c0266",
+   "vi": "Chàng mong được đồng hành và tu luyện cùng người đã kết linh khế.",
+   "ngu_canh": "npc.van_kiep_tien_tai_tu_hung_thao_thiet_nam → muon"
+  },
+  {
+   "k": "c0267",
+   "vi": "Chàng khẽ hành lễ, hơi thở còn mang khí tức của Thao Thiết.",
+   "ngu_canh": "npc.van_kiep_tien_tai_tu_hung_thao_thiet_nam → loi_gap"
+  },
+  {
+   "k": "c0268",
+   "vi": "nữ linh thú Thao Thiết hóa hình",
+   "ngu_canh": "npc.van_kiep_tien_tai_tu_hung_thao_thiet_nu → goi"
+  },
+  {
+   "k": "c0269",
+   "vi": "nàng",
+   "ngu_canh": "npc.van_kiep_tien_tai_tu_hung_thao_thiet_nu → ngoi"
+  },
+  {
+   "k": "c0270",
+   "vi": "Thao Thiết tu luyện thành hình người, nàng mang linh tức của yêu tộc, thân phận là linh thú đồng hành. Dung mạo tùy tuổi, cảnh giới và Định Nhan.",
+   "ngu_canh": "npc.van_kiep_tien_tai_tu_hung_thao_thiet_nu → tinh"
+  },
+  {
+   "k": "c0271",
+   "vi": "Nàng mong được đồng hành và tu luyện cùng người đã kết linh khế.",
+   "ngu_canh": "npc.van_kiep_tien_tai_tu_hung_thao_thiet_nu → muon"
+  },
+  {
+   "k": "c0272",
+   "vi": "Nàng khẽ hành lễ, hơi thở còn mang khí tức của Thao Thiết.",
+   "ngu_canh": "npc.van_kiep_tien_tai_tu_hung_thao_thiet_nu → loi_gap"
+  },
+  {
+   "k": "c0273",
+   "vi": "nam linh thú Linh thú hóa hình",
+   "ngu_canh": "npc.van_kiep_tien_tai_linh_thu_nam → goi"
+  },
+  {
+   "k": "c0274",
+   "vi": "chàng",
+   "ngu_canh": "npc.van_kiep_tien_tai_linh_thu_nam → ngoi"
+  },
+  {
+   "k": "c0275",
+   "vi": "Linh thú tu luyện thành hình người, chàng mang linh tức của yêu tộc, thân phận là linh thú đồng hành. Dung mạo tùy tuổi, cảnh giới và Định Nhan.",
+   "ngu_canh": "npc.van_kiep_tien_tai_linh_thu_nam → tinh"
+  },
+  {
+   "k": "c0276",
+   "vi": "Chàng mong được đồng hành và tu luyện cùng người đã kết linh khế.",
+   "ngu_canh": "npc.van_kiep_tien_tai_linh_thu_nam → muon"
+  },
+  {
+   "k": "c0277",
+   "vi": "Chàng khẽ hành lễ, hơi thở còn mang khí tức của Linh thú.",
+   "ngu_canh": "npc.van_kiep_tien_tai_linh_thu_nam → loi_gap"
+  },
+  {
+   "k": "c0278",
+   "vi": "nữ linh thú Linh thú hóa hình",
+   "ngu_canh": "npc.van_kiep_tien_tai_linh_thu_nu → goi"
+  },
+  {
+   "k": "c0279",
+   "vi": "nàng",
+   "ngu_canh": "npc.van_kiep_tien_tai_linh_thu_nu → ngoi"
+  },
+  {
+   "k": "c0280",
+   "vi": "Linh thú tu luyện thành hình người, nàng mang linh tức của yêu tộc, thân phận là linh thú đồng hành. Dung mạo tùy tuổi, cảnh giới và Định Nhan.",
+   "ngu_canh": "npc.van_kiep_tien_tai_linh_thu_nu → tinh"
+  },
+  {
+   "k": "c0281",
+   "vi": "Nàng mong được đồng hành và tu luyện cùng người đã kết linh khế.",
+   "ngu_canh": "npc.van_kiep_tien_tai_linh_thu_nu → muon"
+  },
+  {
+   "k": "c0282",
+   "vi": "Nàng khẽ hành lễ, hơi thở còn mang khí tức của Linh thú.",
+   "ngu_canh": "npc.van_kiep_tien_tai_linh_thu_nu → loi_gap"
+  },
+  {
+   "k": "c0283",
+   "vi": "nam linh thú Cẩm Lý hóa hình",
+   "ngu_canh": "npc.van_kiep_tien_tai_cam_ly_nam → goi"
+  },
+  {
+   "k": "c0284",
+   "vi": "chàng",
+   "ngu_canh": "npc.van_kiep_tien_tai_cam_ly_nam → ngoi"
+  },
+  {
+   "k": "c0285",
+   "vi": "Cẩm Lý tu luyện từ linh ngư hồ sen thành hình người, chàng mang linh tức của thủy tộc và vảy cam ngọc, thân phận là linh thú đồng hành.",
+   "ngu_canh": "npc.van_kiep_tien_tai_cam_ly_nam → tinh"
+  },
+  {
+   "k": "c0286",
+   "vi": "Chàng mong cùng người đã kết linh khế ngắm nguyệt bên hồ.",
+   "ngu_canh": "npc.van_kiep_tien_tai_cam_ly_nam → muon"
+  },
+  {
+   "k": "c0287",
+   "vi": "Chàng khẽ hành lễ, linh tức màu cam ngọc như sóng nước quanh người.",
+   "ngu_canh": "npc.van_kiep_tien_tai_cam_ly_nam → loi_gap"
+  },
+  {
+   "k": "c0288",
+   "vi": "nu linh thú Cẩm Lý hóa hình",
+   "ngu_canh": "npc.van_kiep_tien_tai_cam_ly_nu → goi"
+  },
+  {
+   "k": "c0289",
+   "vi": "nàng",
+   "ngu_canh": "npc.van_kiep_tien_tai_cam_ly_nu → ngoi"
+  },
+  {
+   "k": "c0290",
+   "vi": "Cẩm Lý tu luyện từ linh ngư hồ sen thành hình người, nàng mang linh tức của thủy tộc và vảy cam ngọc, thân phận là linh thú đồng hành.",
+   "ngu_canh": "npc.van_kiep_tien_tai_cam_ly_nu → tinh"
+  },
+  {
+   "k": "c0291",
+   "vi": "Nàng mong cùng người đã kết linh khế ngắm nguyệt bên hồ.",
+   "ngu_canh": "npc.van_kiep_tien_tai_cam_ly_nu → muon"
+  },
+  {
+   "k": "c0292",
+   "vi": "Nàng khẽ hành lễ, linh tức màu cam ngọc như sóng nước quanh người.",
+   "ngu_canh": "npc.van_kiep_tien_tai_cam_ly_nu → loi_gap"
+  },
+  {
+   "k": "c0293",
+   "vi": "nam linh thú Bạch Văn Hổ hóa hình",
+   "ngu_canh": "npc.van_kiep_tien_tai_bach_van_ho_nam → goi"
+  },
+  {
+   "k": "c0294",
+   "vi": "chàng",
+   "ngu_canh": "npc.van_kiep_tien_tai_bach_van_ho_nam → ngoi"
+  },
+  {
+   "k": "c0295",
+   "vi": "Bạch Văn Hổ tu luyện thành hình người, chàng mang linh tức của yêu tộc, thân phận là linh thú đồng hành. Dung mạo tùy tuổi, cảnh giới và Định Nhan.",
+   "ngu_canh": "npc.van_kiep_tien_tai_bach_van_ho_nam → tinh"
+  },
+  {
+   "k": "c0296",
+   "vi": "Chàng mong được đồng hành và tu luyện cùng người đã kết linh khế.",
+   "ngu_canh": "npc.van_kiep_tien_tai_bach_van_ho_nam → muon"
+  },
+  {
+   "k": "c0297",
+   "vi": "Chàng khẽ hành lễ, hơi thở còn mang khí tức của Bạch Văn Hổ.",
+   "ngu_canh": "npc.van_kiep_tien_tai_bach_van_ho_nam → loi_gap"
+  },
+  {
+   "k": "c0298",
+   "vi": "nữ linh thú Bạch Văn Hổ hóa hình",
+   "ngu_canh": "npc.van_kiep_tien_tai_bach_van_ho_nu → goi"
+  },
+  {
+   "k": "c0299",
+   "vi": "nàng",
+   "ngu_canh": "npc.van_kiep_tien_tai_bach_van_ho_nu → ngoi"
+  },
+  {
+   "k": "c0300",
+   "vi": "Bạch Văn Hổ tu luyện thành hình người, nàng mang linh tức của yêu tộc, thân phận là linh thú đồng hành. Dung mạo tùy tuổi, cảnh giới và Định Nhan.",
+   "ngu_canh": "npc.van_kiep_tien_tai_bach_van_ho_nu → tinh"
+  },
+  {
+   "k": "c0301",
+   "vi": "Nàng mong được đồng hành và tu luyện cùng người đã kết linh khế.",
+   "ngu_canh": "npc.van_kiep_tien_tai_bach_van_ho_nu → muon"
+  },
+  {
+   "k": "c0302",
+   "vi": "Nàng khẽ hành lễ, hơi thở còn mang khí tức của Bạch Văn Hổ.",
+   "ngu_canh": "npc.van_kiep_tien_tai_bach_van_ho_nu → loi_gap"
+  },
+  {
+   "k": "c0303",
+   "vi": "nam linh thú Xích Diễm Câu hóa hình",
+   "ngu_canh": "npc.van_kiep_tien_tai_xich_diem_cau_nam → goi"
+  },
+  {
+   "k": "c0304",
+   "vi": "chàng",
+   "ngu_canh": "npc.van_kiep_tien_tai_xich_diem_cau_nam → ngoi"
+  },
+  {
+   "k": "c0305",
+   "vi": "Xích Diễm Câu tu luyện thành hình người, chàng mang linh tức của yêu tộc, thân phận là linh thú đồng hành. Dung mạo tùy tuổi, cảnh giới và Định Nhan.",
+   "ngu_canh": "npc.van_kiep_tien_tai_xich_diem_cau_nam → tinh"
+  },
+  {
+   "k": "c0306",
+   "vi": "Chàng mong được đồng hành và tu luyện cùng người đã kết linh khế.",
+   "ngu_canh": "npc.van_kiep_tien_tai_xich_diem_cau_nam → muon"
+  },
+  {
+   "k": "c0307",
+   "vi": "Chàng khẽ hành lễ, hơi thở còn mang khí tức của Xích Diễm Câu.",
+   "ngu_canh": "npc.van_kiep_tien_tai_xich_diem_cau_nam → loi_gap"
+  },
+  {
+   "k": "c0308",
+   "vi": "nữ linh thú Xích Diễm Câu hóa hình",
+   "ngu_canh": "npc.van_kiep_tien_tai_xich_diem_cau_nu → goi"
+  },
+  {
+   "k": "c0309",
+   "vi": "nàng",
+   "ngu_canh": "npc.van_kiep_tien_tai_xich_diem_cau_nu → ngoi"
+  },
+  {
+   "k": "c0310",
+   "vi": "Xích Diễm Câu tu luyện thành hình người, nàng mang linh tức của yêu tộc, thân phận là linh thú đồng hành. Dung mạo tùy tuổi, cảnh giới và Định Nhan.",
+   "ngu_canh": "npc.van_kiep_tien_tai_xich_diem_cau_nu → tinh"
+  },
+  {
+   "k": "c0311",
+   "vi": "Nàng mong được đồng hành và tu luyện cùng người đã kết linh khế.",
+   "ngu_canh": "npc.van_kiep_tien_tai_xich_diem_cau_nu → muon"
+  },
+  {
+   "k": "c0312",
+   "vi": "Nàng khẽ hành lễ, hơi thở còn mang khí tức của Xích Diễm Câu.",
+   "ngu_canh": "npc.van_kiep_tien_tai_xich_diem_cau_nu → loi_gap"
+  },
+  {
+   "k": "c0313",
+   "vi": "nam linh thú Tầm Bảo Điêu hóa hình",
+   "ngu_canh": "npc.van_kiep_tien_tai_tam_bao_dieu_nam → goi"
+  },
+  {
+   "k": "c0314",
+   "vi": "chàng",
+   "ngu_canh": "npc.van_kiep_tien_tai_tam_bao_dieu_nam → ngoi"
+  },
+  {
+   "k": "c0315",
+   "vi": "Tầm Bảo Điêu tu luyện thành hình người, chàng mang linh tức của yêu tộc, thân phận là linh thú đồng hành. Dung mạo tùy tuổi, cảnh giới và Định Nhan.",
+   "ngu_canh": "npc.van_kiep_tien_tai_tam_bao_dieu_nam → tinh"
+  },
+  {
+   "k": "c0316",
+   "vi": "Chàng mong được đồng hành và tu luyện cùng người đã kết linh khế.",
+   "ngu_canh": "npc.van_kiep_tien_tai_tam_bao_dieu_nam → muon"
+  },
+  {
+   "k": "c0317",
+   "vi": "Chàng khẽ hành lễ, hơi thở còn mang khí tức của Tầm Bảo Điêu.",
+   "ngu_canh": "npc.van_kiep_tien_tai_tam_bao_dieu_nam → loi_gap"
+  },
+  {
+   "k": "c0318",
+   "vi": "nữ linh thú Tầm Bảo Điêu hóa hình",
+   "ngu_canh": "npc.van_kiep_tien_tai_tam_bao_dieu_nu → goi"
+  },
+  {
+   "k": "c0319",
+   "vi": "nàng",
+   "ngu_canh": "npc.van_kiep_tien_tai_tam_bao_dieu_nu → ngoi"
+  },
+  {
+   "k": "c0320",
+   "vi": "Tầm Bảo Điêu tu luyện thành hình người, nàng mang linh tức của yêu tộc, thân phận là linh thú đồng hành. Dung mạo tùy tuổi, cảnh giới và Định Nhan.",
+   "ngu_canh": "npc.van_kiep_tien_tai_tam_bao_dieu_nu → tinh"
+  },
+  {
+   "k": "c0321",
+   "vi": "Nàng mong được đồng hành và tu luyện cùng người đã kết linh khế.",
+   "ngu_canh": "npc.van_kiep_tien_tai_tam_bao_dieu_nu → muon"
+  },
+  {
+   "k": "c0322",
+   "vi": "Nàng khẽ hành lễ, hơi thở còn mang khí tức của Tầm Bảo Điêu.",
+   "ngu_canh": "npc.van_kiep_tien_tai_tam_bao_dieu_nu → loi_gap"
+  },
+  {
+   "k": "c0323",
+   "vi": "nam linh thú Tử Điện Hầu hóa hình",
+   "ngu_canh": "npc.van_kiep_tien_tai_tu_dien_hau_nam → goi"
+  },
+  {
+   "k": "c0324",
+   "vi": "chàng",
+   "ngu_canh": "npc.van_kiep_tien_tai_tu_dien_hau_nam → ngoi"
+  },
+  {
+   "k": "c0325",
+   "vi": "Tử Điện Hầu tu luyện thành hình người, chàng mang linh tức của yêu tộc, thân phận là linh thú đồng hành. Dung mạo tùy tuổi, cảnh giới và Định Nhan.",
+   "ngu_canh": "npc.van_kiep_tien_tai_tu_dien_hau_nam → tinh"
+  },
+  {
+   "k": "c0326",
+   "vi": "Chàng mong được đồng hành và tu luyện cùng người đã kết linh khế.",
+   "ngu_canh": "npc.van_kiep_tien_tai_tu_dien_hau_nam → muon"
+  },
+  {
+   "k": "c0327",
+   "vi": "Chàng khẽ hành lễ, hơi thở còn mang khí tức của Tử Điện Hầu.",
+   "ngu_canh": "npc.van_kiep_tien_tai_tu_dien_hau_nam → loi_gap"
+  },
+  {
+   "k": "c0328",
+   "vi": "nữ linh thú Tử Điện Hầu hóa hình",
+   "ngu_canh": "npc.van_kiep_tien_tai_tu_dien_hau_nu → goi"
+  },
+  {
+   "k": "c0329",
+   "vi": "nàng",
+   "ngu_canh": "npc.van_kiep_tien_tai_tu_dien_hau_nu → ngoi"
+  },
+  {
+   "k": "c0330",
+   "vi": "Tử Điện Hầu tu luyện thành hình người, nàng mang linh tức của yêu tộc, thân phận là linh thú đồng hành. Dung mạo tùy tuổi, cảnh giới và Định Nhan.",
+   "ngu_canh": "npc.van_kiep_tien_tai_tu_dien_hau_nu → tinh"
+  },
+  {
+   "k": "c0331",
+   "vi": "Nàng mong được đồng hành và tu luyện cùng người đã kết linh khế.",
+   "ngu_canh": "npc.van_kiep_tien_tai_tu_dien_hau_nu → muon"
+  },
+  {
+   "k": "c0332",
+   "vi": "Nàng khẽ hành lễ, hơi thở còn mang khí tức của Tử Điện Hầu.",
+   "ngu_canh": "npc.van_kiep_tien_tai_tu_dien_hau_nu → loi_gap"
+  },
+  {
+   "k": "c0333",
+   "vi": "nam linh thú Thanh Ngưu hóa hình",
+   "ngu_canh": "npc.van_kiep_tien_tai_thanh_nguu_nam → goi"
+  },
+  {
+   "k": "c0334",
+   "vi": "chàng",
+   "ngu_canh": "npc.van_kiep_tien_tai_thanh_nguu_nam → ngoi"
+  },
+  {
+   "k": "c0335",
+   "vi": "Thanh Ngưu tu luyện thành hình người, chàng mang linh tức của yêu tộc, thân phận là linh thú đồng hành. Dung mạo tùy tuổi, cảnh giới và Định Nhan.",
+   "ngu_canh": "npc.van_kiep_tien_tai_thanh_nguu_nam → tinh"
+  },
+  {
+   "k": "c0336",
+   "vi": "Chàng mong được đồng hành và tu luyện cùng người đã kết linh khế.",
+   "ngu_canh": "npc.van_kiep_tien_tai_thanh_nguu_nam → muon"
+  },
+  {
+   "k": "c0337",
+   "vi": "Chàng khẽ hành lễ, hơi thở còn mang khí tức của Thanh Ngưu.",
+   "ngu_canh": "npc.van_kiep_tien_tai_thanh_nguu_nam → loi_gap"
+  },
+  {
+   "k": "c0338",
+   "vi": "nữ linh thú Thanh Ngưu hóa hình",
+   "ngu_canh": "npc.van_kiep_tien_tai_thanh_nguu_nu → goi"
+  },
+  {
+   "k": "c0339",
+   "vi": "nàng",
+   "ngu_canh": "npc.van_kiep_tien_tai_thanh_nguu_nu → ngoi"
+  },
+  {
+   "k": "c0340",
+   "vi": "Thanh Ngưu tu luyện thành hình người, nàng mang linh tức của yêu tộc, thân phận là linh thú đồng hành. Dung mạo tùy tuổi, cảnh giới và Định Nhan.",
+   "ngu_canh": "npc.van_kiep_tien_tai_thanh_nguu_nu → tinh"
+  },
+  {
+   "k": "c0341",
+   "vi": "Nàng mong được đồng hành và tu luyện cùng người đã kết linh khế.",
+   "ngu_canh": "npc.van_kiep_tien_tai_thanh_nguu_nu → muon"
+  },
+  {
+   "k": "c0342",
+   "vi": "Nàng khẽ hành lễ, hơi thở còn mang khí tức của Thanh Ngưu.",
+   "ngu_canh": "npc.van_kiep_tien_tai_thanh_nguu_nu → loi_gap"
+  },
+  {
+   "k": "c0343",
+   "vi": "nam linh thú Hỏa Nha hóa hình",
+   "ngu_canh": "npc.van_kiep_tien_tai_hoa_nha_nam → goi"
+  },
+  {
+   "k": "c0344",
+   "vi": "chàng",
+   "ngu_canh": "npc.van_kiep_tien_tai_hoa_nha_nam → ngoi"
+  },
+  {
+   "k": "c0345",
+   "vi": "Hỏa Nha tu luyện thành hình người, chàng mang linh tức của yêu tộc, thân phận là linh thú đồng hành. Dung mạo tùy tuổi, cảnh giới và Định Nhan.",
+   "ngu_canh": "npc.van_kiep_tien_tai_hoa_nha_nam → tinh"
+  },
+  {
+   "k": "c0346",
+   "vi": "Chàng mong được đồng hành và tu luyện cùng người đã kết linh khế.",
+   "ngu_canh": "npc.van_kiep_tien_tai_hoa_nha_nam → muon"
+  },
+  {
+   "k": "c0347",
+   "vi": "Chàng khẽ hành lễ, hơi thở còn mang khí tức của Hỏa Nha.",
+   "ngu_canh": "npc.van_kiep_tien_tai_hoa_nha_nam → loi_gap"
+  },
+  {
+   "k": "c0348",
+   "vi": "nữ linh thú Hỏa Nha hóa hình",
+   "ngu_canh": "npc.van_kiep_tien_tai_hoa_nha_nu → goi"
+  },
+  {
+   "k": "c0349",
+   "vi": "nàng",
+   "ngu_canh": "npc.van_kiep_tien_tai_hoa_nha_nu → ngoi"
+  },
+  {
+   "k": "c0350",
+   "vi": "Hỏa Nha tu luyện thành hình người, nàng mang linh tức của yêu tộc, thân phận là linh thú đồng hành. Dung mạo tùy tuổi, cảnh giới và Định Nhan.",
+   "ngu_canh": "npc.van_kiep_tien_tai_hoa_nha_nu → tinh"
+  },
+  {
+   "k": "c0351",
+   "vi": "Nàng mong được đồng hành và tu luyện cùng người đã kết linh khế.",
+   "ngu_canh": "npc.van_kiep_tien_tai_hoa_nha_nu → muon"
+  },
+  {
+   "k": "c0352",
+   "vi": "Nàng khẽ hành lễ, hơi thở còn mang khí tức của Hỏa Nha.",
+   "ngu_canh": "npc.van_kiep_tien_tai_hoa_nha_nu → loi_gap"
+  },
+  {
+   "k": "c0353",
+   "vi": "nam linh thú Kim Mao Thử hóa hình",
+   "ngu_canh": "npc.van_kiep_tien_tai_kim_mao_thu_nam → goi"
+  },
+  {
+   "k": "c0354",
+   "vi": "chàng",
+   "ngu_canh": "npc.van_kiep_tien_tai_kim_mao_thu_nam → ngoi"
+  },
+  {
+   "k": "c0355",
+   "vi": "Kim Mao Thử tu luyện thành hình người, chàng mang linh tức của yêu tộc, thân phận là linh thú đồng hành. Dung mạo tùy tuổi, cảnh giới và Định Nhan.",
+   "ngu_canh": "npc.van_kiep_tien_tai_kim_mao_thu_nam → tinh"
+  },
+  {
+   "k": "c0356",
+   "vi": "Chàng mong được đồng hành và tu luyện cùng người đã kết linh khế.",
+   "ngu_canh": "npc.van_kiep_tien_tai_kim_mao_thu_nam → muon"
+  },
+  {
+   "k": "c0357",
+   "vi": "Chàng khẽ hành lễ, hơi thở còn mang khí tức của Kim Mao Thử.",
+   "ngu_canh": "npc.van_kiep_tien_tai_kim_mao_thu_nam → loi_gap"
+  },
+  {
+   "k": "c0358",
+   "vi": "nữ linh thú Kim Mao Thử hóa hình",
+   "ngu_canh": "npc.van_kiep_tien_tai_kim_mao_thu_nu → goi"
+  },
+  {
+   "k": "c0359",
+   "vi": "nàng",
+   "ngu_canh": "npc.van_kiep_tien_tai_kim_mao_thu_nu → ngoi"
+  },
+  {
+   "k": "c0360",
+   "vi": "Kim Mao Thử tu luyện thành hình người, nàng mang linh tức của yêu tộc, thân phận là linh thú đồng hành. Dung mạo tùy tuổi, cảnh giới và Định Nhan.",
+   "ngu_canh": "npc.van_kiep_tien_tai_kim_mao_thu_nu → tinh"
+  },
+  {
+   "k": "c0361",
+   "vi": "Nàng mong được đồng hành và tu luyện cùng người đã kết linh khế.",
+   "ngu_canh": "npc.van_kiep_tien_tai_kim_mao_thu_nu → muon"
+  },
+  {
+   "k": "c0362",
+   "vi": "Nàng khẽ hành lễ, hơi thở còn mang khí tức của Kim Mao Thử.",
+   "ngu_canh": "npc.van_kiep_tien_tai_kim_mao_thu_nu → loi_gap"
+  },
+  {
+   "k": "c0363",
+   "vi": "Tâm Giao Đan phương",
+   "ngu_canh": "dp.van_kiep_tien_tai_tam_giao_dan → ten"
+  },
+  {
+   "k": "c0364",
+   "vi": "Dùng một Hóa Hình Thảo phối một Hồ Bì dẫn linh tức. Đan thành giúp thân thiết linh thú tăng nhanh mà không cưỡng ép hóa hình.",
+   "ngu_canh": "dp.van_kiep_tien_tai_tam_giao_dan → mo_ta"
+  },
+  {
+   "k": "c0365",
+   "vi": "Hóa Hình Đan phương",
+   "ngu_canh": "dp.van_kiep_tien_tai_hoa_hinh_dan → ten"
+  },
+  {
+   "k": "c0366",
+   "vi": "Dùng Hóa Hình Thảo làm chủ dược, Tam Giai Yêu Đan làm lõi, Hồ Bì làm vật dẫn yêu khí vào linh đài. Đan thành giúp linh thú đủ thân thiết hóa hình sớm hơn hai đại cảnh giới.",
+   "ngu_canh": "dp.van_kiep_tien_tai_hoa_hinh_dan → mo_ta"
+  },
+  {
+   "k": "c0367",
+   "vi": "Thai Nguyên Linh Lộ · Đan phương",
+   "ngu_canh": "dp.van_kiep_tien_tai_thai_nguyen_linh_lo → ten"
+  },
+  {
+   "k": "c0368",
+   "vi": "Luyện dược dưỡng thai. Hiệu ứng chỉ áp dụng qua Gia thất, không dùng trong Túi.",
+   "ngu_canh": "dp.van_kiep_tien_tai_thai_nguyen_linh_lo → mo_ta"
+  },
+  {
+   "k": "c0369",
+   "vi": "Ngũ Hành Dưỡng Mạch Đan · Đan phương",
+   "ngu_canh": "dp.van_kiep_tien_tai_ngu_hanh_duong_mach_dan → ten"
+  },
+  {
+   "k": "c0370",
+   "vi": "Luyện dược dưỡng thai. Hiệu ứng chỉ áp dụng qua Gia thất, không dùng trong Túi.",
+   "ngu_canh": "dp.van_kiep_tien_tai_ngu_hanh_duong_mach_dan → mo_ta"
+  },
+  {
+   "k": "c0371",
+   "vi": "Cửu Chuyển Bảo Thai Liên · Đan phương",
+   "ngu_canh": "dp.van_kiep_tien_tai_cuu_chuyen_bao_thai_lien → ten"
+  },
+  {
+   "k": "c0372",
+   "vi": "Luyện dược dưỡng thai. Hiệu ứng chỉ áp dụng qua Gia thất, không dùng trong Túi.",
+   "ngu_canh": "dp.van_kiep_tien_tai_cuu_chuyen_bao_thai_lien → mo_ta"
+  },
+  {
+   "k": "c0373",
+   "vi": "Nhân Yêu Đồng Sinh Đan phương",
+   "ngu_canh": "dp.van_kiep_tien_tai_nhan_yeu_dong_sinh → ten"
+  },
+  {
+   "k": "c0374",
+   "vi": "Lưỡng Nghi Linh Chi làm chủ dược; Tam Giai Yêu Đan dẫn yêu khí; Huyết Linh Chi dưỡng sinh khí.",
+   "ngu_canh": "dp.van_kiep_tien_tai_nhan_yeu_dong_sinh → mo_ta"
+  },
+  {
+   "k": "c0375",
+   "vi": "Âm Dương Chuyển Linh Đan phương",
+   "ngu_canh": "dp.van_kiep_tien_tai_am_duong_chuyen_linh → ten"
+  },
+  {
+   "k": "c0376",
+   "vi": "Lấy băng thủy làm âm, xích hỏa làm dương, dùng Lưỡng Nghi Linh Chi dung hợp hai khí.",
+   "ngu_canh": "dp.van_kiep_tien_tai_am_duong_chuyen_linh → mo_ta"
+  },
+  {
+   "k": "c0377",
+   "vi": "Tẩy Huyết Đan phương",
+   "ngu_canh": "dp.van_kiep_tien_tai_tay_huyet_dan → ten"
+  },
+  {
+   "k": "c0378",
+   "vi": "Lưỡng Nghi Linh Chi ôn dưỡng, Huyết Linh Chi rửa tạp huyết, Tam Giai Yêu Đan dẫn huyết mạch ổn định.",
+   "ngu_canh": "dp.van_kiep_tien_tai_tay_huyet_dan → mo_ta"
+  },
+  {
+   "k": "c0379",
+   "vi": "Lưỡng Nghi Tục Căn Đan phương",
+   "ngu_canh": "dp.van_kiep_tien_tai_luong_nghi_tuc_can → ten"
+  },
+  {
+   "k": "c0380",
+   "vi": "Lưỡng Nghi Linh Chi làm chủ, Huyết Linh Chi phục bản nguyên, Băng Phách Liên và Xích Tinh Quả điều hòa hai cực.",
+   "ngu_canh": "dp.van_kiep_tien_tai_luong_nghi_tuc_can → mo_ta"
+  },
+  {
+   "k": "c0381",
+   "vi": "Bách Linh Đồng Tâm Bội · Bí phương",
+   "ngu_canh": "dp.van_kiep_tien_tai_bach_linh_dong_tam_boi → ten"
+  },
+  {
+   "k": "c0382",
+   "vi": "Truyền thừa Dưỡng Linh: lấy thanh ngọc làm tâm, thú hoàn kết mạch; kết luyện trong tĩnh thất.",
+   "ngu_canh": "dp.van_kiep_tien_tai_bach_linh_dong_tam_boi → mo_ta"
+  },
+  {
+   "k": "c0383",
+   "vi": "Cửu Vĩ Huyễn Nguyệt Kính · Bí phương",
+   "ngu_canh": "dp.van_kiep_tien_tai_cuu_vi_huyen_nguyet_kinh → ten"
+  },
+  {
+   "k": "c0384",
+   "vi": "Truyền thừa Thiên Hồ: hồ vĩ dẫn huyễn, ngọc lạnh giữ quang; lòng dao động sẽ làm mặt kính vỡ.",
+   "ngu_canh": "dp.van_kiep_tien_tai_cuu_vi_huyen_nguyet_kinh → mo_ta"
+  },
+  {
+   "k": "c0385",
+   "vi": "Huyền Vũ Hộ Mệnh Giáp · Bí phương",
+   "ngu_canh": "dp.van_kiep_tien_tai_huyen_vu_ho_menh_giap → ten"
+  },
+  {
+   "k": "c0386",
+   "vi": "Truyền thừa Huyền Quy: giáp văn khắc từng vòng trấn thủy; không cầu nhanh, chỉ cầu vững.",
+   "ngu_canh": "dp.van_kiep_tien_tai_huyen_vu_ho_menh_giap → mo_ta"
+  },
+  {
+   "k": "c0387",
+   "vi": "Long Uyên Triều Châu · Bí phương",
+   "ngu_canh": "dp.van_kiep_tien_tai_long_uyen_trieu_chau → ten"
+  },
+  {
+   "k": "c0388",
+   "vi": "Truyền thừa Long Đàm: giao lân dệt sóng, giao giác dẫn triều; viên châu ứng tiếng thủy tức.",
+   "ngu_canh": "dp.van_kiep_tien_tai_long_uyen_trieu_chau → mo_ta"
+  },
+  {
+   "k": "c0389",
+   "vi": "Loan Vũ Niết Hỏa Phiến · Bí phương",
+   "ngu_canh": "dp.van_kiep_tien_tai_loan_vu_niet_hoa_phien → ten"
+  },
+  {
+   "k": "c0390",
+   "vi": "Truyền thừa Hỏa Loan: loan vũ nung thành phiến, lân hỏa giữ lửa; cần tu sĩ đủ căn cơ.",
+   "ngu_canh": "dp.van_kiep_tien_tai_loan_vu_niet_hoa_phien → mo_ta"
+  },
+  {
+   "k": "c0391",
+   "vi": "Song Sinh Trường Mệnh Đăng · Bí phương",
+   "ngu_canh": "dp.van_kiep_tien_tai_song_sinh_truong_menh_dang → ten"
+  },
+  {
+   "k": "c0392",
+   "vi": "Truyền thừa Đồng Tâm: hai ngọn đèn cần giữ riêng tim lửa; chỉ sáng cùng khi đạo tâm tương ứng.",
+   "ngu_canh": "dp.van_kiep_tien_tai_song_sinh_truong_menh_dang → mo_ta"
+  }
+ ]
+}

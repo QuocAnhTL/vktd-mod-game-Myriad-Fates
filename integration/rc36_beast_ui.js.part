@@ -1,0 +1,57 @@
+    // RC36: Compact controls in the existing native familiar portal.
+    // Does NOT replace React tabs or launch narrative screens.
+    beastLauncher.textContent='🐾 Tương tác Ngự thú';
+    beastLauncher.title='Các nút trực tiếp trong Ngự Linh: vuốt ve, dạo chơi, tĩnh tọa';
+    const vkt36BeastBox=document.createElement('section');
+    vkt36BeastBox.id='vkt36-beast-compact';vkt36BeastBox.hidden=true;
+    vkt36BeastBox.style.cssText='pointer-events:auto;width:min(300px,calc(100vw - 18px));max-height:min(53vh,360px);overflow:auto;overscroll-behavior:contain;background:#f4ead5;border:1px solid #ab9077;border-radius:6px;padding:9px;box-shadow:0 6px 17px #241c1555;box-sizing:border-box';
+    const vkt36BeastTitle=document.createElement('strong');vkt36BeastTitle.textContent='Ngự thú · Tương tác nhanh';
+    const vkt36BeastSelect=document.createElement('select');vkt36BeastSelect.setAttribute('aria-label','Ngự thú đang sở hữu');
+    vkt36BeastSelect.style.cssText='display:block;margin:7px 0;width:100%;padding:6px;max-width:100%';
+    const vkt36BeastStatus=document.createElement('p');vkt36BeastStatus.setAttribute('role','status');vkt36BeastStatus.style.cssText='margin:5px 0;font-size:12px;white-space:pre-wrap';
+    const vkt36BeastButtons=document.createElement('div');vkt36BeastButtons.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px';
+    for(const [kind,label] of [['vuot_ve','Vuốt ve'],['dao_choi','Dạo chơi'],['tinh_toa','Tĩnh tọa'],['quan_sat','Quan sát']]){
+      const b=document.createElement('button');b.type='button';b.dataset.vkt36Beast=kind;
+      b.textContent=label;b.style.cssText='padding:7px 4px;min-height:36px;cursor:pointer;border:1px solid #9e8570;border-radius:4px;background:#e9dcc3;color:#542b24;white-space:normal';
+      vkt36BeastButtons.append(b);
+    }
+    const vkt36BeastNote=document.createElement('small');vkt36BeastNote.textContent='Mỗi cá thể 1 lượt/tháng. Ghi ký ức và tăng Tín Nhiệm trong mod, không giả lập Tri Giác gốc, không cộng tu vi/vật phẩm.';
+    vkt36BeastBox.append(vkt36BeastTitle,vkt36BeastSelect,vkt36BeastStatus,vkt36BeastButtons,vkt36BeastNote);
+    portal.append(vkt36BeastBox);
+    let vkt36BeastOpen=false,vkt36BeastBusy=false;
+    const vkt36BeastPets=()=>((getState()?.run?.nhanVat?.familiars)||[])
+      .filter(f=>f?.kind==='thu' && typeof f.id==='string' && f.id).slice(0,100);
+    function vkt36BeastRefresh(){
+      if(!vkt36BeastOpen)return;
+      const pets=vkt36BeastPets(),old=vkt36BeastSelect.value;
+      const fingerprint=pets.map(p=>p.id+'|'+String(p.name||p.template)).join(';');
+      if(vkt36BeastSelect.dataset.fingerprint!==fingerprint){
+        vkt36BeastSelect.dataset.fingerprint=fingerprint;vkt36BeastSelect.replaceChildren();
+        for(const pet of pets){const o=document.createElement('option');o.value=pet.id;o.textContent=String(pet.name||pet.template).slice(0,70);vkt36BeastSelect.append(o);}
+        if(pets.some(p=>p.id===old))vkt36BeastSelect.value=old;
+      }
+      const pet=pets.find(p=>p.id===vkt36BeastSelect.value),run=getState()?.run;
+      const record=pet&&run?.modData?.[MOD_ID]?.beastCompanionRc36?.[pet.id];
+      const scope=petCompanionScope(run);
+      const month=petCompanionMonth(tt.core?.['familiar/pet']||tt.core?.['familiar/index'],run);
+      const valid=record?.scope===scope?record:null;
+      const used=valid?.month===month;
+      vkt36BeastStatus.textContent=!pet?'Chưa có Ngự thú được game xác nhận.':
+        `${pet.name||pet.template} · Tín Nhiệm ${Math.max(0,Math.min(100,Number(valid?.trust)||0))}/100`+
+        (month===null?' · Chưa có API tháng game':used?' · Đã tương tác trong tháng':' · Còn lượt tương tác');
+      for(const button of vkt36BeastButtons.children)button.disabled=vkt36BeastBusy||!pet||used||month===null||!!run?.tran;
+    }
+    vkt36BeastSelect.addEventListener('change',vkt36BeastRefresh);
+    vkt36BeastButtons.addEventListener('click',async(event)=>{
+      const button=event.target.closest('button[data-vkt36-beast]');if(!button||vkt36BeastBusy)return;
+      const run=getState()?.run,pet=vkt36BeastPets().find(p=>p.id===vkt36BeastSelect.value);
+      if(!pet||!run || run.tran)return;
+      const args={id:pet.id,template:pet.template,kind:button.dataset.vkt36Beast,
+        expectedSeed:run.seed,expectedKiep:run.kiep};
+      vkt36BeastBusy=true;vkt36BeastRefresh();
+      try {const ok=await tt.game.modAction(MOD_ID,'ngu_thu_tuong_tac_rc36',args);
+        if(!vktActionAccepted(ok))mod.ui?.toast?.('Game từ chối tương tác Ngự thú.');
+        else mod.ui?.toast?.('Đã ghi tương tác Ngự thú vào Tín Nhiệm.');
+      }catch(error){mod.ui?.toast?.('Chưa tương tác được: '+String(error?.message||error).slice(0,120));}
+      finally{vkt36BeastBusy=false;vkt36BeastRefresh();}
+    });

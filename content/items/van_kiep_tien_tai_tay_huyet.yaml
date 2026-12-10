@@ -1,0 +1,28 @@
+# VKT Beta.2 RC23: packaged, native-loader YAML; do NOT also mod.addContent() these IDs.
+- id: item.van_kiep_tien_tai_tay_huyet_dan
+  ten: Tẩy Huyết Đan
+  loai: dan_duoc
+  pham_cap: 5
+  canh_gioi: 3
+  he:
+  - moc
+  - thuy
+  tag:
+  - vkt_tay_huyet_dan
+  gia: 10000
+  mo_ta: Tịnh hóa tạp huyết, tăng 1 bậc tư chất (tối đa 5) của Linh thú, Ngự thú hoặc Cổ/Trùng đang sở hữu. Dùng
+    trong Tiên Tài → Tẩy Huyết, không uống trực tiếp. Mỗi cá thể tối đa 2 lần, không quá 1 lần trong cùng một đại
+    cảnh giới.
+- id: item.van_kiep_tien_tai_dp_tay_huyet
+  ten: Tẩy Huyết Đan phương
+  loai: don_phuong
+  pham_cap: 5
+  canh_gioi: 3
+  he:
+  - moc
+  - thuy
+  tag:
+  - vkt_tay_huyet_phuong
+  gia: 5000
+  day: dp.van_kiep_tien_tai_tay_huyet_dan
+  mo_ta: Luyện Tẩy Huyết Đan từ Lưỡng Nghi Linh Chi, Huyết Linh Chi và Tam Giai Yêu Đan.

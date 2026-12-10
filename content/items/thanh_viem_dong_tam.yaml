@@ -1,0 +1,23 @@
+# VKT Beta.2 RC23: packaged, native-loader YAML; do NOT also mod.addContent() these IDs.
+- id: item.van_kiep_tien_tai_thanh_viem_dong_tam
+  ten: Thanh Viêm Đồng Tâm Thần Kinh
+  loai: cong_phap
+  pham_cap: 7
+  canh_gioi: 5
+  he:
+  - hoa
+  - moc
+  tag:
+  - vkt_tam_phap_hoa_moc
+  linh_luc: 7.5
+  hinh:
+  - AAB
+  - ABB
+  - AB.
+  bi_dong:
+    toc_do: 0.9
+    khi_huyet: 0.2
+  gia: 250000
+  mo_ta: Tâm pháp Thần phẩm hệ Hỏa–Mộc, có thể tìm được khi đánh bại tu sĩ cảnh giới phù hợp. Lấy Mộc sinh Hỏa,
+    lấy hai mạch đồng điều làm căn cơ. Khi đặt trên kinh mạch và có Đạo Lữ đang Đồng Hành, người tu được tăng hiệu
+    quả chỉ số, sát thương và tỉ lệ đột phá.

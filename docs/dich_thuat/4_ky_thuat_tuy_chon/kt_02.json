@@ -1,0 +1,359 @@
+{
+ "lo": "kt_02",
+ "huong_dan": "Dịch từng \"vi\" sang ngôn ngữ đích. Trả về JSON phẳng {\"k\": \"bản dịch\"} đủ mọi k, giữ nguyên {bien}, thẻ <...>, \\n, các ký hiệu như · → ★ và khoảng trắng đầu/cuối. Xem HUONG_DAN_CHO_AI.md.",
+ "thuat_ngu": [
+  {
+   "vi": "Tiên Duyên",
+   "en": "Immortal Affinity",
+   "zh": "仙缘"
+  },
+  {
+   "vi": "Trung tâm Tiên Duyên",
+   "en": "Immortal Affinity Hub",
+   "zh": "仙缘中枢"
+  },
+  {
+   "vi": "Phi Thăng",
+   "en": "Ascension",
+   "zh": "飞升"
+  },
+  {
+   "vi": "Tiên Lộ",
+   "en": "Immortal Path",
+   "zh": "仙路"
+  },
+  {
+   "vi": "Đạo lữ",
+   "en": "Dao companion",
+   "zh": "道侣"
+  },
+  {
+   "vi": "Ngự thú",
+   "en": "beast taming",
+   "zh": "御兽"
+  },
+  {
+   "vi": "Tà tu",
+   "en": "evil cultivator",
+   "zh": "邪修"
+  },
+  {
+   "vi": "Hảo cảm",
+   "en": "Favor",
+   "zh": "好感"
+  },
+  {
+   "vi": "Tu vi",
+   "en": "cultivation",
+   "zh": "修为"
+  },
+  {
+   "vi": "Cảnh giới",
+   "en": "realm",
+   "zh": "境界"
+  },
+  {
+   "vi": "Đột phá",
+   "en": "breakthrough",
+   "zh": "突破"
+  },
+  {
+   "vi": "Thọ nguyên",
+   "en": "lifespan",
+   "zh": "寿元"
+  },
+  {
+   "vi": "Đan phương / Bí phương",
+   "en": "pill recipe / recipe",
+   "zh": "丹方"
+  },
+  {
+   "vi": "kiếp (một lượt chơi/đời)",
+   "en": "life",
+   "zh": "世"
+  },
+  {
+   "vi": "NPC",
+   "en": "NPC",
+   "zh": "NPC"
+  },
+  {
+   "vi": "save",
+   "en": "save",
+   "zh": "存档"
+  },
+  {
+   "vi": "mod",
+   "en": "mod",
+   "zh": "模组"
+  },
+  {
+   "vi": "Chưa có",
+   "en": "None yet",
+   "zh": "尚无"
+  },
+  {
+   "vi": "Không có",
+   "en": "None",
+   "zh": "无"
+  },
+  {
+   "vi": "Kết giao",
+   "en": "Befriend",
+   "zh": "结交"
+  },
+  {
+   "vi": "Bí phương",
+   "en": "Recipe",
+   "zh": "丹方"
+  },
+  {
+   "vi": "Xác nhận",
+   "en": "Confirm",
+   "zh": "确认"
+  },
+  {
+   "vi": "Nhập môn",
+   "en": "Initiate",
+   "zh": "入门"
+  },
+  {
+   "vi": "Huyết Linh Chi",
+   "en": "Blood Lingzhi",
+   "zh": "血灵芝"
+  },
+  {
+   "vi": "Tam Giai Yêu Đan",
+   "en": "Third-Rank Beast Core",
+   "zh": "三阶妖丹"
+  },
+  {
+   "vi": "Nhân sự",
+   "en": "Personnel",
+   "zh": "人事"
+  },
+  {
+   "vi": "Vật phẩm",
+   "en": "Items",
+   "zh": "物品"
+  },
+  {
+   "vi": "Thể chất",
+   "en": "Physique",
+   "zh": "体质"
+  },
+  {
+   "vi": "Bản game",
+   "en": "Game build",
+   "zh": "游戏版本"
+  },
+  {
+   "vi": "Nguyên liệu",
+   "en": "Material",
+   "zh": "材料"
+  },
+  {
+   "vi": "Quan hệ",
+   "en": "Relation",
+   "zh": "关系"
+  },
+  {
+   "vi": "Giao dịch",
+   "en": "Trade",
+   "zh": "交易"
+  },
+  {
+   "vi": "Phiên bản",
+   "en": "Version",
+   "zh": "版本"
+  },
+  {
+   "vi": "Túi đồ",
+   "en": "Pouch",
+   "zh": "储物袋"
+  },
+  {
+   "vi": "Tối đa",
+   "en": "Max",
+   "zh": "最多"
+  },
+  {
+   "vi": "Cảnh báo",
+   "en": "Warning",
+   "zh": "警示"
+  },
+  {
+   "vi": "Hoạt động",
+   "en": "Active",
+   "zh": "生效"
+  }
+ ],
+ "muc": [
+  {
+   "k": "u4610",
+   "vi": "Phiên game không có API tháng, hoạt động đồng hành tạm khóa."
+  },
+  {
+   "k": "u4611",
+   "vi": "Ghim qua API game, không thay hảo cảm."
+  },
+  {
+   "k": "u4612",
+   "vi": "Có API nguồn tỷ lệ"
+  },
+  {
+   "k": "u4613",
+   "vi": "Thiếu API nguồn tỷ lệ"
+  },
+  {
+   "k": "u4614",
+   "vi": "Thiếu event API"
+  },
+  {
+   "k": "u4615",
+   "vi": "Game {v1} · API {v2} · {itemCount} vật phẩm · {v3} · ",
+   "bien": {
+    "v1": "tt.gameVersion || '?'",
+    "v2": "tt.apiVersion ?? '?'",
+    "itemCount": "itemCount",
+    "v3": "typeof tt.on === 'function' ? 'Sự kiện OK' : 'Thiếu event API'"
+   }
+  },
+  {
+   "k": "u4616",
+   "vi": "Cần Âm Dương Bổ Nguyên Quyết từ Nhập môn. Dùng 1 Lưỡng Nghi Tục Căn Đan, mất 15% tu vi để bù 1 tầng di chứng? Chỉ thực hiện khi nguồn phạt có trong API game."
+  },
+  {
+   "k": "u4617",
+   "vi": "[VKT 1.9.28] Chẩn đoán 4 vật phẩm từng bị validator bỏ:"
+  },
+  {
+   "k": "u4618",
+   "vi": "[VKT 1.9.48] Ảnh {v1}: {v2}",
+   "bien": {
+    "v1": "ok ? 'OK' : 'LỖI'",
+    "v2": "artSource(filename)"
+   }
+  },
+  {
+   "k": "u4619",
+   "vi": "[RC22] Thiếu nội dung Tiên Duyên trong registry:"
+  },
+  {
+   "k": "u4620",
+   "vi": "CẢNH BÁO: Báo cáo chỉ kiểm tra registry, không chứng minh giao dịch, save/load hay API thành công."
+  },
+  {
+   "k": "u4621",
+   "vi": "RC25 — BỔ SUNG KIỂM TRA BÍ PHƯƠNG / NGUYÊN LIỆU / THỂ CHẤT"
+  },
+  {
+   "k": "u4622",
+   "vi": "Không phát hiện thiếu registry; vẫn phải thử API/validator game thật."
+  },
+  {
+   "k": "u4623",
+   "vi": "RC25 · Kiểm tra vật phẩm, bí phương & thể chất"
+  },
+  {
+   "k": "u4624",
+   "vi": "[RC25] Chẩn đoán registry chỉ đọc:"
+  },
+  {
+   "k": "u4625",
+   "vi": "[VKT RC14] Mở Nhân Mạch:"
+  },
+  {
+   "k": "u4626",
+   "vi": "Thức tỉnh thật: đổi sang thể chất Tiên Duyên có chỉ số cao hơn sau khi NPC con đủ 18 tuổi, có biên nhận sinh đúng kiếp. Chi phí cố định: 2 Huyết Linh Chi + 1 Tam Giai Yêu Đan. Mỗi NPC một lần; không thể hoàn tác bằng cách gỡ mod. Phản Tổ Ngự thú chưa có API an toàn."
+  },
+  {
+   "k": "u4627",
+   "vi": "Đủ điều kiện. Nghi thức chắc chắn thành công khi xác nhận và có API hợp lệ."
+  },
+  {
+   "k": "u4628",
+   "vi": "Game chưa có API giao dịch hoặc xác nhận, chưa tiêu nguyên liệu."
+  },
+  {
+   "k": "u4629",
+   "vi": "[VKT alpha.11] Không mở được Nhân Mạch:"
+  },
+  {
+   "k": "u4630",
+   "vi": "Thiếu API Kết giao của game. Hãy dùng thẻ NPC gốc."
+  },
+  {
+   "k": "u4631",
+   "vi": "[VKT 1.9.28] Lỗi dựng mục {label}:",
+   "bien": {
+    "label": "label"
+   }
+  },
+  {
+   "k": "u4632",
+   "vi": "Phiên bản game thiếu API quan hệ sư môn."
+  },
+  {
+   "k": "u4633",
+   "vi": "Đây là giao việc qua API reserveNpc có THỜI HẠN, không phải Khốn Tiên. Tà tu cưỡng ép nên KHÔNG cần hảo cảm; cần NPC thật trưởng thành, không phải kẻ thù/đạo lữ/thân nhân; cảnh giới của bạn càng cao hơn đối phương càng dễ ép; phí {CONTRACT_PRICE} LT, thù lao {CONTRACT_WAGE} LT/năm, tối đa {CONTRACT_YEARS} năm. Ép bất thành thì không mất phí và chỉ được thử lại sau 2 năm. Giữ cửa tăng trung thành; dò tin tăng Ma ấn/truy xét; che dấu giảm truy xét; chuộc nghiệp tốn thêm 40 LT/năm để giảm nhẹ nghiệp. Có biến cố và thưởng công.",
+   "bien": {
+    "CONTRACT_PRICE": "CONTRACT_PRICE",
+    "CONTRACT_WAGE": "CONTRACT_WAGE",
+    "CONTRACT_YEARS": "CONTRACT_YEARS"
+   }
+  },
+  {
+   "k": "u4634",
+   "vi": "Phiên bản game chưa hỗ trợ API tạo và giao việc cho NPC."
+  },
+  {
+   "k": "u4635",
+   "vi": "Game chưa hỗ trợ API tạo và giao việc NPC."
+  },
+  {
+   "k": "u4636",
+   "vi": "Nhân sự quản lý · API 0.3.0"
+  },
+  {
+   "k": "u4637",
+   "vi": "RC38 ngoại giao không khả dụng:"
+  },
+  {
+   "k": "u4638",
+   "vi": "Bản 0.14.0 BETA nạp: ủy nhiệm công vụ 3 năm cho nhân sự tiêu biểu; giữ bảng quản trị Tông/Nhà game gốc và schema 2."
+  },
+  {
+   "k": "u4639",
+   "vi": "API túi đồ không tương thích; vui lòng cập nhật game."
+  },
+  {
+   "k": "u4640",
+   "vi": "Đã mở cảnh giới thật: Luyện Hư → Hợp Thể → Đại Thừa thông qua API mod.addRealm. Đột phá, tu vi, thọ nguyên thuộc game gốc; Ngộ đạo ở đây chỉ là tiến độ phụ riêng, không thay thế việc đột phá chính thức. Chưa thêm bản đồ và địch cảnh giới 6–8."
+  },
+  {
+   "k": "u4641",
+   "vi": "[Phi Thăng] API addRealm chưa có. Chỉ mở tiến độ phụ Tiên Lộ."
+  },
+  {
+   "k": "u4642",
+   "vi": "[RC45] Kiểm tra cập nhật lỗi: "
+  },
+  {
+   "k": "u4643",
+   "vi": "[RC41] Dọn bảng:"
+  },
+  {
+   "k": "u4644",
+   "vi": "Trung tâm Tiên Duyên · Giao diện RC44"
+  },
+  {
+   "k": "u4645",
+   "vi": "RC44 · Trung tâm Tiên Duyên"
+  },
+  {
+   "k": "u4646",
+   "vi": "[Tiên Duyên] RC41: trung tâm, bảng nhúng và thiết lập giao diện riêng."
+  }
+ ]
+}

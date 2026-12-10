@@ -1,0 +1,1560 @@
+{
+ "lo": "ui_10",
+ "huong_dan": "Dịch từng \"vi\" sang ngôn ngữ đích. Trả về JSON phẳng {\"k\": \"bản dịch\"} đủ mọi k, giữ nguyên {bien}, thẻ <...>, \\n, các ký hiệu như · → ★ và khoảng trắng đầu/cuối. Xem HUONG_DAN_CHO_AI.md.",
+ "thuat_ngu": [
+  {
+   "vi": "Vạn Kiếp · Tiên Duyên",
+   "en": "Myriad Fates · Immortal Affinity",
+   "zh": "万劫·仙缘"
+  },
+  {
+   "vi": "Tiên Duyên",
+   "en": "Immortal Affinity",
+   "zh": "仙缘"
+  },
+  {
+   "vi": "Đạo lữ",
+   "en": "Dao companion",
+   "zh": "道侣"
+  },
+  {
+   "vi": "Song tu",
+   "en": "Dual Cultivation",
+   "zh": "双修"
+  },
+  {
+   "vi": "Linh thú",
+   "en": "spirit beast",
+   "zh": "灵兽"
+  },
+  {
+   "vi": "Hóa Hình",
+   "en": "Transformation (beast takes human form)",
+   "zh": "化形"
+  },
+  {
+   "vi": "Ngự Linh",
+   "en": "Familiars",
+   "zh": "御灵"
+  },
+  {
+   "vi": "Họa Quyển",
+   "en": "Painted Scroll",
+   "zh": "画卷"
+  },
+  {
+   "vi": "Gia thất",
+   "en": "Household",
+   "zh": "家室"
+  },
+  {
+   "vi": "Hảo cảm",
+   "en": "Favor",
+   "zh": "好感"
+  },
+  {
+   "vi": "Đột phá",
+   "en": "breakthrough",
+   "zh": "突破"
+  },
+  {
+   "vi": "Linh thạch",
+   "en": "spirit stones",
+   "zh": "灵石"
+  },
+  {
+   "vi": "Đan phương / Bí phương",
+   "en": "pill recipe / recipe",
+   "zh": "丹方"
+  },
+  {
+   "vi": "Truyền thừa",
+   "en": "inheritance",
+   "zh": "传承"
+  },
+  {
+   "vi": "Đồng Sinh Đan",
+   "en": "Shared Life Pill",
+   "zh": "同生丹"
+  },
+  {
+   "vi": "kiếp (một lượt chơi/đời)",
+   "en": "life",
+   "zh": "世"
+  },
+  {
+   "vi": "NPC",
+   "en": "NPC",
+   "zh": "NPC"
+  },
+  {
+   "vi": "save",
+   "en": "save",
+   "zh": "存档"
+  },
+  {
+   "vi": "mod",
+   "en": "mod",
+   "zh": "模组"
+  },
+  {
+   "vi": "Chưa có",
+   "en": "None yet",
+   "zh": "尚无"
+  },
+  {
+   "vi": "Không có",
+   "en": "None",
+   "zh": "无"
+  },
+  {
+   "vi": "Nhật ký",
+   "en": "Journal",
+   "zh": "日志"
+  },
+  {
+   "vi": "Thế giới sống",
+   "en": "Living World",
+   "zh": "活世界"
+  },
+  {
+   "vi": "Gia đình",
+   "en": "Family",
+   "zh": "家人"
+  },
+  {
+   "vi": "Kết giao",
+   "en": "Befriend",
+   "zh": "结交"
+  },
+  {
+   "vi": "Bí phương",
+   "en": "Recipe",
+   "zh": "丹方"
+  },
+  {
+   "vi": "Tỏ lòng",
+   "en": "Confess",
+   "zh": "表明心意"
+  },
+  {
+   "vi": "Xác nhận",
+   "en": "Confirm",
+   "zh": "确认"
+  },
+  {
+   "vi": "Nhật ký mod",
+   "en": "Mod log",
+   "zh": "模组日志"
+  },
+  {
+   "vi": "Thân thiết",
+   "en": "Closeness",
+   "zh": "亲密"
+  },
+  {
+   "vi": "Cùng Kỳ",
+   "en": "Qiongqi",
+   "zh": "穷奇"
+  },
+  {
+   "vi": "Vật phẩm",
+   "en": "Items",
+   "zh": "物品"
+  },
+  {
+   "vi": "Dữ liệu",
+   "en": "Data",
+   "zh": "数据"
+  },
+  {
+   "vi": "Thể chất",
+   "en": "Physique",
+   "zh": "体质"
+  },
+  {
+   "vi": "Luyện chế",
+   "en": "Crafting",
+   "zh": "炼制"
+  },
+  {
+   "vi": "Gợi ý",
+   "en": "Hint",
+   "zh": "提示"
+  },
+  {
+   "vi": "Trạng thái",
+   "en": "State",
+   "zh": "状态"
+  },
+  {
+   "vi": "Giới tính",
+   "en": "Gender",
+   "zh": "性别"
+  },
+  {
+   "vi": "Khôi phục",
+   "en": "Restore",
+   "zh": "恢复"
+  },
+  {
+   "vi": "Công pháp",
+   "en": "Techniques",
+   "zh": "功法"
+  },
+  {
+   "vi": "Cấu hình",
+   "en": "Settings",
+   "zh": "设置"
+  },
+  {
+   "vi": "Nguyên liệu",
+   "en": "Material",
+   "zh": "材料"
+  },
+  {
+   "vi": "Pháp bảo",
+   "en": "Treasure",
+   "zh": "法宝"
+  },
+  {
+   "vi": "Quan hệ",
+   "en": "Relation",
+   "zh": "关系"
+  },
+  {
+   "vi": "Tương tác",
+   "en": "Interact",
+   "zh": "互动"
+  },
+  {
+   "vi": "Đã chọn",
+   "en": "Selected",
+   "zh": "已选"
+  },
+  {
+   "vi": "Danh phận",
+   "en": "Bond",
+   "zh": "名分"
+  },
+  {
+   "vi": "Giao dịch",
+   "en": "Trade",
+   "zh": "交易"
+  },
+  {
+   "vi": "Hiệu ứng",
+   "en": "Effect",
+   "zh": "效果"
+  },
+  {
+   "vi": "Tài nguyên",
+   "en": "Resources",
+   "zh": "资源"
+  },
+  {
+   "vi": "Mặc định",
+   "en": "Default",
+   "zh": "默认"
+  },
+  {
+   "vi": "Số lượng",
+   "en": "Quantity",
+   "zh": "数量"
+  },
+  {
+   "vi": "Trong túi",
+   "en": "In pouch",
+   "zh": "袋中"
+  },
+  {
+   "vi": "Túi đồ",
+   "en": "Pouch",
+   "zh": "储物袋"
+  },
+  {
+   "vi": "Tối đa",
+   "en": "Max",
+   "zh": "最多"
+  },
+  {
+   "vi": "Cố nhân",
+   "en": "An Old Acquaintance",
+   "zh": "故人"
+  },
+  {
+   "vi": "Bắt đầu",
+   "en": "Start",
+   "zh": "开始"
+  },
+  {
+   "vi": "Chưa nhận",
+   "en": "None yet",
+   "zh": "尚未领受"
+  },
+  {
+   "vi": "Có người",
+   "en": "Someone",
+   "zh": "有人"
+  },
+  {
+   "vi": "Cảnh báo",
+   "en": "Warning",
+   "zh": "警示"
+  },
+  {
+   "vi": "Hoạt động",
+   "en": "Active",
+   "zh": "生效"
+  },
+  {
+   "vi": "Huyết mạch",
+   "en": "Bloodline",
+   "zh": "血脉"
+  },
+  {
+   "vi": "Đang tắt",
+   "en": "Disabled",
+   "zh": "已停用"
+  },
+  {
+   "vi": "Từ chối",
+   "en": "Refuse",
+   "zh": "拒绝"
+  },
+  {
+   "vi": "Nhận truyền thừa",
+   "en": "Accept the inheritance",
+   "zh": "接受传承"
+  },
+  {
+   "vi": "Nhân duyên",
+   "en": "Fated Bond",
+   "zh": "姻缘"
+  }
+ ],
+ "muc": [
+  {
+   "k": "u2058",
+   "vi": "Đã chọn: {selectedNpc} · {gender}{changeNote} · {v1} · Hảo cảm {v2} · {v3}",
+   "bien": {
+    "selectedNpc": "npc.ten || selectedNpc",
+    "gender": "gender",
+    "changeNote": "changeNote",
+    "v1": "bondNames[npc.danhPhan] || 'Quen biết'",
+    "v2": "Math.floor(Number(npc.haoCam) || 0)",
+    "v3": "familyPregnancyStatus(run, family, selectedNpc, null)"
+   }
+  },
+  {
+   "k": "u2059",
+   "vi": "{v1} · Hóa Hình",
+   "bien": {
+    "v1": "pet.name || npc.ten || 'Linh thú'"
+   }
+  },
+  {
+   "k": "u2060",
+   "vi": "không đọc được"
+  },
+  {
+   "k": "u2061",
+   "vi": "{length} thú · {humanCount} hóa hình",
+   "bien": {
+    "length": "transformed.length",
+    "humanCount": "humanCount"
+   }
+  },
+  {
+   "k": "u2062",
+   "vi": "Bạn có linh thú nhưng chưa có linh thú thuộc loại Linh Thú."
+  },
+  {
+   "k": "u2063",
+   "vi": "Chưa sở hữu linh thú."
+  },
+  {
+   "k": "u2064",
+   "vi": "Chờ mod Tứ Hung nhận diện"
+  },
+  {
+   "k": "u2065",
+   "vi": "Chưa nhận diện giới tính"
+  },
+  {
+   "k": "u2066",
+   "vi": "Chưa Hóa Hình"
+  },
+  {
+   "k": "u2067",
+   "vi": " · ♡ Đạo Lữ"
+  },
+  {
+   "k": "u2068",
+   "vi": " · Hóa Hình"
+  },
+  {
+   "k": "u2069",
+   "vi": "Không tải được ảnh khu cư trú; chức năng bố trí vẫn hoạt động."
+  },
+  {
+   "k": "u2070",
+   "vi": "Xem trước {zoneName}",
+   "bien": {
+    "zoneName": "zoneName"
+   }
+  },
+  {
+   "k": "u2071",
+   "vi": "{zoneName} · Xem trước. Bấm Bố trí nơi nghỉ để lưu.",
+   "bien": {
+    "zoneName": "zoneName"
+   }
+  },
+  {
+   "k": "u2072",
+   "vi": "Đã khắc khế ước cho {name} · chờ kiếp mới.",
+   "bien": {
+    "name": "selected.name"
+   }
+  },
+  {
+   "k": "u2073",
+   "vi": "Chưa chọn một Linh thú Đạo Lữ."
+  },
+  {
+   "k": "u2074",
+   "vi": "Chọn một linh thú để xem tính cách và ký ức."
+  },
+  {
+   "k": "u2075",
+   "vi": "Chưa chọn Linh thú."
+  },
+  {
+   "k": "u2076",
+   "vi": "Đang hiện dạng người"
+  },
+  {
+   "k": "u2077",
+   "vi": "Đang hiện dạng thú"
+  },
+  {
+   "k": "u2078",
+   "vi": "Hóa Hình · Tâm Khế xuyên kiếp (mod)"
+  },
+  {
+   "k": "u2079",
+   "vi": "Hóa Hình Đan (tương thích mod)"
+  },
+  {
+   "k": "u2080",
+   "vi": "Hóa Hình · Sơn Hải Dị Cảnh"
+  },
+  {
+   "k": "u2081",
+   "vi": "Hóa Hình gốc"
+  },
+  {
+   "k": "u2082",
+   "vi": "cần Tam giai"
+  },
+  {
+   "k": "u2083",
+   "vi": "Chưa Hóa Hình · {v1} · Thân thiết {v2}/100",
+   "bien": {
+    "v1": "Number(familiar.realm) >= 3 ? 'Tam giai+' : 'cần Tam giai'",
+    "v2": "Math.floor(Number(familiar.bond) || 0)"
+   }
+  },
+  {
+   "k": "u2084",
+   "vi": "Có nhiều liên kết NPC (xem chẩn đoán)"
+  },
+  {
+   "k": "u2085",
+   "vi": " · Đang phai khỏi danh sách, cần gặp lại"
+  },
+  {
+   "k": "u2086",
+   "vi": " · Đang Đồng Hành"
+  },
+  {
+   "k": "u2087",
+   "vi": "Nhân Mạch: {linkedNpcId}{v1}{v2}",
+   "bien": {
+    "linkedNpcId": "linkedNpc.ten || linkedNpcId",
+    "v1": "linkedNpc.chuaGap===true?' · Đang phai khỏi danh sách, cần gặp lại': ''",
+    "v2": "following ? ' · Đang Đồng Hành' : ''"
+   }
+  },
+  {
+   "k": "u2088",
+   "vi": "Chưa có hồ sơ NPC"
+  },
+  {
+   "k": "u2089",
+   "vi": "Chưa liên kết Đạo Lữ nên chưa có trạng thái mang thai."
+  },
+  {
+   "k": "u2090",
+   "vi": "♡ Ước Tâm Khế · đã liên kết Nhân Mạch, chờ game xác nhận Đạo Lữ"
+  },
+  {
+   "k": "u2091",
+   "vi": "♡ Ước Tâm Khế · chờ liên kết Nhân Mạch (18+)"
+  },
+  {
+   "k": "u2092",
+   "vi": "♡ Đạo Lữ đã đồng bộ"
+  },
+  {
+   "k": "u2093",
+   "vi": "♡ Đạo Lữ · Bình Yên 1.3.1 (quan hệ riêng)"
+  },
+  {
+   "k": "u2094",
+   "vi": "⚠️ Đạo Lữ cũ chưa đồng bộ · dùng Khôi phục liên kết"
+  },
+  {
+   "k": "u2095",
+   "vi": "Chưa kết duyên"
+  },
+  {
+   "k": "u2096",
+   "vi": "Tháng này đã đồng hành · Tâm đắc {v1}/99. Chờ tháng mới.",
+   "bien": {
+    "v1": "Math.max(0,Number(record.insight)||0)"
+   }
+  },
+  {
+   "k": "u2097",
+   "vi": "Sẵn sàng đồng hành · Tâm đắc {v1}/99.",
+   "bien": {
+    "v1": "Math.max(0,Number(record?.insight)||0)"
+   }
+  },
+  {
+   "k": "u2098",
+   "vi": "Không đọc được tháng game, tạm khóa thao tác an cư."
+  },
+  {
+   "k": "u2099",
+   "vi": "Đã chăm sóc tháng này"
+  },
+  {
+   "k": "u2100",
+   "vi": "Có thể chăm sóc"
+  },
+  {
+   "k": "u2101",
+   "vi": "Đang ở {name} · {v1} ({v2}/12) · {v3} · Gợi ý: {name_4}",
+   "bien": {
+    "name": "PET_RESIDENCE_ZONES[residence.zone].name",
+    "v1": "petResidenceLevel(residence.care)",
+    "v2": "Math.max(0,Math.min(12,Math.floor(Number(residence.care)||0)))",
+    "v3": "residence.lastCareMonth===monthResidence?'Đã chăm sóc tháng này':'Có thể chăm sóc'",
+    "name_4": "PET_RESIDENCE_ZONES[recommended].name"
+   }
+  },
+  {
+   "k": "u2102",
+   "vi": "Chưa bố trí nơi nghỉ · Gợi ý theo loài: {name}",
+   "bien": {
+    "name": "PET_RESIDENCE_ZONES[recommended].name"
+   }
+  },
+  {
+   "k": "u2103",
+   "vi": "NPC Đạo Lữ đã xác nhận"
+  },
+  {
+   "k": "u2104",
+   "vi": "NPC đã liên kết · theo luật nhân duyên game"
+  },
+  {
+   "k": "u2105",
+   "vi": "Chờ liên kết NPC từ 18 tuổi"
+  },
+  {
+   "k": "u2106",
+   "vi": "Đang mang qua: {name} · Nhất giai khi tái sinh · đã tiến giai {v1} lần · {v2}",
+   "bien": {
+    "name": "name",
+    "v1": "actualCarry.evolutions||0",
+    "v2": "linkedDaoLu?'NPC Đạo Lữ đã xác nhận':(actualCarry.npcId?'NPC đã liên kết · theo luật nhân duyên game':'Chờ liên kết NPC "
+   }
+  },
+  {
+   "k": "u2107",
+   "vi": "Đang xem: "
+  },
+  {
+   "k": "u2108",
+   "vi": "Chưa chọn Đạo Lữ mang qua. Đang xem: {name}.",
+   "bien": {
+    "name": "name"
+   }
+  },
+  {
+   "k": "u2109",
+   "vi": "Tâm tính: {name} · Thích: {favoriteName} · {description}",
+   "bien": {
+    "name": "info.trait.name",
+    "favoriteName": "info.favoriteName",
+    "description": "info.trait.description"
+   }
+  },
+  {
+   "k": "u2110",
+   "vi": "Chưa nhận diện được tính cách."
+  },
+  {
+   "k": "u2111",
+   "vi": "Năm này đã Song Tu; chờ năm sau."
+  },
+  {
+   "k": "u2112",
+   "vi": "Muốn Song Tu không cần NPC: hãy Hóa Hình và đạt 100 thân thiết (hiện {v1}/100).",
+   "bien": {
+    "v1": "Math.floor(Number(familiar.bond)||0)"
+   }
+  },
+  {
+   "k": "u2113",
+   "vi": "NPC {npcId} đã mất · có bản sao. Cần sao lưu save trước khi phục hồi.",
+   "bien": {
+    "npcId": "repair.npcId"
+   }
+  },
+  {
+   "k": "u2114",
+   "vi": "NPC {npcId} đã mất · không có bản sao. Kiếp cũ có thể cấp cứu ID cũ sau khi sao lưu.",
+   "bien": {
+    "npcId": "repair.npcId"
+   }
+  },
+  {
+   "k": "u2115",
+   "vi": "🛟 Phục hồi bản sao NPC"
+  },
+  {
+   "k": "u2116",
+   "vi": "Đối chiếu lưu duyên: {reason}",
+   "bien": {
+    "reason": "affinityEvidence.reason"
+   }
+  },
+  {
+   "k": "u2117",
+   "vi": "Phải xác nhận và sao lưu save trước."
+  },
+  {
+   "k": "u2118",
+   "vi": "NPC đã được ghim."
+  },
+  {
+   "k": "u2119",
+   "vi": "NPC liên kết đã mất hoặc chưa tạo."
+  },
+  {
+   "k": "u2120",
+   "vi": "Năm {v1} · {detail}",
+   "bien": {
+    "v1": "Math.floor(Number(entry.year) || 0)",
+    "detail": "entry.detail"
+   }
+  },
+  {
+   "k": "u2121",
+   "vi": "Nhật ký bắt đầu ghi khi có tương tác, Hóa Hình, Đạo Lữ hoặc đột phá mới."
+  },
+  {
+   "k": "u2122",
+   "vi": "Chưa vào kiếp."
+  },
+  {
+   "k": "u2123",
+   "vi": "Chưa chọn"
+  },
+  {
+   "k": "u2124",
+   "vi": "đủ"
+  },
+  {
+   "k": "u2125",
+   "vi": "chưa đủ"
+  },
+  {
+   "k": "u2126",
+   "vi": "Đạo Lữ chưa chọn"
+  },
+  {
+   "k": "u2127",
+   "vi": "ĐANG BẬT +50%"
+  },
+  {
+   "k": "u2128",
+   "vi": "chỉ khi Đạo Lữ thực sự vào trận"
+  },
+  {
+   "k": "u2129",
+   "vi": "Cần bắt đầu kiếp mới sử dụng."
+  },
+  {
+   "k": "u2130",
+   "vi": "Lượt trước đã học "
+  },
+  {
+   "k": "u2131",
+   "vi": " cuốn."
+  },
+  {
+   "k": "u2132",
+   "vi": "Có {length}{v1} bí phương chưa học trong túi. {v2}",
+   "bien": {
+    "length": "available.length",
+    "v1": "available.length>=QUICK_RECIPE_LIMIT?'+':''",
+    "v2": "last?.scope===duyen20Scope(run)?'Lượt trước đã học '+last.count+' cuốn.':''"
+   }
+  },
+  {
+   "k": "u2133",
+   "vi": "Không có bí phương chưa học trong túi."
+  },
+  {
+   "k": "u2134",
+   "vi": "Chỉ ghi chuyện ở kiếp mới Thế giới sống (contentEra >= 3)."
+  },
+  {
+   "k": "u2135",
+   "vi": "Chưa có sự kiện thực tế của cố nhân được ghi."
+  },
+  {
+   "k": "u2136",
+   "vi": "Năm {year} · {title}: {text}",
+   "bien": {
+    "year": "story.year",
+    "title": "story.title",
+    "text": "story.text"
+   }
+  },
+  {
+   "k": "u2137",
+   "vi": "Chưa có Duyên Ký sau Song Tu trong kiếp này."
+  },
+  {
+   "k": "u2138",
+   "vi": "Năm {year} · {who} · {title}",
+   "bien": {
+    "year": "entry.year",
+    "who": "entry.who",
+    "title": "entry.title"
+   }
+  },
+  {
+   "k": "u2139",
+   "vi": "Năm {year} · {who}\n{title}\n\n{text}",
+   "bien": {
+    "year": "entry.year",
+    "who": "entry.who",
+    "title": "entry.title",
+    "text": "entry.text"
+   }
+  },
+  {
+   "k": "u2140",
+   "vi": "Chưa có Duyên Ký."
+  },
+  {
+   "k": "u2141",
+   "vi": " cảnh Linh Cư"
+  },
+  {
+   "k": "u2142",
+   "vi": "Game chưa hỗ trợ mở chức năng mod con."
+  },
+  {
+   "k": "u2143",
+   "vi": "Mở tác vụ của {name}? {description}",
+   "bien": {
+    "name": "modInfo.name",
+    "description": "entry.description"
+   }
+  },
+  {
+   "k": "u2145",
+   "vi": "Kiếp/save đã thay đổi. Hãy mở lại tác vụ mod con."
+  },
+  {
+   "k": "u2146",
+   "vi": "Mod con từ chối tác vụ; chưa xác nhận thành công."
+  },
+  {
+   "k": "u2147",
+   "vi": "Đã nhận"
+  },
+  {
+   "k": "u2148",
+   "vi": "Nhận 1 vật phẩm"
+  },
+  {
+   "k": "u2149",
+   "vi": "Không đủ điều kiện nhận thưởng."
+  },
+  {
+   "k": "u2150",
+   "vi": "Nhận truyền thừa "
+  },
+  {
+   "k": "u2151",
+   "vi": "Nhận 1 "
+  },
+  {
+   "k": "u2152",
+   "vi": "? Chỉ nhận một lần mỗi tuyến trong kiếp, kể cả khi về sau đã sử dụng vật phẩm."
+  },
+  {
+   "k": "u2154",
+   "vi": "Save/kiếp/năm đã đổi; chưa nhận vật phẩm."
+  },
+  {
+   "k": "u2155",
+   "vi": "Game từ chối cấp vật phẩm, chưa có biên nhận."
+  },
+  {
+   "k": "u2156",
+   "vi": "Chưa bắt đầu kiếp mới."
+  },
+  {
+   "k": "u2157",
+   "vi": "Đã học"
+  },
+  {
+   "k": "u2158",
+   "vi": "Có bí phương chưa học"
+  },
+  {
+   "k": "u2159",
+   "vi": "Chưa có bí phương"
+  },
+  {
+   "k": "u2160",
+   "vi": "Dùng giao diện Luyện chế của game."
+  },
+  {
+   "k": "u2161",
+   "vi": "Cần học bí phương từ túi; không thể tự luyện khi chưa học."
+  },
+  {
+   "k": "u2162",
+   "vi": "{lore}\nNguyên liệu chính: {v1}\nLinh thạch mẻ: {fee}. Nghề Luyện Bảo, phẩm {grade}. {v2}",
+   "bien": {
+    "lore": "row.lore",
+    "v1": "parts.join(' · ')",
+    "fee": "row.fee",
+    "grade": "row.grade",
+    "v2": "row.learned?'Dùng giao diện Luyện chế của game.':'Cần học bí phương từ túi; không thể tự luyện khi chưa học.'"
+   }
+  },
+  {
+   "k": "u2163",
+   "vi": "Minh họa "
+  },
+  {
+   "k": "u2164",
+   "vi": "Gặp mặt"
+  },
+  {
+   "k": "u2166",
+   "vi": "Tạo NPC"
+  },
+  {
+   "k": "u2167",
+   "vi": "Sự kiện OK"
+  },
+  {
+   "k": "u2168",
+   "vi": "thiếu"
+  },
+  {
+   "k": "u2169",
+   "vi": "không thấy"
+  },
+  {
+   "k": "u2170",
+   "vi": "Đang bật · Tắt"
+  },
+  {
+   "k": "u2171",
+   "vi": "Đang tắt · Bật"
+  },
+  {
+   "k": "u2172",
+   "vi": "Tuổi {v1}",
+   "bien": {
+    "v1": "formatNumber(nv.tuoi)"
+   }
+  },
+  {
+   "k": "u2173",
+   "vi": "Cần vào kiếp."
+  },
+  {
+   "k": "u2174",
+   "vi": "Âm Dương Tục Căn"
+  },
+  {
+   "k": "u2175",
+   "vi": "Đã thực hiện nghi thức nếu đủ điều kiện."
+  },
+  {
+   "k": "u2176",
+   "vi": "Không có cuốn bí phương nào chưa học trong túi."
+  },
+  {
+   "k": "u2177",
+   "vi": "Học nhanh bí phương?"
+  },
+  {
+   "k": "u2178",
+   "vi": "Học ngay"
+  },
+  {
+   "k": "u2179",
+   "vi": "Đã học nhanh các bí phương hợp lệ trong túi."
+  },
+  {
+   "k": "u2180",
+   "vi": "Đã ghi báo cáo vào nhật ký mod."
+  },
+  {
+   "k": "u2181",
+   "vi": "Đã ghi trạng thái mod đi kèm vào nhật ký mod."
+  },
+  {
+   "k": "u2182",
+   "vi": "ĐÃ NẠP"
+  },
+  {
+   "k": "u2183",
+   "vi": "CHƯA CÓ trong content hiện tại"
+  },
+  {
+   "k": "u2184",
+   "vi": "Đã kiểm tra: {length}/4 vật phẩm có trong game. Xem Nhật ký mod.",
+   "bien": {
+    "length": "lines.filter((line) => line.includes('ĐÃ NẠP')).length"
+   }
+  },
+  {
+   "k": "u2185",
+   "vi": "Chưa bật gói Họa Quyển; lõi gọn không chứa ảnh."
+  },
+  {
+   "k": "u2186",
+   "vi": "LỖI"
+  },
+  {
+   "k": "u2187",
+   "vi": "Kiểm tra {done} ảnh Tiên Tài: {failures} tải được, {failures_1} lỗi. Xem Nhật ký mod.",
+   "bien": {
+    "done": "done",
+    "failures": "done - failures",
+    "failures_1": "failures"
+   }
+  },
+  {
+   "k": "u2188",
+   "vi": "Bật tài nguyên vô hạn?"
+  },
+  {
+   "k": "u2190",
+   "vi": "Đã bật tài nguyên vô hạn."
+  },
+  {
+   "k": "u2191",
+   "vi": "Đã tắt tài nguyên vô hạn."
+  },
+  {
+   "k": "u2192",
+   "vi": "Nhập tên hoặc ID để tìm trong vật phẩm đã nạp (bao gồm mod khác)."
+  },
+  {
+   "k": "u2193",
+   "vi": "Đã chọn: {name} ({id}) · {source}",
+   "bien": {
+    "name": "item.name",
+    "id": "item.id",
+    "source": "item.source"
+   }
+  },
+  {
+   "k": "u2194",
+   "vi": "Tiên Duyên: {loaded}/{declared} vật phẩm đã nạp · ",
+   "bien": {
+    "loaded": "report.loaded",
+    "declared": "report.declared"
+   }
+  },
+  {
+   "k": "u2195",
+   "vi": "mod khác: {peerCount} ID nhận diện · tổng registry {length}.",
+   "bien": {
+    "peerCount": "peerCount",
+    "length": "rows.length"
+   }
+  },
+  {
+   "k": "u2196",
+   "vi": " Các vật phẩm Tiên Duyên đã được registry nhận."
+  },
+  {
+   "k": "u2197",
+   "vi": " Công pháp thiếu: {length}/{length_1}.",
+   "bien": {
+    "length": "missingTechniques.length",
+    "length_1": "expectedTechniques.length"
+   }
+  },
+  {
+   "k": "u2198",
+   "vi": "Vật phẩm Tiên Duyên chưa được game nạp đầy đủ."
+  },
+  {
+   "k": "u2199",
+   "vi": "Công pháp Tiên Duyên thiếu trong registry."
+  },
+  {
+   "k": "u2200",
+   "vi": "Chưa đọc được registry thể chất của game."
+  },
+  {
+   "k": "u2201",
+   "vi": "Có thể chất hậu duệ chưa đăng ký: không thử di truyền/thức tỉnh."
+  },
+  {
+   "k": "u2202",
+   "vi": "VẠN KIẾP · TIÊN DUYÊN — BÁO CÁO TRƯỚC NGHIỆM THU (CHỈ ĐỌC)"
+  },
+  {
+   "k": "u2203",
+   "vi": "Registry vật phẩm: "
+  },
+  {
+   "k": "u2204",
+   "vi": " | Tổng game/mod: "
+  },
+  {
+   "k": "u2205",
+   "vi": "Công pháp thiếu: "
+  },
+  {
+   "k": "u2206",
+   "vi": "Thể chất hậu duệ: "
+  },
+  {
+   "k": "u2207",
+   "vi": "không đọc được registry"
+  },
+  {
+   "k": "u2208",
+   "vi": "Lỗi đã biết: Nhân Mạch mất NPC/hảo cảm, Ngự Linh treo; CHƯA nghiệm thu trên game thật."
+  },
+  {
+   "k": "u2209",
+   "vi": "Cảnh báo:"
+  },
+  {
+   "k": "u2210",
+   "vi": "Không thấy thiếu registry ở những nhóm đã kiểm tra; vẫn cần kiểm thử game thật."
+  },
+  {
+   "k": "u2211",
+   "vi": "ID vật phẩm thiếu:"
+  },
+  {
+   "k": "u2212",
+   "vi": "(không)"
+  },
+  {
+   "k": "u2213",
+   "vi": "ID công pháp thiếu:"
+  },
+  {
+   "k": "u2214",
+   "vi": "ID thể chất chưa nạp:"
+  },
+  {
+   "k": "u2215",
+   "vi": "(registry không đọc được)"
+  },
+  {
+   "k": "u2216",
+   "vi": "Bước tiếp: mở Cấu hình → Mods → Nhật ký Mods và chụp/nguyên văn validator nếu còn thiếu."
+  },
+  {
+   "k": "u2217",
+   "vi": "Báo cáo không chứa tên NPC, ID save, seed, hảo cảm, túi đồ hoặc dữ liệu cá nhân."
+  },
+  {
+   "k": "u2218",
+   "vi": "ITEMS: có vật phẩm chưa được game đăng ký"
+  },
+  {
+   "k": "u2219",
+   "vi": "TECHNIQUES: có công pháp chưa được game đăng ký"
+  },
+  {
+   "k": "u2220",
+   "vi": "RECIPES: không đọc được registry donPhuong"
+  },
+  {
+   "k": "u2221",
+   "vi": "RECIPES: có bí phương chưa được game đăng ký"
+  },
+  {
+   "k": "u2222",
+   "vi": "MATERIALS: có nguyên liệu bí phương chưa được game đăng ký"
+  },
+  {
+   "k": "u2223",
+   "vi": "OUTPUTS: có pháp bảo/đan thành phẩm chưa được game đăng ký"
+  },
+  {
+   "k": "u2224",
+   "vi": "UNLOCKS: không đọc được registry moKhoa"
+  },
+  {
+   "k": "u2225",
+   "vi": "UNLOCKS: có mục mở khóa chưa được game đăng ký"
+  },
+  {
+   "k": "u2226",
+   "vi": "LEGACY PHYSIQUES: 14 ID thể chất lịch sử chưa có kế hoạch phục hồi save đã nghiệm thu"
+  },
+  {
+   "k": "u2227",
+   "vi": "CHƯA ĐẠT"
+  },
+  {
+   "k": "u2228",
+   "vi": "ĐỦ REGISTRY, CHỜ NGHIỆM THU"
+  },
+  {
+   "k": "u2229",
+   "vi": "Trạng thái: "
+  },
+  {
+   "k": "u2230",
+   "vi": "; chưa kết luận an toàn cho save chính."
+  },
+  {
+   "k": "u2231",
+   "vi": "Bí phương: "
+  },
+  {
+   "k": "u2232",
+   "vi": "không đọc được registry donPhuong"
+  },
+  {
+   "k": "u2233",
+   "vi": "Nguyên liệu thiếu: "
+  },
+  {
+   "k": "u2234",
+   "vi": "Thành phẩm thiếu: "
+  },
+  {
+   "k": "u2235",
+   "vi": "Mở khóa: "
+  },
+  {
+   "k": "u2236",
+   "vi": "không đọc được registry moKhoa"
+  },
+  {
+   "k": "u2237",
+   "vi": "Thể chất cũ: KHÔNG đổi ID NPC, KHÔNG tự động đăng ký alias sai namespace."
+  },
+  {
+   "k": "u2238",
+   "vi": "ĐIỀU KIỆN CHẶN:"
+  },
+  {
+   "k": "u2239",
+   "vi": "ID bí phương thiếu:"
+  },
+  {
+   "k": "u2240",
+   "vi": "(không thể kiểm tra)"
+  },
+  {
+   "k": "u2241",
+   "vi": "ID nguyên liệu thiếu:"
+  },
+  {
+   "k": "u2242",
+   "vi": "ID thành phẩm thiếu:"
+  },
+  {
+   "k": "u2243",
+   "vi": "ID mở khóa thiếu:"
+  },
+  {
+   "k": "u2244",
+   "vi": "Cần gửi: báo cáo này + Nhật ký Mods/validator nguyên văn. Không cần gửi save."
+  },
+  {
+   "k": "u2245",
+   "vi": "Đây là báo cáo chỉ đọc, không chứng minh loader hoặc giao dịch chạy đúng trên game."
+  },
+  {
+   "k": "u2246",
+   "vi": "Báo cáo chỉ đọc. Sao chép để gửi cùng Nhật ký Mods khi registry thiếu nội dung."
+  },
+  {
+   "k": "u2247",
+   "vi": "Báo cáo chẩn đoán để sao chép"
+  },
+  {
+   "k": "u2248",
+   "vi": "Sao chép báo cáo"
+  },
+  {
+   "k": "u2249",
+   "vi": "Đã sao chép"
+  },
+  {
+   "k": "u2250",
+   "vi": "Đã chọn văn bản — nhấn Ctrl+C"
+  },
+  {
+   "k": "u2251",
+   "vi": "Không có modal chẩn đoán; xem Nhật ký Mods."
+  },
+  {
+   "k": "u2252",
+   "vi": "Hãy tìm và chọn một vật phẩm trước."
+  },
+  {
+   "k": "u2253",
+   "vi": "Số lượng phải từ 1 đến {MAX_ITEM_COUNT}.",
+   "bien": {
+    "MAX_ITEM_COUNT": "MAX_ITEM_COUNT"
+   }
+  },
+  {
+   "k": "u2254",
+   "vi": "Đã thêm {count} × {name}.",
+   "bien": {
+    "count": "count",
+    "name": "chosenItem.name"
+   }
+  },
+  {
+   "k": "u2255",
+   "vi": "Thêm vật phẩm của mod khác?"
+  },
+  {
+   "k": "u2256",
+   "vi": "Đã hiểu, thêm vật phẩm"
+  },
+  {
+   "k": "u2257",
+   "vi": "Đã tua {years} năm.",
+   "bien": {
+    "years": "years"
+   }
+  },
+  {
+   "k": "u2258",
+   "vi": "Tua nhanh {years} năm?",
+   "bien": {
+    "years": "years"
+   }
+  },
+  {
+   "k": "u2259",
+   "vi": "Xác nhận tua"
+  },
+  {
+   "k": "u2260",
+   "vi": " Danh sách chỉ hiện 64 người."
+  },
+  {
+   "k": "u2261",
+   "vi": "Chưa có Đạo Lữ thật nào trong Nhân Mạch game."
+  },
+  {
+   "k": "u2262",
+   "vi": "Chấp nhận"
+  },
+  {
+   "k": "u2263",
+   "vi": "Giận"
+  },
+  {
+   "k": "u2265",
+   "vi": "Thành thù"
+  },
+  {
+   "k": "u2266",
+   "vi": " · Lần ghen năm {v1}: {v2}",
+   "bien": {
+    "v1": "person.jealousyYear??'?'",
+    "v2": "jealousy[person.jealousy]"
+   }
+  },
+  {
+   "k": "u2267",
+   "vi": "{name} · {title} · Hảo cảm {affinity}{v1}",
+   "bien": {
+    "name": "person.name",
+    "title": "person.title",
+    "affinity": "person.affinity",
+    "v1": "jealousy[person.jealousy]?` · Lần ghen năm ${person.jealousyYear??'?'}: ${jealousy[person.jealousy]}`:''"
+   }
+  },
+  {
+   "k": "u2268",
+   "vi": "Chọn Đạo Lữ..."
+  },
+  {
+   "k": "u2269",
+   "vi": "Người quen hảo cảm ≥80 (chỉ gợi ý, chưa bảo đảm đủ điều kiện kết duyên): "
+  },
+  {
+   "k": "u2270",
+   "vi": ". Hãy dùng Nhân Mạch game để Kết giao/Tỏ lòng; danh phận sau đó mới hiển thị ở đây."
+  },
+  {
+   "k": "u2271",
+   "vi": " · Danh sách giới hạn"
+  },
+  {
+   "k": "u2272",
+   "vi": "Huyết mạch · {total} hậu duệ có cha mẹ xác minh{v1} · {pending} thai kỳ đang chờ",
+   "bien": {
+    "total": "genealogy.total",
+    "v1": "genealogy.partial?' · Danh sách giới hạn':''",
+    "pending": "genealogy.pending"
+   }
+  },
+  {
+   "k": "u2273",
+   "vi": "Duyên Ký Hậu Duệ dùng NPC Gia đình Thế giới sống."
+  },
+  {
+   "k": "u2274",
+   "vi": " · Kiểm tra Nhật ký mod và tải lại bộ ZIP nếu nội dung bị validator bỏ."
+  },
+  {
+   "k": "u2275",
+   "vi": " · Có thể tìm theo tên trong Thêm vật phẩm."
+  },
+  {
+   "k": "u2276",
+   "vi": "Đan gia thất đã nạp: {loaded}/2 · Đan phương đã nạp: {learnedRecipes}/2{v1}",
+   "bien": {
+    "loaded": "loaded",
+    "learnedRecipes": "learnedRecipes",
+    "v1": "loaded < 2 || learnedRecipes < 2 ? ' · Kiểm tra Nhật ký mod và tải lại bộ ZIP nếu nội dung bị validator bỏ.' : ' · Có th"
+   }
+  },
+  {
+   "k": "u2277",
+   "vi": "Mặc định game"
+  },
+  {
+   "k": "u2278",
+   "vi": "Đã lưu cho kiếp sau: {v1}. Giới tính hiện tại: {v2}.",
+   "bien": {
+    "v1": "normalized === 'nu' ? 'Nữ' : normalized === 'nam' ? 'Nam' : 'Mặc định game'",
+    "v2": "run?.nhanVat?.gioiTinh === 'nu' ? 'Nữ' : 'Nam'"
+   }
+  },
+  {
+   "k": "u2279",
+   "vi": "Đan hỗ trợ Cầu tự, sinh con bằng game gốc"
+  },
+  {
+   "k": "u2280",
+   "vi": "Tặng Đồng Sinh Ấn cho Đạo Lữ"
+  },
+  {
+   "k": "u2281",
+   "vi": "Đã đăng ký, chờ NPC con sinh thật; chưa tiêu vật phẩm."
+  },
+  {
+   "k": "u2282",
+   "vi": "Đã áp dụng lên NPC con đúng hồ sơ, đã tiêu một vật phẩm."
+  },
+  {
+   "k": "u2283",
+   "vi": "Đã hủy, không tiêu vật phẩm."
+  },
+  {
+   "k": "u2284",
+   "vi": "Nhiều NPC con khớp cùng kỳ: dừng, không đoán."
+  },
+  {
+   "k": "u2285",
+   "vi": "Thai kỳ quá hạn mà không có NPC con xác minh, không tiêu vật phẩm."
+  },
+  {
+   "k": "u2286",
+   "vi": "Vật phẩm không được game nạp tại lúc sinh, không tiêu."
+  },
+  {
+   "k": "u2287",
+   "vi": "Không có hiệu ứng hợp lệ lúc sinh; không tiêu."
+  },
+  {
+   "k": "u2288",
+   "vi": "Thiếu vật phẩm tại lúc sinh; không tiêu."
+  },
+  {
+   "k": "u2289",
+   "vi": "Chỉ dành cho Gia đình ở Thế giới sống."
+  },
+  {
+   "k": "u2290",
+   "vi": "Không rõ"
+  },
+  {
+   "k": "u2291",
+   "vi": "Dưỡng Thai: {v1} · {status}.",
+   "bien": {
+    "v1": "vktThaiCareDef(active.kind)?.name||'Không rõ'",
+    "status": "statusText[active.status]||active.status"
+   }
+  },
+  {
+   "k": "u2292",
+   "vi": "Game đang có {length} thai kỳ; chỉ nhận đúng 1. {v1} trong túi: {count}.",
+   "bien": {
+    "length": "native.pending.length",
+    "v1": "careDef?.name||''",
+    "count": "count"
+   }
+  },
+  {
+   "k": "u2293",
+   "vi": " · 1 thai kỳ cũ lưu trong Tiên Duyên"
+  },
+  {
+   "k": "u2294",
+   "vi": "Đồng Sinh Đan · NPC ×2 tỷ lệ Cầu tự (tối đa 95%), Linh thú Hóa Hình 75%."
+  },
+  {
+   "k": "u2295",
+   "vi": " · {legacyCount} hồ sơ cũ",
+   "bien": {
+    "legacyCount": "legacyCount"
+   }
+  },
+  {
+   "k": "u2296",
+   "vi": "Gia đình · {length} người · {length_1} thai kỳ{v2}.",
+   "bien": {
+    "length": "native.members.length",
+    "length_1": "native.pending.length",
+    "v2": "legacyCount?` · ${legacyCount} hồ sơ cũ`:''"
+   }
+  },
+  {
+   "k": "u2297",
+   "vi": "Gia đình game 0.0.3 · {length} người",
+   "bien": {
+    "length": "native.members.length"
+   }
+  },
+  {
+   "k": "u2298",
+   "vi": "Chưa có con cháu trong Gia đình game gốc."
+  },
+  {
+   "k": "u2300",
+   "vi": "NPC gia đình"
+  },
+  {
+   "k": "u2301",
+   "vi": " · Thể chất: {ten}",
+   "bien": {
+    "ten": "body.ten"
+   }
+  },
+  {
+   "k": "u2302",
+   "vi": "{id} · {v1}{v2} · game gốc quản lý",
+   "bien": {
+    "id": "person?.ten || id",
+    "v1": "person?.song === false ? 'Đã mất' : 'NPC gia đình'",
+    "v2": "body?.ten ? ` · Thể chất: ${body.ten}` : ''"
+   }
+  },
+  {
+   "k": "u2303",
+   "vi": "Mở Gia đình trong Nhân Mạch"
+  },
+  {
+   "k": "u2304",
+   "vi": "người chơi nữ"
+  },
+  {
+   "k": "u2305",
+   "vi": " (NPC nữ)"
+  },
+  {
+   "k": "u2306",
+   "vi": "Đồng Sinh Ấn: {blessings} · Chưa có thai kỳ. Số con: {length}/{FAMILY_MAX_CHILDREN}.",
+   "bien": {
+    "blessings": "blessings",
+    "length": "(family.children || []).length",
+    "FAMILY_MAX_CHILDREN": "FAMILY_MAX_CHILDREN"
+   }
+  },
+  {
+   "k": "u2307",
+   "vi": "Gia Phả · {length}/{FAMILY_MAX_CHILDREN} người con",
+   "bien": {
+    "length": "children.length",
+    "FAMILY_MAX_CHILDREN": "FAMILY_MAX_CHILDREN"
+   }
+  },
+  {
+   "k": "u2308",
+   "vi": "Chưa có người con nào trong kiếp này."
+  },
+  {
+   "k": "u2309",
+   "vi": "Xem toàn bộ Gia Phả ({length} người con)",
+   "bien": {
+    "length": "children.length"
+   }
+  },
+  {
+   "k": "u2310",
+   "vi": "Mở Gia Phả"
+  },
+  {
+   "k": "u2312",
+   "vi": "Nhân–Yêu"
+  },
+  {
+   "k": "u2313",
+   "vi": "Nhân tộc"
+  },
+  {
+   "k": "u2314",
+   "vi": "{v1} · {v2} · {v3} · {age} tuổi · Đạo Lữ: {v4}",
+   "bien": {
+    "v1": "String(child?.name || 'Vô danh')",
+    "v2": "child?.gender === 'nu' ? 'Nữ' : 'Nam'",
+    "v3": "child?.lineage === 'nhan_yeu' ? 'Nhân–Yêu' : 'Nhân tộc'",
+    "age": "age",
+    "v4": "String(child?.npcName || 'Không rõ')"
+   }
+  }
+ ]
+}

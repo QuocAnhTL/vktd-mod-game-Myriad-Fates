@@ -1,0 +1,1275 @@
+{
+ "lo": "ui_14",
+ "huong_dan": "Dịch từng \"vi\" sang ngôn ngữ đích. Trả về JSON phẳng {\"k\": \"bản dịch\"} đủ mọi k, giữ nguyên {bien}, thẻ <...>, \\n, các ký hiệu như · → ★ và khoảng trắng đầu/cuối. Xem HUONG_DAN_CHO_AI.md.",
+ "thuat_ngu": [
+  {
+   "vi": "Linh thú",
+   "en": "spirit beast",
+   "zh": "灵兽"
+  },
+  {
+   "vi": "Tông môn",
+   "en": "sect",
+   "zh": "宗门"
+  },
+  {
+   "vi": "Sơn môn",
+   "en": "Sect Gate",
+   "zh": "山门"
+  },
+  {
+   "vi": "Cảnh giới",
+   "en": "realm",
+   "zh": "境界"
+  },
+  {
+   "vi": "Linh thạch",
+   "en": "spirit stones",
+   "zh": "灵石"
+  },
+  {
+   "vi": "Động phủ",
+   "en": "Cave Abode",
+   "zh": "洞府"
+  },
+  {
+   "vi": "kiếp (một lượt chơi/đời)",
+   "en": "life",
+   "zh": "世"
+  },
+  {
+   "vi": "NPC",
+   "en": "NPC",
+   "zh": "NPC"
+  },
+  {
+   "vi": "mod",
+   "en": "mod",
+   "zh": "模组"
+  },
+  {
+   "vi": "Chưa có",
+   "en": "None yet",
+   "zh": "尚无"
+  },
+  {
+   "vi": "Không có",
+   "en": "None",
+   "zh": "无"
+  },
+  {
+   "vi": "Xác nhận",
+   "en": "Confirm",
+   "zh": "确认"
+  },
+  {
+   "vi": "Nhập môn",
+   "en": "Initiate",
+   "zh": "入门"
+  },
+  {
+   "vi": "Nhân sự",
+   "en": "Personnel",
+   "zh": "人事"
+  },
+  {
+   "vi": "Thân thiết",
+   "en": "Closeness",
+   "zh": "亲密"
+  },
+  {
+   "vi": "Đệ tử",
+   "en": "Disciples",
+   "zh": "弟子"
+  },
+  {
+   "vi": "Nội môn",
+   "en": "Inner Disciple",
+   "zh": "内门"
+  },
+  {
+   "vi": "Dữ liệu",
+   "en": "Data",
+   "zh": "数据"
+  },
+  {
+   "vi": "Trạng thái",
+   "en": "State",
+   "zh": "状态"
+  },
+  {
+   "vi": "Chân truyền",
+   "en": "True Disciple",
+   "zh": "真传"
+  },
+  {
+   "vi": "Khôi phục",
+   "en": "Restore",
+   "zh": "恢复"
+  },
+  {
+   "vi": "Tùy chọn",
+   "en": "Options",
+   "zh": "选项"
+  },
+  {
+   "vi": "Địa điểm",
+   "en": "Places",
+   "zh": "地点"
+  },
+  {
+   "vi": "Chưa rõ",
+   "en": "Unknown",
+   "zh": "未明"
+  },
+  {
+   "vi": "Phiên bản",
+   "en": "Version",
+   "zh": "版本"
+  },
+  {
+   "vi": "Tông chủ",
+   "en": "Sect Lord",
+   "zh": "宗主"
+  },
+  {
+   "vi": "Tài nguyên",
+   "en": "Resources",
+   "zh": "资源"
+  },
+  {
+   "vi": "Giữ nguyên",
+   "en": "Unchanged",
+   "zh": "不变"
+  },
+  {
+   "vi": "Nhân vật",
+   "en": "Character",
+   "zh": "人物"
+  },
+  {
+   "vi": "Trong túi",
+   "en": "In pouch",
+   "zh": "袋中"
+  },
+  {
+   "vi": "Tối đa",
+   "en": "Max",
+   "zh": "最多"
+  },
+  {
+   "vi": "Luận đạo",
+   "en": "Discussing the Dao",
+   "zh": "论道"
+  },
+  {
+   "vi": "Bắt đầu",
+   "en": "Start",
+   "zh": "开始"
+  },
+  {
+   "vi": "Chưa nhận",
+   "en": "None yet",
+   "zh": "尚未领受"
+  },
+  {
+   "vi": "Có người",
+   "en": "Someone",
+   "zh": "有人"
+  },
+  {
+   "vi": "Hoạt động",
+   "en": "Active",
+   "zh": "生效"
+  },
+  {
+   "vi": "Hộ tống",
+   "en": "Escort",
+   "zh": "护送"
+  },
+  {
+   "vi": "Phòng thủ",
+   "en": "Defense",
+   "zh": "防御"
+  },
+  {
+   "vi": "Thăm dò",
+   "en": "Explore",
+   "zh": "探查"
+  },
+  {
+   "vi": "Từ chối",
+   "en": "Refuse",
+   "zh": "拒绝"
+  },
+  {
+   "vi": "Đạo tâm",
+   "en": "Dao Heart",
+   "zh": "道心"
+  },
+  {
+   "vi": "Rời đi",
+   "en": "Leave",
+   "zh": "离开"
+  },
+  {
+   "vi": "Thành chủ",
+   "en": "City Lord",
+   "zh": "城主"
+  }
+ ],
+ "muc": [
+  {
+   "k": "u3087",
+   "vi": "Kết toán {name} của {name_1}; nhận thưởng một lần, ghi công vụ nội bộ.",
+   "bien": {
+    "name": "def.name",
+    "name_1": "person.name"
+   }
+  },
+  {
+   "k": "u3088",
+   "vi": "Không có công vụ nào để hủy."
+  },
+  {
+   "k": "u3089",
+   "vi": "Hủy công vụ; phí khởi công không hoàn lại, kết quả chưa nhận không được ghi sổ."
+  },
+  {
+   "k": "u3090",
+   "vi": "Trạng thái sổ công vụ không hợp lệ."
+  },
+  {
+   "k": "u3091",
+   "vi": "Bật sổ công vụ: ghi biến động ròng và theo dõi hiệu quả chức vụ từ năm sau."
+  },
+  {
+   "k": "u3092",
+   "vi": "Tạm dừng sổ công vụ; giữ nguyên báo cáo và lịch sử."
+  },
+  {
+   "k": "u3093",
+   "vi": "Cần bật sổ công vụ trước khi xét nhiệm kỳ."
+  },
+  {
+   "k": "u3094",
+   "vi": "Cần ít nhất 3 năm kể từ lần mở sổ/xét công vụ trước."
+  },
+  {
+   "k": "u3095",
+   "vi": "Chưa đủ dữ liệu"
+  },
+  {
+   "k": "u3096",
+   "vi": "Chưa có nhân sự giữ chức đủ một năm sản xuất để đánh giá."
+  },
+  {
+   "k": "u3097",
+   "vi": "Hội đồng tổng kết công vụ {length} chức vụ, không cộng thưởng/phạt tự động.",
+   "bien": {
+    "length": "scores.filter((v) => v.years).length"
+   }
+  },
+  {
+   "k": "u3098",
+   "vi": "Quyết sách nội vụ không hợp lệ."
+  },
+  {
+   "k": "u3099",
+   "vi": "Hội đồng đang thi hành một quyết sách nội vụ khác."
+  },
+  {
+   "k": "u3100",
+   "vi": "Hội đồng cần nghỉ hai năm sau nhiệm kỳ."
+  },
+  {
+   "k": "u3101",
+   "vi": "Khai hội nội vụ cần 30 linh thạch ngân khố."
+  },
+  {
+   "k": "u3102",
+   "vi": "Hội đồng thông qua {name}, 5 năm thi hành và chi {upkeep} LT/năm nếu đủ ngân sách.",
+   "bien": {
+    "name": "order.name",
+    "upkeep": "order.upkeep"
+   }
+  },
+  {
+   "k": "u3103",
+   "vi": "Đang khai thác một điểm tài nguyên, hãy hoàn tất trước khi mở rộng."
+  },
+  {
+   "k": "u3104",
+   "vi": "Đã có địa điểm thăm dò, hãy quyết định trước."
+  },
+  {
+   "k": "u3105",
+   "vi": "Đoàn thăm dò cần nghỉ đủ tám năm trước chuyến tiếp theo."
+  },
+  {
+   "k": "u3106",
+   "vi": "Thăm dò cần 35 linh thạch và 15 vật liệu."
+  },
+  {
+   "k": "u3107",
+   "vi": "Cơ nghiệp chưa đủ cấp để mở tuyến thăm dò tài nguyên."
+  },
+  {
+   "k": "u3108",
+   "vi": "Đoàn thăm dò tìm được {name}; cần đàm phán hoặc tranh quyền khai thác trong 5 năm.",
+   "bien": {
+    "name": "point.name"
+   }
+  },
+  {
+   "k": "u3109",
+   "vi": "Cách giành quyền khai thác không hợp lệ."
+  },
+  {
+   "k": "u3110",
+   "vi": "Chưa có điểm tài nguyên chờ xác lập quyền khai thác."
+  },
+  {
+   "k": "u3111",
+   "vi": "Địa điểm thăm dò đã quá hạn."
+  },
+  {
+   "k": "u3112",
+   "vi": "Dữ liệu điểm tài nguyên không còn hợp lệ."
+  },
+  {
+   "k": "u3113",
+   "vi": "Không đủ ngân khố/vật liệu để giành quyền khai thác."
+  },
+  {
+   "k": "u3114",
+   "vi": "thỏa thuận"
+  },
+  {
+   "k": "u3115",
+   "vi": "tranh quyền thành công"
+  },
+  {
+   "k": "u3116",
+   "vi": "Đã {v1} tại {name}, khai thác tối đa {duration} năm.",
+   "bien": {
+    "v1": "mode === 'negotiate' ? 'thỏa thuận' : 'tranh quyền thành công'",
+    "name": "point.name",
+    "duration": "point.duration"
+   }
+  },
+  {
+   "k": "u3117",
+   "vi": "Phân công không hợp lệ."
+  },
+  {
+   "k": "u3118",
+   "vi": "Cần 3 năm mới được đổi phân công một lần."
+  },
+  {
+   "k": "u3119",
+   "vi": "Phân công lại nhân lực: {name}.",
+   "bien": {
+    "name": "def.name"
+   }
+  },
+  {
+   "k": "u3120",
+   "vi": "Một dự án đang triển khai; hãy hoàn tất trước khi bắt đầu dự án mới."
+  },
+  {
+   "k": "u3121",
+   "vi": "Cần 3 năm nghỉ sau khi hoàn thành dự án trước."
+  },
+  {
+   "k": "u3122",
+   "vi": "Dự án không hợp lệ."
+  },
+  {
+   "k": "u3123",
+   "vi": "Không đủ {key} để khởi công.",
+   "bien": {
+    "key": "key"
+   }
+  },
+  {
+   "k": "u3124",
+   "vi": "Khởi công dự án {name}; dự kiến {duration} năm sản xuất tại căn cứ.",
+   "bien": {
+    "name": "def.name",
+    "duration": "def.duration"
+   }
+  },
+  {
+   "k": "u3125",
+   "vi": "Thương lộ không hợp lệ."
+  },
+  {
+   "k": "u3126",
+   "vi": "Cần đạt cấp {v1} để mở thương lộ.",
+   "bien": {
+    "v1": "route.level + 1"
+   }
+  },
+  {
+   "k": "u3127",
+   "vi": "Đang có thương đội chưa kết toán, không thể xuất phát thêm."
+  },
+  {
+   "k": "u3128",
+   "vi": "Cần nghỉ 2 năm giữa các thương đội."
+  },
+  {
+   "k": "u3129",
+   "vi": "Chế độ hộ tống không hợp lệ."
+  },
+  {
+   "k": "u3130",
+   "vi": "Ngân khố hoặc hàng xuất phát không đủ."
+  },
+  {
+   "k": "u3131",
+   "vi": "có"
+  },
+  {
+   "k": "u3133",
+   "vi": "Xuất phát thương đội {name} ({duration} năm, {v1} hộ tống).",
+   "bien": {
+    "name": "route.name",
+    "duration": "route.duration",
+    "v1": "args.escorted ? 'có' : 'không'"
+   }
+  },
+  {
+   "k": "u3134",
+   "vi": "Loại hàng chuyển vận không hợp lệ."
+  },
+  {
+   "k": "u3135",
+   "vi": "Cần có cả thôn/thành và tông môn trên cùng bản đồ để chuyển vận."
+  },
+  {
+   "k": "u3136",
+   "vi": "Động phủ căn cứ nhận hàng đã mất."
+  },
+  {
+   "k": "u3137",
+   "vi": "Đang có thương đội chưa kết toán."
+  },
+  {
+   "k": "u3138",
+   "vi": "Không đủ hàng và phí chuyển vận."
+  },
+  {
+   "k": "u3139",
+   "vi": "Kho đích không đủ chỗ nhận chuyến hàng này."
+  },
+  {
+   "k": "u3140",
+   "vi": "Chuyển {name} cho {name_1} trong 2 năm (phí {fee} LT).",
+   "bien": {
+    "name": "pkg.name",
+    "name_1": "dest.name",
+    "fee": "fee"
+   }
+  },
+  {
+   "k": "u3141",
+   "vi": "Khảo nghiệm chỉ dành cho tông môn."
+  },
+  {
+   "k": "u3142",
+   "vi": "Kỳ khảo nghiệm trước chưa kết thúc."
+  },
+  {
+   "k": "u3143",
+   "vi": "Sổ đệ tử tiêu biểu đã đầy; cần lưu danh người cũ trước khi mở khảo nghiệm."
+  },
+  {
+   "k": "u3144",
+   "vi": "Mỗi 10 năm mới được tổ chức khảo nghiệm một lần."
+  },
+  {
+   "k": "u3145",
+   "vi": "Phải xây Giảng Võ Đường để tổ chức khảo nghiệm."
+  },
+  {
+   "k": "u3146",
+   "vi": "Cần 100 linh thạch ngân khố và 30 linh khí."
+  },
+  {
+   "k": "u3147",
+   "vi": "Thiên tài"
+  },
+  {
+   "k": "u3148",
+   "vi": "Ưu tú"
+  },
+  {
+   "k": "u3149",
+   "vi": "Phổ thông"
+  },
+  {
+   "k": "u3150",
+   "vi": "Mở đại hội khảo nghiệm ba vòng: Trắc Linh, Vấn Tâm và Thí Luyện."
+  },
+  {
+   "k": "u3151",
+   "vi": "Không có kỳ khảo nghiệm đang diễn ra."
+  },
+  {
+   "k": "u3152",
+   "vi": "Kỳ khảo nghiệm đã hết thời hạn; hãy kết thúc kỳ thi."
+  },
+  {
+   "k": "u3153",
+   "vi": "Phải khảo nghiệm theo đúng thứ tự ba vòng."
+  },
+  {
+   "k": "u3154",
+   "vi": "Hoàn thành vòng {v1}: {label}.",
+   "bien": {
+    "v1": "round + 1",
+    "label": "TRIAL_ROUNDS[round].label"
+   }
+  },
+  {
+   "k": "u3155",
+   "vi": "Cần hoàn thành ba vòng khảo nghiệm trước khi nhận đệ tử."
+  },
+  {
+   "k": "u3156",
+   "vi": "Kỳ khảo nghiệm đã quá hạn."
+  },
+  {
+   "k": "u3157",
+   "vi": "Ứng viên không hợp lệ hoặc đã được nhận."
+  },
+  {
+   "k": "u3158",
+   "vi": "Mỗi kỳ chỉ nhận tối đa hai đệ tử tiêu biểu."
+  },
+  {
+   "k": "u3159",
+   "vi": "Danh sách đệ tử tiêu biểu đã đầy; hãy đưa đệ tử cũ vào danh sách lưu niệm trước."
+  },
+  {
+   "k": "u3160",
+   "vi": "Số đệ tử"
+  },
+  {
+   "k": "u3161",
+   "vi": "Thu nhận {name} ({grade}) làm đệ tử tiêu biểu; không tạo NPC game gốc.",
+   "bien": {
+    "name": "candidate.name",
+    "grade": "candidate.grade"
+   }
+  },
+  {
+   "k": "u3162",
+   "vi": "Không có khảo nghiệm để kết thúc."
+  },
+  {
+   "k": "u3163",
+   "vi": "Kết thúc đại hội khảo nghiệm; ứng viên còn lại rời sơn môn."
+  },
+  {
+   "k": "u3164",
+   "vi": "Quản lý đệ tử chỉ dành cho tông môn."
+  },
+  {
+   "k": "u3165",
+   "vi": "Không tìm thấy đệ tử tiêu biểu trong sổ."
+  },
+  {
+   "k": "u3166",
+   "vi": "Mỗi đệ tử chỉ được thưởng hoặc răn dạy một lần trong 5 năm."
+  },
+  {
+   "k": "u3167",
+   "vi": "Đệ tử đã đạt tối đa công trạng và tín nhiệm."
+  },
+  {
+   "k": "u3168",
+   "vi": "Khen thưởng cần 45 LT và 20 linh khí trong kho tông môn."
+  },
+  {
+   "k": "u3169",
+   "vi": "Ban thưởng {name}; công trạng {merit}/5, tín nhiệm {loyalty}/100.",
+   "bien": {
+    "name": "d.name",
+    "merit": "revised.merit",
+    "loyalty": "revised.loyalty"
+   }
+  },
+  {
+   "k": "u3170",
+   "vi": "Đệ tử đã chịu nhiều kỷ luật; không thể răn dạy tiếp."
+  },
+  {
+   "k": "u3171",
+   "vi": "Răn dạy {name}; tín nhiệm giảm còn {loyalty}/100, công trạng {merit}/5.",
+   "bien": {
+    "name": "d.name",
+    "loyalty": "revised.loyalty",
+    "merit": "revised.merit"
+   }
+  },
+  {
+   "k": "u3172",
+   "vi": "Bậc đệ tử từ phiên bản khác chưa được hỗ trợ; giữ nguyên dữ liệu."
+  },
+  {
+   "k": "u3173",
+   "vi": "Đệ tử đã là Chân truyền."
+  },
+  {
+   "k": "u3174",
+   "vi": "Lên Nội môn cần nhập môn 3 năm, đạo tâm ≥45, nghị lực ≥40 và 1 công trạng."
+  },
+  {
+   "k": "u3175",
+   "vi": "Tấn thăng Nội môn cần 70 LT và 30 linh khí."
+  },
+  {
+   "k": "u3176",
+   "vi": "Tấn thăng Chân truyền cần 190 LT và 95 linh khí."
+  },
+  {
+   "k": "u3177",
+   "vi": "Tấn thăng {name} lên {v1}; không sửa cảnh giới hay NPC thật.",
+   "bien": {
+    "name": "d.name",
+    "v1": "MANAGEMENT_RANKS[revised.rank]"
+   }
+  },
+  {
+   "k": "u3178",
+   "vi": "Chức vụ nội bộ không hợp lệ."
+  },
+  {
+   "k": "u3179",
+   "vi": "Chức vụ không có người đang tại nhiệm."
+  },
+  {
+   "k": "u3180",
+   "vi": "Bãi nhiệm {name}. Cần chờ 3 năm để bổ nhiệm lại chức vụ này.",
+   "bien": {
+    "name": "def.name"
+   }
+  },
+  {
+   "k": "u3181",
+   "vi": "Chức vụ này đang có nhân sự tại nhiệm."
+  },
+  {
+   "k": "u3182",
+   "vi": "Cần chờ ba năm mới bổ nhiệm lại chức vụ này."
+  },
+  {
+   "k": "u3183",
+   "vi": "Nhân sự không có trong sổ lãnh địa."
+  },
+  {
+   "k": "u3184",
+   "vi": "Nhân sự đang giữ chức hoặc đang thực hiện công vụ."
+  },
+  {
+   "k": "u3185",
+   "vi": "Hộ dân cần ổn định ba năm mới có thể nhận chức."
+  },
+  {
+   "k": "u3186",
+   "vi": "Cần đệ tử Nội môn trở lên và tín nhiệm ít nhất 60."
+  },
+  {
+   "k": "u3187",
+   "vi": "Ngân khố không đủ phí bổ nhiệm và vật tư."
+  },
+  {
+   "k": "u3188",
+   "vi": "Bổ nhiệm {name} làm {name_1} trong tám năm, có bổng lộc hằng năm.",
+   "bien": {
+    "name": "member.name",
+    "name_1": "def.name"
+   }
+  },
+  {
+   "k": "u3189",
+   "vi": "Chưa có đệ tử tiêu biểu để lưu danh."
+  },
+  {
+   "k": "u3190",
+   "vi": "Không tìm thấy đệ tử tiêu biểu."
+  },
+  {
+   "k": "u3191",
+   "vi": "Đệ tử đang giữ chức/công vụ; hãy hoàn tất trước khi lưu danh."
+  },
+  {
+   "k": "u3192",
+   "vi": "{name} rời danh sách đệ tử tiêu biểu; không trừ tổng số đệ tử đang có.",
+   "bien": {
+    "name": "d.name"
+   }
+  },
+  {
+   "k": "u3193",
+   "vi": "Chiêu dân chỉ dành cho thôn/thành."
+  },
+  {
+   "k": "u3194",
+   "vi": "Đang có một hộ dân chờ quyết định."
+  },
+  {
+   "k": "u3195",
+   "vi": "Cần 6 năm giữa các đợt chiêu dân."
+  },
+  {
+   "k": "u3196",
+   "vi": "Cần xây Khu dân cư để tiếp nhận hộ dân mới."
+  },
+  {
+   "k": "u3197",
+   "vi": "Đủ tám hộ dân tiêu biểu, hãy đưa một hộ vào hộ tịch cũ trước."
+  },
+  {
+   "k": "u3198",
+   "vi": "Cần 25 linh thạch để phát thông cáo chiêu dân."
+  },
+  {
+   "k": "u3199",
+   "vi": "Phát thông cáo chiêu dân (25 LT); {surname} gồm {members} người xin vào làng.",
+   "bien": {
+    "surname": "surname",
+    "members": "members"
+   }
+  },
+  {
+   "k": "u3200",
+   "vi": "Không có hộ dân chờ quyết định."
+  },
+  {
+   "k": "u3201",
+   "vi": "Hộ dân đã rời đi do quá hạn xử lý."
+  },
+  {
+   "k": "u3202",
+   "vi": "Quyết định nhập cư không hợp lệ."
+  },
+  {
+   "k": "u3203",
+   "vi": "Thiếu Khu dân cư để đón người mới."
+  },
+  {
+   "k": "u3204",
+   "vi": "Danh sách hộ dân tiêu biểu đã đầy."
+  },
+  {
+   "k": "u3205",
+   "vi": "Không đủ lương thực/vật liệu cấp nhà cho hộ mới."
+  },
+  {
+   "k": "u3206",
+   "vi": "Dân số"
+  },
+  {
+   "k": "u3207",
+   "vi": "Đón {name} ({members} người) vào làng; cấp lương thực và vật liệu định cư.",
+   "bien": {
+    "name": "family.name",
+    "members": "family.members"
+   }
+  },
+  {
+   "k": "u3208",
+   "vi": "Từ chối đơn định cư của {name}; không trừ thêm tài nguyên.",
+   "bien": {
+    "name": "family.name"
+   }
+  },
+  {
+   "k": "u3209",
+   "vi": "Chưa có hộ dân để phân công nghề."
+  },
+  {
+   "k": "u3210",
+   "vi": "Hộ dân không tồn tại trong sổ."
+  },
+  {
+   "k": "u3211",
+   "vi": "Nghề mới không hợp lệ hoặc trùng nghề hiện tại."
+  },
+  {
+   "k": "u3212",
+   "vi": "Hộ dân cần ổn định ba năm trước khi đổi nghề."
+  },
+  {
+   "k": "u3213",
+   "vi": "Hộ dân đang thực hiện công vụ; không đổi nghề giữa chừng."
+  },
+  {
+   "k": "u3214",
+   "vi": "Cần năm năm giữa hai lần chuyển nghề."
+  },
+  {
+   "k": "u3215",
+   "vi": "Không đủ 30 linh thạch và 20 lương thực để đào tạo nghề."
+  },
+  {
+   "k": "u3216",
+   "vi": "Chuyển {name} sang nghề {label}, tiêu 30 LT và 20 lương thực.",
+   "bien": {
+    "name": "family.name",
+    "label": "job.label"
+   }
+  },
+  {
+   "k": "u3217",
+   "vi": "Khu nuôi linh thú cảnh đã có một linh thú."
+  },
+  {
+   "k": "u3218",
+   "vi": "Loài linh thú cảnh không hợp lệ."
+  },
+  {
+   "k": "u3219",
+   "vi": "Cần đạt cấp cơ nghiệp {v1} để nuôi {name}.",
+   "bien": {
+    "v1": "pet.minLevel + 1",
+    "name": "pet.name"
+   }
+  },
+  {
+   "k": "u3220",
+   "vi": "Thiếu tài nguyên chuẩn bị khu nuôi linh thú cảnh."
+  },
+  {
+   "k": "u3221",
+   "vi": "Đón {name} vào khu nuôi linh thú cảnh (dữ liệu mod, không tạo NPC thật).",
+   "bien": {
+    "name": "s.petCourt.name"
+   }
+  },
+  {
+   "k": "u3222",
+   "vi": "Không có linh thú cảnh hợp lệ đang được nuôi."
+  },
+  {
+   "k": "u3223",
+   "vi": "Hãy để linh thú làm quen với nơi ở ít nhất một năm."
+  },
+  {
+   "k": "u3224",
+   "vi": "Cần ít nhất ba năm giữa hai lần chăm sóc."
+  },
+  {
+   "k": "u3225",
+   "vi": "Linh thú đã đạt mức thân thiết tối đa trong phiên bản này."
+  },
+  {
+   "k": "u3226",
+   "vi": "Không đủ tài nguyên để chăm sóc linh thú cảnh."
+  },
+  {
+   "k": "u3227",
+   "vi": "Chăm sóc {name}, mức thân thiết {v1}/10.",
+   "bien": {
+    "name": "court.name",
+    "v1": "bond + 1"
+   }
+  },
+  {
+   "k": "u3228",
+   "vi": "Chưa có hộ dân trong sổ theo dõi."
+  },
+  {
+   "k": "u3229",
+   "vi": "Không tìm thấy hộ dân."
+  },
+  {
+   "k": "u3230",
+   "vi": "Hộ dân đang giữ chức hoặc thực hiện công vụ; hãy hoàn tất trước khi lưu hộ tịch."
+  },
+  {
+   "k": "u3231",
+   "vi": "{name} chuyển khỏi sổ theo dõi nghề nghiệp; không trừ dân số đã định cư.",
+   "bien": {
+    "name": "family.name"
+   }
+  },
+  {
+   "k": "u3232",
+   "vi": "Hoạt động điền viên không tồn tại."
+  },
+  {
+   "k": "u3233",
+   "vi": "Đã có một vụ điền viên đang trồng/đợi thu hoạch."
+  },
+  {
+   "k": "u3234",
+   "vi": "Cần nghỉ hai năm kể từ lần thu hoạch trước."
+  },
+  {
+   "k": "u3235",
+   "vi": "Thiếu tài nguyên chuẩn bị điền viên."
+  },
+  {
+   "k": "u3236",
+   "vi": "Bắt đầu {name}, thu hoạch sau {duration} năm sản xuất tại căn cứ.",
+   "bien": {
+    "name": "def.name",
+    "duration": "def.duration"
+   }
+  },
+  {
+   "k": "u3237",
+   "vi": "Chưa đến kỳ thu hoạch điền viên."
+  },
+  {
+   "k": "u3238",
+   "vi": "Kho đã đầy; cần có chỗ trước khi thu hoạch."
+  },
+  {
+   "k": "u3239",
+   "vi": "Thu hoạch {name}; sản lượng đã về kho lãnh địa.",
+   "bien": {
+    "name": "def.name"
+   }
+  },
+  {
+   "k": "u3240",
+   "vi": "Tùy chọn biến cố mở rộng không hợp lệ."
+  },
+  {
+   "k": "u3241",
+   "vi": "Cần giải quyết biến cố hiện tại trước khi thay đổi danh sách biến cố."
+  },
+  {
+   "k": "u3242",
+   "vi": "Bật biến cố mở rộng với nhiều loại tình huống."
+  },
+  {
+   "k": "u3243",
+   "vi": "Chỉ sử dụng biến cố gốc 0.4.0."
+  },
+  {
+   "k": "u3244",
+   "vi": "Tùy chọn biến cố không hợp lệ."
+  },
+  {
+   "k": "u3245",
+   "vi": "Đang có biến cố cần giải quyết, không thể tắt giữa chừng."
+  },
+  {
+   "k": "u3246",
+   "vi": "Bật biến cố quản trị; biến cố đầu tiên có thể xuất hiện sau ít nhất 8 năm."
+  },
+  {
+   "k": "u3247",
+   "vi": "Tạm tắt biến cố quản trị."
+  },
+  {
+   "k": "u3248",
+   "vi": "Không có biến cố được phiên bản này hỗ trợ để giải quyết."
+  },
+  {
+   "k": "u3249",
+   "vi": "Quyết sách không hợp lệ."
+  },
+  {
+   "k": "u3250",
+   "vi": "Đã quá hạn xử lý biến cố. Hãy để thời gian thế giới cập nhật."
+  },
+  {
+   "k": "u3251",
+   "vi": "Không đủ {key} để thực hiện quyết sách.",
+   "bien": {
+    "key": "key"
+   }
+  },
+  {
+   "k": "u3252",
+   "vi": "Xử lý {title}: {name}.",
+   "bien": {
+    "title": "cfg.title",
+    "name": "option.name"
+   }
+  },
+  {
+   "k": "u3253",
+   "vi": "Công trình không tồn tại."
+  },
+  {
+   "k": "u3254",
+   "vi": "Chưa đủ quy mô để xây công trình này."
+  },
+  {
+   "k": "u3255",
+   "vi": "Đã đạt giới hạn số công trình loại này ở cấp hiện tại."
+  },
+  {
+   "k": "u3256",
+   "vi": "Ngân khố hoặc vật liệu không đủ."
+  },
+  {
+   "k": "u3257",
+   "vi": "Hoàn thành {name} (cấp {v1}).",
+   "bien": {
+    "name": "def.name",
+    "v1": "built + 1"
+   }
+  },
+  {
+   "k": "u3258",
+   "vi": "Chính sách không tồn tại."
+  },
+  {
+   "k": "u3259",
+   "vi": "Đổi định hướng: {label}.",
+   "bien": {
+    "label": "chosen.label"
+   }
+  },
+  {
+   "k": "u3260",
+   "vi": "Chưa qua 5 năm kể từ đại lễ trước."
+  },
+  {
+   "k": "u3261",
+   "vi": "Cần 40 linh thạch ngân khố và 40 lương thực."
+  },
+  {
+   "k": "u3262",
+   "vi": "Mở lễ hội mùa màng, lòng dân thêm gắn bó."
+  },
+  {
+   "k": "u3263",
+   "vi": "Mở kỳ luận đạo, danh tiếng tông môn lan xa."
+  },
+  {
+   "k": "u3264",
+   "vi": "Cơ nghiệp đã đạt cấp tối đa trong phiên bản này."
+  },
+  {
+   "k": "u3265",
+   "vi": "Chưa đạt điều kiện: {v1}",
+   "bien": {
+    "v1": "failures.join('; ')"
+   }
+  },
+  {
+   "k": "u3266",
+   "vi": "Thăng cấp thành {v1}!",
+   "bien": {
+    "v1": "p.levels[s.level]"
+   }
+  },
+  {
+   "k": "u3267",
+   "vi": "Tên không được để trống."
+  },
+  {
+   "k": "u3268",
+   "vi": "Đổi tên cơ nghiệp thành {name}.",
+   "bien": {
+    "name": "s.name"
+   }
+  },
+  {
+   "k": "u3269",
+   "vi": "Hành động không được hỗ trợ."
+  },
+  {
+   "k": "u3270",
+   "vi": "Không còn quyền quản lý thế lực gốc; nội vụ mod tạm ngừng tới khi khôi phục quyền hợp lệ."
+  },
+  {
+   "k": "u3271",
+   "vi": "Động phủ gốc không còn, cơ nghiệp tạm ngừng sản xuất đến khi được gắn lại."
+  },
+  {
+   "k": "u3272",
+   "vi": "Thao tác lãnh địa thất bại:"
+  },
+  {
+   "k": "u3273",
+   "vi": "Không thể thao tác."
+  },
+  {
+   "k": "u3274",
+   "vi": "Chuyển cơ nghiệp về động phủ?"
+  },
+  {
+   "k": "u3275",
+   "vi": "Xác nhận chuyển"
+  },
+  {
+   "k": "u3276",
+   "vi": "Không thể mở xác nhận chuyển cơ nghiệp:"
+  },
+  {
+   "k": "u3278",
+   "vi": "lòng dân"
+  },
+  {
+   "k": "u3279",
+   "vi": "phòng thủ"
+  },
+  {
+   "k": "u3280",
+   "vi": "dân/đệ tử"
+  },
+  {
+   "k": "u3281",
+   "vi": "Tạo NPC mới"
+  },
+  {
+   "k": "u3282",
+   "vi": "{id} (tái bổ nhiệm -30%)",
+   "bien": {
+    "id": "npc.ten || id"
+   }
+  },
+  {
+   "k": "u3283",
+   "vi": "Nhân vật chưa có quyền mở bảng quản lý "
+  },
+  {
+   "k": "u3286",
+   "vi": " của game."
+  },
+  {
+   "k": "u3287",
+   "vi": "Không có trường HUD adminOpen"
+  },
+  {
+   "k": "u3288",
+   "vi": "tông"
+  },
+  {
+   "k": "u3289",
+   "vi": "nhà"
+  },
+  {
+   "k": "u3290",
+   "vi": " của game · "
+  },
+  {
+   "k": "u3291",
+   "vi": " LT/kỳ. Trong túi: "
+  },
+  {
+   "k": "u3292",
+   "vi": "Số linh thạch"
+  },
+  {
+   "k": "u3293",
+   "vi": "Hãy nhập số nguyên từ 1 đến số linh thạch trong túi."
+  },
+  {
+   "k": "u3294",
+   "vi": "Nộp vào kho "
+  },
+  {
+   "k": "u3295",
+   "vi": " của game?"
+  },
+  {
+   "k": "u3296",
+   "vi": "Chuyển "
+  },
+  {
+   "k": "u3297",
+   "vi": " LT từ túi riêng vào kho "
+  },
+  {
+   "k": "u3298",
+   "vi": "Nộp kho"
+  },
+  {
+   "k": "u3299",
+   "vi": "Quyền, địa điểm, kiếp hoặc số dư đã thay đổi. Hãy mở lại kho."
+  },
+  {
+   "k": "u3300",
+   "vi": "Nộp linh thạch"
+  },
+  {
+   "k": "u3301",
+   "vi": "Quản lý"
+  },
+  {
+   "k": "u3302",
+   "vi": "Mở quản lý {label} của game",
+   "bien": {
+    "label": "label"
+   }
+  },
+  {
+   "k": "u3303",
+   "vi": " việc nghị sự"
+  },
+  {
+   "k": "u3304",
+   "vi": "Kho game: {v1} LT · Thu chi: {v2}{v3} LT/kỳ{v4}. Dữ liệu từ game gốc, không phải kho mod.",
+   "bien": {
+    "v1": "format(Number(view.treasury.stones) || 0)",
+    "v2": "Number(view.treasury.net) >= 0 ? '+' : ''",
+    "v3": "format(Number(view.treasury.net) || 0)",
+    "v4": "view.council?.open ? ' · ' + view.council.open + ' việc nghị sự' : ''"
+   }
+  },
+  {
+   "k": "u3305",
+   "vi": "Sơ đồ kiến thiết · 0.8.0"
+  },
+  {
+   "k": "u3306",
+   "vi": "Mở sơ đồ công trình và khu sinh hoạt"
+  },
+  {
+   "k": "u3307",
+   "vi": "🏡 Phủ thành chủ"
+  },
+  {
+   "k": "u3308",
+   "vi": "⛩️ Nội phủ tông chủ"
+  },
+  {
+   "k": "u3309",
+   "vi": "Chưa rõ cấp"
+  },
+  {
+   "k": "u3310",
+   "vi": "Đã xây {n} công trình",
+   "bien": {
+    "n": "n"
+   }
+  },
+  {
+   "k": "u3311",
+   "vi": "Chưa xây"
+  },
+  {
+   "k": "u3312",
+   "vi": "🌾 Khu điền viên"
+  },
+  {
+   "k": "u3313",
+   "vi": "Đang triển khai: "
+  },
+  {
+   "k": "u3314",
+   "vi": "Vụ cũ"
+  },
+  {
+   "k": "u3315",
+   "vi": "Chưa gieo trồng"
+  },
+  {
+   "k": "u3316",
+   "vi": "🐾 Khu linh thú cảnh"
+  }
+ ]
+}

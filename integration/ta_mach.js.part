@@ -1,0 +1,1091 @@
+/* Vạn Kiếp · Tà Mạch — mod con độc lập của Tiên Duyên 2.0 Beta.2 RC2.
+ * Chỉ sử dụng modAction/h.setData, reserveNpc, modifiers và UI đã công bố.
+ * Không bắt NPC sau giao chiến, không đổi danh phận/hảo cảm/giới tính game.
+ */
+(function () {
+  'use strict';
+  const ID = 'vkt_ta_mach';
+  const ROOT_ID = 'van_kiep_tien_tai'; // Gói mẹ Tiên Duyên: game chỉ thấy ID này là mod đang chạy.
+  const JOB_LABEL = 'Dịch ước Tà Mạch';
+  const VERSION = '0.2.0';
+  const FRAMEWORK = 'vkt-framework/1';
+  const DATA_SCHEMA = 'vkt-ta-mach/1'; // Giữ schema 0.1; các trường 0.2 chỉ là bổ sung tùy chọn.
+  const FOES = new Set(['hiem_khich', 'ke_thu', 'tu_thu']);
+  // RC49: linh thiện của Ngự Trù dùng để xoa dịu người phục dịch. Mã/tên/phẩm cấp khớp content/items/vkt_am_thuc_linh_thien.yaml.
+  const DISH_PREFIX = 'item.van_kiep_tien_tai_am_thuc_';
+  const DISHES = Object.freeze({
+    chao_linh_tuc: ['Cháo Linh Túc', 2], canh_thanh_tam: ['Canh Thanh Tâm', 2], nam_nuong_suong: ['Tinh Sương Nấm Nướng', 2],
+    com_nam_huong: ['Cơm Nấm Hương Linh', 2], ngu_hoa_tra: ['Ngũ Hoa Mật Trà', 3], ngan_lan_chung: ['Ngân Lân Ngư Chưng', 3],
+    yeu_nhuc_ham: ['Yêu Nhục Hầm Nấm', 3], bach_hoa_banh: ['Bách Hoa Linh Bính', 3], duoc_huong_duong: ['Dược Hương Dưỡng Thang', 4],
+    bang_lien_canh: ['Băng Liên Ngân Ngư Canh', 4], thien_huong_tiem: ['Thiên Hương Yêu Nhục Tiềm', 5], van_linh_yen: ['Vạn Linh Tiểu Yến', 6]
+  });
+  // Lòng tin cộng thêm theo phẩm cấp món; người đang oán giận (lòng tin ≤ 40) được dịu thêm.
+  const dishLoyalty = (grade, loyalty) => 3 + 2 * Number(grade) + (Number(loyalty) <= 40 ? 3 : 0);
+  const PROTECTED = new Set(['dao_lu', 'phu_the', 'phu_quan', 'the_tu', 'nhi_tu']);
+  const MAX_CONTRACTS = 3;
+  const MAX_JOURNAL = 36;
+  const MAX_NPC_LEDGERS = 128;
+  const CONTRACT_PRICE = 280;
+  const CONTRACT_WAGE = 90;
+  const CONTRACT_YEARS = 12;
+  const MAX_SETTLEMENT_YEARS = 20;
+  const REWARD_PRICE = 125;
+  const AMENDS_PRICE = 320;
+  const JOBS = Object.freeze({ canh_cua: 'Trấn giữ cửa động', do_tin: 'Dò tin tức', che_dau: 'Che giấu tung tích', chuoc_nghiep: 'Chuộc lỗi và giúp người' });
+  const GENDER_PILL_ID = 'item.van_kiep_tien_tai_am_duong_chuyen_linh_dan';
+  const MANUALS = Object.freeze({
+    u_minh: { name: 'U Minh Tàng Tức Quyết', realm: 0, cost: 220, ink: 0, damage: 0.04, backlash: 0.015, heat: 8, karma: 4,
+      text: 'Giấu hơi thở trong tầng sương âm. Sát chiêu mạnh hơn đôi chút, nhưng tâm cảnh khó giữ khi đột phá.' },
+    huyet_anh: { name: 'Huyết Ảnh Nghịch Mạch', realm: 2, cost: 850, ink: 2, damage: 0.08, backlash: 0.035, heat: 15, karma: 8,
+      text: 'Tạo một mạch nghịch chạy bên ngoài chính kinh. Khi xuất thủ, bóng đỏ hiện trước lưỡi kiếm.' },
+    cuu_u: { name: 'Cửu U Đoạt Phách Kinh', realm: 3, cost: 2300, ink: 4, damage: 0.12, backlash: 0.06, heat: 24, karma: 15,
+      text: 'Lấy sát ý kết thành một ấn; công lực bộc phát, thiên kiếp cũng thêm phần hiểm.' }
+  });
+  const SCENES = Object.freeze({
+    thu_tan: {
+      title: 'Tàn thư dưới mưa',
+      prologue: 'Trên trang sách ướt, một mạch bút đen vẫn chưa tan. Chữ cuối cùng nhắc rằng: sức mạnh không trả tiền ngay, nhưng món nợ chưa bao giờ mất.',
+      choices: [
+        { id: 'giu_mach', title: 'Giữ lấy bí ấn', cost: 120, ink: 1, heat: 12, karma: 7,
+          text: 'Bạn khép sách, đem nét mực cất vào thức hải. Đêm ấy, tiếng mưa dường như gõ vào tận kinh mạch.' },
+        { id: 'dot_sach', title: 'Đốt tàn chương', cost: 100, ink: 0, heat: -10, karma: -4,
+          text: 'Một ngọn lửa nhỏ trả mực về tro. Bạn không quên nội dung, nhưng chọn không để nó dẫn đường.' }
+      ]
+    },
+    co_mieu: {
+      title: 'Bóng chuông cổ miếu',
+      prologue: 'Giữa mái miếu không bóng người, tiếng chuông vang ba lượt. Mỗi tiếng như một lời chất vấn: tu đạo vì trường sinh, hay vì không còn biết quay về?',
+      choices: [
+        { id: 'nghich_chuong', title: 'Dẫn sát niệm vào chuông', cost: 220, ink: 2, heat: 17, karma: 9,
+          text: 'Tiếng chuông thứ tư không ai đánh mà ngân lên. Một phù văn hiện giữa bàn tay; lưng trời thoáng có mây đen.' },
+        { id: 'tinh_tam', title: 'Ngồi thiền đến sáng', cost: 130, ink: 0, heat: -14, karma: -3,
+          text: 'Đêm dài như một đời. Khi mở mắt, tiếng chuông im, chỉ còn mùi cỏ ướt và khí tức ổn định.' }
+      ]
+    },
+    so_nghiep: {
+      title: 'Sổ nghiệp vô danh',
+      prologue: 'Bên bậc đá có quyển sổ chỉ ghi việc đã làm, không ghi người làm. Những hàng mực bị gạch đi vẫn để lại hằn giấy sâu như vết kiếm.',
+      choices: [
+        { id: 'che_giau', title: 'Che một trang sổ', cost: 180, ink: 1, heat: 16, karma: 8,
+          text: 'Trang giấy lật sang mặt trắng. Chuyện cũ chưa biến mất; chỉ có kẻ truy tìm phải tốn thêm thời gian.' },
+        { id: 'ghi_no', title: 'Ghi lại khoản nợ', cost: 240, ink: 0, heat: -12, karma: -6,
+          text: 'Bạn viết từng chữ chậm rãi, không xin tha thứ. Bóng nắng trên trang sổ bỗng rõ hơn một chút.' }
+      ]
+    },
+    luc_gioi: {
+      title: 'Lời hỏi ở cửa ải',
+      prologue: 'Một tấm bia cổ ghi: đạo không tự phân trắng đen, người cầm kiếm phải tự trả lời sau nhát kiếm. Lối đi phía trước tách làm hai.',
+      choices: [
+        { id: 'bo_tat', title: 'Bước vào đường tắt', cost: 260, ink: 2, heat: 20, karma: 11,
+          text: 'Con đường ngắn hơn, nhưng vết giày in xuống đất không tan. Bạn biết mình vừa nhận thêm một món nợ.' },
+        { id: 'duong_dai', title: 'Đi theo đường dài', cost: 140, ink: 0, heat: -8, karma: -3,
+          text: 'Bạn đi vòng qua sườn núi. Đường xa không ban công lực, nhưng trời sáng mà tay áo vẫn sạch.' }
+      ]
+    },
+    mac_ly: { title: 'Mặc lý tàng phong', after: ['thu_tan'],
+      prologue: 'Qua ba tầng núi, bạn tìm được đường hầm nơi những tờ sách ướt từng được hong khô. Một vệt mực dưới nền đá hình như đang chỉ đường, nhưng không hề phát ra linh lực.',
+      choices: [
+        { id: 'an_muc', title: 'Dùng mực chép lời nguyền', cost: 270, ink: 2, heat: 15, karma: 9,
+          text: 'Mực ngấm qua giấy, lời thề hiện ra dưới trăng. Bạn nghe tiếng tim mình nặng đi, không có sức mạnh nào ban xuống miễn phí.' },
+        { id: 'luu_chung', title: 'Sao lại để làm chứng', cost: 200, ink: 0, heat: -8, karma: -4,
+          text: 'Bạn giữ cả trang đầu lẫn trang cuối, phòng khi một ngày chính mình định quên đoạn giữa.' }
+      ] },
+    mac_an: { title: 'Ấn vỡ trong sương', afterChoice: ['mac_ly', 'an_muc'],
+      prologue: 'Lời nguyền được chép lên tay áo. Đến đêm thứ bảy, nét cuối cùng nứt ra như có người kéo chỉ từ bên kia tấm vải.',
+      choices: [
+        { id: 'gia_co', title: 'Khóa mực vào tâm mạch', cost: 410, ink: 2, heat: 20, karma: 11,
+          text: 'Bạn đóng kín cửa động, nhìn bóng mình hiện hai lần trên vách. Ma ấn dày thêm, nhưng giấc ngủ không còn bình yên.' },
+        { id: 'cat_an', title: 'Cắt bỏ ấn nứt', cost: 280, ink: 0, heat: -10, karma: -5,
+          text: 'Một vệt mực cháy thành tro, để lại cảm giác trống rỗng trong kinh mạch. Bạn chấp nhận mất điều đã giành.' }
+      ] },
+    mac_giai: { title: 'Chữ cuối trên đá', afterChoice: ['mac_ly', 'luu_chung'],
+      prologue: 'Những bản chép dẫn đến một tảng đá không ghi công pháp, chỉ ghi tên những lời hứa bị lãng quên.',
+      choices: [
+        { id: 'giu_bi_mat', title: 'Giữ bí mật cho riêng mình', cost: 260, ink: 1, heat: 10, karma: 5,
+          text: 'Đá im lặng. Bí mật chỉ có một người giữ sẽ nhẹ hơn lời thề, nhưng nặng hơn đá.' },
+        { id: 'cong_bo', title: 'Khắc lại lời chứng', cost: 350, ink: 0, heat: -13, karma: -7,
+          text: 'Bạn khắc chữ trên đá giữa ban ngày. Không ai đến cảm tạ; chỉ có tiếng đục gõ đều như lời nhận lỗi.' }
+      ] },
+    mac_ket: { title: 'Mặc ấn quy trần', afterAny: ['mac_an', 'mac_giai'],
+      prologue: 'Mùa mưa năm ấy trở lại. Đường hầm cũ đã sụp một nửa, còn trang sách đầu tiên chỉ còn mùi giấy ẩm.',
+      choices: [
+        { id: 'giu_tro', title: 'Mang tro mực theo người', cost: 390, ink: 1, heat: 7, karma: 4,
+          text: 'Bạn gói tro vào một túi vải, tự nhận sẽ nhớ cả việc đúng lẫn sai khi trở lại nơi này.' },
+        { id: 'tra_tro', title: 'Trả tro về núi', cost: 440, ink: 0, heat: -16, karma: -8,
+          text: 'Bạn trải tro xuống lòng đất, không xin xóa nợ. Núi không đáp, nhưng cơn mưa đêm dần lặng.' }
+      ] },
+    thanh_am: { title: 'Tiếng gọi qua tam canh', after: ['co_mieu'],
+      prologue: 'Người qua đường không dám ngủ gần miếu. Đêm ấy, bạn chỉ nghe tiếng chuông vọng lại mỗi khi nhớ đến một việc từng làm.',
+      choices: [
+        { id: 'goi_chuong', title: 'Gọi tiếng chuông thứ tư', cost: 290, ink: 2, heat: 16, karma: 8,
+          text: 'Âm thanh dội vào thức hải. Những gì tưởng đã chôn lại hiện rõ hơn lúc ban đầu.' },
+        { id: 'lang_nghe', title: 'Ngồi nghe đến sáng', cost: 190, ink: 0, heat: -9, karma: -3,
+          text: 'Bạn không gọi thêm một tiếng nào, chỉ lắng nghe âm thanh cuối cùng tan sau núi.' }
+      ] },
+    thanh_cuong: { title: 'Tâm ma vấn chuông', afterChoice: ['thanh_am', 'goi_chuong'],
+      prologue: 'Tiếng thứ tư cứ quanh quẩn. Mỗi lần định ngủ, bạn lại nghe một câu hỏi: có bao nhiêu phần sức mạnh là do chính mình chịu trách nhiệm?',
+      choices: [
+        { id: 'dao_nguoc', title: 'Đảo ngược lời vấn', cost: 420, ink: 2, heat: 20, karma: 13,
+          text: 'Bạn dùng tà khí át tiếng chuông. Đêm trở nên yên lặng, nhưng tiếng yên lặng ấy không giống bình an.' },
+        { id: 'nhan_loi', title: 'Nhận lời chất vấn', cost: 380, ink: 0, heat: -12, karma: -7,
+          text: 'Bạn đáp từng câu, kể cả khi câu trả lời khiến mình khó chịu. Từ đó chuông ít vọng hơn.' }
+      ] },
+    thanh_tinh: { title: 'Bậc đá không bóng', afterChoice: ['thanh_am', 'lang_nghe'],
+      prologue: 'Dưới bậc đá cuối miếu có những vết khắc của người đến trước. Không ai để tên, chỉ có năm tháng và lời nhận lỗi.',
+      choices: [
+        { id: 'xoa_ten', title: 'Xóa một hàng vết khắc', cost: 260, ink: 1, heat: 10, karma: 6,
+          text: 'Đá trơn nhẵn nhưng lòng không nhẹ thêm. Việc đã qua không biến mất chỉ vì chữ không còn.' },
+        { id: 'giu_dau', title: 'Giữ dấu vết cũ', cost: 300, ink: 0, heat: -10, karma: -5,
+          text: 'Bạn quét rêu, để từng nét khắc hiện rõ. Có những lời nhắc đáng được tồn tại.' }
+      ] },
+    thanh_ket: { title: 'Chuông tắt dưới trăng', afterAny: ['thanh_cuong', 'thanh_tinh'],
+      prologue: 'Đến ngày miếu được sửa lại, người ta không tìm thấy quả chuông. Chỉ còn chiếc móc trống dưới xà gỗ.',
+      choices: [
+        { id: 'giu_am', title: 'Giữ tiếng chuông trong lòng', cost: 400, ink: 1, heat: 5, karma: 5,
+          text: 'Bạn đi mà không ngoảnh lại. Câu hỏi cuối cùng theo chân vào những năm sau.' },
+        { id: 'thao_tu', title: 'Tháo chấp niệm', cost: 430, ink: 0, heat: -15, karma: -8,
+          text: 'Bạn chắp tay trước xà trống. Không cần chuông ngân, người vẫn có thể tự cảnh tỉnh.' }
+      ] },
+    chung_but: { title: 'Ngọn bút của chủ nợ', after: ['so_nghiep'],
+      prologue: 'Trong mép bìa sổ nghiệp có một cây bút gãy. Mỗi lần gạch nợ, nét mực còn đậm hơn trước.',
+      choices: [
+        { id: 'doi_so', title: 'Đổi thứ tự các món nợ', cost: 330, ink: 2, heat: 14, karma: 10,
+          text: 'Bạn đẩy khoản nợ lớn xuống cuối. Sổ nhìn gọn hơn, nhưng tổng vẫn không thay đổi.' },
+        { id: 'kiem_soat', title: 'Kiểm lại từng trang', cost: 240, ink: 0, heat: -10, karma: -4,
+          text: 'Bạn giữ nét chữ nguyên, kể cả những dòng làm mình mất mặt.' }
+      ] },
+    so_giau: { title: 'Mực chìm đáy giếng', afterChoice: ['chung_but', 'doi_so'],
+      prologue: 'Bạn giấu những trang khó đọc xuống giếng đá. Mặt nước phẳng lặng, nhưng mỗi đêm lại vọng tiếng lật giấy.',
+      choices: [
+        { id: 'niem_phong', title: 'Niêm giếng bằng tà ấn', cost: 470, ink: 2, heat: 21, karma: 13,
+          text: 'Phong ấn đè xuống mặt nước. Giếng im, còn tội lỗi được ghi thêm một lớp.' },
+        { id: 'truc_voi', title: 'Vớt sổ lên nhận nợ', cost: 350, ink: 0, heat: -12, karma: -7,
+          text: 'Bạn tự tay vớt giấy ướt. Không ai bắt gặp, nhưng bạn biết mình đã thôi trốn tránh.' }
+      ] },
+    so_xoa: { title: 'Đèn soi lời chứng', afterChoice: ['chung_but', 'kiem_soat'],
+      prologue: 'Ngọn đèn đặt bên sổ không soi ra vàng bạc, chỉ khiến các dòng viết sai hiện lên rõ mồn một.',
+      choices: [
+        { id: 'biet_loi', title: 'Ghi lại điều đã biết', cost: 340, ink: 0, heat: -12, karma: -6,
+          text: 'Bạn thay đoạn lý lẽ bao biện bằng một câu ngắn: việc này do chính ta làm.' },
+        { id: 'chet_giau', title: 'Giữ một trang chưa mở', cost: 250, ink: 1, heat: 13, karma: 7,
+          text: 'Một trang cuối được buộc chỉ đen. Chính việc không mở nó tạo nên tiếng xào xạc mỗi đêm.' }
+      ] },
+    so_ket: { title: 'Khi sổ khép lại', afterAny: ['so_giau', 'so_xoa'],
+      prologue: 'Sau nhiều mùa gió, sổ nghiệp không còn trang trắng. Bạn hiểu không ai có thể viết thay dòng kết của mình.',
+      choices: [
+        { id: 'viet_them', title: 'Ghi một lời hẹn mới', cost: 390, ink: 1, heat: 7, karma: 3,
+          text: 'Bạn ghi sẽ trả từng món nợ đã thấy rõ. Lời hứa không tự giảm nghiệp, nhưng là nơi khởi đầu.' },
+        { id: 'tra_so', title: 'Đem sổ về chỗ cũ', cost: 480, ink: 0, heat: -18, karma: -9,
+          text: 'Bạn đặt sổ lên bậc đá, không còn muốn thay đổi quá khứ bằng một nét bút.' }
+      ] },
+    ngoa_mon: { title: 'Cửa thứ ba', after: ['luc_gioi'],
+      prologue: 'Giữa hai lối đi bỗng hiện cửa thứ ba. Cửa không ghi đúng sai, chỉ có dòng chữ: mọi đường tắt đều có người trả giá.',
+      choices: [
+        { id: 'pha_mon', title: 'Phá cửa lấy đường', cost: 360, ink: 2, heat: 18, karma: 10,
+          text: 'Cửa gãy, lối đi mở ra. Bạn bước qua trước khi bụi lắng, nghe sau lưng tiếng đá đổ kéo dài.' },
+        { id: 'di_vong', title: 'Đi vòng tìm lối cũ', cost: 240, ink: 0, heat: -9, karma: -4,
+          text: 'Đường xa mất thêm ngày, nhưng bạn không để lại cửa gãy cho người đến sau.' }
+      ] },
+    loi_tat: { title: 'Bóng chân sau cửa', afterChoice: ['ngoa_mon', 'pha_mon'],
+      prologue: 'Cánh cửa gãy đã biến mất, nhưng tiếng đá sụp vẫn vọng sau bước chân. Bạn thấy vết nứt chạy dọc vách núi.',
+      choices: [
+        { id: 'day_nut', title: 'Dùng tà ấn khóa nứt', cost: 470, ink: 2, heat: 20, karma: 10,
+          text: 'Ấn phù lấp kín vết rạn. Mỗi lần vận khí, vết khóa vẫn nóng lên dưới da.' },
+        { id: 'lap_loi', title: 'Lấp lối đi sau lưng', cost: 430, ink: 0, heat: -11, karma: -6,
+          text: 'Bạn bỏ công lấp từng khe hở, để người sau không phải trả món nợ do mình gây ra.' }
+      ] },
+    loi_dai: { title: 'Đường mòn không người', afterChoice: ['ngoa_mon', 'di_vong'],
+      prologue: 'Đường vòng dẫn qua mạch núi quanh co. Những dấu chân cũ đã mờ; không ai biết người đầu tiên từng chọn nó vì điều gì.',
+      choices: [
+        { id: 'khac_bia', title: 'Khắc bia chỉ lối', cost: 350, ink: 0, heat: -13, karma: -6,
+          text: 'Bạn để lời nhắn đơn giản cho người đến sau, không ký tên.' },
+        { id: 'giu_loi', title: 'Giấu lối đi cho riêng mình', cost: 280, ink: 1, heat: 12, karma: 7,
+          text: 'Bạn xóa dấu chân của chính mình. Có những bí mật đem lại lợi thế, nhưng cũng nuôi thêm e sợ.' }
+      ] },
+    loi_ket: { title: 'Dưới tấm bia hai đường', afterAny: ['loi_tat', 'loi_dai'],
+      prologue: 'Bạn quay lại nơi chia đường. Tấm bia vẫn ở đó; chỉ con người đứng trước bia là đã khác.',
+      choices: [
+        { id: 'tu_chon', title: 'Khắc tên đạo lộ', cost: 400, ink: 1, heat: 8, karma: 5,
+          text: 'Bạn khắc một chữ do mình chọn. Bia không phán xét, và cũng không nhận trách nhiệm thay bạn.' },
+        { id: 'khong_ten', title: 'Để bia vô danh', cost: 450, ink: 0, heat: -16, karma: -8,
+          text: 'Bạn lau sạch lớp bụi, để người đến sau tự đọc câu hỏi trên bia.' }
+      ] }
+  });
+  const STORY_ARCS = Object.freeze({
+    mac: { title: 'Mặc Ấn · Tàn Thư', scenes: ['thu_tan', 'mac_ly', 'mac_an', 'mac_giai', 'mac_ket'] },
+    chuong: { title: 'Cổ Miếu · Tâm Ma', scenes: ['co_mieu', 'thanh_am', 'thanh_cuong', 'thanh_tinh', 'thanh_ket'] },
+    so: { title: 'Sổ Nghiệp · Chủ Nợ', scenes: ['so_nghiep', 'chung_but', 'so_giau', 'so_xoa', 'so_ket'] },
+    loi: { title: 'Lục Giới · Đạo Tâm', scenes: ['luc_gioi', 'ngoa_mon', 'loi_tat', 'loi_dai', 'loi_ket'] }
+  });
+  const INCIDENTS = Object.freeze({
+    canh_cua: { title: 'Dấu chân cạnh động', text: 'Người giữ cửa phát hiện dấu chân lạ bên đường. Chưa xác minh đó là ai; lựa chọn chỉ xử lý dấu vết trong Tà Mạch.', choices: [
+      {id:'kiem_tra', title:'Thuê người dò vết', cost:80, loyalty:6, heat:3, karma:0, ink:0, text:'Dấu vết được dò xét, người phục dịch yên tâm hơn, nhưng đường dò cũng để lại dấu.'},
+      {id:'dong_cua', title:'Đóng cửa, không đuổi theo', cost:0, loyalty:-4, heat:-2, karma:0, ink:0, text:'Cửa đóng đến hết đêm. Không ai bị gán làm kẻ địch từ dấu chân chưa rõ.'}
+    ]},
+    do_tin: { title: 'Tin đồn hai mặt', text: 'Người dò tin thu được hai lời kể trái ngược. Không có chứng cứ đủ để kết luận bất cứ NPC thật nào liên quan.', choices: [
+      {id:'kiem_chung', title:'Bỏ tiền kiểm chứng', cost:115, loyalty:6, heat:-7, karma:-1, ink:0, text:'Bạn trả công kiểm chứng, chọn ghi nhận phần chưa biết thay vì buộc tội.'},
+      {id:'tung_tin', title:'Lợi dụng tin đồn', cost:0, loyalty:-7, heat:9, karma:6, ink:1, text:'Một tin đồn bị dùng làm công cụ. Lợi trước mắt đổi bằng món nợ về sau.'}
+    ]},
+    che_dau: { title: 'Bí mật suýt lộ', text: 'Đường che giấu xuất hiện sơ hở. Người làm việc xin bạn quyết định thay đường hay đẩy lỗi cho họ.', choices: [
+      {id:'doi_lo', title:'Đổi lộ tuyến', cost:150, loyalty:7, heat:-9, karma:0, ink:0, text:'Bạn chịu chi phí đổi lộ tuyến, không đổ lỗi cho người phục dịch.'},
+      {id:'do_loi', title:'Đổ lỗi cho người làm', cost:0, loyalty:-13, heat:7, karma:6, ink:0, text:'Lời trách khiến người làm xa lánh, nghiệp và truy xét đều nặng thêm.'}
+    ]},
+    chuoc_nghiep: { title: 'Món nợ chưa trả', text: 'Trên đường giúp người, người phục dịch nhắc đến khoản nợ cũ. Không một ai trong game bị tự động thay quan hệ.', choices: [
+      {id:'boi_hoan', title:'Bồi hoàn thêm', cost:160, loyalty:8, heat:-6, karma:-5, ink:0, text:'Một phần tiền được dùng để bù đắp việc cũ; nhân quả giảm ít, không biến mất.'},
+      {id:'lanh_quen', title:'Lảng tránh', cost:0, loyalty:-8, heat:4, karma:4, ink:0, text:'Bạn khép sổ sớm. Người phục dịch im lặng, nhưng lòng tin giảm xuống.'}
+    ]}
+  });
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, Number.isFinite(Number(value)) ? Number(value) : min));
+  const safeInt = (v, fallback = 0) => Number.isSafeInteger(Number(v)) ? Number(v) : fallback;
+  const yearOf = (run) => Math.floor(Number(run?.nam) || 0);
+  const scopeOf = (run) => String(run?.seed || '') + ':' + String(run?.kiep ?? '');
+  const cleanObject = (v) => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+  const recentLedger = (v) => Object.fromEntries(Object.entries(cleanObject(v))
+    .filter(([id, y]) => typeof id === 'string' && id.length <= 120 && Number.isFinite(Number(y)))
+    .sort((a, b) => Number(a[1]) - Number(b[1])).slice(-MAX_NPC_LEDGERS));
+  const current = (run, raw) => {
+    const old = cleanObject(raw);
+    if (old.schema !== DATA_SCHEMA || old.scope !== scopeOf(run)) {
+      return { schema: DATA_SCHEMA, scope: scopeOf(run), path: 'vo_dinh', technique: '', karma: 0,
+        heat: 0, ink: 0, lastPathYear: -999, lastManualYear: -999, lastPurifyYear: -999,
+        lastStoryYear: -999, lastPeaceYear: -999, lastInquiryYear: -999, contracts: {}, offers: {}, letters: {}, journal: [], storyChoices: {}, lastAmendsYear: -999 };
+    }
+    return {
+      ...old, schema: DATA_SCHEMA, scope: scopeOf(run),
+      path: ['vo_dinh', 'chinh', 'ta'].includes(old.path) ? old.path : 'vo_dinh',
+      technique: Object.prototype.hasOwnProperty.call(MANUALS, old.technique) ? old.technique : '',
+      karma: clamp(old.karma, 0, 1000), heat: clamp(old.heat, 0, 100), ink: clamp(old.ink, 0, 12),
+      contracts: cleanObject(old.contracts), offers: recentLedger(old.offers), letters: recentLedger(old.letters),
+      journal: Array.isArray(old.journal) ? old.journal.slice(-MAX_JOURNAL) : [],
+      storyChoices: safeStories(old.storyChoices === undefined ? priorStories(old.journal) : old.storyChoices),
+      lastAmendsYear: safeInt(old.lastAmendsYear, -999)
+    };
+  };
+  function priorStories(raw) {
+    const found = {};
+    for (const e of Array.isArray(raw) ? raw.slice(-MAX_JOURNAL) : []) {
+      if (typeof e?.title !== 'string') continue;
+      for (const [sceneId, scene] of Object.entries(SCENES)) {
+        const choice = scene.choices.find(c => e.title === scene.title + ' · ' + c.title);
+        if (choice) found[sceneId] = choice.id;
+      }
+    }
+    return found;
+  }
+  function safeStories(raw) {
+    const result = {};
+    for (const [key, choiceId] of Object.entries(cleanObject(raw))) {
+      if (Object.prototype.hasOwnProperty.call(SCENES,key) && SCENES[key].choices.some(c=>c.id===choiceId)) result[key] = choiceId;
+    }
+    return result;
+  }
+  function storyDenial(sceneId, d) {
+    const scene = SCENES[sceneId];
+    if (!scene) return 'Không tìm thấy hồi truyện.';
+    const choices = cleanObject(d.storyChoices);
+    if (choices[sceneId]) return 'Hồi truyện đã khép lại; xem lời kể trong Nhật Ký.';
+    if (scene.after && !scene.after.every(id => Boolean(choices[id]))) return 'Chưa trải qua hồi truyện trước.';
+    if (scene.afterChoice && choices[scene.afterChoice[0]] !== scene.afterChoice[1]) return 'Lựa chọn trước đã dẫn sang nhánh khác.';
+    if (scene.afterAny && !scene.afterAny.some(id => Boolean(choices[id]))) return 'Chưa đi đến kết cục của nhánh trước.';
+    return '';
+  }
+  function journal(d, run, title, text) {
+    const cleanTitle = String(title || '').slice(0, 75);
+    const cleanText = String(text || '').slice(0, 520);
+    return { ...d, journal: [...d.journal, { year: yearOf(run), title: cleanTitle, text: cleanText }].slice(-MAX_JOURNAL) };
+  }
+  function changeMeter(d, heat, karma, ink = 0) {
+    return { ...d, heat: clamp(d.heat + heat, 0, 100), karma: clamp(d.karma + karma, 0, 1000), ink: clamp(d.ink + ink, 0, 12) };
+  }
+  function userError(tt, text) {
+    const ErrorCtor = tt?.core?.['kernel/context']?.LoiNguoiChoi;
+    if (typeof ErrorCtor === 'function') throw new ErrorCtor(text);
+    throw new Error(text);
+  }
+  function requireRun(tt, ctx, args) {
+    const run = ctx?.run;
+    if (!run || !run.nhanVat || !run.npc || !run.seed || !Number.isFinite(Number(run.nam)))
+      userError(tt, 'Không tìm thấy kiếp đang chơi hợp lệ.');
+    if (!args || args.confirmed !== true || args.scope !== scopeOf(run) || Number(args.year) !== yearOf(run))
+      userError(tt, 'Xác nhận cũ hoặc đã đổi save, kiếp, năm. Hãy mở lại bảng Tà Mạch.');
+    return run;
+  }
+  function charge(tt, run, amount) {
+    const nv = run.nhanVat, currentGold = Number(nv.linhThach);
+    if (!Number.isFinite(currentGold) || currentGold < amount) userError(tt, 'Không đủ ' + amount + ' linh thạch.');
+    nv.linhThach = currentGold - amount;
+  }
+  // Cờ giữ việc của Tà Mạch: bản mới ghi ID gói mẹ + nhãn; bản cũ (save RC37–RC41) ghi ID mod con.
+  function jobIsMine(n) {
+    const j = n && n.modJob;
+    return !!j && (j.mod === ID || (j.mod === ROOT_ID && j.label === JOB_LABEL));
+  }
+  // Dịch ước là cưỡng ép của tà tu: hảo cảm KHÔNG còn là điều kiện. Thành bại tùy chênh lệch cảnh giới.
+  function coercionGap(run, n) {
+    const mine = Number(run?.nhanVat?.canhGioi), theirs = Number(n?.canhGioi);
+    return Number.isFinite(mine) && Number.isFinite(theirs) ? clamp(mine - theirs, -3, 3) : 0;
+  }
+  function knownNpc(run, id) {
+    if (typeof id !== 'string' || !id || id.length > 120 || !Object.prototype.hasOwnProperty.call(run.npc, id)) return null;
+    const n = run.npc[id];
+    return n && n.song !== false && n.chuaGap !== true && typeof n.ten === 'string' ? n : null;
+  }
+  const sectTiers = new Set(['mon_phai', 'tong_mon', 'dai_tong_mon']);
+
+  // staffView is read-only. meetStaff can materialize a virtual seat and is deliberately unused.
+  function sectDisciples(game, run, onlySect) {
+    const records = [];
+    const seen = new Set(), ambiguous = new Set();
+    const seats = run.factionSeats || {};
+    for (const key of onlySect ? [onlySect] : Object.keys(seats)) {
+      const occupants = seats[key];
+      if (!occupants || !Object.values(occupants).some(id =>
+        typeof id === 'string' && run.npc?.[id]?.factionRank === 'core_disciple')) continue;
+      const staff = game.staffView(key);
+      if (!staff || staff.destroyed || !sectTiers.has(staff.prosperity?.tier ?? run.factionLive?.[key]?.tier)) continue;
+      for (const member of staff.rows || []) {
+        // At a distance the native card omits the ID of an unmet, already-real NPC.
+        const cardId = member.npcId || member.meetId;
+        const id = cardId || occupants[member.seat];
+        const npc = run.npc?.[id];
+        if (!npc?.song || !npc.theLuc || (!cardId && (!npc.chuaGap || member.name !== npc.ten)) || member.rank !== 'core_disciple' || !member.title ||
+            member.self || member.meetSeat || npc.factionRank !== member.rank ||
+            npc.seat !== member.seat || occupants[member.seat] !== id ||
+            (member.meetId && member.meetId !== id)) continue;
+        if (seen.has(id)) { ambiguous.add(id); continue; }
+        seen.add(id);
+        records.push({id, key, npc, member, sect: staff.name || key});
+      }
+    }
+    return records.filter(r => !ambiguous.has(r.id)).sort((a,b) =>
+      a.sect.localeCompare(b.sect, 'vi') || a.npc.ten.localeCompare(b.npc.ten, 'vi') || a.id.localeCompare(b.id));
+  }
+
+  function busyReason(run, npc, id) {
+    if (npc.modJob && (npc.modJob.until == null || !Number.isFinite(Number(npc.modJob.until)) ||
+        Number(npc.modJob.until) > run.nam)) return 'NPC đang có việc.';
+    if (run.companions?.some(c => c.npc === id)) return 'NPC đang đồng hành.';
+    if (npc.expeditionUntil > run.nam) return 'NPC đang thám hiểm.';
+    return '';
+  }
+  function npcCanContract(run, npcId, d) {
+    const n = knownNpc(run, npcId);
+    if (!n) return 'NPC chưa quen biết, không tồn tại hoặc đã qua đời.';
+    if (d.path !== 'ta') return 'Phải chọn Tà Mạch trước khi mở khế ước.';
+    if (Object.prototype.hasOwnProperty.call(d.contracts, npcId)) return 'Người này đã ký dịch ước.';
+    if (Object.keys(d.contracts).length >= MAX_CONTRACTS) return 'Dịch ước đã đạt giới hạn ' + MAX_CONTRACTS + ' người.';
+    // NPC do chính gói Tiên Duyên (mod mẹ) tạo, gồm NPC từ Linh thú hóa hình, được phép; chỉ chặn NPC của mod ngoài gói.
+    if (n.byMod && n.byMod !== ID && n.byMod !== ROOT_ID) return 'NPC do mod ngoài gói Tiên Duyên tạo; Tà Mạch không nhận việc để tránh xung đột.';
+    if (FOES.has(n.danhPhan) || PROTECTED.has(n.danhPhan) || n.danhPhan === 'dao_lu')
+      return 'Không giao dịch khế ước với kẻ thù, đạo lữ hoặc thân nhân.';
+    if (!Number.isFinite(n.namSinh) || Number(run.nam) - n.namSinh < 18)
+      return 'Chỉ áp dụng cho NPC trưởng thành đã xác thực tuổi.';
+    const busy = busyReason(run, n, npcId);
+    if (busy) return busy;
+    if (d.heat >= 80) return 'Truy xét quá cao; không ai dám nhận dịch ước.';
+    if (yearOf(run) - safeInt(d.offers[npcId], -999) < 2) return 'Người này chưa muốn bàn lại dịch ước trong 2 năm.';
+    return '';
+  }
+  function resolveContracts(ctx, h, data) {
+    const run = ctx.run;
+    const now = yearOf(run);
+    const old = cleanObject(data.contracts);
+    const next = { ...old };
+    let changed = false;
+    let d = data;
+    for (const [id, record] of Object.entries(old)) {
+      const r = cleanObject(record), npc = run.npc?.[id];
+      if (!npc || npc.song === false || !jobIsMine(npc) || !Number.isFinite(Number(r.until))) {
+        delete next[id]; changed = true;
+        d = journal(d, run, 'Dịch ước chấm dứt', 'Một dịch ước đã không còn hiệu lực hoặc người ký không còn hiện diện.');
+        continue;
+      }
+      // Di trú cờ cũ (RC37–RC41 ghi ID mod con, game không coi là mod đang chạy) sang ID gói mẹ.
+      // Giữ nguyên nhãn và hạn; nếu game từ chối (đang đồng hành/thám hiểm) thì giữ cờ cũ, thử lại nhịp sau.
+      if (npc.modJob && npc.modJob.mod === ID && typeof h.reserveNpc === 'function' && typeof h.releaseNpc === 'function') {
+        const keepUntil = npc.modJob.until;
+        try { h.releaseNpc(id); h.reserveNpc(id, { label: JOB_LABEL, until: keepUntil }); }
+        catch (_) { if (!npc.modJob) npc.modJob = { mod: ID, label: JOB_LABEL, until: keepUntil }; }
+      }
+      const since = safeInt(r.settled, now);
+      const end = Math.min(now, safeInt(r.until));
+      const due = Math.max(0, Math.min(MAX_SETTLEMENT_YEARS, end - since));
+      let loyalty = clamp(r.loyalty, 0, 100);
+      const task = Object.prototype.hasOwnProperty.call(JOBS, r.task) ? r.task : 'canh_cua';
+      let incident = INCIDENTS[r.incident?.kind] && r.incident?.kind === task ? r.incident : null;
+      for (let i = 0; i < due; i++) {
+        if (Number(run.nhanVat?.linhThach) >= CONTRACT_WAGE) {
+          run.nhanVat.linhThach -= CONTRACT_WAGE;
+          loyalty = clamp(loyalty + 2 - (d.heat >= 65 ? 5 : 0), 0, 100);
+          if (task === 'canh_cua') loyalty = clamp(loyalty + 2, 0, 100);
+          if (task === 'do_tin') { loyalty = clamp(loyalty - 4, 0, 100); d = changeMeter(d, 4, 1, 1); }
+          if (task === 'che_dau') { loyalty = clamp(loyalty - 2, 0, 100); d = changeMeter(d, -7, 0); }
+          if (task === 'chuoc_nghiep') {
+            if (Number(run.nhanVat?.linhThach) >= 40) {
+              run.nhanVat.linhThach -= 40;
+              loyalty = clamp(loyalty + 5, 0, 100);
+              d = changeMeter(d, -3, -2);
+            } else loyalty = clamp(loyalty + 1, 0, 100);
+          }
+          // Biến cố chỉ tạo lời kể và lựa chọn. Chưa tạo NPC, sự kiện combat hoặc truy nã game.
+          if (!incident && since + i + 1 < safeInt(r.until) && h.random() < 0.17) {
+            incident = { kind: task, year: since + i + 1 };
+            d = journal(d, run, INCIDENTS[task].title, String(npc.ten).slice(0, 48) + ' gặp biến cố dịch ước. Hãy vào bảng Tà Mạch để quyết định.');
+          }
+        } else {
+          loyalty = clamp(loyalty - 19, 0, 100);
+          d = changeMeter(d, 3, 2);
+        }
+      }
+      if (now >= safeInt(r.until)) {
+        h.releaseNpc(id);
+        delete next[id]; changed = true;
+        d = journal(d, run, 'Mãn hạn dịch ước', String(npc.ten).slice(0, 48) + ' rời khỏi vị trí phục dịch đúng thời hạn. Biến cố chưa quyết cũng kết thúc.');
+        continue;
+      }
+      if (due > 0) {
+        changed = true;
+        if (loyalty <= 22 && h.random() < 0.38) {
+          h.releaseNpc(id);
+          delete next[id];
+          d = changeMeter(d, 11, 7);
+          d = journal(d, run, 'Phản kháng và bỏ đi', String(npc.ten).slice(0, 48) + ' hủy dịch ước rồi rời đi. Danh phận với game giữ nguyên.');
+        } else {
+          next[id] = { ...r, task, loyalty, settled: end, incident };
+          if (loyalty <= 22) d = journal(d, run, 'Lời bất phục', String(npc.ten).slice(0, 48) + ' công khai bất mãn với khế ước.');
+        }
+      }
+    }
+    return changed ? { ...d, contracts: next } : d;
+  }
+  function schoolTie(n) {
+    if (n?.danhPhan === 'su_phu' || n?.danhPhan === 'de_tu') return n.danhPhan;
+    if (!n || !['quen_biet', 'bang_huu', 'tri_ky'].includes(n.danhPhan ?? 'quen_biet')) return '';
+    return n.exPupil ? 'cuu_de_tu' : n.exMaster ? 'an_su' : '';
+  }
+
+  function proposeSchoolBond(tt, ctx, args, h) {
+    const run = requireRun(tt, ctx, args), data = current(run, h.data());
+    const id = args.npcId, n = knownNpc(run, id), tie = schoolTie(n);
+    if (data.path !== 'ta' || !n?.song || !tie || tie !== args.tie)
+      userError(tt, 'Đạo lộ hoặc quan hệ đã thay đổi. Hãy mở lại thẻ NPC.');
+    if (!(run.contentEra >= 3) || run.active || run.tran || run.ketThuc)
+      userError(tt, 'Cần ở trong kiếp Thế giới sống, ngoài trận và sự kiện.');
+    const nv = run.nhanVat;
+    if (!(Number.isFinite(nv.tuoi) && nv.tuoi >= 18 && Number.isFinite(n.namSinh) && run.nam - n.namSinh >= 18))
+      userError(tt, 'Cả hai phải đủ 18 tuổi.');
+    if (!['nam','nu'].includes(n.gioiTinh) || !['nam','nu'].includes(nv.gioiTinh) || n.gioiTinh === nv.gioiTinh)
+      userError(tt, 'Lời cầu duyên sư môn dùng điều kiện khác giới của game.');
+    if (!(n.haoCam >= 75)) userError(tt, 'Cần ít nhất 75 hảo cảm.');
+    const core = tt.core, npc = core['character/npc'], place = core['character/npc_place'];
+    const bonds = core['character/npc_bonds'], kin = core['character/family_kin'];
+    const annals = core['character/npc_annals'];
+    if (![npc?.datDanhPhan, npc?.bondBlock, place?.npcLocation, bonds?.hasConsort,
+          kin?.isKinOfPlayer, annals?.noteAnnal].every(fn => typeof fn === 'function'))
+      userError(tt, 'Phiên bản game thiếu API quan hệ sư môn.');
+    if (kin.isKinOfPlayer(run, id) || bonds.hasConsort(ctx, n))
+      userError(tt, 'Người này là thân nhân hoặc đang có Đạo Lữ NPC.');
+    if (!run.viTri || place.npcLocation(ctx, n) !== run.viTri)
+      userError(tt, 'Hãy tới nơi người này đang ở để cầu duyên.');
+    const blocked = npc.bondBlock(ctx, id, 'dao_lu');
+    if (blocked) userError(tt, blocked);
+    const year = yearOf(run);
+    const attempts = data.schoolProposal?.year === year ? data.schoolProposal.ids : [];
+    if (!Array.isArray(attempts) || attempts.includes(id)) userError(tt, 'Năm nay đã ngỏ lời với người này.');
+    const accepted = h.random() < Math.min(0.95, n.haoCam / 100);
+    if (accepted) {
+      // The engine supports one current title. Its change hooks maintain
+      // disciple ownership and the marriage annal on this very NPC.
+      if (tie === 'su_phu' || tie === 'de_tu') {
+        if (!npc.datDanhPhan(ctx, id, 'quen_biet')) userError(tt, 'Sư môn chưa cho phép xuất sư.');
+        if (tie === 'su_phu') n.exMaster = true;
+        else n.exPupil = true;
+        annals.noteAnnal(ctx, n, 'xuat_su', year, 'nguoi_choi');
+      }
+      if (!npc.datDanhPhan(ctx, id, 'dao_lu')) userError(tt, 'Game từ chối kết Đạo Lữ.');
+    }
+    const message = accepted ? n.ten + ' đã nhận lời kết Đạo Lữ.' : n.ten + ' chưa nhận lời. Sang năm có thể hỏi lại.';
+    h.setData(journal({...data, schoolProposal: {year, ids: [...attempts, id]}}, run, 'Duyên sư môn', message));
+    tt.core['kernel/context']?.baoNguoiChoi?.(ctx, message);
+    return 'khong_tick';
+  }
+
+  function installActions(tt, mod) {
+    mod.addAction('vkt_ta_mach_duyen_su_mon', (ctx, args, h) => proposeSchoolBond(tt, ctx, args, h));
+    mod.addAction('vkt_ta_mach_mo_bang', () => {
+      mod.ui?.openPanel?.('ta_mach');
+      return 'khong_tick';
+    });
+    mod.addAction('vkt_ta_mach_chon_duong', (ctx, args, h) => {
+      const run = requireRun(tt, ctx, args), before = current(run, h.data());
+      const direction = args.direction;
+      if (!['chinh', 'ta'].includes(direction)) userError(tt, 'Đạo lộ không hợp lệ.');
+      if (before.path === direction) userError(tt, 'Đã bước trên con đường này.');
+      if (before.path !== 'vo_dinh' && yearOf(run) - safeInt(before.lastPathYear, -999) < 8)
+        userError(tt, 'Đổi đạo lộ chỉ được thực hiện mỗi 8 năm.');
+      let d = { ...before, path: direction, technique: direction === 'chinh' ? '' : before.technique, lastPathYear: yearOf(run) };
+      if (direction === 'chinh') {
+        charge(tt, run, before.path === 'ta' ? 800 : 0);
+        const released = Object.keys(before.contracts);
+        for (const id of released) if (jobIsMine(run.npc?.[id])) h.releaseNpc(id);
+        d = { ...d, contracts: {} };
+        d = changeMeter(d, -28, -12);
+        d = journal(d, run, 'Trở về Chính Đạo', 'Buông tà ấn và giải mọi dịch ước. Nhân quả cũ không thể một đêm xóa sạch.');
+      } else {
+        if (before.path !== 'vo_dinh') charge(tt, run, 220);
+        d = changeMeter(d, 12, 5);
+        d = journal(d, run, 'Nhập Tà Mạch', 'Bạn bước qua giới tuyến của tự tâm. Một đường tu nhanh hơn đã mở, cùng món nợ phải trả.');
+      }
+      h.setData(d);
+      return 'khong_tick';
+    });
+    mod.addAction('vkt_ta_mach_luyen_cong', (ctx, args, h) => {
+      const run = requireRun(tt, ctx, args), d = current(run, h.data());
+      const key = String(args.technique || '');
+      if (!Object.prototype.hasOwnProperty.call(MANUALS, key)) userError(tt, 'Công pháp không tồn tại.');
+      const manual = MANUALS[key];
+      if (d.path !== 'ta') userError(tt, 'Công pháp chỉ mở khi nhập Tà Mạch.');
+      if (d.technique === key) userError(tt, 'Đã vận chuyển tâm pháp này.');
+      if (safeInt(run.nhanVat.canhGioi, -1) < manual.realm) userError(tt, 'Cảnh giới chưa đủ tu hành công pháp.');
+      if (d.ink < manual.ink) userError(tt, 'Thiếu Ma Ấn từ Duyên Ký (cần ' + manual.ink + ').');
+      if (yearOf(run) - safeInt(d.lastManualYear, -999) < 3) userError(tt, 'Mỗi ba năm mới được đổi một môn tà công.');
+      charge(tt, run, manual.cost);
+      let next = changeMeter({ ...d, technique: key, lastManualYear: yearOf(run) }, manual.heat, manual.karma);
+      next = journal(next, run, 'Tu luyện ' + manual.name, manual.text);
+      h.setData(next);
+      return 'khong_tick';
+    });
+    mod.addAction('vkt_ta_mach_tinh_tam', (ctx, args, h) => {
+      const run = requireRun(tt, ctx, args), d = current(run, h.data());
+      if (d.heat < 1) userError(tt, 'Chưa có dấu truy xét để tĩnh tâm.');
+      if (yearOf(run) - safeInt(d.lastPurifyYear, -999) < 2) userError(tt, 'Cần cách lần tĩnh tâm trước ít nhất 2 năm.');
+      charge(tt, run, 260);
+      let next = changeMeter({ ...d, lastPurifyYear: yearOf(run) }, -22, -3);
+      next = journal(next, run, 'Tĩnh tâm tẩy dấu', 'Bạn rũ bỏ một phần tà khí và dấu vết; nghiệp cũ chỉ nhẹ đi đôi chút.');
+      h.setData(next);
+      return 'khong_tick';
+    });
+    mod.addAction('vkt_ta_mach_duyen_ky', (ctx, args, h) => {
+      const run = requireRun(tt, ctx, args), d = current(run, h.data());
+      const sceneId = String(args.scene || '');
+      const scene = Object.prototype.hasOwnProperty.call(SCENES, sceneId) ? SCENES[sceneId] : null;
+      const choice = scene?.choices.find(x => x.id === args.choice);
+      if (!scene || !choice) userError(tt, 'Cảnh hoặc lựa chọn không hợp lệ.');
+      const why = storyDenial(sceneId, d);
+      if (why) userError(tt, why);
+      if (yearOf(run) - safeInt(d.lastStoryYear, -999) < 2) userError(tt, 'Hai năm mới được kết một hồi Tà Đạo Duyên Ký.');
+      charge(tt, run, choice.cost);
+      let next = changeMeter({ ...d, lastStoryYear: yearOf(run), storyChoices: { ...d.storyChoices, [sceneId]: choice.id } }, choice.heat, choice.karma, choice.ink);
+      next = journal(next, run, scene.title + ' · ' + choice.title, scene.prologue + '\n\n' + choice.text);
+      h.setData(next);
+      return 'khong_tick';
+    });
+    mod.addAction('vkt_ta_mach_ky_uoc', (ctx, args, h) => {
+      const run = requireRun(tt, ctx, args), d = current(run, h.data());
+      const id = args.npcId;
+      const denial = npcCanContract(run, id, d);
+      if (denial) userError(tt, denial);
+      const n = run.npc[id];
+      if (args.sectKey !== undefined && (n.factionRank !== 'core_disciple' || n.seat !== args.seat ||
+          run.factionSeats?.[args.sectKey]?.[n.seat] !== id || run.factionLive?.[args.sectKey]?.fallen))
+        userError(tt, 'Chức vị đã thay đổi. Hãy mở lại danh sách.');
+      const offers = recentLedger({ ...d.offers, [id]: yearOf(run) });
+      const gap = coercionGap(run, n);
+      const acceptance = clamp(0.65 + 0.07 * gap, 0.40, 0.90);
+      if (h.random() >= acceptance) {
+        h.setData(journal({ ...d, offers }, run, 'Cưỡng ép bất thành',
+          String(n.ten).slice(0, 48) + ' chống cự và thoát khỏi vòng ép buộc. Không mất tiền, không đổi hảo cảm hay danh phận.'));
+        return 'khong_tick';
+      }
+      if (Number(run.nhanVat.linhThach) < CONTRACT_PRICE) userError(tt, 'Không đủ ' + CONTRACT_PRICE + ' linh thạch.');
+      const until = yearOf(run) + CONTRACT_YEARS;
+      // Giữ người trước, trừ tiền sau: nếu game từ chối giữ (đang đồng hành/thám hiểm) thì không mất phí.
+      try { h.reserveNpc(id, { label: JOB_LABEL, until }); }
+      catch (e) { userError(tt, 'Game không cho giữ người này lúc này: ' + String(e && e.message || e).slice(0, 120)); }
+      charge(tt, run, CONTRACT_PRICE);
+      const loyalty = clamp(50 + 5 * gap, 40, 70);
+      let next = changeMeter({ ...d, offers, contracts: { ...d.contracts,
+        [id]: { until, settled: yearOf(run), loyalty, task: 'canh_cua', formed: yearOf(run), lastTaskYear: yearOf(run) } } }, 5, 3);
+      next = journal(next, run, 'Kết dịch ước', String(n.ten).slice(0, 48) + ' bị ép nhận công việc ' + CONTRACT_YEARS + ' năm. Phí lập ước ' + CONTRACT_PRICE + ', thù lao ' + CONTRACT_WAGE + ' linh thạch/năm.');
+      h.setData(next);
+      return 'khong_tick';
+    });
+    mod.addAction('vkt_ta_mach_giao_viec', (ctx, args, h) => {
+      const run = requireRun(tt, ctx, args), d = current(run, h.data());
+      const id = args.npcId, task = args.task;
+      if (typeof id !== 'string' || !Object.prototype.hasOwnProperty.call(d.contracts, id))
+        userError(tt, 'Dịch ước không tồn tại.');
+      if (!Object.prototype.hasOwnProperty.call(JOBS, task)) userError(tt, 'Nhiệm vụ không hợp lệ.');
+      const record = cleanObject(d.contracts[id]);
+      if (!jobIsMine(run.npc?.[id]) || yearOf(run) >= safeInt(record.until))
+        userError(tt, 'NPC không còn được Tà Mạch giao việc.');
+      if (record.incident?.kind) userError(tt, 'Hãy giải quyết biến cố trước khi đổi nhiệm vụ.');
+      if (record.task === task) userError(tt, 'Người này đang làm nhiệm vụ đó.');
+      if (yearOf(run) - safeInt(record.lastTaskYear, -999) < 1)
+        userError(tt, 'Mỗi năm chỉ được giao lại nhiệm vụ một lần.');
+      const contracts = { ...d.contracts, [id]: { ...record, task, lastTaskYear: yearOf(run) } };
+      const next = journal({ ...d, contracts }, run, 'Điều chuyển dịch ước',
+        String(run.npc[id]?.ten || 'Cố nhân').slice(0, 48) + ' được giao nhiệm vụ ' + JOBS[task].toLowerCase() + '.');
+      h.setData(next);
+      return 'khong_tick';
+    });
+    mod.addAction('vkt_ta_mach_giai_uoc', (ctx, args, h) => {
+      const run = requireRun(tt, ctx, args), d = current(run, h.data());
+      const id = args.npcId;
+      if (typeof id !== 'string' || !Object.prototype.hasOwnProperty.call(d.contracts, id)) userError(tt, 'Dịch ước không tồn tại.');
+      const copy = { ...d.contracts };
+      delete copy[id];
+      if (jobIsMine(run.npc?.[id])) h.releaseNpc(id);
+      let next = changeMeter({ ...d, contracts: copy }, -3, -2);
+      next = journal(next, run, 'Giải phóng dịch ước', String(run.npc?.[id]?.ten || 'Cố nhân').slice(0, 48) + ' được giải ước. Không sửa danh phận trong game.');
+      h.setData(next);
+      return 'khong_tick';
+    });
+    mod.addAction('vkt_ta_mach_thuong_cong', (ctx, args, h) => {
+      const run = requireRun(tt, ctx, args), d = current(run, h.data());
+      const id = args.npcId, record = cleanObject(d.contracts[id]);
+      if (!knownNpc(run, id) || !jobIsMine(run.npc[id]) || !record.until || yearOf(run) >= safeInt(record.until))
+        userError(tt, 'Dịch ước không còn hiệu lực.');
+      if (yearOf(run) - safeInt(record.lastRewardYear, -999) < 2) userError(tt, 'Mỗi hai năm mới được thưởng công một lần.');
+      charge(tt, run, REWARD_PRICE);
+      const contracts = { ...d.contracts, [id]: { ...record, loyalty: clamp(record.loyalty + 12, 0, 100), lastRewardYear: yearOf(run) } };
+      h.setData(journal({ ...d, contracts }, run, 'Thưởng công', String(run.npc[id].ten).slice(0, 48) + ' nhận ' + REWARD_PRICE + ' linh thạch, lòng tin trong dịch ước tăng.'));
+      return 'khong_tick';
+    });
+    mod.addAction('vkt_ta_mach_ban_linh_thien', (ctx, args, h) => {
+      const run = requireRun(tt, ctx, args), d = current(run, h.data());
+      const id = args.npcId, record = cleanObject(d.contracts[id]);
+      if (!knownNpc(run, id) || !jobIsMine(run.npc[id]) || !record.until || yearOf(run) >= safeInt(record.until))
+        userError(tt, 'Dịch ước không còn hiệu lực.');
+      const code = String(args.dish || ''), dish = Object.prototype.hasOwnProperty.call(DISHES, code) ? DISHES[code] : null;
+      if (!dish) userError(tt, 'Món linh thiện không hợp lệ.');
+      if (yearOf(run) === safeInt(record.lastMealYear, -999)) userError(tt, 'Năm nay đã ban linh thiện cho người này.');
+      const bag = tt.core?.['character/tui_do'];
+      if (typeof bag?.layKhoiTui !== 'function') userError(tt, 'API túi đồ không tương thích; vui lòng cập nhật game.');
+      if (Math.floor(Number(run.nhanVat?.tuiDo?.[DISH_PREFIX + code]) || 0) < 1) userError(tt, 'Túi không có ' + dish[0] + '.');
+      if (bag.layKhoiTui(ctx, DISH_PREFIX + code, 1, true) !== 1) userError(tt, 'Không lấy được ' + dish[0] + ' khỏi túi.');
+      const before = clamp(record.loyalty, 0, 100), gain = dishLoyalty(dish[1], before);
+      const loyalty = clamp(before + gain, 0, 100);
+      const contracts = { ...d.contracts, [id]: { ...record, loyalty, lastMealYear: yearOf(run) } };
+      const calm = before <= 40 ? ' Cơn oán giận trong lòng người ấy nguôi đi thấy rõ.' : '';
+      h.setData(journal({ ...d, contracts }, run, 'Ban linh thiện',
+        String(run.npc[id].ten).slice(0, 48) + ' được ban ' + dish[0] + '; lòng tin +' + (loyalty - before) + '.' + calm));
+      return 'khong_tick';
+    });
+    mod.addAction('vkt_ta_mach_xu_ly_bien_co', (ctx, args, h) => {
+      const run = requireRun(tt, ctx, args), d = current(run, h.data());
+      const id = args.npcId, record = cleanObject(d.contracts[id]);
+      if (!knownNpc(run, id) || !jobIsMine(run.npc[id]) || yearOf(run) >= safeInt(record.until, -1))
+        userError(tt, 'Dịch ước đã chấm dứt.');
+      const kind = record.incident?.kind;
+      if (!Object.prototype.hasOwnProperty.call(INCIDENTS, kind)) userError(tt, 'Không có biến cố chờ xử lý.');
+      const incident = INCIDENTS[kind], choice = incident.choices.find(c => c.id === args.choice);
+      if (!choice) userError(tt, 'Lựa chọn biến cố không hợp lệ.');
+      charge(tt, run, choice.cost);
+      const contracts = { ...d.contracts, [id]: { ...record, loyalty: clamp(record.loyalty + choice.loyalty, 0, 100), incident: null } };
+      let next = changeMeter({ ...d, contracts }, choice.heat, choice.karma, choice.ink);
+      next = journal(next, run, incident.title + ' · ' + choice.title, String(run.npc[id].ten).slice(0, 48) + ': ' + choice.text);
+      h.setData(next);
+      return 'khong_tick';
+    });
+    mod.addAction('vkt_ta_mach_boi_hoan', (ctx, args, h) => {
+      const run = requireRun(tt, ctx, args), d = current(run, h.data());
+      if (d.karma < 6) userError(tt, 'Nghiệp chưa đủ để mở nghi thức bồi hoàn.');
+      if (yearOf(run) - safeInt(d.lastAmendsYear, -999) < 4) userError(tt, 'Mỗi bốn năm mới được bồi hoàn một lần.');
+      charge(tt, run, AMENDS_PRICE);
+      let next = changeMeter({ ...d, lastAmendsYear: yearOf(run) }, -10, -6);
+      next = journal(next, run, 'Bồi hoàn nợ cũ', 'Bạn lấy linh thạch mình tích lũy để bồi đắp sai lầm. Nghiệp giảm một phần; game không tự tăng hảo cảm hoặc xóa quan hệ thù địch.');
+      h.setData(next);
+      return 'khong_tick';
+    });
+    mod.addAction('vkt_ta_mach_tam_thu', (ctx, args, h) => {
+      const run = requireRun(tt, ctx, args), d = current(run, h.data());
+      const id = args.npcId;
+      const n = knownNpc(run, id);
+      if (!n || !FOES.has(n.danhPhan)) userError(tt, 'Chỉ đọc tâm thư với kẻ thù đã quen biết thực tế.');
+      if (yearOf(run) - safeInt(d.letters[id], -999) < 3) userError(tt, 'Cần ba năm giữa hai lần nghe tâm thư của cùng người.');
+      const name = n.ten.slice(0, 48);
+      const passage = safeInt(n.haoCam) < -35
+        ? `${name} để lại một hàng chữ: “Thắng thua chưa thể rửa mối oán. Đừng mong một lời nói xóa hết chuyện xưa.”`
+        : `${name} viết một lá thư ngắn: “Nếu thật muốn hóa giải, hãy tự chứng minh bằng hành động, đừng lấy khế ước làm câu trả lời.”`;
+      const next = journal({ ...d, letters: recentLedger({ ...d.letters, [id]: yearOf(run) }) }, run, 'Tâm thư · ' + name, passage);
+      h.setData(next);
+      return 'khong_tick';
+    });
+    mod.addTickHook((ctx, years, h) => {
+      const run = ctx?.run;
+      if (!run || !Number.isFinite(Number(years)) || Number(years) <= 0) return;
+      const raw = h.data();
+      if (!raw || raw.schema !== DATA_SCHEMA || raw.scope !== scopeOf(run)) return;
+      const d = current(run, raw);
+      let next = resolveContracts(ctx, h, d);
+      const y = yearOf(run);
+      // Áp lực truy xét chỉ là hao phí vật tư trong Tà Mạch, KHÔNG tạo truy sát NPC game.
+      if (next.path === 'ta' && next.heat >= 70 && y > safeInt(next.lastInquiryYear, -999)) {
+        const last = safeInt(next.lastInquiryYear, y - 1);
+        const steps = safeInt(next.lastInquiryYear, -999) === -999 ? 1 : Math.min(3, Math.max(1, y - Math.max(last, y - 3)));
+        const cost = Math.min(Number(run.nhanVat?.linhThach) || 0, 65 * steps);
+        if (cost > 0) run.nhanVat.linhThach -= cost;
+        next = { ...next, lastInquiryYear: y };
+        if (cost < 65 * steps) next = changeMeter(next, 4, 2);
+        next = journal(next, run, 'Dấu vết bị lần theo',
+          'Người dò dấu trong bóng tối khiến bạn tiêu ' + cost + ' linh thạch để giấu tung tích. Chưa phải truy sát của game gốc.');
+      }
+      if (next !== d) h.setData(next);
+    });
+    // Những điểm móc này là API công khai 0.3.0; không cộng tu vi, sửa NPC hay sức mạnh vĩnh viễn.
+    mod.modify('damage', ({ attacker, value }, h) => {
+      const d = cleanObject(h.data());
+      const m = MANUALS[d.technique];
+      if (d.path !== 'ta' || !m || attacker?.ma !== 'ta') return value;
+      const v = Number(value);
+      return Number.isFinite(v) && v >= 0 ? v * (1 + m.damage) : value;
+    });
+    mod.modify('breakthroughChance', ({ value }, h) => {
+      const d = cleanObject(h.data());
+      const m = MANUALS[d.technique];
+      if (d.path !== 'ta' || !m) return value;
+      const v = Number(value);
+      return Number.isFinite(v) ? clamp(v - m.backlash, 0, 1) : value;
+    });
+  }
+
+  function installUi(tt, mod) {
+    let selectedNpc = '';
+    const mealPick = {};
+    let selectedArc = 'mac';
+    const kit = tt.ui.kit;
+    const node = (tag, text, style) => {
+      const e = document.createElement(tag);
+      if (text !== undefined && text !== null) e.textContent = String(text);
+      if (style) e.style.cssText = style;
+      return e;
+    };
+    const row = () => node('div', undefined, 'display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:8px 0');
+    const small = (text) => node('p', text, 'font-size:12px;line-height:1.55;opacity:.8;margin:4px 0 9px;white-space:pre-line');
+    const section = (el, title) => {
+      const b = node('section', undefined, 'border-top:1px solid rgba(180,180,180,.25);margin-top:15px;padding-top:10px');
+      b.append(node('h3', title, 'font-size:15px;font-weight:700;letter-spacing:.4px;margin:0 0 7px'));
+      el.append(b);
+      return b;
+    };
+    const signature = (run) => ({ scope: scopeOf(run), year: yearOf(run), confirmed: true });
+    const button = (label, fn) => kit.button({ text: label, kind: 'nho', onClick: fn });
+    function callAction(action, params, question) {
+      const run = tt.state()?.run;
+      if (!run) return mod.ui.toast('Chưa vào kiếp.');
+      const original = signature(run);
+      const execute = () => {
+        const latest = tt.state()?.run;
+        if (!latest || signature(latest).scope !== original.scope || yearOf(latest) !== original.year) {
+          mod.ui.toast('Save/kiếp/năm đã đổi, hãy chọn lại.'); return;
+        }
+        try {
+          Promise.resolve(tt.game.modAction(ID, action, { ...original, ...params })).catch(error => {
+            mod.log('[Tà Mạch] Hành động không thành công:', String(error));
+            mod.ui.toast('Không thực hiện được: ' + String(error?.message || error).slice(0, 120));
+          });
+        } catch (error) {
+          mod.log('[Tà Mạch] Hành động bị từ chối:', String(error));
+          mod.ui.toast('Bị từ chối: ' + String(error?.message || error).slice(0, 120));
+        }
+      };
+      if (!question) return execute();
+      Promise.resolve(mod.ui.confirm({ title: 'Vạn Kiếp · Tà Mạch', text: question, ok: 'Xác nhận' }))
+        .then(accepted => { if (accepted) execute(); })
+        .catch(error => mod.log('[Tà Mạch] Hủy xác nhận:', String(error)));
+    }
+    function schoolButton(id, n) {
+      const tie = schoolTie(n);
+      const active = tie === 'su_phu' || tie === 'de_tu';
+      const detail = active ? 'Nếu nhận lời, hai người xuất sư và đổi danh phận hiện tại thành Đạo Lữ. Việc truyền dạy theo vai sư đồ sẽ kết thúc.' : 'Nếu nhận lời, hai người trở thành Đạo Lữ.';
+      return button('Cầu duyên · ' + n.ten, () => callAction('vkt_ta_mach_duyen_su_mon',
+        {npcId:id, tie}, detail + ' Nếu từ chối, quan hệ hiện tại được giữ. Cần gặp mặt, 75 hảo cảm. Mỗi năm ngỏ lời một lần với mỗi người.'));
+    }
+    let rosterOpen = false, rosterScope = '', sectFilter = '', statusFilter = '', titleFilter = '', realmFilter = '', rosterPage = 0;
+    const statusOf = (r,d) => jobIsMine(r.npc) && d.contracts[r.id] ? 'Đang dịch ước' :
+      r.npc.chuaGap ? 'Chưa gặp' : FOES.has(r.npc.danhPhan) ? 'Địch đối' :
+      ['bang_huu','tri_ky','dao_lu'].includes(r.npc.danhPhan) ? 'Kết giao' : 'Đã gặp';
+
+    function drawSectRoster(el, run, d) {
+      el.append(button('← Về Tà Mạch', () => { rosterOpen = false; draw(el); }));
+      const box = section(el, 'Tông Môn Kiêu Tử');
+      if (typeof tt.game?.staffView !== 'function') {
+        box.append(small('Bản game này chưa cung cấp bảng nhân sự tông môn.')); return;
+      }
+      const roster = sectDisciples(tt.game, run);
+      if (!roster.length) { box.append(small('Chưa tìm thấy NPC thật có chức vị chân truyền được bảng nhân sự tông môn xác nhận.')); return; }
+      const sects = new Map(roster.map(r => [r.key,r.sect]));
+      if (!sects.has(sectFilter)) sectFilter = '';
+      const group = row();
+      const selectFilter = (label, entries, value, change) => {
+        const select = node('select'); select.setAttribute('aria-label', label);
+        for (const [key,name] of entries) { const option = node('option', name); option.value = key; select.append(option); }
+        select.value = value;
+        select.onchange = () => { change(select.value); rosterPage = 0; draw(el); };
+        group.append(select);
+      };
+      selectFilter('Tông môn', [['','Tất cả tông môn'], ...sects], sectFilter, v => { sectFilter = v; });
+      const statuses = ['Chưa gặp','Đã gặp','Kết giao','Địch đối','Đang dịch ước'];
+      selectFilter('Quan hệ', [['','Mọi quan hệ'], ...statuses.map(v => [v,v])], statusFilter, v => { statusFilter = v; });
+      const titles = [...new Set(roster.map(r => r.member.title))];
+      const realms = [...new Set(roster.map(r => r.member.realm).filter(Number.isFinite))].sort((a,b) => a-b);
+      if (!titles.includes(titleFilter)) titleFilter = '';
+      if (!realms.some(n => String(n) === realmFilter)) realmFilter = '';
+      selectFilter('Chức vị', [['','Mọi chức vị'], ...titles.map(t => [t,t])], titleFilter, v => { titleFilter = v; });
+      selectFilter('Cảnh giới', [['','Mọi cảnh giới'], ...realms.map(n => [String(n),'Cảnh giới ' + n])], realmFilter, v => { realmFilter = v; });
+      box.append(group);
+      const list = roster.filter(r => (!sectFilter || sectFilter === r.key) && (!statusFilter || statusFilter === statusOf(r,d)) &&
+        (!titleFilter || titleFilter === r.member.title) && (!realmFilter || realmFilter === String(r.member.realm)));
+      if (!list.length) { box.append(small('Chưa có NPC khớp bộ lọc.')); return; }
+      const pages = Math.ceil(list.length / 6);
+      rosterPage = Math.min(rosterPage, pages - 1);
+      for (const r of list.slice(rosterPage * 6, rosterPage * 6 + 6)) {
+        const line = node('div', null, 'border-top:1px solid #b5a88b;padding:7px 0');
+        const custom = typeof readCustomNpcPortrait === 'function' && readCustomNpcPortrait(r.id);
+        const nativeFace = () => ['nam','nu'].includes(r.npc.gioiTinh) && Number.isFinite(r.npc.namSinh) &&
+          tt.assets?.npcFace?.(r.id,r.npc.gioiTinh,Math.max(0,Math.floor(run.nam-r.npc.namSinh)),r.npc.danhPhan,r.npc.faceGroup);
+        const src = custom || nativeFace();
+        if (src) {
+          const img = node('img',null,'width:44px;height:54px;object-fit:contain;float:left;margin:0 8px 4px 0');
+          line.style.display = 'flow-root';
+          img.alt = ''; img.loading = 'lazy'; img.src = src;
+          img.onerror = () => {
+            const fallback = custom && nativeFace();
+            img.onerror = () => img.remove();
+            if (fallback && fallback !== src) img.src = fallback; else img.remove();
+          };
+          line.append(img);
+        }
+        line.append(node('strong', r.npc.ten + ' · ' + r.member.title),
+          small([r.sect, r.member.realmName, statusOf(r,d)].filter(Boolean).join(' · ')));
+        const busy = busyReason(run,r.npc,r.id);
+        if (d.path === 'ta') {
+          const denial = npcCanContract(run,r.id,d);
+          if (denial) line.append(small(denial));
+          else line.append(button('Dịch ước', () => callAction('vkt_ta_mach_ky_uoc',
+            {npcId:r.id,sectKey:r.key,seat:r.member.seat},
+            'Ép ' + r.npc.ten + ' phục dịch? Phí ' + CONTRACT_PRICE + ' LT, thù lao ' + CONTRACT_WAGE + ' LT/năm, tối đa ' + CONTRACT_YEARS + ' năm.')));
+        } else if (d.path === 'chinh' && !busy && !d.contracts[r.id] && r.member.meetId === r.id) {
+          const loc = {kind:'npc',id:r.id}, card = tt.game.personCard?.(loc);
+          const identity = card?.person?.npcId === r.id;
+          if (identity && !card.refusal && !card.modJob) {
+            const scope = scopeOf(run);
+            const social = (method, itemId) => {
+              const latest = tt.state()?.run;
+              if (!latest || scopeOf(latest) !== scope) return mod.ui.toast('Kiếp đã đổi, hãy chọn lại.');
+              const currentData = current(latest,latest.modData?.[ID]);
+              const target = sectDisciples(tt.game,latest,r.key).find(x => x.id === r.id && x.member.meetId === r.id);
+              const now = tt.game.personCard(loc);
+              if (currentData.path !== 'chinh' || !target || currentData.contracts[r.id] || busyReason(latest,target.npc,r.id) ||
+                  now?.person?.npcId !== r.id || now.refusal || now.modJob ||
+                  (method === 'debateWith' && (!now.debate || now.debate.blocked)))
+                return mod.ui.toast('Trạng thái gặp mặt đã đổi, hãy chọn lại.');
+              if (method === 'giftTo' && (now.child || now.foe || !tt.game.giftChoices(loc)?.options?.some(o => o.itemId === itemId && o.count > 0)))
+                return mod.ui.toast('Món quà hoặc người nhận đã thay đổi.');
+              if (method === 'startBond' && (now.bondCommand?.kind !== 'befriend' || now.bondCommand.blocked))
+                return mod.ui.toast('Game chưa cho kết giao.');
+              const result = method === 'giftTo' ? tt.game.giftTo(loc,itemId,1) :
+                method === 'startBond' ? tt.game.startBond(loc,'befriend') : tt.game[method](loc);
+              if (result?.ok && result.reason === 'event' && window.vktTienDuyenHub?.active()) window.vktTienDuyenHub.close();
+              mod.ui.toast(result?.lines?.join(' ') || (result?.ok ? 'Đã giao tiếp.' : 'Game chưa cho phép giao tiếp.'));
+            };
+            if (typeof tt.game.talkTo === 'function') line.append(button('Trò chuyện', () => social('talkTo')));
+            if (typeof tt.game.debateWith === 'function' && card.debate && !card.debate.blocked)
+              line.append(button('Luận đạo', () => social('debateWith')));
+            if (card.bondCommand?.kind === 'befriend' && !card.bondCommand.blocked && typeof tt.game.startBond === 'function')
+              line.append(button('Kết giao', () => social('startBond')));
+            if (!card.child && !card.foe && typeof tt.game.giftChoices === 'function' && typeof tt.game.giftTo === 'function') {
+              const gifts = node('details'), summary = node('summary','Tặng lễ'); gifts.append(summary);
+              gifts.ontoggle = () => {
+                if (!gifts.open || gifts.childElementCount > 1) return;
+                const choices = tt.game.giftChoices(loc)?.options?.filter(o => o.count > 0);
+                if (!choices?.length) { gifts.append(small('Chưa có món tặng được.')); return; }
+                const pick = node('select'); pick.setAttribute('aria-label','Món quà');
+                for (const choice of choices) {
+                  const item = tt.content?.items?.get(choice.itemId);
+                  const option = node('option',(item?.ten || choice.itemId) + ' · +' + choice.gain + ' hảo cảm');
+                  option.value = choice.itemId; pick.append(option);
+                }
+                gifts.append(pick,button('Tặng 1 món', () => social('giftTo',pick.value)));
+              };
+              line.append(gifts);
+            }
+          } else line.append(small(card?.refusal || 'Chưa thể giao tiếp trên thẻ NPC.'));
+        } else line.append(small(busy || (d.path === 'chinh' ? 'Hãy gặp tại sơn môn khi NPC rảnh.' : 'Chọn đạo lộ ở bảng Tà Mạch để tương tác.')));
+        box.append(line);
+      }
+      if (pages > 1) {
+        const nav = row();
+        if (rosterPage > 0) nav.append(button('← Trước', () => { rosterPage--; draw(el); }));
+        nav.append(node('span', 'Trang ' + (rosterPage+1) + '/' + pages));
+        if (rosterPage+1 < pages) nav.append(button('Sau →', () => { rosterPage++; draw(el); }));
+        box.append(nav);
+      }
+    }
+    function draw(el) {
+      const run = tt.state()?.run;
+      el.replaceChildren();
+      el.style.cssText = 'padding:8px 7px 16px;max-height:75vh;overflow-y:auto';
+      el.append(node('h2', 'Vạn Kiếp · Tà Mạch', 'font-size:20px;margin:0 0 3px;letter-spacing:1px'));
+      el.append(small('Chọn đạo lộ để mở công pháp, dịch ước và duyên sư môn.'));
+      if (!run) { el.append(small('Hãy mở một kiếp đang chơi để bắt đầu.')); return; }
+      const d = current(run, run.modData?.[ID]);
+      if (rosterScope !== scopeOf(run)) {
+        rosterScope = scopeOf(run); rosterPage = 0; statusFilter = ''; titleFilter = ''; realmFilter = ''; sectFilter = ''; rosterOpen = false;
+      }
+      if (rosterOpen) { drawSectRoster(el,run,d); return; }
+      el.append(button('Tông Môn Kiêu Tử', () => { rosterOpen = true; draw(el); }));
+      const description = d.path === 'ta' ? 'Tà Đạo' : d.path === 'chinh' ? 'Chính Đạo' : 'Chưa chọn';
+      const currentManual = MANUALS[d.technique];
+      const count = Object.keys(d.contracts).length;
+      el.append(node('div', `Đạo lộ: ${description}  ·  Nghiệp: ${d.karma}  ·  Truy xét: ${d.heat}/100  ·  Ma ấn: ${d.ink}/12`,
+        'padding:9px 10px;border:1px solid rgba(160,160,160,.5);border-radius:8px;font-size:13px;line-height:1.5'));
+      el.append(small('Truy xét là chỉ số RIÊNG của mod; chưa phải lệnh truy nã, truy sát từ game gốc.'));
+      const path = section(el, 'I · Chính / Tà và nhân quả');
+      const pathBtns = row();
+      if (d.path !== 'ta') pathBtns.append(button('Nhập Tà Mạch', () => callAction('vkt_ta_mach_chon_duong', { direction: 'ta' }, 'Chọn Tà Đạo: mở tà công và khế ước; tăng nghiệp/truy xét. Nếu đã nhập Chính Đạo sẽ mất 220 linh thạch.')));
+      if (d.path !== 'chinh') pathBtns.append(button('Hướng về Chính Đạo', () => callAction('vkt_ta_mach_chon_duong', { direction: 'chinh' }, 'Từ bỏ tà công, giải dịch ước; nếu đang theo tà tốn 800 linh thạch, giảm một phần nghiệp.')));
+      pathBtns.append(button('Tĩnh tâm · 260 LT', () => callAction('vkt_ta_mach_tinh_tam', {}, 'Giảm 22 truy xét và 3 nghiệp, hồi lại sau mỗi hai năm.')));
+      pathBtns.append(button('Bồi hoàn · 320 LT', () => callAction('vkt_ta_mach_boi_hoan', {}, 'Tốn 320 linh thạch, giảm 10 truy xét và 6 nghiệp; mỗi bốn năm một lần, chỉ khi nghiệp ≥6.')));
+      path.append(pathBtns);
+      path.append(small('Mỗi lần đổi đạo lộ phải cách nhau 8 năm. Nghiệp không thể xóa hết chỉ bằng một thao tác.'));
+      if (d.path === 'ta') {
+        const school = section(el, 'Duyên sư môn');
+        const choices = Object.entries(run.npc).filter(([, n]) => n?.song && !n.chuaGap && schoolTie(n));
+        if (!choices.length) school.append(small('Chưa gặp sư phụ, đệ tử, ân sư hoặc cựu đệ tử trong kiếp này.'));
+        for (const [id, n] of choices) school.append(schoolButton(id, n));
+      }
+      const manuals = section(el, 'II · Ma Đạo Công Pháp');
+      manuals.append(small(currentManual ? `Đang vận: ${currentManual.name}. Sát thương nhân vật +${Math.round(currentManual.damage * 100)}%; tỉ lệ đột phá giảm ${Math.round(currentManual.backlash * 1000) / 10} điểm phần trăm.` : 'Chưa vận công pháp tà đạo. Mỗi lần đổi tâm pháp phải cách nhau 3 năm.'));
+      for (const [id, m] of Object.entries(MANUALS)) {
+        const container = node('div', undefined, 'padding:6px 0;border-bottom:1px dashed rgba(160,160,160,.25)');
+        container.append(node('strong', `${m.name}  ·  ${m.cost} linh thạch`));
+        container.append(small(`${m.text}\nCảnh giới ≥${m.realm}, Ma ấn ≥${m.ink}; sát thương +${m.damage * 100}%, đột phá −${m.backlash * 100} điểm %; tăng truy xét ${m.heat}, nghiệp ${m.karma}.`));
+        if (d.path === 'ta' && d.technique !== id) container.append(button('Tu luyện', () => callAction('vkt_ta_mach_luyen_cong', { technique: id }, 'Vận ' + m.name + ', trả ' + m.cost + ' linh thạch và gánh phản phệ khi đột phá?')));
+        manuals.append(container);
+      }
+      const contracts = section(el, `III · Dịch Ước Phục Dịch (${count}/${MAX_CONTRACTS})`);
+      contracts.append(small(`Đây là giao việc qua API reserveNpc có THỜI HẠN, không phải Khốn Tiên. Tà tu cưỡng ép nên KHÔNG cần hảo cảm; cần NPC thật trưởng thành, không phải kẻ thù/đạo lữ/thân nhân; cảnh giới của bạn càng cao hơn đối phương càng dễ ép; phí ${CONTRACT_PRICE} LT, thù lao ${CONTRACT_WAGE} LT/năm, tối đa ${CONTRACT_YEARS} năm. Ép bất thành thì không mất phí và chỉ được thử lại sau 2 năm. Giữ cửa tăng trung thành; dò tin tăng Ma ấn/truy xét; che dấu giảm truy xét; chuộc nghiệp tốn thêm 40 LT/năm để giảm nhẹ nghiệp. Có biến cố và thưởng công.`));
+      for (const [id, c] of Object.entries(d.contracts)) {
+        const n = run.npc?.[id];
+        const line = row();
+        line.append(node('span', `${n?.ten || '(NPC không còn)'} · Trung thành ${Math.round(clamp(c.loyalty,0,100))}/100 · ${JOBS[c.task] || JOBS.canh_cua} · Hết hạn năm ${c.until}`, 'font-size:12px'));
+        for (const [task, title] of Object.entries(JOBS)) if (task !== c.task)
+          line.append(button(title, () => callAction('vkt_ta_mach_giao_viec', { npcId: id, task }, 'Điều chuyển nhiệm vụ sang ' + title + '? Mỗi năm chỉ đổi một lần.')));
+        line.append(button('Thưởng công · 125 LT', () => callAction('vkt_ta_mach_thuong_cong', { npcId: id }, 'Trả 125 linh thạch tăng 12 trung thành; mỗi 2 năm một lần.')));
+        {
+          const bagNow = run.nhanVat?.tuiDo || {};
+          const owned = Object.entries(DISHES).filter(([code]) => Math.floor(Number(bagNow[DISH_PREFIX + code]) || 0) > 0);
+          const fed = safeInt(c.lastMealYear, -999) === yearOf(run);
+          if (owned.length && !fed) {
+            if (!(id in mealPick) || !owned.some(([code]) => code === mealPick[id])) mealPick[id] = owned[0][0];
+            line.append(kit.select({ options: owned.map(([code, v]) => ({ value: code, label: v[0] + ' ×' + Math.floor(Number(bagNow[DISH_PREFIX + code])) + ' · phẩm ' + v[1] })),
+              value: mealPick[id], onChange: code => { mealPick[id] = code; } }));
+            line.append(button('Ban linh thiện', () => {
+              const code = mealPick[id], v = DISHES[code];
+              callAction('vkt_ta_mach_ban_linh_thien', { npcId: id, dish: code }, 'Ban ' + v[0] + ' (phẩm ' + v[1] + ') cho ' + (n?.ten || 'người này') + ': lòng tin +' + dishLoyalty(v[1], c.loyalty) + ', xoa dịu oán giận. Mỗi người một món mỗi năm.');
+            }));
+          } else line.append(small(fed ? 'Năm nay đã ban linh thiện cho người này.' : 'Chưa có linh thiện trong túi (nấu ở Bếp Linh) để ban cho người phục dịch.'));
+        }
+        line.append(button('Giải ước', () => callAction('vkt_ta_mach_giai_uoc', { npcId: id }, 'Giải phóng người này và bỏ cờ giao việc của Tà Mạch?')));
+        contracts.append(line);
+        const inc = INCIDENTS[c.incident?.kind];
+        if (inc) {
+          contracts.append(small('BIẾN CỐ · ' + inc.title + '. ' + inc.text));
+          const choices = row();
+          for (const choice of inc.choices) choices.append(button(choice.title + ' (' + choice.cost + ' LT)', () => callAction('vkt_ta_mach_xu_ly_bien_co',
+            {npcId: id, choice: choice.id}, choice.title + ': phí ' + choice.cost + ' LT, trung thành ' + (choice.loyalty >= 0 ? '+' : '') + choice.loyalty + ', truy xét ' + choice.heat + ', nghiệp ' + choice.karma + '.')));
+          contracts.append(choices);
+        }
+      }
+      const roster = Object.entries(run.npc || {}).filter(([id, n]) => knownNpc(run, id) && Number(run.nam) - Number(n.namSinh) >= 18)
+        .sort((a, b) => String(a[1].ten).localeCompare(String(b[1].ten), 'vi'));
+      const picked = roster.find(([id]) => id === selectedNpc);
+      const topRoster = roster.slice(0, 200);
+      if (picked && !topRoster.some(([id]) => id === selectedNpc)) topRoster.unshift(picked);
+      if (topRoster.length) {
+        if (!topRoster.some(([id]) => id === selectedNpc)) selectedNpc = topRoster[0][0];
+        contracts.append(kit.select({
+          options: topRoster.map(([id, n]) => ({ value: id, label: `${n.ten} · CG ${Number.isFinite(Number(n.canhGioi)) ? n.canhGioi : '?'} · ${n.danhPhan || 'quen_biet'}` })),
+          value: selectedNpc, onChange: id => { selectedNpc = id; draw(el); }
+        }));
+        const n = knownNpc(run, selectedNpc);
+        const denial = npcCanContract(run, selectedNpc, d);
+        contracts.append(small(denial || 'Có thể ép người này phục dịch. Họ vẫn là NPC thật, không sinh bản sao.'));
+        if (!denial) contracts.append(button('Cưỡng ép dịch ước', () => callAction('vkt_ta_mach_ky_uoc', { npcId: selectedNpc }, `Ép ${n.ten} phục dịch ${CONTRACT_YEARS} năm với phí lập ước ${CONTRACT_PRICE} LT và ${CONTRACT_WAGE} LT/năm? Thành bại tùy chênh lệch cảnh giới; thất bại không mất phí.`)));
+        if (n && FOES.has(n.danhPhan)) {
+          const actions = row();
+          actions.append(button('Đọc tâm thư của oan gia', () => callAction('vkt_ta_mach_tam_thu', { npcId: selectedNpc }, 'Ghi một đoạn tâm thư vào Duyên Ký. Không tăng hảo cảm hoặc đổi quan hệ.')));
+          actions.append(button('Đến Nhân Mạch · Hóa Oán', () => tt.ui.gamePanel('relations', true)));
+          contracts.append(actions);
+        }
+      } else contracts.append(small('Chưa có NPC trưởng thành, đã quen biết để lựa chọn.'));
+      const completed = Object.keys(d.storyChoices || {}).length;
+      const stories = section(el, `IV · Tà Đạo Duyên Ký (${completed}/20 hồi đã trải)`);
+      stories.append(small('4 tuyến truyện, 20 hồi viết sẵn, hai lựa chọn/hồi. Mỗi tuyến có nhánh loại trừ, nên một kiếp trải được tối đa 16 hồi. Mỗi hồi chỉ nhận hậu quả một lần; muốn đọc lại xem Nhật Ký.'));
+      stories.append(kit.select({ options: Object.entries(STORY_ARCS).map(([id, arc]) => ({value:id, label:arc.title})),
+        value:selectedArc, onChange: id => { if (STORY_ARCS[id]) selectedArc = id; draw(el); } }));
+      for (const id of STORY_ARCS[selectedArc].scenes) {
+        const scene = SCENES[id];
+        const why = storyDenial(id, d);
+        const complete = Boolean(d.storyChoices[id]);
+        const wrap = node('div', undefined, 'padding:9px 0;border-bottom:1px dashed rgba(160,160,160,.25)');
+        wrap.append(node('strong', scene.title + (complete ? ' · Đã khép' : why ? ' · Chưa mở' : ' · Có thể chọn')));
+        if (complete) wrap.append(small('Đã chọn: ' + scene.choices.find(c=>c.id===d.storyChoices[id])?.title + '. Xem phần Nhật Ký để đọc lại.'));
+        else if (why) wrap.append(small(why));
+        else {
+          wrap.append(small(scene.prologue));
+          const choiceRow = row();
+          for (const c of scene.choices) choiceRow.append(button(`${c.title} (${c.cost} LT)`, () => callAction('vkt_ta_mach_duyen_ky', { scene: id, choice: c.id },
+            `${c.title}: phí ${c.cost} LT; truy xét ${c.heat >= 0 ? '+' : ''}${c.heat}; nghiệp ${c.karma >= 0 ? '+' : ''}${c.karma}; Ma ấn +${c.ink}.`)));
+          wrap.append(choiceRow);
+        }
+        stories.append(wrap);
+      }
+      const lore = section(el, 'V · Âm Dương Chuyển Linh / Oan Gia');
+      const quantity = Number(run.nhanVat?.tuiDo?.[GENDER_PILL_ID] || 0);
+      lore.append(small(`Âm Dương Chuyển Linh Đan từ Tiên Duyên: đang có ${quantity} viên. Thay đổi NPC thông qua nút của mod mẹ tại Nhân Mạch; Tà Mạch không tiêu đan hay tự chuyển giới tính. Hóa Oán và kết duyên cũng do Tiên Duyên / game quyết định.`));
+      lore.append(button('Mở Nhân Mạch game', () => tt.ui.gamePanel('relations', true)));
+      const history = section(el, 'VI · Tà Đạo Ký · Ghi chép gần đây');
+      if (!d.journal.length) history.append(small('Chưa lưu hồi truyện nào. Các lựa chọn sẽ được ghi trong save của mod này.'));
+      for (const entry of [...d.journal].reverse().slice(0, 12)) {
+        history.append(node('strong', `Năm ${entry.year} · ${entry.title}`, 'font-size:12px;display:block;margin:8px 0 1px'));
+        history.append(small(entry.text));
+      }
+      el.append(small('Chưa hỗ trợ: bắt giam sau trận, ấn phong giam giữ, truy sát chiến đấu tự động, tranh theo nhánh. Xem API_CHO.md.'));
+    }
+    mod.ui.addPanel({ id: 'ta_mach', title: 'Tà Mạch', fab: false, mount(el) {
+      const repaint = () => draw(el);
+      repaint();
+      return tt.subscribe(repaint);
+    } });
+    mod.ui.addSlot('npcCard', { id: 'vkt_ta_mach_dich_uoc', title: 'Tà Mạch', mount(el, host, id) {
+      const n = host.state()?.run?.npc?.[id];
+      if (!n || n.chuaGap || n.song === false) return;
+      const run = host.state()?.run;
+      if (schoolTie(n) && current(run, run.modData?.[ID]).path === 'ta') el.append(schoolButton(String(id), n));
+      el.append(button('Tà Mạch · Dịch Ước / Tâm Thư', () => { selectedNpc = String(id); mod.ui.openPanel('ta_mach'); }));
+    } });
+  }
+  function registerFramework(mod) {
+    const child = { schema: FRAMEWORK, modId: ID, name: 'Vạn Kiếp · Tà Mạch', version: VERSION,
+      description: 'Mod con: công pháp tà đạo, nghiệp, dịch ước và Tà Đạo Duyên Ký.', features: ['menu-entry'] };
+    const menu = { schema: FRAMEWORK, modId: ID, id: 'mo_ta_mach',
+      title: 'Tà Mạch · Mở đạo lộ', description: 'Mở bảng Tà Mạch, không tốn lượt.', action: 'vkt_ta_mach_mo_bang' };
+    const fw = window.vktTienTaiFramework;
+    if (fw?.schema === FRAMEWORK) {
+      const a = fw.registerChild?.(child) === true;
+      const b = a && fw.registerMenuEntry?.(menu) === true;
+      mod.log('[Tà Mạch] Đăng ký framework: child=' + a + ', menu=' + b);
+    } else {
+      (window.vktTienTaiFrameworkQueue ??= []).push({ kind: 'child', spec: child }, { kind: 'menuEntry', spec: menu });
+      mod.log('[Tà Mạch] Framework chưa có, đưa đăng ký vào hàng đợi.');
+    }
+  }
+  (window.tuTienMods ??= []).push({
+    id: ID, name: 'Vạn Kiếp · Tà Mạch', version: VERSION,
+    boot(tt, mod) { installActions(tt, mod); },
+    ready(tt, mod) { installUi(tt, mod); registerFramework(mod); }
+  });
+})();
