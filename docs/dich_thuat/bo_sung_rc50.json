@@ -1,0 +1,248 @@
+[
+ [
+  "Tàng Phương Các",
+  "Formula Pavilion",
+  "藏方阁",
+  0
+ ],
+ [
+  "Đổi đan phương, bí phương của mod bằng linh thạch; xem nơi kiếm đan phương",
+  "Trade spirit stones for the mod's pill formulas and secret formulas; see where to find formulas",
+  "用灵石兑换本模组的丹方与秘方；查看丹方获取途径",
+  0
+ ],
+ [
+  "Đan phương / bí phương kiếm ở đâu?",
+  "Where to find pill formulas / secret formulas?",
+  "丹方/秘方从哪里获得？",
+  0
+ ],
+ [
+  "Tàng Phương Các (bảng này): đổi bằng linh thạch, chắc chắn có, giới hạn mỗi năm.",
+  "Formula Pavilion (this panel): trade spirit stones, always available, limited per year.",
+  "藏方阁（本面板）：用灵石兑换，必定可得，每年限量。",
+  0
+ ],
+ [
+  "Đánh bại tu sĩ: các cuốn của mod có trong bảng rơi đồ tu sĩ (tỉ lệ thấp, theo cảnh giới).",
+  "Defeat cultivators: the mod's scrolls are in the cultivator loot table (low chance, by realm).",
+  "击败修士：本模组的丹方在修士掉落表中（几率低，按境界）。",
+  0
+ ],
+ [
+  "Phường thị, đấu giá, đặt hàng của game: có thể xuất hiện như đan phương thường.",
+  "The game's market, auctions and orders: they can appear like ordinary formulas.",
+  "游戏的坊市、拍卖与订购：可能像普通丹方一样出现。",
+  0
+ ],
+ [
+  "Truyền thừa Ngự thú: Huyền Quy, Ly Long, Hỏa Loan đủ thân thiết sẽ trao bí phương riêng.",
+  "Beast inheritance: Huyền Quy, Ly Long and Hỏa Loan grant their own secret formula once close enough.",
+  "御兽传承：玄龟、螭龙、火鸾亲密度足够时会传授专属秘方。",
+  0
+ ],
+ [
+  "Có Đan Phòng / Khí Phòng ở Thương Phường (Khai Tông): giảm 25% giá và được đổi 2 cuốn mỗi năm.",
+  "Own an Alchemy Room / Artifact Room in the Trade Quarter (Sect Founding): 25% off and 2 scrolls per year.",
+  "在商坊（开宗）拥有丹房/器房：价格降低25%，每年可兑换2卷。",
+  0
+ ],
+ [
+  "Có cuốn trong túi: dùng trong Túi đồ, hoặc nút \"Học nhanh bí phương\" ở Tiên Tài.",
+  "Scroll in your bag: use it from the Inventory, or the \"Quick-learn formulas\" button in Immortal Talent.",
+  "背包中有丹方：在背包中使用，或在仙才中点“速学秘方”。",
+  0
+ ],
+ [
+  "Hãy bắt đầu một kiếp rồi mở lại Tàng Phương Các.",
+  "Start a life, then reopen the Formula Pavilion.",
+  "请先开始一世，再打开藏方阁。",
+  0
+ ],
+ [
+  "Linh thạch: {n}",
+  "Spirit stones: {n}",
+  "灵石：{n}",
+  1
+ ],
+ [
+  "Đã đổi năm nay: {a}/{b}",
+  "Traded this year: {a}/{b}",
+  "今年已兑换：{a}/{b}",
+  1
+ ],
+ [
+  "Ưu đãi: {x}",
+  "Discount: {x}",
+  "优惠：{x}",
+  1
+ ],
+ [
+  "Chưa có ưu đãi Thương Phường",
+  "No Trade Quarter discount yet",
+  "尚无商坊优惠",
+  0
+ ],
+ [
+  "Đan Phòng",
+  "Alchemy Room",
+  "丹房",
+  0
+ ],
+ [
+  "Khí Phòng",
+  "Artifact Room",
+  "器房",
+  0
+ ],
+ [
+  "Luyện đan",
+  "Alchemy",
+  "炼丹",
+  0
+ ],
+ [
+  "Luyện bảo",
+  "Artifact refining",
+  "炼宝",
+  0
+ ],
+ [
+  "Đổi được",
+  "Tradeable",
+  "可兑换",
+  0
+ ],
+ [
+  "Tất cả",
+  "All",
+  "全部",
+  0
+ ],
+ [
+  "Đổi",
+  "Trade",
+  "兑换",
+  0
+ ],
+ [
+  "Đã học",
+  "Learned",
+  "已学会",
+  0
+ ],
+ [
+  "Đã có trong túi",
+  "Already in bag",
+  "背包中已有",
+  0
+ ],
+ [
+  "Hết lượt năm nay",
+  "No trades left this year",
+  "今年次数已用完",
+  0
+ ],
+ [
+  "Thiếu linh thạch",
+  "Not enough spirit stones",
+  "灵石不足",
+  0
+ ],
+ [
+  "Cần {x}",
+  "Requires {x}",
+  "需要{x}",
+  1
+ ],
+ [
+  "{x} · phẩm {g} · {r}",
+  "{x} · grade {g} · {r}",
+  "{x} · {g}品 · {r}",
+  1
+ ],
+ [
+  "{n} linh thạch",
+  "{n} spirit stones",
+  "{n}灵石",
+  1
+ ],
+ [
+  "{n} linh thạch (−25%)",
+  "{n} spirit stones (−25%)",
+  "{n}灵石（−25%）",
+  1
+ ],
+ [
+  "Không có cuốn nào khớp bộ lọc.",
+  "No scroll matches the filter.",
+  "没有符合筛选的丹方。",
+  0
+ ],
+ [
+  "Đã đổi {x}. Dùng trong Túi đồ để học.",
+  "Traded for {x}. Use it from the Inventory to learn it.",
+  "已兑换{x}。在背包中使用即可学会。",
+  1
+ ],
+ [
+  "Tàng Phương Các: đổi {x} với giá {n} linh thạch.",
+  "Formula Pavilion: traded for {x} at {n} spirit stones.",
+  "藏方阁：以{n}灵石兑换{x}。",
+  1
+ ],
+ [
+  "Năm nay đã đổi đủ {n} cuốn. Chờ sang năm.",
+  "You have traded {n} scrolls this year. Wait for next year.",
+  "今年已兑换{n}卷，请等到明年。",
+  1
+ ],
+ [
+  "Cần {n} linh thạch.",
+  "Requires {n} spirit stones.",
+  "需要{n}灵石。",
+  1
+ ],
+ [
+  "Đã học đan phương này rồi.",
+  "You already learned this formula.",
+  "已学会此丹方。",
+  0
+ ],
+ [
+  "Trong túi đã có cuốn này.",
+  "This scroll is already in your bag.",
+  "背包中已有此卷。",
+  0
+ ],
+ [
+  "Save đã thay đổi, mở lại Tàng Phương Các.",
+  "The save changed; reopen the Formula Pavilion.",
+  "存档已变化，请重新打开藏方阁。",
+  0
+ ],
+ [
+  "Giá đã thay đổi, mở lại Tàng Phương Các.",
+  "The price changed; reopen the Formula Pavilion.",
+  "价格已变化，请重新打开藏方阁。",
+  0
+ ],
+ [
+  "Đang có trận đánh/sự kiện, chưa thể vào Tàng Phương Các.",
+  "A battle/event is in progress; the Formula Pavilion is unavailable.",
+  "正在战斗/事件中，暂时无法进入藏方阁。",
+  0
+ ],
+ [
+  "Cuốn đan phương không hợp lệ.",
+  "Invalid formula scroll.",
+  "无效的丹方。",
+  0
+ ],
+ [
+  "Game từ chối giao dịch.",
+  "The game refused the trade.",
+  "游戏拒绝了交易。",
+  0
+ ]
+]

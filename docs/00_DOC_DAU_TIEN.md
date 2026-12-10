@@ -1,9 +1,9 @@
-# Đọc đầu tiên · Vạn Kiếp · Tiên Duyên (mod `van_kiep_tien_tai`) · RC49 (đa ngôn ngữ EN/ZH, linh thiện kết hợp, gỡ Phi Thăng)
+# Đọc đầu tiên · Vạn Kiếp · Tiên Duyên (mod `van_kiep_tien_tai`) · RC50 (Tàng Phương Các, sửa nút che chữ trên điện thoại)
 
 Cập nhật: 2026-12-09. Dùng khi chuyển sang một cuộc trò chuyện hoặc AI/người mới để tiếp tục nhanh.
 
 ## 1. Trạng thái
-- Mã: **RC49** (`mod.yaml` = `2.0.0-beta.2-rc.49`). RC49 so với RC48: gỡ Phi Thăng (giữ khai báo 3 cảnh giới không giao diện cho save cũ), thêm Ban linh thiện (Tà Mạch) và tab Tặng NPC (Bếp Linh), hub nhớ mục đang xem, bộ dịch nhanh hơn; xem `KET_QUA_RC49.md`. So với RC47: **thêm lớp dịch English / 简体中文** (không đổi ID, save, logic game).
+- Mã: **RC50** (`mod.yaml` = `2.0.0-beta.2-rc.50`). RC50: bảng Tàng Phương Các (đổi đan phương bằng linh thạch), nút Ngự Linh thu gọn trên điện thoại và tự ẩn khi hộp thoại game che; xem `KET_QUA_RC50.md`. Mã nguồn có trên GitHub `QuocAnhTL/vktd-mod-game-Myriad-Fates`. RC49 so với RC48: gỡ Phi Thăng (giữ khai báo 3 cảnh giới không giao diện cho save cũ), thêm Ban linh thiện (Tà Mạch) và tab Tặng NPC (Bếp Linh), hub nhớ mục đang xem, bộ dịch nhanh hơn; xem `KET_QUA_RC49.md`. So với RC47: **thêm lớp dịch English / 简体中文** (không đổi ID, save, logic game).
 - Cách hoạt động: `integration/i18n.js.part` + dữ liệu `integration/i18n_data.json` (sinh từ `docs/dich_thuat` bằng `integration/i18n_make_data.py`).
   - Nội dung (tên/mô tả vật phẩm, linh thú, công thức): `mod.addTranslation` + `mod.addUiStrings` ở pha boot.
   - Giao diện do mod tự vẽ (hub, bảng, thông báo): bộ dịch DOM theo `<html lang>` của game (en / zh*; vi = không chạy gì). Khớp đúng câu → khớp mẫu có `{biến}` → thay mảnh → từ ngắn cho câu ghép.
@@ -29,7 +29,7 @@ Cập nhật: 2026-12-09. Dùng khi chuyển sang một cuộc trò chuyện ho�
 | `docs/phat_trien/DANH_GIA_BAN_GIAO_GPT_VA_KE_HOACH.md` | Đánh giá gói bàn giao của GPT và kế hoạch dịch |
 | `docs/dich_thuat/README.md` | Trạng thái bản dịch, cách kiểm tra/sửa |
 | `docs/dich_thuat/thuat_ngu_chot.md` | Thuật ngữ chuẩn EN/ZH |
-| `KET_QUA_RC49.md`, `KET_QUA_RC48.md`, `KET_QUA_RC47.md`, `BAN_GIAO_*.md`, `HUONG_DAN_PHAT_HANH_CAP_NHAT_RC45.md` | Lịch sử bản dựng và cách phát hành cập nhật |
+| `KET_QUA_RC50.md`, `KET_QUA_RC49.md`, `KET_QUA_RC48.md`, `KET_QUA_RC47.md`, `BAN_GIAO_*.md`, `HUONG_DAN_PHAT_HANH_CAP_NHAT_RC45.md` | Lịch sử bản dựng và cách phát hành cập nhật |
 
 ## 4. Câu hỏi đang chờ người dùng trả lời
 1. **Bệnh Kiều**: làm bản dung hòa (có lựa chọn, kết cục nặng tắt mặc định) hay đúng như bản yêu cầu gốc?

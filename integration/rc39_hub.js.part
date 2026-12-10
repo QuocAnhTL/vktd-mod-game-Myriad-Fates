@@ -37,6 +37,7 @@ function installVkt39Hub(tt, mod, panelDefs = new Map()) {
     ]},
     {group:'TU LUYỆN & NGỰ TRÙ',items:[
       {id:'kitchen',name:'Ẩm Thực · Ngự Trù',icon:'♨',desc:'Bếp Linh, nguyên liệu và linh thiện',panel:'bep_linh',option:'am_thuc'},
+      {id:'recipes',name:'Tàng Phương Các',icon:'❖',desc:'Đổi đan phương, bí phương của mod bằng linh thạch; xem nơi kiếm đan phương',panel:'tang_phuong_rc50'},
     ]},
     {group:'THẾ LỰC & TÀ ĐẠO',items:[
       {id:'territory',name:'Khai Tông · Lãnh địa',icon:'⌂',desc:'Gia tộc, thành trấn, tông môn và chiến tranh',panel:'lanh_dia',option:'khai_tong'},
@@ -136,7 +137,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
   win.setAttribute('role','dialog');win.setAttribute('aria-modal','true');win.setAttribute('aria-label','Vạn Kiếp · Tiên Duyên');
   const header=element('header','top');
   const emblem=element('div','emblem');const emblemImg=element('img');emblemImg.src=VKT_HUB_EMBLEM;emblemImg.alt='';emblem.append(emblemImg);header.append(emblem);
-  const brand=element('div','brand');brand.append(element('strong','', 'Vạn Kiếp · Tiên Duyên'),element('small','',(window.vktI18n?.T?.hubSub || 'Trung tâm Tiên Duyên · Giao diện RC49')));header.append(brand);
+  const brand=element('div','brand');brand.append(element('strong','', 'Vạn Kiếp · Tiên Duyên'),element('small','',(window.vktI18n?.T?.hubSub || 'Trung tâm Tiên Duyên · Giao diện RC50')));header.append(brand);
   const reload=element('button','btn-icon','↻');reload.type='button';reload.title='Làm mới thông tin';reload.setAttribute('aria-label','Làm mới');
   const close=element('button','btn-icon','✕');close.type='button';close.title='Đóng';close.setAttribute('aria-label','Đóng');const tools=element('div','tools');header.append(tools);
   const tool=(glyph,label,fn)=>{const b=element('button','btn-icon',glyph);b.type='button';b.title=label;b.setAttribute('aria-label',label);b.onclick=fn;return b;};
@@ -173,7 +174,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
   side.append(search,nav,sideFoot);
   const content=element('main','content');content.id='vkt-td-content';
   workspace.append(side,content);
-  const footer=element('footer','footer');footer.append(element('span','',(window.vktI18n?.T?.hubFoot || 'RC49 · Trung tâm Tiên Duyên')),element('span','','Alt + Shift + T · Esc'));
+  const footer=element('footer','footer');footer.append(element('span','',(window.vktI18n?.T?.hubFoot || 'RC50 · Trung tâm Tiên Duyên')),element('span','','Alt + Shift + T · Esc'));
   win.append(header,settings,workspace,footer);
   const launcher=element('button','launcher');const launcherImg=element('img');launcherImg.src=VKT_HUB_EMBLEM;launcherImg.alt='';launcher.append(launcherImg);launcher.type='button';launcher.title='Mở Trung tâm Tiên Duyên';launcher.setAttribute('aria-label','Mở Trung tâm Tiên Duyên');let drag=null, suppressClick=false;
   launcher.onclick=e=>{if(suppressClick && e.detail!==0){suppressClick=false;return;}suppressClick=false;opened?closeHub():openHub();};
@@ -275,7 +276,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
     addFact('Tu vi',Number.isFinite(n.tuVi)?Math.floor(n.tuVi).toLocaleString('vi-VN'):'—');
     content.append(facts);
     content.append(element('h3','section-title','Mở nhanh'));
-    const quick=element('div','grid2');for(const id of ['core','relations','familiar','territory','kitchen','council'])quick.append(shortcut(items.find(x=>x.id===id)));content.append(quick);
+    const quick=element('div','grid2');for(const id of ['core','relations','familiar','recipes','kitchen','council'])quick.append(shortcut(items.find(x=>x.id===id)));content.append(quick);
     {const n=window.vktCouncil?.openCount?.(run)||0;if(n>0){const cn=element('div','callout','Có '+n+' việc nghị sự đang chờ bạn xử. ');cn.append(btn('Xem trong Điện Nghị Sự →',()=>navigate('council')));content.append(cn);}}
     if(window.vktUpdateCore?.hasUpdate?.()){const up=element('div','callout','Có bản Tiên Duyên mới. ');up.append(btn('Xem và cập nhật →',()=>navigate('update')));content.append(up);}
     content.append(element('div','callout','Gợi ý: dùng thanh tìm kiếm để truy cập Tà Mạch, Đoạt Xá, Thương Phường hoặc Ảnh riêng. Các thao tác dùng lại logic và xác nhận của bảng gốc.'));

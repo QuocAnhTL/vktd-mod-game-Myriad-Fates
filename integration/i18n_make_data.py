@@ -12,8 +12,7 @@ for e in sorted(cat['ui'], key=lambda e: (e['uu_tien'], e['k'])):
     k = e['k']
     if k not in en or k not in zh: continue
     u.append([e['vi'], en[k], zh[k], 1 if e['loai'] == 'mau_co_bien' else 0])
-extra = kit / 'bo_sung_rc49.json'
-if extra.exists():  # câu mới thêm sau khi bộ dịch chốt (RC49+)
+for extra in sorted(kit.glob('bo_sung_rc*.json')):  # câu mới thêm sau khi bộ dịch chốt (RC49+)
     have = {r[0].strip() for r in u}
     for row in json.loads(extra.read_text(encoding='utf-8')):
         if row[0].strip() not in have: u.append(row)

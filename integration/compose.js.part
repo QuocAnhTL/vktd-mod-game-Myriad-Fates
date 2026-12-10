@@ -118,6 +118,8 @@
     }
     // Chỉ khai báo cảnh giới cho save cũ (không giao diện), luôn chạy ở pha boot.
     if (phase==='boot') phiThang.boot(routed,childHandle(routed,mod,phiThang.id));
+    // RC50: Tàng Phương Các luôn bật (nguồn đan phương ổn định).
+    vktTangPhuong[phase](routed,childHandle(routed,parent,vktTangPhuong.id));
     if (enabled.some(c=>c.option==='ta_mach')) rc37Dark[phase](routed,childHandle(routed,parent,'vkt_ta_mach'));
     if (enabled.some(c=>c.option==='khai_tong')) rc37Shops[phase](routed,childHandle(routed,parent,'van_kiep_khai_tong_lap_thanh'));
     if (phase === 'boot') parent.addTickHook(ctx => vktCouncil.tick(ctx));

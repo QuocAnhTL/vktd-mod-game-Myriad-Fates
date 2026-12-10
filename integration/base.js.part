@@ -4541,6 +4541,43 @@
       } catch (_) {}
       lastPatch=null;
     };
+    // RC50: trên điện thoại, hộp thoại của game (VD: Ấu Thú · Xoa đầu) mở đè lên Ngự Linh
+    // nhưng portal (z-index cao) vẫn nổi trên cùng và che chữ. Dùng hit-test: nếu điểm giữa
+    // bảng Ngự Linh không còn bấm được vào bảng (bị lớp khác phủ), ẩn portal và đóng popup.
+    const vkt50Covered=()=>{
+      if(typeof document.elementFromPoint!=='function')return false;
+      const box=panelRoot.getBoundingClientRect(),tab=tabRoot.getBoundingClientRect();
+      const pts=[[box.left+box.width*.5,box.top+box.height*.5],[box.left+box.width*.3,box.top+box.height*.72],[tab.left+tab.width*.2,tab.top+tab.height*.5]];
+      let covered=0,tested=0;
+      for(const [x,y] of pts){
+        if(!(x>=1&&y>=1&&x<window.innerWidth-1&&y<window.innerHeight-1))continue;
+        const hit=document.elementFromPoint(x,y);
+        if(!hit||hit===portal||portal.contains(hit))continue; // popup của chính portal: không tính
+        tested++;
+        if(panelRoot.contains(hit)||tabRoot.contains(hit))continue;
+        if(hit.closest?.('[id^="vkt"],[data-vkt-native],[data-vkt-skip]'))continue;
+        covered++;
+      }
+      return tested>0&&covered*2>=tested+1;
+    };
+    const vkt50Labels=new Map();
+    const vkt50Icons=[[launcher,'✧'],[beastLauncher,'🐾'],[tayButton,'🩸']];
+    let vkt50CompactNow=null;
+    const vkt50Compact=(on)=>{
+      if(vkt50CompactNow===on)return;vkt50CompactNow=on;
+      for(const [b,icon] of vkt50Icons){
+        if(on){
+          if(!vkt50Labels.has(b))vkt50Labels.set(b,b.textContent);
+          b.setAttribute('aria-label',vkt50Labels.get(b));b.title=vkt50Labels.get(b)+(b.title&&!b.title.startsWith(vkt50Labels.get(b))?' · '+b.title:'');
+          b.textContent=icon;
+          Object.assign(b.style,{width:'40px',minWidth:'40px',height:'40px',minHeight:'40px',padding:'0',fontSize:'18px',lineHeight:'38px',textAlign:'center',opacity:'.92'});
+        }else{
+          if(vkt50Labels.has(b))b.textContent=vkt50Labels.get(b);
+          b.removeAttribute('aria-label');
+          Object.assign(b.style,{width:'',minWidth:'',height:'',minHeight:'30px',padding:'5px 10px',fontSize:'12px',lineHeight:'',textAlign:'',opacity:''});
+        }
+      }
+    };
     // RC35 compatibility: never take ownership of native game portraits unless
     // the player explicitly opts in. Tiên Duyên preview remains available.
     const nativePortraitEnabled = mod.options?.native_familiar_portrait === true;
@@ -4591,8 +4628,18 @@
       tabRoot=found.bar;panelRoot=found.root;
       const tabBox=tabRoot.getBoundingClientRect(), panelBox=panelRoot.getBoundingClientRect();
       if (panelBox.width<=0 || panelBox.height<=0) {portal.style.display='none';return;}
+      if (vkt50Covered()) {
+        portal.style.display='none';
+        if(isOpen){isOpen=false;menu.hidden=true;launcher.setAttribute('aria-expanded','false');}
+        if(vkt36BeastOpen){vkt36BeastOpen=false;vkt36BeastBox.hidden=true;beastLauncher.setAttribute('aria-expanded','false');}
+        if(tayOpen){tayOpen=false;tayBox.hidden=true;tayButton.setAttribute('aria-expanded','false');}
+        return;
+      }
+      // RC50: màn hẹp (điện thoại) chỉ hiện nút biểu tượng 40px để không che nội dung Ngự Linh.
+      const compact=window.innerWidth<700||tabBox.width<420;
+      vkt50Compact(compact);
       // Portal được vẽ trên UI gốc, không chạm cấu trúc React do game quản lý.
-      const width=Math.min(125,Math.max(95,tabBox.width*.30));
+      const width=compact?40:Math.min(125,Math.max(95,tabBox.width*.30));
       portal.style.width=`${width}px`;
       portal.style.top=`${Math.min(window.innerHeight-40,Math.max(0,tabBox.bottom+3))}px`;
       portal.style.left=`${Math.min(window.innerWidth-width-6,Math.max(4,tabBox.right-width-5))}px`;
@@ -4774,6 +4821,8 @@
       const relevant=records.some(record=>{
         const target=record.target;
         if(target===portal || portal.contains(target))return false;
+        // RC50: hộp thoại game gắn thẳng vào body -> kiểm tra lại có bị che không.
+        if(target===document.body && portal.style.display!=='none')return true;
         if(panelRoot?.isConnected){
           if(target===panelRoot || panelRoot.contains(target))return true;
           return Array.from(record.addedNodes||[]).some(node=>node===panelRoot ||
@@ -4786,7 +4835,12 @@
       else vkt21Runtime.nativeIgnoredChanges+=records.length;
     });
     observer.observe(document.body,{childList:true,subtree:true});
-    document.addEventListener('click',schedule,true);
+    const vkt50LateTimers=new Set();
+    const vkt50ClickSchedule=()=>{
+      schedule();
+      for(const ms of [180,600]){const t=setTimeout(()=>{vkt50LateTimers.delete(t);schedule();},ms);vkt50LateTimers.add(t);}
+    };
+    document.addEventListener('click',vkt50ClickSchedule,true);
     vkt36ImageListeners.add(schedule);
     const unsub=typeof tt.subscribe==='function'?tt.subscribe(schedule):null;
     const unHud=typeof tt.hud?.subscribe==='function'?tt.hud.subscribe(schedule):null;
@@ -4794,7 +4848,8 @@
     return () => {
       disposed=true;observer.disconnect();
       if(frameId!=null && typeof cancelAnimationFrame==='function')cancelAnimationFrame(frameId);
-      document.removeEventListener('click',schedule,true);
+      document.removeEventListener('click',vkt50ClickSchedule,true);
+      for(const t of vkt50LateTimers)clearTimeout(t);vkt50LateTimers.clear();
       vkt36ImageListeners.delete(schedule);
       unsub?.();unHud?.();restorePatch();portal.remove();
     };
