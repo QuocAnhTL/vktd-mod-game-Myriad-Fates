@@ -1,0 +1,1 @@
+1a620204d1c4381557366ae112b4e5ebead7a7e77f968fa58871c73eef1c38f3  dist/tien_duyen_rc54_cai_dat.zip

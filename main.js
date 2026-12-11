@@ -3,13 +3,13 @@
 let readCustomNpcPortrait;
 let base;
 (function(capture){
-/* Vạn Kiếp · Tiên Duyên · 2.0.0-beta.2-rc.53 · tương thích NPC Đợt 3, bằng chứng quà cùng kiếp & bảo vệ save
+/* Vạn Kiếp · Tiên Duyên · 2.0.0-beta.2-rc.54 · tương thích NPC Đợt 3, bằng chứng quà cùng kiếp & bảo vệ save
  * Mod chuyên Linh thú · Hóa Hình · Đạo Lữ cho Vạn Kiếp Tu Tiên.
  * Mọi thay đổi save đi qua modAction để game tự giao dịch và lưu trạng thái.
  */
 (function () {
   const MOD_ID = 'van_kiep_tien_tai';
-  const MOD_VERSION = '2.0.0-beta.2-rc.53';
+  const MOD_VERSION = '2.0.0-beta.2-rc.54';
   // RC7: game builds may throw, return false, or return {ok:false}.
   // An undefined return is historically permitted by older game actions;
   // don't turn it into failure without a documented API contract.
@@ -9903,6 +9903,23 @@ let base;
       });
 
       // Alpha.13 — chỉ nghe sự kiện NPC thực tế đã phát từ API 0.0.3.
+      // RC54: gom nhiều tin Thế giới sống vào MỘT giao dịch. Trước đây mỗi event NPC (đột phá, kết duyên,
+      // giao đấu…) gọi một modAction riêng: một lần qua năm/song tu ở Thế giới sống có thể sinh hàng chục–trăm
+      // event => hàng chục–trăm lần lưu trạng thái + vẽ lại giao diện, gây đơ trên điện thoại.
+      mod.addAction('duyen_can_the_gioi_lo_rc54', (ctx, args, h) => {
+        if(!isLivingWorldRun(ctx?.run) || args?.scope!==duyen20Scope(ctx.run) || !Array.isArray(args?.events))return 'khong_tick';
+        const old=h.data()||{}, prior=old.duyenTheGioiV1;
+        let entries=prior?.scope===duyen20Scope(ctx.run) && Array.isArray(prior.entries)?prior.entries:[];
+        const seen=new Set(entries.map(x=>x?.key));let added=0;
+        for(const evt of args.events.slice(0,60)){
+          const scene=life20Build(ctx.run,evt);
+          if(!scene||seen.has(scene.key))continue;
+          seen.add(scene.key);entries=[...entries,scene];added++;
+        }
+        if(!added)return 'khong_tick';
+        h.setData({...old,duyenTheGioiV1:{version:1,scope:duyen20Scope(ctx.run),entries:entries.slice(-40)}});
+        return 'khong_tick';
+      });
       mod.addAction('duyen_can_the_gioi_2013', (ctx, args, h) => {
         if(!isLivingWorldRun(ctx?.run) || args?.scope!==duyen20Scope(ctx.run))return 'khong_tick';
         const scene=life20Build(ctx.run,args);
@@ -11395,6 +11412,16 @@ let base;
       }
 
       // Sự kiện hậu commit của Thế giới sống (0.0.3): không diễn giải từ việc tick tùy tiện.
+      // RC54: lọc trước (chỉ người thân quen) rồi gom, ghi một lần sau khi game ngừng phát event.
+      const vkt54LifeQueue=[];let vkt54LifeTimer=null;
+      const vkt54LifeFlush=()=>{
+        vkt54LifeTimer=null;
+        const batch=vkt54LifeQueue.splice(0,vkt54LifeQueue.length).slice(-60);
+        const run=getState()?.run;
+        if(!batch.length||!isLivingWorldRun(run))return;
+        try{tt.game.modAction(MOD_ID,'duyen_can_the_gioi_lo_rc54',{scope:duyen20Scope(run),events:batch});}
+        catch(error){mod.log('[Tiên Duyên RC54] Không ghi được tin Nhân Mạch:',String(error));}
+      };
       if(typeof tt.on==='function')for(const eventName of LIFE20_EVENT_NAMES){
         try{tt.on(eventName,(payload)=>{
           const run=getState()?.run;
@@ -11409,8 +11436,13 @@ let base;
           }else if(eventName==='rivalClaim'){
             arg.npc=payload?.npc;arg.outcome=payload?.outcome;
           }
-          try{tt.game.modAction(MOD_ID,'duyen_can_the_gioi_2013',arg);}
-          catch(error){mod.log('[Tiên Duyên Alpha.13] Không ghi được chuyện Nhân Mạch:',String(error));}
+          // RC54: event không liên quan người thân quen thì bỏ qua ngay, không tạo giao dịch.
+          let scene=null;try{scene=life20Build(run,arg);}catch{scene=null;}
+          if(!scene)return;
+          const known=run.modData?.[MOD_ID]?.duyenTheGioiV1;
+          if(known?.scope===arg.scope&&Array.isArray(known.entries)&&known.entries.some(x=>x?.key===scene.key))return;
+          if(vkt54LifeQueue.length<120)vkt54LifeQueue.push(arg);
+          if(!vkt54LifeTimer)vkt54LifeTimer=setTimeout(vkt54LifeFlush,300);
         });}catch(error){mod.log('[Tiên Duyên Alpha.13] Không đăng ký được event '+eventName+':',String(error));}
       }
 
@@ -18234,7 +18266,7 @@ const rc37Shops = {
  * Phương pháp học từ Hỗ Trợ Tân Thủ (ký + băm); mã tự viết.
  */
 const VKT_UPDATE_CONFIG = {"manifestUrl": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/latest.json", "pageUrl": "https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates", "publicKey": null, "allowedHosts": []};
-const VKT_UPDATE_VERSION = '2.0.0-beta.2-rc.53';
+const VKT_UPDATE_VERSION = '2.0.0-beta.2-rc.54';
 const vktUpdateCore = (() => {
   const MOD_ID = 'van_kiep_tien_tai';
   const MAX_MANIFEST_CHARS = 200000;
@@ -19134,7 +19166,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
   win.setAttribute('role','dialog');win.setAttribute('aria-modal','true');win.setAttribute('aria-label','Vạn Kiếp · Tiên Duyên');
   const header=element('header','top');
   const emblem=element('div','emblem');const emblemImg=element('img');emblemImg.src=VKT_HUB_EMBLEM;emblemImg.alt='';emblem.append(emblemImg);header.append(emblem);
-  const brand=element('div','brand');brand.append(element('strong','', 'Vạn Kiếp · Tiên Duyên'),element('small','',(window.vktI18n?.T?.hubSub || 'Trung tâm Tiên Duyên · Giao diện RC53')));header.append(brand);
+  const brand=element('div','brand');brand.append(element('strong','', 'Vạn Kiếp · Tiên Duyên'),element('small','',(window.vktI18n?.T?.hubSub || 'Trung tâm Tiên Duyên · Giao diện RC54')));header.append(brand);
   const reload=element('button','btn-icon','↻');reload.type='button';reload.title='Làm mới thông tin';reload.setAttribute('aria-label','Làm mới');
   const close=element('button','btn-icon','✕');close.type='button';close.title='Đóng';close.setAttribute('aria-label','Đóng');const tools=element('div','tools');header.append(tools);
   const tool=(glyph,label,fn)=>{const b=element('button','btn-icon',glyph);b.type='button';b.title=label;b.setAttribute('aria-label',label);b.onclick=fn;return b;};
@@ -19176,7 +19208,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
   side.append(search,nav,sideFoot);
   const content=element('main','content');content.id='vkt-td-content';
   workspace.append(side,content);
-  const footer=element('footer','footer');footer.append(element('span','',(window.vktI18n?.T?.hubFoot || 'RC53 · Trung tâm Tiên Duyên')),element('span','','Alt + Shift + T · Esc'));
+  const footer=element('footer','footer');footer.append(element('span','',(window.vktI18n?.T?.hubFoot || 'RC54 · Trung tâm Tiên Duyên')),element('span','','Alt + Shift + T · Esc'));
   win.append(header,settings,workspace,footer);
   const launcher=element('button','launcher');const launcherImg=element('img');launcherImg.src=VKT_HUB_EMBLEM;launcherImg.alt='';launcher.append(launcherImg);launcher.type='button';launcher.title='Mở Trung tâm Tiên Duyên';launcher.setAttribute('aria-label','Mở Trung tâm Tiên Duyên');let drag=null, suppressClick=false;
   launcher.onclick=e=>{if(suppressClick && e.detail!==0){suppressClick=false;return;}suppressClick=false;opened?closeHub():openHub();};
@@ -19386,8 +19418,8 @@ const vktI18n = (() => {
     nav: S('Bản dịch · Translation', 'Translations', '翻译'),
     navDesc: S('Chỉnh, nhập hoặc xuất bản dịch riêng cho English và 简体中文', 'Edit, import or export your own English and Simplified Chinese translations', '编辑、导入或导出你自己的英文与简体中文翻译'),
     title: S('Bản dịch', 'Translations', '翻译'),
-    hubSub: S('Trung tâm Tiên Duyên · Giao diện RC53', 'Immortal Affinity Hub · RC53 interface', '仙缘中枢 · RC53 界面'),
-    hubFoot: S('RC53 · Trung tâm Tiên Duyên', 'RC53 · Immortal Affinity Hub', 'RC53 · 仙缘中枢'),
+    hubSub: S('Trung tâm Tiên Duyên · Giao diện RC54', 'Immortal Affinity Hub · RC54 interface', '仙缘中枢 · RC54 界面'),
+    hubFoot: S('RC54 · Trung tâm Tiên Duyên', 'RC54 · Immortal Affinity Hub', 'RC54 · 仙缘中枢'),
     intro: S('Chữ trong mod đổi theo ngôn ngữ bạn chọn ở Cài đặt → Chung → Ngôn ngữ của game (game tự tải lại trang). Chỗ nào chưa có bản dịch sẽ giữ tiếng Việt.', 'Mod text follows the language chosen in the game under Settings → General → Language (the game reloads itself). Anything without a translation stays in Vietnamese.', '模组文字会跟随游戏「设置 → 通用 → 语言」中选择的语言（游戏会自动重新加载）。没有翻译的地方保持越南语。'),
     cur: S('Ngôn ngữ game đang chọn:', 'Game language currently selected:', '游戏当前语言：'),
     viNote: S('Đang là tiếng Việt: bản dịch chưa chạy. Bạn vẫn có thể soạn bản dịch riêng bên dưới.', 'Vietnamese is active, so translations are not running. You can still prepare your own translations below.', '当前为越南语，翻译未生效。你仍可在下方准备自己的翻译。'),
