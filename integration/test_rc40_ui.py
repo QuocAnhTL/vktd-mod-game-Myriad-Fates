@@ -37,7 +37,7 @@ with sync_playwright() as p:
     page,errs=setup(browser,1280,860)
     _n=len(page.evaluate("[...panels.keys()]"));assert _n==12,_n  # 8 gốc + cap_nhat_rc45 + dien_nghi_su_rc46 + ban_dich_rc48 + tang_phuong_rc50 (RC49 gỡ tien_lo)
     page.get_by_role('button',name='Mở Trung tâm Tiên Duyên',exact=True).click()
-    assert page.get_by_text('Đồng hành trên con đường tu tiên').is_visible()
+    assert page.get_by_text('HÀNH TRÌNH CỦA BẠN').is_visible() and page.get_by_text('Mở nhanh',exact=True).is_visible()  # RC53: trang chủ mới
     for name in ['Tiên Tài · Tất cả','Đạo Lữ & Nhân Mạch','Gia thất & Gia phả','Ngự Thú & Họa Quyển','Ảnh tùy chỉnh','Ẩm Thực · Ngự Trù','Khai Tông · Lãnh địa','Thương Phường','Tà Mạch','Đoạt Xá & Huyết Tế','Vật phẩm & tiện ích','Bật / tắt mod con']:
         nav(page,name);assert page.locator('.embedded').count()==1,name
         assert page.locator('.embedded').inner_text().strip(),name
