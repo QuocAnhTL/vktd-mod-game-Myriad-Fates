@@ -1569,6 +1569,26 @@
     goi_dui:Object.freeze({label:'Gối đùi',min:70,art:'ly_long_nu_lap.webp',
       text:'Bạn gối đầu lên đùi Ly Long. Nàng dịu dàng vuốt tóc bạn, tiếng nước hồ đều như hơi thở.'})
   });
+  // RC52: Tâm sự với Ly Long (Mộng Ảnh) — 1 lần/năm/cá thể; chủ đề cố định theo (cá thể, năm).
+  const LY_LONG_TAM_SU = Object.freeze([
+    {id:'long_dam', q:'Long Đàm đêm nay lặng quá… ngươi có bao giờ thấy cô đơn không?', choices:[
+      {id:'that', t:'Có, nhưng giờ đã có ngươi', trust:3, text:'Ly Long khẽ cười, đuôi rồng quẫy nhẹ mặt nước.'},
+      {id:'dua', t:'Tu tiên thì quen rồi', trust:1, text:'Ly Long gật đầu, như đã đoán trước câu ấy.'},
+      {id:'lang', t:'Lảng sang chuyện tu luyện', trust:0, text:'Ly Long nhìn ngươi một lúc rồi thôi không hỏi.'}]},
+    {id:'vay_bac', q:'Vảy ta có còn sáng như hôm đầu gặp ngươi không?', choices:[
+      {id:'khen', t:'Còn sáng hơn cả trăng', trust:3, text:'Ly Long quay mặt đi giấu nụ cười.'},
+      {id:'chan_thanh', t:'Có vài vết xước, để ta chăm cho', trust:2, text:'Ly Long ngoan ngoãn để ngươi lau vảy.'},
+      {id:'dua', t:'Vảy rồng thì sao mà chẳng giống nhau', trust:-1, text:'Ly Long phì một làn sương lạnh rồi bơi xa.'}]},
+    {id:'ky_uc', q:'Ta mơ thấy một con sông rất xa… ngươi nghĩ đó là quê của ta sao?', choices:[
+      {id:'cung_tim', t:'Khi đủ sức, ta sẽ cùng ngươi tìm', trust:3, text:'Ly Long tựa đầu vào vai ngươi thật lâu.'},
+      {id:'hoi', t:'Kể cho ta nghe giấc mơ ấy', trust:2, text:'Ly Long kể về dòng sông và những ngọn đèn trôi.'},
+      {id:'gat', t:'Chỉ là mơ thôi', trust:-1, text:'Ly Long im lặng, mắt hơi buồn.'}]},
+    {id:'mua', q:'Ngươi thích mưa hay nắng?', choices:[
+      {id:'mua', t:'Mưa, vì ngươi thích nước', trust:3, text:'Ly Long gọi một cơn mưa nhỏ chỉ quanh hai người.'},
+      {id:'nang', t:'Nắng, để ngươi phơi vảy', trust:2, text:'Ly Long nằm dài dưới nắng, mắt lim dim.'},
+      {id:'gi', t:'Sao cũng được', trust:0, text:'Ly Long bĩu môi: "Trả lời cho có."'}]}
+  ].map(t => Object.freeze({ ...t, choices: Object.freeze(t.choices.map(c => Object.freeze(c))) })));
+  const lyLongTalkFor = (id, year) => { let x = 2166136261; for (const ch of String(id) + '|' + year) { x ^= ch.charCodeAt(0); x = Math.imul(x, 16777619) >>> 0; } return LY_LONG_TAM_SU[x % LY_LONG_TAM_SU.length]; };
   const BEAST20_CHAPTER1 = 'long_due_01_chau_nuoc';
   const BEAST20_CHAPTER2 = 'long_due_02_vay_duoi_trang';
   const BEAST20_CHAPTER2_TRUST = 15;
@@ -4377,7 +4397,22 @@
       b.style.cssText='padding:7px 4px;min-height:36px;cursor:pointer;border:1px solid #9e8570;border-radius:4px;background:#efe0f0;color:#542b24;white-space:normal';
       vkt51TgButtons.append(b);
     }
-    vkt51Tg.append(vkt51TgTitle,vkt51TgStatus,vkt51TgButtons);
+    const vkt52Talk=document.createElement('div');vkt52Talk.id='vkt52-ly-long-tam-su';vkt52Talk.style.cssText='margin-top:7px;font-size:12px';
+    const vkt52Q=document.createElement('p');vkt52Q.style.cssText='margin:3px 0 5px;font-style:italic;white-space:normal';
+    const vkt52Opts=document.createElement('div');vkt52Opts.style.cssText='display:grid;gap:4px';
+    vkt52Talk.append(vkt52Q,vkt52Opts);
+    vkt51Tg.append(vkt51TgTitle,vkt51TgStatus,vkt51TgButtons,vkt52Talk);
+    vkt52Opts.addEventListener('click',async(event)=>{
+      const button=event.target.closest('button[data-vkt52-choice]');if(!button||vkt36BeastBusy)return;
+      const run=getState()?.run,pet=vkt36BeastPets().find(p=>p.id===vkt36BeastSelect.value);
+      if(!pet||!run||run.tran)return;
+      vkt36BeastBusy=true;vkt36BeastRefresh();
+      try{const ok=await tt.game.modAction(MOD_ID,'ly_long_tam_su_rc52',{id:pet.id,template:pet.template,topic:button.dataset.vkt52Topic,choice:button.dataset.vkt52Choice,expectedSeed:run.seed,expectedKiep:run.kiep});
+        if(!vktActionAccepted(ok))mod.ui?.toast?.('Game từ chối tâm sự.');
+        else{const t=LY_LONG_TAM_SU.find(x=>x.id===button.dataset.vkt52Topic),c=t?.choices.find(x=>x.id===button.dataset.vkt52Choice);if(c)mod.ui?.toast?.(c.text);}
+      }catch(error){mod.ui?.toast?.('Chưa tâm sự được: '+String(error?.message||error).slice(0,120));}
+      finally{vkt36BeastBusy=false;vkt36BeastRefresh();}
+    });
     const vkt51Show=(scene,pet)=>{
       const kit=mod.ui?.kit||tt.ui?.kit;
       if(typeof kit?.modal!=='function'){mod.ui?.toast?.(scene.text);return;}
@@ -4438,6 +4473,13 @@
         for(const b of vkt51TgButtons.children){const sc=LY_LONG_TRI_GIAC[b.dataset.vkt51Tg];
           b.textContent=lt>=sc.min?sc.label:`${sc.label} · cần ${sc.min}`;
           b.disabled=vkt36BeastBusy||tgUsed||month===null||!!run?.tran||lt<sc.min;}
+        const year=Math.floor(Number(run?.nam)||0),talk=lyLongTalkFor(pet.id,year),tsRow=run?.modData?.[MOD_ID]?.lyLongTamSuRc52?.[pet.id];
+        const talked=tsRow?.scope===scope&&tsRow.year===year;
+        const key=talk.id+'|'+(talked?1:0)+'|'+(vkt36BeastBusy?1:0);
+        if(vkt52Talk.dataset.key!==key){vkt52Talk.dataset.key=key;vkt52Opts.replaceChildren();
+          vkt52Q.textContent=talked?'Tâm sự · Năm nay đã trò chuyện với Ly Long.':'Tâm sự · Ly Long: “'+talk.q+'”';
+          if(!talked)for(const c of talk.choices){const b=document.createElement('button');b.type='button';b.dataset.vkt52Topic=talk.id;b.dataset.vkt52Choice=c.id;b.textContent=c.t;b.disabled=vkt36BeastBusy||!!run?.tran;
+            b.style.cssText='padding:6px 8px;min-height:34px;text-align:left;cursor:pointer;border:1px solid #9e8570;border-radius:4px;background:#f3ead8;color:#542b24;white-space:normal';vkt52Opts.append(b);}}
       }
     }
     vkt36BeastSelect.addEventListener('change',vkt36BeastRefresh);
@@ -9254,6 +9296,22 @@
       // Standalone receipt; no NPC changes, inventory reward, combat or save-schema migration.
       // RC51 · Tri giác Ly Long: 1 lượt/tháng/cá thể, cần Tín Nhiệm Tâm Giao đủ ngưỡng, +1 Tín Nhiệm.
       // Không đổi danh phận, không vật phẩm, không Hóa Hình thật. Biên nhận riêng: lyLongTriGiacRc51.
+      mod.addAction('ly_long_tam_su_rc52',(ctx,args,h)=>{
+        const {run,pet,id,scope}=beast20CheckAction(tt,ctx,args,petCore);
+        const year=Math.floor(Number(run.nam)||0),talk=lyLongTalkFor(id,year);
+        if(args?.topic!==talk.id)userError(tt,'Chủ đề tâm sự đã đổi, hãy mở lại.');
+        const choice=talk.choices.find(c=>c.id===args?.choice);
+        if(!choice)userError(tt,'Lựa chọn tâm sự không hợp lệ.');
+        const data=readModData(h),receipts=beast20CopyObject(data.lyLongTamSuRc52);
+        const old=receipts[id]?.scope===scope?receipts[id]:null;
+        if(old&&old.year===year)userError(tt,'Năm nay đã tâm sự với Ly Long.');
+        const trustAll=beast20CopyObject(data.beastTrustV1);
+        const prev=trustAll[id]?.scope===scope?beast20CopyObject(trustAll[id]):{scope,template:pet.template};
+        const before=Math.max(0,Math.min(100,Math.floor(Number(prev.trust)||0))),next=Math.max(0,Math.min(100,before+choice.trust));
+        h.setData({...data,beastTrustV1:{...trustAll,[id]:{...prev,trust:next}},lyLongTamSuRc52:{...receipts,[id]:{scope,year,topic:talk.id,choice:choice.id}}});
+        appendJourney(h,ctx,'ngu_thu',`${String(pet.name||pet.template).slice(0,50)}: Tâm sự · ${choice.text} Tín Nhiệm ${next}/100`.slice(0,145));
+        return 'khong_tick';
+      });
       mod.addAction('ly_long_tri_giac_rc51',(ctx,args,h)=>{
         const {run,pet,id,month,scope}=beast20CheckAction(tt,ctx,args,petCore);
         const kind=String(args?.kind||''),scene=Object.prototype.hasOwnProperty.call(LY_LONG_TRI_GIAC,kind)?LY_LONG_TRI_GIAC[kind]:null;

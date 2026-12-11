@@ -56,7 +56,7 @@ function installVkt39Hub(tt, mod, panelDefs = new Map()) {
   const items = sections.flatMap(s => s.items);
   let current = 'home', query = '', opened = false, previousFocus = null, cleanup = null, suspended = 0, session = 0;
   const prefKey='vkt-tien-duyen:hub-ui:v1';
-  const defaults={theme:'paper',scale:100,auto:true,blur:true,wide:false,fab:true,fabSide:'right',fabPos:null};
+  const defaults={theme:'paper',scale:100,auto:true,blur:true,wide:false,fab:true,fabSide:'right',fabPos:null,dock:false};
   let prefs={...defaults};
   try { const p=JSON.parse(localStorage.getItem(prefKey)||'{}');
     if(p && typeof p==='object'){if(['paper','jade','night'].includes(p.theme))prefs.theme=p.theme;
@@ -64,7 +64,7 @@ function installVkt39Hub(tt, mod, panelDefs = new Map()) {
       if(p.fabPos && Number.isFinite(p.fabPos.x) && Number.isFinite(p.fabPos.y))prefs.fabPos={x:Math.max(0,Math.min(1,p.fabPos.x)),y:Math.max(0,Math.min(1,p.fabPos.y))};
       if(Number.isFinite(p.scale))prefs.scale=Math.max(50,Math.min(200,Math.round(p.scale/5)*5));
       if(typeof p.last==='string'&&p.last.length<48)prefs.last=p.last;
-      for(const key of ['auto','blur','wide','fab'])if(typeof p[key]==='boolean')prefs[key]=p[key];}
+      for(const key of ['auto','blur','wide','fab','dock'])if(typeof p[key]==='boolean')prefs[key]=p[key];}
   }catch{}
   const persist=()=>{try{localStorage.setItem(prefKey,JSON.stringify(prefs));}catch{}};
   // RC49: nhớ mục đang xem lần trước (chỉ khi mục đó còn tồn tại và đang bật).
@@ -76,6 +76,7 @@ function installVkt39Hub(tt, mod, panelDefs = new Map()) {
 :host{all:initial;font-family:system-ui,'Segoe UI',sans-serif;color:var(--td-ink);font-size:14px}
 *,*::before,*::after{box-sizing:border-box}button,input{font:inherit}button{cursor:pointer}
 .backdrop{position:fixed;inset:0;background:#171c19a3;backdrop-filter:blur(2px);pointer-events:auto}
+.window.docked{top:0;left:auto;right:0;transform:none;border-radius:0;border-width:0 0 0 1px;box-shadow:-10px 0 40px #1115}
 .window{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(1050px,calc(100vw - 30px));height:min(780px,calc(100dvh - 30px));background:var(--td-bg);border:1px solid var(--td-line);border-radius:13px;box-shadow:0 28px 90px #1119;display:flex;flex-direction:column;overflow:hidden;pointer-events:auto}
 .top{display:flex;align-items:center;gap:12px;padding:15px 20px;background:var(--td-card);border-bottom:1px solid var(--td-line)}
 .emblem{width:42px;height:42px;display:grid;place-items:center;color:#f7e8c6;background:var(--td-accent);border-radius:10px;font:25px Georgia,serif}
@@ -137,7 +138,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
   win.setAttribute('role','dialog');win.setAttribute('aria-modal','true');win.setAttribute('aria-label','Vạn Kiếp · Tiên Duyên');
   const header=element('header','top');
   const emblem=element('div','emblem');const emblemImg=element('img');emblemImg.src=VKT_HUB_EMBLEM;emblemImg.alt='';emblem.append(emblemImg);header.append(emblem);
-  const brand=element('div','brand');brand.append(element('strong','', 'Vạn Kiếp · Tiên Duyên'),element('small','',(window.vktI18n?.T?.hubSub || 'Trung tâm Tiên Duyên · Giao diện RC51')));header.append(brand);
+  const brand=element('div','brand');brand.append(element('strong','', 'Vạn Kiếp · Tiên Duyên'),element('small','',(window.vktI18n?.T?.hubSub || 'Trung tâm Tiên Duyên · Giao diện RC52')));header.append(brand);
   const reload=element('button','btn-icon','↻');reload.type='button';reload.title='Làm mới thông tin';reload.setAttribute('aria-label','Làm mới');
   const close=element('button','btn-icon','✕');close.type='button';close.title='Đóng';close.setAttribute('aria-label','Đóng');const tools=element('div','tools');header.append(tools);
   const tool=(glyph,label,fn)=>{const b=element('button','btn-icon',glyph);b.type='button';b.title=label;b.setAttribute('aria-label',label);b.onclick=fn;return b;};
@@ -145,8 +146,10 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
   const appearance=tool('◐','Chủ đề và cỡ giao diện',()=>{settings.hidden=!settings.hidden;appearance.setAttribute('aria-expanded',String(!settings.hidden));});appearance.setAttribute('aria-expanded','false');
   const blur=tool('◉','Bật/tắt làm mờ nền',()=>change({blur:!prefs.blur}));
   const wide=tool('⛶','Phóng rộng cửa sổ',()=>change({wide:!prefs.wide}));
+  // RC52: gắn cạnh phải trên máy tính (≥1000px): không nền mờ, bản đồ game vẫn bấm được.
+  const dock=tool('◧','Gắn cạnh phải (máy tính)',()=>change({dock:!prefs.dock}));
   const help=tool('?','Trợ giúp giao diện',()=>{helpNote.hidden=!helpNote.hidden;settings.hidden=false;appearance.setAttribute('aria-expanded','true');});
-  tools.append(back,appearance,blur,wide,reload,help,close);
+  tools.append(back,appearance,blur,wide,dock,reload,help,close);
   const settings=element('section','settings');settings.hidden=true;
   const themeRow=element('div','settings-row'),themeLabel=element('label','','Chủ đề'),theme=element('select');theme.setAttribute('aria-label','Chủ đề giao diện');
   for(const [v,n] of [['paper','Cổ phong'],['jade','Thanh ngọc'],['night','Huyền dạ']]){const o=element('option','',n);o.value=v;theme.append(o);}theme.onchange=()=>change({theme:theme.value});themeRow.append(themeLabel,theme);
@@ -174,7 +177,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
   side.append(search,nav,sideFoot);
   const content=element('main','content');content.id='vkt-td-content';
   workspace.append(side,content);
-  const footer=element('footer','footer');footer.append(element('span','',(window.vktI18n?.T?.hubFoot || 'RC51 · Trung tâm Tiên Duyên')),element('span','','Alt + Shift + T · Esc'));
+  const footer=element('footer','footer');footer.append(element('span','',(window.vktI18n?.T?.hubFoot || 'RC52 · Trung tâm Tiên Duyên')),element('span','','Alt + Shift + T · Esc'));
   win.append(header,settings,workspace,footer);
   const launcher=element('button','launcher');const launcherImg=element('img');launcherImg.src=VKT_HUB_EMBLEM;launcherImg.alt='';launcher.append(launcherImg);launcher.type='button';launcher.title='Mở Trung tâm Tiên Duyên';launcher.setAttribute('aria-label','Mở Trung tâm Tiên Duyên');let drag=null, suppressClick=false;
   launcher.onclick=e=>{if(suppressClick && e.detail!==0){suppressClick=false;return;}suppressClick=false;opened?closeHub():openHub();};
@@ -194,12 +197,16 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
     if(z<requested)scaleText.textContent+=' · thực tế '+Math.round(z*100)+'%';
     // Scale layout coordinates, not viewport: never enlarge a fixed box beyond the visible screen.
     win.style.zoom=String(z);win.style.width=Math.max(1,Math.min(prefs.wide?innerWidth:1220*z,innerWidth-(innerWidth<600?12:30))/z)+'px';win.style.height=Math.max(1,Math.min(prefs.wide?innerHeight:870*z,innerHeight-(innerWidth<600?12:30))/z)+'px';
+    const docked=dockActive();win.classList.toggle('docked',docked);
+    if(docked){win.style.width=Math.max(1,Math.min(Math.max(420,innerWidth*.36),640)/z)+'px';win.style.height=Math.max(1,innerHeight/z)+'px';}
+    dock.setAttribute('aria-pressed',String(!!prefs.dock));dock.hidden=innerWidth<1000;
     backdrop.style.backdropFilter=prefs.blur?'blur(3px)':'none';backdrop.style.background=prefs.blur?'#171c19a3':'#171c1950';
     blur.setAttribute('aria-pressed',String(prefs.blur));wide.setAttribute('aria-pressed',String(prefs.wide));launcher.hidden=!prefs.fab||opened;
   }
-  function change(patch){prefs={...prefs,...patch};applyPrefs();persist();}
-  function visibility(){win.hidden=backdrop.hidden=!opened||suspended>0;launcher.hidden=!prefs.fab||opened;}
-  applyPrefs();visibility();window.addEventListener('resize',applyPrefs);
+  function change(patch){prefs={...prefs,...patch};applyPrefs();persist();visibility();}
+  function dockActive(){return !!prefs.dock&&innerWidth>=1000;}
+  function visibility(){win.hidden=!opened||suspended>0;backdrop.hidden=win.hidden||dockActive();launcher.hidden=!prefs.fab||opened;}
+  applyPrefs();visibility();const onResize=()=>{applyPrefs();visibility();};window.addEventListener('resize',onResize);
   const hubWheel=e=>{
     if(!opened||suspended||e.ctrlKey||e.metaKey)return;
     const path=e.composedPath();if(!path.includes(win))return;
@@ -333,7 +340,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
     active:()=>opened&&!suspended,
     navigatePanel(id){if(!opened||suspended)return false;const item=items.find(x=>x.panel===id);if(!item)return false;navigate(item.id);return true;},
     suspend(){if(!opened)return ()=>{};const ticket=session;suspended++;visibility();let done=false;return ()=>{if(done)return;done=true;if(ticket!==session)return;suspended=Math.max(0,suspended-1);visibility();};},
-    destroy(){closeHub();document.removeEventListener('keydown',hotkey);window.removeEventListener('resize',applyPrefs);window.removeEventListener('wheel',hubWheel,true);host.remove();}
+    destroy(){closeHub();document.removeEventListener('keydown',hotkey);window.removeEventListener('resize',onResize);window.removeEventListener('wheel',hubWheel,true);host.remove();}
   });
   mod.log?.('[Tiên Duyên] RC41: trung tâm, bảng nhúng và thiết lập giao diện riêng.');
 }

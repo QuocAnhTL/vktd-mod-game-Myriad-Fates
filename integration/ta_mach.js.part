@@ -20,6 +20,32 @@
     bang_lien_canh: ['Băng Liên Ngân Ngư Canh', 4], thien_huong_tiem: ['Thiên Hương Yêu Nhục Tiềm', 5], van_linh_yen: ['Vạn Linh Tiểu Yến', 6]
   });
   // Lòng tin cộng thêm theo phẩm cấp món; người đang oán giận (lòng tin ≤ 40) được dịu thêm.
+  // RC52: Tâm sự với người phục dịch — mỗi năm 1 lần/người; chủ đề cố định theo (người, năm) nên không đổi được bằng cách mở lại.
+  const TALKS = Object.freeze([
+    {id:'que_nha', q:'Ta… nhớ quê. Đã lâu chưa về thăm mẹ già.', choices:[
+      {id:'hua', t:'Hứa cho về thăm khi hết hạn ước', loyalty:6, heat:0, karma:0, text:'Người ấy cúi đầu cảm tạ, lời hứa được ghi nhớ.'},
+      {id:'nghe', t:'Ngồi nghe kể chuyện quê nhà', loyalty:3, heat:0, karma:0, text:'Câu chuyện quê nhà làm không khí bớt nặng nề.'},
+      {id:'gat', t:'Gạt đi: ước chưa xong thì đừng nhắc', loyalty:-5, heat:0, karma:1, text:'Người ấy im lặng, ánh mắt tối lại.'}]},
+    {id:'met_moi', q:'Việc nhiều quá, ta e không gánh nổi.', choices:[
+      {id:'nghi', t:'Cho nghỉ vài hôm', loyalty:5, heat:1, karma:0, text:'Được nghỉ ngơi, người ấy làm việc chăm hơn hẳn.'},
+      {id:'dong_vien', t:'Động viên cố thêm chút nữa', loyalty:2, heat:0, karma:0, text:'Lời động viên giúp người ấy gượng dậy.'},
+      {id:'quat', t:'Quát bảo im lặng làm tiếp', loyalty:-6, heat:0, karma:1, text:'Người ấy làm tiếp trong uất ức.'}]},
+    {id:'nghi_ngo', q:'Người ngoài đồn ngươi là tà tu… có thật không?', choices:[
+      {id:'that', t:'Thừa nhận thật lòng', loyalty:4, heat:2, karma:0, text:'Sự thẳng thắn khiến người ấy tin hơn, nhưng lời đồn cũng lan thêm.'},
+      {id:'lang', t:'Lảng sang chuyện khác', loyalty:0, heat:0, karma:0, text:'Người ấy không hỏi nữa, nhưng vẫn còn nghi.'},
+      {id:'doa', t:'Dọa người ấy giữ im lặng', loyalty:-4, heat:-2, karma:2, text:'Tin đồn tạm lắng, nỗi sợ thì ở lại.'}]},
+    {id:'uoc_mo', q:'Hết hạn ước, ta muốn mở một quán trà nhỏ.', choices:[
+      {id:'khich_le', t:'Khích lệ ước mơ ấy', loyalty:6, heat:0, karma:0, text:'Người ấy bật cười, lần đầu tiên thật lòng.'},
+      {id:'lang_nghe', t:'Im lặng lắng nghe', loyalty:3, heat:0, karma:0, text:'Được lắng nghe, người ấy thấy nhẹ lòng.'},
+      {id:'che', t:'Chê cười ước mơ viển vông', loyalty:-4, heat:0, karma:1, text:'Người ấy cười gượng rồi lảng đi.'}]},
+    {id:'so_hai', q:'Đêm qua có kẻ lạ rình ngoài cửa.', choices:[
+      {id:'bao_ve', t:'Hứa sẽ bảo vệ người ấy', loyalty:5, heat:1, karma:0, text:'Người ấy yên tâm hơn khi biết có người che chở.'},
+      {id:'bua', t:'Dạy cách cài then, dựng trận nhỏ', loyalty:3, heat:0, karma:0, text:'Một trận pháp nhỏ được dựng, đêm sau yên ổn.'},
+      {id:'mac_ke', t:'Bảo người ấy tự lo', loyalty:-3, heat:0, karma:0, text:'Người ấy thức trắng đêm canh cửa.'}]}
+  ].map(t => Object.freeze({ ...t, choices: Object.freeze(t.choices.map(c => Object.freeze(c))) })));
+  const talkIndex = (id, year) => { let x = 2166136261; for (const ch of String(id) + '|' + year) { x ^= ch.charCodeAt(0); x = Math.imul(x, 16777619) >>> 0; } return x % TALKS.length; };
+  const talkFor = (id, year) => TALKS[talkIndex(id, year)];
+  const GATHER_PRICE = 40, GATHER_YEARS = 3;
   const dishLoyalty = (grade, loyalty) => 3 + 2 * Number(grade) + (Number(loyalty) <= 40 ? 3 : 0);
   const PROTECTED = new Set(['dao_lu', 'phu_the', 'phu_quan', 'the_tu', 'nhi_tu']);
   const MAX_CONTRACTS = 3;
@@ -672,6 +698,37 @@
         String(run.npc[id].ten).slice(0, 48) + ' được ban ' + dish[0] + '; lòng tin +' + (loyalty - before) + '.' + calm));
       return 'khong_tick';
     });
+    mod.addAction('vkt_ta_mach_tam_su', (ctx, args, h) => {
+      const run = requireRun(tt, ctx, args), d = current(run, h.data());
+      const id = args.npcId, record = cleanObject(d.contracts[id]);
+      if (!knownNpc(run, id) || !jobIsMine(run.npc[id]) || !record.until || yearOf(run) >= safeInt(record.until))
+        userError(tt, 'Dịch ước không còn hiệu lực.');
+      if (yearOf(run) === safeInt(record.lastTalkYear, -999)) userError(tt, 'Năm nay đã tâm sự với người này.');
+      const talk = talkFor(id, yearOf(run));
+      if (args.topic !== talk.id) userError(tt, 'Chủ đề tâm sự đã đổi, hãy mở lại bảng Tà Mạch.');
+      const choice = talk.choices.find(c => c.id === args.choice);
+      if (!choice) userError(tt, 'Lựa chọn tâm sự không hợp lệ.');
+      const before = clamp(record.loyalty, 0, 100), loyalty = clamp(before + choice.loyalty, 0, 100);
+      const contracts = { ...d.contracts, [id]: { ...record, loyalty, lastTalkYear: yearOf(run) } };
+      let next = changeMeter({ ...d, contracts }, choice.heat, choice.karma);
+      next = journal(next, run, 'Tâm sự · ' + choice.t, String(run.npc[id].ten).slice(0, 48) + ': ' + choice.text + ' Trung thành ' + (loyalty - before >= 0 ? '+' : '') + (loyalty - before) + '.');
+      h.setData(next);
+      return 'khong_tick';
+    });
+    mod.addAction('vkt_ta_mach_tu_hoi', (ctx, args, h) => {
+      const run = requireRun(tt, ctx, args), d = current(run, h.data());
+      const active = Object.entries(d.contracts).filter(([id, c]) => knownNpc(run, id) && jobIsMine(run.npc[id]) && cleanObject(c).until && yearOf(run) < safeInt(cleanObject(c).until));
+      if (active.length < 2) userError(tt, 'Cần ít nhất 2 người phục dịch còn hiệu lực để tụ hội.');
+      if (yearOf(run) - safeInt(d.lastGatherYear, -999) < GATHER_YEARS) userError(tt, 'Mỗi ' + GATHER_YEARS + ' năm mới tụ hội một lần.');
+      const price = GATHER_PRICE * active.length;
+      charge(tt, run, price);
+      const contracts = { ...d.contracts };
+      for (const [id, c] of active) { const r = cleanObject(c); contracts[id] = { ...r, loyalty: clamp(clamp(r.loyalty, 0, 100) + 5, 0, 100) }; }
+      let next = changeMeter({ ...d, contracts, lastGatherYear: yearOf(run) }, 1, 0);
+      next = journal(next, run, 'Tụ hội Dịch Ước', 'Mở tiệc nhỏ cho ' + active.length + ' người phục dịch (' + price + ' linh thạch): trung thành mỗi người +5; truy xét +1 vì tụ tập đông người.');
+      h.setData(next);
+      return 'khong_tick';
+    });
     mod.addAction('vkt_ta_mach_xu_ly_bien_co', (ctx, args, h) => {
       const run = requireRun(tt, ctx, args), d = current(run, h.data());
       const id = args.npcId, record = cleanObject(d.contracts[id]);
@@ -990,6 +1047,20 @@
         }
         line.append(button('Giải ước', () => callAction('vkt_ta_mach_giai_uoc', { npcId: id }, 'Giải phóng người này và bỏ cờ giao việc của Tà Mạch?')));
         contracts.append(line);
+        {
+          // RC52: Tâm sự có lựa chọn (1 lần/năm/người).
+          const talked = safeInt(c.lastTalkYear, -999) === yearOf(run);
+          const talk = talkFor(id, yearOf(run));
+          const box = node('div', undefined, 'margin:2px 0 8px 10px;padding:6px 8px;border-left:3px solid rgba(160,120,90,.6);font-size:12px');
+          if (talked) box.append(small('Năm nay đã tâm sự với người này.'));
+          else {
+            box.append(node('div', 'Tâm sự · ' + (n?.ten || 'Người phục dịch') + ': “' + talk.q + '”', 'font-style:italic;margin-bottom:4px'));
+            const opts = row();
+            for (const choice of talk.choices) opts.append(button(choice.t, () => callAction('vkt_ta_mach_tam_su', { npcId: id, topic: talk.id, choice: choice.id })));
+            box.append(opts);
+          }
+          contracts.append(box);
+        }
         const inc = INCIDENTS[c.incident?.kind];
         if (inc) {
           contracts.append(small('BIẾN CỐ · ' + inc.title + '. ' + inc.text));
@@ -998,6 +1069,15 @@
             {npcId: id, choice: choice.id}, choice.title + ': phí ' + choice.cost + ' LT, trung thành ' + (choice.loyalty >= 0 ? '+' : '') + choice.loyalty + ', truy xét ' + choice.heat + ', nghiệp ' + choice.karma + '.')));
           contracts.append(choices);
         }
+      }
+      if (count >= 2) {
+        // RC52: Tụ hội định kỳ.
+        const waitGather = Math.max(0, safeInt(d.lastGatherYear, -999) + GATHER_YEARS - yearOf(run));
+        const g = row();
+        if (waitGather) g.append(small('Tụ hội Dịch Ước: còn ' + waitGather + ' năm mới mở lại.'));
+        else g.append(button('Tụ hội Dịch Ước · ' + (GATHER_PRICE * count) + ' LT', () => callAction('vkt_ta_mach_tu_hoi', {},
+          'Mở tiệc nhỏ cho người phục dịch: ' + GATHER_PRICE + ' linh thạch mỗi người, trung thành mỗi người +5, truy xét +1. Mỗi ' + GATHER_YEARS + ' năm một lần.')));
+        contracts.append(g);
       }
       const roster = Object.entries(run.npc || {}).filter(([id, n]) => knownNpc(run, id) && Number(run.nam) - Number(n.namSinh) >= 18)
         .sort((a, b) => String(a[1].ten).localeCompare(String(b[1].ten), 'vi'));

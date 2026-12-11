@@ -1516,6 +1516,37 @@
             if (s.policy === chosen.id) return 'khong_tick';
             s.policy = chosen.id;
             log(s, ctx.run.nam, `Đổi định hướng: ${chosen.label}.`);
+          } else if (command === 'gather52') {
+            // RC52: hoạt động định kỳ an toàn — chỉ đổi chỉ số trong sổ của mod, không sửa tu vi/hảo cảm NPC gốc.
+            const now = Math.floor(Number(ctx.run.nam) || 0);
+            const last = Number.isFinite(Number(s.lastGather52)) ? Math.floor(Number(s.lastGather52)) : -9999;
+            if (kind === 'sect') {
+              if (now - last < 10) fail(tt, 'Mỗi 10 năm mới mở giảng pháp một lần.');
+              const list = Array.isArray(s.disciples) ? s.disciples : [];
+              if (!list.length) fail(tt, 'Chưa có đệ tử tiêu biểu nào để giảng pháp.');
+              if (!enoughResources(s, { aura: 20 })) fail(tt, 'Giảng pháp cần 20 linh khí trong kho tông môn.');
+              s.aura -= 20;
+              let raised = 0;
+              s.disciples = list.map((d) => {
+                if (!d || typeof d !== 'object') return d;
+                const loyalty = Math.min(100, number(d.loyalty == null ? 60 : d.loyalty, 0, 100) + 8);
+                const merit = number(d.merit, 0, 5);
+                const up = loyalty >= 80 && merit < 5;
+                if (up) raised++;
+                return { ...d, loyalty, merit: up ? merit + 1 : merit };
+              });
+              log(s, now, `Giảng pháp cho ${list.length} đệ tử: tín nhiệm +8; ${raised} người tín nhiệm cao được thêm 1 công trạng.`);
+            } else {
+              if (now - last < 3) fail(tt, 'Mỗi 3 năm mới tổ chức sum họp một lần.');
+              const list = Array.isArray(s.households) ? s.households : [];
+              if (!list.length) fail(tt, 'Chưa có hộ gia đình nào trong sổ để sum họp.');
+              if (!enoughResources(s, { food: 20 })) fail(tt, 'Sum họp cần 20 lương thực.');
+              s.food -= 20;
+              s.households = list.map((x) => x && typeof x === 'object' ? { ...x, service14: Math.min(5, number(x.service14, 0, 5) + 1) } : x);
+              s.morale = bounded(number(s.morale, 0, 100) + 5);
+              log(s, now, `Sum họp ${list.length} hộ: mỗi hộ +1 phục vụ, lòng dân +5.`);
+            }
+            s.lastGather52 = now;
           } else if (command === 'ceremony') {
             if (Math.floor(ctx.run.nam) - s.lastCeremony < 5) fail(tt, 'Chưa qua 5 năm kể từ đại lễ trước.');
             if (kind === 'village') {
@@ -2384,6 +2415,19 @@
         ceremony.append(actionButton(kind === 'village' ? 'Mở hội mùa màng (40 linh thạch + 40 lương)' : 'Mở luận đạo (100 linh thạch + 30 linh khí)',
           () => send(kind, 'ceremony'), disabled || wait > 0), wait ? elText('small', `Còn ${wait} năm mới mở lại`) : elText('small', 'Mỗi 5 năm/lần'));
         el.append(ceremony);
+        {
+          // RC52: giảng pháp (tông môn, 10 năm) / sum họp (gia tộc, 3 năm).
+          const cycle = kind === 'sect' ? 10 : 3;
+          const lastG = Number.isFinite(Number(s.lastGather52)) ? Math.floor(Number(s.lastGather52)) : -9999;
+          const waitG = Math.max(0, lastG + cycle - Math.floor(run.nam));
+          const roster = kind === 'sect' ? (s.disciples || []) : (s.households || []);
+          const gather = flex();
+          gather.append(actionButton(kind === 'sect' ? 'Giảng pháp cho đệ tử (20 linh khí)' : 'Sum họp gia tộc (20 lương)',
+            () => send(kind, 'gather52'), disabled || waitG > 0 || !roster.length),
+            elText('small', !roster.length ? (kind === 'sect' ? 'Chưa có đệ tử tiêu biểu' : 'Chưa có hộ gia đình')
+              : waitG ? `Còn ${waitG} năm mới mở lại` : (kind === 'sect' ? 'Mỗi 10 năm/lần · đệ tử tín nhiệm +8, người tín nhiệm ≥80 thêm 1 công trạng' : 'Mỗi 3 năm/lần · mỗi hộ +1 phục vụ, lòng dân +5')));
+          el.append(gather);
+        }
         heading(el, 'Biên niên sự nghiệp');
         for (const entry of [...(s.history || [])].slice(-7).reverse())
           el.append(elText('div', `Năm ${entry.year}: ${entry.text}`, 'font-size:.92em;opacity:.85;border-bottom:1px solid var(--vien-trong);padding:4px 0'));
