@@ -182,7 +182,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
   win.setAttribute('role','dialog');win.setAttribute('aria-modal','true');win.setAttribute('aria-label','Vạn Kiếp · Tiên Duyên');
   const header=element('header','top');
   const emblem=element('div','emblem');const emblemImg=element('img');emblemImg.src=VKT_HUB_EMBLEM;emblemImg.alt='';emblem.append(emblemImg);header.append(emblem);
-  const brand=element('div','brand');brand.append(element('strong','', 'Vạn Kiếp · Tiên Duyên'),element('small','',(window.vktI18n?.T?.hubSub || 'Trung tâm Tiên Duyên · Giao diện RC54')));header.append(brand);
+  const brand=element('div','brand');brand.append(element('strong','', 'Vạn Kiếp · Tiên Duyên'),element('small','',(window.vktI18n?.T?.hubSub || 'Trung tâm Tiên Duyên · Giao diện RC55')));header.append(brand);
   const reload=element('button','btn-icon','↻');reload.type='button';reload.title='Làm mới thông tin';reload.setAttribute('aria-label','Làm mới');
   const close=element('button','btn-icon','✕');close.type='button';close.title='Đóng';close.setAttribute('aria-label','Đóng');const tools=element('div','tools');header.append(tools);
   const tool=(glyph,label,fn)=>{const b=element('button','btn-icon',glyph);b.type='button';b.title=label;b.setAttribute('aria-label',label);b.onclick=fn;return b;};
@@ -224,7 +224,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
   side.append(search,nav,sideFoot);
   const content=element('main','content');content.id='vkt-td-content';
   workspace.append(side,content);
-  const footer=element('footer','footer');footer.append(element('span','',(window.vktI18n?.T?.hubFoot || 'RC54 · Trung tâm Tiên Duyên')),element('span','','Alt + Shift + T · Esc'));
+  const footer=element('footer','footer');footer.append(element('span','',(window.vktI18n?.T?.hubFoot || 'RC55 · Trung tâm Tiên Duyên')),element('span','','Alt + Shift + T · Esc'));
   win.append(header,settings,workspace,footer);
   const launcher=element('button','launcher');const launcherImg=element('img');launcherImg.src=VKT_HUB_EMBLEM;launcherImg.alt='';launcher.append(launcherImg);launcher.type='button';launcher.title='Mở Trung tâm Tiên Duyên';launcher.setAttribute('aria-label','Mở Trung tâm Tiên Duyên');let drag=null, suppressClick=false;
   launcher.onclick=e=>{if(suppressClick && e.detail!==0){suppressClick=false;return;}suppressClick=false;opened?closeHub():openHub();};

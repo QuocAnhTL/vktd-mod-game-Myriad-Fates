@@ -7710,11 +7710,19 @@
           let suffix = 1;
           while (ctx.run?.npc?.[`${def.id}.${suffix}`]) suffix++;
           const reserved = `${def.id}.${suffix}`;
-          const references=petNpcReferencePaths(ctx.run, reserved, true);
-          if (references.includes('scan-limit') && references.length===1) userError(tt,
-            'Save vượt giới hạn kiểm tra quan hệ. Chưa thể xác nhận ID trống để tạo NPC.');
-          if (references.length) userError(tt,
-            `ID ${reserved} còn được save tham chiếu. Không tạo NPC mới đè lên lịch sử; hãy dùng Cứu hộ NPC.`);
+          // RC55: với API createNpc chính thức, game tự cấp ID mới và tự bảo đảm không trùng, nên KHÔNG
+          // cần quét cả save (save lớn >100.000 nút từng chặn tạo NPC với lỗi "vượt giới hạn kiểm tra").
+          // Đường cũ (taoNpc tự đặt ID) vẫn kiểm tra; quét bị giới hạn thì kiểm bằng chuỗi JSON của save.
+          if(!nativeModCreator){
+            let references=petNpcReferencePaths(ctx.run, reserved, true);
+            if (references.includes('scan-limit') && references.length===1) {
+              let hit=true;
+              try { hit=JSON.stringify(ctx.run).includes(JSON.stringify(reserved)); } catch (_) { hit=true; }
+              references=hit?['json']:[];
+            }
+            if (references.length) userError(tt,
+              `ID ${reserved} còn được save tham chiếu. Không tạo NPC mới đè lên lịch sử; hãy dùng Cứu hộ NPC.`);
+          }
           if (matchingPetNpcCandidates(ctx.run, data, familiar).length) userError(tt,
             'Có hồ sơ NPC cùng dấu nhận diện. Hãy dùng Khôi phục NPC cũ để kiểm tra, không tạo trùng.');
           const before = new Set(Object.keys(ctx.run?.npc || {}));
@@ -10075,8 +10083,8 @@
         if (hasDaoLu&&!supportsMultipleDaoLu(ctx.run) && Object.values(ctx.run?.npc||{})
           .some((npc)=>npc?.song!==false&&npc?.danhPhan==='dao_lu'))
           userError(tt,'Đang có Đạo Lữ khác và thiếu cơ chế nhiều Đạo Lữ. Không tự thay danh phận.');
-        const references = petNpcReferencePaths(ctx.run, staleId);
-        if (references.includes('scan-limit')) userError(tt, 'Save quá lớn để kiểm tra đủ quan hệ. Chưa cấp cứu.');
+        // RC55: cấp cứu giữ NGUYÊN ID cũ nên các tham chiếu cũ là điều mong muốn; không chặn save lớn vì
+        // giới hạn quét (trước đây save > 8.000 nút luôn bị từ chối, kết quả quét cũng không được dùng).
         const year=Math.floor(Number(ctx.run.nam)||0);
         const enemy=ctx.content?.enemies?.get?.(f.template);
         const name=String(f.name || data.petNpcHistory?.[id]?.lastName || enemy?.ten || 'Linh thú hóa hình').slice(0,60);

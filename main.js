@@ -3,13 +3,13 @@
 let readCustomNpcPortrait;
 let base;
 (function(capture){
-/* Vạn Kiếp · Tiên Duyên · 2.0.0-beta.2-rc.54 · tương thích NPC Đợt 3, bằng chứng quà cùng kiếp & bảo vệ save
+/* Vạn Kiếp · Tiên Duyên · 2.0.0-beta.2-rc.55 · tương thích NPC Đợt 3, bằng chứng quà cùng kiếp & bảo vệ save
  * Mod chuyên Linh thú · Hóa Hình · Đạo Lữ cho Vạn Kiếp Tu Tiên.
  * Mọi thay đổi save đi qua modAction để game tự giao dịch và lưu trạng thái.
  */
 (function () {
   const MOD_ID = 'van_kiep_tien_tai';
-  const MOD_VERSION = '2.0.0-beta.2-rc.54';
+  const MOD_VERSION = '2.0.0-beta.2-rc.55';
   // RC7: game builds may throw, return false, or return {ok:false}.
   // An undefined return is historically permitted by older game actions;
   // don't turn it into failure without a documented API contract.
@@ -7728,11 +7728,19 @@ let base;
           let suffix = 1;
           while (ctx.run?.npc?.[`${def.id}.${suffix}`]) suffix++;
           const reserved = `${def.id}.${suffix}`;
-          const references=petNpcReferencePaths(ctx.run, reserved, true);
-          if (references.includes('scan-limit') && references.length===1) userError(tt,
-            'Save vượt giới hạn kiểm tra quan hệ. Chưa thể xác nhận ID trống để tạo NPC.');
-          if (references.length) userError(tt,
-            `ID ${reserved} còn được save tham chiếu. Không tạo NPC mới đè lên lịch sử; hãy dùng Cứu hộ NPC.`);
+          // RC55: với API createNpc chính thức, game tự cấp ID mới và tự bảo đảm không trùng, nên KHÔNG
+          // cần quét cả save (save lớn >100.000 nút từng chặn tạo NPC với lỗi "vượt giới hạn kiểm tra").
+          // Đường cũ (taoNpc tự đặt ID) vẫn kiểm tra; quét bị giới hạn thì kiểm bằng chuỗi JSON của save.
+          if(!nativeModCreator){
+            let references=petNpcReferencePaths(ctx.run, reserved, true);
+            if (references.includes('scan-limit') && references.length===1) {
+              let hit=true;
+              try { hit=JSON.stringify(ctx.run).includes(JSON.stringify(reserved)); } catch (_) { hit=true; }
+              references=hit?['json']:[];
+            }
+            if (references.length) userError(tt,
+              `ID ${reserved} còn được save tham chiếu. Không tạo NPC mới đè lên lịch sử; hãy dùng Cứu hộ NPC.`);
+          }
           if (matchingPetNpcCandidates(ctx.run, data, familiar).length) userError(tt,
             'Có hồ sơ NPC cùng dấu nhận diện. Hãy dùng Khôi phục NPC cũ để kiểm tra, không tạo trùng.');
           const before = new Set(Object.keys(ctx.run?.npc || {}));
@@ -10093,8 +10101,8 @@ let base;
         if (hasDaoLu&&!supportsMultipleDaoLu(ctx.run) && Object.values(ctx.run?.npc||{})
           .some((npc)=>npc?.song!==false&&npc?.danhPhan==='dao_lu'))
           userError(tt,'Đang có Đạo Lữ khác và thiếu cơ chế nhiều Đạo Lữ. Không tự thay danh phận.');
-        const references = petNpcReferencePaths(ctx.run, staleId);
-        if (references.includes('scan-limit')) userError(tt, 'Save quá lớn để kiểm tra đủ quan hệ. Chưa cấp cứu.');
+        // RC55: cấp cứu giữ NGUYÊN ID cũ nên các tham chiếu cũ là điều mong muốn; không chặn save lớn vì
+        // giới hạn quét (trước đây save > 8.000 nút luôn bị từ chối, kết quả quét cũng không được dùng).
         const year=Math.floor(Number(ctx.run.nam)||0);
         const enemy=ctx.content?.enemies?.get?.(f.template);
         const name=String(f.name || data.petNpcHistory?.[id]?.lastName || enemy?.ten || 'Linh thú hóa hình').slice(0,60);
@@ -18266,7 +18274,7 @@ const rc37Shops = {
  * Phương pháp học từ Hỗ Trợ Tân Thủ (ký + băm); mã tự viết.
  */
 const VKT_UPDATE_CONFIG = {"manifestUrl": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/latest.json", "pageUrl": "https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates", "publicKey": null, "allowedHosts": []};
-const VKT_UPDATE_VERSION = '2.0.0-beta.2-rc.54';
+const VKT_UPDATE_VERSION = '2.0.0-beta.2-rc.55';
 const vktUpdateCore = (() => {
   const MOD_ID = 'van_kiep_tien_tai';
   const MAX_MANIFEST_CHARS = 200000;
@@ -19166,7 +19174,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
   win.setAttribute('role','dialog');win.setAttribute('aria-modal','true');win.setAttribute('aria-label','Vạn Kiếp · Tiên Duyên');
   const header=element('header','top');
   const emblem=element('div','emblem');const emblemImg=element('img');emblemImg.src=VKT_HUB_EMBLEM;emblemImg.alt='';emblem.append(emblemImg);header.append(emblem);
-  const brand=element('div','brand');brand.append(element('strong','', 'Vạn Kiếp · Tiên Duyên'),element('small','',(window.vktI18n?.T?.hubSub || 'Trung tâm Tiên Duyên · Giao diện RC54')));header.append(brand);
+  const brand=element('div','brand');brand.append(element('strong','', 'Vạn Kiếp · Tiên Duyên'),element('small','',(window.vktI18n?.T?.hubSub || 'Trung tâm Tiên Duyên · Giao diện RC55')));header.append(brand);
   const reload=element('button','btn-icon','↻');reload.type='button';reload.title='Làm mới thông tin';reload.setAttribute('aria-label','Làm mới');
   const close=element('button','btn-icon','✕');close.type='button';close.title='Đóng';close.setAttribute('aria-label','Đóng');const tools=element('div','tools');header.append(tools);
   const tool=(glyph,label,fn)=>{const b=element('button','btn-icon',glyph);b.type='button';b.title=label;b.setAttribute('aria-label',label);b.onclick=fn;return b;};
@@ -19208,7 +19216,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
   side.append(search,nav,sideFoot);
   const content=element('main','content');content.id='vkt-td-content';
   workspace.append(side,content);
-  const footer=element('footer','footer');footer.append(element('span','',(window.vktI18n?.T?.hubFoot || 'RC54 · Trung tâm Tiên Duyên')),element('span','','Alt + Shift + T · Esc'));
+  const footer=element('footer','footer');footer.append(element('span','',(window.vktI18n?.T?.hubFoot || 'RC55 · Trung tâm Tiên Duyên')),element('span','','Alt + Shift + T · Esc'));
   win.append(header,settings,workspace,footer);
   const launcher=element('button','launcher');const launcherImg=element('img');launcherImg.src=VKT_HUB_EMBLEM;launcherImg.alt='';launcher.append(launcherImg);launcher.type='button';launcher.title='Mở Trung tâm Tiên Duyên';launcher.setAttribute('aria-label','Mở Trung tâm Tiên Duyên');let drag=null, suppressClick=false;
   launcher.onclick=e=>{if(suppressClick && e.detail!==0){suppressClick=false;return;}suppressClick=false;opened?closeHub():openHub();};
@@ -19418,8 +19426,8 @@ const vktI18n = (() => {
     nav: S('Bản dịch · Translation', 'Translations', '翻译'),
     navDesc: S('Chỉnh, nhập hoặc xuất bản dịch riêng cho English và 简体中文', 'Edit, import or export your own English and Simplified Chinese translations', '编辑、导入或导出你自己的英文与简体中文翻译'),
     title: S('Bản dịch', 'Translations', '翻译'),
-    hubSub: S('Trung tâm Tiên Duyên · Giao diện RC54', 'Immortal Affinity Hub · RC54 interface', '仙缘中枢 · RC54 界面'),
-    hubFoot: S('RC54 · Trung tâm Tiên Duyên', 'RC54 · Immortal Affinity Hub', 'RC54 · 仙缘中枢'),
+    hubSub: S('Trung tâm Tiên Duyên · Giao diện RC55', 'Immortal Affinity Hub · RC55 interface', '仙缘中枢 · RC55 界面'),
+    hubFoot: S('RC55 · Trung tâm Tiên Duyên', 'RC55 · Immortal Affinity Hub', 'RC55 · 仙缘中枢'),
     intro: S('Chữ trong mod đổi theo ngôn ngữ bạn chọn ở Cài đặt → Chung → Ngôn ngữ của game (game tự tải lại trang). Chỗ nào chưa có bản dịch sẽ giữ tiếng Việt.', 'Mod text follows the language chosen in the game under Settings → General → Language (the game reloads itself). Anything without a translation stays in Vietnamese.', '模组文字会跟随游戏「设置 → 通用 → 语言」中选择的语言（游戏会自动重新加载）。没有翻译的地方保持越南语。'),
     cur: S('Ngôn ngữ game đang chọn:', 'Game language currently selected:', '游戏当前语言：'),
     viNote: S('Đang là tiếng Việt: bản dịch chưa chạy. Bạn vẫn có thể soạn bản dịch riêng bên dưới.', 'Vietnamese is active, so translations are not running. You can still prepare your own translations below.', '当前为越南语，翻译未生效。你仍可在下方准备自己的翻译。'),

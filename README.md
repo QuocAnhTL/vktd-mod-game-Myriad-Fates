@@ -1,17 +1,17 @@
 # Vạn Kiếp · Tiên Duyên — mod cho Vạn Kiếp Tu Tiên / Myriad Fates
 
-Mod ID: `van_kiep_tien_tai` · Phiên bản: `2.0.0-beta.2-rc.54`
+Mod ID: `van_kiep_tien_tai` · Phiên bản: `2.0.0-beta.2-rc.55`
 
 ## Cài đặt
-Tải [`dist/tien_duyen_rc54_cai_dat.zip`](dist/tien_duyen_rc54_cai_dat.zip) và cài vào game như mod thường. Mã SHA256 ở `dist/SHA256_RC54.txt`.
+Tải [`dist/tien_duyen_rc55_cai_dat.zip`](dist/tien_duyen_rc55_cai_dat.zip) và cài vào game như mod thường. Mã SHA256 ở `dist/SHA256_RC55.txt`.
 
 > Bản thử nghiệm: đã chạy kiểm thử tự động (Chromium + mô phỏng game), **chưa kiểm tra đầy đủ trong game thật / điện thoại**.
 
 ## Ngôn ngữ
 Tiếng Việt (gốc), English, 简体中文 — tự theo ngôn ngữ của game. Có bảng **Bản dịch · Translation** trong menu mod để tự sửa câu dịch.
 
-## Có gì mới ở RC54
-Xem [`KET_QUA_RC54.md`](KET_QUA_RC54.md): **sửa đơ màn hình** khi qua năm/song tu ở Thế giới sống (gom tin Nhân Mạch vào một giao dịch). RC53 ([`KET_QUA_RC53.md`](KET_QUA_RC53.md)): **làm mới giao diện menu** (thanh trên gọn, trang tổng quan mới, ô lối tắt, điều hướng điện thoại dạng chip). RC52 ([`KET_QUA_RC52.md`](KET_QUA_RC52.md)): **Tâm sự có lựa chọn** (Dịch Ước, Ly Long), **hoạt động định kỳ** (Tụ hội Dịch Ước, Giảng pháp, Sum họp gia tộc), **menu gắn cạnh** trên máy tính. RC51 ([`KET_QUA_RC51.md`](KET_QUA_RC51.md)): **Tri giác Ly Long** (Xoa đầu, Vuốt sừng, Ôm, Gối đùi; ảnh trên Cloudinary). RC50 ([`KET_QUA_RC50.md`](KET_QUA_RC50.md)): bảng **Tàng Phương Các** (đổi đan phương/bí phương bằng linh thạch, chỉ nơi kiếm đan phương); nút Ngự Linh thu gọn trên điện thoại và tự ẩn khi hộp thoại game che cốt truyện. RC49: xem `KET_QUA_RC49.md`.
+## Có gì mới ở RC55
+Xem [`KET_QUA_RC55.md`](KET_QUA_RC55.md): **sửa lỗi "Save vượt giới hạn kiểm tra quan hệ"** khi tạo hiện thân NPC cho linh thú; kiểm tra bản cập nhật game. RC54 ([`KET_QUA_RC54.md`](KET_QUA_RC54.md)): **sửa đơ màn hình** khi qua năm/song tu ở Thế giới sống (gom tin Nhân Mạch vào một giao dịch). RC53 ([`KET_QUA_RC53.md`](KET_QUA_RC53.md)): **làm mới giao diện menu** (thanh trên gọn, trang tổng quan mới, ô lối tắt, điều hướng điện thoại dạng chip). RC52 ([`KET_QUA_RC52.md`](KET_QUA_RC52.md)): **Tâm sự có lựa chọn** (Dịch Ước, Ly Long), **hoạt động định kỳ** (Tụ hội Dịch Ước, Giảng pháp, Sum họp gia tộc), **menu gắn cạnh** trên máy tính. RC51 ([`KET_QUA_RC51.md`](KET_QUA_RC51.md)): **Tri giác Ly Long** (Xoa đầu, Vuốt sừng, Ôm, Gối đùi; ảnh trên Cloudinary). RC50 ([`KET_QUA_RC50.md`](KET_QUA_RC50.md)): bảng **Tàng Phương Các** (đổi đan phương/bí phương bằng linh thạch, chỉ nơi kiếm đan phương); nút Ngự Linh thu gọn trên điện thoại và tự ẩn khi hộp thoại game che cốt truyện. RC49: xem `KET_QUA_RC49.md`.
 
 ## Dành cho người phát triển
 Đọc trước: [`docs/00_DOC_DAU_TIEN.md`](docs/00_DOC_DAU_TIEN.md).
