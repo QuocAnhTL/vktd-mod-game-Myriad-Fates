@@ -1,0 +1,61 @@
+# VKT Beta.2 RC23: packaged, native-loader YAML; do NOT also mod.addContent() these IDs.
+- id: item.van_kiep_tien_tai_hoa_hinh_thao
+  ten: Hóa Hình Thảo
+  loai: linh_duoc
+  pham_cap: 4
+  canh_gioi: 3
+  he:
+  - moc
+  tag:
+  - vkt_hoa_hinh_thao
+  gia: 2200
+  mo_ta: Linh thảo mọc ở nơi yêu khí và mộc khí giao hòa. Là một vị chính trong Hóa Hình Đan, thường được tìm thấy
+    khi săn yêu thú từ Tam giai trở lên.
+- id: item.van_kiep_tien_tai_tam_giao_dan
+  ten: Tâm Giao Đan
+  loai: dan_duoc
+  pham_cap: 3
+  canh_gioi: 2
+  he:
+  - moc
+  gia: 1900
+  tag:
+  - vkt_tam_giao_dan
+  mo_ta: 'Dành riêng cho linh thú: mỗi viên tăng 20 thân thiết, tối đa 100. Cho ăn bằng Ngự Linh → 🐾 Tiên Tài →
+    Dưỡng · Tâm Giao Đan (hoặc bảng Tiên Duyên); không uống trực tiếp hay cho ăn ở tab Dưỡng gốc. Đạt 85 thân thiết
+    có thể dùng Hóa Hình Đan từ Tam giai, hoặc Hóa Hình thường từ Ngũ giai.'
+- id: item.van_kiep_tien_tai_hoa_hinh_dan
+  ten: Hóa Hình Đan
+  loai: dan_duoc
+  pham_cap: 5
+  canh_gioi: 3
+  he:
+  - moc
+  - hoa
+  gia: 6500
+  cho_an:
+    loai:
+    - linh_thu
+    exp: 100
+  mo_ta: Đan dược dành cho linh thú. Cho ăn trong mục Dưỡng khi linh thú đạt Tam giai và thân thiết 85/100 để kích
+    hoạt trạng thái Hóa Hình sớm do mod quản lý.
+- id: item.van_kiep_tien_tai_dp_tam_giao_dan
+  ten: Tâm Giao Đan phương
+  loai: don_phuong
+  pham_cap: 3
+  canh_gioi: 2
+  gia: 2100
+  tag:
+  - vkt_tam_giao_phuong
+  day: dp.van_kiep_tien_tai_tam_giao_dan
+  mo_ta: Đan phương để luyện Tâm Giao Đan, tăng nhanh thân thiết linh thú.
+- id: item.van_kiep_tien_tai_dp_hoa_hinh_dan
+  ten: Hóa Hình Đan phương
+  loai: don_phuong
+  pham_cap: 4
+  canh_gioi: 3
+  gia: 4200
+  tag:
+  - vkt_hoa_hinh_phuong
+  day: dp.van_kiep_tien_tai_hoa_hinh_dan
+  mo_ta: Cổ phương ghi cách luyện Hóa Hình Đan. Chỉ người đã học Luyện Đan mới có thể lĩnh hội.

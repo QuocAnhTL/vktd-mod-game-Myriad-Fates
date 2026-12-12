@@ -1,0 +1,10 @@
+# VKT Beta.2 RC23: packaged, native-loader YAML; do NOT also mod.addContent() these IDs.
+- id: mo_khoa.van_kiep_tien_tai_tien_ich
+  ten: Tiên Tài · Quyền Tiện ích vĩnh viễn
+  nhom: can_cot
+  mo_ta: Mua 1 lần bằng 2.500 điểm luân hồi để mở Thêm vật phẩm, Tài nguyên vô hạn và Tua thời gian qua Vạn Kiếp
+    Tiên Tài ở mọi kiếp sau.
+  nac:
+  - gia: 2500
+    mo_ta: Mở Tiện ích tu luyện vĩnh viễn (không cộng linh thạch trực tiếp)
+  loi: Đã khắc quyền sử dụng Tiên Tài vào chân linh. Các kiếp sau không cần mua lại.

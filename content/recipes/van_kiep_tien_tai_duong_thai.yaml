@@ -1,0 +1,59 @@
+# VKT Beta.2 RC23: packaged, native-loader YAML; do NOT also mod.addContent() these IDs.
+- id: dp.van_kiep_tien_tai_thai_nguyen_linh_lo
+  nghe: luyen_dan
+  ten: Thai Nguyên Linh Lộ · Đan phương
+  ra: item.van_kiep_tien_tai_thai_nguyen_linh_lo
+  chu:
+  - id: item.thanh_tam_thao
+    so: 2
+  - id: item.huyet_linh_chi
+    so: 1
+  hoa: van
+  so:
+  - 1
+  - 1
+  - 1
+  - 2
+  linh_thach: 350
+  nguon: co
+  mo_ta: Luyện dược dưỡng thai. Hiệu ứng chỉ áp dụng qua Gia thất, không dùng trong Túi.
+- id: dp.van_kiep_tien_tai_ngu_hanh_duong_mach_dan
+  nghe: luyen_dan
+  ten: Ngũ Hành Dưỡng Mạch Đan · Đan phương
+  ra: item.van_kiep_tien_tai_ngu_hanh_duong_mach_dan
+  chu:
+  - id: item.thanh_tam_thao
+    so: 2
+  - id: item.bang_phach_lien
+    so: 1
+  - id: item.xich_tinh_qua
+    so: 1
+  hoa: van
+  so:
+  - 1
+  - 1
+  - 1
+  - 2
+  linh_thach: 1200
+  nguon: co
+  mo_ta: Luyện dược dưỡng thai. Hiệu ứng chỉ áp dụng qua Gia thất, không dùng trong Túi.
+- id: dp.van_kiep_tien_tai_cuu_chuyen_bao_thai_lien
+  nghe: luyen_dan
+  ten: Cửu Chuyển Bảo Thai Liên · Đan phương
+  ra: item.van_kiep_tien_tai_cuu_chuyen_bao_thai_lien
+  chu:
+  - id: item.huyet_linh_chi
+    so: 3
+  - id: item.bang_phach_lien
+    so: 2
+  - id: item.yeu_dan_3
+    so: 1
+  hoa: van
+  so:
+  - 1
+  - 1
+  - 1
+  - 2
+  linh_thach: 4800
+  nguon: co
+  mo_ta: Luyện dược dưỡng thai. Hiệu ứng chỉ áp dụng qua Gia thất, không dùng trong Túi.

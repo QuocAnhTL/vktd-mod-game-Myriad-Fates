@@ -1,0 +1,146 @@
+[
+ [
+  "Bếp Linh · Mời dùng {name} (+{n} hảo cảm)",
+  "Spirit Kitchen · Offer {name} (+{n} affinity)",
+  "灵厨 · 请用{name}（好感+{n}）",
+  1
+ ],
+ [
+  "Bếp Linh · năm nay đã mời đủ ({a}/{b} hảo cảm).",
+  "Spirit Kitchen · yearly offering limit reached ({a}/{b} affinity).",
+  "灵厨 · 今年已请满（好感{a}/{b}）。",
+  1
+ ],
+ [
+  "Mời dùng {name} (+{n})",
+  "Offer {name} (+{n})",
+  "请用{name}（+{n}）",
+  1
+ ],
+ [
+  "Mời dùng món: cộng ngay 3 + 2×phẩm hảo cảm (tối đa {n} mỗi người mỗi năm), cộng thêm vào phần quà của game. Giúp nhanh tới mức kết Đạo Lữ.",
+  "Offer a dish: instantly +3 + 2×grade affinity (up to {n} per person per year), on top of the game's gifts. Helps reach Dao Companion faster.",
+  "请用菜肴：立即好感+3+2×品阶（每人每年最多{n}），叠加于游戏原本的赠礼。更快结为道侣。",
+  1
+ ],
+ [
+  "Mời dùng món: cộng ngay 3 + 2×phẩm hảo cảm, cộng thêm vào phần quà của game. Giúp nhanh tới mức kết Đạo Lữ.",
+  "Offer a dish: instantly +3 + 2×grade affinity, on top of the game's gifts. Helps reach Dao Companion faster.",
+  "请用菜肴：立即好感+3+2×品阶，叠加于游戏原本的赠礼。更快结为道侣。",
+  0
+ ],
+ [
+  "{name} dùng {dish}, hảo cảm {a} → {b} (năm nay {u}/{c}).",
+  "{name} enjoys {dish}; affinity {a} → {b} ({u}/{c} this year).",
+  "{name}享用了{dish}，好感{a} → {b}（今年{u}/{c}）。",
+  1
+ ],
+ [
+  "{name} dùng {dish}, hảo cảm {a} → {b}.",
+  "{name} enjoys {dish}; affinity {a} → {b}.",
+  "{name}享用了{dish}，好感{a} → {b}。",
+  1
+ ],
+ [
+  "Năm nay {name} đã nhận đủ {n} hảo cảm từ linh thiện. Chờ sang năm.",
+  "{name} has received the full {n} affinity from spirit dishes this year. Wait until next year.",
+  "{name}今年已从灵膳获得{n}好感上限，请待来年。",
+  1
+ ],
+ [
+  "{name} đã ở mức hảo cảm cao nhất.",
+  "{name} is already at maximum affinity.",
+  "{name}好感已达上限。",
+  1
+ ],
+ [
+  "Người này đang thù ghét bạn, không nhận lời mời.",
+  "This person hates you and refuses the invitation.",
+  "此人敌视你，拒绝邀请。",
+  0
+ ],
+ [
+  "Chỉ mời người đã trưởng thành.",
+  "Only adults can be invited.",
+  "只能邀请成年人。",
+  0
+ ],
+ [
+  "Không tìm thấy NPC còn sống này.",
+  "This living NPC was not found.",
+  "找不到这位在世的NPC。",
+  0
+ ],
+ [
+  "API hảo cảm NPC không khả dụng ở bản game này.",
+  "The NPC affinity API is unavailable in this game version.",
+  "此游戏版本无法使用NPC好感接口。",
+  0
+ ],
+ [
+  "Không lấy được món khỏi túi.",
+  "Could not take the dish from the bag.",
+  "无法从背包取出菜肴。",
+  0
+ ],
+ [
+  "Mời dùng linh thiện: hảo cảm tối đa mỗi NPC mỗi năm",
+  "Offer spirit dishes: max affinity per NPC per year",
+  "请用灵膳：每位NPC每年好感上限",
+  0
+ ],
+ [
+  "10 (chậm)",
+  "10 (slow)",
+  "10（慢）",
+  0
+ ],
+ [
+  "15 (vừa)",
+  "15 (medium)",
+  "15（中）",
+  0
+ ],
+ [
+  "25 (nhanh)",
+  "25 (fast)",
+  "25（快）",
+  0
+ ],
+ [
+  "Không giới hạn",
+  "Unlimited",
+  "不限",
+  0
+ ],
+ [
+  "Cho uống Âm Dương Chuyển Linh Đan ({n})",
+  "Give Yin-Yang Spirit Transfer Pill ({n})",
+  "服下阴阳转灵丹（{n}）",
+  1
+ ],
+ [
+  "Cho uống Âm Dương Chuyển Linh Đan?",
+  "Give the Yin-Yang Spirit Transfer Pill?",
+  "让其服下阴阳转灵丹？",
+  0
+ ],
+ [
+  "{name} sẽ đổi giới tính trong save; tuổi, tu vi và quan hệ giữ nguyên. Tiêu 1 viên.",
+  "{name} will change gender in the save; age, cultivation and relationships are kept. Uses 1 pill.",
+  "{name}将在存档中转换性别；年龄、修为与关系不变。消耗1枚。",
+  1
+ ],
+ [
+  "Cho uống",
+  "Give",
+  "服下",
+  0
+ ],
+ [
+  "Save/NPC đã đổi, chưa dùng đan.",
+  "Save/NPC changed; pill not used.",
+  "存档/NPC已变更，未使用丹药。",
+  0
+ ]
+]

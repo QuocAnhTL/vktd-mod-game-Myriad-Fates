@@ -1,0 +1,41 @@
+# VKT Beta.2 RC23: packaged, native-loader YAML; do NOT also mod.addContent() these IDs.
+- id: dp.van_kiep_tien_tai_nhan_yeu_dong_sinh
+  nghe: luyen_dan
+  ten: Nhân Yêu Đồng Sinh Đan phương
+  ra: item.van_kiep_tien_tai_nhan_yeu_dong_sinh_dan
+  chu:
+  - id: item.van_kiep_tien_tai_luong_nghi_linh_chi
+    so: 2
+  - id: item.yeu_dan_3
+    so: 1
+  - id: item.huyet_linh_chi
+    so: 1
+  hoa: van
+  so:
+  - 1
+  - 1
+  - 1
+  - 2
+  linh_thach: 950
+  nguon: co
+  mo_ta: Lưỡng Nghi Linh Chi làm chủ dược; Tam Giai Yêu Đan dẫn yêu khí; Huyết Linh Chi dưỡng sinh khí.
+- id: dp.van_kiep_tien_tai_am_duong_chuyen_linh
+  nghe: luyen_dan
+  ten: Âm Dương Chuyển Linh Đan phương
+  ra: item.van_kiep_tien_tai_am_duong_chuyen_linh_dan
+  chu:
+  - id: item.van_kiep_tien_tai_luong_nghi_linh_chi
+    so: 2
+  - id: item.bang_phach_lien
+    so: 1
+  - id: item.xich_tinh_qua
+    so: 1
+  hoa: van
+  so:
+  - 1
+  - 1
+  - 1
+  - 2
+  linh_thach: 950
+  nguon: co
+  mo_ta: Lấy băng thủy làm âm, xích hỏa làm dương, dùng Lưỡng Nghi Linh Chi dung hợp hai khí.

@@ -1,0 +1,1548 @@
+{
+ "lo": "ui_15",
+ "huong_dan": "Dịch từng \"vi\" sang ngôn ngữ đích. Trả về JSON phẳng {\"k\": \"bản dịch\"} đủ mọi k, giữ nguyên {bien}, thẻ <...>, \\n, các ký hiệu như · → ★ và khoảng trắng đầu/cuối. Xem HUONG_DAN_CHO_AI.md.",
+ "thuat_ngu": [
+  {
+   "vi": "Khai Tông Lập Thành",
+   "en": "Found Sect, Raise City",
+   "zh": "开宗立城"
+  },
+  {
+   "vi": "Khai Tông",
+   "en": "Sect Founding",
+   "zh": "开宗"
+  },
+  {
+   "vi": "Linh thú",
+   "en": "spirit beast",
+   "zh": "灵兽"
+  },
+  {
+   "vi": "Tông môn",
+   "en": "sect",
+   "zh": "宗门"
+  },
+  {
+   "vi": "Sơn môn",
+   "en": "Sect Gate",
+   "zh": "山门"
+  },
+  {
+   "vi": "Linh thạch",
+   "en": "spirit stones",
+   "zh": "灵石"
+  },
+  {
+   "vi": "Động phủ",
+   "en": "Cave Abode",
+   "zh": "洞府"
+  },
+  {
+   "vi": "kiếp (một lượt chơi/đời)",
+   "en": "life",
+   "zh": "世"
+  },
+  {
+   "vi": "NPC",
+   "en": "NPC",
+   "zh": "NPC"
+  },
+  {
+   "vi": "save",
+   "en": "save",
+   "zh": "存档"
+  },
+  {
+   "vi": "mod",
+   "en": "mod",
+   "zh": "模组"
+  },
+  {
+   "vi": "Chưa có",
+   "en": "None yet",
+   "zh": "尚无"
+  },
+  {
+   "vi": "Không có",
+   "en": "None",
+   "zh": "无"
+  },
+  {
+   "vi": "Xác nhận",
+   "en": "Confirm",
+   "zh": "确认"
+  },
+  {
+   "vi": "Nhân sự",
+   "en": "Personnel",
+   "zh": "人事"
+  },
+  {
+   "vi": "Thân thiết",
+   "en": "Closeness",
+   "zh": "亲密"
+  },
+  {
+   "vi": "Đệ tử",
+   "en": "Disciples",
+   "zh": "弟子"
+  },
+  {
+   "vi": "Nội môn",
+   "en": "Inner Disciple",
+   "zh": "内门"
+  },
+  {
+   "vi": "Dữ liệu",
+   "en": "Data",
+   "zh": "数据"
+  },
+  {
+   "vi": "Chân truyền",
+   "en": "True Disciple",
+   "zh": "真传"
+  },
+  {
+   "vi": "Khôi phục",
+   "en": "Restore",
+   "zh": "恢复"
+  },
+  {
+   "vi": "Tùy chọn",
+   "en": "Options",
+   "zh": "选项"
+  },
+  {
+   "vi": "Tư chất",
+   "en": "Aptitude",
+   "zh": "资质"
+  },
+  {
+   "vi": "Địa điểm",
+   "en": "Places",
+   "zh": "地点"
+  },
+  {
+   "vi": "Chưa rõ",
+   "en": "Unknown",
+   "zh": "未明"
+  },
+  {
+   "vi": "Mỗi năm",
+   "en": "Per year",
+   "zh": "每年"
+  },
+  {
+   "vi": "Phiên bản",
+   "en": "Version",
+   "zh": "版本"
+  },
+  {
+   "vi": "Tông chủ",
+   "en": "Sect Lord",
+   "zh": "宗主"
+  },
+  {
+   "vi": "Không nhận",
+   "en": "Decline",
+   "zh": "不接"
+  },
+  {
+   "vi": "Tài nguyên",
+   "en": "Resources",
+   "zh": "资源"
+  },
+  {
+   "vi": "Giữ nguyên",
+   "en": "Unchanged",
+   "zh": "不变"
+  },
+  {
+   "vi": "Trong túi",
+   "en": "In pouch",
+   "zh": "袋中"
+  },
+  {
+   "vi": "Túi đồ",
+   "en": "Pouch",
+   "zh": "储物袋"
+  },
+  {
+   "vi": "Tối đa",
+   "en": "Max",
+   "zh": "最多"
+  },
+  {
+   "vi": "Luận đạo",
+   "en": "Discussing the Dao",
+   "zh": "论道"
+  },
+  {
+   "vi": "Gia tộc",
+   "en": "Family",
+   "zh": "家族"
+  },
+  {
+   "vi": "Trúc Cơ",
+   "en": "Foundation Establishment",
+   "zh": "筑基"
+  },
+  {
+   "vi": "Bắt đầu",
+   "en": "Start",
+   "zh": "开始"
+  },
+  {
+   "vi": "Chưa nhận",
+   "en": "None yet",
+   "zh": "尚未领受"
+  },
+  {
+   "vi": "Có người",
+   "en": "Someone",
+   "zh": "有人"
+  },
+  {
+   "vi": "Hoạt động",
+   "en": "Active",
+   "zh": "生效"
+  },
+  {
+   "vi": "Hộ tống",
+   "en": "Escort",
+   "zh": "护送"
+  },
+  {
+   "vi": "Kế thừa",
+   "en": "Succession",
+   "zh": "继承"
+  },
+  {
+   "vi": "Thăm dò",
+   "en": "Explore",
+   "zh": "探查"
+  },
+  {
+   "vi": "Đang tắt",
+   "en": "Disabled",
+   "zh": "已停用"
+  },
+  {
+   "vi": "Đã tới",
+   "en": "Visited",
+   "zh": "已到过"
+  },
+  {
+   "vi": "Từ chối",
+   "en": "Refuse",
+   "zh": "拒绝"
+  },
+  {
+   "vi": "Đạo tâm",
+   "en": "Dao Heart",
+   "zh": "道心"
+  },
+  {
+   "vi": "Linh điền",
+   "en": "Spirit Field",
+   "zh": "灵田"
+  },
+  {
+   "vi": "Nhận chiến",
+   "en": "Accept the duel",
+   "zh": "应战"
+  },
+  {
+   "vi": "Thành chủ",
+   "en": "City Lord",
+   "zh": "城主"
+  }
+ ],
+ "muc": [
+  {
+   "k": "u3317",
+   "vi": "{name} · thân thiết {v1}/10",
+   "bien": {
+    "name": "s.petCourt.name",
+    "v1": "number(s.petCourt.bond,0,10)"
+   }
+  },
+  {
+   "k": "u3318",
+   "vi": "Chưa có linh thú cảnh"
+  },
+  {
+   "k": "u3319",
+   "vi": "Quản trị chuyên sâu · 0.10.0"
+  },
+  {
+   "k": "u3320",
+   "vi": "Mở sổ đệ tử, hộ dân, bổng lộc và chức vụ"
+  },
+  {
+   "k": "u3321",
+   "vi": "; thêm {annualAura} linh khí/năm cho chức vụ nội bộ",
+   "bien": {
+    "annualAura": "annualAura"
+   }
+  },
+  {
+   "k": "u3322",
+   "vi": "📒 Sổ công vụ đang tắt. Bật để bắt đầu ghi từ năm sau; save cũ không tự phát sinh dữ liệu."
+  },
+  {
+   "k": "u3323",
+   "vi": "Tạm dừng sổ công vụ"
+  },
+  {
+   "k": "u3324",
+   "vi": "Bật sổ công vụ"
+  },
+  {
+   "k": "u3325",
+   "vi": "Lương thực"
+  },
+  {
+   "k": "u3326",
+   "vi": "Biến động {v1} năm gần nhất (LT / Vật liệu / {v2}):",
+   "bien": {
+    "v1": "Math.min(6,audit.records.length)",
+    "v2": "kind === 'sect' ? 'Linh khí' : 'Lương thực'"
+   }
+  },
+  {
+   "k": "u3327",
+   "vi": "Năm {year}: {v1} LT · {v2} vật liệu · {v3} {v4}",
+   "bien": {
+    "year": "record.year",
+    "v1": "fmt('treasury')",
+    "v2": "fmt('materials')",
+    "v3": "fmt(kind === 'sect' ? 'aura' : 'food')",
+    "v4": "kind === 'sect' ? 'linh khí' : 'lương thực'"
+   }
+  },
+  {
+   "k": "u3328",
+   "vi": "{name}: {paid}/{years} năm đủ bổng lộc và kho",
+   "bien": {
+    "name": "post.name",
+    "paid": "paid",
+    "years": "years"
+   }
+  },
+  {
+   "k": "u3329",
+   "vi": "Theo dõi chức vụ từ lần đánh giá gần nhất: {v1}.",
+   "bien": {
+    "v1": "statLines.join('; ')"
+   }
+  },
+  {
+   "k": "u3330",
+   "vi": "Đánh giá công vụ sau {wait} năm",
+   "bien": {
+    "wait": "wait"
+   }
+  },
+  {
+   "k": "u3331",
+   "vi": "Đánh giá công vụ"
+  },
+  {
+   "k": "u3332",
+   "vi": "{name}: {grade} ({paid}/{years} năm)",
+   "bien": {
+    "name": "score.name",
+    "grade": "score.grade",
+    "paid": "score.paid",
+    "years": "score.years"
+   }
+  },
+  {
+   "k": "u3333",
+   "vi": "Tổng kết gần nhất năm {year}: {v1}.",
+   "bien": {
+    "year": "latest.year",
+    "v1": "(latest.scores || []).map((score) => `${score.name}: ${score.grade} (${score.paid}/${score.years} năm)`).join('; ')"
+   }
+  },
+  {
+   "k": "u3334",
+   "vi": " · thưởng/phạt sau {wait} năm",
+   "bien": {
+    "wait": "wait"
+   }
+  },
+  {
+   "k": "u3335",
+   "vi": "{name} · {v1} · Công trạng {merit}/5 · Tín nhiệm {loyalty}/100{v2}",
+   "bien": {
+    "name": "d.name",
+    "v1": "MANAGEMENT_RANKS[rank]",
+    "merit": "merit",
+    "loyalty": "loyalty",
+    "v2": "wait ? ` · thưởng/phạt sau ${wait} năm` : ''"
+   }
+  },
+  {
+   "k": "u3336",
+   "vi": "Ban thưởng (45 LT + 20 linh khí)"
+  },
+  {
+   "k": "u3337",
+   "vi": "Răn dạy"
+  },
+  {
+   "k": "u3338",
+   "vi": "Răn dạy đệ tử?"
+  },
+  {
+   "k": "u3339",
+   "vi": "Lỗi xác nhận răn dạy:"
+  },
+  {
+   "k": "u3340",
+   "vi": "Thăng Nội môn (70 LT + 30 linh khí)"
+  },
+  {
+   "k": "u3341",
+   "vi": "Thăng Chân truyền (190 LT + 95 linh khí)"
+  },
+  {
+   "k": "u3342",
+   "vi": "Cần thu nhận đệ tử qua đại hội khảo nghiệm trước."
+  },
+  {
+   "k": "u3343",
+   "vi": "Cần có hộ dân xin nhập cư trước."
+  },
+  {
+   "k": "u3344",
+   "vi": "Nhân sự không còn"
+  },
+  {
+   "k": "u3345",
+   "vi": " · {v1} (hết năm {until})",
+   "bien": {
+    "v1": "member?.name || 'Nhân sự không còn'",
+    "until": "current.until"
+   }
+  },
+  {
+   "k": "u3346",
+   "vi": "Bãi nhiệm"
+  },
+  {
+   "k": "u3347",
+   "vi": "Bãi nhiệm?"
+  },
+  {
+   "k": "u3348",
+   "vi": "Bãi nhiệm {name} trước khi hết hạn; chức vụ cần nghỉ 3 năm trước khi bổ nhiệm lại.",
+   "bien": {
+    "name": "post.name"
+   }
+  },
+  {
+   "k": "u3349",
+   "vi": "Lỗi xác nhận bãi nhiệm:"
+  },
+  {
+   "k": "u3350",
+   "vi": "Chọn nhân sự"
+  },
+  {
+   "k": "u3351",
+   "vi": "Nghỉ {cd} năm",
+   "bien": {
+    "cd": "cd"
+   }
+  },
+  {
+   "k": "u3352",
+   "vi": "Bổ nhiệm (8 năm)"
+  },
+  {
+   "k": "u3353",
+   "vi": "Ủy nhiệm công vụ · 0.14.0"
+  },
+  {
+   "k": "u3354",
+   "vi": "Nhân sự chưa nhận diện"
+  },
+  {
+   "k": "u3355",
+   "vi": "Đã xong, chờ kết toán"
+  },
+  {
+   "k": "u3356",
+   "vi": "Đang thực hiện"
+  },
+  {
+   "k": "u3357",
+   "vi": "Đang giao {v1}: {id} · {v2}/{v3} năm · {v4}.",
+   "bien": {
+    "v1": "member?.name || 'Nhân sự chưa nhận diện'",
+    "id": "def?.name || mandate.id",
+    "v2": "Math.min(def?.duration || 3, Math.max(0, Number(mandate.progress) || 0))",
+    "v3": "def?.duration || 3",
+    "v4": "mandate.status === 'ready' ? 'Đã xong, chờ kết toán' : 'Đang thực hiện'"
+   }
+  },
+  {
+   "k": "u3358",
+   "vi": "Nhận kết quả công vụ"
+  },
+  {
+   "k": "u3359",
+   "vi": "Kho đang đầy, hãy tiêu bớt tài nguyên để nhận đủ thưởng."
+  },
+  {
+   "k": "u3360",
+   "vi": "Hủy công vụ (không hoàn phí)"
+  },
+  {
+   "k": "u3361",
+   "vi": "Hủy công vụ?"
+  },
+  {
+   "k": "u3362",
+   "vi": "Xác nhận hủy"
+  },
+  {
+   "k": "u3363",
+   "vi": "Không thể xác nhận hủy công vụ:"
+  },
+  {
+   "k": "u3364",
+   "vi": "Hội đồng cần nghỉ {wait} năm trước công vụ tiếp theo.",
+   "bien": {
+    "wait": "wait"
+   }
+  },
+  {
+   "k": "u3365",
+   "vi": "{name} ({duration} năm) · Phí {cost} · {detail}",
+   "bien": {
+    "name": "task.name",
+    "duration": "task.duration",
+    "cost": "cost",
+    "detail": "task.detail"
+   }
+  },
+  {
+   "k": "u3366",
+   "vi": "Giao việc"
+  },
+  {
+   "k": "u3367",
+   "vi": "Bắt đầu một kiếp chơi để khai lập cơ nghiệp."
+  },
+  {
+   "k": "u3368",
+   "vi": "cơ nghiệp"
+  },
+  {
+   "k": "u3369",
+   "vi": "Nhập cơ nghiệp 0.3.0 BETA"
+  },
+  {
+   "k": "u3370",
+   "vi": "Nhập dữ liệu 0.3.0 BETA?"
+  },
+  {
+   "k": "u3371",
+   "vi": "Nhập và giữ bản gốc"
+  },
+  {
+   "k": "u3372",
+   "vi": "Không mở được xác nhận nhập:"
+  },
+  {
+   "k": "u3373",
+   "vi": "phủ thành chủ"
+  },
+  {
+   "k": "u3374",
+   "vi": "nội phủ tông chủ"
+  },
+  {
+   "k": "u3375",
+   "vi": ", từ Trúc Cơ"
+  },
+  {
+   "k": "u3376",
+   "vi": " · Đã dùng cho cơ nghiệp khác"
+  },
+  {
+   "k": "u3377",
+   "vi": " · Có thể khai lập"
+  },
+  {
+   "k": "u3378",
+   "vi": "Đang ở động phủ của bạn{v1}.",
+   "bien": {
+    "v1": "occupied ? ' · Đã dùng cho cơ nghiệp khác' : ' · Có thể khai lập'"
+   }
+  },
+  {
+   "k": "u3379",
+   "vi": "Địa điểm: {ten} ({loai}).",
+   "bien": {
+    "ten": "place.ten",
+    "loai": "place.loai"
+   }
+  },
+  {
+   "k": "u3380",
+   "vi": "Hiện chưa đứng tại động phủ của mình. {v1}",
+   "bien": {
+    "v1": "place ? `Địa điểm: ${place.ten} (${place.loai}).` : ''"
+   }
+  },
+  {
+   "k": "u3381",
+   "vi": "Kế thừa nội vụ tông môn gốc: cần là Tông chủ và có mặt tại sơn môn."
+  },
+  {
+   "k": "u3382",
+   "vi": "Kế thừa nội vụ có sẵn"
+  },
+  {
+   "k": "u3383",
+   "vi": "Gắn với thế lực game có sẵn?"
+  },
+  {
+   "k": "u3384",
+   "vi": "Xác nhận kế thừa"
+  },
+  {
+   "k": "u3385",
+   "vi": "Không mở được xác nhận kế thừa:"
+  },
+  {
+   "k": "u3386",
+   "vi": "Tên thôn mới"
+  },
+  {
+   "k": "u3387",
+   "vi": "Tên tông môn"
+  },
+  {
+   "k": "u3388",
+   "vi": "Khai thôn từ động phủ"
+  },
+  {
+   "k": "u3389",
+   "vi": "Khai tông từ động phủ"
+  },
+  {
+   "k": "u3390",
+   "vi": "Tùy chọn tương thích: khai lập tại địa danh theo cách 0.1.0."
+  },
+  {
+   "k": "u3391",
+   "vi": "Khai lập kiểu cũ"
+  },
+  {
+   "k": "u3392",
+   "vi": "Căn cứ: {place} · Khai lập năm {v1}",
+   "bien": {
+    "place": "s.place",
+    "v1": "format(s.founded)"
+   }
+  },
+  {
+   "k": "u3393",
+   "vi": "Động phủ làm phủ thành chủ"
+  },
+  {
+   "k": "u3394",
+   "vi": "Động phủ làm nội phủ tông chủ"
+  },
+  {
+   "k": "u3395",
+   "vi": "🏡 {v1} · Vẫn giữ kho, linh điền, trận pháp gốc.",
+   "bien": {
+    "v1": "kind === 'village' ? 'Động phủ làm phủ thành chủ' : 'Động phủ làm nội phủ tông chủ'"
+   }
+  },
+  {
+   "k": "u3396",
+   "vi": " Chưa đủ quyền / chưa ở căn cứ: tạm khóa quản lý."
+  },
+  {
+   "k": "u3397",
+   "vi": "🏛️ Nội vụ phụ trợ thế lực game gốc ({nativeKey}). Kho, cấp bậc và chức vụ gốc độc lập.{v1}",
+   "bien": {
+    "nativeKey": "s.nativeKey",
+    "v1": "atHome(run,s) ? '' : ' Chưa đủ quyền / chưa ở căn cứ: tạm khóa quản lý.'"
+   }
+  },
+  {
+   "k": "u3398",
+   "vi": "📜 Cơ nghiệp kiểu 0.1.0: vẫn giữ địa điểm và toàn bộ tiến trình cũ."
+  },
+  {
+   "k": "u3399",
+   "vi": "Gắn với thế lực gốc"
+  },
+  {
+   "k": "u3400",
+   "vi": "Chuyển cơ nghiệp sang thế lực gốc?"
+  },
+  {
+   "k": "u3401",
+   "vi": "Không mở được xác nhận chuyển:"
+  },
+  {
+   "k": "u3402",
+   "vi": "Tiện ích riêng của mod"
+  },
+  {
+   "k": "u3403",
+   "vi": "Mở tiện ích bổ sung Khai Tông Lập Thành"
+  },
+  {
+   "k": "u3404",
+   "vi": "Bạn đang ở xa căn cứ: chỉ xem được, muốn quản lý hãy trở về nơi khai lập."
+  },
+  {
+   "k": "u3405",
+   "vi": "Khôi phục tại động phủ này"
+  },
+  {
+   "k": "u3406",
+   "vi": "Chuyển cơ nghiệp về động phủ này"
+  },
+  {
+   "k": "u3407",
+   "vi": "Quy mô ({unit})",
+   "bien": {
+    "unit": "p.unit"
+   }
+  },
+  {
+   "k": "u3408",
+   "vi": "{v1} linh thạch",
+   "bien": {
+    "v1": "format(s.treasury)"
+   }
+  },
+  {
+   "k": "u3409",
+   "vi": "Linh khí tích lũy"
+  },
+  {
+   "k": "u3411",
+   "vi": "Định hướng"
+  },
+  {
+   "k": "u3412",
+   "vi": "Quản lý lãnh địa"
+  },
+  {
+   "k": "u3413",
+   "vi": "Ngân khố và chính sách"
+  },
+  {
+   "k": "u3414",
+   "vi": "Đổi tên cơ nghiệp"
+  },
+  {
+   "k": "u3415",
+   "vi": "Đổi tên"
+  },
+  {
+   "k": "u3418",
+   "vi": "Nộp 1 {name} (+{perItem} {v1})",
+   "bien": {
+    "name": "def.name",
+    "perItem": "def.perItem",
+    "v1": "def.resource === 'food' ? 'lương thực' : 'vật liệu'"
+   }
+  },
+  {
+   "k": "u3419",
+   "vi": "Đóng góp tài nguyên thật trong túi đồ:"
+  },
+  {
+   "k": "u3420",
+   "vi": "{ten} đang quản lý đến năm {v1}. Thưởng +15% thu nhập cơ bản mỗi năm.",
+   "bien": {
+    "ten": "npc.ten",
+    "v1": "format(s.official.until)"
+   }
+  },
+  {
+   "k": "u3421",
+   "vi": "Nhiệm kỳ đã kết thúc hoặc quản sự không còn hoạt động."
+  },
+  {
+   "k": "u3422",
+   "vi": "Tên quản sự (có thể để trống)"
+  },
+  {
+   "k": "u3423",
+   "vi": "Bổ nhiệm ({v1} LT; tái -30%)",
+   "bien": {
+    "v1": "kind === 'village' ? 140 : 280"
+   }
+  },
+  {
+   "k": "u3424",
+   "vi": "Chức vụ chuyên môn · NPC thật"
+  },
+  {
+   "k": "u3425",
+   "vi": "Đương nhiệm"
+  },
+  {
+   "k": "u3426",
+   "vi": " (đến năm "
+  },
+  {
+   "k": "u3427",
+   "vi": "Chưa có người tại nhiệm"
+  },
+  {
+   "k": "u3428",
+   "vi": "{name}: {v1} · {effect} · Bổng lộc {wage} LT/năm",
+   "bien": {
+    "name": "role.name",
+    "v1": "hired ? (npcInfo?.ten || 'Đương nhiệm') + ' (đến năm ' + current.until + ')' : 'Chưa có người tại nhiệm'",
+    "effect": "role.effect",
+    "wage": "role.wage"
+   }
+  },
+  {
+   "k": "u3429",
+   "vi": "Bổ nhiệm ({fee} LT; tái -30%)",
+   "bien": {
+    "fee": "role.fee"
+   }
+  },
+  {
+   "k": "u3430",
+   "vi": "Phân công nhân lực"
+  },
+  {
+   "k": "u3431",
+   "vi": "Còn "
+  },
+  {
+   "k": "u3432",
+   "vi": " năm mới được đổi."
+  },
+  {
+   "k": "u3433",
+   "vi": "Được đổi phân công."
+  },
+  {
+   "k": "u3434",
+   "vi": "Đang áp dụng: {v1}. {v2} Tùy chọn này không thay đổi NPC hoặc chỉ số của game gốc.",
+   "bien": {
+    "v1": "TASKS[kind].find((v) => v.id === chosenWork)?.name || 'Cân bằng'",
+    "v2": "cooldown ? 'Còn ' + cooldown + ' năm mới được đổi.' : 'Được đổi phân công.'"
+   }
+  },
+  {
+   "k": "u3435",
+   "vi": "Đang áp dụng ✓"
+  },
+  {
+   "k": "u3436",
+   "vi": "Phân công"
+  },
+  {
+   "k": "u3437",
+   "vi": "Hội đồng nội vụ · 0.9.0"
+  },
+  {
+   "k": "u3438",
+   "vi": "Quyết sách chưa nhận diện"
+  },
+  {
+   "k": "u3439",
+   "vi": "{v1} · kết thúc năm {until}.",
+   "bien": {
+    "v1": "councilDef?.name || 'Quyết sách chưa nhận diện'",
+    "until": "s.council.until"
+   }
+  },
+  {
+   "k": "u3440",
+   "vi": "{name} · phí họp 30 LT + {upkeep} LT/năm · {gain}",
+   "bien": {
+    "name": "order.name",
+    "upkeep": "order.upkeep",
+    "gain": "gain"
+   }
+  },
+  {
+   "k": "u3441",
+   "vi": "Ban hành"
+  },
+  {
+   "k": "u3442",
+   "vi": "Thăm dò và tranh quyền tài nguyên · 0.9.0"
+  },
+  {
+   "k": "u3443",
+   "vi": "+{n} {k}/năm",
+   "bien": {
+    "n": "n",
+    "k": "resLabel[k] || k"
+   }
+  },
+  {
+   "k": "u3444",
+   "vi": "Không nhận diện được loại"
+  },
+  {
+   "k": "u3445",
+   "vi": "Đang khai thác: {id} · còn {remaining} năm sản lượng · {yieldText}",
+   "bien": {
+    "id": "point?.name || s.resourcePoint.id",
+    "remaining": "s.resourcePoint.remaining",
+    "yieldText": "yieldText"
+   }
+  },
+  {
+   "k": "u3446",
+   "vi": "Đàm phán (+40 LT, chắc chắn)"
+  },
+  {
+   "k": "u3447",
+   "vi": "Tranh quyền (có rủi ro)"
+  },
+  {
+   "k": "u3448",
+   "vi": "Đang có dữ liệu thăm dò chưa nhận diện: để nguyên save, không tự xóa."
+  },
+  {
+   "k": "u3449",
+   "vi": "Đoàn thăm dò nghỉ {resourceWait} năm",
+   "bien": {
+    "resourceWait": "resourceWait"
+   }
+  },
+  {
+   "k": "u3450",
+   "vi": "Thăm dò (35 LT + 15 vật liệu)"
+  },
+  {
+   "k": "u3451",
+   "vi": "Mở khóa từ cấp cơ nghiệp thứ hai trở lên."
+  },
+  {
+   "k": "u3452",
+   "vi": "Đại hội khảo nghiệm tư chất · 0.7.0"
+  },
+  {
+   "k": "u3453",
+   "vi": "Hộ dân xin định cư · 0.7.0"
+  },
+  {
+   "k": "u3454",
+   "vi": "Khảo nghiệm còn {trialCd} năm",
+   "bien": {
+    "trialCd": "trialCd"
+   }
+  },
+  {
+   "k": "u3455",
+   "vi": "Mở kỳ khảo nghiệm"
+  },
+  {
+   "k": "u3456",
+   "vi": "Kỳ thi năm {started} · Vòng {v1}/3 · Hết hạn sau {v2} năm.",
+   "bien": {
+    "started": "trial.started",
+    "v1": "Math.min(3, trial.round)",
+    "v2": "Math.max(0, Number(trial.started)+5-Math.floor(run.nam))"
+   }
+  },
+  {
+   "k": "u3457",
+   "vi": " · {v1} (điểm {score})",
+   "bien": {
+    "v1": "trialTitle(person)",
+    "score": "person.score"
+   }
+  },
+  {
+   "k": "u3458",
+   "vi": " · Đạo tâm {heart}",
+   "bien": {
+    "heart": "person.heart"
+   }
+  },
+  {
+   "k": "u3459",
+   "vi": " · Nghị lực {grit}",
+   "bien": {
+    "grit": "person.grit"
+   }
+  },
+  {
+   "k": "u3460",
+   "vi": " · Đã thu nhận"
+  },
+  {
+   "k": "u3461",
+   "vi": "Đã nhận ✓"
+  },
+  {
+   "k": "u3462",
+   "vi": "Thu nhận"
+  },
+  {
+   "k": "u3463",
+   "vi": "Khảo nghiệm: {label}",
+   "bien": {
+    "label": "nextRound.label"
+   }
+  },
+  {
+   "k": "u3464",
+   "vi": "Kết thúc kỳ khảo nghiệm"
+  },
+  {
+   "k": "u3465",
+   "vi": "Sổ đệ tử tiêu biểu: {length}/{maxTrialRoster} (không thay đổi NPC thật).",
+   "bien": {
+    "length": "s.disciples.length",
+    "maxTrialRoster": "maxTrialRoster"
+   }
+  },
+  {
+   "k": "u3466",
+   "vi": "{name} · {root} · {grade} · Vào môn năm {since}",
+   "bien": {
+    "name": "d.name",
+    "root": "d.root",
+    "grade": "d.grade",
+    "since": "d.since"
+   }
+  },
+  {
+   "k": "u3467",
+   "vi": "Lưu danh"
+  },
+  {
+   "k": "u3468",
+   "vi": "Còn {migrationCd} năm mới chiêu dân",
+   "bien": {
+    "migrationCd": "migrationCd"
+   }
+  },
+  {
+   "k": "u3469",
+   "vi": "Phát thông cáo chiêu dân"
+  },
+  {
+   "k": "u3470",
+   "vi": "Chưa rõ nghề"
+  },
+  {
+   "k": "u3471",
+   "vi": "Nhận vào làng"
+  },
+  {
+   "k": "u3473",
+   "vi": "{name} · {members} người · {v1} ({v2})",
+   "bien": {
+    "name": "household.name",
+    "members": "household.members",
+    "v1": "job?.label || 'Chưa rõ nghề'",
+    "v2": "job?.effect || ''"
+   }
+  },
+  {
+   "k": "u3474",
+   "vi": "Ổn định 3 năm"
+  },
+  {
+   "k": "u3475",
+   "vi": "Đổi nghề sau {cd} năm",
+   "bien": {
+    "cd": "cd"
+   }
+  },
+  {
+   "k": "u3476",
+   "vi": "Đổi nghề (30 LT + 20 lương)"
+  },
+  {
+   "k": "u3477",
+   "vi": "Lưu hộ tịch"
+  },
+  {
+   "k": "u3478",
+   "vi": "Điền viên thư nhàn · 0.7.0"
+  },
+  {
+   "k": "u3479",
+   "vi": "Đã sẵn sàng thu hoạch"
+  },
+  {
+   "k": "u3480",
+   "vi": "Đang chăm sóc "
+  },
+  {
+   "k": "u3481",
+   "vi": " năm"
+  },
+  {
+   "k": "u3482",
+   "vi": "Thu hoạch"
+  },
+  {
+   "k": "u3483",
+   "vi": "Vụ điền viên chưa được nhận diện; giữ nguyên dữ liệu để tránh thất thoát."
+  },
+  {
+   "k": "u3484",
+   "vi": "Cần {gardenCd} năm nghỉ giữa các vụ.",
+   "bien": {
+    "gardenCd": "gardenCd"
+   }
+  },
+  {
+   "k": "u3485",
+   "vi": "{name}: {duration} năm · {costs} → {reward}",
+   "bien": {
+    "name": "activity.name",
+    "duration": "activity.duration",
+    "costs": "costs",
+    "reward": "reward"
+   }
+  },
+  {
+   "k": "u3487",
+   "vi": "Trang viên linh thú cảnh · 0.8.0"
+  },
+  {
+   "k": "u3488",
+   "vi": "Loài chưa nhận diện"
+  },
+  {
+   "k": "u3489",
+   "vi": "{name} · {v1} · Mức thân thiết {v2}/10.",
+   "bien": {
+    "name": "court.name",
+    "v1": "species?.name || 'Loài chưa nhận diện'",
+    "v2": "number(court.bond,0,10)"
+   }
+  },
+  {
+   "k": "u3490",
+   "vi": "Chăm sóc sau {careCd} năm",
+   "bien": {
+    "careCd": "careCd"
+   }
+  },
+  {
+   "k": "u3491",
+   "vi": "Chăm sóc linh thú cảnh"
+  },
+  {
+   "k": "u3492",
+   "vi": "Tên linh thú cảnh (không bắt buộc)"
+  },
+  {
+   "k": "u3493",
+   "vi": "{name}: {note} · Cần cấp {v1} · {costs}",
+   "bien": {
+    "name": "species.name",
+    "note": "species.note",
+    "v1": "species.minLevel + 1",
+    "costs": "costs"
+   }
+  },
+  {
+   "k": "u3494",
+   "vi": "Đón về trang viên"
+  },
+  {
+   "k": "u3495",
+   "vi": "Dự án phát triển 5 năm"
+  },
+  {
+   "k": "u3496",
+   "vi": "Save chứa dự án chưa được phiên bản này nhận diện. Giữ dữ liệu gốc, không tự xử lý."
+  },
+  {
+   "k": "u3497",
+   "vi": "Cần thêm {projectCooldown} năm mới có thể bắt đầu dự án khác.",
+   "bien": {
+    "projectCooldown": "projectCooldown"
+   }
+  },
+  {
+   "k": "u3498",
+   "vi": "{name}: {costs} · hoàn thành sau {duration} năm · {bonuses}",
+   "bien": {
+    "name": "project.name",
+    "costs": "costs",
+    "duration": "project.duration",
+    "bonuses": "bonuses"
+   }
+  },
+  {
+   "k": "u3499",
+   "vi": "Khởi công"
+  },
+  {
+   "k": "u3500",
+   "vi": "Thương hội và chuyển vận (0.6.0)"
+  },
+  {
+   "k": "u3501",
+   "vi": "hàng"
+  },
+  {
+   "k": "u3502",
+   "vi": "thành"
+  },
+  {
+   "k": "u3503",
+   "vi": "Chuyển {v1} đến {v2}",
+   "bien": {
+    "v1": "pkg?.name || 'hàng'",
+    "v2": "c.target === 'sect' ? 'tông môn' : 'thành'"
+   }
+  },
+  {
+   "k": "u3504",
+   "vi": "Đang vận chuyển {v1}/{v2} năm sản xuất tại căn cứ.",
+   "bien": {
+    "v1": "format(c.progress || 0)",
+    "v2": "format(c.duration)"
+   }
+  },
+  {
+   "k": "u3505",
+   "vi": "Đã về, đang chờ kho đích/nguồn còn chỗ hoặc căn cứ đích được khôi phục."
+  },
+  {
+   "k": "u3506",
+   "vi": "Đã tới thời hạn, chờ kết toán ở lần trôi năm kế tiếp."
+  },
+  {
+   "k": "u3507",
+   "vi": "Thương đội cũ"
+  },
+  {
+   "k": "u3508",
+   "vi": "Thương đội nghỉ ngơi: còn {cooldownTrade} năm mới được xuất phát.",
+   "bien": {
+    "cooldownTrade": "cooldownTrade"
+   }
+  },
+  {
+   "k": "u3509",
+   "vi": "Xuất phát"
+  },
+  {
+   "k": "u3510",
+   "vi": "Hộ tống (+{v1} LT)",
+   "bien": {
+    "v1": "escortFee(route, false)"
+   }
+  },
+  {
+   "k": "u3511",
+   "vi": "Chuyển hàng"
+  },
+  {
+   "k": "u3512",
+   "vi": "Hộ tống (+20 LT)"
+  },
+  {
+   "k": "u3513",
+   "vi": "Biến cố quản trị"
+  },
+  {
+   "k": "u3514",
+   "vi": "Tắt biến cố"
+  },
+  {
+   "k": "u3515",
+   "vi": "Bật biến cố"
+  },
+  {
+   "k": "u3516",
+   "vi": "Biến cố mở rộng đang TẮT: save cũ giữ đúng loại biến cố 0.4.0, chỉ đổi khi bạn cho phép."
+  },
+  {
+   "k": "u3517",
+   "vi": "Giữ biến cố gốc 0.4"
+  },
+  {
+   "k": "u3518",
+   "vi": "Bật biến cố đa dạng"
+  },
+  {
+   "k": "u3519",
+   "vi": "Biến cố cần xử lý"
+  },
+  {
+   "k": "u3520",
+   "vi": "{title}: {summary} · Còn {yearsLeft} năm.",
+   "bien": {
+    "title": "incident.title",
+    "summary": "incident.summary",
+    "yearsLeft": "yearsLeft"
+   }
+  },
+  {
+   "k": "u3521",
+   "vi": "Đang có biến cố chưa được phiên bản này hỗ trợ. Để giữ an toàn save, mod sẽ không tự xóa."
+  },
+  {
+   "k": "u3522",
+   "vi": "Xây dựng công trình"
+  },
+  {
+   "k": "u3523",
+   "vi": "{name} ({built}/{max}) · {stone} linh thạch + {material} vật liệu · {desc}",
+   "bien": {
+    "name": "def.name",
+    "built": "built",
+    "max": "max",
+    "stone": "price.stone",
+    "material": "price.material",
+    "desc": "def.desc"
+   }
+  },
+  {
+   "k": "u3524",
+   "vi": "Mở ở cấp {v1}",
+   "bien": {
+    "v1": "def.minLevel + 1"
+   }
+  },
+  {
+   "k": "u3525",
+   "vi": "Xây"
+  },
+  {
+   "k": "u3526",
+   "vi": "Thăng cấp cơ nghiệp"
+  },
+  {
+   "k": "u3527",
+   "vi": "Đã đạt cấp tối đa của phiên bản này."
+  },
+  {
+   "k": "u3528",
+   "vi": "Mục tiêu: {v1}",
+   "bien": {
+    "v1": "p.levels[s.level + 1]"
+   }
+  },
+  {
+   "k": "u3529",
+   "vi": "Còn thiếu: {v1}",
+   "bien": {
+    "v1": "missing.join(' · ')"
+   }
+  },
+  {
+   "k": "u3530",
+   "vi": "Đã đạt toàn bộ điều kiện. Khi thăng cấp tiêu {v1} linh thạch ngân khố và {v2} vật liệu.",
+   "bien": {
+    "v1": "format(next.treasury)",
+    "v2": "format(next.materials)"
+   }
+  },
+  {
+   "k": "u3531",
+   "vi": "Thăng cấp"
+  },
+  {
+   "k": "u3532",
+   "vi": "Mở hội mùa màng (40 linh thạch + 40 lương)"
+  },
+  {
+   "k": "u3533",
+   "vi": "Mở luận đạo (100 linh thạch + 30 linh khí)"
+  },
+  {
+   "k": "u3534",
+   "vi": "Còn {wait} năm mới mở lại",
+   "bien": {
+    "wait": "wait"
+   }
+  },
+  {
+   "k": "u3535",
+   "vi": "Mỗi 5 năm/lần"
+  },
+  {
+   "k": "u3536",
+   "vi": "Biên niên sự nghiệp"
+  },
+  {
+   "k": "u3537",
+   "vi": "Năm {year}: {text}",
+   "bien": {
+    "year": "entry.year",
+    "text": "entry.text"
+   }
+  },
+  {
+   "k": "u3538",
+   "vi": "⚔ Chinh phạt · chiếm đất · chư hầu · chi nhánh"
+  },
+  {
+   "k": "u3540",
+   "vi": "{label} · Ngoại giao thế lực gốc",
+   "bien": {
+    "label": "label"
+   }
+  },
+  {
+   "k": "u3541",
+   "vi": "Đã thắng chiến dịch — chọn chiến lợi phẩm thật (game xác nhận quyền và giới hạn)."
+  },
+  {
+   "k": "u3542",
+   "vi": "Nhận chiến lợi phẩm?"
+  },
+  {
+   "k": "u3543",
+   "vi": "{id}. Game gốc sẽ thay thế lực / sản nghiệp theo kết quả này.",
+   "bien": {
+    "id": "prize.text || prize.id"
+   }
+  },
+  {
+   "k": "u3544",
+   "vi": "Game chưa chấp nhận chiến lợi phẩm."
+  },
+  {
+   "k": "u3545",
+   "vi": "Chưa có thế lực lân cận hợp lệ để tuyên chiến."
+  },
+  {
+   "k": "u3548",
+   "vi": "Không xem được chiến dịch."
+  },
+  {
+   "k": "u3549",
+   "vi": "Thế lực này chưa thể tuyên chiến."
+  },
+  {
+   "k": "u3550",
+   "vi": "Không có cớ"
+  },
+  {
+   "k": "u3551",
+   "vi": " (không cớ sẽ bị phạt uy danh)"
+  },
+  {
+   "k": "u3552",
+   "vi": "Khởi chiến dịch thật?"
+  },
+  {
+   "k": "u3553",
+   "vi": "Tuyên chiến bị từ chối."
+  },
+  {
+   "k": "u3554",
+   "vi": "Mở quản lý {label} gốc",
+   "bien": {
+    "label": "label"
+   }
+  },
+  {
+   "k": "u3555",
+   "vi": "Mở chi nhánh tại thành đang đứng"
+  },
+  {
+   "k": "u3556",
+   "vi": "Mở chi nhánh gia tộc?"
+  },
+  {
+   "k": "u3558",
+   "vi": "Không thể mở chi nhánh."
+  },
+  {
+   "k": "u3559",
+   "vi": "Khai Tông · Lập Thành"
+  },
+  {
+   "k": "u3560",
+   "vi": "🏯 Mở quản lý Tông gốc"
+  },
+  {
+   "k": "u3561",
+   "vi": "🏘️ Mở quản lý Nhà gốc"
+  },
+  {
+   "k": "u3562",
+   "vi": "Thôn → Tiên thành {v1}",
+   "bien": {
+    "v1": "selected === 'village' ? '✓' : ''"
+   }
+  },
+  {
+   "k": "u3563",
+   "vi": "Tông → Thánh địa {v1}",
+   "bien": {
+    "v1": "selected === 'sect' ? '✓' : ''"
+   }
+  },
+  {
+   "k": "u3564",
+   "vi": "Lãnh địa của ta"
+  },
+  {
+   "k": "u3565",
+   "vi": "Đây là động phủ của bạn: có thể khai thôn hoặc lập tông từ đây. "
+  },
+  {
+   "k": "u3566",
+   "vi": "Chưa có lãnh địa. Hãy trở về động phủ của mình để khai lập. "
+  },
+  {
+   "k": "u3567",
+   "vi": "Mở bảng"
+  },
+  {
+   "k": "u3568",
+   "vi": "Cơ nghiệp ở nơi khác. "
+  },
+  {
+   "k": "u3569",
+   "vi": "Xem cơ nghiệp"
+  },
+  {
+   "k": "u3570",
+   "vi": "Tiện ích · Khai Tông"
+  },
+  {
+   "k": "u3571",
+   "vi": "Quản trị Kho, Nhân sự, Chính sách, Ngoại giao tại bảng game; tiện ích của mod nằm riêng."
+  },
+  {
+   "k": "u3572",
+   "vi": "Mở Tông game"
+  },
+  {
+   "k": "u3573",
+   "vi": "Mở Nhà game"
+  },
+  {
+   "k": "u3574",
+   "vi": "Tiện ích Khai Tông"
+  },
+  {
+   "k": "u3575",
+   "vi": "Chưa khai thôn"
+  }
+ ]
+}

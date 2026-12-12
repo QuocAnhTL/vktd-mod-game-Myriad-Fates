@@ -1,0 +1,1349 @@
+{
+ "lo": "ui_04",
+ "huong_dan": "Dịch từng \"vi\" sang ngôn ngữ đích. Trả về JSON phẳng {\"k\": \"bản dịch\"} đủ mọi k, giữ nguyên {bien}, thẻ <...>, \\n, các ký hiệu như · → ★ và khoảng trắng đầu/cuối. Xem HUONG_DAN_CHO_AI.md.",
+ "thuat_ngu": [
+  {
+   "vi": "Tiên Duyên",
+   "en": "Immortal Affinity",
+   "zh": "仙缘"
+  },
+  {
+   "vi": "Tiên Lộ",
+   "en": "Immortal Path",
+   "zh": "仙路"
+  },
+  {
+   "vi": "Đạo lữ",
+   "en": "Dao companion",
+   "zh": "道侣"
+  },
+  {
+   "vi": "Song tu",
+   "en": "Dual Cultivation",
+   "zh": "双修"
+  },
+  {
+   "vi": "Linh thú",
+   "en": "spirit beast",
+   "zh": "灵兽"
+  },
+  {
+   "vi": "Hóa Hình",
+   "en": "Transformation (beast takes human form)",
+   "zh": "化形"
+  },
+  {
+   "vi": "Ngự Linh",
+   "en": "Familiars",
+   "zh": "御灵"
+  },
+  {
+   "vi": "Ngự thú",
+   "en": "beast taming",
+   "zh": "御兽"
+  },
+  {
+   "vi": "Họa Quyển",
+   "en": "Painted Scroll",
+   "zh": "画卷"
+  },
+  {
+   "vi": "Hảo cảm",
+   "en": "Favor",
+   "zh": "好感"
+  },
+  {
+   "vi": "Tu vi",
+   "en": "cultivation",
+   "zh": "修为"
+  },
+  {
+   "vi": "Cảnh giới",
+   "en": "realm",
+   "zh": "境界"
+  },
+  {
+   "vi": "Tẩy Huyết Đan",
+   "en": "Blood Cleansing Pill",
+   "zh": "洗血丹"
+  },
+  {
+   "vi": "Đồng Sinh Đan",
+   "en": "Shared Life Pill",
+   "zh": "同生丹"
+  },
+  {
+   "vi": "kiếp (một lượt chơi/đời)",
+   "en": "life",
+   "zh": "世"
+  },
+  {
+   "vi": "NPC",
+   "en": "NPC",
+   "zh": "NPC"
+  },
+  {
+   "vi": "save",
+   "en": "save",
+   "zh": "存档"
+  },
+  {
+   "vi": "mod",
+   "en": "mod",
+   "zh": "模组"
+  },
+  {
+   "vi": "Chưa có",
+   "en": "None yet",
+   "zh": "尚无"
+  },
+  {
+   "vi": "Ly Long",
+   "en": "Chi Dragon",
+   "zh": "螭龙"
+  },
+  {
+   "vi": "Không có",
+   "en": "None",
+   "zh": "无"
+  },
+  {
+   "vi": "Nhật ký",
+   "en": "Journal",
+   "zh": "日志"
+  },
+  {
+   "vi": "Thế giới sống",
+   "en": "Living World",
+   "zh": "活世界"
+  },
+  {
+   "vi": "Kết giao",
+   "en": "Befriend",
+   "zh": "结交"
+  },
+  {
+   "vi": "Tỏ lòng",
+   "en": "Confess",
+   "zh": "表明心意"
+  },
+  {
+   "vi": "Xác nhận",
+   "en": "Confirm",
+   "zh": "确认"
+  },
+  {
+   "vi": "Tử Điện Hầu",
+   "en": "Purple Lightning Monkey",
+   "zh": "紫电猴"
+  },
+  {
+   "vi": "Nhật ký mod",
+   "en": "Mod log",
+   "zh": "模组日志"
+  },
+  {
+   "vi": "Thân thiết",
+   "en": "Closeness",
+   "zh": "亲密"
+  },
+  {
+   "vi": "Cẩm Lý",
+   "en": "Brocade Carp",
+   "zh": "锦鲤"
+  },
+  {
+   "vi": "Dữ liệu",
+   "en": "Data",
+   "zh": "数据"
+  },
+  {
+   "vi": "Bản game",
+   "en": "Game build",
+   "zh": "游戏版本"
+  },
+  {
+   "vi": "Khôi phục",
+   "en": "Restore",
+   "zh": "恢复"
+  },
+  {
+   "vi": "Tiếp tục",
+   "en": "Continue",
+   "zh": "继续"
+  },
+  {
+   "vi": "Tất cả",
+   "en": "All",
+   "zh": "全部"
+  },
+  {
+   "vi": "Ngỏ ý",
+   "en": "Propose",
+   "zh": "吐露心声"
+  },
+  {
+   "vi": "Chưa mở",
+   "en": "Unopened",
+   "zh": "未开"
+  },
+  {
+   "vi": "Nói chuyện",
+   "en": "Talk",
+   "zh": "交谈"
+  },
+  {
+   "vi": "Quan hệ",
+   "en": "Relation",
+   "zh": "关系"
+  },
+  {
+   "vi": "Tư chất",
+   "en": "Aptitude",
+   "zh": "资质"
+  },
+  {
+   "vi": "Tương tác",
+   "en": "Interact",
+   "zh": "互动"
+  },
+  {
+   "vi": "Quay lại",
+   "en": "Turn back",
+   "zh": "折返"
+  },
+  {
+   "vi": "Danh phận",
+   "en": "Bond",
+   "zh": "名分"
+  },
+  {
+   "vi": "Hai người cùng giới",
+   "en": "You are the same gender",
+   "zh": "二人同性"
+  },
+  {
+   "vi": "Không dùng",
+   "en": "Never",
+   "zh": "不用"
+  },
+  {
+   "vi": "Phiên bản",
+   "en": "Version",
+   "zh": "版本"
+  },
+  {
+   "vi": "Quen biết",
+   "en": "Acquaintance",
+   "zh": "相识"
+  },
+  {
+   "vi": "Không nhận",
+   "en": "Decline",
+   "zh": "不接"
+  },
+  {
+   "vi": "Tối đa",
+   "en": "Max",
+   "zh": "最多"
+  },
+  {
+   "vi": "Cảnh báo",
+   "en": "Warning",
+   "zh": "警示"
+  },
+  {
+   "vi": "Từ chối",
+   "en": "Refuse",
+   "zh": "拒绝"
+  },
+  {
+   "vi": "Tri kỷ",
+   "en": "Soulmate",
+   "zh": "知己"
+  }
+ ],
+ "muc": [
+  {
+   "k": "u0703",
+   "vi": "Dạo khu bị game từ chối; chưa ghi kỷ niệm."
+  },
+  {
+   "k": "u0704",
+   "vi": "Save/kiếp đã đổi; không xác nhận kết quả Dạo khu."
+  },
+  {
+   "k": "u0705",
+   "vi": "Đã gửi tác vụ Dạo khu. Kiểm tra Nhật ký khu để xác nhận."
+  },
+  {
+   "k": "u0706",
+   "vi": "Có thể bố trí Linh thú trong mục Linh Thú Cư ở Tiên Tài."
+  },
+  {
+   "k": "u0707",
+   "vi": "Nhật ký khu · {length} kỷ niệm",
+   "bien": {
+    "length": "history.length"
+   }
+  },
+  {
+   "k": "u0709",
+   "vi": "chàng"
+  },
+  {
+   "k": "u0710",
+   "vi": "Có {address} bên cạnh, lòng ta yên hơn nhiều.",
+   "bien": {
+    "address": "address"
+   }
+  },
+  {
+   "k": "u0711",
+   "vi": "Chúng ta ngồi lại một lát, kể nhau nghe chuyện hôm nay nhé."
+  },
+  {
+   "k": "u0712",
+   "vi": "Giữa chúng ta còn những điều chưa nói. Ta muốn nghe lòng ngươi."
+  },
+  {
+   "k": "u0713",
+   "vi": "Dẫu tiên lộ đổi thay, lời hẹn vẫn còn."
+  },
+  {
+   "k": "u0714",
+   "vi": "Đường tu lâu dài, chúng ta cùng tính chuyện ngày mai."
+  },
+  {
+   "k": "u0715",
+   "vi": "Với người ngoài ta còn dè chừng; bên ngươi ta muốn được thảnh thơi."
+  },
+  {
+   "k": "u0716",
+   "vi": "Đuôi hồ khẽ lay khi người ấy mỉm cười."
+  },
+  {
+   "k": "u0717",
+   "vi": "Người ấy kể một chuyện lạ từng nghe giữa núi sâu."
+  },
+  {
+   "k": "u0718",
+   "vi": "Ánh ngọc nơi vảy nhỏ dịu lại khi người ấy lắng nghe."
+  },
+  {
+   "k": "u0719",
+   "vi": "Người ấy nhắc đến tầng mây trắng ở quê xưa."
+  },
+  {
+   "k": "u0720",
+   "vi": "Đôi tai khẽ động, người ấy nghiêng đầu nghe ngươi kể."
+  },
+  {
+   "k": "u0721",
+   "vi": "Người ấy thong thả ngồi xuống, nụ cười hiền hòa."
+  },
+  {
+   "k": "u0722",
+   "vi": "Vầng sáng nơi sừng dịu lại trong khoảnh khắc bình yên."
+  },
+  {
+   "k": "u0723",
+   "vi": "Người ấy kể về một đêm trăng giữa rừng."
+  },
+  {
+   "k": "u0724",
+   "vi": "Người ấy ngước nhìn trời rồi quay lại tiếp lời."
+  },
+  {
+   "k": "u0725",
+   "vi": "Đôi mắt hổ phách ánh lên dưới trăng, đôi cánh lông vũ khẽ khép lại."
+  },
+  {
+   "k": "u0726",
+   "vi": "Đôi cánh màng tím khẽ khép, ánh trăng lướt qua những đường gân cánh mỏng."
+  },
+  {
+   "k": "u0727",
+   "vi": "Làn nước hồ sen gợn sóng, vảy Cẩm Lý ánh cam ngọc dưới ánh trăng."
+  },
+  {
+   "k": "u0728",
+   "vi": "Đạo Lữ"
+  },
+  {
+   "k": "u0729",
+   "vi": "Chỉ đọc. Không sửa liên kết, tạo NPC, chuyển ID Gia Phả hoặc phục hồi tự động."
+  },
+  {
+   "k": "u0730",
+   "vi": "Chẩn đoán NPC · chỉ đọc"
+  },
+  {
+   "k": "u0731",
+   "vi": "Đã ghi báo cáo chỉ đọc vào Nhật ký mod."
+  },
+  {
+   "k": "u0732",
+   "vi": "Chỉ hỗ trợ Linh thú Hóa Hình trong kiếp Thế giới sống."
+  },
+  {
+   "k": "u0733",
+   "vi": "Không có chứng cứ NPC cũ và hiện thân mới cùng Linh thú."
+  },
+  {
+   "k": "u0734",
+   "vi": "Liên kết NPC hiện tại không độc quyền hoặc không khớp lịch sử."
+  },
+  {
+   "k": "u0735",
+   "vi": "Hiện thân mới không phải NPC sống do Tiên Duyên tạo."
+  },
+  {
+   "k": "u0736",
+   "vi": "Không có bản sao hảo cảm cũ đã được chứng thực trong cùng kiếp."
+  },
+  {
+   "k": "u0737",
+   "vi": "Hảo cảm hiện tại đã bằng hoặc cao hơn bằng chứng cũ."
+  },
+  {
+   "k": "u0738",
+   "vi": "Đã phục hồi hảo cảm một lần cho hiện thân này."
+  },
+  {
+   "k": "u0739",
+   "vi": "Không có save hoặc ID linh thú."
+  },
+  {
+   "k": "u0740",
+   "vi": "Có nhiều mod liên kết NPC khác nhau; cần xử lý xung đột trước."
+  },
+  {
+   "k": "u0741",
+   "vi": "Một NPC ID đang được nhiều Linh thú liên kết; đã dừng trước khi ghi save."
+  },
+  {
+   "k": "u0742",
+   "vi": "NPC liên kết đã qua đời; không tự hồi sinh hoặc sửa danh phận."
+  },
+  {
+   "k": "u0743",
+   "vi": "Có nhiều NPC cùng dấu liên kết. Không tự đoán để tránh ghép nhầm."
+  },
+  {
+   "k": "u0744",
+   "vi": "Hãy chọn Linh thú đang sở hữu."
+  },
+  {
+   "k": "u0745",
+   "vi": "Linh thú cần Hóa Hình trước khi kết Đạo Lữ."
+  },
+  {
+   "k": "u0746",
+   "vi": "Cần xác minh người chơi từ 18 tuổi để tạo quan hệ trong Nhân Mạch."
+  },
+  {
+   "k": "u0747",
+   "vi": "Liên kết NPC xung đột giữa các mod; chưa thể mở kết duyên."
+  },
+  {
+   "k": "u0748",
+   "vi": "Chưa liên kết NPC. Hãy dùng Đưa vào Nhân Mạch trước."
+  },
+  {
+   "k": "u0749",
+   "vi": "NPC đã mất khỏi Nhân Mạch. Hãy dùng Sửa Nhân Mạch trước."
+  },
+  {
+   "k": "u0750",
+   "vi": "NPC đã qua đời; không tự hồi sinh."
+  },
+  {
+   "k": "u0751",
+   "vi": "NPC đang bị hai Linh thú liên kết; không sửa danh phận."
+  },
+  {
+   "k": "u0752",
+   "vi": "NPC do mod khác quản lý; không dùng đường kết duyên Linh thú."
+  },
+  {
+   "k": "u0753",
+   "vi": "Không chứng minh được NPC thuộc Tiên Duyên; chưa mở kết duyên."
+  },
+  {
+   "k": "u0754",
+   "vi": "NPC đã là Đạo Lữ chính thức."
+  },
+  {
+   "k": "u0755",
+   "vi": "Tỏ lòng · Đạo Lữ"
+  },
+  {
+   "k": "u0756",
+   "vi": "Ngỏ ý · Kết Đạo Lữ"
+  },
+  {
+   "k": "u0757",
+   "vi": "Đã là Đạo Lữ"
+  },
+  {
+   "k": "u0758",
+   "vi": "Kết giao · Đạo Lữ"
+  },
+  {
+   "k": "u0759",
+   "vi": "Cảnh giới đôi bên chưa phù hợp"
+  },
+  {
+   "k": "u0760",
+   "vi": "Đối phương chưa muốn kết giao"
+  },
+  {
+   "k": "u0761",
+   "vi": "Chưa quen biết đủ lâu"
+  },
+  {
+   "k": "u0762",
+   "vi": "Hảo cảm NPC chưa đủ"
+  },
+  {
+   "k": "u0763",
+   "vi": "Đã đạt giới hạn quan hệ"
+  },
+  {
+   "k": "u0764",
+   "vi": "Chưa hết thời gian chờ sau lần tỏ lòng"
+  },
+  {
+   "k": "u0765",
+   "vi": "Chưa có tình ý"
+  },
+  {
+   "k": "u0766",
+   "vi": "Không đủ điều kiện Đạo Lữ"
+  },
+  {
+   "k": "u0767",
+   "vi": "Môn quy hoặc giới luật không cho phép"
+  },
+  {
+   "k": "u0768",
+   "vi": "Hai người chưa gặp nhau tại cùng một nơi"
+  },
+  {
+   "k": "u0769",
+   "vi": "NPC đang bận"
+  },
+  {
+   "k": "u0770",
+   "vi": "NPC đang bị thương"
+  },
+  {
+   "k": "u0771",
+   "vi": "Game chưa cho phép thao tác"
+  },
+  {
+   "k": "u0772",
+   "vi": " · còn {years} năm",
+   "bien": {
+    "years": "block.years"
+   }
+  },
+  {
+   "k": "u0773",
+   "vi": "không nhận được phản hồi xác nhận từ game"
+  },
+  {
+   "k": "u0774",
+   "vi": "Chưa mở được sự kiện kết duyên ({v1}).",
+   "bien": {
+    "v1": "String(result?.reason||'không nhận được phản hồi xác nhận từ game')"
+   }
+  },
+  {
+   "k": "u0775",
+   "vi": "Hãy chọn đúng linh thú đang sở hữu."
+  },
+  {
+   "k": "u0776",
+   "vi": "Không mở được sự kiện kết duyên: "
+  },
+  {
+   "k": "u0777",
+   "vi": "Không có hộp xác nhận. Chưa can thiệp save."
+  },
+  {
+   "k": "u0778",
+   "vi": "CẢNH BÁO · Hồ sơ NPC gốc đã mất"
+  },
+  {
+   "k": "u0779",
+   "vi": "NPC {npcId} không có trong save hiện tại và chưa có bản sao đầy đủ. ",
+   "bien": {
+    "npcId": "status.npcId"
+   }
+  },
+  {
+   "k": "u0780",
+   "vi": "Ưu tiên khôi phục save trước cập nhật nếu còn. Nếu tiếp tục, mod chỉ phục dựng "
+  },
+  {
+   "k": "u0781",
+   "vi": "hồ sơ TỐI THIỂU theo ĐÚNG ID cũ; tên, tuổi, ký ức có thể không còn chính xác. "
+  },
+  {
+   "k": "u0782",
+   "vi": "HÃY XUẤT SAVE DỰ PHÒNG TRƯỚC KHI BẤM TIẾP TỤC."
+  },
+  {
+   "k": "u0783",
+   "vi": "Đã sao lưu · Tiếp tục"
+  },
+  {
+   "k": "u0784",
+   "vi": "Các mod đang liên kết NPC khác ID; chưa sửa để tránh mất Gia Phả."
+  },
+  {
+   "k": "u0785",
+   "vi": "NPC được ghi nhận đã qua đời; không tự hồi sinh."
+  },
+  {
+   "k": "u0786",
+   "vi": "Hai Linh thú đang dùng cùng NPC ID. Xem Kiểm tra ổn định; chưa sửa Nhân Mạch."
+  },
+  {
+   "k": "u0787",
+   "vi": "Chưa xác minh NPC thuộc Tiên Duyên; không tạo bản thay thế để tránh chiếm hồ sơ mod khác."
+  },
+  {
+   "k": "u0788",
+   "vi": "Chưa có save đang chơi."
+  },
+  {
+   "k": "u0789",
+   "vi": "Không thể xác minh hồ sơ NPC an toàn."
+  },
+  {
+   "k": "u0790",
+   "vi": "Thiếu hộp xác nhận; không tạo NPC."
+  },
+  {
+   "k": "u0791",
+   "vi": "Không đủ điều kiện tạo hiện thân mới ("
+  },
+  {
+   "k": "u0792",
+   "vi": "); không sửa save."
+  },
+  {
+   "k": "u0793",
+   "vi": "Hồ sơ hiện thân NPC mới"
+  },
+  {
+   "k": "u0794",
+   "vi": "Xác nhận lần cuối · ID mới"
+  },
+  {
+   "k": "u0795",
+   "vi": "Tạo hiện thân mới"
+  },
+  {
+   "k": "u0796",
+   "vi": "Save hoặc hồ sơ linh thú đã thay đổi trong lúc xác nhận; chưa tạo NPC."
+  },
+  {
+   "k": "u0797",
+   "vi": "Game từ chối tạo hiện thân NPC mới; không thay đổi liên kết."
+  },
+  {
+   "k": "u0798",
+   "vi": "Hai người cùng giới; xác nhận riêng quan hệ cùng giới, không có thai cùng nhau."
+  },
+  {
+   "k": "u0799",
+   "vi": "Kết Đạo Lữ với {name}? {v1} Giữ các quan hệ cũ theo khả năng game.",
+   "bien": {
+    "name": "name",
+    "v1": "sameSex?'Hai người cùng giới; xác nhận riêng quan hệ cùng giới, không có thai cùng nhau.':''"
+   }
+  },
+  {
+   "k": "u0800",
+   "vi": "Hạ danh phận Đạo Lữ của {name}? Giữ hồ sơ NPC và Gia Phả.",
+   "bien": {
+    "name": "name"
+   }
+  },
+  {
+   "k": "u0801",
+   "vi": "Nam → Nữ"
+  },
+  {
+   "k": "u0802",
+   "vi": "Nữ → Nam"
+  },
+  {
+   "k": "u0803",
+   "vi": "Cho {name} dùng 1 Chuyển Linh Đan để đổi {v1}? Giữ ID, Đạo Lữ và Gia Phả.",
+   "bien": {
+    "name": "name",
+    "v1": "gender==='nam'?'Nam → Nữ':'Nữ → Nam'"
+   }
+  },
+  {
+   "k": "u0804",
+   "vi": "Thao tác này cũng xác nhận kết lại Đạo Lữ cùng giới."
+  },
+  {
+   "k": "u0805",
+   "vi": "Save hoặc linh thú đã thay đổi. Hãy chọn lại trước khi thao tác."
+  },
+  {
+   "k": "u0806",
+   "vi": "Bản lưu hảo cảm không hợp lệ."
+  },
+  {
+   "k": "u0807",
+   "vi": "Game từ chối thao tác; chưa xác nhận thành công."
+  },
+  {
+   "k": "u0808",
+   "vi": "Thiếu hộp xác nhận; chưa thay đổi dữ liệu."
+  },
+  {
+   "k": "u0809",
+   "vi": "Xác nhận · "
+  },
+  {
+   "k": "u0811",
+   "vi": "Không thể xác nhận ảnh trên trình duyệt."
+  },
+  {
+   "k": "u0812",
+   "vi": "Không tải được ảnh "
+  },
+  {
+   "k": "u0813",
+   "vi": "; chưa tiêu lượt Tri Giác."
+  },
+  {
+   "k": "u0814",
+   "vi": "🐾 Tiên Tài"
+  },
+  {
+   "k": "u0815",
+   "vi": "Dưỡng linh thú, xem ảnh Hóa Hình và Biến hóa ngoại hình"
+  },
+  {
+   "k": "u0816",
+   "vi": "Ngự Linh · Tiên Duyên"
+  },
+  {
+   "k": "u0817",
+   "vi": "Linh thú áp dụng"
+  },
+  {
+   "k": "u0818",
+   "vi": "Ảnh đại diện linh thú theo hình dạng hiện tại"
+  },
+  {
+   "k": "u0819",
+   "vi": "Dưỡng · Tâm Giao Đan (+20)"
+  },
+  {
+   "k": "u0820",
+   "vi": "Dưỡng · Hóa Hình Đan"
+  },
+  {
+   "k": "u0821",
+   "vi": "Dưỡng · Chuyển Linh Đan"
+  },
+  {
+   "k": "u0822",
+   "vi": "Thú ↔ Người"
+  },
+  {
+   "k": "u0823",
+   "vi": "Dưỡng · Đồng Sinh Đan"
+  },
+  {
+   "k": "u0824",
+   "vi": "🛟 Kiểm tra / Sửa Nhân Mạch"
+  },
+  {
+   "k": "u0825",
+   "vi": "Khôi phục Nhân Mạch"
+  },
+  {
+   "k": "u0826",
+   "vi": "Phục hồi bản sao NPC"
+  },
+  {
+   "k": "u0827",
+   "vi": "Cấp cứu NPC cũ (dự phòng)"
+  },
+  {
+   "k": "u0828",
+   "vi": "Tái lập cùng ID (cần sao lưu)"
+  },
+  {
+   "k": "u0829",
+   "vi": "Ôm / Gối đùi · Không cần Đạo Lữ"
+  },
+  {
+   "k": "u0830",
+   "vi": "Ôm · Tri Giác"
+  },
+  {
+   "k": "u0831",
+   "vi": "Gối đùi · Tri Giác"
+  },
+  {
+   "k": "u0832",
+   "vi": "Xem thử ảnh Ôm (0 lượt)"
+  },
+  {
+   "k": "u0833",
+   "vi": "Xem thử ảnh Gối đùi (0 lượt)"
+  },
+  {
+   "k": "u0834",
+   "vi": "Quan hệ · Nhân Mạch & Đạo Lữ"
+  },
+  {
+   "k": "u0835",
+   "vi": "Đưa vào Nhân Mạch"
+  },
+  {
+   "k": "u0836",
+   "vi": "Đồng bộ tu vi NPC"
+  },
+  {
+   "k": "u0837",
+   "vi": "Kết Đạo Lữ"
+  },
+  {
+   "k": "u0838",
+   "vi": "Song tu linh thú"
+  },
+  {
+   "k": "u0840",
+   "vi": "Gặp mặt NPC"
+  },
+  {
+   "k": "u0842",
+   "vi": "Hạ danh phận"
+  },
+  {
+   "k": "u0844",
+   "vi": "Nâng cao / Cứu hộ NPC"
+  },
+  {
+   "k": "u0845",
+   "vi": "Chẩn đoán NPC (chỉ đọc)"
+  },
+  {
+   "k": "u0846",
+   "vi": "Các nút chỉ tác động đến linh thú đang chọn. Đổi hình không thay tu vi hay danh phận."
+  },
+  {
+   "k": "u0847",
+   "vi": "🐉 Ngự thú"
+  },
+  {
+   "k": "u0848",
+   "vi": "Mở bảng Ngự thú Tiên Duyên · hiện có Ly Long, sẽ mở rộng thêm loài"
+  },
+  {
+   "k": "u0849",
+   "vi": "🐾 Tương tác Ngự thú"
+  },
+  {
+   "k": "u0850",
+   "vi": "Các nút trực tiếp trong Ngự Linh: vuốt ve, dạo chơi, tĩnh tọa"
+  },
+  {
+   "k": "u0851",
+   "vi": "Ngự thú · Tương tác nhanh"
+  },
+  {
+   "k": "u0852",
+   "vi": "Ngự thú đang sở hữu"
+  },
+  {
+   "k": "u0853",
+   "vi": "Vuốt ve"
+  },
+  {
+   "k": "u0854",
+   "vi": "Dạo chơi"
+  },
+  {
+   "k": "u0855",
+   "vi": "Tĩnh tọa"
+  },
+  {
+   "k": "u0856",
+   "vi": "Chưa có Ngự thú được game xác nhận."
+  },
+  {
+   "k": "u0857",
+   "vi": "{template} · Tín Nhiệm {v1}/100",
+   "bien": {
+    "template": "pet.name||pet.template",
+    "v1": "Math.max(0,Math.min(100,Number(valid?.trust)||0))"
+   }
+  },
+  {
+   "k": "u0858",
+   "vi": " · Đã tương tác trong tháng"
+  },
+  {
+   "k": "u0859",
+   "vi": " · Còn lượt tương tác"
+  },
+  {
+   "k": "u0860",
+   "vi": "Game từ chối tương tác Ngự thú."
+  },
+  {
+   "k": "u0861",
+   "vi": "Đã ghi tương tác Ngự thú vào Tín Nhiệm."
+  },
+  {
+   "k": "u0862",
+   "vi": "Chưa tương tác được: "
+  },
+  {
+   "k": "u0863",
+   "vi": "🩸 Tẩy Huyết"
+  },
+  {
+   "k": "u0864",
+   "vi": "Dưỡng · Tẩy Huyết Đan cho Cổ/Trùng, Ngự thú, Linh thú"
+  },
+  {
+   "k": "u0865",
+   "vi": "Tẩy Huyết · Dưỡng"
+  },
+  {
+   "k": "u0866",
+   "vi": "Dùng 1 Tẩy Huyết Đan"
+  },
+  {
+   "k": "u0867",
+   "vi": "Chưa có ngự linh để Tẩy Huyết."
+  },
+  {
+   "k": "u0868",
+   "vi": "Hết đan"
+  },
+  {
+   "k": "u0869",
+   "vi": "Tư chất tối đa"
+  },
+  {
+   "k": "u0870",
+   "vi": "Đã đủ 2 lần"
+  },
+  {
+   "k": "u0871",
+   "vi": "Đã dùng ở đại cảnh giới này"
+  },
+  {
+   "k": "u0872",
+   "vi": "Đủ điều kiện"
+  },
+  {
+   "k": "u0873",
+   "vi": "{template} · Tư chất {aptitude}/5 · Đã tẩy {used}/2 · Đan {qty} viên\n{reason}",
+   "bien": {
+    "template": "pet.name||pet.template",
+    "aptitude": "pet.aptitude",
+    "used": "used",
+    "qty": "qty",
+    "reason": "reason"
+   }
+  },
+  {
+   "k": "u0874",
+   "vi": "Game chưa hỗ trợ xác nhận, chưa tiêu đan."
+  },
+  {
+   "k": "u0875",
+   "vi": "Tẩy Huyết Đan"
+  },
+  {
+   "k": "u0876",
+   "vi": "Dùng một viên cho {template}, nâng tư chất {aptitude} → {v1}/5?",
+   "bien": {
+    "template": "pet.name||pet.template",
+    "aptitude": "pet.aptitude",
+    "v1": "Number(pet.aptitude)+1"
+   }
+  },
+  {
+   "k": "u0877",
+   "vi": "Tẩy Huyết"
+  },
+  {
+   "k": "u0878",
+   "vi": "Save hoặc ngự linh đã đổi khi xác nhận; chưa sử dụng đan."
+  },
+  {
+   "k": "u0879",
+   "vi": "Đã gửi thao tác Tẩy Huyết tới game."
+  },
+  {
+   "k": "u0880",
+   "vi": "Game từ chối Tẩy Huyết; chưa xác nhận thành công."
+  },
+  {
+   "k": "u0882",
+   "vi": "— Chọn linh thú —"
+  },
+  {
+   "k": "u0883",
+   "vi": "Hãy chọn Linh thú trước."
+  },
+  {
+   "k": "u0884",
+   "vi": "Kết Đạo Lữ · NPC"
+  },
+  {
+   "k": "u0885",
+   "vi": "Kết Đạo Lữ theo luật kiếp cũ"
+  },
+  {
+   "k": "u0886",
+   "vi": "Kiếp Thế giới sống: đổi danh phận tại thẻ NPC gốc."
+  },
+  {
+   "k": "u0887",
+   "vi": "Quản lý danh phận kiếp cũ"
+  },
+  {
+   "k": "u0888",
+   "vi": "Hãy chọn linh thú."
+  },
+  {
+   "k": "u0889",
+   "vi": "Không dùng lượt và không sửa save."
+  },
+  {
+   "k": "u0890",
+   "vi": "Dùng chung hạn mức Tri Giác 2 lượt/tháng."
+  },
+  {
+   "k": "u0891",
+   "vi": "Chọn linh thú trong danh sách phía trên."
+  },
+  {
+   "k": "u0892",
+   "vi": "Nói chuyện và chọn tương tác với Đạo Lữ"
+  },
+  {
+   "k": "u0893",
+   "vi": "Nói chuyện · "
+  },
+  {
+   "k": "u0894",
+   "vi": "🛟 Phục hồi NPC từ bản sao"
+  },
+  {
+   "k": "u0895",
+   "vi": "🛟 Tạo hiện thân NPC mới (ID mới)"
+  },
+  {
+   "k": "u0896",
+   "vi": "🛟 Cấp cứu NPC cũ (ID cũ)"
+  },
+  {
+   "k": "u0897",
+   "vi": "Có bản sao hợp lệ; xác nhận thủ công để khôi phục cùng ID."
+  },
+  {
+   "k": "u0898",
+   "vi": "Kiếp cũ: cấp cứu hồ sơ cùng ID (cần sao lưu)."
+  },
+  {
+   "k": "u0899",
+   "vi": "NPC xung đột giữa các mod"
+  },
+  {
+   "k": "u0900",
+   "vi": "NPC liên kết trùng với Linh thú khác"
+  },
+  {
+   "k": "u0901",
+   "vi": "Chưa có NPC"
+  },
+  {
+   "k": "u0902",
+   "vi": "NPC còn trong Nhân Mạch"
+  },
+  {
+   "k": "u0903",
+   "vi": "NPC đã mất · có bản lưu để đối chiếu (không hồi sinh ở Thế giới sống)"
+  },
+  {
+   "k": "u0904",
+   "vi": "NPC đã mất · Chưa có bản sao"
+  },
+  {
+   "k": "u0905",
+   "vi": "Dạng Hóa Hình"
+  },
+  {
+   "k": "u0906",
+   "vi": "{v1} · {v2} · {v3} giai · Thân thiết {v4}/100 · {npcState}",
+   "bien": {
+    "v1": "readableName(pet)",
+    "v2": "human?'Dạng Hóa Hình':'Dạng thú'",
+    "v3": "pet.realm||0",
+    "v4": "Math.floor(Number(pet.bond)||0)",
+    "npcState": "npcState"
+   }
+  },
+  {
+   "k": "u0907",
+   "vi": "Chỉ đổi hình dạng hiển thị; không mất Hóa Hình"
+  },
+  {
+   "k": "u0908",
+   "vi": "Cần Ngũ giai và thân thiết 85/100"
+  },
+  {
+   "k": "u0909",
+   "vi": "Biến về dạng thú"
+  },
+  {
+   "k": "u0910",
+   "vi": "Biến thành người"
+  },
+  {
+   "k": "u0911",
+   "vi": "Linh thú đã đạt 100 thân thiết"
+  },
+  {
+   "k": "u0912",
+   "vi": "Còn {bondPills} Tâm Giao Đan; mỗi viên +{BOND_PILL_GAIN} thân thiết",
+   "bien": {
+    "bondPills": "bondPills==null?'?':bondPills",
+    "BOND_PILL_GAIN": "BOND_PILL_GAIN"
+   }
+  },
+  {
+   "k": "u0913",
+   "vi": "Thế giới sống: bản sao chỉ để tra cứu, không ghi lại NPC. Dùng Chẩn đoán NPC."
+  },
+  {
+   "k": "u0914",
+   "vi": "Kiếp cũ: phục hồi đúng ID từ bản sao sau khi sao lưu."
+  },
+  {
+   "k": "u0915",
+   "vi": "Hãy chọn linh thú cần thao tác."
+  },
+  {
+   "k": "u0923",
+   "vi": "Thiên Hồ"
+  },
+  {
+   "k": "u0926",
+   "vi": "Bạch Hạc"
+  },
+  {
+   "k": "u0933",
+   "vi": "Chân dung"
+  },
+  {
+   "k": "u0936",
+   "vi": "Giao diện Họa Quyển chưa khả dụng trong phiên bản game này."
+  },
+  {
+   "k": "u0937",
+   "vi": "Họa Quyển Tiên Duyên · {length} tranh",
+   "bien": {
+    "length": "art.length"
+   }
+  },
+  {
+   "k": "u0938",
+   "vi": "Tất cả linh thú"
+  },
+  {
+   "k": "u0939",
+   "vi": "Loài"
+  },
+  {
+   "k": "u0940",
+   "vi": "Hình thái"
+  },
+  {
+   "k": "u0941",
+   "vi": "Tất cả hình thái"
+  },
+  {
+   "k": "u0942",
+   "vi": "Hóa hình nam"
+  },
+  {
+   "k": "u0943",
+   "vi": "Hóa hình nữ"
+  },
+  {
+   "k": "u0944",
+   "vi": "Tất cả động tác"
+  },
+  {
+   "k": "u0945",
+   "vi": "Động tác"
+  },
+  {
+   "k": "u0946",
+   "vi": "Tìm tên ảnh"
+  },
+  {
+   "k": "u0947",
+   "vi": "Ví dụ: Tử Điện Hầu, gối đùi…"
+  },
+  {
+   "k": "u0948",
+   "vi": "Kiểm tra ảnh đang lọc"
+  },
+  {
+   "k": "u0949",
+   "vi": "‹ Trước"
+  },
+  {
+   "k": "u0950",
+   "vi": "✓ Tải được"
+  },
+  {
+   "k": "u0951",
+   "vi": "✕ Không tải được"
+  },
+  {
+   "k": "u0952",
+   "vi": "! Quá thời gian"
+  },
+  {
+   "k": "u0953",
+   "vi": "Chưa kiểm tra"
+  },
+  {
+   "k": "u0954",
+   "vi": " · Đang kiểm tra {auditDone}/{auditTotal}",
+   "bien": {
+    "auditDone": "auditDone",
+    "auditTotal": "auditTotal"
+   }
+  },
+  {
+   "k": "u0955",
+   "vi": "{length} tranh · {ok} tải được · {failed} lỗi · {failed_1} chưa kiểm tra{status}",
+   "bien": {
+    "length": "rows.length",
+    "ok": "ok",
+    "failed": "failed",
+    "failed_1": "rows.length-ok-failed",
+    "status": "status"
+   }
+  },
+  {
+   "k": "u0956",
+   "vi": "Đóng ảnh ✕"
+  },
+  {
+   "k": "u0957",
+   "vi": "Ảnh không tải được; kiểm tra Secure URL."
+  },
+  {
+   "k": "u0958",
+   "vi": "Không có tranh phù hợp bộ lọc."
+  },
+  {
+   "k": "u0959",
+   "vi": "Xem ảnh lớn"
+  },
+  {
+   "k": "u0960",
+   "vi": "Sao chép URL"
+  },
+  {
+   "k": "u0961",
+   "vi": "Đã sao chép Secure URL."
+  },
+  {
+   "k": "u0962",
+   "vi": "Sao chép URL Cloudinary:"
+  },
+  {
+   "k": "u0963",
+   "vi": "Họa Quyển: đã kiểm tra {auditDone} ảnh theo bộ lọc. Xem các ô có dấu ✕ hoặc !.",
+   "bien": {
+    "auditDone": "auditDone"
+   }
+  },
+  {
+   "k": "u0964",
+   "vi": "Không thể mở Họa Quyển; xem Nhật ký mod."
+  },
+  {
+   "k": "u0965",
+   "vi": "{v1} linh thú {name} hóa hình",
+   "bien": {
+    "v1": "female ? 'nữ' : 'nam'",
+    "name": "name"
+   }
+  },
+  {
+   "k": "u0966",
+   "vi": "Nàng"
+  },
+  {
+   "k": "u0967",
+   "vi": "Chàng"
+  },
+  {
+   "k": "u0968",
+   "vi": "{v1} mong được đồng hành và tu luyện cùng người đã kết linh khế.",
+   "bien": {
+    "v1": "who === 'nàng' ? 'Nàng' : 'Chàng'"
+   }
+  },
+  {
+   "k": "u0969",
+   "vi": "{v1} khẽ hành lễ, hơi thở còn mang khí tức của {name}.",
+   "bien": {
+    "v1": "who === 'nàng' ? 'Nàng' : 'Chàng'",
+    "name": "name"
+   }
+  },
+  {
+   "k": "u0970",
+   "vi": "Đồng Tâm"
+  },
+  {
+   "k": "u0971",
+   "vi": "Tâm Hữu"
+  },
+  {
+   "k": "u0972",
+   "vi": "Tri Kỷ"
+  },
+  {
+   "k": "u0973",
+   "vi": "Thân Quen"
+  },
+  {
+   "k": "u0974",
+   "vi": "Sơ Giao"
+  },
+  {
+   "k": "u0975",
+   "vi": "Trình duyệt không có IndexedDB."
+  }
+ ]
+}

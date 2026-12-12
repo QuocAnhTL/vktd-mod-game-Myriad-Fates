@@ -1,0 +1,1353 @@
+{
+ "lo": "ui_11",
+ "huong_dan": "Dịch từng \"vi\" sang ngôn ngữ đích. Trả về JSON phẳng {\"k\": \"bản dịch\"} đủ mọi k, giữ nguyên {bien}, thẻ <...>, \\n, các ký hiệu như · → ★ và khoảng trắng đầu/cuối. Xem HUONG_DAN_CHO_AI.md.",
+ "thuat_ngu": [
+  {
+   "vi": "Tiên Duyên",
+   "en": "Immortal Affinity",
+   "zh": "仙缘"
+  },
+  {
+   "vi": "Tà Mạch",
+   "en": "Heterodox Lineage",
+   "zh": "邪脉"
+  },
+  {
+   "vi": "Dịch Ước",
+   "en": "Servitude Pact",
+   "zh": "役约"
+  },
+  {
+   "vi": "phục dịch",
+   "en": "enslave / bind into servitude",
+   "zh": "役使"
+  },
+  {
+   "vi": "Đạo lữ",
+   "en": "Dao companion",
+   "zh": "道侣"
+  },
+  {
+   "vi": "Song tu",
+   "en": "Dual Cultivation",
+   "zh": "双修"
+  },
+  {
+   "vi": "Linh thú",
+   "en": "spirit beast",
+   "zh": "灵兽"
+  },
+  {
+   "vi": "Hóa Hình",
+   "en": "Transformation (beast takes human form)",
+   "zh": "化形"
+  },
+  {
+   "vi": "Gia thất",
+   "en": "Household",
+   "zh": "家室"
+  },
+  {
+   "vi": "Hảo cảm",
+   "en": "Favor",
+   "zh": "好感"
+  },
+  {
+   "vi": "Cảnh giới",
+   "en": "realm",
+   "zh": "境界"
+  },
+  {
+   "vi": "Tâm ma",
+   "en": "heart demon",
+   "zh": "心魔"
+  },
+  {
+   "vi": "Đồng Sinh Đan",
+   "en": "Shared Life Pill",
+   "zh": "同生丹"
+  },
+  {
+   "vi": "kiếp (một lượt chơi/đời)",
+   "en": "life",
+   "zh": "世"
+  },
+  {
+   "vi": "NPC",
+   "en": "NPC",
+   "zh": "NPC"
+  },
+  {
+   "vi": "save",
+   "en": "save",
+   "zh": "存档"
+  },
+  {
+   "vi": "mod",
+   "en": "mod",
+   "zh": "模组"
+  },
+  {
+   "vi": "Chưa có",
+   "en": "None yet",
+   "zh": "尚无"
+  },
+  {
+   "vi": "Không có",
+   "en": "None",
+   "zh": "无"
+  },
+  {
+   "vi": "Nhật ký",
+   "en": "Journal",
+   "zh": "日志"
+  },
+  {
+   "vi": "Thế giới sống",
+   "en": "Living World",
+   "zh": "活世界"
+  },
+  {
+   "vi": "Gia đình",
+   "en": "Family",
+   "zh": "家人"
+  },
+  {
+   "vi": "Kết giao",
+   "en": "Befriend",
+   "zh": "结交"
+  },
+  {
+   "vi": "Xác nhận",
+   "en": "Confirm",
+   "zh": "确认"
+  },
+  {
+   "vi": "Nhật ký mod",
+   "en": "Mod log",
+   "zh": "模组日志"
+  },
+  {
+   "vi": "Thể chất",
+   "en": "Physique",
+   "zh": "体质"
+  },
+  {
+   "vi": "Thanh Tâm Thảo",
+   "en": "Clear Heart Grass",
+   "zh": "清心草"
+  },
+  {
+   "vi": "Trạng thái",
+   "en": "State",
+   "zh": "状态"
+  },
+  {
+   "vi": "Giới tính",
+   "en": "Gender",
+   "zh": "性别"
+  },
+  {
+   "vi": "Vong Xuyên",
+   "en": "Wangchuan",
+   "zh": "忘川"
+  },
+  {
+   "vi": "Bến Vong Xuyên",
+   "en": "Wangchuan Ferry",
+   "zh": "忘川渡口"
+  },
+  {
+   "vi": "Chưa mở",
+   "en": "Unopened",
+   "zh": "未开"
+  },
+  {
+   "vi": "Nguyên liệu",
+   "en": "Material",
+   "zh": "材料"
+  },
+  {
+   "vi": "Quan hệ",
+   "en": "Relation",
+   "zh": "关系"
+  },
+  {
+   "vi": "Tương tác",
+   "en": "Interact",
+   "zh": "互动"
+  },
+  {
+   "vi": "Đã chọn",
+   "en": "Selected",
+   "zh": "已选"
+  },
+  {
+   "vi": "Quay lại",
+   "en": "Turn back",
+   "zh": "折返"
+  },
+  {
+   "vi": "Chưa rõ",
+   "en": "Unknown",
+   "zh": "未明"
+  },
+  {
+   "vi": "Danh phận",
+   "en": "Bond",
+   "zh": "名分"
+  },
+  {
+   "vi": "Giao dịch",
+   "en": "Trade",
+   "zh": "交易"
+  },
+  {
+   "vi": "Hai người cùng giới",
+   "en": "You are the same gender",
+   "zh": "二人同性"
+  },
+  {
+   "vi": "Tài nguyên",
+   "en": "Resources",
+   "zh": "资源"
+  },
+  {
+   "vi": "Nhân vật",
+   "en": "Character",
+   "zh": "人物"
+  },
+  {
+   "vi": "Gia tộc",
+   "en": "Family",
+   "zh": "家族"
+  },
+  {
+   "vi": "Bắt đầu",
+   "en": "Start",
+   "zh": "开始"
+  },
+  {
+   "vi": "Có người",
+   "en": "Someone",
+   "zh": "有人"
+  },
+  {
+   "vi": "Dấu vết",
+   "en": "Traces",
+   "zh": "踪迹"
+  },
+  {
+   "vi": "Hoạt động",
+   "en": "Active",
+   "zh": "生效"
+  },
+  {
+   "vi": "Huyết mạch",
+   "en": "Bloodline",
+   "zh": "血脉"
+  },
+  {
+   "vi": "Thông tin",
+   "en": "Info",
+   "zh": "信息"
+  },
+  {
+   "vi": "Đạo lộ",
+   "en": "Path",
+   "zh": "道路"
+  },
+  {
+   "vi": "Từ chối",
+   "en": "Refuse",
+   "zh": "拒绝"
+  },
+  {
+   "vi": "Đạo tâm",
+   "en": "Dao Heart",
+   "zh": "道心"
+  },
+  {
+   "vi": "Nhận lời",
+   "en": "Accept",
+   "zh": "应战"
+  },
+  {
+   "vi": "Đóng cửa",
+   "en": "Close the door",
+   "zh": "关门"
+  },
+  {
+   "vi": "Bậc đá",
+   "en": "Stone Steps",
+   "zh": "石阶"
+  },
+  {
+   "vi": "Đi vòng",
+   "en": "Go around",
+   "zh": "绕路"
+  },
+  {
+   "vi": "Đi theo",
+   "en": "Follow",
+   "zh": "跟着去"
+  },
+  {
+   "vi": "Tin đồn",
+   "en": "Rumors",
+   "zh": "传闻"
+  },
+  {
+   "vi": "Huyết Ảnh",
+   "en": "Blood Shadow",
+   "zh": "血影"
+  },
+  {
+   "vi": "Vô danh",
+   "en": "Nameless",
+   "zh": "无名"
+  }
+ ],
+ "muc": [
+  {
+   "k": "u2315",
+   "vi": "Hãy chọn Đạo Lữ hợp lệ, không phải Chính Thất."
+  },
+  {
+   "k": "u2316",
+   "vi": "Cần gia tộc người chơi được game xác nhận trước."
+  },
+  {
+   "k": "u2317",
+   "vi": "Ghi danh xưng Thiếp Thất?"
+  },
+  {
+   "k": "u2318",
+   "vi": "Bỏ danh xưng Thiếp Thất?"
+  },
+  {
+   "k": "u2319",
+   "vi": "NPC hoặc save đã thay đổi; hãy mở lại Gia thất."
+  },
+  {
+   "k": "u2320",
+   "vi": "Thao tác bị từ chối."
+  },
+  {
+   "k": "u2321",
+   "vi": "Đã cập nhật sổ danh xưng. Quan hệ và hảo cảm game không đổi."
+  },
+  {
+   "k": "u2322",
+   "vi": "Hãy mở Nhân Mạch gốc để tìm và kết duyên với NPC."
+  },
+  {
+   "k": "u2323",
+   "vi": "Nghi thức cần Gia đình game thật và giao diện modal."
+  },
+  {
+   "k": "u2324",
+   "vi": "Nghi Thức Thức Tỉnh · Hậu Duệ"
+  },
+  {
+   "k": "u2325",
+   "vi": "Chưa có hậu duệ trực hệ mang thể chất Tiên Duyên trong 60 hồ sơ Gia Phả đang quét."
+  },
+  {
+   "k": "u2326",
+   "vi": "Thức tỉnh thể chất"
+  },
+  {
+   "k": "u2327",
+   "vi": "Save / kiếp đã đổi. Hãy đóng và mở lại."
+  },
+  {
+   "k": "u2328",
+   "vi": "Chưa có thể chất"
+  },
+  {
+   "k": "u2329",
+   "vi": "{v1} · {v2}\n{reason}\nĐây là giao dịch thật; không có thưởng cho việc chỉ mở cửa sổ.",
+   "bien": {
+    "v1": "String(child?.ten||'Chưa rõ tên').slice(0,60)",
+    "v2": "String(child?.constitution||'Chưa có thể chất')",
+    "reason": "result.ok?'Đủ điều kiện. Nghi thức chắc chắn thành công khi xác nhận và có API hợp lệ.':result.reason"
+   }
+  },
+  {
+   "k": "u2330",
+   "vi": "Xác nhận thức tỉnh hậu duệ?"
+  },
+  {
+   "k": "u2331",
+   "vi": "Tiến hành thức tỉnh"
+  },
+  {
+   "k": "u2332",
+   "vi": "Game từ chối nghi thức, chưa xác nhận có thay đổi."
+  },
+  {
+   "k": "u2333",
+   "vi": "Đã gửi giao dịch thức tỉnh. Kiểm tra thể chất trong Gia Phả/Nhân Mạch."
+  },
+  {
+   "k": "u2334",
+   "vi": "Không thức tỉnh: "
+  },
+  {
+   "k": "u2335",
+   "vi": "Huyết Mạch Gia Phả chi tiết chỉ có ở Thế giới sống."
+  },
+  {
+   "k": "u2336",
+   "vi": "Huyết Mạch Gia Phả · {total} hậu duệ",
+   "bien": {
+    "total": "snapshot.total"
+   }
+  },
+  {
+   "k": "u2337",
+   "vi": "Chưa có hậu duệ nào đủ hồ sơ cha mẹ để xác minh. Con vẫn có thể hiện trong Gia đình gốc."
+  },
+  {
+   "k": "u2338",
+   "vi": "Di truyền Tiên Duyên"
+  },
+  {
+   "k": "u2339",
+   "vi": "Đủ tuổi khảo sát"
+  },
+  {
+   "k": "u2340",
+   "vi": "Chỉ lọc hồ sơ, không thức tỉnh hay thay đổi thể chất"
+  },
+  {
+   "k": "u2341",
+   "vi": "Còn sống"
+  },
+  {
+   "k": "u2343",
+   "vi": "{name} · Đời {generation} · {v1}",
+   "bien": {
+    "name": "child.name",
+    "generation": "child.generation",
+    "v1": "child.alive?'Còn sống':'Đã khuất'"
+   }
+  },
+  {
+   "k": "u2344",
+   "vi": "Cha mẹ: {v1}",
+   "bien": {
+    "v1": "child.parents.join(' & ')"
+   }
+  },
+  {
+   "k": "u2345",
+   "vi": "Tuổi: {age} · {stage} · {gender}",
+   "bien": {
+    "age": "child.age===null?'Chưa rõ':child.age",
+    "stage": "child.stage",
+    "gender": "child.gender"
+   }
+  },
+  {
+   "k": "u2346",
+   "vi": "Thể chất: {bodyName}",
+   "bien": {
+    "bodyName": "child.bodyName"
+   }
+  },
+  {
+   "k": "u2347",
+   "vi": "Huyết mạch game ghi: {v1}",
+   "bien": {
+    "v1": "child.bloodline||'Chưa ghi nhận'"
+   }
+  },
+  {
+   "k": "u2348",
+   "vi": " · Nguồn Linh thú: "
+  },
+  {
+   "k": "u2349",
+   "vi": "Đồng Sinh Đan: có biên nhận sinh thật{v1}",
+   "bien": {
+    "v1": "child.petLine?' · Nguồn Linh thú: '+child.petLine:''"
+   }
+  },
+  {
+   "k": "u2350",
+   "vi": "Đã xác nhận di truyền thể chất Tiên Duyên ở lần sinh này"
+  },
+  {
+   "k": "u2351",
+   "vi": "Chưa đủ thông tin"
+  },
+  {
+   "k": "u2352",
+   "vi": "Khảo sát trưởng thành: {v1}",
+   "bien": {
+    "v1": "child.awakeningNote||'Chưa đủ thông tin'"
+   }
+  },
+  {
+   "k": "u2353",
+   "vi": "Thức tỉnh: đã thực hiện một lần; không tự cộng lại."
+  },
+  {
+   "k": "u2354",
+   "vi": "Nghi thức: chỉ xét được khi đủ biên nhận, tuổi và nguyên liệu."
+  },
+  {
+   "k": "u2355",
+   "vi": "✦ Duyên Ký & Dị Tượng Hậu Duệ"
+  },
+  {
+   "k": "u2356",
+   "vi": "📖 Duyên Ký Hậu Duệ"
+  },
+  {
+   "k": "u2357",
+   "vi": "Trước"
+  },
+  {
+   "k": "u2358",
+   "vi": "Tiếp"
+  },
+  {
+   "k": "u2359",
+   "vi": "Lọc: {v1} ({length}/{length_2})",
+   "bien": {
+    "v1": "filterNames[filterMode]",
+    "length": "shown.length",
+    "length_2": "snapshot.children.length"
+   }
+  },
+  {
+   "k": "u2360",
+   "vi": "Đang xem Huyết Mạch Gia Phả ngay trong mục Gia thất."
+  },
+  {
+   "k": "u2361",
+   "vi": "Mở Nhân Mạch của game để xem Gia đình 0.0.3."
+  },
+  {
+   "k": "u2362",
+   "vi": "Gia Phả chưa có người con nào trong kiếp này."
+  },
+  {
+   "k": "u2363",
+   "vi": "Đã lưu lựa chọn giới tính cho kiếp tiếp theo."
+  },
+  {
+   "k": "u2364",
+   "vi": "Kiếp 0.0.3: mang thai do Gia đình game gốc quản lý."
+  },
+  {
+   "k": "u2365",
+   "vi": "Đã bật mang thai tự nhiên. Song tu nhân loại có xác suất theo cảnh giới."
+  },
+  {
+   "k": "u2366",
+   "vi": "Đã tắt mang thai tự nhiên. Chỉ dùng Đồng Sinh Ấn sau song tu mới có thể thụ thai."
+  },
+  {
+   "k": "u2367",
+   "vi": "Đã lưu chế độ mod."
+  },
+  {
+   "k": "u2368",
+   "vi": "Đã tắt tài nguyên vô hạn từ save cũ."
+  },
+  {
+   "k": "u2369",
+   "vi": "Chỉ mua quyền bằng điểm luân hồi trước khi bắt đầu kiếp."
+  },
+  {
+   "k": "u2370",
+   "vi": "Chưa đủ 2.500 điểm luân hồi để mua quyền."
+  },
+  {
+   "k": "u2371",
+   "vi": "Phiên game chưa hỗ trợ mua quyền trong bảng mod. Dùng Bến Vong Xuyên để mua."
+  },
+  {
+   "k": "u2372",
+   "vi": "Mua quyền Tiện ích Vạn Kiếp Tiên Tài?"
+  },
+  {
+   "k": "u2373",
+   "vi": "Mua vĩnh viễn"
+  },
+  {
+   "k": "u2374",
+   "vi": "Đã mua quyền Tiện ích vĩnh viễn."
+  },
+  {
+   "k": "u2375",
+   "vi": "Chưa xác nhận được quyền đã mua. Hãy xem Nhật ký mod và tải lại giao diện."
+  },
+  {
+   "k": "u2376",
+   "vi": "Mua bằng điểm ở Bến Vong Xuyên trước kiếp; nhập mã trong Tiên Tài sau khi bắt đầu kiếp."
+  },
+  {
+   "k": "u2377",
+   "vi": "Hãy nhập mã kích hoạt trước."
+  },
+  {
+   "k": "u2378",
+   "vi": "Đã kích hoạt quyền Tiện ích vĩnh viễn."
+  },
+  {
+   "k": "u2379",
+   "vi": "Không tải được tranh. Bạn vẫn có thể đọc cảnh chữ; thử mở lại mod khi ảnh đã có."
+  },
+  {
+   "k": "u2380",
+   "vi": "Hãy chọn một NPC trước."
+  },
+  {
+   "k": "u2381",
+   "vi": "Đã tăng hảo cảm và nâng NPC lên Bằng Hữu (nếu chưa có danh phận cao hơn)."
+  },
+  {
+   "k": "u2382",
+   "vi": "Trà Hội chưa thành công; kiểm tra thông báo game."
+  },
+  {
+   "k": "u2383",
+   "vi": "Trà Hội hoàn tất; hảo cảm đã được game cập nhật."
+  },
+  {
+   "k": "u2384",
+   "vi": "Đã gửi lệnh Trà Hội; chưa xác nhận biên nhận, hãy kiểm tra Nhân Mạch."
+  },
+  {
+   "k": "u2385",
+   "vi": "Cần 1 Thanh Tâm Thảo."
+  },
+  {
+   "k": "u2386",
+   "vi": "Oan Gia Hóa Duyên · Hóa Oán?"
+  },
+  {
+   "k": "u2387",
+   "vi": "Dùng Thanh Tâm Thảo"
+  },
+  {
+   "k": "u2388",
+   "vi": "NPC được chọn hoặc save/kiếp đã đổi; chọn lại NPC."
+  },
+  {
+   "k": "u2389",
+   "vi": "Hóa Oán chưa thành công; xem nhật ký game."
+  },
+  {
+   "k": "u2390",
+   "vi": "Hóa Oán đã ghi nhận. Danh phận vẫn do game xử lý."
+  },
+  {
+   "k": "u2391",
+   "vi": "Đã gửi yêu cầu, chưa xác nhận được biên nhận trong save."
+  },
+  {
+   "k": "u2392",
+   "vi": "Hãy dùng hệ thống quan hệ của kiếp cũ."
+  },
+  {
+   "k": "u2393",
+   "vi": "Không xác minh được đúng NPC trên thẻ game gốc."
+  },
+  {
+   "k": "u2394",
+   "vi": "NPC chưa có bước kết duyên hợp lệ trong game."
+  },
+  {
+   "k": "u2395",
+   "vi": "Đã mở sự kiện quan hệ của game."
+  },
+  {
+   "k": "u2396",
+   "vi": "Chưa mở được sự kiện kết giao."
+  },
+  {
+   "k": "u2397",
+   "vi": "Đã mở tương tác Thăm Bạn Cũ."
+  },
+  {
+   "k": "u2398",
+   "vi": "Đã mở hộp Tặng Quà của NPC."
+  },
+  {
+   "k": "u2399",
+   "vi": "Nhân Yêu Đồng Sinh Đan · Cầu tự"
+  },
+  {
+   "k": "u2401",
+   "vi": "Kiếp, năm hoặc Đạo Lữ đã đổi. Hãy chọn lại."
+  },
+  {
+   "k": "u2402",
+   "vi": "Đã tặng Nhân Yêu Đồng Sinh Đan cho Đạo Lữ."
+  },
+  {
+   "k": "u2403",
+   "vi": "NPC không còn hợp lệ."
+  },
+  {
+   "k": "u2404",
+   "vi": "Cho NPC uống Âm Dương Chuyển Linh Đan?"
+  },
+  {
+   "k": "u2405",
+   "vi": "Cho uống và chuyển giới"
+  },
+  {
+   "k": "u2406",
+   "vi": "NPC/save/kiếp đã thay đổi; chưa dùng Chuyển Linh Đan."
+  },
+  {
+   "k": "u2407",
+   "vi": "NPC đã uống Âm Dương Chuyển Linh Đan."
+  },
+  {
+   "k": "u2408",
+   "vi": "Đã mở sự kiện Song Tu."
+  },
+  {
+   "k": "u2409",
+   "vi": "NPC này"
+  },
+  {
+   "k": "u2410",
+   "vi": "Game 0.0.3 cho nhiều Đạo Lữ; quan hệ gốc do game quyết định."
+  },
+  {
+   "k": "u2411",
+   "vi": "Mod nhiều Đạo Lữ sẽ giữ các Đạo Lữ khác nếu game cho phép."
+  },
+  {
+   "k": "u2412",
+   "vi": "người cũ"
+  },
+  {
+   "k": "u2413",
+   "vi": "Đạo Lữ hiện tại ({v1}) có thể bị hạ danh phận.",
+   "bien": {
+    "v1": "existing[1]?.ten || 'người cũ'"
+   }
+  },
+  {
+   "k": "u2414",
+   "vi": "Đặt {v1} làm Đạo Lữ. {v2}",
+   "bien": {
+    "v1": "currentNpc?.ten || 'NPC này'",
+    "v2": "supportsMultipleDaoLu(getState()?.run) ? (isLivingWorldRun(getState()?.run) ? 'Game 0.0.3 cho nhiều Đạo Lữ; quan hệ gốc "
+   }
+  },
+  {
+   "k": "u2415",
+   "vi": "Đặt {v1} làm Đạo Lữ theo luật game.",
+   "bien": {
+    "v1": "currentNpc?.ten || 'NPC này'"
+   }
+  },
+  {
+   "k": "u2416",
+   "vi": "Xác nhận Đạo Lữ cùng giới"
+  },
+  {
+   "k": "u2417",
+   "vi": "Xác nhận kết Đạo Lữ"
+  },
+  {
+   "k": "u2418",
+   "vi": "Đã cập nhật danh phận Đạo Lữ."
+  },
+  {
+   "k": "u2419",
+   "vi": "Khắc Tâm Khế xuyên kiếp?"
+  },
+  {
+   "k": "u2420",
+   "vi": "Xác nhận Tâm Khế"
+  },
+  {
+   "k": "u2421",
+   "vi": "Đã chọn một Đạo Lữ mang qua kiếp sau."
+  },
+  {
+   "k": "u2422",
+   "vi": "Hủy Tâm Khế kiếp sau?"
+  },
+  {
+   "k": "u2423",
+   "vi": "Hủy lựa chọn"
+  },
+  {
+   "k": "u2424",
+   "vi": "Đã hủy lựa chọn kiếp sau."
+  },
+  {
+   "k": "u2425",
+   "vi": "Chọn Linh thú Đạo Lữ đang mang qua kiếp này."
+  },
+  {
+   "k": "u2426",
+   "vi": "Liên kết Tâm Khế vào Nhân Mạch?"
+  },
+  {
+   "k": "u2427",
+   "vi": "Hai người cùng giới."
+  },
+  {
+   "k": "u2428",
+   "vi": "Đã liên kết Linh thú Tâm Khế với Nhân Mạch."
+  },
+  {
+   "k": "u2429",
+   "vi": "Tâm Khế Tiến Giai?"
+  },
+  {
+   "k": "u2430",
+   "vi": "Tiến giai"
+  },
+  {
+   "k": "u2431",
+   "vi": "Đã tiến giai theo Tâm Khế."
+  },
+  {
+   "k": "u2432",
+   "vi": "Đã cập nhật Linh Thú Cư."
+  },
+  {
+   "k": "u2433",
+   "vi": "Đã hoàn thành hoạt động. Xem Nhật ký đồng hành để xem kết quả."
+  },
+  {
+   "k": "u2434",
+   "vi": "Đã nhận diện giới tính cho linh thú hóa hình mới."
+  },
+  {
+   "k": "u2435",
+   "vi": "Hãy chọn một linh thú trước."
+  },
+  {
+   "k": "u2436",
+   "vi": "Không thể hiển thị {label}. Mở nhật ký mod để xem lỗi chi tiết.",
+   "bien": {
+    "label": "label"
+   }
+  },
+  {
+   "k": "u2437",
+   "vi": "danh sách NPC"
+  },
+  {
+   "k": "u2438",
+   "vi": "trạng thái nhân vật"
+  },
+  {
+   "k": "u2439",
+   "vi": "Chưa vào kiếp"
+  },
+  {
+   "k": "u2440",
+   "vi": "Đang mang thai · dự sinh {dueYear}",
+   "bien": {
+    "dueYear": "expecting.dueYear"
+   }
+  },
+  {
+   "k": "u2441",
+   "vi": "Đồng Sinh Ấn · {npcName}",
+   "bien": {
+    "npcName": "seal.npcName"
+   }
+  },
+  {
+   "k": "u2442",
+   "vi": "{length} linh thú",
+   "bien": {
+    "length": "(nv.familiars || []).filter((f) => f?.kind === 'linh_thu').length"
+   }
+  },
+  {
+   "k": "u2443",
+   "vi": "Dịch ước Tà Mạch"
+  },
+  {
+   "k": "u2444",
+   "vi": "Trấn giữ cửa động"
+  },
+  {
+   "k": "u2445",
+   "vi": "Dò tin tức"
+  },
+  {
+   "k": "u2446",
+   "vi": "Che giấu tung tích"
+  },
+  {
+   "k": "u2447",
+   "vi": "Chuộc lỗi và giúp người"
+  },
+  {
+   "k": "u2448",
+   "vi": "U Minh Tàng Tức Quyết"
+  },
+  {
+   "k": "u2449",
+   "vi": "Huyết Ảnh Nghịch Mạch"
+  },
+  {
+   "k": "u2450",
+   "vi": "Tạo một mạch nghịch chạy bên ngoài chính kinh. Khi xuất thủ, bóng đỏ hiện trước lưỡi kiếm."
+  },
+  {
+   "k": "u2451",
+   "vi": "Cửu U Đoạt Phách Kinh"
+  },
+  {
+   "k": "u2452",
+   "vi": "Lấy sát ý kết thành một ấn; công lực bộc phát, thiên kiếp cũng thêm phần hiểm."
+  },
+  {
+   "k": "u2453",
+   "vi": "Tàn thư dưới mưa"
+  },
+  {
+   "k": "u2454",
+   "vi": "Giữ lấy bí ấn"
+  },
+  {
+   "k": "u2455",
+   "vi": "Đốt tàn chương"
+  },
+  {
+   "k": "u2456",
+   "vi": "Bóng chuông cổ miếu"
+  },
+  {
+   "k": "u2457",
+   "vi": "Dẫn sát niệm vào chuông"
+  },
+  {
+   "k": "u2458",
+   "vi": "Ngồi thiền đến sáng"
+  },
+  {
+   "k": "u2459",
+   "vi": "Đêm dài như một đời. Khi mở mắt, tiếng chuông im, chỉ còn mùi cỏ ướt và khí tức ổn định."
+  },
+  {
+   "k": "u2460",
+   "vi": "Sổ nghiệp vô danh"
+  },
+  {
+   "k": "u2461",
+   "vi": "Che một trang sổ"
+  },
+  {
+   "k": "u2462",
+   "vi": "Ghi lại khoản nợ"
+  },
+  {
+   "k": "u2463",
+   "vi": "Lời hỏi ở cửa ải"
+  },
+  {
+   "k": "u2464",
+   "vi": "Bước vào đường tắt"
+  },
+  {
+   "k": "u2465",
+   "vi": "Đi theo đường dài"
+  },
+  {
+   "k": "u2466",
+   "vi": "Bạn đi vòng qua sườn núi. Đường xa không ban công lực, nhưng trời sáng mà tay áo vẫn sạch."
+  },
+  {
+   "k": "u2467",
+   "vi": "Mặc lý tàng phong"
+  },
+  {
+   "k": "u2468",
+   "vi": "Dùng mực chép lời nguyền"
+  },
+  {
+   "k": "u2469",
+   "vi": "Sao lại để làm chứng"
+  },
+  {
+   "k": "u2470",
+   "vi": "Bạn giữ cả trang đầu lẫn trang cuối, phòng khi một ngày chính mình định quên đoạn giữa."
+  },
+  {
+   "k": "u2471",
+   "vi": "Ấn vỡ trong sương"
+  },
+  {
+   "k": "u2472",
+   "vi": "Khóa mực vào tâm mạch"
+  },
+  {
+   "k": "u2473",
+   "vi": "Cắt bỏ ấn nứt"
+  },
+  {
+   "k": "u2474",
+   "vi": "Chữ cuối trên đá"
+  },
+  {
+   "k": "u2475",
+   "vi": "Giữ bí mật cho riêng mình"
+  },
+  {
+   "k": "u2476",
+   "vi": "Đá im lặng. Bí mật chỉ có một người giữ sẽ nhẹ hơn lời thề, nhưng nặng hơn đá."
+  },
+  {
+   "k": "u2477",
+   "vi": "Khắc lại lời chứng"
+  },
+  {
+   "k": "u2478",
+   "vi": "Mặc ấn quy trần"
+  },
+  {
+   "k": "u2479",
+   "vi": "Mang tro mực theo người"
+  },
+  {
+   "k": "u2480",
+   "vi": "Bạn gói tro vào một túi vải, tự nhận sẽ nhớ cả việc đúng lẫn sai khi trở lại nơi này."
+  },
+  {
+   "k": "u2481",
+   "vi": "Trả tro về núi"
+  },
+  {
+   "k": "u2482",
+   "vi": "Bạn trải tro xuống lòng đất, không xin xóa nợ. Núi không đáp, nhưng cơn mưa đêm dần lặng."
+  },
+  {
+   "k": "u2483",
+   "vi": "Tiếng gọi qua tam canh"
+  },
+  {
+   "k": "u2484",
+   "vi": "Gọi tiếng chuông thứ tư"
+  },
+  {
+   "k": "u2485",
+   "vi": "Âm thanh dội vào thức hải. Những gì tưởng đã chôn lại hiện rõ hơn lúc ban đầu."
+  },
+  {
+   "k": "u2486",
+   "vi": "Ngồi nghe đến sáng"
+  },
+  {
+   "k": "u2487",
+   "vi": "Bạn không gọi thêm một tiếng nào, chỉ lắng nghe âm thanh cuối cùng tan sau núi."
+  },
+  {
+   "k": "u2488",
+   "vi": "Tâm ma vấn chuông"
+  },
+  {
+   "k": "u2489",
+   "vi": "Đảo ngược lời vấn"
+  },
+  {
+   "k": "u2490",
+   "vi": "Nhận lời chất vấn"
+  },
+  {
+   "k": "u2491",
+   "vi": "Bạn đáp từng câu, kể cả khi câu trả lời khiến mình khó chịu. Từ đó chuông ít vọng hơn."
+  },
+  {
+   "k": "u2492",
+   "vi": "Bậc đá không bóng"
+  },
+  {
+   "k": "u2493",
+   "vi": "Xóa một hàng vết khắc"
+  },
+  {
+   "k": "u2494",
+   "vi": "Đá trơn nhẵn nhưng lòng không nhẹ thêm. Việc đã qua không biến mất chỉ vì chữ không còn."
+  },
+  {
+   "k": "u2495",
+   "vi": "Giữ dấu vết cũ"
+  },
+  {
+   "k": "u2496",
+   "vi": "Bạn quét rêu, để từng nét khắc hiện rõ. Có những lời nhắc đáng được tồn tại."
+  },
+  {
+   "k": "u2497",
+   "vi": "Chuông tắt dưới trăng"
+  },
+  {
+   "k": "u2498",
+   "vi": "Giữ tiếng chuông trong lòng"
+  },
+  {
+   "k": "u2499",
+   "vi": "Bạn đi mà không ngoảnh lại. Câu hỏi cuối cùng theo chân vào những năm sau."
+  },
+  {
+   "k": "u2500",
+   "vi": "Tháo chấp niệm"
+  },
+  {
+   "k": "u2501",
+   "vi": "Bạn chắp tay trước xà trống. Không cần chuông ngân, người vẫn có thể tự cảnh tỉnh."
+  },
+  {
+   "k": "u2502",
+   "vi": "Ngọn bút của chủ nợ"
+  },
+  {
+   "k": "u2503",
+   "vi": "Trong mép bìa sổ nghiệp có một cây bút gãy. Mỗi lần gạch nợ, nét mực còn đậm hơn trước."
+  },
+  {
+   "k": "u2504",
+   "vi": "Đổi thứ tự các món nợ"
+  },
+  {
+   "k": "u2505",
+   "vi": "Bạn đẩy khoản nợ lớn xuống cuối. Sổ nhìn gọn hơn, nhưng tổng vẫn không thay đổi."
+  },
+  {
+   "k": "u2506",
+   "vi": "Kiểm lại từng trang"
+  },
+  {
+   "k": "u2507",
+   "vi": "Bạn giữ nét chữ nguyên, kể cả những dòng làm mình mất mặt."
+  },
+  {
+   "k": "u2508",
+   "vi": "Mực chìm đáy giếng"
+  },
+  {
+   "k": "u2509",
+   "vi": "Niêm giếng bằng tà ấn"
+  },
+  {
+   "k": "u2510",
+   "vi": "Phong ấn đè xuống mặt nước. Giếng im, còn tội lỗi được ghi thêm một lớp."
+  },
+  {
+   "k": "u2511",
+   "vi": "Vớt sổ lên nhận nợ"
+  },
+  {
+   "k": "u2512",
+   "vi": "Bạn tự tay vớt giấy ướt. Không ai bắt gặp, nhưng bạn biết mình đã thôi trốn tránh."
+  },
+  {
+   "k": "u2513",
+   "vi": "Đèn soi lời chứng"
+  },
+  {
+   "k": "u2514",
+   "vi": "Ghi lại điều đã biết"
+  },
+  {
+   "k": "u2515",
+   "vi": "Bạn thay đoạn lý lẽ bao biện bằng một câu ngắn: việc này do chính ta làm."
+  },
+  {
+   "k": "u2516",
+   "vi": "Giữ một trang chưa mở"
+  },
+  {
+   "k": "u2517",
+   "vi": "Một trang cuối được buộc chỉ đen. Chính việc không mở nó tạo nên tiếng xào xạc mỗi đêm."
+  },
+  {
+   "k": "u2518",
+   "vi": "Khi sổ khép lại"
+  },
+  {
+   "k": "u2519",
+   "vi": "Ghi một lời hẹn mới"
+  },
+  {
+   "k": "u2520",
+   "vi": "Đem sổ về chỗ cũ"
+  },
+  {
+   "k": "u2521",
+   "vi": "Bạn đặt sổ lên bậc đá, không còn muốn thay đổi quá khứ bằng một nét bút."
+  },
+  {
+   "k": "u2522",
+   "vi": "Cửa thứ ba"
+  },
+  {
+   "k": "u2523",
+   "vi": "Phá cửa lấy đường"
+  },
+  {
+   "k": "u2524",
+   "vi": "Cửa gãy, lối đi mở ra. Bạn bước qua trước khi bụi lắng, nghe sau lưng tiếng đá đổ kéo dài."
+  },
+  {
+   "k": "u2525",
+   "vi": "Đi vòng tìm lối cũ"
+  },
+  {
+   "k": "u2526",
+   "vi": "Đường xa mất thêm ngày, nhưng bạn không để lại cửa gãy cho người đến sau."
+  },
+  {
+   "k": "u2527",
+   "vi": "Bóng chân sau cửa"
+  },
+  {
+   "k": "u2528",
+   "vi": "Dùng tà ấn khóa nứt"
+  },
+  {
+   "k": "u2529",
+   "vi": "Ấn phù lấp kín vết rạn. Mỗi lần vận khí, vết khóa vẫn nóng lên dưới da."
+  },
+  {
+   "k": "u2530",
+   "vi": "Lấp lối đi sau lưng"
+  },
+  {
+   "k": "u2531",
+   "vi": "Bạn bỏ công lấp từng khe hở, để người sau không phải trả món nợ do mình gây ra."
+  },
+  {
+   "k": "u2532",
+   "vi": "Đường mòn không người"
+  },
+  {
+   "k": "u2533",
+   "vi": "Khắc bia chỉ lối"
+  },
+  {
+   "k": "u2534",
+   "vi": "Bạn để lời nhắn đơn giản cho người đến sau, không ký tên."
+  },
+  {
+   "k": "u2535",
+   "vi": "Giấu lối đi cho riêng mình"
+  },
+  {
+   "k": "u2536",
+   "vi": "Dưới tấm bia hai đường"
+  },
+  {
+   "k": "u2537",
+   "vi": "Bạn quay lại nơi chia đường. Tấm bia vẫn ở đó; chỉ con người đứng trước bia là đã khác."
+  },
+  {
+   "k": "u2538",
+   "vi": "Khắc tên đạo lộ"
+  },
+  {
+   "k": "u2539",
+   "vi": "Để bia vô danh"
+  },
+  {
+   "k": "u2540",
+   "vi": "Bạn lau sạch lớp bụi, để người đến sau tự đọc câu hỏi trên bia."
+  },
+  {
+   "k": "u2541",
+   "vi": "Mặc Ấn · Tàn Thư"
+  },
+  {
+   "k": "u2542",
+   "vi": "Cổ Miếu · Tâm Ma"
+  },
+  {
+   "k": "u2543",
+   "vi": "Sổ Nghiệp · Chủ Nợ"
+  },
+  {
+   "k": "u2544",
+   "vi": "Lục Giới · Đạo Tâm"
+  },
+  {
+   "k": "u2545",
+   "vi": "Dấu chân cạnh động"
+  },
+  {
+   "k": "u2546",
+   "vi": "Thuê người dò vết"
+  },
+  {
+   "k": "u2547",
+   "vi": "Dấu vết được dò xét, người phục dịch yên tâm hơn, nhưng đường dò cũng để lại dấu."
+  },
+  {
+   "k": "u2548",
+   "vi": "Đóng cửa, không đuổi theo"
+  },
+  {
+   "k": "u2549",
+   "vi": "Cửa đóng đến hết đêm. Không ai bị gán làm kẻ địch từ dấu chân chưa rõ."
+  },
+  {
+   "k": "u2550",
+   "vi": "Tin đồn hai mặt"
+  },
+  {
+   "k": "u2551",
+   "vi": "Bỏ tiền kiểm chứng"
+  },
+  {
+   "k": "u2552",
+   "vi": "Bạn trả công kiểm chứng, chọn ghi nhận phần chưa biết thay vì buộc tội."
+  },
+  {
+   "k": "u2553",
+   "vi": "Lợi dụng tin đồn"
+  },
+  {
+   "k": "u2554",
+   "vi": "Một tin đồn bị dùng làm công cụ. Lợi trước mắt đổi bằng món nợ về sau."
+  },
+  {
+   "k": "u2555",
+   "vi": "Bí mật suýt lộ"
+  },
+  {
+   "k": "u2556",
+   "vi": "Đổi lộ tuyến"
+  },
+  {
+   "k": "u2557",
+   "vi": "Bạn chịu chi phí đổi lộ tuyến, không đổ lỗi cho người phục dịch."
+  },
+  {
+   "k": "u2558",
+   "vi": "Đổ lỗi cho người làm"
+  },
+  {
+   "k": "u2559",
+   "vi": "Lời trách khiến người làm xa lánh, nghiệp và truy xét đều nặng thêm."
+  },
+  {
+   "k": "u2560",
+   "vi": "Món nợ chưa trả"
+  },
+  {
+   "k": "u2561",
+   "vi": "Bồi hoàn thêm"
+  }
+ ]
+}

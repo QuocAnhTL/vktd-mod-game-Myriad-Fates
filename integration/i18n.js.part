@@ -1,0 +1,413 @@
+/* RC48: lớp dịch hiển thị English / 简体中文.
+ * - Nội dung (tên, mô tả vật phẩm, linh thú, công thức): đăng ký qua mod.addTranslation / mod.addUiStrings của game.
+ * - Giao diện do mod tự vẽ (hub, bảng, thông báo): bộ dịch DOM chạy theo <html lang> của game.
+ * - Bản dịch riêng của người chơi nằm trong localStorage, chồng lên bản dịch gốc.
+ * Không đổi ID, schema save hay logic game. Tiếng Việt (lang=vi) không chạy gì cả.
+ */
+const vktI18n = (() => {
+  const DATA_JSON = __VKT_I18N_DATA__;
+  const OVR_KEY = 'vkt-tien-duyen:i18n-override:v1';
+  const DIACRITIC = /[À-ɏḀ-ỿ]/;
+  const VAR = /\{([A-Za-z_$][\w$]*)\}/g;
+  const SKIP = '[data-vkt-skip],textarea,script,style,[contenteditable="true"]';
+  const ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
+  const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const EXTRA = [];
+  const S = (vi, en, zh) => { EXTRA.push([vi, en, zh, 0]); return vi; };
+
+  // Chuỗi của chính lớp dịch (bảng "Bản dịch") và nhãn phiên bản hub.
+  const T = {
+    nav: S('Bản dịch · Translation', 'Translations', '翻译'),
+    navDesc: S('Chỉnh, nhập hoặc xuất bản dịch riêng cho English và 简体中文', 'Edit, import or export your own English and Simplified Chinese translations', '编辑、导入或导出你自己的英文与简体中文翻译'),
+    title: S('Bản dịch', 'Translations', '翻译'),
+    hubSub: S('Trung tâm Tiên Duyên · Giao diện RC58', 'Immortal Affinity Hub · RC57 interface', '仙缘中枢 · RC57 界面'),
+    hubFoot: S('RC57 · Trung tâm Tiên Duyên', 'RC57 · Immortal Affinity Hub', 'RC57 · 仙缘中枢'),
+    intro: S('Chữ trong mod đổi theo ngôn ngữ bạn chọn ở Cài đặt → Chung → Ngôn ngữ của game (game tự tải lại trang). Chỗ nào chưa có bản dịch sẽ giữ tiếng Việt.', 'Mod text follows the language chosen in the game under Settings → General → Language (the game reloads itself). Anything without a translation stays in Vietnamese.', '模组文字会跟随游戏「设置 → 通用 → 语言」中选择的语言（游戏会自动重新加载）。没有翻译的地方保持越南语。'),
+    cur: S('Ngôn ngữ game đang chọn:', 'Game language currently selected:', '游戏当前语言：'),
+    viNote: S('Đang là tiếng Việt: bản dịch chưa chạy. Bạn vẫn có thể soạn bản dịch riêng bên dưới.', 'Vietnamese is active, so translations are not running. You can still prepare your own translations below.', '当前为越南语，翻译未生效。你仍可在下方准备自己的翻译。'),
+    editLang: S('Ngôn ngữ cần chỉnh', 'Language to edit', '要编辑的语言'),
+    search: S('Tìm theo tiếng Việt hoặc bản dịch', 'Search Vietnamese or translated text', '按越南语或译文搜索'),
+    searchHint: S('Gõ ít nhất 2 ký tự để tìm câu cần chỉnh.', 'Type at least 2 characters to find a line to edit.', '请输入至少 2 个字符以查找要修改的句子。'),
+    none: S('Không tìm thấy câu nào.', 'No lines found.', '没有找到相关句子。'),
+    save: S('Lưu', 'Save', '保存'),
+    reset: S('Khôi phục gốc', 'Restore original', '恢复原文'),
+    saved: S('Đã lưu bản dịch riêng. Tải lại trang để áp dụng.', 'Custom translation saved. Reload the page to apply it.', '已保存自定义翻译。重新加载页面后生效。'),
+    restored: S('Đã khôi phục bản dịch gốc. Tải lại trang để áp dụng.', 'Original translation restored. Reload the page to apply it.', '已恢复原译文。重新加载页面后生效。'),
+    badVars: S('Bản dịch phải giữ nguyên các biến trong ngoặc nhọn như {name}.', 'The translation must keep the variables in curly braces, such as {name}.', '译文必须保留花括号中的变量，例如 {name}。'),
+    tooLong: S('Bản dịch quá dài hoặc không hợp lệ.', 'The translation is too long or invalid.', '译文过长或无效。'),
+    srcLabel: S('Gốc (tiếng Việt)', 'Source (Vietnamese)', '原文（越南语）'),
+    mine: S('Đã chỉnh', 'Edited', '已修改'),
+    tools: S('Nhập / xuất', 'Import / export', '导入 / 导出'),
+    toolsHint: S('Xuất ra JSON để lưu hoặc gửi người khác; dán JSON vào ô rồi bấm Nhập để dùng lại. Chỉ nhập các câu đã có trong mod.', 'Export to JSON to keep or share; paste JSON into the box and press Import to reuse it. Only lines that already exist in the mod are accepted.', '导出为 JSON 以便保存或分享；把 JSON 粘贴到文本框后点击导入即可复用。仅接受模组中已有的句子。'),
+    expMine: S('Xuất bản chỉnh của tôi', 'Export my edits', '导出我的修改'),
+    expAll: S('Xuất toàn bộ ngôn ngữ đang chọn', 'Export all lines for the selected language', '导出所选语言的全部句子'),
+    impBtn: S('Nhập', 'Import', '导入'),
+    pickFile: S('Chọn tệp JSON…', 'Choose JSON file…', '选择 JSON 文件…'),
+    clearAll: S('Xóa mọi bản chỉnh', 'Remove all my edits', '清除所有修改'),
+    reload: S('Tải lại trang để áp dụng', 'Reload page to apply', '重新加载页面以生效'),
+    copied: S('Đã sao chép vào bộ nhớ tạm.', 'Copied to clipboard.', '已复制到剪贴板。'),
+    exported: S('Đã xuất ra ô bên dưới.', 'Exported to the box below.', '已导出到下方文本框。'),
+    imported: S('Đã nhập bản chỉnh. Tải lại trang để áp dụng.', 'Edits imported. Reload the page to apply them.', '已导入修改。重新加载页面后生效。'),
+    importBad: S('Không đọc được JSON hoặc không có câu hợp lệ.', 'Could not read the JSON, or it has no valid lines.', '无法读取 JSON，或没有有效的句子。'),
+    cleared: S('Đã xóa mọi bản chỉnh. Tải lại trang để áp dụng.', 'All edits removed. Reload the page to apply.', '已清除所有修改。重新加载页面后生效。'),
+    en: 'English', zh: '简体中文'
+  };
+
+  // Nhãn/placeholder đặt bằng setAttribute mà bộ trích xuất chuỗi chưa bắt được.
+  S('Chọn kỷ niệm Song Tu', 'Choose a Dual Cultivation memory', '选择双修回忆');
+  S('Danh mục Tiên Duyên', 'Immortal Affinity catalog', '仙缘目录');
+  S('Lọc vật phẩm theo nguồn', 'Filter items by source', '按来源筛选物品');
+  S('Nhóm chức năng', 'Feature groups', '功能分组');
+  S('Số lượng vật phẩm', 'Item quantity', '物品数量');
+  S('Tùy chọn mod phụ', 'Child mod options', '子模组选项');
+  S('Nhập mã kích hoạt…', 'Enter activation code…', '输入激活码…');
+  S('Tìm NPC theo tên (có thể bỏ dấu)…', 'Search NPCs by name (accents optional)…', '按名称搜索NPC（可不带声调）…');
+  S('Tìm tên vật phẩm hoặc ID…', 'Search item name or ID…', '搜索物品名称或ID…');
+  S('hoặc', 'or', '或');
+  S('Tu vi', 'Cultivation', '修为');
+
+  let lang = 'vi', data = null, exact = new Map(), templates = [], frags = [], fragIdx = new Map(), shortRe = null, shortMap = new Map(), neg = new Set(), maps = false, started = false, mo = null;
+  const cfg = {subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS};
+
+  function detectLang() {
+    let value = '';
+    try { value = String(document.documentElement?.lang || ''); } catch (_) {}
+    if (!value) { try { value = new URLSearchParams(location.search).get('lang') || ''; } catch (_) {} }
+    value = value.toLowerCase();
+    if (value.startsWith('zh')) return 'zh';
+    if (value.startsWith('en')) return 'en';
+    return 'vi';
+  }
+  function ensureData() {
+    if (data) return data;
+    try { data = JSON.parse(DATA_JSON); } catch (_) { data = {u: [], c: []}; }
+    for (const e of EXTRA) data.u.push(e);
+    // Chuỗi trong nguồn có thể mang thực thể HTML (&amp;) trong khi DOM chứa ký tự thật.
+    const dec = x => String(x).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+    for (const r of data.u.slice()) if (/&(amp|lt|gt|quot|#39);/.test(r[0])) data.u.push([dec(r[0]), dec(r[1]), dec(r[2]), r[3]]);
+    return data;
+  }
+  function readOvr() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(OVR_KEY) || '{}');
+      const out = {en: {}, zh: {}};
+      for (const L of ['en', 'zh']) if (raw && typeof raw[L] === 'object' && raw[L]) {
+        for (const [k, v] of Object.entries(raw[L])) if (typeof v === 'string' && v.length <= 4000) out[L][k] = v;
+      }
+      return out;
+    } catch (_) { return {en: {}, zh: {}}; }
+  }
+  function writeOvr(ovr) {
+    try { localStorage.setItem(OVR_KEY, JSON.stringify({v: 1, en: ovr.en, zh: ovr.zh})); return true; } catch (_) { return false; }
+  }
+  const vars = s => [...String(s).matchAll(VAR)].map(m => m[1]).sort().join(',');
+  const rowKey = row => row.length === 4 ? row[0].trim() : 'c|' + row[0] + '|' + row[1] + '|' + row[2];
+  const uiIdx = L => L === 'zh' ? 2 : 1;
+
+  function mkTemplate(vi, tr) {
+    const parts = vi.trim().split(VAR);
+    if (parts.length < 3) return null;
+    let lit = 0, src = '^';
+    for (let i = 0; i < parts.length; i++) {
+      if (i % 2 === 0) { lit += parts[i].length; src += escRe(parts[i]); } else src += '([\\s\\S]*?)';
+    }
+    if (lit < 2) return null;
+    const names = parts.filter((_, i) => i % 2 === 1);
+    const anchor = parts.filter((_, i) => i % 2 === 0).reduce((a, b) => (b.length > a.length ? b : a), '');
+    try { return {re: new RegExp(src + '$'), names, tr: tr.trim(), lit, anchor}; } catch (_) { return null; }
+  }
+  function buildMaps() {
+    ensureData();
+    exact = new Map(); templates = []; frags = []; fragIdx = new Map(); neg = new Set(); shortRe = null; shortMap = new Map();
+    if (lang === 'vi') { maps = true; return; }
+    const ovr = readOvr()[lang] || {};
+    const idx = uiIdx(lang);
+    for (const row of data.u) {
+      const vi = row[0], key = vi.trim();
+      let tr = ovr[key] ?? row[idx];
+      if (!tr || !key) continue;
+      if (row[3] === 1) {
+        const t = mkTemplate(vi, tr);
+        if (t) templates.push(t);
+      } else {
+        if (!exact.has(key)) exact.set(key, tr.trim());
+        if (/^\s|\s$/.test(vi) || (vi.length >= 8 && vi.includes(' '))) frags.push([vi, lang === 'en' ? tr : tr.trim()]);
+      }
+    }
+    // Nội dung vật phẩm/linh thú: dự phòng nếu game không áp addTranslation cho mod này.
+    const cidx = lang === 'zh' ? 5 : 4;
+    for (const row of data.c) {
+      const key = row[3].trim();
+      const tr = ovr['c|' + row[0] + '|' + row[1] + '|' + row[2]] ?? row[cidx];
+      if (tr && key && !exact.has(key)) exact.set(key, tr.trim());
+      // Tên vật phẩm/linh thú xuất hiện lẫn trong câu ghép (ví dụ "Cháo Linh Túc ×2").
+      if (tr && row[2] === 'ten' && key.length >= 6 && key.includes(' ')) frags.push([key, tr.trim()]);
+    }
+    // Giai đoạn 3 (chỉ cho câu ghép đã dịch dở): từ/cụm ngắn có dấu, khớp theo ranh giới chữ.
+    const shorts = [...exact.entries()].filter(([k]) => k.length >= 3 && k.length <= 40 && DIACRITIC.test(k) && !/[{}]/.test(k));
+    shorts.sort((a, b) => b[0].length - a[0].length);
+    if (shorts.length) {
+      shortMap = new Map(shorts);
+      try { shortRe = new RegExp('(?<![\\p{L}\\p{N}])(?:' + shorts.map(([k]) => escRe(k)).join('|') + ')(?![\\p{L}\\p{N}])', 'gu'); } catch (_) { shortRe = null; }
+    }
+    templates.sort((a, b) => b.lit - a.lit);
+    frags.sort((a, b) => b[0].length - a[0].length);
+    // Chỉ mục theo từ đầu của mảnh: câu chỉ thử các mảnh có từ đầu xuất hiện trong câu.
+    for (const f of frags) {
+      const w = firstWord(f[0]);
+      if (!w) continue;
+      let list = fragIdx.get(w);
+      if (!list) fragIdx.set(w, list = []);
+      list.push(f);
+    }
+    maps = true;
+  }
+  const SPLIT = /[\s·,.;:!?…()\[\]{}"“”'‘’—–\-\/→+×%|&*<>=]+/;
+  const firstWord = k => k.split(SPLIT).find(Boolean) || '';
+  function fragCandidates(core) {
+    const seen = new Set(), out = [];
+    for (const w of core.split(SPLIT)) {
+      const list = w && fragIdx.get(w);
+      if (list) for (const f of list) if (!seen.has(f)) { seen.add(f); out.push(f); }
+    }
+    return out.sort((a, b) => b[0].length - a[0].length);
+  }
+  function tx(text, depth = 0) {
+    if (lang === 'vi' || typeof text !== 'string' || !text) return text;
+    if (!maps) buildMaps();
+    const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(text);
+    const core = m[2];
+    if (!core) return text;
+    const hit = exact.get(core);
+    if (hit !== undefined) return m[1] + hit + m[3];
+    if (!DIACRITIC.test(core) || neg.has(core)) return text;
+    if (depth < 3) for (const t of templates) {
+      if (!core.includes(t.anchor)) continue;
+      const r = t.re.exec(core);
+      if (!r) continue;
+      const val = {};
+      t.names.forEach((n, i) => { val[n] = r[i + 1]; });
+      return m[1] + t.tr.replace(VAR, (x, n) => val[n] !== undefined ? tx(val[n], depth + 1) : x) + m[3];
+    }
+    let out = text, changed = false;
+    for (const [vi, tr] of fragCandidates(core)) if (out.includes(vi)) { out = out.split(vi).join(tr); changed = true; }
+    if (changed && shortRe && DIACRITIC.test(out)) out = out.replace(shortRe, w => shortMap.get(w) ?? w);
+    if (!changed) { if (neg.size > 6000) neg.clear(); neg.add(core); }
+    return out;
+  }
+
+  function attrsOf(el) {
+    for (const a of ATTRS) {
+      const v = el.getAttribute(a);
+      if (v) { const r = tx(v); if (r !== v) el.setAttribute(a, r); }
+    }
+    if (el.tagName === 'INPUT' && /^(button|submit|reset)$/i.test(el.type || '')) {
+      const v = el.getAttribute('value');
+      if (v) { const r = tx(v); if (r !== v) el.setAttribute('value', r); }
+    }
+  }
+  function textOf(n) {
+    const t = n.nodeValue;
+    if (!t || !t.trim()) return;
+    const p = n.parentElement;
+    if (p && p.closest && p.closest(SKIP)) return;
+    const r = tx(t);
+    if (r !== t) n.nodeValue = r;
+  }
+  function tree(root) {
+    try {
+      if (!root) return;
+      if (root.nodeType === 3) { textOf(root); return; }
+      if (root.nodeType === 1) {
+        if (root.closest && root.closest(SKIP)) return;
+        attrsOf(root);
+      } else if (root.nodeType !== 11) return;
+      const tw = document.createTreeWalker(root, 1 | 4);
+      let n;
+      while ((n = tw.nextNode())) { if (n.nodeType === 3) textOf(n); else attrsOf(n); }
+    } catch (_) { /* dịch hiển thị không được phép làm hỏng mod */ }
+  }
+  function onMutations(list) {
+    for (const m of list) {
+      try {
+        if (m.type === 'childList') m.addedNodes.forEach(tree);
+        else if (m.type === 'characterData') textOf(m.target);
+        else if (m.type === 'attributes' && m.target.nodeType === 1 && !m.target.closest?.(SKIP)) attrsOf(m.target);
+      } catch (_) {}
+    }
+  }
+  function observe(root) {
+    if (!started || lang === 'vi' || !root) return;
+    tree(root);
+    try { mo.observe(root, cfg); } catch (_) {}
+  }
+  function start() {
+    lang = detectLang();
+    if (lang === 'vi' || started || typeof document === 'undefined' || !document.body) return;
+    started = true;
+    buildMaps();
+    mo = new MutationObserver(onMutations);
+    observe(document.body);
+  }
+
+  // Đăng ký với cơ chế dịch chính thức (chạy ở pha boot).
+  function registerBoot(mod) {
+    try {
+      ensureData();
+      const ovr = readOvr();
+      let nUi = 0, nContent = 0;
+      for (const L of ['en', 'zh']) {
+        const idx = uiIdx(L), cidx = L === 'zh' ? 5 : 4;
+        const ui = {};
+        for (const row of data.u) {
+          if (row[3] === 1 || /^\s|\s$/.test(row[0]) || row[0].length < 2) continue;
+          const tr = ovr[L][row[0].trim()] ?? row[idx];
+          if (tr && tr !== row[0]) { ui[row[0]] = L === 'zh' ? tr.trim() : tr; nUi++; }
+        }
+        const files = {};
+        for (const row of data.c) {
+          const tr = ovr[L]['c|' + row[0] + '|' + row[1] + '|' + row[2]] ?? row[cidx];
+          if (!tr) continue;
+          ((files[row[0]] ??= {})[row[1]] ??= {})[row[2]] = tr;
+          nContent++;
+        }
+        try { if (typeof mod.addUiStrings === 'function') mod.addUiStrings(L, ui); } catch (err) { mod.log?.('[RC48] addUiStrings ' + L + ':', String(err)); }
+        try { if (typeof mod.addTranslation === 'function') mod.addTranslation(L, files); } catch (err) { mod.log?.('[RC48] addTranslation ' + L + ':', String(err)); }
+      }
+      data = null; // giải phóng; sẽ nạp lại khi cần
+      mod.log?.('[RC48] Đã đăng ký bản dịch en/zh: ' + nUi + ' câu giao diện, ' + nContent + ' trường nội dung.');
+    } catch (err) { try { mod.log?.('[RC48] Không đăng ký được bản dịch:', String(err)); } catch (_) {} }
+  }
+
+  const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+  function rows() { ensureData(); return [...data.u.filter(r => r.length === 4 && !EXTRA.includes(r)), ...data.c]; }
+  const viOf = row => row.length === 4 ? row[0] : row[3];
+  const trOf = (row, L) => row.length === 4 ? row[uiIdx(L)] : row[L === 'zh' ? 5 : 4];
+
+  // ---------- Bảng "Bản dịch" ----------
+  function mountPanel(el, tt) {
+    el.innerHTML = `<style>
+      .vkt-i18n{display:grid;gap:10px;min-width:0;color:var(--muc,#342b22);font:14px/1.5 system-ui,sans-serif}
+      .vkt-i18n *{box-sizing:border-box}
+      .vkt-i18n .box{background:var(--giay,#faf5e8);border:1px solid var(--vien-hud,#b9a78a);border-radius:9px;padding:11px;display:grid;gap:8px;min-width:0}
+      .vkt-i18n small,.vkt-i18n p{margin:0;font-size:12px;overflow-wrap:anywhere}
+      .vkt-i18n input,.vkt-i18n select,.vkt-i18n textarea{font:inherit;width:100%;min-height:40px;padding:8px;border:1px solid var(--vien-hud,#b9a78a);border-radius:7px;background:#fffdf7;color:#2b241d}
+      .vkt-i18n textarea{min-height:70px;resize:vertical}
+      .vkt-i18n button{font:inherit;cursor:pointer;min-height:42px;padding:7px 12px;border-radius:7px;border:1px solid var(--chu-do,#842a26);background:var(--giay,#faf5e8);color:inherit;white-space:normal}
+      .vkt-i18n button.main{background:var(--chu-do,#842a26);color:#fff}
+      .vkt-i18n .row{display:flex;gap:8px;flex-wrap:wrap}
+      .vkt-i18n .src{padding:7px;border-left:3px solid var(--vien-hud,#b9a78a);background:#0000000a;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+      .vkt-i18n .tag{font-size:11px;color:#245e47;font-weight:700}
+      .vkt-i18n .status{min-height:18px;color:var(--chu-do,#842a26);font-weight:600}
+      .vkt-i18n button:focus-visible,.vkt-i18n input:focus-visible,.vkt-i18n select:focus-visible,.vkt-i18n textarea:focus-visible{outline:2px solid var(--chu-do,#8e332f);outline-offset:1px}
+    </style><section class="vkt-i18n"></section>`;
+    const root = el.querySelector('.vkt-i18n');
+    const mk = (tag, cls, text, skip) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; if (skip) n.setAttribute('data-vkt-skip', ''); return n; };
+    const active = detectLang();
+    let editLang = active === 'zh' ? 'zh' : 'en';
+    const status = mk('p', 'status'); status.setAttribute('aria-live', 'polite');
+    const say = text => { status.textContent = text; };
+
+    const head = mk('div', 'box');
+    head.append(mk('p', '', T.intro));
+    const now = mk('p');
+    now.append(mk('strong', '', T.cur), document.createTextNode(' '), mk('strong', '', active === 'vi' ? 'Tiếng Việt' : T[active], true));
+    head.append(now);
+    if (active === 'vi') head.append(mk('small', '', T.viNote));
+    const langRow = mk('label', '', T.editLang);
+    const sel = mk('select');
+    for (const L of ['en', 'zh']) { const o = mk('option', '', T[L], true); o.value = L; sel.append(o); }
+    sel.value = editLang;
+    langRow.append(sel);
+    head.append(langRow);
+
+    const searchBox = mk('div', 'box');
+    const q = mk('input'); q.type = 'search'; q.placeholder = T.search; q.setAttribute('aria-label', T.search);
+    const results = mk('div'); results.style.display = 'grid'; results.style.gap = '9px';
+    searchBox.append(q, results);
+
+    const toolsBox = mk('div', 'box');
+    toolsBox.append(mk('strong', '', T.tools), mk('small', '', T.toolsHint));
+    const area = mk('textarea'); area.setAttribute('aria-label', 'JSON'); area.setAttribute('data-vkt-skip', ''); area.spellcheck = false;
+    const toolRow = mk('div', 'row');
+    const btn = (label, cls, fn) => { const b = mk('button', cls, label); b.type = 'button'; b.onclick = fn; return b; };
+    const file = mk('input'); file.type = 'file'; file.accept = '.json,application/json'; file.hidden = true;
+    toolRow.append(
+      btn(T.expMine, '', () => out(JSON.stringify({v: 1, en: readOvr().en, zh: readOvr().zh}, null, 1))),
+      btn(T.expAll, '', () => { const o = {}; for (const r of rows()) { const t = trOf(r, editLang); if (t) o[rowKey(r)] = (readOvr()[editLang][rowKey(r)] ?? t); } out(JSON.stringify({v: 1, [editLang]: o}, null, 1)); }),
+      btn(T.pickFile, '', () => file.click()),
+      btn(T.impBtn, 'main', () => doImport(area.value)),
+      btn(T.clearAll, '', () => { writeOvr({en: {}, zh: {}}); say(T.cleared); draw(); }),
+      btn(T.reload, 'main', () => { try { tt?.game?.flushSave?.(); } catch (_) {} location.reload(); })
+    );
+    file.onchange = () => { const f = file.files?.[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => { area.value = String(rd.result || ''); }; rd.readAsText(f); };
+    toolsBox.append(area, toolRow, file);
+    root.append(head, searchBox, toolsBox, status);
+
+    function out(text) {
+      area.value = text;
+      try { Promise.resolve(navigator.clipboard?.writeText(text)).then(() => say(T.copied)).catch(() => say(T.exported)); } catch (_) { say(T.exported); }
+    }
+    function doImport(raw) {
+      let obj;
+      try { obj = JSON.parse(raw); } catch (_) { say(T.importBad); return; }
+      if (!obj || typeof obj !== 'object') { say(T.importBad); return; }
+      const known = new Map(rows().map(r => [rowKey(r), r]));
+      const ovr = readOvr();
+      let n = 0;
+      const langs = (obj.en || obj.zh) ? ['en', 'zh'] : [editLang];
+      for (const L of langs) {
+        const src = (obj.en || obj.zh) ? obj[L] : obj;
+        if (!src || typeof src !== 'object') continue;
+        for (const [k, v] of Object.entries(src)) {
+          const row = known.get(k);
+          if (!row || typeof v !== 'string' || v.length > 4000 || vars(v) !== vars(viOf(row))) continue;
+          if (v === trOf(row, L)) delete ovr[L][k]; else ovr[L][k] = v;
+          n++;
+        }
+      }
+      if (!n || !writeOvr(ovr)) { say(T.importBad); return; }
+      say(T.imported); draw();
+    }
+    function draw() {
+      results.replaceChildren();
+      const query = norm(q.value.trim());
+      if (query.length < 2) { results.append(mk('small', '', T.searchHint)); return; }
+      const ovr = readOvr()[editLang];
+      const found = [];
+      for (const r of rows()) {
+        const k = rowKey(r);
+        if (norm(viOf(r)).includes(query) || norm(ovr[k] ?? trOf(r, editLang)).includes(query)) { found.push(r); if (found.length >= 25) break; }
+      }
+      if (!found.length) { results.append(mk('small', '', T.none)); return; }
+      for (const r of found) {
+        const k = rowKey(r), card = mk('div', 'box');
+        card.append(mk('small', '', T.srcLabel), mk('div', 'src', viOf(r), true));
+        const ta = mk('textarea'); ta.value = ovr[k] ?? trOf(r, editLang) ?? ''; ta.setAttribute('data-vkt-skip', ''); ta.setAttribute('aria-label', T[editLang]);
+        const row = mk('div', 'row');
+        row.append(
+          btn(T.save, 'main', () => {
+            const v = ta.value;
+            if (!v.trim() || v.length > 4000) { say(T.tooLong); return; }
+            if (vars(v) !== vars(viOf(r))) { say(T.badVars); return; }
+            const o = readOvr();
+            if (v === trOf(r, editLang)) delete o[editLang][k]; else o[editLang][k] = v;
+            writeOvr(o) ? say(T.saved) : say(T.tooLong);
+          }),
+          btn(T.reset, '', () => { const o = readOvr(); delete o[editLang][k]; writeOvr(o); ta.value = trOf(r, editLang) ?? ''; say(T.restored); })
+        );
+        if (ovr[k] !== undefined) row.append(mk('span', 'tag', T.mine));
+        card.append(ta, row);
+        results.append(card);
+      }
+    }
+    let timer = 0;
+    q.oninput = () => { clearTimeout(timer); timer = setTimeout(draw, 160); };
+    sel.onchange = () => { editLang = sel.value; draw(); };
+    draw();
+  }
+
+  return {lang: () => (lang === 'vi' ? detectLang() : lang), active: () => lang !== 'vi', tx, start, observe, registerBoot, mountPanel, T,
+    exportOverrides: () => readOvr(), _rows: rows};
+})();
+if (typeof window !== 'undefined') window.vktI18n = vktI18n;

@@ -1,0 +1,186 @@
+/* RC37 expansions: separate adapters, existing save namespaces, no undocumented NPC killing. */
+const rc37Dark = {
+  id: 'vkt_ta_mach',
+  boot(tt,mod) {
+    const fail = msg => {throw new (tt.core?.['kernel/context']?.LoiNguoiChoi || Error)(msg);};
+    const validate=(ctx,args)=>{
+      const run=ctx?.run;
+      if(!run?.nhanVat||!run?.npc||run.tran||run.active||run.combat)fail('Chưa thể làm nghi thức khi đang giao chiến/sự kiện.');
+      if(args?.confirmed!==true||args?.seed!==run.seed||args?.kiep!==run.kiep||args?.year!==run.nam)fail('Nghi thức đã hết hạn xác nhận. Mở bảng lại.');
+      const data=run.modData?.vkt_ta_mach||{};
+      if(data.path!=='ta')fail('Phải chọn con đường Tà Mạch trước.');
+      return {run,data};
+    };
+    const victims=(run,used={},anyKill=false)=>Object.entries(run.npc||{}).filter(([id,n])=>n&&n.song===false&&n.chuaGap!==true&&n.biGiet===true&&
+      Number.isSafeInteger(n.namMat)&&Number.isSafeInteger(n.namSinh)&&n.namMat-n.namSinh>=18&&
+      run.nam>=n.namMat&&run.nam-n.namMat<=3&&!used[id]&&(!anyKill||n.deathCause!==undefined));
+    mod.addAction('rc37_doat_xa',(ctx,args,h)=>{
+      const {run,data}=validate(ctx,args),nv=run.nhanVat,old=data.doatXaRc37||{},used={...(data.huyetTeRc37?.used||{}),...(old.used||{})};
+      const n=run.npc?.[args.npcId];
+      if(!victims(run,used).some(([id])=>id===args.npcId))fail('Chỉ có thể đoạt xá thi thể NPC trưởng thành đã chết dưới tay người chơi trong ba năm gần đây; không tìm thấy mục tiêu hợp lệ.');
+      const bodyAge=n.namMat-n.namSinh;
+      if(bodyAge>=Number(nv.tuoi)||bodyAge<18)fail('Thân xác này không trẻ hơn người chơi.');
+      if(Number(n.canhGioi)>Number(nv.canhGioi)+1)fail('Thần hồn không đủ sức chiếm thân xác cảnh giới quá cao.');
+      if((old.count||0)>=2)fail('Mỗi kiếp chỉ đoạt xá tối đa hai lần.');
+      if(Number.isFinite(old.lastYear)&&run.nam-old.lastYear<50)fail('Thần hồn chưa ổn định, phải cách ít nhất 50 năm.');
+      const price=1500, expCost=Math.ceil(Math.max(0,Number(nv.tuVi)||0)*0.2);
+      if(!Number.isFinite(nv.linhThach)||nv.linhThach<price)fail('Cần 1500 linh thạch làm nghi thức.');
+      if(!Number.isFinite(nv.tuVi)||nv.tuVi<expCost)fail('Tu vi không hợp lệ.');
+      nv.linhThach-=price;nv.tuVi-=expCost;nv.tuoi=bodyAge;
+      const count=(old.count||0)+1;
+      h.setData({...data,doatXaRc37:{used:{...used,[args.npcId]:true},count,lastYear:run.nam,penalty:Math.min(0.3,0.1+count*0.06),target:args.npcId,bodyAge},
+        heat:Math.min(100,(Number(data.heat)||0)+20),karma:Math.min(1000,(Number(data.karma)||0)+25)});
+      return 'khong_tick';
+    });
+    mod.addAction('rc37_huyet_te_than',(ctx,args,h)=>{
+      const {run,data}=validate(ctx,args),used={...(data.doatXaRc37?.used||{}),...(data.huyetTeRc37?.used||{})};
+      const victim=victims(run,used).find(([id])=>id===args.npcId);
+      if(!victim)fail('Chỉ dùng NPC đã chết do người chơi sát hại, trong 3 năm và chưa tế trước đó.');
+      const nv=run.nhanVat, n=victim[1];
+      const gain=Math.min(800,Math.max(20,40+(Number(n.canhGioi)||0)*65));
+      if(!Number.isFinite(nv.tuVi)||nv.tuVi<0)fail('Tu vi người chơi không hợp lệ.');
+      nv.tuVi+=gain;
+      h.setData({...data,huyetTeRc37:{...(data.huyetTeRc37||{}),used:{...used,[args.npcId]:true}},
+        taO37:(Number(data.taO37)||0)+9,heat:Math.min(100,(Number(data.heat)||0)+14),karma:Math.min(1000,(Number(data.karma)||0)+11)});
+      return 'khong_tick';
+    });
+    mod.addAction('rc37_lien_he_ma_than',(ctx,args,h)=>{
+      const {run,data}=validate(ctx,args);
+      const holding=run.modData?.van_kiep_khai_tong_lap_thanh;
+      if(!holding?.village&&!holding?.sect)fail('Phải sở hữu lãnh địa Khai Tông để mở tế đàn.');
+      if(data.maThanRc37?.contact)fail('Đã liên hệ thành công, không cần lặp lại.');
+      if(Number(run.nhanVat.linhThach)<2500)fail('Cần 2500 linh thạch bố trí ma đàn.');
+      run.nhanVat.linhThach-=2500;
+      h.setData({...data,maThanRc37:{contact:true,year:run.nam,offerYear:null,offers:0}});
+      return 'khong_tick';
+    });
+    mod.addAction('rc37_te_ma_than',(ctx,args,h)=>{
+      const {run,data}=validate(ctx,args);
+      if(!data.maThanRc37?.contact||(!run.modData?.van_kiep_khai_tong_lap_thanh?.village&&!run.modData?.van_kiep_khai_tong_lap_thanh?.sect))fail('Chưa có lãnh địa và khế ước ma thần.');
+      if(data.maThanRc37.offerYear===run.nam)fail('Mỗi năm tế thần một lần.');
+      const nv=run.nhanVat,food=args.food===true;
+      if(food){
+        if(mod.options?.am_thuc===false)fail('Cần bật Ngự Trù.');
+        const id='item.van_kiep_tien_tai_am_thuc_van_linh_yen';
+        if(!tt.content?.items?.has?.(id))fail('Game chưa đăng ký linh thiện dùng cúng thần.');
+        const bag=tt.core?.['character/tui_do'];
+        if(Number(nv.tuiDo?.[id]||0)<1||typeof bag?.layKhoiTui!=='function')fail('Thiếu Vạn Linh Tiểu Yến trong túi.');
+        if(bag.layKhoiTui(ctx,id,1,true)!==1)fail('Game không trừ được món cúng, đã hủy.');
+      }else{
+        if(Number(nv.linhThach)<1200)fail('Cần 1200 linh thạch tế phẩm.');
+        nv.linhThach-=1200;
+      }
+      nv.tuVi=Math.max(0,Number(nv.tuVi)||0)+(food?160:90);
+      h.setData({...data,maThanRc37:{...data.maThanRc37,offerYear:run.nam,offers:(data.maThanRc37.offers||0)+1},
+        taO37:(Number(data.taO37)||0)+4,heat:Math.min(100,(Number(data.heat)||0)+8)});
+      return 'khong_tick';
+    });
+    mod.modify('breakthroughChance',({value},h)=>{
+      const d=h.data()||{};const v=Number(value);
+      if(!Number.isFinite(v))return value;
+      const penalty=(Number(d.doatXaRc37?.penalty)||0)*0.45+Math.min(0.14,(Number(d.taO37)||0)*0.003);
+      return Math.min(1,Math.max(0,v-penalty));
+    });
+    mod.modify('damage',({attacker,value},h)=>{
+      const d=h.data()||{};
+      if(attacker?.ma!=='ta')return value;
+      const v=Number(value);if(!Number.isFinite(v)||v<0)return value;
+      return v*(1-Math.min(0.35,Number(d.doatXaRc37?.penalty)||0));
+    });
+    // Public API modifier: only the Tâm Ma enemy, never NPC/ordinary hostile units.
+    mod.modify('enemySheet',({enemy,ally,value},h)=>{
+      if(ally || !/(?:^|[._])tam_ma(?:$|[._])/.test(String(enemy||'')))return value;
+      const d=h.data()||{};
+      const factor=1+Math.min(0.4,Math.max(0,Number(d.taO37)||0)*0.008+(Number(d.doatXaRc37?.penalty)||0)*0.8);
+      if(!value||typeof value!=='object')return value;
+      const out={...value};
+      for(const k of ['maxHp','spellPower','bodyPower','guard','speed']) {
+        if(Number.isFinite(Number(value[k])))out[k]=Math.max(0,Math.round(Number(value[k])*factor));
+      }
+      return out;
+    });
+  },
+  ready(tt,mod) {
+    mod.ui.addPanel({id:'ta_thuat_rc37',title:'Tà Mạch · Đoạt Xá & Huyết Tế',fab:false,mount(el){
+      let selected='';const draw=()=>{
+        const run=tt.state()?.run,d=run?.modData?.vkt_ta_mach||{}, nv=run?.nhanVat;
+        el.replaceChildren();
+        const p=(text)=>{const e=document.createElement('p');e.textContent=text;el.append(e);return e;};
+        p('Đoạt Xá: dùng thi thể NPC do chính bạn giết trong vòng 3 năm. Chỉ thay tuổi, tiêu 1500 linh thạch và 20% tu vi; để lại phản phệ thần hồn và phạt độ kiếp. Không đổi thân phận/giới tính game.');
+        p(`Đường: ${d.path||'chưa chọn'} · Thần hồn bất hợp: ${Math.round((Number(d.doatXaRc37?.penalty)||0)*100)}% · Tà ô: ${d.taO37||0} · Ma thần: ${d.maThanRc37?.contact?'Đã liên hệ':'Chưa liên hệ'}`);
+        const choices=Object.entries(run?.npc||{}).filter(([id,n])=>n?.song===false&&n.biGiet===true&&Number.isSafeInteger(n.namMat)&&Number.isSafeInteger(n.namSinh)&&n.namMat-n.namSinh>=18&&run.nam-n.namMat<=3&&run.nam>=n.namMat).slice(0,35);
+        const sel=document.createElement('select');sel.style.cssText='width:100%;padding:8px';
+        const blank=document.createElement('option');blank.value='';blank.textContent='Chọn NPC đã chết dưới tay bạn';sel.append(blank);
+        for(const [id,n] of choices){const o=document.createElement('option');o.value=id;o.textContent=`${n.ten||id} · thọ ${n.namMat-n.namSinh} · cảnh giới ${n.canhGioi}`;sel.append(o);}
+        sel.value=choices.some(([id])=>id===selected)?selected:'';
+        sel.onchange=()=>{selected=sel.value;};el.append(sel);
+        const actions=[['Đoạt xá','rc37_doat_xa',()=>({npcId:selected})],['Huyết tế hấp thụ','rc37_huyet_te_than',()=>({npcId:selected})],['Liên hệ Ma Thần','rc37_lien_he_ma_than',()=>({})],['Tế Ma Thần (linh thạch)','rc37_te_ma_than',()=>({food:false})],['Tế Ma Thần (linh thiện)','rc37_te_ma_than',()=>({food:true})]];
+        for(const [label,name,params] of actions){
+          const btn=document.createElement('button');btn.textContent=label;btn.type='button';btn.className='vkt-btn';btn.style.cssText='margin:4px;padding:8px';
+          btn.disabled=!nv||d.path!=='ta'||(name==='rc37_doat_xa'||name==='rc37_huyet_te_than')&&!choices.length;
+          btn.onclick=()=>{
+            const cur=tt.state()?.run;if(!cur)return;
+            if(!confirm('Xác nhận hành động '+label+'? Dữ liệu save sẽ thay đổi.'))return;
+            try{const out=tt.game.modAction('vkt_ta_mach',name,{...params(),confirmed:true,seed:cur.seed,kiep:cur.kiep,year:cur.nam});
+              if(out===false||out?.ok===false)throw Error('Game từ chối hành động.');mod.ui.toast('Đã thực hiện: '+label);draw();
+            }catch(err){mod.ui.toast(String(err?.message||err).slice(0,150));}
+          };el.append(btn);
+        }
+      };draw();return typeof tt.subscribe==='function'?tt.subscribe(draw):undefined;
+    }});
+  }
+};
+
+const rc37Shops = {
+  id:'van_kiep_khai_tong_lap_thanh',
+  boot(tt,mod) {
+    const T={dan_phong:{label:'Đan Phòng',cost:150,materials:45,income:22},khi_phong:{label:'Khí Phòng',cost:200,materials:70,income:32},phu_phong:{label:'Phù Phòng',cost:165,materials:55,income:25},tuu_lau:{label:'Tửu Lâu · Ngự Trù',cost:260,materials:90,income:44}};
+    const fail=msg=>{throw new (tt.core?.['kernel/context']?.LoiNguoiChoi||Error)(msg);};
+    mod.addAction('rc37_mo_thuong_phuong',(ctx,args,h)=>{
+      const run=ctx?.run;
+      if(!run?.nhanVat||run.tran||run.combat||run.active)fail('Đang có trận đánh/sự kiện.');
+      if(args?.seed!==run.seed||args?.kiep!==run.kiep||args?.year!==run.nam)fail('Save đã thay đổi, mở lại Thương Phường.');
+      const kind=args.kind, code=args.shop;
+      if(!['village','sect'].includes(kind)||!Object.hasOwn(T,code))fail('Cửa hàng không hợp lệ.');
+      if(code==='tuu_lau'&&mod.options?.am_thuc===false)fail('Tửu Lâu cần bật Ngự Trù.');
+      const raw=h.data()||{}, holding=raw[kind];
+      if(!holding)fail('Cần khai lập và sở hữu lãnh địa này trước.');
+      const s={...holding,shopsRc37:{...(holding.shopsRc37||{})}};
+      if(s.shopsRc37[code])fail('Đã mở loại cửa hàng này.');
+      if(Object.keys(s.shopsRc37).length>=4)fail('Đã đầy số ô Thương Phường.');
+      const def=T[code];
+      if(Number(s.treasury)<def.cost||Number(s.materials)<def.materials)fail(`Cần ${def.cost} ngân khố và ${def.materials} vật liệu lãnh địa.`);
+      s.treasury-=def.cost;s.materials-=def.materials;s.shopsRc37[code]={since:run.nam};
+      h.setData({...raw,[kind]:s});return 'khong_tick';
+    });
+    mod.addTickHook((ctx,years,h)=>{
+      const run=ctx?.run,raw=h.data();if(!run?.nhanVat||!raw||years<=0)return;
+      let changed=false;const next={...raw};
+      for(const kind of ['village','sect']) {
+        const old=raw[kind];if(!old||!old.shopsRc37)continue;
+        const s={...old};const yearsElapsed=Math.min(15,Math.max(0,Math.floor(Number(years)||0)));
+        const earning=Object.entries(old.shopsRc37).reduce((sum,[code])=>sum+(T[code]?.income||0),0)*yearsElapsed;
+        if(earning>0){s.treasury=Math.min(2e9,Math.max(0,Number(s.treasury)||0)+earning);next[kind]=s;changed=true;}
+      }
+      if(changed)h.setData(next);
+    });
+  },
+  ready(tt,mod){
+    const shops=[['Đan Phòng','dan_phong'],['Khí Phòng','khi_phong'],['Phù Phòng','phu_phong'],['Tửu Lâu','tuu_lau']];
+    mod.ui.addPanel({id:'thuong_phuong_rc37',title:'Khai Tông · Thương Phường',fab:false,mount(el){
+      const draw=()=>{
+        const run=tt.state()?.run,data=run?.modData?.van_kiep_khai_tong_lap_thanh||{};el.replaceChildren();
+        for(const kind of ['village','sect']){
+          const group=document.createElement('section');group.style.cssText='border:1px solid #a99b80;border-radius:7px;padding:9px;margin-bottom:9px';
+          const title=document.createElement('h4');title.textContent=kind==='village'?'Gia Tộc · Thành Trấn':'Tông Môn';group.append(title);
+          const s=data[kind];const status=document.createElement('p');status.textContent=s?`Ngân khố ${s.treasury||0}, vật liệu ${s.materials||0}; đã mở ${Object.keys(s.shopsRc37||{}).length} cửa hàng.`:'Chưa có lãnh địa. Mở Khai Tông để khai lập.';group.append(status);
+          for(const [label,code] of shops){const b=document.createElement('button');b.className='vkt-btn';b.type='button';b.style.cssText='margin:3px;padding:7px';b.textContent=(s?.shopsRc37?.[code]?'✓ ':'Mở ')+label;
+            b.disabled=!s||!!s.shopsRc37?.[code]||(code==='tuu_lau'&&mod.options?.am_thuc===false);
+            b.onclick=()=>{const now=tt.state()?.run;if(!now)return;try{const out=tt.game.modAction('van_kiep_khai_tong_lap_thanh','rc37_mo_thuong_phuong',{kind,shop:code,seed:now.seed,kiep:now.kiep,year:now.nam});if(out===false||out?.ok===false)throw Error('Game từ chối mở.');mod.ui.toast('Đã mở '+label);draw();}catch(e){mod.ui.toast(String(e?.message||e).slice(0,140));}};
+            group.append(b);
+          }el.append(group);
+        }
+      };draw();return typeof tt.subscribe==='function'?tt.subscribe(draw):undefined;
+    }});
+  }
+};

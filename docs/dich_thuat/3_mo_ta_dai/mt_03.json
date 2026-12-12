@@ -1,0 +1,626 @@
+{
+ "lo": "mt_03",
+ "huong_dan": "Dịch từng \"vi\" sang ngôn ngữ đích. Trả về JSON phẳng {\"k\": \"bản dịch\"} đủ mọi k, giữ nguyên {bien}, thẻ <...>, \\n, các ký hiệu như · → ★ và khoảng trắng đầu/cuối. Xem HUONG_DAN_CHO_AI.md.",
+ "thuat_ngu": [
+  {
+   "vi": "Tiên Duyên",
+   "en": "Immortal Affinity",
+   "zh": "仙缘"
+  },
+  {
+   "vi": "Tiên Lộ",
+   "en": "Immortal Path",
+   "zh": "仙路"
+  },
+  {
+   "vi": "Đạo lữ",
+   "en": "Dao companion",
+   "zh": "道侣"
+  },
+  {
+   "vi": "Song tu",
+   "en": "Dual Cultivation",
+   "zh": "双修"
+  },
+  {
+   "vi": "Linh thú",
+   "en": "spirit beast",
+   "zh": "灵兽"
+  },
+  {
+   "vi": "Hóa Hình",
+   "en": "Transformation (beast takes human form)",
+   "zh": "化形"
+  },
+  {
+   "vi": "Ngự Linh",
+   "en": "Familiars",
+   "zh": "御灵"
+  },
+  {
+   "vi": "Gia thất",
+   "en": "Household",
+   "zh": "家室"
+  },
+  {
+   "vi": "Hảo cảm",
+   "en": "Favor",
+   "zh": "好感"
+  },
+  {
+   "vi": "Tu vi",
+   "en": "cultivation",
+   "zh": "修为"
+  },
+  {
+   "vi": "Cảnh giới",
+   "en": "realm",
+   "zh": "境界"
+  },
+  {
+   "vi": "Đột phá",
+   "en": "breakthrough",
+   "zh": "突破"
+  },
+  {
+   "vi": "Đan phương / Bí phương",
+   "en": "pill recipe / recipe",
+   "zh": "丹方"
+  },
+  {
+   "vi": "Đồng Sinh Đan",
+   "en": "Shared Life Pill",
+   "zh": "同生丹"
+  },
+  {
+   "vi": "kiếp (một lượt chơi/đời)",
+   "en": "life",
+   "zh": "世"
+  },
+  {
+   "vi": "NPC",
+   "en": "NPC",
+   "zh": "NPC"
+  },
+  {
+   "vi": "save",
+   "en": "save",
+   "zh": "存档"
+  },
+  {
+   "vi": "mod",
+   "en": "mod",
+   "zh": "模组"
+  },
+  {
+   "vi": "Chưa có",
+   "en": "None yet",
+   "zh": "尚无"
+  },
+  {
+   "vi": "Không có",
+   "en": "None",
+   "zh": "无"
+  },
+  {
+   "vi": "Thế giới sống",
+   "en": "Living World",
+   "zh": "活世界"
+  },
+  {
+   "vi": "Gia đình",
+   "en": "Family",
+   "zh": "家人"
+  },
+  {
+   "vi": "Kết giao",
+   "en": "Befriend",
+   "zh": "结交"
+  },
+  {
+   "vi": "Tỏ lòng",
+   "en": "Confess",
+   "zh": "表明心意"
+  },
+  {
+   "vi": "Xác nhận",
+   "en": "Confirm",
+   "zh": "确认"
+  },
+  {
+   "vi": "Huyết Linh Chi",
+   "en": "Blood Lingzhi",
+   "zh": "血灵芝"
+  },
+  {
+   "vi": "Tam Giai Yêu Đan",
+   "en": "Third-Rank Beast Core",
+   "zh": "三阶妖丹"
+  },
+  {
+   "vi": "Thân thiết",
+   "en": "Closeness",
+   "zh": "亲密"
+  },
+  {
+   "vi": "Vật phẩm",
+   "en": "Items",
+   "zh": "物品"
+  },
+  {
+   "vi": "Dữ liệu",
+   "en": "Data",
+   "zh": "数据"
+  },
+  {
+   "vi": "Thể chất",
+   "en": "Physique",
+   "zh": "体质"
+  },
+  {
+   "vi": "Gợi ý",
+   "en": "Hint",
+   "zh": "提示"
+  },
+  {
+   "vi": "Giới tính",
+   "en": "Gender",
+   "zh": "性别"
+  },
+  {
+   "vi": "Khôi phục",
+   "en": "Restore",
+   "zh": "恢复"
+  },
+  {
+   "vi": "Thần phẩm",
+   "en": "Divine Grade",
+   "zh": "神品"
+  },
+  {
+   "vi": "Ngỏ ý",
+   "en": "Propose",
+   "zh": "吐露心声"
+  },
+  {
+   "vi": "Cấu hình",
+   "en": "Settings",
+   "zh": "设置"
+  },
+  {
+   "vi": "Quan hệ",
+   "en": "Relation",
+   "zh": "关系"
+  },
+  {
+   "vi": "Tùy chọn",
+   "en": "Options",
+   "zh": "选项"
+  },
+  {
+   "vi": "Đã chọn",
+   "en": "Selected",
+   "zh": "已选"
+  },
+  {
+   "vi": "Quay lại",
+   "en": "Turn back",
+   "zh": "折返"
+  },
+  {
+   "vi": "Danh phận",
+   "en": "Bond",
+   "zh": "名分"
+  },
+  {
+   "vi": "Không dùng",
+   "en": "Never",
+   "zh": "不用"
+  },
+  {
+   "vi": "Tâm pháp",
+   "en": "Mind Art",
+   "zh": "心法"
+  },
+  {
+   "vi": "Không nhận",
+   "en": "Decline",
+   "zh": "不接"
+  },
+  {
+   "vi": "Giữ nguyên",
+   "en": "Unchanged",
+   "zh": "不变"
+  },
+  {
+   "vi": "Linh thảo",
+   "en": "Spirit Herb",
+   "zh": "灵草"
+  },
+  {
+   "vi": "Nhân vật",
+   "en": "Character",
+   "zh": "人物"
+  },
+  {
+   "vi": "Trong túi",
+   "en": "In pouch",
+   "zh": "袋中"
+  },
+  {
+   "vi": "Tối đa",
+   "en": "Max",
+   "zh": "最多"
+  },
+  {
+   "vi": "Cố nhân",
+   "en": "An Old Acquaintance",
+   "zh": "故人"
+  },
+  {
+   "vi": "Bắt đầu",
+   "en": "Start",
+   "zh": "开始"
+  },
+  {
+   "vi": "Có người",
+   "en": "Someone",
+   "zh": "有人"
+  },
+  {
+   "vi": "Huyết mạch",
+   "en": "Bloodline",
+   "zh": "血脉"
+  },
+  {
+   "vi": "Thông tin",
+   "en": "Info",
+   "zh": "信息"
+  },
+  {
+   "vi": "Tri kỷ",
+   "en": "Soulmate",
+   "zh": "知己"
+  },
+  {
+   "vi": "Đi theo",
+   "en": "Follow",
+   "zh": "跟着去"
+  }
+ ],
+ "muc": [
+  {
+   "k": "u4116",
+   "vi": "Bạn hiểu đây là NPC mới, không phải hồi sinh NPC cũ? Hảo cảm cũng bắt đầu lại; CHỈ có thể phục hồi nếu Sổ Lưu Duyên đã lưu chứng cứ cùng kiếp. Hãy Kết giao/Tỏ lòng lại bằng game sau khi tạo."
+  },
+  {
+   "k": "u4117",
+   "vi": "Thế giới sống: bản sao NPC chỉ để tra cứu, không thể chép trở lại Nhân Mạch. Dùng Chẩn đoán NPC hoặc tạo hiện thân MỚI nếu đủ điều kiện."
+  },
+  {
+   "k": "u4118",
+   "vi": "Cho {name} ăn 1 Tâm Giao Đan để cộng tối đa {BOND_PILL_GAIN} thân thiết (không vượt 100)? Không tự Hóa Hình khi chưa đủ cảnh giới.",
+   "bien": {
+    "name": "name",
+    "BOND_PILL_GAIN": "BOND_PILL_GAIN"
+   }
+  },
+  {
+   "k": "u4119",
+   "vi": "Kiểm tra và khôi phục liên kết NPC CŨ của {name}, giữ nguyên ID. Không tạo người mới. {v1} Hãy sao lưu save trước.",
+   "bien": {
+    "name": "name",
+    "v1": "sameSex?'Thao tác này cũng xác nhận kết lại Đạo Lữ cùng giới.':''"
+   }
+  },
+  {
+   "k": "u4120",
+   "vi": "Phục hồi bản sao đã lưu cho {name} với CHÍNH ID cũ? Giữ Gia Phả và các quan hệ. Hãy sao lưu trước.",
+   "bien": {
+    "name": "name"
+   }
+  },
+  {
+   "k": "u4121",
+   "vi": "Ghim NPC liên kết của {name}? Game sẽ không làm phai người quen vì lâu không gặp, nhưng vẫn có thể chết theo sinh tử gốc.",
+   "bien": {
+    "name": "name"
+   }
+  },
+  {
+   "k": "u4122",
+   "vi": "Phục hồi HẢO CẢM đã được lưu từ NPC cũ của {name} sang hiện thân NPC mới? Chỉ được làm MỘT lần, từ snapshot cùng kiếp, không chuyển danh phận Đạo Lữ, ký ức hay Gia Phả. Hãy xuất save dự phòng.",
+   "bien": {
+    "name": "name"
+   }
+  },
+  {
+   "k": "u4123",
+   "vi": "Đồng bộ tiến độ tu vi từ {name} sang NPC liên kết? Cần NPC thật do Tiên Duyên tạo. Chỉ nâng khi Linh thú tu cao hơn, không hạ cảnh giới NPC, không thay quan hệ hay danh phận. Tính theo tỷ lệ tiến độ mỗi tiểu cảnh, KHÔNG nhân đôi tu vi. Hãy sao lưu save trước.",
+   "bien": {
+    "name": "name"
+   }
+  },
+  {
+   "k": "u4124",
+   "vi": "Cấp cứu {name} bằng hồ sơ tối thiểu với CHÍNH ID cũ? Tuổi đặt lại 20; không lấy lại ký ức, tuổi và lịch sử đã mất. Chỉ dùng sau khi đã sao lưu.",
+   "bien": {
+    "name": "name"
+   }
+  },
+  {
+   "k": "u4125",
+   "vi": "Tái lập hồ sơ của {name} với CHÍNH ID cũ. Ưu tiên bản sao thật; nếu không có, chỉ phục dựng tối thiểu, tuổi đặt lại 20. KHÔNG tạo ID mới. Tôi đã sao lưu và chấp nhận mất thông tin cá nhân không còn bản sao.",
+   "bien": {
+    "name": "name"
+   }
+  },
+  {
+   "k": "u4126",
+   "vi": "Mỗi cá thể 1 lượt/tháng. Ghi ký ức và tăng Tín Nhiệm trong mod, không giả lập Tri Giác gốc, không cộng tu vi/vật phẩm."
+  },
+  {
+   "k": "u4127",
+   "vi": "Không nhận ra con đang chọn. Chọn đúng linh thú trong danh sách trước khi Dưỡng hoặc Biến hóa."
+  },
+  {
+   "k": "u4128",
+   "vi": "Chỉ xem và kiểm tra ảnh, không tiêu lượt Tri Giác và không thay đổi save. Ảnh tải lỗi có thể do Public ID, mạng hoặc chính sách trình duyệt; hãy kiểm tra Secure URL trong Cloudinary. Nút kiểm tra sẽ tải ảnh theo bộ lọc (tối đa 3 yêu cầu đồng thời)."
+  },
+  {
+   "k": "u4129",
+   "vi": "{name} tu luyện thành hình người, {who} mang linh tức của yêu tộc, thân phận là linh thú đồng hành. Dung mạo tùy tuổi, cảnh giới và Định Nhan.",
+   "bien": {
+    "name": "name",
+    "who": "who"
+   }
+  },
+  {
+   "k": "u4130",
+   "vi": "Ảnh lưu riêng trên trình duyệt/thiết bị này, không đi theo save hoặc file ZIP. Ảnh linh thú hiển thị trong bảng Tiên Duyên; ảnh NPC có thể xem tại đây. Không tự ghi đè ảnh NPC gốc hoặc ảnh của Họa Đồ Giám."
+  },
+  {
+   "k": "u4131",
+   "vi": "Chọn một NPC hoặc Ngự Linh từ save đang chơi, tải ảnh từ máy; ảnh được thu nhỏ 512×512 không cắt nhân vật, lưu bằng IndexedDB. Chọn lại để đổi, nhấn Khôi phục để xóa. Người chơi trên thiết bị khác cần nhập lại ảnh. Tùy chọn thay ảnh trong Ngự Linh gốc phải bật ở Cấu hình Mods; ảnh NPC game gốc do game/mod chân dung quản lý."
+  },
+  {
+   "k": "u4132",
+   "vi": "Hiện đã đủ 18 tuổi để khảo sát trưởng thành; không có biên nhận về ngày làm lễ hay thức tỉnh."
+  },
+  {
+   "k": "u4133",
+   "vi": "Tin từ Nhân Mạch: {v1} đã tiến lên đại cảnh giới {realm}. Giữa muôn ngả đường tu, cố nhân lại đi thêm một đoạn.",
+   "bien": {
+    "v1": "named(npcId)",
+    "realm": "realm"
+   }
+  },
+  {
+   "k": "u4134",
+   "vi": "Tin từ Nhân Mạch: {v1} đã qua đời. Một cái tên quen thuộc nay chỉ còn trong những trang ký ức.",
+   "bien": {
+    "v1": "named(npcId)"
+   }
+  },
+  {
+   "k": "u4135",
+   "vi": "Tin từ Nhân Mạch: {v1} thắng trận giao đấu với {v2}{v3}. Sóng gió ngoài tiên lộ chưa từng ngừng.",
+   "bien": {
+    "v1": "named(winner)",
+    "v2": "named(loser)",
+    "v3": "evt.died===true?', người thua đã bỏ mạng':''"
+   }
+  },
+  {
+   "k": "u4136",
+   "vi": "Linh tức lắng xuống. Người ấy rót một chén trà, đặt gần tay bạn: “Tiên lộ còn dài, hôm nay cứ nghỉ một lát.”"
+  },
+  {
+   "k": "u4137",
+   "vi": "Người ấy nắm tay bạn, khẽ nói: “Dẫu mai này phải vượt bao lần kiếp nạn, mong chúng ta vẫn có thể cùng ngắm một vầng trăng.”"
+  },
+  {
+   "k": "u4138",
+   "vi": "Bóng trúc lay ngoài hiên. Người ấy mỉm cười kể một chuyện vụn vặt, khiến phút tĩnh tọa bớt cô quạnh."
+  },
+  {
+   "k": "u4139",
+   "vi": "Hai luồng linh tức đã trở nên yên ổn. Người ấy khẽ hỏi bạn có mệt không rồi cùng thu dọn pháp trận."
+  },
+  {
+   "k": "u4140",
+   "vi": "Khoảnh khắc yên tĩnh kéo dài thêm một chút. Người ấy nhìn bạn, như còn một điều muốn nói nhưng chỉ mỉm cười."
+  },
+  {
+   "k": "u4141",
+   "vi": "Người ấy nhìn khoảng trời ngoài cửa sổ, khẽ nói: “Có người đồng hành, quãng đường xa cũng trở nên gần hơn.”"
+  },
+  {
+   "k": "u4142",
+   "vi": "Người ấy chậm rãi đẩy về phía bạn chén trà còn ấm. Giữa hai người vẫn có những điều phải học cách thấu hiểu."
+  },
+  {
+   "k": "u4143",
+   "vi": "Người ấy nhắc đến những việc phải làm ngày mai, rồi cất sổ lại: “Nhưng lúc này, ta muốn ở đây thêm một chút.”"
+  },
+  {
+   "k": "u4144",
+   "vi": "Trong hình người quen thuộc, người ấy vẫn giữ nét linh tính của thuở ban đầu: “Ta đã chọn đồng hành cùng ngươi, đâu chỉ vì một đoạn đường.”"
+  },
+  {
+   "k": "u4145",
+   "vi": "Linh thú nhẹ nhàng đáp lại cử chỉ chăm sóc của bạn. Sự gần gũi ấy chẳng cần thêm lời giải thích."
+  },
+  {
+   "k": "u4146",
+   "vi": "Ban đầu còn đôi chút ngập ngừng, linh thú đã chịu đứng lại bên bạn. Một sự tin tưởng nhỏ bé vừa nảy mầm."
+  },
+  {
+   "k": "u4147",
+   "vi": "Ánh sáng lướt trên lớp vảy. Linh thú khẽ chuyển mình, mặt nước bên cạnh nổi lên những gợn sóng mỏng."
+  },
+  {
+   "k": "u4148",
+   "vi": "Đôi cánh đang xòe dần khép xuống. Linh thú đứng yên cho bạn chạm nhẹ, ánh mắt đã bớt cảnh giác."
+  },
+  {
+   "k": "u4149",
+   "vi": "Linh thú đùa nghịch một lúc rồi bất ngờ quay lại, như muốn hỏi vì sao bạn không chơi cùng lâu hơn."
+  },
+  {
+   "k": "u4150",
+   "vi": "Không cần một tiếng gọi, linh thú vẫn bình yên ở gần bạn. Sự yên lặng ấy cũng là một lời đáp."
+  },
+  {
+   "k": "u4151",
+   "vi": "Trong hình người, người đồng hành nhẹ vòng tay ôm lấy bạn. Cả hai lặng yên, để những lo toan ngoài kia tan vào gió."
+  },
+  {
+   "k": "u4152",
+   "vi": "Bạn gối đầu lên đùi người đồng hành đã Hóa Hình. Người ấy khẽ vuốt tóc bạn: “Cứ nghỉ ngơi một lát.”"
+  },
+  {
+   "k": "u4153",
+   "vi": "Hình như linh thú vẫn nhớ buổi gặp gỡ ngày trước. Nó khẽ nghiêng đầu, đưa bạn trở lại một kỷ niệm yên bình."
+  },
+  {
+   "k": "u4154",
+   "vi": "Linh thú ngắm bạn thật lâu, như còn muốn thử thách hoặc tìm hiểu thêm. Rồi nó lại tiến gần hơn một bước."
+  },
+  {
+   "k": "u4155",
+   "vi": "Giữa chốn quen thuộc, linh thú bình thản tựa bên bạn. Có lẽ những lần chăm sóc trước đã trở thành điều khó quên."
+  },
+  {
+   "k": "u4156",
+   "vi": "Hai người đã mang danh Đạo Lữ trong Nhân Mạch. Hãy trân trọng những ngày còn có thể cùng tu hành."
+  },
+  {
+   "k": "u4157",
+   "vi": "Chỉ hiển thị năm từ save/game và biên nhận đã lưu. Không tự tạo hồi ức hoặc thay đổi quan hệ."
+  },
+  {
+   "k": "u4158",
+   "vi": "Nếu có dịp gặp mặt, một lời chào đúng mực sẽ mở đầu câu chuyện mà không ép người kia phải thân thiết ngay."
+  },
+  {
+   "k": "u4159",
+   "vi": "Có thể hỏi về những điều mới học được, lắng nghe câu trả lời trước khi kể về hành trình của mình."
+  },
+  {
+   "k": "u4160",
+   "vi": "Một buổi trà đàm nơi cả hai có mặt là cách phù hợp để hiểu nhau thêm; kết quả vẫn do hành động game quyết định."
+  },
+  {
+   "k": "u4161",
+   "vi": "Nếu có dịp tề tựu nơi đình trúc, hai bằng hữu có thể cùng đánh một ván cờ, vừa thưởng trà vừa trò chuyện."
+  },
+  {
+   "k": "u4162",
+   "vi": "Khi mưa lất phất bên hiên, hai tri kỷ có thể cùng xem một quyển sách cũ và trao đổi tâm đắc."
+  },
+  {
+   "k": "u4163",
+   "vi": "Nếu cùng trở về chốn nghỉ, hai người có thể khoác tay dạo qua vườn cây và những lối đá trong Linh Cư."
+  },
+  {
+   "k": "u4164",
+   "vi": "Đây là hình dung về một buổi cùng vận công dưới ánh đèn, không phải xác nhận Song Tu thành công hay phát thưởng tu vi."
+  },
+  {
+   "k": "u4165",
+   "vi": "Trong một khoảnh khắc nghỉ ngơi, một người có thể tựa đầu lên đùi người kia và nhẹ nhàng được vuốt tóc."
+  },
+  {
+   "k": "u4166",
+   "vi": "Giữa tiên môn phủ tuyết, hai người có thể cùng ngồi bên nhau ngắm cảnh và nhắc lại lời hẹn tương lai."
+  },
+  {
+   "k": "u4167",
+   "vi": "Một khoảnh khắc yên bình cho phép cả hai quan tâm đến cảm nhận của nhau mà không cần hứa hẹn mới."
+  },
+  {
+   "k": "u4168",
+   "vi": "Cảnh gợi ý chưa diễn ra, không được lưu vào Duyên Ký, không cộng hảo cảm và không thay đổi danh phận. Tranh minh họa chung, không xác nhận ngoại hình hay giới tính NPC trong save."
+  },
+  {
+   "k": "u4169",
+   "vi": "Cố nhân đã khuất. Chỉ có thể đọc lại những ký ức còn lưu, không thể giao tiếp hay tái tạo người cũ."
+  },
+  {
+   "k": "u4170",
+   "vi": "Đã là Đạo Lữ. Có thể thăm hỏi, tặng quà, đọc Duyên Ký hoặc Song Tu khi thỏa các điều kiện game; không cần kết giao lại."
+  },
+  {
+   "k": "u4171",
+   "vi": "Đã có danh phận thân thiết. Nếu muốn tiến tới Đạo Lữ, hãy dùng Kết giao / Tỏ lòng (game); game tự xác định Tỏ lòng hay Ngỏ ý và các điều kiện khác."
+  },
+  {
+   "k": "u4172",
+   "vi": "{gap}; {time}. {teaHint} Sau đó dùng Kết giao (game); các điều kiện khác vẫn do game xét.{caveat}",
+   "bien": {
+    "gap": "gap",
+    "time": "time",
+    "teaHint": "teaHint",
+    "caveat": "caveat"
+   }
+  },
+  {
+   "k": "u4173",
+   "vi": "Tu vi: Linh thú {petRealm} giai · tiểu cảnh {petStage} / NPC {npcRealm} đại cảnh · tiểu cảnh {npcStage}. Đồng bộ có xác nhận trong Tiên Tài.",
+   "bien": {
+    "petRealm": "row.petRealm",
+    "petStage": "row.petStage",
+    "npcRealm": "row.npcRealm",
+    "npcStage": "row.npcStage"
+   }
+  },
+  {
+   "k": "u4174",
+   "vi": "Chỉ gợi ý dựa trên dữ liệu save; game tự xét các điều kiện còn lại và xử lý thẻ NPC. Không tự tặng quà, ghim hoặc dò căn cốt."
+  },
+  {
+   "k": "u4175",
+   "vi": "Gia đình game 0.0.3 đang có thai kỳ: chưa đổi giới tính người chơi để tránh ảnh hưởng hồ sơ."
+  },
+  {
+   "k": "u4176",
+   "vi": "Âm Dương Chuyển Linh Đan: đã chuyển thành {v1}. Chỉ đổi giới tính người uống; không ảnh hưởng NPC.",
+   "bien": {
+    "v1": "nv.gioiTinh === 'nu' ? 'nữ' : 'nam'"
+   }
+  },
+  {
+   "k": "u4177",
+   "vi": "Nhân Yêu Đồng Sinh Đan: đã nhận 1 Đồng Sinh Ấn. Lần song tu thành công tiếp theo với Đạo Lữ khác giới đủ điều kiện sẽ có 100% cơ hội thụ thai, tiêu hao 1 ấn."
+  },
+  {
+   "k": "u4178",
+   "vi": "Linh chi song sắc hấp thu âm dương hòa khí. Linh thảo dùng chung cho hai đan phương gia thất."
+  },
+  {
+   "k": "u4179",
+   "vi": "Kiếp Thế giới sống: Cầu tự với Đạo Lữ khác giới trong Tiên Tài; tỷ lệ gốc ×2 (tối đa 95%) hoặc 75% với Linh thú Hóa Hình, con sinh theo Gia đình game. Kiếp cũ giữ cơ chế Đồng Sinh Ấn."
+  },
+  {
+   "k": "u4180",
+   "vi": "Người chơi uống từ túi để đổi giới tính bản thân. Muốn NPC đổi giới tính, dùng nút ở Nhân Mạch. Muốn linh thú đổi giới tính, chọn linh thú trong Ngự Linh → menu Tiên Duyên → Dưỡng · Chuyển Linh Đan. Tứ Hung cần Sơn Hải bản tương thích. Không thay tuổi, cảnh giới hoặc quan hệ."
+  },
+  {
+   "k": "u4181",
+   "vi": "Học để luyện Âm Dương Chuyển Linh Đan; uống để tự đổi giới tính hoặc tặng cho NPC để đổi giới tính NPC."
+  },
+  {
+   "k": "u4182",
+   "vi": "Lưỡng Nghi Linh Chi làm chủ dược; Tam Giai Yêu Đan dẫn yêu khí; Huyết Linh Chi dưỡng sinh khí."
+  },
+  {
+   "k": "u4183",
+   "vi": "Dưỡng thai: thêm một cơ hội 20% di truyền thể chất Tiên Duyên từ Linh thú Hóa Hình đủ điều kiện, chỉ khi con sinh thật và chưa có thể chất/huyết mạch. Không dùng trực tiếp trong Túi."
+  },
+  {
+   "k": "u4184",
+   "vi": "Tâm pháp Thần phẩm hệ Hỏa–Mộc, có thể tìm được khi đánh bại tu sĩ cảnh giới phù hợp. Lấy Mộc sinh Hỏa, lấy hai mạch đồng điều làm căn cơ. Khi đặt trên kinh mạch và có Đạo Lữ đang Đồng Hành, người tu được tăng hiệu quả chỉ số, sát thương và tỉ lệ đột phá."
+  }
+ ]
+}

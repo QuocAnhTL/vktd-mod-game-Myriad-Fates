@@ -1,0 +1,10 @@
+# VKT Beta.2 RC23: packaged, native-loader YAML; do NOT also mod.addContent() these IDs.
+- id: item.van_kiep_tien_tai_dan_luan_hoi
+  ten: Đan Luân Hồi
+  loai: dan_duoc
+  pham_cap: 6
+  canh_gioi: 4
+  gia: 50000
+  mo_ta: Đan dược kỳ dị do Tiên Tài tạo ra. Khi dùng, cộng 1 điểm Luân Hồi vào meta.
+  dung:
+  - van_kiep_tien_tai_tang_diem_luan_hoi: 1

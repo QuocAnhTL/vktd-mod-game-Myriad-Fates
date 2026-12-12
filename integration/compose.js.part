@@ -1,0 +1,164 @@
+  const ROOT_ID = 'van_kiep_tien_tai';
+  const children = [
+    {entry: taMach, option: 'ta_mach', label: 'Tà Mạch', panel: 'ta_mach'},
+    {entry: khaiTong, option: 'khai_tong', label: 'Khai Tông Lập Thành', panel: 'lanh_dia'},
+    {entry: amThuc, option: 'am_thuc', label: 'Ẩm Thực · Ngự Trù', panel: 'bep_linh'}
+  ];
+  const isOn = (child, mod) => mod.options?.[child.option] !== false;
+  // Both upstream UIs dispatch using the historical owner. Only route messages
+  // originating inside this package. Global game and other mods keep their API.
+  function routeGame(tt, enabled, readyUi) {
+    // Native story/receipt dialogs are painted by the game, below our fixed overlay.
+    // Close only for these explicit user actions, before dispatch; never replay the action.
+    const nativeDialogActions = new Set(['npc_song_tu','linh_thu_song_tu','tuc_can_song_tu_2014','khung_duyen_song_tu_2018']);
+    const dispatch = (owner, name, args) => {
+      if(readyUi && owner===ROOT_ID && nativeDialogActions.has(name) && typeof window!=='undefined' && window.vktTienDuyenHub?.active()) window.vktTienDuyenHub.close();
+      return tt.game.modAction(enabled.some(c => c.entry.id === owner) ? ROOT_ID : owner, name, args);
+    };
+    const game = new Proxy({}, {get(_, key) {
+      if (key === 'modAction') return dispatch;
+      const value = tt.game[key];
+      return typeof value === 'function' ? value.bind(tt.game) : value;
+    }});
+    return new Proxy({}, {get: (_, key) => key === 'game' ? game : key==='ui' && readyUi ? readyUi : tt[key]});
+  }
+  function childHandle(tt, parent, owner) {
+    let tickIndex = 0;
+    // Game chỉ coi cờ giữ việc là hiệu lực khi mod ghi trong đó đang chạy (isModActive); mod con không phải mod thật.
+    // Tà Mạch ghi cờ bằng ID gói mẹ (kèm nhãn riêng); cờ cũ mang ID mod con vẫn được gỡ.
+    const jobOwner = owner === 'vkt_ta_mach' ? ROOT_ID : owner;
+    const jobLabel = 'Dịch ước Tà Mạch';
+    function hooks(ctx, hookName) {
+      const npc = tt.core?.['character/mod_npc'];
+      return {
+        data: () => ctx.run.modData?.[owner],
+        setData(value) {
+          if (value === undefined) { if (ctx.run.modData) delete ctx.run.modData[owner]; return; }
+          const json = JSON.stringify(value);
+          if (json === undefined || json.length > 256 * 1024) throw Error('Dữ liệu mod con vượt giới hạn game.');
+          (ctx.run.modData ??= {})[owner] = JSON.parse(json);
+        },
+        random: () => ctx.rngFor('mod:' + owner + ':' + hookName).next(),
+        createNpc: npc?.createModNpc && (opts => npc.createModNpc(ctx, owner, opts)),
+        reserveNpc: npc?.reserveNpc && ((id, opts) => npc.reserveNpc(ctx, jobOwner, id, opts)),
+        releaseNpc: npc?.releaseNpc && (id => {
+          if (jobOwner !== owner) {
+            const job = ctx.run.npc?.[id]?.modJob;
+            if (job && job.mod === jobOwner && job.label === jobLabel) npc.releaseNpc(ctx, jobOwner, id);
+          }
+          npc.releaseNpc(ctx, owner, id);
+        })
+      };
+    }
+    return {
+      log: (...args) => parent.log('[' + owner + ']', ...args),
+      ui: parent.ui,
+      options: owner === 'vkt_am_thuc' ? {get do_kho(){return parent.options?.am_do_kho||'can_bang';},get thong_bao(){return parent.options?.am_thong_bao!==false;},get hao_year_cap(){return parent.options?.hao_year_cap??'15';}} : (parent.options||{}),
+      addRealm: typeof parent.addRealm==='function' ? (decl) => parent.addRealm(decl) : undefined,
+      addEffect(name,fn,opts) {
+        return parent.addEffect(name,(value,ctx,effect)=>fn(value,ctx,effect,hooks(ctx,'effect:'+name)),opts);
+      },
+      addAction(name, fn) {
+        parent.addAction(name, (ctx, args) => fn(ctx, args, hooks(ctx, 'action:' + name)));
+      },
+      addTickHook(fn) {
+        const key = 'mod:' + owner + ':tick:' + tickIndex++;
+        parent.addTickHook((ctx, years) => fn(ctx, years, hooks(ctx, key)));
+      },
+      modify(point, fn) {
+        parent.modify(point, input => fn(input, {
+          // RC47: modifier có thể chạy trước pha ready (tt.game chưa có) -> không được ném lỗi, trả undefined để modifier bỏ qua.
+        data: () => {
+          let state;
+          try { state = tt.game?.store?.getState?.(); } catch (_) { state = undefined; }
+          if (state === undefined || state === null) { try { state = tt.state(); } catch (_) { state = undefined; } }
+          return state?.run?.modData?.[owner];
+        }
+        }));
+      }
+    };
+  }
+  // UI adapter: keep the actual game registry and native panels. Only this package
+  // gets the wrapper; never patch game globals or another mod's UI methods.
+  function vkt40UiAdapter(ui, defs) {
+    if(!ui)return ui;
+    const hub=()=>typeof window!=='undefined'?window.vktTienDuyenHub:null;
+    const kit=ui.kit && new Proxy({}, {get(_,key){
+      const val=ui.kit[key];if(typeof val!=='function')return val;
+      if(key==='modal')return (...args)=>{if(hub()?.active())hub().close();return val.apply(ui.kit,args);};
+      return val.bind(ui.kit);
+    }});
+    return new Proxy({}, {get(_,key){
+      if(key==='kit')return kit;
+      const val=ui[key];if(typeof val!=='function')return val;
+      if(key==='addPanel'&&defs)return decl=>{const result=val.call(ui,decl);if(decl?.id&&typeof decl.mount==='function')defs.set(decl.id,decl);return result;};
+      if(key==='openPanel')return (id,...args)=>{if(hub()?.navigatePanel(id))return; if(hub()?.active())hub().close();return val.call(ui,id,...args);};
+      if(key==='gamePanel')return (...args)=>{if(hub()?.active())hub().close();return val.apply(ui,args);};
+      if(key==='confirm')return (...args)=>{
+        const restore=hub()?.active()?hub().suspend():()=>{};
+        try{const result=val.apply(ui,args);if(result&&typeof result.then==='function')return Promise.resolve(result).finally(restore);restore();return result;}catch(err){restore();throw err;}
+      };
+      return val.bind(ui);
+    }});
+  }
+  // RC56: ghi lỗi thật (không phải lỗi người chơi) của hành động/nhịp thời gian vào sổ lỗi rồi ném lại như cũ.
+  function guardMod(tt, mod) {
+    const wrap = (where, fn) => function (...args) {
+      try { return fn.apply(this, args); } catch (e) { vktNotice.error(where, e, tt); throw e; }
+    };
+    return new Proxy(mod, { get(target, key) {
+      const v = target[key];
+      if (key === 'addAction' && typeof v === 'function') return (name, fn) => v.call(target, name, wrap('action:' + name, fn));
+      if (key === 'addTickHook' && typeof v === 'function') return (fn) => v.call(target, wrap('tick', fn));
+      if (key === 'addEffect' && typeof v === 'function') return (name, fn, opts) => v.call(target, name, wrap('effect:' + name, fn), opts);
+      return typeof v === 'function' ? v.bind(target) : v;
+    } });
+  }
+  function start(phase, tt, mod) {
+    if (phase === 'boot') mod = guardMod(tt, mod);
+    if (phase === 'boot') vktI18n.registerBoot(mod);
+    const enabled = children.filter(child => isOn(child, mod));
+    const defs=new Map();
+    const ui=phase==='ready'?vkt40UiAdapter(mod.ui,defs):null;
+    const parent=ui?new Proxy({}, {get(_,key){if(key==='ui')return ui;const v=mod[key];return typeof v==='function'?v.bind(mod):v;}}):mod;
+    const routed = routeGame(tt, enabled, phase==='ready'?vkt40UiAdapter(tt.ui):null);
+    base[phase](routed, parent);
+    for (const {entry} of enabled) entry[phase](routed, childHandle(routed, parent, entry.id));
+    // Keep static food effects and added realms declared even when their optional UI
+    // is disabled: otherwise existing item ids/realm save data become invalid.
+    if (phase==='boot') for (const child of children) {
+      if (!enabled.includes(child) && child.option==='am_thuc')
+        child.entry.boot(routed,childHandle(routed,mod,child.entry.id));
+    }
+    // Chỉ khai báo cảnh giới cho save cũ (không giao diện), luôn chạy ở pha boot.
+    if (phase==='boot') phiThang.boot(routed,childHandle(routed,mod,phiThang.id));
+    // RC50: Tàng Phương Các luôn bật (nguồn đan phương ổn định).
+    vktTangPhuong[phase](routed,childHandle(routed,parent,vktTangPhuong.id));
+    if (enabled.some(c=>c.option==='ta_mach')) rc37Dark[phase](routed,childHandle(routed,parent,'vkt_ta_mach'));
+    if (enabled.some(c=>c.option==='khai_tong')) rc37Shops[phase](routed,childHandle(routed,parent,'van_kiep_khai_tong_lap_thanh'));
+    if (phase === 'boot') parent.addTickHook(ctx => vktCouncil.tick(ctx));
+    if (phase !== 'ready') return;
+    vktCouncil.setToast(text => mod.ui?.toast?.(text));
+    parent.ui.addPanel({
+      id: 'dien_nghi_su_rc46', title: 'Điện Nghị Sự', fab: false,
+      mount(el) { return vktCouncilMount(el, tt, mod); }
+    });
+    parent.ui.addPanel({
+      id: 'mod_phu', title: 'Bật/tắt mod phụ', fab: false,
+      mount(el) { mountModuleSettings(el, tt, parent); }
+    });
+    parent.ui.addPanel({
+      id: 'cap_nhat_rc45', title: 'Cập nhật Tiên Duyên', fab: false,
+      mount(el) { return vktUpdateMount(el, tt, mod); }
+    });
+    parent.ui.addPanel({
+      id: 'ban_dich_rc48', title: 'Bản dịch', fab: false,
+      mount(el) { vktI18n.mountPanel(el, tt); }
+    });
+    vktUpdateAutoCheck(tt, mod);
+    vktI18n.start();
+    installVkt39Hub(tt, mod, defs);
+  }
+  window.tuTienMods ??= [];
+  window.tuTienMods.push({...base, boot(tt, mod) {start('boot', tt, mod);},
+    ready(tt, mod) {start('ready', tt, mod);}});

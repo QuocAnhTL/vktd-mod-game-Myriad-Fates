@@ -1,0 +1,548 @@
+[
+ [
+  "Gắn cạnh phải (máy tính)",
+  "Dock to the right (desktop)",
+  "停靠右侧（电脑）",
+  0
+ ],
+ [
+  "Giảng pháp cho đệ tử (20 linh khí)",
+  "Lecture the disciples (20 spirit energy)",
+  "为弟子讲法（20灵气）",
+  0
+ ],
+ [
+  "Sum họp gia tộc (20 lương)",
+  "Family gathering (20 food)",
+  "家族团聚（20粮食）",
+  0
+ ],
+ [
+  "Chưa có đệ tử tiêu biểu",
+  "No notable disciples yet",
+  "尚无代表弟子",
+  0
+ ],
+ [
+  "Chưa có hộ gia đình",
+  "No households yet",
+  "尚无住户",
+  0
+ ],
+ [
+  "Còn {n} năm mới mở lại",
+  "{n} years until available again",
+  "还需{n}年才能再次开启",
+  1
+ ],
+ [
+  "Mỗi 10 năm/lần · đệ tử tín nhiệm +8, người tín nhiệm ≥80 thêm 1 công trạng",
+  "Every 10 years · disciples +8 trust; those at ≥80 trust gain 1 merit",
+  "每10年一次 · 弟子信任+8，信任≥80者功绩+1",
+  0
+ ],
+ [
+  "Mỗi 3 năm/lần · mỗi hộ +1 phục vụ, lòng dân +5",
+  "Every 3 years · each household +1 service, morale +5",
+  "每3年一次 · 每户服务+1，民心+5",
+  0
+ ],
+ [
+  "Mỗi 10 năm mới mở giảng pháp một lần.",
+  "Lectures can only be held once every 10 years.",
+  "每10年只能讲法一次。",
+  0
+ ],
+ [
+  "Chưa có đệ tử tiêu biểu nào để giảng pháp.",
+  "There are no notable disciples to lecture.",
+  "没有可讲法的代表弟子。",
+  0
+ ],
+ [
+  "Giảng pháp cần 20 linh khí trong kho tông môn.",
+  "A lecture needs 20 spirit energy in the sect store.",
+  "讲法需要宗门库中20灵气。",
+  0
+ ],
+ [
+  "Mỗi 3 năm mới tổ chức sum họp một lần.",
+  "A gathering can only be held once every 3 years.",
+  "每3年只能团聚一次。",
+  0
+ ],
+ [
+  "Chưa có hộ gia đình nào trong sổ để sum họp.",
+  "There are no households in the register to gather.",
+  "名册中没有可团聚的住户。",
+  0
+ ],
+ [
+  "Sum họp cần 20 lương thực.",
+  "A gathering needs 20 food.",
+  "团聚需要20粮食。",
+  0
+ ],
+ [
+  "Giảng pháp cho {n} đệ tử: tín nhiệm +8; {m} người tín nhiệm cao được thêm 1 công trạng.",
+  "Lectured {n} disciples: trust +8; {m} high-trust disciples gained 1 merit.",
+  "为{n}名弟子讲法：信任+8；{m}名高信任者功绩+1。",
+  1
+ ],
+ [
+  "Sum họp {n} hộ: mỗi hộ +1 phục vụ, lòng dân +5.",
+  "Gathered {n} households: each +1 service, morale +5.",
+  "团聚{n}户：每户服务+1，民心+5。",
+  1
+ ],
+ [
+  "Tâm sự · {x}: “{q}”",
+  "Heart-to-heart · {x}: “{q}”",
+  "谈心 · {x}：“{q}”",
+  1
+ ],
+ [
+  "Năm nay đã tâm sự với người này.",
+  "You already had a heart-to-heart with this person this year.",
+  "今年已与此人谈过心。",
+  0
+ ],
+ [
+  "Tâm sự · Năm nay đã trò chuyện với Ly Long.",
+  "Heart-to-heart · You already talked with Ly Long this year.",
+  "谈心 · 今年已与螭龙聊过。",
+  0
+ ],
+ [
+  "Tâm sự · Ly Long: “{q}”",
+  "Heart-to-heart · Ly Long: “{q}”",
+  "谈心 · 螭龙：“{q}”",
+  1
+ ],
+ [
+  "Tụ hội Dịch Ước · {n} LT",
+  "Contract gathering · {n} SS",
+  "契约聚会 · {n}灵石",
+  1
+ ],
+ [
+  "Tụ hội Dịch Ước: còn {n} năm mới mở lại.",
+  "Contract gathering: {n} years until available again.",
+  "契约聚会：还需{n}年才能再次开启。",
+  1
+ ],
+ [
+  "Cần ít nhất 2 người phục dịch còn hiệu lực để tụ hội.",
+  "At least 2 active servants are needed for a gathering.",
+  "至少需要2名有效的服役者才能聚会。",
+  0
+ ],
+ [
+  "Năm nay đã tâm sự với Ly Long.",
+  "You already talked with Ly Long this year.",
+  "今年已与螭龙谈过心。",
+  0
+ ],
+ [
+  "Chủ đề tâm sự đã đổi, hãy mở lại.",
+  "The conversation topic changed; please reopen.",
+  "谈心话题已变，请重新打开。",
+  0
+ ],
+ [
+  "Lựa chọn tâm sự không hợp lệ.",
+  "Invalid conversation choice.",
+  "谈心选项无效。",
+  0
+ ],
+ [
+  "Chủ đề tâm sự đã đổi, hãy mở lại bảng Tà Mạch.",
+  "The conversation topic changed; reopen the Evil Path panel.",
+  "谈心话题已变，请重新打开邪脉面板。",
+  0
+ ],
+ [
+  "Game từ chối tâm sự.",
+  "The game refused the conversation.",
+  "游戏拒绝了谈心。",
+  0
+ ],
+ [
+  "Ta… nhớ quê. Đã lâu chưa về thăm mẹ già.",
+  "I… miss home. It's been so long since I visited my old mother.",
+  "我……想家了。很久没回去看望老母亲了。",
+  0
+ ],
+ [
+  "Hứa cho về thăm khi hết hạn ước",
+  "Promise a visit home when the contract ends",
+  "答应契约期满后让其回乡探望",
+  0
+ ],
+ [
+  "Người ấy cúi đầu cảm tạ, lời hứa được ghi nhớ.",
+  "They bow in thanks; the promise is remembered.",
+  "对方低头道谢，这个承诺被记在心里。",
+  0
+ ],
+ [
+  "Ngồi nghe kể chuyện quê nhà",
+  "Sit and listen to stories of home",
+  "坐下来听其讲家乡的事",
+  0
+ ],
+ [
+  "Câu chuyện quê nhà làm không khí bớt nặng nề.",
+  "Stories of home lighten the heavy air.",
+  "家乡的故事让气氛轻松了些。",
+  0
+ ],
+ [
+  "Gạt đi: ước chưa xong thì đừng nhắc",
+  "Brush it off: don't mention it until the contract is done",
+  "一口回绝：契约未完就别提",
+  0
+ ],
+ [
+  "Người ấy im lặng, ánh mắt tối lại.",
+  "They fall silent, their eyes darkening.",
+  "对方沉默下来，眼神黯淡。",
+  0
+ ],
+ [
+  "Việc nhiều quá, ta e không gánh nổi.",
+  "There's so much work; I fear I can't bear it.",
+  "活太多了，我怕撑不住。",
+  0
+ ],
+ [
+  "Cho nghỉ vài hôm",
+  "Give a few days off",
+  "让其休息几天",
+  0
+ ],
+ [
+  "Được nghỉ ngơi, người ấy làm việc chăm hơn hẳn.",
+  "After resting, they work much harder.",
+  "休息过后，对方干活勤快多了。",
+  0
+ ],
+ [
+  "Động viên cố thêm chút nữa",
+  "Encourage them to hold on a little longer",
+  "鼓励其再坚持一下",
+  0
+ ],
+ [
+  "Lời động viên giúp người ấy gượng dậy.",
+  "The encouragement helps them pull themselves together.",
+  "这番鼓励让对方重新振作。",
+  0
+ ],
+ [
+  "Quát bảo im lặng làm tiếp",
+  "Snap at them to shut up and keep working",
+  "喝令其闭嘴继续干活",
+  0
+ ],
+ [
+  "Người ấy làm tiếp trong uất ức.",
+  "They keep working, seething with resentment.",
+  "对方满腹委屈地继续干活。",
+  0
+ ],
+ [
+  "Người ngoài đồn ngươi là tà tu… có thật không?",
+  "People say you're an evil cultivator… is it true?",
+  "外人都说你是邪修……是真的吗？",
+  0
+ ],
+ [
+  "Thừa nhận thật lòng",
+  "Admit it honestly",
+  "坦诚承认",
+  0
+ ],
+ [
+  "Sự thẳng thắn khiến người ấy tin hơn, nhưng lời đồn cũng lan thêm.",
+  "Honesty earns more trust, but the rumor spreads further.",
+  "坦诚让对方更信任你，但传言也传得更广。",
+  0
+ ],
+ [
+  "Lảng sang chuyện khác",
+  "Change the subject",
+  "岔开话题",
+  0
+ ],
+ [
+  "Người ấy không hỏi nữa, nhưng vẫn còn nghi.",
+  "They stop asking, but still have doubts.",
+  "对方不再追问，但仍心存疑虑。",
+  0
+ ],
+ [
+  "Dọa người ấy giữ im lặng",
+  "Threaten them into silence",
+  "威胁其闭嘴",
+  0
+ ],
+ [
+  "Tin đồn tạm lắng, nỗi sợ thì ở lại.",
+  "The rumor dies down for now; the fear remains.",
+  "传言暂时平息，恐惧却留了下来。",
+  0
+ ],
+ [
+  "Hết hạn ước, ta muốn mở một quán trà nhỏ.",
+  "When the contract ends, I want to open a small tea house.",
+  "契约期满后，我想开一间小茶馆。",
+  0
+ ],
+ [
+  "Khích lệ ước mơ ấy",
+  "Encourage that dream",
+  "鼓励这个梦想",
+  0
+ ],
+ [
+  "Người ấy bật cười, lần đầu tiên thật lòng.",
+  "They laugh, truly sincere for the first time.",
+  "对方笑了，第一次发自真心。",
+  0
+ ],
+ [
+  "Im lặng lắng nghe",
+  "Listen quietly",
+  "静静倾听",
+  0
+ ],
+ [
+  "Được lắng nghe, người ấy thấy nhẹ lòng.",
+  "Having been heard, they feel lighter.",
+  "被倾听后，对方心里轻松了。",
+  0
+ ],
+ [
+  "Chê cười ước mơ viển vông",
+  "Mock the far-fetched dream",
+  "嘲笑这不切实际的梦想",
+  0
+ ],
+ [
+  "Người ấy cười gượng rồi lảng đi.",
+  "They force a smile and drift away.",
+  "对方勉强笑了笑，转身走开。",
+  0
+ ],
+ [
+  "Đêm qua có kẻ lạ rình ngoài cửa.",
+  "Last night a stranger was lurking outside the door.",
+  "昨夜有个陌生人在门外窥探。",
+  0
+ ],
+ [
+  "Hứa sẽ bảo vệ người ấy",
+  "Promise to protect them",
+  "答应保护对方",
+  0
+ ],
+ [
+  "Người ấy yên tâm hơn khi biết có người che chở.",
+  "They feel safer knowing someone has their back.",
+  "知道有人庇护，对方安心了许多。",
+  0
+ ],
+ [
+  "Dạy cách cài then, dựng trận nhỏ",
+  "Teach them to bar the door and set a small array",
+  "教其插好门闩、布个小阵",
+  0
+ ],
+ [
+  "Một trận pháp nhỏ được dựng, đêm sau yên ổn.",
+  "A small array is set; the next night is peaceful.",
+  "布下小阵后，第二夜平安无事。",
+  0
+ ],
+ [
+  "Bảo người ấy tự lo",
+  "Tell them to look after themselves",
+  "让其自己想办法",
+  0
+ ],
+ [
+  "Người ấy thức trắng đêm canh cửa.",
+  "They stay up all night guarding the door.",
+  "对方整夜未眠守着门。",
+  0
+ ],
+ [
+  "Long Đàm đêm nay lặng quá… ngươi có bao giờ thấy cô đơn không?",
+  "Dragon Pool is so still tonight… do you ever feel lonely?",
+  "今夜龙潭好安静……你可曾觉得孤单？",
+  0
+ ],
+ [
+  "Có, nhưng giờ đã có ngươi",
+  "Yes, but now I have you",
+  "会，但现在有你了",
+  0
+ ],
+ [
+  "Ly Long khẽ cười, đuôi rồng quẫy nhẹ mặt nước.",
+  "Ly Long smiles softly, her dragon tail gently stirring the water.",
+  "螭龙轻轻一笑，龙尾轻拂水面。",
+  0
+ ],
+ [
+  "Tu tiên thì quen rồi",
+  "A cultivator gets used to it",
+  "修仙之人早就习惯了",
+  0
+ ],
+ [
+  "Ly Long gật đầu, như đã đoán trước câu ấy.",
+  "Ly Long nods, as if she expected that answer.",
+  "螭龙点点头，仿佛早料到这个回答。",
+  0
+ ],
+ [
+  "Lảng sang chuyện tu luyện",
+  "Change the subject to cultivation",
+  "把话题转到修炼上",
+  0
+ ],
+ [
+  "Ly Long nhìn ngươi một lúc rồi thôi không hỏi.",
+  "Ly Long looks at you for a while, then stops asking.",
+  "螭龙看了你一会儿，便不再问了。",
+  0
+ ],
+ [
+  "Vảy ta có còn sáng như hôm đầu gặp ngươi không?",
+  "Are my scales still as bright as the day we met?",
+  "我的鳞片还像初见你那天一样亮吗？",
+  0
+ ],
+ [
+  "Còn sáng hơn cả trăng",
+  "Brighter than the moon",
+  "比月亮还亮",
+  0
+ ],
+ [
+  "Ly Long quay mặt đi giấu nụ cười.",
+  "Ly Long turns away to hide her smile.",
+  "螭龙转过脸去，藏起笑意。",
+  0
+ ],
+ [
+  "Có vài vết xước, để ta chăm cho",
+  "A few scratches; let me tend to them",
+  "有几道划痕，我来帮你打理",
+  0
+ ],
+ [
+  "Ly Long ngoan ngoãn để ngươi lau vảy.",
+  "Ly Long obediently lets you polish her scales.",
+  "螭龙乖乖地让你擦拭鳞片。",
+  0
+ ],
+ [
+  "Vảy rồng thì sao mà chẳng giống nhau",
+  "Dragon scales all look the same anyway",
+  "龙鳞不都一个样",
+  0
+ ],
+ [
+  "Ly Long phì một làn sương lạnh rồi bơi xa.",
+  "Ly Long puffs out a cold mist and swims away.",
+  "螭龙喷出一团冷雾，游远了。",
+  0
+ ],
+ [
+  "Ta mơ thấy một con sông rất xa… ngươi nghĩ đó là quê của ta sao?",
+  "I dreamed of a faraway river… do you think it's my home?",
+  "我梦见一条很远的河……你觉得那是我的故乡吗？",
+  0
+ ],
+ [
+  "Khi đủ sức, ta sẽ cùng ngươi tìm",
+  "When I'm strong enough, I'll search for it with you",
+  "等我足够强大，我陪你去找",
+  0
+ ],
+ [
+  "Ly Long tựa đầu vào vai ngươi thật lâu.",
+  "Ly Long rests her head on your shoulder for a long time.",
+  "螭龙把头靠在你肩上，久久不动。",
+  0
+ ],
+ [
+  "Kể cho ta nghe giấc mơ ấy",
+  "Tell me about that dream",
+  "给我讲讲那个梦",
+  0
+ ],
+ [
+  "Ly Long kể về dòng sông và những ngọn đèn trôi.",
+  "Ly Long tells of the river and the drifting lanterns.",
+  "螭龙讲起那条河和顺流漂走的灯。",
+  0
+ ],
+ [
+  "Chỉ là mơ thôi",
+  "It's just a dream",
+  "只是个梦罢了",
+  0
+ ],
+ [
+  "Ly Long im lặng, mắt hơi buồn.",
+  "Ly Long falls silent, her eyes a little sad.",
+  "螭龙沉默了，眼里有些失落。",
+  0
+ ],
+ [
+  "Ngươi thích mưa hay nắng?",
+  "Do you prefer rain or sunshine?",
+  "你喜欢下雨还是晴天？",
+  0
+ ],
+ [
+  "Mưa, vì ngươi thích nước",
+  "Rain, because you love water",
+  "下雨，因为你喜欢水",
+  0
+ ],
+ [
+  "Ly Long gọi một cơn mưa nhỏ chỉ quanh hai người.",
+  "Ly Long summons a little rain just around the two of you.",
+  "螭龙唤来一场只落在你们两人周围的小雨。",
+  0
+ ],
+ [
+  "Nắng, để ngươi phơi vảy",
+  "Sunshine, so you can sun your scales",
+  "晴天，好让你晒晒鳞片",
+  0
+ ],
+ [
+  "Ly Long nằm dài dưới nắng, mắt lim dim.",
+  "Ly Long stretches out in the sun, eyes half closed.",
+  "螭龙在阳光下舒展身子，眼睛半眯。",
+  0
+ ],
+ [
+  "Sao cũng được",
+  "Either is fine",
+  "都行",
+  0
+ ],
+ [
+  "Ly Long bĩu môi: \"Trả lời cho có.\"",
+  "Ly Long pouts: \"What a lazy answer.\"",
+  "螭龙撇撇嘴：“敷衍。”",
+  0
+ ]
+]

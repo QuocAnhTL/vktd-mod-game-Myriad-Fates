@@ -1,0 +1,1582 @@
+{
+ "lo": "ui_09",
+ "huong_dan": "Dịch từng \"vi\" sang ngôn ngữ đích. Trả về JSON phẳng {\"k\": \"bản dịch\"} đủ mọi k, giữ nguyên {bien}, thẻ <...>, \\n, các ký hiệu như · → ★ và khoảng trắng đầu/cuối. Xem HUONG_DAN_CHO_AI.md.",
+ "thuat_ngu": [
+  {
+   "vi": "Tiên Duyên",
+   "en": "Immortal Affinity",
+   "zh": "仙缘"
+  },
+  {
+   "vi": "Tà Mạch",
+   "en": "Heterodox Lineage",
+   "zh": "邪脉"
+  },
+  {
+   "vi": "Khai Tông",
+   "en": "Sect Founding",
+   "zh": "开宗"
+  },
+  {
+   "vi": "Đạo lữ",
+   "en": "Dao companion",
+   "zh": "道侣"
+  },
+  {
+   "vi": "Song tu",
+   "en": "Dual Cultivation",
+   "zh": "双修"
+  },
+  {
+   "vi": "Linh thú",
+   "en": "spirit beast",
+   "zh": "灵兽"
+  },
+  {
+   "vi": "Hóa Hình",
+   "en": "Transformation (beast takes human form)",
+   "zh": "化形"
+  },
+  {
+   "vi": "Ngự Linh",
+   "en": "Familiars",
+   "zh": "御灵"
+  },
+  {
+   "vi": "Họa Quyển",
+   "en": "Painted Scroll",
+   "zh": "画卷"
+  },
+  {
+   "vi": "Gia thất",
+   "en": "Household",
+   "zh": "家室"
+  },
+  {
+   "vi": "Hảo cảm",
+   "en": "Favor",
+   "zh": "好感"
+  },
+  {
+   "vi": "Tu vi",
+   "en": "cultivation",
+   "zh": "修为"
+  },
+  {
+   "vi": "Cảnh giới",
+   "en": "realm",
+   "zh": "境界"
+  },
+  {
+   "vi": "Đột phá",
+   "en": "breakthrough",
+   "zh": "突破"
+  },
+  {
+   "vi": "Linh thạch",
+   "en": "spirit stones",
+   "zh": "灵石"
+  },
+  {
+   "vi": "Linh căn",
+   "en": "Spiritual Root",
+   "zh": "灵根"
+  },
+  {
+   "vi": "Đan phương / Bí phương",
+   "en": "pill recipe / recipe",
+   "zh": "丹方"
+  },
+  {
+   "vi": "Truyền thừa",
+   "en": "inheritance",
+   "zh": "传承"
+  },
+  {
+   "vi": "Đồng Sinh Đan",
+   "en": "Shared Life Pill",
+   "zh": "同生丹"
+  },
+  {
+   "vi": "kiếp (một lượt chơi/đời)",
+   "en": "life",
+   "zh": "世"
+  },
+  {
+   "vi": "NPC",
+   "en": "NPC",
+   "zh": "NPC"
+  },
+  {
+   "vi": "save",
+   "en": "save",
+   "zh": "存档"
+  },
+  {
+   "vi": "mod",
+   "en": "mod",
+   "zh": "模组"
+  },
+  {
+   "vi": "Chưa có",
+   "en": "None yet",
+   "zh": "尚无"
+  },
+  {
+   "vi": "Ly Long",
+   "en": "Chi Dragon",
+   "zh": "螭龙"
+  },
+  {
+   "vi": "Không có",
+   "en": "None",
+   "zh": "无"
+  },
+  {
+   "vi": "Huyền Quy",
+   "en": "Mystic Tortoise",
+   "zh": "玄龟"
+  },
+  {
+   "vi": "Hỏa Loan",
+   "en": "Fire Luan",
+   "zh": "火鸾"
+  },
+  {
+   "vi": "Nhật ký",
+   "en": "Journal",
+   "zh": "日志"
+  },
+  {
+   "vi": "Thanh Loan",
+   "en": "Azure Luan",
+   "zh": "青鸾"
+  },
+  {
+   "vi": "Thế giới sống",
+   "en": "Living World",
+   "zh": "活世界"
+  },
+  {
+   "vi": "Kết giao",
+   "en": "Befriend",
+   "zh": "结交"
+  },
+  {
+   "vi": "Bí phương",
+   "en": "Recipe",
+   "zh": "丹方"
+  },
+  {
+   "vi": "Tỏ lòng",
+   "en": "Confess",
+   "zh": "表明心意"
+  },
+  {
+   "vi": "Thân thiết",
+   "en": "Closeness",
+   "zh": "亲密"
+  },
+  {
+   "vi": "Vật phẩm",
+   "en": "Items",
+   "zh": "物品"
+  },
+  {
+   "vi": "Dữ liệu",
+   "en": "Data",
+   "zh": "数据"
+  },
+  {
+   "vi": "Thanh Tâm Thảo",
+   "en": "Clear Heart Grass",
+   "zh": "清心草"
+  },
+  {
+   "vi": "Gợi ý",
+   "en": "Hint",
+   "zh": "提示"
+  },
+  {
+   "vi": "Trạng thái",
+   "en": "State",
+   "zh": "状态"
+  },
+  {
+   "vi": "Giới tính",
+   "en": "Gender",
+   "zh": "性别"
+  },
+  {
+   "vi": "Khôi phục",
+   "en": "Restore",
+   "zh": "恢复"
+  },
+  {
+   "vi": "Tất cả",
+   "en": "All",
+   "zh": "全部"
+  },
+  {
+   "vi": "Chưa mở",
+   "en": "Unopened",
+   "zh": "未开"
+  },
+  {
+   "vi": "Công pháp",
+   "en": "Techniques",
+   "zh": "功法"
+  },
+  {
+   "vi": "Cấu hình",
+   "en": "Settings",
+   "zh": "设置"
+  },
+  {
+   "vi": "Quan hệ",
+   "en": "Relation",
+   "zh": "关系"
+  },
+  {
+   "vi": "Tùy chọn",
+   "en": "Options",
+   "zh": "选项"
+  },
+  {
+   "vi": "Tương tác",
+   "en": "Interact",
+   "zh": "互动"
+  },
+  {
+   "vi": "Đan dược",
+   "en": "Pills",
+   "zh": "丹药"
+  },
+  {
+   "vi": "Đan trong túi",
+   "en": "Pills in pouch",
+   "zh": "储物袋中的丹药"
+  },
+  {
+   "vi": "Danh phận",
+   "en": "Bond",
+   "zh": "名分"
+  },
+  {
+   "vi": "Tầm bảo",
+   "en": "Treasure Seeker",
+   "zh": "寻宝"
+  },
+  {
+   "vi": "Tài nguyên",
+   "en": "Resources",
+   "zh": "资源"
+  },
+  {
+   "vi": "Nâng bậc",
+   "en": "Raise Tier",
+   "zh": "提升阶位"
+  },
+  {
+   "vi": "Trong túi",
+   "en": "In pouch",
+   "zh": "袋中"
+  },
+  {
+   "vi": "Tối đa",
+   "en": "Max",
+   "zh": "最多"
+  },
+  {
+   "vi": "Cố nhân",
+   "en": "An Old Acquaintance",
+   "zh": "故人"
+  },
+  {
+   "vi": "Hoạt động",
+   "en": "Active",
+   "zh": "生效"
+  },
+  {
+   "vi": "Huyết mạch",
+   "en": "Bloodline",
+   "zh": "血脉"
+  },
+  {
+   "vi": "Thư viện",
+   "en": "The Library",
+   "zh": "书院"
+  },
+  {
+   "vi": "Con cái",
+   "en": "Children",
+   "zh": "儿女"
+  },
+  {
+   "vi": "Song linh căn",
+   "en": "Dual Spiritual Root",
+   "zh": "双灵根"
+  },
+  {
+   "vi": "Thiên linh căn",
+   "en": "Heavenly Spiritual Root",
+   "zh": "天灵根"
+  }
+ ],
+ "muc": [
+  {
+   "k": "u1806",
+   "vi": " Không có quà lần này."
+  },
+  {
+   "k": "u1807",
+   "vi": " Duyên ngộ +{extraPercent}%.",
+   "bien": {
+    "extraPercent": "extraPercent"
+   }
+  },
+  {
+   "k": "u1808",
+   "vi": " Gia thất: đã có thai kỳ."
+  },
+  {
+   "k": "u1809",
+   "vi": "Tâm Khế đã Song Tu trong năm này; không cộng thưởng lặp."
+  },
+  {
+   "k": "u1810",
+   "vi": "Không tính được tu vi Song Tu Tâm Khế an toàn theo cảnh giới."
+  },
+  {
+   "k": "u1811",
+   "vi": "{template}: Song Tu Tâm Khế ({bond}/100 thân thiết, không cần Đạo Lữ)",
+   "bien": {
+    "template": "familiar.name || familiar.template",
+    "bond": "bond"
+   }
+  },
+  {
+   "k": "u1812",
+   "vi": " ID vật phẩm có trong YAML tĩnh của ZIP. JS không đăng ký trùng."
+  },
+  {
+   "k": "u1813",
+   "vi": "Ảnh riêng · Tiên Duyên"
+  },
+  {
+   "k": "u1814",
+   "vi": "✧ Kết thành Đạo Lữ: {v1} · Danh phận đã được xác lập.",
+   "bien": {
+    "v1": "npc.ten || 'NPC'"
+   }
+  },
+  {
+   "k": "u1815",
+   "vi": "Chưa tải được tranh sự kiện; hãy xem nội dung bên dưới."
+  },
+  {
+   "k": "u1816",
+   "vi": "Chưa có tranh phù hợp cho linh thú này; sự kiện vẫn hoạt động bình thường."
+  },
+  {
+   "k": "u1817",
+   "vi": "Chưa tải được tranh; tương tác vẫn được giữ."
+  },
+  {
+   "k": "u1818",
+   "vi": "Thân thiết: {v1} · Năm {v2}",
+   "bien": {
+    "v1": "scene.stage || 'Chưa rõ'",
+    "v2": "Math.max(0, Math.floor(Number(scene.year) || 0))"
+   }
+  },
+  {
+   "k": "u1819",
+   "vi": "✧ {name} đã tặng bạn: {gift}",
+   "bien": {
+    "name": "scene.name",
+    "gift": "scene.gift"
+   }
+  },
+  {
+   "k": "u1820",
+   "vi": "Khép lại"
+  },
+  {
+   "k": "u1821",
+   "vi": "thành công"
+  },
+  {
+   "k": "u1823",
+   "vi": " · phẩm {grade}",
+   "bien": {
+    "grade": "evt.grade"
+   }
+  },
+  {
+   "k": "u1824",
+   "vi": "Đột phá {v1} · cảnh giới {v2}{v3}",
+   "bien": {
+    "v1": "evt?.success ? 'thành công' : 'chưa thành'",
+    "v2": "evt?.realm ?? '?'",
+    "v3": "evt?.grade ? ` · phẩm ${evt.grade}` : ''"
+   }
+  },
+  {
+   "k": "u1825",
+   "vi": "Nhận {id} ×{v1}",
+   "bien": {
+    "id": "def.ten || evt.id",
+    "v1": "Math.floor(Number(evt.count) || 1)"
+   }
+  },
+  {
+   "k": "u1826",
+   "vi": "[Tiên Duyên Alpha.13] Không ghi được chuyện Nhân Mạch:"
+  },
+  {
+   "k": "u1827",
+   "vi": "[Tiên Duyên Alpha.13] Không đăng ký được event "
+  },
+  {
+   "k": "u1828",
+   "vi": "Tiên Tài · Linh thú"
+  },
+  {
+   "k": "u1829",
+   "vi": "🐾 Linh thú",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1830",
+   "vi": "🤝 Nhân Mạch",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1831",
+   "vi": "👪 Gia thất",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1832",
+   "vi": "⚙ Khác",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1833",
+   "vi": "Chế độ mod · Bật/tắt nhóm tính năng",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1834",
+   "vi": "Đang kiểm tra quyền Tiện ích xuyên kiếp…",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1835",
+   "vi": "Mua quyền bằng",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1836",
+   "vi": "2.500 điểm luân hồi",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1837",
+   "vi": "Mua quyền vĩnh viễn · 2.500 điểm (trước kiếp)",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1838",
+   "vi": "Mã kích hoạt vĩnh viễn (nhập một lần trên trình duyệt)",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1839",
+   "vi": "Kích hoạt",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1840",
+   "vi": "Tiện ích tu luyện",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1841",
+   "vi": "Bật · thêm đồ, tài nguyên vô hạn, tua năm",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1842",
+   "vi": "Tắt · chỉ chơi Linh thú / Đạo Lữ",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1843",
+   "vi": "Giao diện Gia thất",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1844",
+   "vi": "Gọn · chỉ hiện trạng thái chính",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1845",
+   "vi": "Đầy đủ · hiện cả phần giải thích",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1846",
+   "vi": "Duyên Ký sau Song Tu",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1847",
+   "vi": "Đầy đủ",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1848",
+   "vi": "Ngắn",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1849",
+   "vi": "Tắt thông báo (vẫn lưu truyện)",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1850",
+   "vi": "Lưu chế độ mod",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1851",
+   "vi": "Kiểm tra ổn định · Chỉ đọc",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1852",
+   "vi": "Đang đọc cấu hình hiện tại…",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1853",
+   "vi": "🧩 Mod con · Tiên Duyên",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1854",
+   "vi": "Chưa có mod con đăng ký.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1855",
+   "vi": "Kiểm tra tương thích Tà Mạch / Khai Tông · chỉ đọc",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1856",
+   "vi": "📖 Duyên Ký · Xem lại",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1857",
+   "vi": "Chưa có kỷ niệm trong kiếp này.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1858",
+   "vi": "📜 Học nhanh bí phương · Trong túi",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1859",
+   "vi": "Đang kiểm tra bí phương trong túi…",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1860",
+   "vi": "📜 Học nhanh bí phương đang có",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1861",
+   "vi": "⚒ Vạn Linh · Luyện Bảo & Truyền Thừa",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1862",
+   "vi": "Chưa có dữ liệu kiếp.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1863",
+   "vi": "Chưa có dữ liệu thưởng truyền thừa.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1864",
+   "vi": "📖 Duyên Cảnh · Thế Giới Sống",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1865",
+   "vi": "Chưa có chuyện Nhân Mạch được ghi.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1866",
+   "vi": "📜 Truyện truyền thừa cũ (4) · mở khi cần",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1867",
+   "vi": "Mở Truyền Thừa Hỏa Lân",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1868",
+   "vi": "Mở Truyền Thừa Thanh Loan",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1869",
+   "vi": "Mở Truyền Thừa Hỏa Loan",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1870",
+   "vi": "Mở Truyền Thừa Huyền Quy",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1871",
+   "vi": "🩸 Beta.2 · Huyết Mạch & Linh Cư",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1872",
+   "vi": "Huyết Mạch Đồ Giám",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1873",
+   "vi": "Nâng bậc cảnh quan Linh Cư",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1874",
+   "vi": "📚 Bách Linh Đồ Giám · Cá thể đang sở hữu",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1875",
+   "vi": "Xem Linh thú và Ly Long hiện có, tâm tính, thân thiết, nơi nghỉ. Chỉ đọc, không ghi save.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1876",
+   "vi": "Mở Bách Linh Đồ Giám",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1877",
+   "vi": "Họa Quyển Tiên Duyên · Thư viện tranh linh thú",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1878",
+   "vi": "🎨 Mở Họa Quyển ·",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1879",
+   "vi": "Linh thú · Tâm Khế",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1880",
+   "vi": "Số Hóa Hình Đan trong túi: đang tải…",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1881",
+   "vi": "Danh sách linh thú sẽ hiện tại đây.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1882",
+   "vi": "Chưa chọn linh thú.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1883",
+   "vi": "♾️ Tâm Khế Xuyên Kiếp · 1 Linh thú Đạo Lữ",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1884",
+   "vi": "Đang kiểm tra khế ước xuyên kiếp…",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1885",
+   "vi": "♾️ Chọn mang qua kiếp sau",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1886",
+   "vi": "Bỏ lựa chọn",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1887",
+   "vi": "♡ Liên kết Nhân Mạch (18+)",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1888",
+   "vi": "✦ Tâm Khế Tiến Giai",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1889",
+   "vi": "Tâm tính linh thú sẽ hiện khi chọn.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1890",
+   "vi": "📖 Tâm tính &amp; Ký ức · Xem nhật ký",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1891",
+   "vi": "🧭 Đồng Hành Tu Tiên · 1 hoạt động mỗi tháng",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1892",
+   "vi": "Du ngoạn: thân thiết · Tầm bảo: quà loài · Đồng tu: tâm đắc. Mỗi tháng 1 lượt.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1893",
+   "vi": "Chọn linh thú để xem lịch hoạt động.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1894",
+   "vi": "🌿 Du ngoạn",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1895",
+   "vi": "💎 Tầm bảo",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1896",
+   "vi": "☯ Đồng tu",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1897",
+   "vi": "📜 Nhật ký đồng hành",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1898",
+   "vi": "🏡 Linh Thú Cư · Quần cư",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1899",
+   "vi": "Chọn linh thú để xem khu cư trú gợi ý.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1900",
+   "vi": "Khu cư trú",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1901",
+   "vi": "Ảnh nền khu cư trú",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1902",
+   "vi": "Khu này chưa có ảnh riêng.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1903",
+   "vi": "🏡 Bố trí nơi nghỉ",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1904",
+   "vi": "🌿 Chăm nom",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1905",
+   "vi": "📜 Nhật ký an cư",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1906",
+   "vi": "🏞 Toàn cảnh Linh Cư",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1907",
+   "vi": "🖼 Xem 9 tranh Linh Cư",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1908",
+   "vi": "Tranh linh thú · dạng thú hoặc Hóa Hình (thủy mặc)",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1909",
+   "vi": "Thao tác thường dùng ở",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1910",
+   "vi": "Ngự Linh → 🐾 Tiên Tài",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1911",
+   "vi": ". Chọn đúng linh thú trong cửa sổ đó.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1912",
+   "vi": "Ôm/Gối đùi: dùng lượt Tri Giác. Xem thử ảnh không tốn lượt.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1913",
+   "vi": "Song tu Tâm Khế: Hóa Hình và 100 thân thiết, không cần NPC/Đạo Lữ.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1914",
+   "vi": "Xem thử ảnh Ôm",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1915",
+   "vi": "Xem thử ảnh Gối đùi",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1916",
+   "vi": "☯ Song Tu Tâm Khế",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1917",
+   "vi": "☯ Song Tu Tâm Khế / Đạo Lữ",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1918",
+   "vi": "Phát hiện NPC liên kết đã mất. Hãy xuất save dự phòng trước khi cứu hộ.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1919",
+   "vi": "Công cụ bổ sung",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1920",
+   "vi": "Xem lại tranh Tri Giác gần nhất",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1921",
+   "vi": "Nhận diện giới tính",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1922",
+   "vi": "Mở lượt Tri Giác thứ 2 (save cũ)",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1923",
+   "vi": "Kiểm tra / Khôi phục NPC cũ",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1924",
+   "vi": "Phục hồi bản sao NPC (nếu có)",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1925",
+   "vi": "Cấp cứu NPC cũ (dự phòng, cần sao lưu)",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1926",
+   "vi": "📌 Ghim NPC liên kết · chống phai",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1927",
+   "vi": "💠 Phục hồi hảo cảm có chứng cứ",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1928",
+   "vi": "Chọn một Linh thú để kiểm tra bản lưu duyên cũ. Không tự khôi phục quan hệ.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1929",
+   "vi": "Dự phòng khi menu Ngự Linh không hiện",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1930",
+   "vi": "Dưỡng · Tâm Giao Đan (+20 thân thiết)",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1931",
+   "vi": "Biến hóa thú ↔ người (Ngũ giai)",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1932",
+   "vi": "Kết Đạo Lữ (kiếp cũ)",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1933",
+   "vi": "Nhân Mạch · Quản lý Đạo Lữ / NPC",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1934",
+   "vi": "Tương tác và quan hệ theo luật Nhân Mạch của game.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1935",
+   "vi": "Chọn NPC trong danh sách để mở các thao tác quan hệ.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1936",
+   "vi": "Chưa chọn NPC.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1937",
+   "vi": "Đồng bộ chân dung từ Ngự Linh · liên kết NPC",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1938",
+   "vi": "Trà Hội Kết Giao: chọn người quen để xem điều kiện.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1939",
+   "vi": "📖 Duyên Ký Cố Nhân · Dấu mốc Bằng Hữu / Đạo Lữ",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1940",
+   "vi": "Chọn một người trong Nhân Mạch để xem Duyên Ký.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1941",
+   "vi": "🫖 Góc Chuyện Cố Nhân · Cảnh gợi ý Bằng Hữu / Đạo Lữ",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1942",
+   "vi": "Cảnh chỉ để đọc, KHÔNG phải kỷ niệm đã xảy ra hay một thao tác tăng hảo cảm.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1943",
+   "vi": "Chọn một người đã gặp để xem gợi ý câu chuyện.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1944",
+   "vi": "Tranh minh họa chung; không đại diện chân dung NPC trong save.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1945",
+   "vi": "Đổi cảnh gợi ý",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1946",
+   "vi": "☯ Oan Gia Hóa Duyên · Tà Mạch / Hóa Oán",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1947",
+   "vi": "Chọn một kẻ thù để xem đường Hóa Oán.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1948",
+   "vi": "Hóa Oán · +12 hảo cảm (1 Thanh Tâm Thảo)",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1949",
+   "vi": "🧭 Chỉ Dẫn Kết Duyên · Điều kiện hiện tại",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1950",
+   "vi": "Chọn một NPC để xem gợi ý theo luật game.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1951",
+   "vi": "Đang kiểm tra mod đi kèm…",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1952",
+   "vi": "Chẩn đoán tương thích máy",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1953",
+   "vi": "Chẩn đoán mod đi kèm",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1954",
+   "vi": "Kiểm tra 4 vật phẩm từng báo lỗi",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1955",
+   "vi": "Kiểm tra ảnh Tiên Tài",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1956",
+   "vi": "+100 hảo cảm & Bằng Hữu",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1957",
+   "vi": "Thăm người này",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1958",
+   "vi": "Trà Hội · +10 hảo cảm",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1959",
+   "vi": "Kết giao / Tỏ lòng (game)",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1960",
+   "vi": "Đồng Sinh Đan · Cầu tự",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1961",
+   "vi": "Cho NPC uống Chuyển Linh Đan",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1962",
+   "vi": "Đặt làm Đạo Lữ",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1963",
+   "vi": "Lưỡng Nghi · Song Tu",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1964",
+   "vi": "Gia thất · Con cái & Đan dược",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1965",
+   "vi": "Gia Phả · 0/",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1966",
+   "vi": "người con",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1967",
+   "vi": "Đang đọc trạng thái Gia thất…",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1968",
+   "vi": "Đang tải Gia Phả…",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1969",
+   "vi": "Huyết mạch hậu duệ · Đang tải…",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1970",
+   "vi": "Dị tượng · Chưa khảo sát hậu duệ.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1971",
+   "vi": "Xem toàn bộ Gia Phả",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1972",
+   "vi": "Huyết Mạch Gia Phả",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1973",
+   "vi": "Nghi Thức Thức Tỉnh",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1974",
+   "vi": "Gia Phả xem ba người gần nhất; Huyết Mạch chỉ đọc dữ liệu game.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1975",
+   "vi": "Giới tính muốn chọn khi luân hồi",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1976",
+   "vi": "Lưu giới tính kiếp sau",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1977",
+   "vi": "Chưa lưu.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1978",
+   "vi": "💮 Gia Thất · Chính Thất & Thiếp Thất",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1979",
+   "vi": "Đang đối chiếu danh phận game...",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1980",
+   "vi": "Chưa có Đạo Lữ.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1981",
+   "vi": "Chọn Đạo Lữ đã kết duyên trong game",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1982",
+   "vi": "Chưa có Đạo Lữ",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1983",
+   "vi": "Xếp danh xưng Thiếp Thất",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1984",
+   "vi": "Bỏ danh xưng",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1985",
+   "vi": "Mở Nhân Mạch để kết duyên",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1986",
+   "vi": "Ứng viên phải tiến tới Đạo Lữ bằng luật game.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1987",
+   "vi": "🌿 Dưỡng Thai · Thiên Tài Địa Bảo",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1988",
+   "vi": "Đang kiểm tra thai kỳ...",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1989",
+   "vi": "Chọn vật phẩm dưỡng thai",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1990",
+   "vi": "Thai Nguyên Linh Lộ · tới Song Linh Căn",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1991",
+   "vi": "Ngũ Hành Dưỡng Mạch Đan · tới Thiên Linh Căn",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1992",
+   "vi": "Cửu Chuyển Bảo Thai Liên · duyên Thần Thể",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1993",
+   "vi": "Đăng ký dưỡng thai",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1994",
+   "vi": "Hủy lượt chờ",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1995",
+   "vi": "Kiểm tra sau sinh",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1996",
+   "vi": "Đang kiểm tra hai đan và đan phương…",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1997",
+   "vi": "Chế độ mang thai tự nhiên",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1998",
+   "vi": "Bật · NPC nhân loại có xác suất",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u1999",
+   "vi": "Tắt · Chỉ có thai khi có Đồng Sinh Ấn",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u2000",
+   "vi": "Lưu lựa chọn mang thai",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u2001",
+   "vi": "Quy tắc mang thai, sử dụng đan và sinh con",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u2002",
+   "vi": "Kiếp mới: dùng nút Cầu tự Đồng Sinh Đan ở Nhân Mạch. Kiếp cũ: giữ Đồng Sinh Ấn từ trước.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u2003",
+   "vi": "☯ Tục Căn · Chữa di chứng",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u2004",
+   "vi": "Trạng thái trị liệu…",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u2005",
+   "vi": "☯ Truyền công pháp cho Đạo Lữ đang chọn",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u2006",
+   "vi": "💊 Tự trị liệu · mất 15% tu vi",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u2007",
+   "vi": "☯ Hợp Mạch · hai người mỗi người 5%",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u2008",
+   "vi": "Bù tỷ lệ đột phá, chưa xóa nhãn di chứng game gốc.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u2009",
+   "vi": "Save cũ còn bật tài nguyên vô hạn. Có thể tắt mà không cần mua quyền mới.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u2010",
+   "vi": "Tắt vô hạn của save cũ",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u2011",
+   "vi": "Tiện ích tùy chọn · Vật phẩm & Thời gian",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u2012",
+   "vi": "Tài nguyên vô hạn",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u2013",
+   "vi": "Linh thạch giữ ở mức vô hạn; vật phẩm đã dùng không bị trừ.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u2014",
+   "vi": "Đang kiểm tra…",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u2015",
+   "vi": "Thêm vật phẩm",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u2016",
+   "vi": "Tối đa 100 món/lần",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u2017",
+   "vi": "Tất cả vật phẩm đã nạp (game + mod)",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u2018",
+   "vi": "Vật phẩm Tiên Duyên",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u2019",
+   "vi": "Vật phẩm mod khác",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u2020",
+   "vi": "Tìm từ danh mục game đã nạp, bao gồm các mod đang bật.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u2021",
+   "vi": "Kiểm tra danh mục & lỗi nạp mod",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u2022",
+   "vi": "Chưa chọn vật phẩm.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u2023",
+   "vi": "Tua thời gian",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u2024",
+   "vi": "Tuổi —",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u2025",
+   "vi": "+1 năm",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u2026",
+   "vi": "+5 năm",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u2027",
+   "vi": "+10 năm",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u2028",
+   "vi": "+50 năm",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u2029",
+   "vi": "+100 năm",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u2030",
+   "vi": "Nhật ký hành trình · 60 sự kiện gần nhất",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u2031",
+   "vi": "Chưa có sự kiện được ghi lại.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u2033",
+   "vi": "Trở lại giao diện theo nhóm"
+  },
+  {
+   "k": "u2034",
+   "vi": "Hiện mọi mục như giao diện cũ"
+  },
+  {
+   "k": "u2035",
+   "vi": "Thao tác không thành công."
+  },
+  {
+   "k": "u2036",
+   "vi": "Đã kích hoạt vĩnh viễn trên trình duyệt này: dùng cho mọi kiếp và save tại đây."
+  },
+  {
+   "k": "u2037",
+   "vi": "Đã mở quyền vĩnh viễn trong save này: các kiếp sau không cần nhập mã hay mua lại."
+  },
+  {
+   "k": "u2038",
+   "vi": "Tiện ích đã mở và đang bật"
+  },
+  {
+   "k": "u2039",
+   "vi": "Tiện ích đã mở nhưng đang ẩn"
+  },
+  {
+   "k": "u2040",
+   "vi": "Tiện ích chưa mở"
+  },
+  {
+   "k": "u2041",
+   "vi": "gọn"
+  },
+  {
+   "k": "u2042",
+   "vi": "đầy đủ"
+  },
+  {
+   "k": "u2043",
+   "vi": "{v1} · Gia thất {v2}.",
+   "bien": {
+    "v1": "unlocked ? (opts.utilitiesEnabled ? 'Tiện ích đã mở và đang bật' : 'Tiện ích đã mở nhưng đang ẩn') : 'Tiện ích chưa mở'",
+    "v2": "opts.familySimple ? 'gọn' : 'đầy đủ'"
+   }
+  },
+  {
+   "k": "u2044",
+   "vi": "Không tìm thấy NPC còn sống phù hợp."
+  },
+  {
+   "k": "u2045",
+   "vi": " (còn {v1})",
+   "bien": {
+    "v1": "Math.ceil(affinityLeft)"
+   }
+  },
+  {
+   "k": "u2046",
+   "vi": " (còn {v1} năm)",
+   "bien": {
+    "v1": "Math.ceil(yearsLeft)"
+   }
+  },
+  {
+   "k": "u2047",
+   "vi": "Trà Hội +10 (trần 65); hồi 3 năm/người, 3 buổi/năm, phải cùng nơi; đã dùng {used}/3 buổi. ",
+   "bien": {
+    "used": "tea.used"
+   }
+  },
+  {
+   "k": "u2048",
+   "vi": "Trà Hội: chọn một người quen để xem điều kiện."
+  },
+  {
+   "k": "u2049",
+   "vi": "Chọn NPC để xem điều kiện."
+  },
+  {
+   "k": "u2050",
+   "vi": "• Năm {year} · {tag}: {text}",
+   "bien": {
+    "year": "e.year",
+    "tag": "e.tag",
+    "text": "e.text"
+   }
+  },
+  {
+   "k": "u2051",
+   "vi": "Chưa có mốc kỷ niệm có năm được ghi nhận."
+  },
+  {
+   "k": "u2052",
+   "vi": "Không có cảnh gợi ý cho người chưa gặp, đã khuất hoặc mối quan hệ hiện tại."
+  },
+  {
+   "k": "u2053",
+   "vi": "Chưa có đường dẫn ảnh; cảnh chữ vẫn hoạt động."
+  },
+  {
+   "k": "u2054",
+   "vi": "Chưa đủ dữ liệu để gợi ý."
+  },
+  {
+   "k": "u2055",
+   "vi": "Chọn một NPC để xem điều kiện kết duyên hiện tại."
+  },
+  {
+   "k": "u2056",
+   "vi": "Không rõ giới tính"
+  },
+  {
+   "k": "u2057",
+   "vi": " · Đã dùng Chuyển Linh Đan (năm {year})",
+   "bien": {
+    "year": "lastChange.year"
+   }
+  }
+ ]
+}

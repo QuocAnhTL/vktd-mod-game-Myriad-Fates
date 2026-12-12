@@ -1,0 +1,815 @@
+{
+ "lo": "mt_05",
+ "huong_dan": "Dịch từng \"vi\" sang ngôn ngữ đích. Trả về JSON phẳng {\"k\": \"bản dịch\"} đủ mọi k, giữ nguyên {bien}, thẻ <...>, \\n, các ký hiệu như · → ★ và khoảng trắng đầu/cuối. Xem HUONG_DAN_CHO_AI.md.",
+ "thuat_ngu": [
+  {
+   "vi": "Tiên Duyên",
+   "en": "Immortal Affinity",
+   "zh": "仙缘"
+  },
+  {
+   "vi": "Đạo lữ",
+   "en": "Dao companion",
+   "zh": "道侣"
+  },
+  {
+   "vi": "Song tu",
+   "en": "Dual Cultivation",
+   "zh": "双修"
+  },
+  {
+   "vi": "Linh thú",
+   "en": "spirit beast",
+   "zh": "灵兽"
+  },
+  {
+   "vi": "Hóa Hình",
+   "en": "Transformation (beast takes human form)",
+   "zh": "化形"
+  },
+  {
+   "vi": "Ngự Linh",
+   "en": "Familiars",
+   "zh": "御灵"
+  },
+  {
+   "vi": "Gia thất",
+   "en": "Household",
+   "zh": "家室"
+  },
+  {
+   "vi": "Hảo cảm",
+   "en": "Favor",
+   "zh": "好感"
+  },
+  {
+   "vi": "Tu vi",
+   "en": "cultivation",
+   "zh": "修为"
+  },
+  {
+   "vi": "Cảnh giới",
+   "en": "realm",
+   "zh": "境界"
+  },
+  {
+   "vi": "Linh thạch",
+   "en": "spirit stones",
+   "zh": "灵石"
+  },
+  {
+   "vi": "Đan phương / Bí phương",
+   "en": "pill recipe / recipe",
+   "zh": "丹方"
+  },
+  {
+   "vi": "kiếp (một lượt chơi/đời)",
+   "en": "life",
+   "zh": "世"
+  },
+  {
+   "vi": "NPC",
+   "en": "NPC",
+   "zh": "NPC"
+  },
+  {
+   "vi": "save",
+   "en": "save",
+   "zh": "存档"
+  },
+  {
+   "vi": "mod",
+   "en": "mod",
+   "zh": "模组"
+  },
+  {
+   "vi": "Chưa có",
+   "en": "None yet",
+   "zh": "尚无"
+  },
+  {
+   "vi": "Không có",
+   "en": "None",
+   "zh": "无"
+  },
+  {
+   "vi": "Huyền Quy",
+   "en": "Mystic Tortoise",
+   "zh": "玄龟"
+  },
+  {
+   "vi": "Hỏa Loan",
+   "en": "Fire Luan",
+   "zh": "火鸾"
+  },
+  {
+   "vi": "Nhật ký",
+   "en": "Journal",
+   "zh": "日志"
+  },
+  {
+   "vi": "Thanh Loan",
+   "en": "Azure Luan",
+   "zh": "青鸾"
+  },
+  {
+   "vi": "Thế giới sống",
+   "en": "Living World",
+   "zh": "活世界"
+  },
+  {
+   "vi": "Gia đình",
+   "en": "Family",
+   "zh": "家人"
+  },
+  {
+   "vi": "Kết giao",
+   "en": "Befriend",
+   "zh": "结交"
+  },
+  {
+   "vi": "Bí phương",
+   "en": "Recipe",
+   "zh": "丹方"
+  },
+  {
+   "vi": "Tỏ lòng",
+   "en": "Confess",
+   "zh": "表明心意"
+  },
+  {
+   "vi": "Xác nhận",
+   "en": "Confirm",
+   "zh": "确认"
+  },
+  {
+   "vi": "Nhập môn",
+   "en": "Initiate",
+   "zh": "入门"
+  },
+  {
+   "vi": "Huyết Linh Chi",
+   "en": "Blood Lingzhi",
+   "zh": "血灵芝"
+  },
+  {
+   "vi": "Tam Giai Yêu Đan",
+   "en": "Third-Rank Beast Core",
+   "zh": "三阶妖丹"
+  },
+  {
+   "vi": "Thân thiết",
+   "en": "Closeness",
+   "zh": "亲密"
+  },
+  {
+   "vi": "Vật phẩm",
+   "en": "Items",
+   "zh": "物品"
+  },
+  {
+   "vi": "Dữ liệu",
+   "en": "Data",
+   "zh": "数据"
+  },
+  {
+   "vi": "Thể chất",
+   "en": "Physique",
+   "zh": "体质"
+  },
+  {
+   "vi": "Thanh Tâm Thảo",
+   "en": "Clear Heart Grass",
+   "zh": "清心草"
+  },
+  {
+   "vi": "Trạng thái",
+   "en": "State",
+   "zh": "状态"
+  },
+  {
+   "vi": "Giới tính",
+   "en": "Gender",
+   "zh": "性别"
+  },
+  {
+   "vi": "Khôi phục",
+   "en": "Restore",
+   "zh": "恢复"
+  },
+  {
+   "vi": "Thần phẩm",
+   "en": "Divine Grade",
+   "zh": "神品"
+  },
+  {
+   "vi": "Tiếp tục",
+   "en": "Continue",
+   "zh": "继续"
+  },
+  {
+   "vi": "Vong Xuyên",
+   "en": "Wangchuan",
+   "zh": "忘川"
+  },
+  {
+   "vi": "Bến Vong Xuyên",
+   "en": "Wangchuan Ferry",
+   "zh": "忘川渡口"
+  },
+  {
+   "vi": "Chưa mở",
+   "en": "Unopened",
+   "zh": "未开"
+  },
+  {
+   "vi": "Công pháp",
+   "en": "Techniques",
+   "zh": "功法"
+  },
+  {
+   "vi": "Nguyên liệu",
+   "en": "Material",
+   "zh": "材料"
+  },
+  {
+   "vi": "Pháp bảo",
+   "en": "Treasure",
+   "zh": "法宝"
+  },
+  {
+   "vi": "Quan hệ",
+   "en": "Relation",
+   "zh": "关系"
+  },
+  {
+   "vi": "Tư chất",
+   "en": "Aptitude",
+   "zh": "资质"
+  },
+  {
+   "vi": "Tương tác",
+   "en": "Interact",
+   "zh": "互动"
+  },
+  {
+   "vi": "Tập trung",
+   "en": "Concentrated",
+   "zh": "集中"
+  },
+  {
+   "vi": "Đã chọn",
+   "en": "Selected",
+   "zh": "已选"
+  },
+  {
+   "vi": "Bỏ qua",
+   "en": "Skip It",
+   "zh": "不理会"
+  },
+  {
+   "vi": "Danh phận",
+   "en": "Bond",
+   "zh": "名分"
+  },
+  {
+   "vi": "Hiệu ứng",
+   "en": "Effect",
+   "zh": "效果"
+  },
+  {
+   "vi": "Mỗi năm",
+   "en": "Per year",
+   "zh": "每年"
+  },
+  {
+   "vi": "Phiên bản",
+   "en": "Version",
+   "zh": "版本"
+  },
+  {
+   "vi": "Quen biết",
+   "en": "Acquaintance",
+   "zh": "相识"
+  },
+  {
+   "vi": "Tâm pháp",
+   "en": "Mind Art",
+   "zh": "心法"
+  },
+  {
+   "vi": "Giữ nguyên",
+   "en": "Unchanged",
+   "zh": "不变"
+  },
+  {
+   "vi": "Nhân vật",
+   "en": "Character",
+   "zh": "人物"
+  },
+  {
+   "vi": "Trong túi",
+   "en": "In pouch",
+   "zh": "袋中"
+  },
+  {
+   "vi": "Tối đa",
+   "en": "Max",
+   "zh": "最多"
+  },
+  {
+   "vi": "Bắt đầu",
+   "en": "Start",
+   "zh": "开始"
+  },
+  {
+   "vi": "Huyết mạch",
+   "en": "Bloodline",
+   "zh": "血脉"
+  },
+  {
+   "vi": "Vô sắc",
+   "en": "Neutral",
+   "zh": "无属性"
+  },
+  {
+   "vi": "Thanh Loan Vũ",
+   "en": "Azure Luan Feather",
+   "zh": "青鸾羽"
+  },
+  {
+   "vi": "Linh điền",
+   "en": "Spirit Field",
+   "zh": "灵田"
+  }
+ ],
+ "muc": [
+  {
+   "k": "u4256",
+   "vi": "Đã cấp cứu NPC {name} ở ID cũ {staleId}. Tuổi được đặt lại 20; lịch sử và ký ức cũ không được khôi phục. Đóng/mở Nhân Mạch để kiểm tra.",
+   "bien": {
+    "name": "name",
+    "staleId": "staleId"
+   }
+  },
+  {
+   "k": "u4257",
+   "vi": "Không có bản sao đầy đủ. Cần xác nhận đã sao lưu và đồng ý hồ sơ tối thiểu, giữ nguyên ID cũ."
+  },
+  {
+   "k": "u4258",
+   "vi": "{name} đã theo Tâm Khế trở về dưới dạng Linh thú Nhất giai. Ước Đạo Lữ được giữ trong Tiên Duyên; từ 18 tuổi có thể tạo hồ sơ NPC hợp lệ; danh phận chính thức theo game.",
+   "bien": {
+    "name": "record.name"
+   }
+  },
+  {
+   "k": "u4259",
+   "vi": "Đã đưa {template} vào Nhân Mạch. Tâm Khế vẫn được giữ; hãy Kết giao và Tỏ lòng theo quy trình game trước khi xác nhận danh phận Đạo Lữ.",
+   "bien": {
+    "template": "pet.name||pet.template"
+   }
+  },
+  {
+   "k": "u4260",
+   "vi": "{template} tiến lên {nextRealm} giai theo Tâm Khế, không tiêu nguyên liệu. Các điều kiện bình cảnh vẫn được giữ.",
+   "bien": {
+    "template": "pet.name||pet.template",
+    "nextRealm": "nextRealm"
+   }
+  },
+  {
+   "k": "u4261",
+   "vi": "{name} có hồ sơ hiện thân mới {npcId}; hồ sơ {previousId} chỉ lưu lịch sử. Quan hệ bắt đầu Quen biết; hãy dùng luật Kết giao/Tỏ lòng của game.",
+   "bien": {
+    "name": "name",
+    "npcId": "npcId",
+    "previousId": "previousId"
+   }
+  },
+  {
+   "k": "u4262",
+   "vi": "Đã ghim NPC liên kết. Game sẽ không tự làm phai người quen vì lâu không gặp; NPC vẫn có thể chết theo luật thế giới."
+  },
+  {
+   "k": "u4263",
+   "vi": "Đã phục hồi hảo cảm có bằng chứng: {previous} → {after}. Danh phận vẫn theo luật game; KHÔNG tự phong Đạo Lữ.",
+   "bien": {
+    "previous": "evidence.previous",
+    "after": "after"
+   }
+  },
+  {
+   "k": "u4264",
+   "vi": "Tâm Khế · Tu vi của {v1} đã theo {v2} đến cảnh giới {realm}, tiểu cảnh {stage} ({v3}% tiến độ). NPC vẫn sinh hoạt và tu luyện theo luật Thế giới sống.",
+   "bien": {
+    "v1": "npc.ten||'NPC'",
+    "v2": "pet.name||'Linh thú'",
+    "realm": "plan.realm",
+    "stage": "plan.stage",
+    "v3": "Math.round(plan.fraction*100)"
+   }
+  },
+  {
+   "k": "u4265",
+   "vi": "Đã nối lại hồ sơ {npcId}; danh phận Đạo Lữ chưa được game xác nhận. Hãy Kết giao và Tỏ lòng theo luật gốc.",
+   "bien": {
+    "npcId": "npc.ten || npcId"
+   }
+  },
+  {
+   "k": "u4266",
+   "vi": "Tẩy Huyết thành công: {template} tăng tư chất {aptitude} → {aptitude_1}/5. Không đổi khuôn loài, nhánh tiến hóa hay tu vi.",
+   "bien": {
+    "template": "pet.name||pet.template",
+    "aptitude": "aptitude",
+    "aptitude_1": "pet.aptitude"
+   }
+  },
+  {
+   "k": "u4267",
+   "vi": "Chưa có Đạo Lữ hợp lệ. Hãy nâng thân thiết đến 100 và Hóa Hình để Song Tu Tâm Khế không cần NPC."
+  },
+  {
+   "k": "u4268",
+   "vi": "Song tu · {v1}: bạn +{v2} tu vi, linh thú +{v3} tu vi (cảnh giới ×{realmFactor}).{v4}{v5}{giftText}{v6}",
+   "bien": {
+    "v1": "familiarDisplayName(ctx.content, familiar)",
+    "v2": "gain.toLocaleString('vi-VN')",
+    "v3": "Math.floor(Number(petGain) || 0).toLocaleString('vi-VN')",
+    "realmFactor": "ticket.realmFactor",
+    "v4": "extraPercent ? ` Duyên ngộ +${extraPercent}%.` : ''",
+    "v5": "reward.messages.length ? ' '+reward.messages.join('; ')+'.' : ''",
+    "giftText": "giftText",
+    "v6": "conception?.pregnant ? ' Gia thất: đã có thai kỳ.' : ''"
+   }
+  },
+  {
+   "k": "u4269",
+   "vi": "Song tu Tâm Khế · {v1}: bạn +{v2} tu vi, linh thú +{v3} tu vi (cảnh giới ×{factor}).{v4}{v5}{giftText} Không phát sinh thai kỳ.",
+   "bien": {
+    "v1": "familiarDisplayName(ctx.content, familiar)",
+    "v2": "gain.toLocaleString('vi-VN')",
+    "v3": "Math.floor(Number(petGain) || 0).toLocaleString('vi-VN')",
+    "factor": "dualRealmRate(ctx.run).factor",
+    "v4": "extraPercent ? ` Duyên ngộ +${extraPercent}%.` : ''",
+    "v5": "reward.messages.length ? ' '+reward.messages.join('; ')+'.' : ''",
+    "giftText": "giftText"
+   }
+  },
+  {
+   "k": "u4270",
+   "vi": "trước kiếp tại Bến Vong Xuyên → Căn Cốt; hoặc nhập mã bên dưới một lần để mở vĩnh viễn trên cùng trình duyệt và mọi kiếp của save. Mã luôn dùng lại được trên thiết bị khác.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u4271",
+   "vi": "6 bí phương có thể học từ chiến lợi phẩm hiếm. Mở nghề Luyện Bảo trong game gốc để chế tạo; không có nút cấp vật phẩm, không tăng tỉ lệ luyện thành.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u4272",
+   "vi": "Các chương truyện vẫn còn, không xóa dữ liệu save; giao diện chính ưu tiên tương tác Ngự Linh gốc.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u4273",
+   "vi": "Bốn chương theo Hỏa Lân đang sở hữu, lựa chọn được ghi vào sổ theo từng kiếp. Không tự tiến hóa, tăng tu vi hoặc phát pháp bảo. Chưa cần tranh mới.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u4274",
+   "vi": "Bốn chương theo Thanh Loan đang sở hữu, ba khoảnh khắc sinh hoạt chỉ đọc. Lựa chọn được ghi theo cá thể và kiếp, không tăng sức mạnh, không phát Thanh Loan Vũ, không tự thức tỉnh.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u4275",
+   "vi": "Bốn chương theo Hỏa Loan đang sở hữu; 3 khoảnh khắc sinh hoạt đọc lại tùy ý, không tạo sự kiện thật. Không có thưởng chỉ số, vật phẩm hay Niết Bàn.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u4276",
+   "vi": "Bốn chương theo Huyền Quy sở hữu, xem vân giáp/huyết mạch có thật theo dữ liệu game. Không Phản Tổ, không tự tiến hóa hoặc phát thưởng.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u4277",
+   "vi": "Đọc tư chất/nhánh tiến hóa từ game; Khảo Huyết ghi dấu mốc theo cá thể và cảnh giới (miễn phí, không buff). Nâng cảnh quan Linh Cư bằng nguyên liệu thật. Phản Tổ Đan chưa phát hành.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u4278",
+   "vi": "Mỗi kiếp mang tối đa 1 Linh thú; về Nhất giai. Liên kết Nhân Mạch từ 18 tuổi, tiến giai miễn nguyên liệu khi đủ điều kiện.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u4279",
+   "vi": "Bố trí nơi nghỉ, chăm sóc từng cá thể hoặc xem cả khu. Không ảnh hưởng sức mạnh và công trình game.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u4280",
+   "vi": "Hóa Hình · 100/100 thân thiết · khác giới · từ 18 tuổi. Không cần NPC/Đạo Lữ; một lần mỗi năm.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u4281",
+   "vi": "Hòa giải qua hảo cảm thật, KHÔNG tự bắt giữ, không ép thành Đạo Lữ và không sửa danh phận NPC.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u4282",
+   "vi": "Chuyển Linh Đan đã có ở Nhân Mạch; đổi giới tính không xóa hận thù. Thắng trận chưa đủ chứng minh NPC bị bắt sống.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u4283",
+   "vi": "Theo thông báo game 22/11/2026: Dứt Tình giảm 15 hảo cảm và chờ 5 năm; người đang có tình ý chưa kết Đạo Lữ không thể Tỏ Lòng thêm. Trạng thái và quyết định cuối cùng do game gốc xử lý. Tiên Duyên không tự sửa tình ý/danh phận.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u4284",
+   "vi": "Chỉ áp dụng thai kỳ game thật. Mỗi thai kỳ một loại; chưa trừ khi đăng ký. Chỉ trừ 1 vật phẩm khi sinh đúng NPC con và có hiệu ứng hợp lệ. Nếu không trúng duyên, không trừ.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u4285",
+   "vi": "Kiếp cũ: thai kỳ một năm và con nằm trong Gia Phả riêng (12/kiếp). Kiếp 0.0.3: con cháu là NPC thật do game gốc quản lý qua Nhân Mạch; Tiên Duyên không sinh thêm NPC trùng.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u4286",
+   "vi": "Tiện ích chưa mở. Mua vĩnh viễn 2.500 điểm luân hồi ở Bến Vong Xuyên hoặc nhập mã ở mục Chế độ mod phía trên.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u4287",
+   "vi": "Tua thời gian làm nhân vật tăng tuổi và thế giới tiếp tục diễn biến; có thể bỏ qua cơ hội/sự kiện. Nên xuất save trước khi tua dài. Không thể tua khi đang trong trận, sự kiện hoặc màn chờ.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u4288",
+   "vi": "Tiên Tài tập trung Linh thú · Hóa Hình · Đạo Lữ; hệ Tứ nghệ và chăm linh điền do Bình Yên hoặc game gốc quản lý. Đan Luân Hồi cũ tiếp tục tồn tại để tương thích save.",
+   "ngu_canh": "đoạn chữ trong khung HTML"
+  },
+  {
+   "k": "u4289",
+   "vi": "Chưa mở · {v1} điểm luân hồi ở Bến Vong Xuyên, hoặc nhập mã một lần để mở vĩnh viễn trên trình duyệt.",
+   "bien": {
+    "v1": "UTILITY_UNLOCK_PRICE.toLocaleString('vi-VN')"
+   }
+  },
+  {
+   "k": "u4290",
+   "vi": "Kết giao gốc: cần {friendMin} hảo cảm{v1}, quen {friendYears} năm{v2}; game còn xét thêm các điều kiện khác.",
+   "bien": {
+    "friendMin": "friendMin",
+    "v1": "affinityLeft!==null?` (còn ${Math.ceil(affinityLeft)})`:''",
+    "friendYears": "friendYears",
+    "v2": "yearsLeft!==null?` (còn ${Math.ceil(yearsLeft)} năm)`:''"
+   }
+  },
+  {
+   "k": "u4291",
+   "vi": "Hảo cảm {affinity} → tối đa {VKT_OAN_GIA_CAP}.\nThanh Tâm Thảo: {available} viên · Hóa Oán +12/lượt, hồi 3 năm/NPC, tối đa 3 lượt/năm. Phải cùng nơi. Kẻ thù vẫn có danh phận cũ cho tới khi game xử lý.",
+   "bien": {
+    "affinity": "oanGia.affinity",
+    "VKT_OAN_GIA_CAP": "VKT_OAN_GIA_CAP",
+    "available": "oanGia.available"
+   }
+  },
+  {
+   "k": "u4292",
+   "vi": "Chưa thể Hóa Oán: {reason}\nSau hòa giải, dùng Trà Hội và hệ thống Kết giao gốc khi NPC không còn thù địch.",
+   "bien": {
+    "reason": "oanGia.reason"
+   }
+  },
+  {
+   "k": "u4293",
+   "vi": "Chọn một người đã gặp trong Nhân Mạch để xem Duyên Ký. Không đọc chuyện của người chưa gặp."
+  },
+  {
+   "k": "u4294",
+   "vi": "Tâm Giao Đan: {v1} (+{BOND_PILL_GAIN} thân thiết/viên, dùng qua nút mod) · Hóa Hình Đan: {v2} · Quà song tu {v3}%",
+   "bien": {
+    "v1": "bondCount == null ? 'không đọc được' : formatNumber(bondCount)",
+    "BOND_PILL_GAIN": "BOND_PILL_GAIN",
+    "v2": "pillCount == null ? 'không đọc được' : formatNumber(pillCount)",
+    "v3": "Math.round(PET_GIFT_CHANCE * 100)"
+   }
+  },
+  {
+   "k": "u4295",
+   "vi": "Đã chọn cho kiếp sau: {name} ({template}). Chọn linh thú khác sẽ thay thế, không thêm suất. {name_1}",
+   "bien": {
+    "name": "metaCarry.name",
+    "template": "metaCarry.template",
+    "name_1": "name===metaCarry.name?'': 'Đang xem: '+name"
+   }
+  },
+  {
+   "k": "u4296",
+   "vi": "{name} · {v1} {v2}/100 · {formText} · {visualForm} · Tri Giác {v3}/2 lần tháng này · {daoLuStatus} · {npcLabel} · {reproductive}",
+   "bien": {
+    "name": "name",
+    "v1": "bondStage(familiar.bond)",
+    "v2": "Math.floor(Number(familiar.bond) || 0)",
+    "formText": "formText",
+    "visualForm": "visualForm",
+    "v3": "Math.min(2, Math.max(0, count))",
+    "daoLuStatus": "daoLuStatus",
+    "npcLabel": "npcLabel",
+    "reproductive": "reproductive"
+   }
+  },
+  {
+   "k": "u4297",
+   "vi": "Tâm Khế đủ điều kiện: Hóa Hình + 100/100. Không cần NPC/Đạo Lữ; yêu cầu khác giới, từ 18 tuổi."
+  },
+  {
+   "k": "u4298",
+   "vi": "NPC {npcId} đã mất · không có bản sao. Game chỉ cho tạo NPC hiện thân MỚI, không lấy lại Đạo Lữ cũ.",
+   "bien": {
+    "npcId": "repair.npcId"
+   }
+  },
+  {
+   "k": "u4299",
+   "vi": "Có bằng chứng hảo cảm NPC cũ: {target}/100 (năm {year}), hiện thân mới: {previous}/100. Chỉ phục hồi thiện cảm, không phục hồi danh phận.",
+   "bien": {
+    "target": "affinityEvidence.target",
+    "year": "affinityEvidence.year",
+    "previous": "affinityEvidence.previous"
+   }
+  },
+  {
+   "k": "u4300",
+   "vi": "Thần phẩm · Vô sắc · Tâm pháp 1 ô. Bạn: {label} ×{v1} ({v2} Nhập môn chữa thương) · {v3}: {label_4} ×{v5} ({v6} Nhập môn) · Song Tu {label_7}: {v8}% × công pháp {v9}% = tổng {v10}% (Linh thú thêm ×120%) · cộng hưởng chiến đấu {v11} · đan {pill} · đã bù {v12} tầng · {found}.",
+   "bien": {
+    "label": "player.label",
+    "v1": "player.factor.toFixed(2)",
+    "v2": "mineHeal?'đủ':'chưa đủ'",
+    "v3": "row?.ten||'Đạo Lữ chưa chọn'",
+    "label_4": "other.label",
+    "v5": "other.factor.toFixed(2)",
+    "v6": "otherHeal?'đủ':'chưa đủ'",
+    "label_7": "realmBonus.label",
+    "v8": "Math.round(realmBonus.factor*100)",
+    "v9": "Math.round(factor.factor*100)",
+    "v10": "Math.round(realmBonus.factor*factor.factor*100)",
+    "v11": "together?'ĐANG BẬT +50%':'chỉ khi Đạo Lữ thực sự vào trận'",
+    "pill": "pill",
+    "v12": "Number(data?.healed)||0",
+    "found": "found"
+   }
+  },
+  {
+   "k": "u4301",
+   "vi": "Thưởng một lần mỗi tuyến/kiếp sau khi hoàn thành mọi chương. Chỉ cấp vật phẩm đã được game nạp; không tự học bí phương, luyện bảo hay phát chỉ số."
+  },
+  {
+   "k": "u4302",
+   "vi": "Mod khác: {v1} · NPC dùng chung {linked} · trùng {conflicts} · hồ sơ thiếu {missing} · Tứ Hung {tuHung} thú, nhận giới tính {tuHungGenders}, liên kết NPC {tuHungLinked}. Dùng Chẩn đoán để xem kỹ.",
+   "bien": {
+    "v1": "peerMods.map((m) => m.name || m.id).join(', ') || 'không thấy'",
+    "linked": "info.linked",
+    "conflicts": "info.conflicts",
+    "missing": "info.missing",
+    "tuHung": "info.tuHung",
+    "tuHungGenders": "info.tuHungGenders",
+    "tuHungLinked": "info.tuHungLinked"
+   }
+  },
+  {
+   "k": "u4303",
+   "vi": "Truyền một bản Âm Dương Bổ Nguyên Quyết trong túi cho Đạo Lữ đang chọn? Việc truyền không tiêu lượt Song Tu."
+  },
+  {
+   "k": "u4304",
+   "vi": "Cùng Đạo Lữ đang chọn dùng 1 đan; cả hai phải khác giới, trưởng thành và đạt Nhập môn công pháp trở lên. Mỗi người mất 5% tu vi để bù 1 tầng?"
+  },
+  {
+   "k": "u4305",
+   "vi": "Học {length} bí phương đang sở hữu trong túi. Game sẽ tiêu từng cuốn theo quy tắc sử dụng vật phẩm; không mở khóa các bí phương khác.",
+   "bien": {
+    "length": "available.length"
+   }
+  },
+  {
+   "k": "u4306",
+   "vi": "Linh thạch sẽ được giữ ở mức vô hạn và vật phẩm dùng/tiêu hao sẽ không bị trừ. Bạn có thể tắt lại bất cứ lúc nào."
+  },
+  {
+   "k": "u4307",
+   "vi": "Không có vật phẩm phù hợp đã nạp ở nhóm này. Kiểm tra mod có đang bật và Nhật ký Mods nếu thiếu."
+  },
+  {
+   "k": "u4308",
+   "vi": " Game chưa nạp {length} vật phẩm Tiên Duyên. Xem Nhật ký Mods / validator; không thể cấp ID chưa đăng ký.",
+   "bien": {
+    "length": "report.missing.length"
+   }
+  },
+  {
+   "k": "u4309",
+   "vi": "Không thử thức tỉnh/di truyền khi thiếu ID thể chất; không cấp ID vật phẩm chưa được game nạp."
+  },
+  {
+   "k": "u4310",
+   "vi": "{name} thuộc {source}. Nếu lưu lại món này rồi tắt/gỡ mod nguồn, game có thể yêu cầu loại bỏ vật phẩm khi nạp save. Hãy sao lưu trước. Tiếp tục?",
+   "bien": {
+    "name": "chosenItem.name",
+    "source": "chosenItem.source"
+   }
+  },
+  {
+   "k": "u4311",
+   "vi": "Nhân vật sẽ già thêm đúng số năm này; các sự kiện, NPC và thế giới cũng tiếp tục diễn biến. Thao tác không có nút hoàn tác."
+  },
+  {
+   "k": "u4312",
+   "vi": "Đạo Lữ còn sống: {total} · Chính Thất: {v1} · Thiếp Thất được ghi: {length}/{VKT_HOUSEHOLD_TITLES_LIMIT}. {note}{v2}",
+   "bien": {
+    "total": "snapshot.total",
+    "v1": "snapshot.consorts.find(n=>n.main)?.name||'Chưa có'",
+    "length": "snapshot.titles.length",
+    "VKT_HOUSEHOLD_TITLES_LIMIT": "VKT_HOUSEHOLD_TITLES_LIMIT",
+    "note": "snapshot.note",
+    "v2": "snapshot.hasOverflow?' Danh sách chỉ hiện 64 người.':''"
+   }
+  },
+  {
+   "k": "u4313",
+   "vi": "Không thấy ứng viên hảo cảm ≥80 trong phần hồ sơ quét. Việc kết duyên vẫn thực hiện tại Nhân Mạch game."
+  },
+  {
+   "k": "u4314",
+   "vi": "Huyết Mạch Gia Phả chi tiết dùng NPC Gia đình Thế giới sống; kiếp cũ chỉ có sổ Gia Phả riêng."
+  },
+  {
+   "k": "u4315",
+   "vi": "Duyên Ký Hậu Duệ · {verified} thể chất có dị tượng minh họa trong {length} hồ sơ đang xem. Chỉ đọc, không thêm thưởng.",
+   "bien": {
+    "verified": "verified",
+    "length": "genealogy.children.length"
+   }
+  },
+  {
+   "k": "u4316",
+   "vi": "ĐỒNG SINH · Đang mang thai: {v1} · Đạo Lữ: {npcName} · Dự sinh năm {dueYear}. Ấn còn lại: {blessings}.",
+   "bien": {
+    "v1": "expecting.pregnant === 'nguoi_choi' ? 'người chơi nữ' : expecting.npcName + ' (NPC nữ)'",
+    "npcName": "expecting.npcName",
+    "dueYear": "expecting.dueYear",
+    "blessings": "blessings"
+   }
+  },
+  {
+   "k": "u4317",
+   "vi": "ĐỒNG SINH ẤN · {npcName} đang có ấn, chờ lần song tu hợp lệ tiếp theo để thụ thai 100%. Ấn đang có: {blessings}.",
+   "bien": {
+    "npcName": "targetSeal.npcName",
+    "blessings": "blessings"
+   }
+  },
+  {
+   "k": "u4318",
+   "vi": "Chế độ Gia thất gọn đang bật · Có thể đổi sang Đầy đủ ở mục Chế độ mod nếu muốn xem luật chi tiết."
+  },
+  {
+   "k": "u4319",
+   "vi": "{name} vẫn giữ danh phận Đạo Lữ game, mọi hảo cảm và ghen tuông do game quản lý. Chỉ đổi cách gọi trong sổ Tiên Duyên.",
+   "bien": {
+    "name": "name"
+   }
+  },
+  {
+   "k": "u4320",
+   "vi": "Thay thể chất thật của NPC con sang phiên bản thức tỉnh, dùng 2 Huyết Linh Chi và 1 Tam Giai Yêu Đan. Chỉ làm trên save đã sao lưu; không ảnh hưởng Đạo Lữ hoặc Nhân Mạch."
+  },
+  {
+   "k": "u4321",
+   "vi": "Chỉ đọc NPC có hồ sơ và quan hệ cha mẹ liên kết về người chơi. {pending} thai kỳ đang chờ. Duyên Ký chỉ ghi mốc có dữ liệu; Dị Tượng là cảnh tượng trưng, KHÔNG phải sự kiện game thực tế. Nghi thức thức tỉnh (nếu hợp lệ) là nút riêng có xác nhận.",
+   "bien": {
+    "pending": "snapshot.pending"
+   }
+  },
+  {
+   "k": "u4322",
+   "vi": "Đang hiển thị tối đa {displayed} hồ sơ, quét tối đa {GENEALOGY_SCAN_LIMIT} người. Xem toàn bộ trong Nhân Mạch game.",
+   "bien": {
+    "displayed": "snapshot.displayed",
+    "GENEALOGY_SCAN_LIMIT": "GENEALOGY_SCAN_LIMIT"
+   }
+  },
+  {
+   "k": "u4323",
+   "vi": "Dị tượng minh họa — {title}: {description} Đây là cảnh tượng trưng cho thể chất được xác minh, KHÔNG phải sự kiện game đã ghi hay phần thưởng.",
+   "bien": {
+    "title": "memoir.omen.title",
+    "description": "memoir.omen.description"
+   }
+  }
+ ]
+}

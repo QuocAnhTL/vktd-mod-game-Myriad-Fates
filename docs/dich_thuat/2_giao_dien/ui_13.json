@@ -1,0 +1,1367 @@
+{
+ "lo": "ui_13",
+ "huong_dan": "Dịch từng \"vi\" sang ngôn ngữ đích. Trả về JSON phẳng {\"k\": \"bản dịch\"} đủ mọi k, giữ nguyên {bien}, thẻ <...>, \\n, các ký hiệu như · → ★ và khoảng trắng đầu/cuối. Xem HUONG_DAN_CHO_AI.md.",
+ "thuat_ngu": [
+  {
+   "vi": "Khai Tông",
+   "en": "Sect Founding",
+   "zh": "开宗"
+  },
+  {
+   "vi": "Linh thú",
+   "en": "spirit beast",
+   "zh": "灵兽"
+  },
+  {
+   "vi": "Ngự thú",
+   "en": "beast taming",
+   "zh": "御兽"
+  },
+  {
+   "vi": "Sơn môn",
+   "en": "Sect Gate",
+   "zh": "山门"
+  },
+  {
+   "vi": "Trưởng lão",
+   "en": "Elder",
+   "zh": "长老"
+  },
+  {
+   "vi": "Cảnh giới",
+   "en": "realm",
+   "zh": "境界"
+  },
+  {
+   "vi": "Linh thạch",
+   "en": "spirit stones",
+   "zh": "灵石"
+  },
+  {
+   "vi": "Linh căn",
+   "en": "Spiritual Root",
+   "zh": "灵根"
+  },
+  {
+   "vi": "Động phủ",
+   "en": "Cave Abode",
+   "zh": "洞府"
+  },
+  {
+   "vi": "Truyền thừa",
+   "en": "inheritance",
+   "zh": "传承"
+  },
+  {
+   "vi": "kiếp (một lượt chơi/đời)",
+   "en": "life",
+   "zh": "世"
+  },
+  {
+   "vi": "NPC",
+   "en": "NPC",
+   "zh": "NPC"
+  },
+  {
+   "vi": "mod",
+   "en": "mod",
+   "zh": "模组"
+  },
+  {
+   "vi": "Chưa có",
+   "en": "None yet",
+   "zh": "尚无"
+  },
+  {
+   "vi": "Không có",
+   "en": "None",
+   "zh": "无"
+  },
+  {
+   "vi": "Nhân sự",
+   "en": "Personnel",
+   "zh": "人事"
+  },
+  {
+   "vi": "Đệ tử",
+   "en": "Disciples",
+   "zh": "弟子"
+  },
+  {
+   "vi": "Vật phẩm",
+   "en": "Items",
+   "zh": "物品"
+  },
+  {
+   "vi": "Dữ liệu",
+   "en": "Data",
+   "zh": "数据"
+  },
+  {
+   "vi": "Khôi phục",
+   "en": "Restore",
+   "zh": "恢复"
+  },
+  {
+   "vi": "Tiếp tục",
+   "en": "Continue",
+   "zh": "继续"
+  },
+  {
+   "vi": "Nguyên liệu",
+   "en": "Material",
+   "zh": "材料"
+  },
+  {
+   "vi": "Tư chất",
+   "en": "Aptitude",
+   "zh": "资质"
+  },
+  {
+   "vi": "Tương tác",
+   "en": "Interact",
+   "zh": "互动"
+  },
+  {
+   "vi": "Tập trung",
+   "en": "Concentrated",
+   "zh": "集中"
+  },
+  {
+   "vi": "Địa điểm",
+   "en": "Places",
+   "zh": "地点"
+  },
+  {
+   "vi": "Giao dịch",
+   "en": "Trade",
+   "zh": "交易"
+  },
+  {
+   "vi": "Tài nguyên",
+   "en": "Resources",
+   "zh": "资源"
+  },
+  {
+   "vi": "Linh thảo",
+   "en": "Spirit Herb",
+   "zh": "灵草"
+  },
+  {
+   "vi": "Trong túi",
+   "en": "In pouch",
+   "zh": "袋中"
+  },
+  {
+   "vi": "Túi đồ",
+   "en": "Pouch",
+   "zh": "储物袋"
+  },
+  {
+   "vi": "Gia tộc",
+   "en": "Family",
+   "zh": "家族"
+  },
+  {
+   "vi": "Trúc Cơ",
+   "en": "Foundation Establishment",
+   "zh": "筑基"
+  },
+  {
+   "vi": "Bắt đầu",
+   "en": "Start",
+   "zh": "开始"
+  },
+  {
+   "vi": "Hộ tống",
+   "en": "Escort",
+   "zh": "护送"
+  },
+  {
+   "vi": "Phòng thủ",
+   "en": "Defense",
+   "zh": "防御"
+  },
+  {
+   "vi": "Thăm dò",
+   "en": "Explore",
+   "zh": "探查"
+  },
+  {
+   "vi": "Linh mạch",
+   "en": "Spirit Vein",
+   "zh": "灵脉"
+  },
+  {
+   "vi": "Đạo tâm",
+   "en": "Dao Heart",
+   "zh": "道心"
+  },
+  {
+   "vi": "Rút lui",
+   "en": "Retreat",
+   "zh": "撤退"
+  },
+  {
+   "vi": "Đệ tử xuống núi",
+   "en": "A Disciple Comes Down the Mountain",
+   "zh": "弟子下山"
+  },
+  {
+   "vi": "Kho lương",
+   "en": "Granary",
+   "zh": "粮仓"
+  },
+  {
+   "vi": "Linh Ngư",
+   "en": "Spirit Fish",
+   "zh": "灵鱼"
+  },
+  {
+   "vi": "Thương nhân",
+   "en": "Merchant",
+   "zh": "商人"
+  },
+  {
+   "vi": "Thợ mỏ",
+   "en": "Miner",
+   "zh": "矿工"
+  },
+  {
+   "vi": "Thành chủ",
+   "en": "City Lord",
+   "zh": "城主"
+  }
+ ],
+ "muc": [
+  {
+   "k": "u2826",
+   "vi": "+vật liệu, ngân khố"
+  },
+  {
+   "k": "u2828",
+   "vi": "+uy danh, linh khí"
+  },
+  {
+   "k": "u2829",
+   "vi": "Hộ Sơn Đại Trận"
+  },
+  {
+   "k": "u2830",
+   "vi": "+phòng ngự"
+  },
+  {
+   "k": "u2831",
+   "vi": "Nông sự"
+  },
+  {
+   "k": "u2832",
+   "vi": "Nông sự thành"
+  },
+  {
+   "k": "u2833",
+   "vi": "Lương thực +15 và +4 mỗi Linh nông điền/năm"
+  },
+  {
+   "k": "u2834",
+   "vi": "Thành vệ thống lĩnh"
+  },
+  {
+   "k": "u2835",
+   "vi": "Thành vệ"
+  },
+  {
+   "k": "u2836",
+   "vi": "Phòng thủ +2/năm, giảm 25% xác suất sơn tặc"
+  },
+  {
+   "k": "u2837",
+   "vi": "Trưởng lão truyền công"
+  },
+  {
+   "k": "u2838",
+   "vi": "Đệ tử +1, linh khí +4/năm"
+  },
+  {
+   "k": "u2840",
+   "vi": "Hộ pháp sơn môn"
+  },
+  {
+   "k": "u2841",
+   "vi": "Phòng thủ +2/năm, giảm 25% dao động linh mạch"
+  },
+  {
+   "k": "u2842",
+   "vi": "Cân bằng"
+  },
+  {
+   "k": "u2843",
+   "vi": "Mức sản xuất cũ, không có phụ phí"
+  },
+  {
+   "k": "u2844",
+   "vi": "Tập trung nông vụ"
+  },
+  {
+   "k": "u2845",
+   "vi": "+18 lương thực, chi 4 linh thạch/năm"
+  },
+  {
+   "k": "u2846",
+   "vi": "Tập trung thương mại"
+  },
+  {
+   "k": "u2847",
+   "vi": "+8 linh thạch/năm, lòng dân -1/năm"
+  },
+  {
+   "k": "u2848",
+   "vi": "Tập trung dân phòng"
+  },
+  {
+   "k": "u2849",
+   "vi": "+2 phòng thủ, tiêu 6 lương thực/năm"
+  },
+  {
+   "k": "u2850",
+   "vi": "Tập trung truyền thừa"
+  },
+  {
+   "k": "u2851",
+   "vi": "+2 đệ tử, tiêu 6 linh khí/năm"
+  },
+  {
+   "k": "u2852",
+   "vi": "Tập trung chế tác"
+  },
+  {
+   "k": "u2853",
+   "vi": "+14 vật liệu, chi 5 linh thạch/năm"
+  },
+  {
+   "k": "u2854",
+   "vi": "Tập trung tuần sơn"
+  },
+  {
+   "k": "u2855",
+   "vi": "+2 phòng thủ, tiêu 5 linh khí/năm"
+  },
+  {
+   "k": "u2856",
+   "vi": "Hạn hán kéo dài"
+  },
+  {
+   "k": "u2857",
+   "vi": "Dân chúng đề nghị sử dụng lương thực dự trữ để cứu tế. Quyết định trong 5 năm."
+  },
+  {
+   "k": "u2858",
+   "vi": "Mở kho cứu tế (35 lương thực)"
+  },
+  {
+   "k": "u2859",
+   "vi": "Để dân tự xoay xở"
+  },
+  {
+   "k": "u2860",
+   "vi": "Linh mạch dao động"
+  },
+  {
+   "k": "u2861",
+   "vi": "Địa mạch bất ổn. Có thể gia cố trận pháp hoặc bảo toàn lực lượng. Quyết định trong 5 năm."
+  },
+  {
+   "k": "u2862",
+   "vi": "Gia cố linh mạch (30 LT, 25 vật liệu)"
+  },
+  {
+   "k": "u2863",
+   "vi": "Rút lui giữ người"
+  },
+  {
+   "k": "u2864",
+   "vi": "Thương lộ bị gián đoạn"
+  },
+  {
+   "k": "u2865",
+   "vi": "Thương nhân xin hỗ trợ bảo vệ tuyến hàng. Quyết định trong 5 năm."
+  },
+  {
+   "k": "u2866",
+   "vi": "Hộ tống thương đội (35 LT, 15 lương)"
+  },
+  {
+   "k": "u2867",
+   "vi": "Tạm đóng chợ"
+  },
+  {
+   "k": "u2868",
+   "vi": "Phát hiện quặng sắt"
+  },
+  {
+   "k": "u2869",
+   "vi": "Thợ mỏ phát hiện quặng, cần đầu tư để khai thác an toàn. Quyết định trong 5 năm."
+  },
+  {
+   "k": "u2870",
+   "vi": "Khai thác có kiểm soát (50 LT)"
+  },
+  {
+   "k": "u2871",
+   "vi": "Phong tỏa mạch quặng"
+  },
+  {
+   "k": "u2872",
+   "vi": "Đệ tử bất hòa"
+  },
+  {
+   "k": "u2873",
+   "vi": "Hai viện tranh chấp tài nguyên tu luyện. Quyết định trong 5 năm."
+  },
+  {
+   "k": "u2874",
+   "vi": "Mở pháp hội hòa giải (35 LT, 15 linh khí)"
+  },
+  {
+   "k": "u2875",
+   "vi": "Nghiêm phạt hai viện"
+  },
+  {
+   "k": "u2876",
+   "vi": "Cổ tích xuất hiện"
+  },
+  {
+   "k": "u2877",
+   "vi": "Trưởng lão đề xuất khảo sát di tích ngoài sơn môn. Quyết định trong 5 năm."
+  },
+  {
+   "k": "u2878",
+   "vi": "Cử người khảo sát (60 LT, 35 vật liệu)"
+  },
+  {
+   "k": "u2879",
+   "vi": "Giữ vững sơn môn"
+  },
+  {
+   "k": "u2880",
+   "vi": "Tu bổ đường sá"
+  },
+  {
+   "k": "u2881",
+   "vi": "Xây kho cứu tế"
+  },
+  {
+   "k": "u2882",
+   "vi": "Chỉnh lý kinh các"
+  },
+  {
+   "k": "u2883",
+   "vi": "Gia cố trận văn"
+  },
+  {
+   "k": "u2884",
+   "vi": "Phiên chợ lân cận"
+  },
+  {
+   "k": "u2885",
+   "vi": "Thương lộ liên thành"
+  },
+  {
+   "k": "u2886",
+   "vi": "Giao dịch pháp thị"
+  },
+  {
+   "k": "u2887",
+   "vi": "Thương lộ linh bảo"
+  },
+  {
+   "k": "u2888",
+   "vi": "60 vật liệu"
+  },
+  {
+   "k": "u2889",
+   "vi": "80 linh thạch ngân khố"
+  },
+  {
+   "k": "u2890",
+   "vi": "Trắc Linh Đài"
+  },
+  {
+   "k": "u2891",
+   "vi": "Khảo nghiệm linh căn và tư chất"
+  },
+  {
+   "k": "u2892",
+   "vi": "Vấn Tâm Trận"
+  },
+  {
+   "k": "u2893",
+   "vi": "Khảo nghiệm đạo tâm"
+  },
+  {
+   "k": "u2894",
+   "vi": "Thí Luyện Sơn"
+  },
+  {
+   "k": "u2895",
+   "vi": "Khảo nghiệm nghị lực"
+  },
+  {
+   "k": "u2896",
+   "vi": "Ngũ linh căn"
+  },
+  {
+   "k": "u2897",
+   "vi": "Tứ linh căn"
+  },
+  {
+   "k": "u2898",
+   "vi": "Tam linh căn"
+  },
+  {
+   "k": "u2901",
+   "vi": "Lâm Thanh Vũ"
+  },
+  {
+   "k": "u2902",
+   "vi": "Tạ Minh Châu"
+  },
+  {
+   "k": "u2903",
+   "vi": "Trần Bạch Nhiên"
+  },
+  {
+   "k": "u2904",
+   "vi": "Lục Huyền Tâm"
+  },
+  {
+   "k": "u2905",
+   "vi": "Diệp Tử Dương"
+  },
+  {
+   "k": "u2906",
+   "vi": "Vân Tiểu Trúc"
+  },
+  {
+   "k": "u2907",
+   "vi": "Tô Nhược Lan"
+  },
+  {
+   "k": "u2908",
+   "vi": "Phạm Tinh Hà"
+  },
+  {
+   "k": "u2909",
+   "vi": "Đỗ Nguyệt Nhi"
+  },
+  {
+   "k": "u2910",
+   "vi": "Mạc Trường Phong"
+  },
+  {
+   "k": "u2911",
+   "vi": "Nông hộ"
+  },
+  {
+   "k": "u2912",
+   "vi": "+3 lương thực/năm"
+  },
+  {
+   "k": "u2913",
+   "vi": "Ngư hộ"
+  },
+  {
+   "k": "u2914",
+   "vi": "Thợ mộc"
+  },
+  {
+   "k": "u2915",
+   "vi": "+2 vật liệu/năm"
+  },
+  {
+   "k": "u2916",
+   "vi": "Tiểu thương"
+  },
+  {
+   "k": "u2917",
+   "vi": "+2 linh thạch ngân khố/năm"
+  },
+  {
+   "k": "u2918",
+   "vi": "Y hộ"
+  },
+  {
+   "k": "u2919",
+   "vi": "+1 lòng dân mỗi 5 năm"
+  },
+  {
+   "k": "u2920",
+   "vi": "Họ Trần"
+  },
+  {
+   "k": "u2921",
+   "vi": "Họ Lâm"
+  },
+  {
+   "k": "u2922",
+   "vi": "Họ Diệp"
+  },
+  {
+   "k": "u2923",
+   "vi": "Họ Lý"
+  },
+  {
+   "k": "u2924",
+   "vi": "Họ Mạc"
+  },
+  {
+   "k": "u2925",
+   "vi": "Họ Vương"
+  },
+  {
+   "k": "u2926",
+   "vi": "Họ Phạm"
+  },
+  {
+   "k": "u2927",
+   "vi": "Họ Tạ"
+  },
+  {
+   "k": "u2928",
+   "vi": "Vườn rau điền viên"
+  },
+  {
+   "k": "u2929",
+   "vi": "Ao cá thôn quê"
+  },
+  {
+   "k": "u2930",
+   "vi": "Vườn linh thảo"
+  },
+  {
+   "k": "u2931",
+   "vi": "Ao linh ngư"
+  },
+  {
+   "k": "u2932",
+   "vi": "Linh Quy cảnh"
+  },
+  {
+   "k": "u2933",
+   "vi": "Một Linh Quy nhỏ sống trong hồ cạn cạnh phủ thành chủ."
+  },
+  {
+   "k": "u2934",
+   "vi": "Tiểu Giao cảnh"
+  },
+  {
+   "k": "u2935",
+   "vi": "Linh thú cảnh quý hiếm; không phải rồng hoặc NPC có thể bắt trong game."
+  },
+  {
+   "k": "u2936",
+   "vi": "Bạch Hạc linh viên"
+  },
+  {
+   "k": "u2937",
+   "vi": "Bạch Hạc nghỉ chân nơi động phủ yên tĩnh."
+  },
+  {
+   "k": "u2938",
+   "vi": "Linh thú cảnh quý hiếm; chưa tương tác với ngự thú của game."
+  },
+  {
+   "k": "u2939",
+   "vi": "Ngư trường ven trấn"
+  },
+  {
+   "k": "u2940",
+   "vi": "Mỏ sắt ngoại thành"
+  },
+  {
+   "k": "u2941",
+   "vi": "Linh mộc lâm"
+  },
+  {
+   "k": "u2942",
+   "vi": "Tiểu linh mạch ngoại sơn"
+  },
+  {
+   "k": "u2943",
+   "vi": "An cư dưỡng dân"
+  },
+  {
+   "k": "u2944",
+   "vi": "Tuần tra trị an"
+  },
+  {
+   "k": "u2945",
+   "vi": "Giảng đạo truyền thừa"
+  },
+  {
+   "k": "u2946",
+   "vi": "Chỉnh đốn môn quy"
+  },
+  {
+   "k": "u2947",
+   "vi": "Hương trưởng dân sinh"
+  },
+  {
+   "k": "u2948",
+   "vi": "Hằng năm tốn 5 LT; lòng dân +1 nếu đủ ngân sách."
+  },
+  {
+   "k": "u2949",
+   "vi": "Giám kho vật liệu"
+  },
+  {
+   "k": "u2950",
+   "vi": "Hằng năm tốn 7 LT; vật liệu +5 nếu kho còn chỗ."
+  },
+  {
+   "k": "u2951",
+   "vi": "Thủ các truyền thừa"
+  },
+  {
+   "k": "u2952",
+   "vi": "Hằng năm tốn 9 LT + 4 linh khí; uy danh +2."
+  },
+  {
+   "k": "u2953",
+   "vi": "Chấp sự tuần sơn"
+  },
+  {
+   "k": "u2954",
+   "vi": "Hằng năm tốn 10 LT + 5 linh khí; phòng thủ +1."
+  },
+  {
+   "k": "u2955",
+   "vi": "Dẫn thủy khai điền"
+  },
+  {
+   "k": "u2956",
+   "vi": "Hộ dân cải tạo kênh mương; nhận 45 lương thực, 1 lòng dân, 1 công vụ."
+  },
+  {
+   "k": "u2957",
+   "vi": "Tuần phòng thôn trấn"
+  },
+  {
+   "k": "u2958",
+   "vi": "Hộ dân giữ an ninh; nhận 3 phòng thủ, 3 uy danh, 1 công vụ."
+  },
+  {
+   "k": "u2959",
+   "vi": "Giảng kinh truyền công"
+  },
+  {
+   "k": "u2960",
+   "vi": "Đệ tử truyền kinh; nhận 40 linh khí, 4 uy danh, 1 công trạng."
+  },
+  {
+   "k": "u2961",
+   "vi": "Tuần sơn hộ đạo"
+  },
+  {
+   "k": "u2962",
+   "vi": "Đệ tử tuần sơn; nhận 4 phòng thủ, 2 uy danh, 1 công trạng."
+  },
+  {
+   "k": "u2963",
+   "vi": "Công vụ {name} đã hoàn thành, chờ chủ nhân nhận kết quả.",
+   "bien": {
+    "name": "def.name"
+   }
+  },
+  {
+   "k": "u2967",
+   "vi": "{name} kết thúc nhiệm kỳ hoặc nhân sự không còn trong sổ.",
+   "bien": {
+    "name": "post.name"
+   }
+  },
+  {
+   "k": "u2968",
+   "vi": "{name} tạm ngừng do thiếu ngân sách hoặc kho đã đầy.",
+   "bien": {
+    "name": "post.name"
+   }
+  },
+  {
+   "k": "u2969",
+   "vi": "Xuất sắc"
+  },
+  {
+   "k": "u2970",
+   "vi": "Hoàn thành"
+  },
+  {
+   "k": "u2971",
+   "vi": "Cần cải thiện"
+  },
+  {
+   "k": "u2972",
+   "vi": "Nội vụ {name} tạm ngừng do thiếu ngân sách hoặc kho đầy.",
+   "bien": {
+    "name": "order.name"
+   }
+  },
+  {
+   "k": "u2973",
+   "vi": "Kết thúc nhiệm kỳ nội vụ {id}.",
+   "bien": {
+    "id": "order?.name || council.id"
+   }
+  },
+  {
+   "k": "u2974",
+   "vi": "{name} đã hết hạn khai thác, tài nguyên không còn được cộng.",
+   "bien": {
+    "name": "point.name"
+   }
+  },
+  {
+   "k": "u2975",
+   "vi": "{name} tạm dừng do kho đã đầy.",
+   "bien": {
+    "name": "point.name"
+   }
+  },
+  {
+   "k": "u2976",
+   "vi": "Địa điểm thăm dò đã bị thế lực khác khai thác trước, cần khảo sát lại."
+  },
+  {
+   "k": "u2977",
+   "vi": "Chưa đánh giá"
+  },
+  {
+   "k": "u2978",
+   "vi": "Hộ dân chờ nhập cư đã tìm nơi định cư khác do quá hạn bốn năm."
+  },
+  {
+   "k": "u2979",
+   "vi": "Kỳ khảo nghiệm kết thúc; các ứng viên chưa thu nhận đã rời sơn môn."
+  },
+  {
+   "k": "u2980",
+   "vi": "{name} đã đến kỳ thu hoạch, chờ người quản lý nhận sản lượng.",
+   "bien": {
+    "name": "def.name"
+   }
+  },
+  {
+   "k": "u2981",
+   "vi": "Thương đội {name} gặp nạn, chỉ thu hồi {treasury} linh thạch.",
+   "bien": {
+    "name": "def.name",
+    "treasury": "c.payout.treasury"
+   }
+  },
+  {
+   "k": "u2982",
+   "vi": "Thương đội {name} trở về, thu {treasury} linh thạch và tăng uy danh.",
+   "bien": {
+    "name": "def.name",
+    "treasury": "c.payout.treasury"
+   }
+  },
+  {
+   "k": "u2984",
+   "vi": "vật liệu"
+  },
+  {
+   "k": "u2985",
+   "vi": " (thất thoát một nửa do sự cố)"
+  },
+  {
+   "k": "u2986",
+   "vi": "Chuyển vận cho {name} hoàn tất: {v1} {v2}{v3}.",
+   "bien": {
+    "name": "dst.name",
+    "v1": "c.payout[pkg.resource]",
+    "v2": "pkg.resource === 'treasury' ? 'linh thạch' : 'vật liệu'",
+    "v3": "c.failed ? ' (thất thoát một nửa do sự cố)' : ''"
+   }
+  },
+  {
+   "k": "u2987",
+   "vi": " sau khi thương đội gặp nạn"
+  },
+  {
+   "k": "u2988",
+   "vi": "Nhận {v1} {v2} từ {name}{v3}.",
+   "bien": {
+    "v1": "c.payout[pkg.resource]",
+    "v2": "pkg.resource === 'treasury' ? 'linh thạch' : 'vật liệu'",
+    "name": "s.name",
+    "v3": "c.failed ? ' sau khi thương đội gặp nạn' : ''"
+   }
+  },
+  {
+   "k": "u2989",
+   "vi": "Ngân khố không đủ bổng lộc {name}; tạm ngừng hiệu quả.",
+   "bien": {
+    "name": "role.name"
+   }
+  },
+  {
+   "k": "u2990",
+   "vi": "{title} không được xử lý kịp thời, cơ nghiệp chịu tổn thất.",
+   "bien": {
+    "title": "pending.title"
+   }
+  },
+  {
+   "k": "u2991",
+   "vi": "{title}: cần quyết sách quản trị tại căn cứ.",
+   "bien": {
+    "title": "cfg.title"
+   }
+  },
+  {
+   "k": "u2992",
+   "vi": "Hoàn thành dự án {name} sau {duration} năm.",
+   "bien": {
+    "name": "def.name",
+    "duration": "def.duration"
+   }
+  },
+  {
+   "k": "u2993",
+   "vi": "{name} đã gần đầy, không thể nhận thêm.",
+   "bien": {
+    "name": "name"
+   }
+  },
+  {
+   "k": "u2994",
+   "vi": "Tân Thôn"
+  },
+  {
+   "k": "u2995",
+   "vi": "Khai Nguyên Môn"
+  },
+  {
+   "k": "u2996",
+   "vi": "Dân / đệ tử"
+  },
+  {
+   "k": "u2997",
+   "vi": "Lòng dân"
+  },
+  {
+   "k": "u2999",
+   "vi": "Ngân khố"
+  },
+  {
+   "k": "u3000",
+   "vi": "Vật liệu"
+  },
+  {
+   "k": "u3001",
+   "vi": "Số công trình"
+  },
+  {
+   "k": "u3002",
+   "vi": "Cảnh giới {realm}/{realm_1}",
+   "bien": {
+    "realm": "realm",
+    "realm_1": "req.realm"
+   }
+  },
+  {
+   "k": "u3003",
+   "vi": "Thiếu lương thực, {loss} dân rời quê.",
+   "bien": {
+    "loss": "loss"
+   }
+  },
+  {
+   "k": "u3004",
+   "vi": "Mưa bão phá mùa màng, mất {damage} lương thực.",
+   "bien": {
+    "damage": "damage"
+   }
+  },
+  {
+   "k": "u3005",
+   "vi": "Sơn tặc tập kích, tổn thất {damage} linh thạch.",
+   "bien": {
+    "damage": "damage"
+   }
+  },
+  {
+   "k": "u3006",
+   "vi": "Đệ tử xuống núi lịch luyện không trở về: {loss} người.",
+   "bien": {
+    "loss": "loss"
+   }
+  },
+  {
+   "k": "u3007",
+   "vi": "Linh mạch dao động, hao {damage} linh khí tích trữ.",
+   "bien": {
+    "damage": "damage"
+   }
+  },
+  {
+   "k": "u3008",
+   "vi": "Mười năm vun đắp, cơ nghiệp tiếp tục chuyển mình."
+  },
+  {
+   "k": "u3009",
+   "vi": "Không tìm thấy cơ nghiệp 0.3.0 cũ."
+  },
+  {
+   "k": "u3010",
+   "vi": "Để nhập bản 0.3.0 BETA, hãy đứng tại đúng căn cứ cũ: "
+  },
+  {
+   "k": "u3011",
+   "vi": "(không rõ)"
+  },
+  {
+   "k": "u3012",
+   "vi": "Phải phục hồi động phủ cũ trước khi nhập dữ liệu."
+  },
+  {
+   "k": "u3013",
+   "vi": "Địa điểm đã dùng làm cơ nghiệp còn lại."
+  },
+  {
+   "k": "u3014",
+   "vi": "Nhập từ bản 0.3.0 BETA khác hệ dữ liệu; bản gốc được lưu nguyên để đối chiếu."
+  },
+  {
+   "k": "u3015",
+   "vi": "Hệ lãnh địa không hợp lệ."
+  },
+  {
+   "k": "u3016",
+   "vi": "Cần bắt đầu một kiếp chơi."
+  },
+  {
+   "k": "u3017",
+   "vi": "Địa điểm này đã được dùng cho nhánh lãnh địa còn lại."
+  },
+  {
+   "k": "u3018",
+   "vi": "Đã có cơ nghiệp hoặc dữ liệu BETA cũ ở nhánh này; không tự ghi đè."
+  },
+  {
+   "k": "u3020",
+   "vi": "gia tộc tại thành trấn"
+  },
+  {
+   "k": "u3021",
+   "vi": "Nhận quản trị nội vụ {v1} có sẵn ({key}). Kho và chức vụ game gốc độc lập.",
+   "bien": {
+    "v1": "kind === 'sect' ? 'tông môn' : 'gia tộc tại thành trấn'",
+    "key": "key"
+   }
+  },
+  {
+   "k": "u3022",
+   "vi": "Chưa có cơ nghiệp mod để liên kết với thế lực có sẵn."
+  },
+  {
+   "k": "u3023",
+   "vi": "Hãy hoàn tất thương đội, dự án, công vụ và các việc đang chờ trước khi chuyển căn cứ."
+  },
+  {
+   "k": "u3024",
+   "vi": "Hãy bãi nhiệm NPC quản sự và trưởng lão chuyên môn trước khi chuyển căn cứ."
+  },
+  {
+   "k": "u3025",
+   "vi": "Nhánh này đã có dữ liệu 0.2.0; không được nhập đè."
+  },
+  {
+   "k": "u3026",
+   "vi": "Đã phát hiện cơ nghiệp 0.3.0 BETA cũ; hãy nhập lại dữ liệu thay vì khai lập mới."
+  },
+  {
+   "k": "u3027",
+   "vi": "Bạn đã có cơ nghiệp thuộc hệ này trong kiếp."
+  },
+  {
+   "k": "u3028",
+   "vi": "Phương thức khai lập không hợp lệ."
+  },
+  {
+   "k": "u3029",
+   "vi": "Động phủ này đã làm căn cứ cho cơ nghiệp còn lại. Hãy chọn động phủ khác."
+  },
+  {
+   "k": "u3030",
+   "vi": "Phải đứng tại động phủ do chính bạn lập và còn sở hữu."
+  },
+  {
+   "k": "u3031",
+   "vi": "Khai lập kiểu cũ cần địa danh Thôn, hoặc hãy trở về động phủ của mình."
+  },
+  {
+   "k": "u3032",
+   "vi": "Khai lập kiểu cũ cần núi/đỉnh/cốc/rừng/linh mạch, hoặc hãy trở về động phủ của mình."
+  },
+  {
+   "k": "u3033",
+   "vi": "Cần đạt Trúc Cơ (cảnh giới 2) để khai tông."
+  },
+  {
+   "k": "u3034",
+   "vi": "Cần {founding} linh thạch để khai lập.",
+   "bien": {
+    "founding": "p.founding"
+   }
+  },
+  {
+   "k": "u3035",
+   "vi": " từ động phủ của chủ nhân"
+  },
+  {
+   "k": "u3036",
+   "vi": " theo địa danh cũ"
+  },
+  {
+   "k": "u3037",
+   "vi": "{name} khai lập tại {place}{v1}.",
+   "bien": {
+    "name": "s.name",
+    "place": "s.place",
+    "v1": "source === 'dong_phu' ? ' từ động phủ của chủ nhân' : ' theo địa danh cũ'"
+   }
+  },
+  {
+   "k": "u3038",
+   "vi": "Bạn chưa khai lập cơ nghiệp này."
+  },
+  {
+   "k": "u3039",
+   "vi": "Phải đứng tại động phủ còn thuộc quyền sở hữu của bạn."
+  },
+  {
+   "k": "u3040",
+   "vi": "Động phủ này đã được dùng làm cơ nghiệp khác."
+  },
+  {
+   "k": "u3041",
+   "vi": "Căn cứ đang gắn với một động phủ còn tồn tại. Không thể di dời tùy ý."
+  },
+  {
+   "k": "u3042",
+   "vi": "Hãy hoàn tất thương đội trước khi chuyển căn cứ."
+  },
+  {
+   "k": "u3043",
+   "vi": "Động phủ gốc không còn thuộc sở hữu. Hãy tới động phủ khác để khôi phục căn cứ."
+  },
+  {
+   "k": "u3044",
+   "vi": "Phải có mặt tại căn cứ để thực hiện thao tác."
+  },
+  {
+   "k": "u3045",
+   "vi": "Nhập số linh thạch nguyên từ 1 đến 1.000.000."
+  },
+  {
+   "k": "u3046",
+   "vi": "Không đủ linh thạch trong túi."
+  },
+  {
+   "k": "u3047",
+   "vi": "Gửi {v1} linh thạch vào ngân khố.",
+   "bien": {
+    "v1": "format(amount)"
+   }
+  },
+  {
+   "k": "u3048",
+   "vi": "Ngân khố không đủ linh thạch."
+  },
+  {
+   "k": "u3049",
+   "vi": "Túi linh thạch"
+  },
+  {
+   "k": "u3050",
+   "vi": "Rút {v1} linh thạch khỏi ngân khố.",
+   "bien": {
+    "v1": "format(amount)"
+   }
+  },
+  {
+   "k": "u3051",
+   "vi": "Loại nguyên liệu không hỗ trợ tại đây."
+  },
+  {
+   "k": "u3052",
+   "vi": "Số vật phẩm phải từ 1 đến 100."
+  },
+  {
+   "k": "u3053",
+   "vi": "Túi đồ không đủ {name}.",
+   "bien": {
+    "name": "def.name"
+   }
+  },
+  {
+   "k": "u3054",
+   "vi": "Kho lương thực"
+  },
+  {
+   "k": "u3055",
+   "vi": "Kho vật liệu"
+  },
+  {
+   "k": "u3056",
+   "vi": "lương thực"
+  },
+  {
+   "k": "u3057",
+   "vi": "Đóng góp {amount} {name}, nhận {perItem} {v1}.",
+   "bien": {
+    "amount": "amount",
+    "name": "def.name",
+    "perItem": "amount * def.perItem",
+    "v1": "def.resource === 'food' ? 'lương thực' : 'vật liệu'"
+   }
+  },
+  {
+   "k": "u3058",
+   "vi": "Đang có quản sự tại nhiệm, hãy chờ hết hạn hoặc bãi nhiệm."
+  },
+  {
+   "k": "u3059",
+   "vi": "NPC không thể tái bổ nhiệm: đã chết, đang bận hoặc không thuộc mod này."
+  },
+  {
+   "k": "u3060",
+   "vi": "Ngân khố cần {fee} linh thạch để bổ nhiệm.",
+   "bien": {
+    "fee": "fee"
+   }
+  },
+  {
+   "k": "u3061",
+   "vi": "Quản sự thành"
+  },
+  {
+   "k": "u3062",
+   "vi": "Chấp sự sơn môn"
+  },
+  {
+   "k": "u3063",
+   "vi": "Tái bổ nhiệm"
+  },
+  {
+   "k": "u3064",
+   "vi": "Bổ nhiệm"
+  },
+  {
+   "k": "u3065",
+   "vi": "quản sự"
+  },
+  {
+   "k": "u3067",
+   "vi": "mới"
+  },
+  {
+   "k": "u3068",
+   "vi": "{v1} {v2} {v3} đến năm {until}.",
+   "bien": {
+    "v1": "reusing ? 'Tái bổ nhiệm' : 'Bổ nhiệm'",
+    "v2": "kind === 'village' ? 'quản sự' : 'chấp sự'",
+    "v3": "ctx.run.npc?.[npcId]?.ten || provided || 'mới'",
+    "until": "until"
+   }
+  },
+  {
+   "k": "u3069",
+   "vi": "Chưa có quản sự để bãi nhiệm."
+  },
+  {
+   "k": "u3070",
+   "vi": "Bãi nhiệm quản sự/chấp sự."
+  },
+  {
+   "k": "u3071",
+   "vi": "Chức vụ không tồn tại."
+  },
+  {
+   "k": "u3072",
+   "vi": "Chức vụ còn người tại nhiệm; cần bãi nhiệm trước."
+  },
+  {
+   "k": "u3073",
+   "vi": "{v1} {name}{v2} (nhiệm kỳ đến năm {v3}).",
+   "bien": {
+    "v1": "reusing ? 'Tái bổ nhiệm' : 'Bổ nhiệm'",
+    "name": "def.name",
+    "v2": "ctx.run.npc?.[npcId]?.ten ? ' ' + ctx.run.npc[npcId].ten : name ? ' ' + name : ''",
+    "v3": "year + 10"
+   }
+  },
+  {
+   "k": "u3074",
+   "vi": "Chức vụ này chưa được bổ nhiệm."
+  },
+  {
+   "k": "u3075",
+   "vi": "Bãi nhiệm {name}.",
+   "bien": {
+    "name": "def.name"
+   }
+  },
+  {
+   "k": "u3076",
+   "vi": "Đã có một công vụ đang thực hiện/chờ nhận thưởng."
+  },
+  {
+   "k": "u3077",
+   "vi": "Hãy nghỉ đủ hai năm sau công vụ trước."
+  },
+  {
+   "k": "u3078",
+   "vi": "Nhiệm vụ công vụ không hợp lệ."
+  },
+  {
+   "k": "u3079",
+   "vi": "Nhân sự không có trong sổ đệ tử/hộ dân của mod."
+  },
+  {
+   "k": "u3080",
+   "vi": "Nhân sự cần ở cơ nghiệp ít nhất một năm trước khi nhận việc."
+  },
+  {
+   "k": "u3081",
+   "vi": "Nhân sự đang tại nhiệm một chức vụ khác."
+  },
+  {
+   "k": "u3082",
+   "vi": "Chưa đủ tài nguyên mở công vụ."
+  },
+  {
+   "k": "u3083",
+   "vi": "Giao {name} thực hiện {name_1} trong {duration} năm; phí đã trừ vào ngân khố mod.",
+   "bien": {
+    "name": "member.name",
+    "name_1": "def.name",
+    "duration": "def.duration"
+   }
+  },
+  {
+   "k": "u3084",
+   "vi": "Công vụ chưa hoàn thành để nhận thưởng."
+  },
+  {
+   "k": "u3085",
+   "vi": "Không tìm thấy người được ủy nhiệm; có thể hủy công vụ để mở lại."
+  },
+  {
+   "k": "u3086",
+   "vi": "Kho không đủ chỗ nhận thưởng; hãy tiêu bớt tài nguyên rồi nhận lại."
+  }
+ ]
+}

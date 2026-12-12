@@ -1,0 +1,1177 @@
+[
+ {
+  "vi": "Vạn Kiếp Tu Tiên",
+  "en": "Myriad Fates",
+  "zh": "万劫修仙"
+ },
+ {
+  "vi": "Vạn Kiếp · Tiên Duyên",
+  "en": "Myriad Fates · Immortal Affinity",
+  "zh": "万劫·仙缘"
+ },
+ {
+  "vi": "Tiên Duyên",
+  "en": "Immortal Affinity",
+  "zh": "仙缘"
+ },
+ {
+  "vi": "Trung tâm Tiên Duyên",
+  "en": "Immortal Affinity Hub",
+  "zh": "仙缘中枢"
+ },
+ {
+  "vi": "Tà Mạch",
+  "en": "Heterodox Lineage",
+  "zh": "邪脉"
+ },
+ {
+  "vi": "Khai Tông Lập Thành",
+  "en": "Found Sect, Raise City",
+  "zh": "开宗立城"
+ },
+ {
+  "vi": "Khai Tông",
+  "en": "Sect Founding",
+  "zh": "开宗"
+ },
+ {
+  "vi": "Ngự Trù",
+  "en": "Spirit Kitchen",
+  "zh": "御厨"
+ },
+ {
+  "vi": "Ẩm Thực",
+  "en": "Cuisine",
+  "zh": "饮食"
+ },
+ {
+  "vi": "Phi Thăng",
+  "en": "Ascension",
+  "zh": "飞升"
+ },
+ {
+  "vi": "Tiên Lộ",
+  "en": "Immortal Path",
+  "zh": "仙路"
+ },
+ {
+  "vi": "Dịch Ước",
+  "en": "Servitude Pact",
+  "zh": "役约"
+ },
+ {
+  "vi": "phục dịch",
+  "en": "enslave / bind into servitude",
+  "zh": "役使"
+ },
+ {
+  "vi": "Bệnh Kiều",
+  "en": "Yandere",
+  "zh": "病娇"
+ },
+ {
+  "vi": "Đạo lữ",
+  "en": "Dao companion",
+  "zh": "道侣"
+ },
+ {
+  "vi": "Song tu",
+  "en": "Dual Cultivation",
+  "zh": "双修"
+ },
+ {
+  "vi": "Linh thú",
+  "en": "spirit beast",
+  "zh": "灵兽"
+ },
+ {
+  "vi": "Hóa Hình",
+  "en": "Transformation (beast takes human form)",
+  "zh": "化形"
+ },
+ {
+  "vi": "Ngự Linh",
+  "en": "Familiars",
+  "zh": "御灵"
+ },
+ {
+  "vi": "Ngự thú",
+  "en": "beast taming",
+  "zh": "御兽"
+ },
+ {
+  "vi": "Long Đàm",
+  "en": "Dragon Pool",
+  "zh": "龙潭"
+ },
+ {
+  "vi": "Họa Quyển",
+  "en": "Painted Scroll",
+  "zh": "画卷"
+ },
+ {
+  "vi": "Gia thất",
+  "en": "Household",
+  "zh": "家室"
+ },
+ {
+  "vi": "Điện Nghị Sự",
+  "en": "Council Hall",
+  "zh": "议事殿"
+ },
+ {
+  "vi": "Tông môn",
+  "en": "sect",
+  "zh": "宗门"
+ },
+ {
+  "vi": "Sơn môn",
+  "en": "Sect Gate",
+  "zh": "山门"
+ },
+ {
+  "vi": "Trưởng lão",
+  "en": "Elder",
+  "zh": "长老"
+ },
+ {
+  "vi": "Tà tu",
+  "en": "evil cultivator",
+  "zh": "邪修"
+ },
+ {
+  "vi": "Hảo cảm",
+  "en": "Favor",
+  "zh": "好感"
+ },
+ {
+  "vi": "Tu vi",
+  "en": "cultivation",
+  "zh": "修为"
+ },
+ {
+  "vi": "Cảnh giới",
+  "en": "realm",
+  "zh": "境界"
+ },
+ {
+  "vi": "Đột phá",
+  "en": "breakthrough",
+  "zh": "突破"
+ },
+ {
+  "vi": "Linh thạch",
+  "en": "spirit stones",
+  "zh": "灵石"
+ },
+ {
+  "vi": "Linh căn",
+  "en": "Spiritual Root",
+  "zh": "灵根"
+ },
+ {
+  "vi": "Thọ nguyên",
+  "en": "lifespan",
+  "zh": "寿元"
+ },
+ {
+  "vi": "Nhân quả",
+  "en": "karma",
+  "zh": "因果"
+ },
+ {
+  "vi": "Tâm ma",
+  "en": "heart demon",
+  "zh": "心魔"
+ },
+ {
+  "vi": "Động phủ",
+  "en": "Cave Abode",
+  "zh": "洞府"
+ },
+ {
+  "vi": "Đan phương / Bí phương",
+  "en": "pill recipe / recipe",
+  "zh": "丹方"
+ },
+ {
+  "vi": "Hồng trần",
+  "en": "mortal world",
+  "zh": "红尘"
+ },
+ {
+  "vi": "Truyền thừa",
+  "en": "inheritance",
+  "zh": "传承"
+ },
+ {
+  "vi": "Tẩy Huyết Đan",
+  "en": "Blood Cleansing Pill",
+  "zh": "洗血丹"
+ },
+ {
+  "vi": "Đồng Sinh Đan",
+  "en": "Shared Life Pill",
+  "zh": "同生丹"
+ },
+ {
+  "vi": "kiếp (một lượt chơi/đời)",
+  "en": "life",
+  "zh": "世"
+ },
+ {
+  "vi": "NPC",
+  "en": "NPC",
+  "zh": "NPC"
+ },
+ {
+  "vi": "save",
+  "en": "save",
+  "zh": "存档"
+ },
+ {
+  "vi": "mod",
+  "en": "mod",
+  "zh": "模组"
+ },
+ {
+  "vi": "Chưa có",
+  "en": "None yet",
+  "zh": "尚无"
+ },
+ {
+  "vi": "Ly Long",
+  "en": "Chi Dragon",
+  "zh": "螭龙"
+ },
+ {
+  "vi": "Không có",
+  "en": "None",
+  "zh": "无"
+ },
+ {
+  "vi": "Huyền Quy",
+  "en": "Mystic Tortoise",
+  "zh": "玄龟"
+ },
+ {
+  "vi": "Hỏa Loan",
+  "en": "Fire Luan",
+  "zh": "火鸾"
+ },
+ {
+  "vi": "Nhật ký",
+  "en": "Journal",
+  "zh": "日志"
+ },
+ {
+  "vi": "Thanh Loan",
+  "en": "Azure Luan",
+  "zh": "青鸾"
+ },
+ {
+  "vi": "Thế giới sống",
+  "en": "Living World",
+  "zh": "活世界"
+ },
+ {
+  "vi": "Gia đình",
+  "en": "Family",
+  "zh": "家人"
+ },
+ {
+  "vi": "Kết giao",
+  "en": "Befriend",
+  "zh": "结交"
+ },
+ {
+  "vi": "Bí phương",
+  "en": "Recipe",
+  "zh": "丹方"
+ },
+ {
+  "vi": "Tỏ lòng",
+  "en": "Confess",
+  "zh": "表明心意"
+ },
+ {
+  "vi": "Xác nhận",
+  "en": "Confirm",
+  "zh": "确认"
+ },
+ {
+  "vi": "Thanh Điểu",
+  "en": "Azure Bird",
+  "zh": "青鸟"
+ },
+ {
+  "vi": "Nhập môn",
+  "en": "Initiate",
+  "zh": "入门"
+ },
+ {
+  "vi": "Huyết Linh Chi",
+  "en": "Blood Lingzhi",
+  "zh": "血灵芝"
+ },
+ {
+  "vi": "Tam Giai Yêu Đan",
+  "en": "Third-Rank Beast Core",
+  "zh": "三阶妖丹"
+ },
+ {
+  "vi": "Ngọc Thố",
+  "en": "Jade Rabbit",
+  "zh": "玉兔"
+ },
+ {
+  "vi": "Tử Điện Hầu",
+  "en": "Purple Lightning Monkey",
+  "zh": "紫电猴"
+ },
+ {
+  "vi": "Bạch Trạch",
+  "en": "Baize",
+  "zh": "白泽"
+ },
+ {
+  "vi": "Hỏa Nha",
+  "en": "Fire Crow",
+  "zh": "火鸦"
+ },
+ {
+  "vi": "Nhân sự",
+  "en": "Personnel",
+  "zh": "人事"
+ },
+ {
+  "vi": "Thực Thiết Thú",
+  "en": "Iron-Eater Beast",
+  "zh": "食铁兽"
+ },
+ {
+  "vi": "Ngân Nguyệt Lang",
+  "en": "Silver Moon Wolf",
+  "zh": "银月狼"
+ },
+ {
+  "vi": "Kim Mao Thử",
+  "en": "Golden-Furred Rat",
+  "zh": "金毛鼠"
+ },
+ {
+  "vi": "Thanh Ngưu",
+  "en": "Azure Ox",
+  "zh": "青牛"
+ },
+ {
+  "vi": "Nhật ký mod",
+  "en": "Mod log",
+  "zh": "模组日志"
+ },
+ {
+  "vi": "Thân thiết",
+  "en": "Closeness",
+  "zh": "亲密"
+ },
+ {
+  "vi": "Đệ tử",
+  "en": "Disciples",
+  "zh": "弟子"
+ },
+ {
+  "vi": "Cùng Kỳ",
+  "en": "Qiongqi",
+  "zh": "穷奇"
+ },
+ {
+  "vi": "Ngân Giác Lộc",
+  "en": "Silver-Horned Deer",
+  "zh": "银角鹿"
+ },
+ {
+  "vi": "Cẩm Lý",
+  "en": "Brocade Carp",
+  "zh": "锦鲤"
+ },
+ {
+  "vi": "Xích Diễm Câu",
+  "en": "Crimson Flame Steed",
+  "zh": "赤焰驹"
+ },
+ {
+  "vi": "Thanh Ngọc Linh Xà",
+  "en": "Azure Jade Spirit Snake",
+  "zh": "青玉灵蛇"
+ },
+ {
+  "vi": "Vật phẩm",
+  "en": "Items",
+  "zh": "物品"
+ },
+ {
+  "vi": "Nội môn",
+  "en": "Inner Disciple",
+  "zh": "内门"
+ },
+ {
+  "vi": "Tầm Bảo Điêu",
+  "en": "Treasure-Seeking Sable",
+  "zh": "寻宝貂"
+ },
+ {
+  "vi": "Bạch Văn Hổ",
+  "en": "White-Striped Tiger",
+  "zh": "白纹虎"
+ },
+ {
+  "vi": "Dữ liệu",
+  "en": "Data",
+  "zh": "数据"
+ },
+ {
+  "vi": "Thể chất",
+  "en": "Physique",
+  "zh": "体质"
+ },
+ {
+  "vi": "Luyện chế",
+  "en": "Crafting",
+  "zh": "炼制"
+ },
+ {
+  "vi": "Thanh Tâm Thảo",
+  "en": "Clear Heart Grass",
+  "zh": "清心草"
+ },
+ {
+  "vi": "Gợi ý",
+  "en": "Hint",
+  "zh": "提示"
+ },
+ {
+  "vi": "Trạng thái",
+  "en": "State",
+  "zh": "状态"
+ },
+ {
+  "vi": "Chân truyền",
+  "en": "True Disciple",
+  "zh": "真传"
+ },
+ {
+  "vi": "Bản game",
+  "en": "Game build",
+  "zh": "游戏版本"
+ },
+ {
+  "vi": "Giới tính",
+  "en": "Gender",
+  "zh": "性别"
+ },
+ {
+  "vi": "Khôi phục",
+  "en": "Restore",
+  "zh": "恢复"
+ },
+ {
+  "vi": "Thần phẩm",
+  "en": "Divine Grade",
+  "zh": "神品"
+ },
+ {
+  "vi": "Tiếp tục",
+  "en": "Continue",
+  "zh": "继续"
+ },
+ {
+  "vi": "Tất cả",
+  "en": "All",
+  "zh": "全部"
+ },
+ {
+  "vi": "Ngỏ ý",
+  "en": "Propose",
+  "zh": "吐露心声"
+ },
+ {
+  "vi": "Vong Xuyên",
+  "en": "Wangchuan",
+  "zh": "忘川"
+ },
+ {
+  "vi": "Bến Vong Xuyên",
+  "en": "Wangchuan Ferry",
+  "zh": "忘川渡口"
+ },
+ {
+  "vi": "Chưa mở",
+  "en": "Unopened",
+  "zh": "未开"
+ },
+ {
+  "vi": "Công pháp",
+  "en": "Techniques",
+  "zh": "功法"
+ },
+ {
+  "vi": "Cấu hình",
+  "en": "Settings",
+  "zh": "设置"
+ },
+ {
+  "vi": "Gia chủ",
+  "en": "Clan Head",
+  "zh": "家主"
+ },
+ {
+  "vi": "Nguyên liệu",
+  "en": "Material",
+  "zh": "材料"
+ },
+ {
+  "vi": "Nói chuyện",
+  "en": "Talk",
+  "zh": "交谈"
+ },
+ {
+  "vi": "Pháp bảo",
+  "en": "Treasure",
+  "zh": "法宝"
+ },
+ {
+  "vi": "Quan hệ",
+  "en": "Relation",
+  "zh": "关系"
+ },
+ {
+  "vi": "Tùy chọn",
+  "en": "Options",
+  "zh": "选项"
+ },
+ {
+  "vi": "Tư chất",
+  "en": "Aptitude",
+  "zh": "资质"
+ },
+ {
+  "vi": "Tương tác",
+  "en": "Interact",
+  "zh": "互动"
+ },
+ {
+  "vi": "Tập trung",
+  "en": "Concentrated",
+  "zh": "集中"
+ },
+ {
+  "vi": "Đan dược",
+  "en": "Pills",
+  "zh": "丹药"
+ },
+ {
+  "vi": "Đan trong túi",
+  "en": "Pills in pouch",
+  "zh": "储物袋中的丹药"
+ },
+ {
+  "vi": "Đã chọn",
+  "en": "Selected",
+  "zh": "已选"
+ },
+ {
+  "vi": "Địa điểm",
+  "en": "Places",
+  "zh": "地点"
+ },
+ {
+  "vi": "Bỏ qua",
+  "en": "Skip It",
+  "zh": "不理会"
+ },
+ {
+  "vi": "Quay lại",
+  "en": "Turn back",
+  "zh": "折返"
+ },
+ {
+  "vi": "Cho ăn",
+  "en": "Feed",
+  "zh": "喂食"
+ },
+ {
+  "vi": "Chưa rõ",
+  "en": "Unknown",
+  "zh": "未明"
+ },
+ {
+  "vi": "Danh phận",
+  "en": "Bond",
+  "zh": "名分"
+ },
+ {
+  "vi": "Giao dịch",
+  "en": "Trade",
+  "zh": "交易"
+ },
+ {
+  "vi": "Hai người cùng giới",
+  "en": "You are the same gender",
+  "zh": "二人同性"
+ },
+ {
+  "vi": "Hiệu ứng",
+  "en": "Effect",
+  "zh": "效果"
+ },
+ {
+  "vi": "Không dùng",
+  "en": "Never",
+  "zh": "不用"
+ },
+ {
+  "vi": "Mỗi năm",
+  "en": "Per year",
+  "zh": "每年"
+ },
+ {
+  "vi": "Phiên bản",
+  "en": "Version",
+  "zh": "版本"
+ },
+ {
+  "vi": "Quen biết",
+  "en": "Acquaintance",
+  "zh": "相识"
+ },
+ {
+  "vi": "Tâm pháp",
+  "en": "Mind Art",
+  "zh": "心法"
+ },
+ {
+  "vi": "Tông chủ",
+  "en": "Sect Lord",
+  "zh": "宗主"
+ },
+ {
+  "vi": "Tầm bảo",
+  "en": "Treasure Seeker",
+  "zh": "寻宝"
+ },
+ {
+  "vi": "Không nhận",
+  "en": "Decline",
+  "zh": "不接"
+ },
+ {
+  "vi": "Tài nguyên",
+  "en": "Resources",
+  "zh": "资源"
+ },
+ {
+  "vi": "Hồ Bì",
+  "en": "Fox Pelt",
+  "zh": "狐皮"
+ },
+ {
+  "vi": "Dạ Ảnh Kiêu",
+  "en": "Night Shadow Owl",
+  "zh": "夜影枭"
+ },
+ {
+  "vi": "Huyền Dực Bức",
+  "en": "Mystic Wing Bat",
+  "zh": "玄翼蝠"
+ },
+ {
+  "vi": "Giữ nguyên",
+  "en": "Unchanged",
+  "zh": "不变"
+ },
+ {
+  "vi": "Linh thảo",
+  "en": "Spirit Herb",
+  "zh": "灵草"
+ },
+ {
+  "vi": "Mặc định",
+  "en": "Default",
+  "zh": "默认"
+ },
+ {
+  "vi": "Nhân vật",
+  "en": "Character",
+  "zh": "人物"
+ },
+ {
+  "vi": "Nâng bậc",
+  "en": "Raise Tier",
+  "zh": "提升阶位"
+ },
+ {
+  "vi": "Số lượng",
+  "en": "Quantity",
+  "zh": "数量"
+ },
+ {
+  "vi": "Thiên phẩm",
+  "en": "Heaven Grade",
+  "zh": "天品"
+ },
+ {
+  "vi": "Trong túi",
+  "en": "In pouch",
+  "zh": "袋中"
+ },
+ {
+  "vi": "Túi đồ",
+  "en": "Pouch",
+  "zh": "储物袋"
+ },
+ {
+  "vi": "Tối đa",
+  "en": "Max",
+  "zh": "最多"
+ },
+ {
+  "vi": "Địa phẩm",
+  "en": "Earth Grade",
+  "zh": "地品"
+ },
+ {
+  "vi": "Cố nhân",
+  "en": "An Old Acquaintance",
+  "zh": "故人"
+ },
+ {
+  "vi": "Luận đạo",
+  "en": "Discussing the Dao",
+  "zh": "论道"
+ },
+ {
+  "vi": "Hồ tộc",
+  "en": "Fox Tribe",
+  "zh": "狐族"
+ },
+ {
+  "vi": "Gia tộc",
+  "en": "Family",
+  "zh": "家族"
+ },
+ {
+  "vi": "Luyện Khí",
+  "en": "Qi Refining",
+  "zh": "炼气"
+ },
+ {
+  "vi": "Trúc Cơ",
+  "en": "Foundation Establishment",
+  "zh": "筑基"
+ },
+ {
+  "vi": "Hóa Thần",
+  "en": "Spirit Transformation",
+  "zh": "化神"
+ },
+ {
+  "vi": "Lân Hỏa",
+  "en": "Will-o'-Wisp",
+  "zh": "磷火"
+ },
+ {
+  "vi": "Bắt đầu",
+  "en": "Start",
+  "zh": "开始"
+ },
+ {
+  "vi": "Chưa nhận",
+  "en": "None yet",
+  "zh": "尚未领受"
+ },
+ {
+  "vi": "Có người",
+  "en": "Someone",
+  "zh": "有人"
+ },
+ {
+  "vi": "Cảnh báo",
+  "en": "Warning",
+  "zh": "警示"
+ },
+ {
+  "vi": "Cảnh giới chưa đủ",
+  "en": "Realm too low",
+  "zh": "境界不足"
+ },
+ {
+  "vi": "Dấu vết",
+  "en": "Traces",
+  "zh": "踪迹"
+ },
+ {
+  "vi": "Hoạt động",
+  "en": "Active",
+  "zh": "生效"
+ },
+ {
+  "vi": "Huyết mạch",
+  "en": "Bloodline",
+  "zh": "血脉"
+ },
+ {
+  "vi": "Hộ tống",
+  "en": "Escort",
+  "zh": "护送"
+ },
+ {
+  "vi": "Kế thừa",
+  "en": "Succession",
+  "zh": "继承"
+ },
+ {
+  "vi": "Lão Tổ",
+  "en": "Ancestor",
+  "zh": "老祖"
+ },
+ {
+  "vi": "Phòng thủ",
+  "en": "Defense",
+  "zh": "防御"
+ },
+ {
+  "vi": "Quan sát",
+  "en": "Observe",
+  "zh": "观察"
+ },
+ {
+  "vi": "Sơ khuy",
+  "en": "Glimpse",
+  "zh": "初窥"
+ },
+ {
+  "vi": "Thông tin",
+  "en": "Info",
+  "zh": "信息"
+ },
+ {
+  "vi": "Thăm dò",
+  "en": "Explore",
+  "zh": "探查"
+ },
+ {
+  "vi": "Vô sắc",
+  "en": "Neutral",
+  "zh": "无属性"
+ },
+ {
+  "vi": "Đang tắt",
+  "en": "Disabled",
+  "zh": "已停用"
+ },
+ {
+  "vi": "Đã tới",
+  "en": "Visited",
+  "zh": "已到过"
+ },
+ {
+  "vi": "Đạo lộ",
+  "en": "Path",
+  "zh": "道路"
+ },
+ {
+  "vi": "Từ chối",
+  "en": "Refuse",
+  "zh": "拒绝"
+ },
+ {
+  "vi": "Kỳ Lân",
+  "en": "Qilin",
+  "zh": "麒麟"
+ },
+ {
+  "vi": "Ngắm trăng",
+  "en": "Moon Viewing",
+  "zh": "赏月"
+ },
+ {
+  "vi": "Linh mạch",
+  "en": "Spirit Vein",
+  "zh": "灵脉"
+ },
+ {
+  "vi": "Băng Phách Liên",
+  "en": "Ice Soul Lotus",
+  "zh": "冰魄莲"
+ },
+ {
+  "vi": "Xích Tinh Quả",
+  "en": "Red Essence Fruit",
+  "zh": "赤精果"
+ },
+ {
+  "vi": "Cửu Vĩ Mê Tâm",
+  "en": "Nine Tails Bewitch the Heart",
+  "zh": "九尾迷心"
+ },
+ {
+  "vi": "Thanh Loan Vũ",
+  "en": "Azure Luan Feather",
+  "zh": "青鸾羽"
+ },
+ {
+  "vi": "Hỏa Vân",
+  "en": "Fire Cloud",
+  "zh": "火云"
+ },
+ {
+  "vi": "Ngoại môn",
+  "en": "Outer Disciple",
+  "zh": "外门"
+ },
+ {
+  "vi": "Đạo tâm",
+  "en": "Dao Heart",
+  "zh": "道心"
+ },
+ {
+  "vi": "Ly Long Ấu Tử",
+  "en": "Chi Dragon Hatchling",
+  "zh": "螭龙幼崽"
+ },
+ {
+  "vi": "Thanh Loan Ấu Sồ",
+  "en": "Azure Luan Chick",
+  "zh": "青鸾幼雏"
+ },
+ {
+  "vi": "Băng Phách",
+  "en": "Ice Soul",
+  "zh": "冰魄"
+ },
+ {
+  "vi": "Rút lui",
+  "en": "Retreat",
+  "zh": "撤退"
+ },
+ {
+  "vi": "Tàng Kinh Các",
+  "en": "Scripture Pavilion",
+  "zh": "藏经阁"
+ },
+ {
+  "vi": "Bảo khố",
+  "en": "Treasury",
+  "zh": "宝库"
+ },
+ {
+  "vi": "Rời đi",
+  "en": "Leave",
+  "zh": "离开"
+ },
+ {
+  "vi": "Kho đồ",
+  "en": "Storehouse",
+  "zh": "仓库"
+ },
+ {
+  "vi": "Linh điền",
+  "en": "Spirit Field",
+  "zh": "灵田"
+ },
+ {
+  "vi": "Nhận lời",
+  "en": "Accept",
+  "zh": "应战"
+ },
+ {
+  "vi": "Thư viện",
+  "en": "The Library",
+  "zh": "书院"
+ },
+ {
+  "vi": "Đệ tử xuống núi",
+  "en": "A Disciple Comes Down the Mountain",
+  "zh": "弟子下山"
+ },
+ {
+  "vi": "Đóng cửa",
+  "en": "Close the door",
+  "zh": "关门"
+ },
+ {
+  "vi": "Nhận truyền thừa",
+  "en": "Accept the inheritance",
+  "zh": "接受传承"
+ },
+ {
+  "vi": "Kho lương",
+  "en": "Granary",
+  "zh": "粮仓"
+ },
+ {
+  "vi": "Bậc đá",
+  "en": "Stone Steps",
+  "zh": "石阶"
+ },
+ {
+  "vi": "Nhận chiến",
+  "en": "Accept the duel",
+  "zh": "应战"
+ },
+ {
+  "vi": "Quay về",
+  "en": "Turn back",
+  "zh": "回去"
+ },
+ {
+  "vi": "Đi vòng",
+  "en": "Go around",
+  "zh": "绕路"
+ },
+ {
+  "vi": "Tri kỷ",
+  "en": "Soulmate",
+  "zh": "知己"
+ },
+ {
+  "vi": "Nhân duyên",
+  "en": "Fated Bond",
+  "zh": "姻缘"
+ },
+ {
+  "vi": "Đoạt xá",
+  "en": "Body Seizure",
+  "zh": "夺舍"
+ },
+ {
+  "vi": "Con cái",
+  "en": "Children",
+  "zh": "儿女"
+ },
+ {
+  "vi": "Đi theo",
+  "en": "Follow",
+  "zh": "跟着去"
+ },
+ {
+  "vi": "Tin đồn",
+  "en": "Rumors",
+  "zh": "传闻"
+ },
+ {
+  "vi": "Người qua đường",
+  "en": "Passersby",
+  "zh": "过路人"
+ },
+ {
+  "vi": "Đại tông",
+  "en": "Great sect",
+  "zh": "大宗"
+ },
+ {
+  "vi": "Chiến tranh",
+  "en": "War",
+  "zh": "战争"
+ },
+ {
+  "vi": "Tụ Linh Trận",
+  "en": "Spirit Gathering Array",
+  "zh": "聚灵阵"
+ },
+ {
+  "vi": "Hàn Thiết",
+  "en": "Cold Iron",
+  "zh": "寒铁"
+ },
+ {
+  "vi": "Thiết Khoáng",
+  "en": "Iron Ore",
+  "zh": "铁矿"
+ },
+ {
+  "vi": "Linh Ngư",
+  "en": "Spirit Fish",
+  "zh": "灵鱼"
+ },
+ {
+  "vi": "Thanh Ngọc Phôi",
+  "en": "Green Jade Blank",
+  "zh": "青玉坯"
+ },
+ {
+  "vi": "Lân Hỏa Phấn",
+  "en": "Phosphor Powder",
+  "zh": "磷火粉"
+ },
+ {
+  "vi": "Thương nhân",
+  "en": "Merchant",
+  "zh": "商人"
+ },
+ {
+  "vi": "Thợ mỏ",
+  "en": "Miner",
+  "zh": "矿工"
+ },
+ {
+  "vi": "Thành chủ",
+  "en": "City Lord",
+  "zh": "城主"
+ },
+ {
+  "vi": "Kim Đan",
+  "en": "Golden Core",
+  "zh": "金丹"
+ },
+ {
+  "vi": "Nguyên Anh",
+  "en": "Nascent Soul",
+  "zh": "元婴"
+ },
+ {
+  "vi": "Hỏa Lân Thú",
+  "en": "Fire Qilin Beast",
+  "zh": "火麟兽"
+ },
+ {
+  "vi": "Hỏa Lân Ấu Tử",
+  "en": "Fire Qilin Cub",
+  "zh": "火麟幼崽"
+ },
+ {
+  "vi": "Huyền Quy Ấu Tử",
+  "en": "Mystic Tortoise Hatchling",
+  "zh": "玄龟幼崽"
+ },
+ {
+  "vi": "Hỏa Loan Ấu Sồ",
+  "en": "Fire Luan Chick",
+  "zh": "火鸾幼雏"
+ },
+ {
+  "vi": "Huyết Ảnh",
+  "en": "Blood Shadow",
+  "zh": "血影"
+ },
+ {
+  "vi": "Thanh Lân Giao",
+  "en": "Azure-Scaled Jiao",
+  "zh": "青鳞蛟"
+ },
+ {
+  "vi": "Vô danh",
+  "en": "Nameless",
+  "zh": "无名"
+ },
+ {
+  "vi": "Song linh căn",
+  "en": "Dual Spiritual Root",
+  "zh": "双灵根"
+ },
+ {
+  "vi": "Thiên linh căn",
+  "en": "Heavenly Spiritual Root",
+  "zh": "天灵根"
+ }
+]

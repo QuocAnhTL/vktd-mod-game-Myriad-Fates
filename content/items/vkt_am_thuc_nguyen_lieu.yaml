@@ -1,0 +1,111 @@
+# Vạn Kiếp · Ẩm Thực - nội dung độc lập, không ghi đè vật phẩm gốc.
+- id: item.van_kiep_tien_tai_am_thuc_linh_tuc_me
+  ten: Linh Túc Mễ
+  loai: nguyen_lieu
+  pham_cap: 1
+  canh_gioi: 0
+  he:
+  - moc
+  gia: 4
+  mo_ta: Hạt gạo dẻo thấm linh khí, được phơi trong gió sớm.
+  tag:
+  - am_thuc
+- id: item.van_kiep_tien_tai_am_thuc_thanh_tam_thai
+  ten: Thanh Tâm Thái
+  loai: nguyen_lieu
+  pham_cap: 1
+  canh_gioi: 0
+  he:
+  - moc
+  gia: 5
+  mo_ta: Rau non xanh biếc, ăn vào dịu lòng.
+  tag:
+  - am_thuc
+- id: item.van_kiep_tien_tai_am_thuc_linh_tuyen_thuy
+  ten: Linh Tuyền Thủy
+  loai: nguyen_lieu
+  pham_cap: 1
+  canh_gioi: 0
+  he:
+  - thuy
+  gia: 7
+  mo_ta: Nước nguồn trong từ khe đá ngậm linh khí.
+  tag:
+  - am_thuc
+- id: item.van_kiep_tien_tai_am_thuc_tinh_suong_nam
+  ten: Tinh Sương Nấm
+  loai: nguyen_lieu
+  pham_cap: 1
+  canh_gioi: 0
+  he:
+  - moc
+  gia: 8
+  mo_ta: Nấm nhỏ mọc nơi sương mù tụ dày.
+  tag:
+  - am_thuc
+- id: item.van_kiep_tien_tai_am_thuc_ngan_lan_ngu
+  ten: Ngân Lân Ngư
+  loai: nguyen_lieu
+  pham_cap: 2
+  canh_gioi: 1
+  he:
+  - thuy
+  gia: 17
+  mo_ta: Cá suối có vảy bạc, thịt mềm và thanh.
+  tag:
+  - am_thuc
+- id: item.van_kiep_tien_tai_am_thuc_yeu_thu_tinh_nhuc
+  ten: Yêu Thú Tinh Nhục
+  loai: nguyen_lieu
+  pham_cap: 2
+  canh_gioi: 1
+  he:
+  - hoa
+  gia: 20
+  mo_ta: Miếng thịt yêu thú đã lọc tạp khí, thích hợp làm món hầm.
+  tag:
+  - am_thuc
+- id: item.van_kiep_tien_tai_am_thuc_bach_hoa_mat
+  ten: Bách Hoa Mật
+  loai: nguyen_lieu
+  pham_cap: 2
+  canh_gioi: 1
+  he:
+  - moc
+  gia: 14
+  mo_ta: Mật hoa dại trăm vị, ngọt mà không gắt.
+  tag:
+  - am_thuc
+- id: item.van_kiep_tien_tai_am_thuc_duoc_huong_diep
+  ten: Dược Hương Diệp
+  loai: nguyen_lieu
+  pham_cap: 3
+  canh_gioi: 2
+  he:
+  - moc
+  gia: 32
+  mo_ta: Lá thuốc thơm nồng dùng làm gia vị cho linh thiện.
+  tag:
+  - am_thuc
+- id: item.van_kiep_tien_tai_am_thuc_bang_tam_lien_tu
+  ten: Băng Tâm Liên Tử
+  loai: nguyen_lieu
+  pham_cap: 3
+  canh_gioi: 2
+  he:
+  - thuy
+  gia: 40
+  mo_ta: Hạt sen mọc trong đầm nước lạnh, thanh mát linh đài.
+  tag:
+  - am_thuc
+- id: item.van_kiep_tien_tai_am_thuc_long_linh_thao
+  ten: Long Linh Thảo
+  loai: nguyen_lieu
+  pham_cap: 4
+  canh_gioi: 3
+  he:
+  - moc
+  gia: 90
+  mo_ta: Cỏ quý có vân rồng, chỉ hiện diện ở nơi linh khí dồi dào.
+  tag:
+  - am_thuc

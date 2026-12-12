@@ -1,0 +1,31 @@
+# VKT Beta.2 RC23: packaged, native-loader YAML; do NOT also mod.addContent() these IDs.
+- id: item.van_kiep_tien_tai_dp_thai_nguyen_linh_lo
+  ten: Thai Nguyên Linh Lộ · Đan phương
+  loai: don_phuong
+  pham_cap: 3
+  canh_gioi: 2
+  gia: 950
+  day: dp.van_kiep_tien_tai_thai_nguyen_linh_lo
+  tag:
+  - vkt_duong_thai_phuong_thai_nguyen
+  mo_ta: Học bí phương Thai Nguyên Linh Lộ; luyện bằng hệ Luyện Đan game gốc.
+- id: item.van_kiep_tien_tai_dp_ngu_hanh_duong_mach_dan
+  ten: Ngũ Hành Dưỡng Mạch Đan · Đan phương
+  loai: don_phuong
+  pham_cap: 5
+  canh_gioi: 3
+  gia: 3100
+  day: dp.van_kiep_tien_tai_ngu_hanh_duong_mach_dan
+  tag:
+  - vkt_duong_thai_phuong_ngu_hanh
+  mo_ta: Học bí phương Ngũ Hành Dưỡng Mạch Đan; luyện bằng hệ Luyện Đan game gốc.
+- id: item.van_kiep_tien_tai_dp_cuu_chuyen_bao_thai_lien
+  ten: Cửu Chuyển Bảo Thai Liên · Đan phương
+  loai: don_phuong
+  pham_cap: 6
+  canh_gioi: 4
+  gia: 11500
+  day: dp.van_kiep_tien_tai_cuu_chuyen_bao_thai_lien
+  tag:
+  - vkt_duong_thai_phuong_bao_thai
+  mo_ta: Học bí phương Cửu Chuyển Bảo Thai Liên; luyện bằng hệ Luyện Đan game gốc.

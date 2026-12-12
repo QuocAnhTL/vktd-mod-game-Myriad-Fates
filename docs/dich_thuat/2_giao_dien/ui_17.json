@@ -1,0 +1,844 @@
+{
+ "lo": "ui_17",
+ "huong_dan": "Dịch từng \"vi\" sang ngôn ngữ đích. Trả về JSON phẳng {\"k\": \"bản dịch\"} đủ mọi k, giữ nguyên {bien}, thẻ <...>, \\n, các ký hiệu như · → ★ và khoảng trắng đầu/cuối. Xem HUONG_DAN_CHO_AI.md.",
+ "thuat_ngu": [
+  {
+   "vi": "Vạn Kiếp · Tiên Duyên",
+   "en": "Myriad Fates · Immortal Affinity",
+   "zh": "万劫·仙缘"
+  },
+  {
+   "vi": "Tiên Duyên",
+   "en": "Immortal Affinity",
+   "zh": "仙缘"
+  },
+  {
+   "vi": "Trung tâm Tiên Duyên",
+   "en": "Immortal Affinity Hub",
+   "zh": "仙缘中枢"
+  },
+  {
+   "vi": "Khai Tông Lập Thành",
+   "en": "Found Sect, Raise City",
+   "zh": "开宗立城"
+  },
+  {
+   "vi": "Khai Tông",
+   "en": "Sect Founding",
+   "zh": "开宗"
+  },
+  {
+   "vi": "Ngự Trù",
+   "en": "Spirit Kitchen",
+   "zh": "御厨"
+  },
+  {
+   "vi": "Ẩm Thực",
+   "en": "Cuisine",
+   "zh": "饮食"
+  },
+  {
+   "vi": "Đạo lữ",
+   "en": "Dao companion",
+   "zh": "道侣"
+  },
+  {
+   "vi": "Linh thú",
+   "en": "spirit beast",
+   "zh": "灵兽"
+  },
+  {
+   "vi": "Ngự thú",
+   "en": "beast taming",
+   "zh": "御兽"
+  },
+  {
+   "vi": "Họa Quyển",
+   "en": "Painted Scroll",
+   "zh": "画卷"
+  },
+  {
+   "vi": "Gia thất",
+   "en": "Household",
+   "zh": "家室"
+  },
+  {
+   "vi": "Điện Nghị Sự",
+   "en": "Council Hall",
+   "zh": "议事殿"
+  },
+  {
+   "vi": "Tông môn",
+   "en": "sect",
+   "zh": "宗门"
+  },
+  {
+   "vi": "Trưởng lão",
+   "en": "Elder",
+   "zh": "长老"
+  },
+  {
+   "vi": "Hảo cảm",
+   "en": "Favor",
+   "zh": "好感"
+  },
+  {
+   "vi": "Cảnh giới",
+   "en": "realm",
+   "zh": "境界"
+  },
+  {
+   "vi": "Linh thạch",
+   "en": "spirit stones",
+   "zh": "灵石"
+  },
+  {
+   "vi": "Đan phương / Bí phương",
+   "en": "pill recipe / recipe",
+   "zh": "丹方"
+  },
+  {
+   "vi": "kiếp (một lượt chơi/đời)",
+   "en": "life",
+   "zh": "世"
+  },
+  {
+   "vi": "NPC",
+   "en": "NPC",
+   "zh": "NPC"
+  },
+  {
+   "vi": "save",
+   "en": "save",
+   "zh": "存档"
+  },
+  {
+   "vi": "mod",
+   "en": "mod",
+   "zh": "模组"
+  },
+  {
+   "vi": "Chưa có",
+   "en": "None yet",
+   "zh": "尚无"
+  },
+  {
+   "vi": "Không có",
+   "en": "None",
+   "zh": "无"
+  },
+  {
+   "vi": "Gia đình",
+   "en": "Family",
+   "zh": "家人"
+  },
+  {
+   "vi": "Bí phương",
+   "en": "Recipe",
+   "zh": "丹方"
+  },
+  {
+   "vi": "Vật phẩm",
+   "en": "Items",
+   "zh": "物品"
+  },
+  {
+   "vi": "Dữ liệu",
+   "en": "Data",
+   "zh": "数据"
+  },
+  {
+   "vi": "Bản game",
+   "en": "Game build",
+   "zh": "游戏版本"
+  },
+  {
+   "vi": "Tất cả",
+   "en": "All",
+   "zh": "全部"
+  },
+  {
+   "vi": "Cấu hình",
+   "en": "Settings",
+   "zh": "设置"
+  },
+  {
+   "vi": "Nguyên liệu",
+   "en": "Material",
+   "zh": "材料"
+  },
+  {
+   "vi": "Tương tác",
+   "en": "Interact",
+   "zh": "互动"
+  },
+  {
+   "vi": "Quay lại",
+   "en": "Turn back",
+   "zh": "折返"
+  },
+  {
+   "vi": "Chưa rõ",
+   "en": "Unknown",
+   "zh": "未明"
+  },
+  {
+   "vi": "Giao dịch",
+   "en": "Trade",
+   "zh": "交易"
+  },
+  {
+   "vi": "Tông chủ",
+   "en": "Sect Lord",
+   "zh": "宗主"
+  },
+  {
+   "vi": "Nhân vật",
+   "en": "Character",
+   "zh": "人物"
+  },
+  {
+   "vi": "Gia tộc",
+   "en": "Family",
+   "zh": "家族"
+  },
+  {
+   "vi": "Bắt đầu",
+   "en": "Start",
+   "zh": "开始"
+  },
+  {
+   "vi": "Có người",
+   "en": "Someone",
+   "zh": "有人"
+  },
+  {
+   "vi": "Lão Tổ",
+   "en": "Ancestor",
+   "zh": "老祖"
+  },
+  {
+   "vi": "Thông tin",
+   "en": "Info",
+   "zh": "信息"
+  },
+  {
+   "vi": "Đang tắt",
+   "en": "Disabled",
+   "zh": "已停用"
+  },
+  {
+   "vi": "Nhân duyên",
+   "en": "Fated Bond",
+   "zh": "姻缘"
+  },
+  {
+   "vi": "Đoạt xá",
+   "en": "Body Seizure",
+   "zh": "夺舍"
+  },
+  {
+   "vi": "Chiến tranh",
+   "en": "War",
+   "zh": "战争"
+  }
+ ],
+ "muc": [
+  {
+   "k": "u3833",
+   "vi": "Thoát về màn hình chính của game, đừng cài khi đang trong sự kiện hay trận đấu."
+  },
+  {
+   "k": "u3834",
+   "vi": "Nhắc tôi sau (bản này)"
+  },
+  {
+   "k": "u3835",
+   "vi": "Đã ẩn thông báo cho bản "
+  },
+  {
+   "k": "u3836",
+   "vi": "Quay lại bản cũ"
+  },
+  {
+   "k": "u3837",
+   "vi": "Dùng khi bản mới gặp sự cố. Cũng được kiểm SHA-256 trước khi cho bạn lưu tệp."
+  },
+  {
+   "k": "u3838",
+   "vi": "Tải bản "
+  },
+  {
+   "k": "u3840",
+   "vi": "|kỳ"
+  },
+  {
+   "k": "u3841",
+   "vi": " còn "
+  },
+  {
+   "k": "u3842",
+   "vi": " việc nghị sự chưa xử, kỳ đóng năm "
+  },
+  {
+   "k": "u3843",
+   "vi": ". Việc bỏ lỡ sẽ do trưởng lão tự quyết."
+  },
+  {
+   "k": "u3844",
+   "vi": " có việc gấp, hạn năm "
+  },
+  {
+   "k": "u3845",
+   "vi": ". Quá hạn sẽ tự xử."
+  },
+  {
+   "k": "u3846",
+   "vi": "Điện Nghị Sự: "
+  },
+  {
+   "k": "u3847",
+   "vi": " linh thạch)"
+  },
+  {
+   "k": "u3848",
+   "vi": "Bản game này chưa cho mod đọc dữ liệu quản lý."
+  },
+  {
+   "k": "u3849",
+   "vi": "Chưa vào kiếp nào."
+  },
+  {
+   "k": "u3850",
+   "vi": "Có người chống nên hảo cảm giảm."
+  },
+  {
+   "k": "u3851",
+   "vi": "Khủng hoảng: "
+  },
+  {
+   "k": "u3852",
+   "vi": "chỉ số chạm đáy"
+  },
+  {
+   "k": "u3853",
+   "vi": "Có người hợp mưu"
+  },
+  {
+   "k": "u3854",
+   "vi": " (cầm đầu: "
+  },
+  {
+   "k": "u3855",
+   "vi": ", hạn năm "
+  },
+  {
+   "k": "u3856",
+   "vi": "Đang có nhiếp chính"
+  },
+  {
+   "k": "u3857",
+   "vi": "Chuỗi vắng mặt kéo dài"
+  },
+  {
+   "k": "u3858",
+   "vi": "Bản game này chưa cho mod tra lời mời."
+  },
+  {
+   "k": "u3859",
+   "vi": "Điện Nghị Sự"
+  },
+  {
+   "k": "u3860",
+   "vi": "Làm mới"
+  },
+  {
+   "k": "u3861",
+   "vi": "Bạn hiện không đứng đầu tông hay gia tộc nào nên chưa có nghị sự."
+  },
+  {
+   "k": "u3862",
+   "vi": "Bạn là Lão Tổ: chỉ xem, việc do Tông Chủ đương nhiệm xử."
+  },
+  {
+   "k": "u3863",
+   "vi": "Đang khóa việc: "
+  },
+  {
+   "k": "u3864",
+   "vi": "Kỳ nghị sự đóng vào năm "
+  },
+  {
+   "k": "u3865",
+   "vi": " (còn "
+  },
+  {
+   "k": "u3866",
+   "vi": " năm)."
+  },
+  {
+   "k": "u3867",
+   "vi": "Chưa rõ năm đóng kỳ."
+  },
+  {
+   "k": "u3868",
+   "vi": "Đang chờ bạn xử ("
+  },
+  {
+   "k": "u3869",
+   "vi": "Không có việc nào đang chờ."
+  },
+  {
+   "k": "u3870",
+   "vi": "Việc gấp · hạn năm "
+  },
+  {
+   "k": "u3871",
+   "vi": "Chờ sự kiện hoàn tất"
+  },
+  {
+   "k": "u3872",
+   "vi": "Chưa xử được: "
+  },
+  {
+   "k": "u3873",
+   "vi": "Nếu bỏ lỡ, trưởng lão sẽ chọn: «"
+  },
+  {
+   "k": "u3874",
+   "vi": "Quá hạn việc này sẽ tự xử theo luật của game."
+  },
+  {
+   "k": "u3875",
+   "vi": "Đã xử trong kỳ ("
+  },
+  {
+   "k": "u3876",
+   "vi": "trưởng lão đã tự xử"
+  },
+  {
+   "k": "u3877",
+   "vi": "bạn đã xử"
+  },
+  {
+   "k": "u3878",
+   "vi": "Tra lý do chưa mời được một người"
+  },
+  {
+   "k": "u3879",
+   "vi": "Gõ tên người đã gặp. Lý do do chính game báo; bảng không tự đoán và không đổi gì."
+  },
+  {
+   "k": "u3880",
+   "vi": "Tên NPC…"
+  },
+  {
+   "k": "u3881",
+   "vi": "Tên NPC cần tra"
+  },
+  {
+   "k": "u3882",
+   "vi": "Không thấy người nào khớp."
+  },
+  {
+   "k": "u3883",
+   "vi": " (đã mất)"
+  },
+  {
+   "k": "u3884",
+   "vi": "Game không có lời mời nào cho người này (có thể đã ở trong thế lực của bạn)."
+  },
+  {
+   "k": "u3885",
+   "vi": "Mời vào gia tộc: "
+  },
+  {
+   "k": "u3886",
+   "vi": "Mời vào tông: "
+  },
+  {
+   "k": "u3887",
+   "vi": "chưa được · "
+  },
+  {
+   "k": "u3888",
+   "vi": "mời được"
+  },
+  {
+   "k": "u3889",
+   "vi": "BẮT ĐẦU"
+  },
+  {
+   "k": "u3890",
+   "vi": "Tổng quan"
+  },
+  {
+   "k": "u3891",
+   "vi": "Tình trạng nhân vật và lối tắt"
+  },
+  {
+   "k": "u3892",
+   "vi": "Tiên Tài · Tất cả"
+  },
+  {
+   "k": "u3893",
+   "vi": "Mọi tính năng Tiên Tài trong một bảng"
+  },
+  {
+   "k": "u3894",
+   "vi": "NHÂN DUYÊN & LINH THÚ"
+  },
+  {
+   "k": "u3895",
+   "vi": "Đạo Lữ & Nhân Mạch"
+  },
+  {
+   "k": "u3896",
+   "vi": "Đạo Lữ, bằng hữu và tương tác NPC"
+  },
+  {
+   "k": "u3897",
+   "vi": "Gia thất & Gia phả"
+  },
+  {
+   "k": "u3898",
+   "vi": "Con cháu, gia đình và cầu tự"
+  },
+  {
+   "k": "u3899",
+   "vi": "Ngự Thú & Họa Quyển"
+  },
+  {
+   "k": "u3900",
+   "vi": "Tương tác và xem kỷ niệm linh thú trong Tiên Tài"
+  },
+  {
+   "k": "u3901",
+   "vi": "Tải ảnh riêng cho NPC và linh thú"
+  },
+  {
+   "k": "u3902",
+   "vi": "TU LUYỆN & NGỰ TRÙ"
+  },
+  {
+   "k": "u3903",
+   "vi": "Cảnh giới và Ngộ Đạo"
+  },
+  {
+   "k": "u3904",
+   "vi": "Ẩm Thực · Ngự Trù"
+  },
+  {
+   "k": "u3905",
+   "vi": "Bếp Linh, nguyên liệu và linh thiện"
+  },
+  {
+   "k": "u3906",
+   "vi": "THẾ LỰC & TÀ ĐẠO"
+  },
+  {
+   "k": "u3907",
+   "vi": "Khai Tông · Lãnh địa"
+  },
+  {
+   "k": "u3908",
+   "vi": "Gia tộc, thành trấn, tông môn và chiến tranh"
+  },
+  {
+   "k": "u3909",
+   "vi": "Đan Phòng, Khí Phòng, Phù Phòng và Tửu Lâu"
+  },
+  {
+   "k": "u3910",
+   "vi": "Việc nghị sự đang chờ, hạn chót và trưởng lão sẽ tự quyết gì nếu bạn bỏ lỡ"
+  },
+  {
+   "k": "u3911",
+   "vi": "Nghi thức, đạo pháp và cơ chế tà đạo"
+  },
+  {
+   "k": "u3912",
+   "vi": "Đoạt Xá & Huyết Tế"
+  },
+  {
+   "k": "u3913",
+   "vi": "Nghi thức tà đạo và hình phạt"
+  },
+  {
+   "k": "u3914",
+   "vi": "CÀI ĐẶT"
+  },
+  {
+   "k": "u3915",
+   "vi": "Vật phẩm & tiện ích"
+  },
+  {
+   "k": "u3916",
+   "vi": "Thêm vật phẩm, bí phương, thời gian"
+  },
+  {
+   "k": "u3917",
+   "vi": "Bật / tắt mod con"
+  },
+  {
+   "k": "u3918",
+   "vi": "Quản lý tính năng và tải lại an toàn"
+  },
+  {
+   "k": "u3919",
+   "vi": "Cập nhật mod"
+  },
+  {
+   "k": "u3920",
+   "vi": "Kiểm tra bản mới, xem thay đổi, sao lưu save và tải gói đã kiểm tra"
+  },
+  {
+   "k": "u3921",
+   "vi": "Vạn Kiếp · Tiên Duyên"
+  },
+  {
+   "k": "u3922",
+   "vi": "Làm mới thông tin"
+  },
+  {
+   "k": "u3924",
+   "vi": "Chủ đề và cỡ giao diện"
+  },
+  {
+   "k": "u3925",
+   "vi": "Bật/tắt làm mờ nền"
+  },
+  {
+   "k": "u3926",
+   "vi": "Phóng rộng cửa sổ"
+  },
+  {
+   "k": "u3927",
+   "vi": "Trợ giúp giao diện"
+  },
+  {
+   "k": "u3928",
+   "vi": "Chủ đề"
+  },
+  {
+   "k": "u3929",
+   "vi": "Chủ đề giao diện"
+  },
+  {
+   "k": "u3930",
+   "vi": "Cổ phong"
+  },
+  {
+   "k": "u3931",
+   "vi": "Thanh ngọc"
+  },
+  {
+   "k": "u3932",
+   "vi": "Huyền dạ"
+  },
+  {
+   "k": "u3933",
+   "vi": "Cỡ giao diện"
+  },
+  {
+   "k": "u3935",
+   "vi": "Cỡ tự động"
+  },
+  {
+   "k": "u3936",
+   "vi": "Cỡ 100%"
+  },
+  {
+   "k": "u3937",
+   "vi": "Giảm cỡ"
+  },
+  {
+   "k": "u3938",
+   "vi": "Tăng cỡ"
+  },
+  {
+   "k": "u3939",
+   "vi": " Hiện nút nổi"
+  },
+  {
+   "k": "u3940",
+   "vi": "Vị trí nút nổi"
+  },
+  {
+   "k": "u3941",
+   "vi": "Góc phải"
+  },
+  {
+   "k": "u3942",
+   "vi": "Góc trái"
+  },
+  {
+   "k": "u3944",
+   "vi": "Đặt lại giao diện"
+  },
+  {
+   "k": "u3945",
+   "vi": "Tìm chức năng…"
+  },
+  {
+   "k": "u3946",
+   "vi": "Tìm chức năng Tiên Duyên"
+  },
+  {
+   "k": "u3947",
+   "vi": "Các tính năng Tiên Duyên"
+  },
+  {
+   "k": "u3948",
+   "vi": "✦ Ủng hộ phát triển mod"
+  },
+  {
+   "k": "u3949",
+   "vi": "Hoàn toàn tùy tâm, không ảnh hưởng quyền truy cập hay tính năng trong mod."
+  },
+  {
+   "k": "u3950",
+   "vi": "Mã QR VietQR nhận ủng hộ cho Tiên Duyên"
+  },
+  {
+   "k": "u3951",
+   "vi": "Cài đặt giao diện lưu riêng. Giao dịch dùng cơ chế Tiên Duyên cũ."
+  },
+  {
+   "k": "u3952",
+   "vi": "Mở Trung tâm Tiên Duyên"
+  },
+  {
+   "k": "u3953",
+   "vi": "Tự động · 100%"
+  },
+  {
+   "k": "u3954",
+   "vi": " · thực tế "
+  },
+  {
+   "k": "u3955",
+   "vi": "Không mở được bảng: "
+  },
+  {
+   "k": "u3956",
+   "vi": "● Mới"
+  },
+  {
+   "k": "u3957",
+   "vi": "Không tìm thấy chức năng phù hợp."
+  },
+  {
+   "k": "u3958",
+   "vi": "Đang tắt · Mở cấu hình để bật"
+  },
+  {
+   "k": "u3959",
+   "vi": "THIÊN ĐẠO · TỔNG QUAN"
+  },
+  {
+   "k": "u3960",
+   "vi": "Đồng hành trên con đường tu tiên"
+  },
+  {
+   "k": "u3961",
+   "vi": "Chọn chức năng ở thanh bên để sử dụng ngay trong trung tâm."
+  },
+  {
+   "k": "u3962",
+   "vi": "HÀNH TRÌNH CỦA BẠN"
+  },
+  {
+   "k": "u3963",
+   "vi": "Cảnh giới: {realmName} · Năm {v1}",
+   "bien": {
+    "realmName": "realmName",
+    "v1": "run.nam??'—'"
+   }
+  },
+  {
+   "k": "u3964",
+   "vi": "Vào kiếp để hiển thị thông tin nhân vật"
+  },
+  {
+   "k": "u3965",
+   "vi": "Linh thú sở hữu"
+  },
+  {
+   "k": "u3966",
+   "vi": "Mod con đang bật"
+  },
+  {
+   "k": "u3967",
+   "vi": "Kiếp hiện tại"
+  },
+  {
+   "k": "u3969",
+   "vi": "Mở nhanh"
+  },
+  {
+   "k": "u3970",
+   "vi": "Có "
+  },
+  {
+   "k": "u3971",
+   "vi": " việc nghị sự đang chờ bạn xử. "
+  },
+  {
+   "k": "u3972",
+   "vi": "Xem trong Điện Nghị Sự →"
+  },
+  {
+   "k": "u3973",
+   "vi": "Có bản Tiên Duyên mới. "
+  },
+  {
+   "k": "u3974",
+   "vi": "Xem và cập nhật →"
+  },
+  {
+   "k": "u3975",
+   "vi": "TIÊN DUYÊN"
+  },
+  {
+   "k": "u3976",
+   "vi": "Mod con này đang tắt. Bật tại mục cài đặt rồi tải lại game."
+  },
+  {
+   "k": "u3977",
+   "vi": "Mở cài đặt mod con →"
+  },
+  {
+   "k": "u3978",
+   "vi": "Mở bảng gốc ↗"
+  },
+  {
+   "k": "u3979",
+   "vi": "Không có hàm dựng nội dung trong trung tâm. Hãy mở bảng gốc."
+  },
+  {
+   "k": "u3980",
+   "vi": "Không thể hiển thị trong trung tâm. Hãy thử mở bảng gốc."
+  },
+  {
+   "k": "u3981",
+   "vi": "Trung tâm Tiên Duyên · giao diện đầy đủ"
+  },
+  {
+   "k": "u3982",
+   "vi": "Mở trung tâm ↗"
+  },
+  {
+   "k": "u3983",
+   "vi": "Khai Tông Lập Thành"
+  },
+  {
+   "k": "u3984",
+   "vi": "Dữ liệu mod con vượt giới hạn game."
+  },
+  {
+   "k": "u3985",
+   "vi": "Bật/tắt mod phụ"
+  }
+ ]
+}

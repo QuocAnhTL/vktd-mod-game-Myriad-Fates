@@ -1,0 +1,34 @@
+'use strict';
+// RC51: Tri giác Ly Long — ngưỡng Tín Nhiệm, 1 lượt/tháng, +1 Tín Nhiệm, ảnh trên Cloudinary.
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const src=fs.readFileSync(path.join(__dirname,'..','main.js'),'utf8');
+for(const n of ['ly_long_hoa_hinh_nu_xoa_dau','ly_long_hoa_hinh_nu_vuot_sung','ly_long_nu_hug','ly_long_nu_lap'])
+  assert.ok(src.includes(`'${n}.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/${n}.webp'`),n);
+const globals={window:{},console,Map,Set,Date};vm.runInNewContext(src,globals);
+const entry=globals.window.tuTienMods[0];
+const actions=new Map();
+const own={id:'thu-1',kind:'thu',template:'enemy.ly_long',name:'Ly Long',realm:3};
+const other={id:'thu-2',kind:'thu',template:'enemy.soi',name:'Sói',realm:3};
+const run={seed:77,kiep:9,nam:100,nhanVat:{familiars:[own,other]},modData:{van_kiep_tien_tai:{}},npc:{}};
+const context={run,content:{enemies:new Map()},rngFor(){return {next:()=>0.33}}};
+const tt={core:{index:{LoiNguoiChoi:Error},'familiar/pet':{currentMonth:y=>y*12}},content:{enemies:new Map(),items:new Map()},state:()=>({run}),game:{}};
+const mod={options:{ta_mach:false,khai_tong:false},ui:{toast(){}},log(){},addAction(k,f){actions.set(k,f)},addTickHook(){},modify(){},patchContent(){},addEffect(){},addCondition(){},setBalance(){}};
+entry.boot(tt,mod);
+const act=actions.get('ly_long_tri_giac_rc51');assert.equal(typeof act,'function');
+let stored=run.modData.van_kiep_tien_tai;
+const h={data(){return stored},setData(v){stored=v;run.modData.van_kiep_tien_tai=v;},random(){return .3}};
+const A=(kind,x={})=>({id:'thu-1',template:'enemy.ly_long',kind,expectedSeed:77,expectedKiep:9,...x});
+assert.throws(()=>act(context,A('xoa_dau',{id:'thu-2',template:'enemy.soi'}),h),/Ly Long/);
+assert.throws(()=>act(context,A('hack'),h),/không hợp lệ/);
+assert.throws(()=>act(context,A('goi_dui'),h),/Tín Nhiệm 70/);
+assert.equal(act(context,A('xoa_dau'),h),'khong_tick');
+const scope=stored.lyLongTriGiacRc51['thu-1'].scope;
+assert.equal(stored.beastTrustV1['thu-1'].trust,1);
+assert.equal(stored.beastTrustV1['thu-1'].scope,scope);
+assert.throws(()=>act(context,A('xoa_dau'),h),/tháng này/);
+run.nam=101;stored.beastTrustV1['thu-1'].trust=70;stored.beastTrustV1['thu-1'].history=[{a:1}];
+assert.equal(act(context,A('goi_dui'),h),'khong_tick');
+assert.equal(stored.beastTrustV1['thu-1'].trust,71);
+assert.deepEqual(stored.beastTrustV1['thu-1'].history,[{a:1}],'giữ dữ liệu Tâm Giao cũ');
+assert.equal(stored.lyLongTriGiacRc51['thu-1'].kind,'goi_dui');
+console.log('PASS RC51 Tri giác Ly Long');
