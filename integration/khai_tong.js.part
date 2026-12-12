@@ -740,6 +740,67 @@
     return failures;
   };
 
+  // RC57 · Bảo khố & nhiệm vụ tìm đồ (học theo Tông Môn Mở Rộng nhưng CHỈ dùng dữ liệu của mod):
+  // đệ tử (tông) / người nhà (gia tộc) trung thành mang vật phẩm thường của game về kho mod mỗi năm;
+  // chủ nhân rút về túi hoặc dùng vật phẩm thưởng đệ tử. Không sửa kho gốc, không can thiệp hàm nội bộ.
+  const VAULT_GROUPS = Object.freeze({
+    tat_ca: { label: 'Tất cả', kinds: ['linh_duoc', 'nguyen_lieu', 'yeu_tai', 'dan_duoc', 'phu_luc'] },
+    thao_duoc: { label: 'Thảo dược', kinds: ['linh_duoc'] },
+    khoang_lieu: { label: 'Khoáng liệu · yêu tài', kinds: ['nguyen_lieu', 'yeu_tai'] },
+    dan_duoc: { label: 'Đan dược', kinds: ['dan_duoc'] },
+    phu_luc: { label: 'Phù lục', kinds: ['phu_luc'] }
+  });
+  const VAULT_MAX_IDS = 120, VAULT_MAX_QTY = 999;
+  const vaultPoolCache = new WeakMap();
+  function vaultPool(content) {
+    const items = content?.items;
+    if (!items || typeof items.entries !== 'function') return [];
+    if (vaultPoolCache.has(items)) return vaultPoolCache.get(items);
+    const pool = [];
+    for (const [id, it] of items.entries()) {
+      if (typeof id !== 'string' || !it || id.startsWith('item.van_kiep_tien_tai')) continue;
+      if (it.thuoc || it.theo_kiep || !Number.isFinite(Number(it.gia)) || Number(it.gia) <= 0) continue;
+      if (!VAULT_GROUPS.tat_ca.kinds.includes(it.loai)) continue;
+      pool.push({ id, kind: it.loai, grade: Math.max(1, Math.floor(Number(it.pham_cap) || 1)), realm: Math.max(0, Math.floor(Number(it.canh_gioi) || 0)) });
+    }
+    vaultPoolCache.set(items, pool);
+    return pool;
+  }
+  function vaultOf(s) {
+    const v = s?.vault57 && typeof s.vault57 === 'object' && !Array.isArray(s.vault57) ? s.vault57 : {};
+    const items = v.items && typeof v.items === 'object' && !Array.isArray(v.items) ? v.items : {};
+    return { items, quest: VAULT_GROUPS[v.quest] ? v.quest : 'tat_ca', found: number(v.found, 0, 1e9), last: typeof v.last === 'string' ? v.last.slice(0, 200) : '' };
+  }
+  function vaultHelpers(kind, s) {
+    if (kind === 'sect') return (Array.isArray(s.disciples) ? s.disciples : []).filter(d => d && number(d.loyalty == null ? 60 : d.loyalty, 0, 100) >= 60).length;
+    return Array.isArray(s.households) ? s.households.length : 0;
+  }
+  function vaultFind(content, kind, s, random, years, playerRealm) {
+    const helpers = vaultHelpers(kind, s);
+    if (!helpers || years <= 0) return 0;
+    const v = vaultOf(s);
+    const maxGrade = Math.min(6, Math.max(1, number(s.level, 1, 9) + 1));
+    const kinds = VAULT_GROUPS[v.quest].kinds;
+    const pool = vaultPool(content).filter(x => kinds.includes(x.kind) && x.grade <= maxGrade && x.realm <= Math.max(0, playerRealm));
+    if (!pool.length) return 0;
+    const items = { ...v.items };
+    let got = 0;
+    const span = Math.min(20, years);
+    for (let y = 0; y < span; y++) {
+      let n = 0;
+      for (let i = 0; i < helpers && n < 3; i++) if (random() < 0.2) n++;
+      for (let k = 0; k < n; k++) {
+        // Phẩm thấp dễ gặp hơn: chọn 2 lần, lấy món phẩm thấp hơn.
+        const a = pool[Math.floor(random() * pool.length)], b = pool[Math.floor(random() * pool.length)];
+        const pick = (a.grade <= b.grade ? a : b).id;
+        if (!(pick in items) && Object.keys(items).length >= VAULT_MAX_IDS) continue;
+        items[pick] = Math.min(VAULT_MAX_QTY, number(items[pick], 0, VAULT_MAX_QTY) + 1);
+        got++;
+      }
+    }
+    if (got) s.vault57 = { ...v, items, found: v.found + got, last: (kind === 'sect' ? 'Đệ tử' : 'Người nhà') + ' mang về ' + got + ' vật phẩm (' + VAULT_GROUPS[v.quest].label + ').' };
+    return got;
+  }
   function annual(kind, s, random, year, staffOn, availableRoles) {
     const n = (id) => count(s, id);
     if (kind === 'village') {
@@ -1516,6 +1577,40 @@
             if (s.policy === chosen.id) return 'khong_tick';
             s.policy = chosen.id;
             log(s, ctx.run.nam, `Đổi định hướng: ${chosen.label}.`);
+          } else if (command === 'vaultQuest57') {
+            const q = String(args.quest || '');
+            if (!VAULT_GROUPS[q]) fail(tt, 'Nhóm vật phẩm không hợp lệ.');
+            s.vault57 = { ...vaultOf(s), quest: q };
+            log(s, Math.floor(Number(ctx.run.nam) || 0), 'Giao nhiệm vụ tìm đồ: ưu tiên ' + VAULT_GROUPS[q].label + '.');
+          } else if (command === 'vaultTake57') {
+            const v = vaultOf(s), id = String(args.item || ''), have = number(v.items[id], 0, VAULT_MAX_QTY);
+            const qty = Math.min(have, Math.max(1, Math.floor(Number(args.qty) || have)));
+            if (!have) fail(tt, 'Bảo khố không có vật phẩm này.');
+            if (!ctx.content?.items?.has?.(id)) fail(tt, 'Vật phẩm không còn trong dữ liệu game; không rút được.');
+            const bag = tt.core?.['character/tui_do'];
+            if (typeof bag?.nhanVaoTui !== 'function') fail(tt, 'API túi đồ không tương thích; vui lòng cập nhật game.');
+            bag.nhanVaoTui(ctx, id, qty);
+            const items = { ...v.items };
+            if (have - qty > 0) items[id] = have - qty; else delete items[id];
+            s.vault57 = { ...v, items };
+            log(s, Math.floor(Number(ctx.run.nam) || 0), 'Rút ' + qty + ' ' + String(ctx.content.items.get(id)?.ten || id).slice(0, 60) + ' từ Bảo khố.');
+          } else if (command === 'vaultGift57') {
+            if (kind !== 'sect') fail(tt, 'Chỉ tông môn mới thưởng đệ tử bằng vật phẩm.');
+            const v = vaultOf(s), id = String(args.item || ''), have = number(v.items[id], 0, VAULT_MAX_QTY);
+            if (!have) fail(tt, 'Bảo khố không có vật phẩm này.');
+            const list = Array.isArray(s.disciples) ? s.disciples : [];
+            const idx = list.findIndex(d => d && String(d.id) === String(args.disciple || ''));
+            if (idx < 0) fail(tt, 'Không tìm thấy đệ tử.');
+            const now = Math.floor(Number(ctx.run.nam) || 0);
+            if (number(list[idx].gift57, -1, 1e6) === now) fail(tt, 'Năm nay đã thưởng vật phẩm cho đệ tử này.');
+            const grade = Math.max(1, Math.floor(Number(ctx.content?.items?.get?.(id)?.pham_cap) || 1));
+            const gain = Math.min(12, 2 + grade * 2);
+            const loyalty = Math.min(100, number(list[idx].loyalty == null ? 60 : list[idx].loyalty, 0, 100) + gain);
+            s.disciples = list.map((d, i) => i === idx ? { ...d, loyalty, gift57: now } : d);
+            const items = { ...v.items };
+            if (have - 1 > 0) items[id] = have - 1; else delete items[id];
+            s.vault57 = { ...v, items };
+            log(s, now, 'Thưởng ' + String(ctx.content?.items?.get?.(id)?.ten || id).slice(0, 50) + ' cho ' + String(list[idx].name || 'đệ tử').slice(0, 40) + ': tín nhiệm +' + gain + '.');
           } else if (command === 'gather52') {
             // RC52: hoạt động định kỳ an toàn — chỉ đổi chỉ số trong sổ của mod, không sửa tu vi/hảo cảm NPC gốc.
             const now = Math.floor(Number(ctx.run.nam) || 0);
@@ -1627,6 +1722,10 @@
             if (before) recordAudit12(s, y, before);
           }
           s.year = last + elapsed;
+          try {
+            const got = vaultFind(ctx.content, kind, s, () => h.random(), elapsed, Math.floor(Number(ctx.run?.nhanVat?.canhGioi) || 0));
+            if (got) log(s, s.year, (kind === 'sect' ? 'Đệ tử' : 'Người nhà') + ' mang về ' + got + ' vật phẩm cho Bảo khố.');
+          } catch (_) { /* Bảo khố lỗi không được chặn nội vụ */ }
           next[kind] = s;
           changed = true;
         }
@@ -2427,6 +2526,48 @@
             elText('small', !roster.length ? (kind === 'sect' ? 'Chưa có đệ tử tiêu biểu' : 'Chưa có hộ gia đình')
               : waitG ? `Còn ${waitG} năm mới mở lại` : (kind === 'sect' ? 'Mỗi 10 năm/lần · đệ tử tín nhiệm +8, người tín nhiệm ≥80 thêm 1 công trạng' : 'Mỗi 3 năm/lần · mỗi hộ +1 phục vụ, lòng dân +5')));
           el.append(gather);
+        }
+        {
+          // RC57: Bảo khố & nhiệm vụ tìm đồ.
+          heading(el, 'Bảo khố · nhiệm vụ tìm đồ');
+          const v = vaultOf(s);
+          const helpers = vaultHelpers(kind, s);
+          el.append(elText('small', (kind === 'sect' ? 'Đệ tử tín nhiệm ≥60' : 'Người nhà') + ' mỗi năm có thể mang vật phẩm thường về kho (tối đa 3 món/năm, phẩm ≤ ' + Math.min(6, number(s.level, 1, 9) + 1) + '). Đang có ' + helpers + ' người đi tìm. Kho riêng của mod, không trộn với kho gốc của game.', 'display:block;opacity:.8;line-height:1.5'));
+          const q = flex();
+          const pick = document.createElement('select');
+          pick.style.cssText = 'padding:6px;border:1px solid var(--vien-hud);background:var(--giay);color:var(--muc);max-width:100%';
+          for (const [code, g] of Object.entries(VAULT_GROUPS)) { const o = document.createElement('option'); o.value = code; o.textContent = g.label; if (code === v.quest) o.selected = true; pick.append(o); }
+          q.append(elText('span', 'Ưu tiên tìm:'), pick, actionButton('Giao nhiệm vụ', () => send(kind, 'vaultQuest57', { quest: pick.value }), disabled || pick.value === v.quest));
+          pick.addEventListener('change', () => { q.lastChild.disabled = disabled || pick.value === v.quest; });
+          el.append(q);
+          if (v.last) el.append(elText('small', v.last, 'display:block;opacity:.75'));
+          const entries = Object.entries(v.items).filter(([, n]) => n > 0)
+            .map(([id, n]) => ({ id, n, def: tt.content?.items?.get?.(id) }))
+            .sort((a, b) => (Number(b.def?.pham_cap) || 0) - (Number(a.def?.pham_cap) || 0) || String(a.def?.ten || a.id).localeCompare(String(b.def?.ten || b.id), 'vi'));
+          if (!entries.length) el.append(elText('small', 'Bảo khố đang trống.', 'display:block;opacity:.75'));
+          else {
+            const list = document.createElement('div');
+            list.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:6px;margin:6px 0';
+            const disciples = kind === 'sect' ? (s.disciples || []).filter(d => d && number(d.gift57, -1, 1e6) !== Math.floor(run.nam)) : [];
+            for (const x of entries.slice(0, 60)) {
+              const card = document.createElement('div');
+              card.style.cssText = 'border:1px solid var(--vien-hud);border-radius:7px;padding:6px 8px;display:flex;flex-direction:column;gap:4px;min-width:0';
+              card.append(elText('strong', String(x.def?.ten || x.id) + ' ×' + x.n, 'overflow-wrap:anywhere'), elText('small', 'phẩm ' + (Number(x.def?.pham_cap) || 1), 'opacity:.75'));
+              const row = flex(); row.style.margin = '0';
+              row.append(actionButton('Rút 1', () => send(kind, 'vaultTake57', { item: x.id, qty: 1 }), disabled));
+              if (x.n > 1) row.append(actionButton('Rút hết', () => send(kind, 'vaultTake57', { item: x.id, qty: x.n }), disabled));
+              if (disciples.length) {
+                const who = document.createElement('select');
+                who.style.cssText = 'padding:4px;max-width:140px;border:1px solid var(--vien-hud);background:var(--giay);color:var(--muc)';
+                for (const d of disciples.slice(0, 40)) { const o = document.createElement('option'); o.value = String(d.id); o.textContent = String(d.name || d.id).slice(0, 30); who.append(o); }
+                row.append(who, actionButton('Thưởng', () => send(kind, 'vaultGift57', { item: x.id, disciple: who.value }), disabled));
+              }
+              card.append(row);
+              list.append(card);
+            }
+            el.append(list);
+            if (entries.length > 60) el.append(elText('small', 'Còn ' + (entries.length - 60) + ' loại khác (hiện 60 loại phẩm cao nhất).', 'display:block;opacity:.75'));
+          }
         }
         heading(el, 'Biên niên sự nghiệp');
         for (const entry of [...(s.history || [])].slice(-7).reverse())
