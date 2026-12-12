@@ -1,9 +1,15 @@
 # Vạn Kiếp · Tiên Duyên — mod cho Vạn Kiếp Tu Tiên / Myriad Fates
 
-Mod ID: `van_kiep_tien_tai` · Phiên bản: `2.0.0-beta.2-rc.57`
+Mod ID: `van_kiep_tien_tai` · Phiên bản: `2.0.0-beta.2-rc.60`
 
 ## Cài đặt
-Tải [`dist/tien_duyen_rc60_cai_dat.zip`](dist/tien_duyen_rc60_cai_dat.zip) và cài vào game như mod thường. Mã SHA256 ở `dist/SHA256_RC60.txt`.
+### 👉 [BẤM VÀO ĐÂY ĐỂ TẢI MOD (file ZIP)](https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/raw/main/dist/tien_duyen_cai_dat.zip)
+
+1. Bấm link trên, máy tải về `tien_duyen_cai_dat.zip` (bản mới nhất, hiện là RC60 cho game 0.3.3).
+2. Trong game: **Mods → Cài mod →** chọn file ZIP vừa tải (**không giải nén**).
+3. Tải lại trang game.
+
+Không cần bấm nút **Code / Download ZIP** của GitHub (đó là mã nguồn, không phải file cài). Mã SHA256 ở `dist/SHA256.txt`.
 
 > Bản thử nghiệm: đã chạy kiểm thử tự động (Chromium + mô phỏng game), **chưa kiểm tra đầy đủ trong game thật / điện thoại**.
 

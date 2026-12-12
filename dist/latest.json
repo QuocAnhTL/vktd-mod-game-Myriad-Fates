@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "id": "van_kiep_tien_tai",
+ "version": "2.0.0-beta.2-rc.60",
+ "released": "2026-12-12",
+ "min_game": "0.3.3",
+ "notes": "Tối ưu cho game 0.3.3. Bản thử nghiệm, chưa kiểm tra đầy đủ trong game thật.",
+ "changelog": [
+  "Song tu không còn nhân chồng với Hợp hoan ×2 của game 0.3.3 (lấy mức cao hơn).",
+  "Bảo khố Khai Tông tối đa 2 món/năm theo mức đồ rơi mới.",
+  "Rủ đồng hành báo đúng lý do game từ chối (RC59).",
+  "Mời dùng linh thiện để tăng hảo cảm nhanh; Chuyển Linh Đan cho người phục dịch (RC58)."
+ ],
+ "page": "https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates",
+ "packages": {
+  "install": {
+   "url": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/tien_duyen_cai_dat.zip",
+   "size": 13874924,
+   "sha256": "f7105e856b5b6935c54973c3c1d75d93ab31300d302ce283a42a0b244980b48f"
+  }
+ },
+ "previous": []
+}
