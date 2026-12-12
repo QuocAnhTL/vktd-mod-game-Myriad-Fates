@@ -1097,6 +1097,7 @@
   // Shared between boot() and ready(): they are sibling lifecycle methods, not nested scopes.
   let gameApi = {};
   let apiSources = {};
+  let vktCompanionWhyNot = null; // RC59: chẩn đoán vì sao game không cho đồng hành
   let nativeFamiliarIsTransformed = null;
 
   function normalizeText(value) {
@@ -10144,6 +10145,35 @@
         return rescueMinimalPetNpc(ctx, args, h);
       });
 
+      // RC59: game chỉ trả lý do "busy" chung chung. Đọc lại đúng các điều kiện của canInviteCompanion
+      // (place_social, bản 12/2026) bằng API công khai để báo người chơi lý do cụ thể. Chỉ đọc, không sửa save.
+      function companionWhyNot(ctx, npcId) {
+        const run = ctx.run, n = run?.npc?.[npcId], core = tt.core || {};
+        if (!n || n.song === false) return 'NPC không còn sống.';
+        const pick = (name, paths) => { for (const p of paths) { const f = core[p]?.[name]; if (typeof f === 'function') return f.bind(core[p]); } return null; };
+        const jobLabel = pick('modJobLabel', ['index', 'character/mod_job']);
+        const label = jobLabel ? jobLabel(run, n) : (n.modJob?.label || '');
+        if (label) return `Đang lo việc: ${String(label).slice(0,40)} (do mod khác giao). Hãy bãi chức/giải nhiệm ở mod đó trước.`;
+        const rel = String(n.danhPhan || 'quen_biet');
+        const LB = {quen_biet:'Quen biết', bang_huu:'Bằng Hữu', tri_ky:'Tri Kỷ', ket_nghia:'Kết Nghĩa', dao_lu:'Đạo Lữ', con:'Con', chau:'Cháu', hiem_khich:'Hiềm khích', ke_thu:'Kẻ thù', tu_thu:'Tử thù'};
+        if (!['bang_huu','tri_ky','ket_nghia','dao_lu','con','chau'].includes(rel))
+          return `Game chỉ cho đồng hành với Bằng Hữu, Tri Kỷ, Kết Nghĩa, Đạo Lữ hoặc con cháu. ${n.ten || 'NPC'} đang là "${LB[rel] || rel}". Hãy gặp mặt rồi Kết giao trong Nhân Mạch trước (cần đủ hảo cảm).`;
+        const isComp = pick('isCompanion', ['index', 'character/companion']);
+        if (isComp ? isComp(run, npcId) : (run.companions || []).some(c => c?.npc === npcId)) return `${n.ten || 'NPC'} đang đồng hành cùng ngươi rồi.`;
+        const full = pick('companionsFull', ['index', 'character/companion']);
+        try { if (full?.(run, n)) return 'Đã đủ số người đồng hành (tối đa 2). Hãy cho một người rời đi trước.'; } catch (_) {}
+        const busy = pick('npcBusyReason', ['character/npc_busy', 'index']);
+        let why; try { why = busy?.(ctx, npcId, n); } catch (_) { why = undefined; }
+        const BUSY = {di_xa:'đang đi xa / viễn chinh', o_xa:'đang ở quốc gia khác — hãy tới cùng quốc gia với người ấy', be_quan:'đang bế quan', gap_nan:'đang gặp nạn'};
+        if (why) return `${n.ten || 'NPC'} ${BUSY[why] || 'đang bận (' + why + ')'}. Thử lại sau.`;
+        if (n.injuredUntil) return `${n.ten || 'NPC'} đang dưỡng thương.`;
+        const block = pick('companionInviteBlock', ['index', 'character/companion']);
+        let b; try { b = block?.(run, n); } catch (_) { b = undefined; }
+        if (b?.kind === 'rest') return `${n.ten || 'NPC'} vừa từ chối hoặc vừa chia tay; cần nghỉ thêm ${b.years} năm.`;
+        if (b?.kind === 'quota') return `Mười năm qua ngươi đã rủ đủ 2 người đồng hành; chờ thêm ${b.years} năm.`;
+        return `Game chưa cho ${n.ten || 'NPC'} đồng hành (busy): có thể người ấy còn quá nhỏ tuổi. Xem trạng thái trong Nhân Mạch.`;
+      }
+      vktCompanionWhyNot = companionWhyNot;
       mod.addAction('linh_thu_dong_hanh', (ctx, args, h) => {
         if (!isLivingWorldRun(ctx.run) && !gameApi.recruitCompanion) userError(tt, `API Đồng Hành không khả dụng. Đã kiểm tra index / character/nhan_vat / dev/dev_npc: ${apiSources.recruitCompanion}. Hãy gửi nhật ký tương thích cho modder.`);
         const id = String(args?.id || '');
@@ -10157,7 +10187,11 @@
           // Đúng cơ chế hai người và hồi chiêu của game 0.0.3, không đi đường dev bỏ kiểm tra.
           if (typeof gameApi.inviteCompanionLiving !== 'function') userError(tt,'Không tìm được API mời đồng hành 0.0.3; hãy mời trực tiếp trong Nhân Mạch.');
           const result = gameApi.inviteCompanionLiving(ctx,npcId);
-          if (!result?.ok) userError(tt, `Game chưa cho đồng hành (${String(result?.reason || 'không rõ').slice(0,70)}). Hãy xem trạng thái trong Nhân Mạch.`);
+          if (!result?.ok) {
+            if (result?.reason === 'companion_refuse') userError(tt, `${npc.ten || 'NPC'} từ chối lời rủ lần này (tỉ lệ theo hảo cảm và chênh cảnh giới); 3 năm sau mới rủ lại được.`);
+            const why = result?.reason === 'busy' ? companionWhyNot(ctx, npcId) : '';
+            userError(tt, why || `Game chưa cho đồng hành (${String(result?.reason || 'không rõ').slice(0,70)}). Hãy xem trạng thái trong Nhân Mạch.`);
+          }
         } else gameApi.recruitCompanion(ctx, npcId);
         vktNotice.minor(tt,ctx, `${npc.ten || 'Đạo Lữ'} bắt đầu đồng hành cùng ngươi.`);
         return 'khong_tick';

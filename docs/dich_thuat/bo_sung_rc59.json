@@ -1,0 +1,86 @@
+[
+ [
+  "Đang lo việc: {label} (do mod khác giao). Hãy bãi chức/giải nhiệm ở mod đó trước.",
+  "Busy with: {label} (assigned by another mod). Dismiss them in that mod first.",
+  "正在忙：{label}（由其他模组指派）。请先在该模组中解除职务。",
+  1
+ ],
+ [
+  "Game chỉ cho đồng hành với Bằng Hữu, Tri Kỷ, Kết Nghĩa, Đạo Lữ hoặc con cháu. {name} đang là \"{rel}\". Hãy gặp mặt rồi Kết giao trong Nhân Mạch trước (cần đủ hảo cảm).",
+  "The game only allows Friends, Confidants, Sworn Siblings, Dao Companions or descendants as companions. {name} is currently \"{rel}\". Meet them and befriend them in Relations first (enough affinity needed).",
+  "游戏只允许好友、知己、结义、道侣或子孙同行。{name}目前是“{rel}”。请先在人脉中见面并结交（需足够好感）。",
+  1
+ ],
+ [
+  "{name} đang đồng hành cùng ngươi rồi.",
+  "{name} is already travelling with you.",
+  "{name}已在与你同行。",
+  1
+ ],
+ [
+  "Đã đủ số người đồng hành (tối đa 2). Hãy cho một người rời đi trước.",
+  "Companion slots are full (max 2). Let one leave first.",
+  "同行人数已满（最多2人）。请先让一人离开。",
+  0
+ ],
+ [
+  "{name} {why}. Thử lại sau.",
+  "{name} {why}. Try again later.",
+  "{name}{why}。请稍后再试。",
+  1
+ ],
+ [
+  "đang đi xa / viễn chinh",
+  "is away / on an expedition",
+  "正在远行/远征",
+  0
+ ],
+ [
+  "đang ở quốc gia khác — hãy tới cùng quốc gia với người ấy",
+  "is in another country — travel to the same country",
+  "在其他国家——请前往同一国家",
+  0
+ ],
+ [
+  "đang bế quan",
+  "is in seclusion",
+  "正在闭关",
+  0
+ ],
+ [
+  "đang gặp nạn",
+  "is in trouble",
+  "正遭遇危难",
+  0
+ ],
+ [
+  "{name} đang dưỡng thương.",
+  "{name} is recovering from injuries.",
+  "{name}正在养伤。",
+  1
+ ],
+ [
+  "{name} vừa từ chối hoặc vừa chia tay; cần nghỉ thêm {n} năm.",
+  "{name} recently refused or parted ways; wait {n} more years.",
+  "{name}刚拒绝或刚分别；还需等待{n}年。",
+  1
+ ],
+ [
+  "Mười năm qua ngươi đã rủ đủ 2 người đồng hành; chờ thêm {n} năm.",
+  "You have invited 2 companions in the past ten years; wait {n} more years.",
+  "十年内你已邀请满2位同行者；再等{n}年。",
+  1
+ ],
+ [
+  "{name} từ chối lời rủ lần này (tỉ lệ theo hảo cảm và chênh cảnh giới); 3 năm sau mới rủ lại được.",
+  "{name} declined this time (chance depends on affinity and realm gap); you can ask again in 3 years.",
+  "{name}这次拒绝了（几率取决于好感与境界差距）；3年后才能再邀。",
+  1
+ ],
+ [
+  "Game chưa cho {name} đồng hành (busy): có thể người ấy còn quá nhỏ tuổi. Xem trạng thái trong Nhân Mạch.",
+  "The game won't let {name} join (busy): they may be too young. Check their status in Relations.",
+  "游戏暂不允许{name}同行（busy）：可能年纪太小。请在人脉中查看状态。",
+  1
+ ]
+]
