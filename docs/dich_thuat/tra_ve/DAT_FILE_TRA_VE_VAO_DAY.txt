@@ -1,1 +1,0 @@
-Đặt file GPT/Gemini trả về vào đây: <lô>.<en|zh>.json
