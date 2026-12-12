@@ -55,6 +55,21 @@ const vktTangPhuong = (() => {
   function yearlyLimit(run) { const s = shops(run); return (s.dan || s.khi) ? 2 : 1; }
 
   function boot(tt, mod) {
+    // RC56: chú thích đan phương của mod: đã học / chưa học / nơi đổi.
+    if (typeof mod.modify === 'function') {
+      try {
+        mod.modify('itemTooltip', ({ item, value }) => {
+          const lines = Array.isArray(value) ? value : [];
+          const s = BY_ID[String(item || '')];
+          if (!s) return lines;
+          let run = null; try { run = tt.state?.()?.run; } catch (_) { run = null; }
+          const def = tt.content?.items?.get?.(s.id);
+          const recipe = typeof def?.day === 'string' ? def.day : '';
+          const learned = !!recipe && Array.isArray(run?.nhanVat?.donPhuong) && run.nhanVat.donPhuong.includes(recipe);
+          return [...lines, learned ? 'Tiên Duyên · Đã học đan phương này' : 'Tiên Duyên · Chưa học · có thể đổi ở Tàng Phương Các'];
+        });
+      } catch (e) { mod.log('Chưa gắn được chú thích đan phương:', String(e?.message || e)); }
+    }
     const fail = msg => { const T = tt.core?.['kernel/context']?.LoiNguoiChoi; throw (T ? new T(msg) : new Error(msg)); };
     mod.addAction(ACTION, (ctx, args, h) => {
       const run = ctx?.run, nv = run?.nhanVat;
@@ -79,7 +94,7 @@ const vktTangPhuong = (() => {
       bag.nhanVaoTui(ctx, s.id, 1);
       const text = `Tàng Phương Các: đổi ${x.name} với giá ${x.price} linh thạch.`;
       h.setData({year: d.year, count: d.count + 1, total: d.total + 1, last: text});
-      tt.core?.['kernel/context']?.baoNguoiChoi?.(ctx, text);
+      vktNotice.minor(tt, ctx, text);
       return 'khong_tick';
     });
   }

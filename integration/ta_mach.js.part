@@ -696,6 +696,7 @@
       const calm = before <= 40 ? ' Cơn oán giận trong lòng người ấy nguôi đi thấy rõ.' : '';
       h.setData(journal({ ...d, contracts }, run, 'Ban linh thiện',
         String(run.npc[id].ten).slice(0, 48) + ' được ban ' + dish[0] + '; lòng tin +' + (loyalty - before) + '.' + calm));
+      vktNotice.minor(tt, ctx, String(run.npc[id].ten).slice(0, 48) + ' được ban ' + dish[0] + '; lòng tin +' + (loyalty - before) + '.' + calm);
       return 'khong_tick';
     });
     mod.addAction('vkt_ta_mach_tam_su', (ctx, args, h) => {
@@ -713,6 +714,7 @@
       let next = changeMeter({ ...d, contracts }, choice.heat, choice.karma);
       next = journal(next, run, 'Tâm sự · ' + choice.t, String(run.npc[id].ten).slice(0, 48) + ': ' + choice.text + ' Trung thành ' + (loyalty - before >= 0 ? '+' : '') + (loyalty - before) + '.');
       h.setData(next);
+      vktNotice.minor(tt, ctx, String(run.npc[id].ten).slice(0, 48) + ': ' + choice.text + ' Trung thành ' + (loyalty - before >= 0 ? '+' : '') + (loyalty - before) + '.');
       return 'khong_tick';
     });
     mod.addAction('vkt_ta_mach_tu_hoi', (ctx, args, h) => {
@@ -1141,11 +1143,39 @@
       return tt.subscribe(repaint);
     } });
     mod.ui.addSlot('npcCard', { id: 'vkt_ta_mach_dich_uoc', title: 'Tà Mạch', mount(el, host, id) {
-      const n = host.state()?.run?.npc?.[id];
-      if (!n || n.chuaGap || n.song === false) return;
-      const run = host.state()?.run;
-      if (schoolTie(n) && current(run, run.modData?.[ID]).path === 'ta') el.append(schoolButton(String(id), n));
-      el.append(button('Tà Mạch · Dịch Ước / Tâm Thư', () => { selectedNpc = String(id); mod.ui.openPanel('ta_mach'); }));
+      // RC56: người phục dịch còn hiệu lực có Tâm sự và Ban linh thiện ngay trên thẻ NPC của game.
+      const draw = () => {
+        el.replaceChildren();
+        const run = host.state()?.run;
+        const n = run?.npc?.[id];
+        if (!n || n.chuaGap || n.song === false) return;
+        if (schoolTie(n) && current(run, run.modData?.[ID]).path === 'ta') el.append(schoolButton(String(id), n));
+        el.append(button('Tà Mạch · Dịch Ước / Tâm Thư', () => { selectedNpc = String(id); mod.ui.openPanel('ta_mach'); }));
+        const d = current(run, run.modData?.[ID]);
+        const c = cleanObject(d.contracts?.[id]);
+        if (!c.until || yearOf(run) >= safeInt(c.until) || !jobIsMine(n)) return;
+        const after = () => setTimeout(draw, 60);
+        const box = node('div', undefined, 'margin-top:6px;font-size:12px;line-height:1.5');
+        box.append(node('div', 'Trung thành ' + clamp(c.loyalty, 0, 100) + '/100', 'opacity:.8'));
+        if (safeInt(c.lastTalkYear, -999) !== yearOf(run)) {
+          const talk = talkFor(id, yearOf(run));
+          box.append(node('div', 'Tâm sự · ' + (n.ten || 'Người phục dịch') + ': “' + talk.q + '”', 'font-style:italic;margin:4px 0'));
+          const opts = row();
+          for (const choice of talk.choices) opts.append(button(choice.t, () => { callAction('vkt_ta_mach_tam_su', { npcId: String(id), topic: talk.id, choice: choice.id }); after(); }));
+          box.append(opts);
+        } else box.append(small('Năm nay đã tâm sự với người này.'));
+        if (safeInt(c.lastMealYear, -999) !== yearOf(run)) {
+          const owned = Object.entries(DISHES).filter(([code]) => Math.floor(Number(run.nhanVat?.tuiDo?.[DISH_PREFIX + code]) || 0) > 0)
+            .sort((a, b) => b[1][1] - a[1][1]);
+          if (owned.length) {
+            const [code, v] = owned[0];
+            box.append(button('Ban linh thiện · ' + v[0], () => { callAction('vkt_ta_mach_ban_linh_thien', { npcId: String(id), dish: code },
+              'Ban ' + v[0] + ' (phẩm ' + v[1] + ') cho ' + (n.ten || 'người này') + ': lòng tin +' + dishLoyalty(v[1], c.loyalty) + '. Mỗi người một món mỗi năm.'); after(); }));
+          }
+        }
+        el.append(box);
+      };
+      draw();
     } });
   }
   function registerFramework(mod) {

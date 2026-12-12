@@ -1,6 +1,6 @@
 id: van_kiep_tien_tai
 name: Vạn Kiếp · Tiên Duyên
-version: 2.0.0-beta.2-rc.55
+version: 2.0.0-beta.2-rc.56
 api_version: 1
 author: Tứ Nghệ Đạo Quân & ChatGPT
 description: |
@@ -18,3 +18,4 @@ options:
   - {key: am_do_kho, label: Độ khó bếp, type: choice, default: can_bang, choices: [{value: de, label: Thư giãn}, {value: can_bang, label: Cân bằng}, {value: kho, label: Sinh tồn}]}
   - {key: cap_nhat_tu_dong, label: "Tự kiểm tra bản cập nhật mỗi 12 giờ (kết nối nguồn cập nhật do chủ mod khai báo; không gửi dữ liệu save hay thông tin cá nhân)", type: bool, default: true}
   - {key: am_thong_bao, label: Thông báo nấu ăn, type: bool, default: true}
+  - {key: thong_bao_nho, label: "Kết quả nhỏ hiện dạng thông báo nhanh (tắt để dùng khung Tiếp tục của game)", type: bool, default: true}

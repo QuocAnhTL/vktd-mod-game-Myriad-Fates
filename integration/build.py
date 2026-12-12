@@ -4,6 +4,7 @@ from pathlib import Path
 root = Path(__file__).resolve().parent
 VERSION = re.search(r"^version:\s*(\S+)", (root.parent / 'mod.yaml').read_text(encoding='utf-8'), re.M).group(1)
 parts = ["(function () {\n'use strict';\nlet readCustomNpcPortrait;\n"]
+parts.append((root/'notice.js.part').read_text(encoding='utf-8').replace('__VKT_VERSION__', VERSION))
 for name, variable, marker in [
     ('base','base','window.tuTienMods.push('),
     ('ta_mach','taMach','(window.tuTienMods ??= []).push('),

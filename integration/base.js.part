@@ -1294,8 +1294,18 @@
     } catch (_) {return {ok:false,reason:'Chưa xác minh được vị trí của Đạo Lữ.'};}
     return {ok:true,npc,pet};
   }
+  // RC56: readCtx() chép cả kiếp (structuredClone) mỗi lần gọi; bảng Tiên Tài gọi lại mỗi lần vẽ.
+  // Dùng chung một bản sao chỉ-đọc cho tới khi trạng thái game đổi (khác tham chiếu run).
+  let uiCtxCache={run:null,ctx:null};
+  function uiReadCtx(tt) {
+    const run=tt.state?.()?.run;
+    if (run && uiCtxCache.run===run && uiCtxCache.ctx) return uiCtxCache.ctx;
+    const ctx=tt.game.readCtx();
+    uiCtxCache={run:run||null,ctx:run?ctx:null};
+    return ctx;
+  }
   function uiDaoLuTalkStatus(tt, npcId) {
-    try {return daoLuTalkStatus(tt.game.readCtx(),npcId);} catch (_) {return {ok:false};}
+    try {return daoLuTalkStatus(uiReadCtx(tt),npcId);} catch (_) {return {ok:false};}
   }
   // Only APPROVED human-form interaction art. Never derive paths or guess missing scenes.
   const PET_AFFECTION_APPROVED = Object.freeze({
@@ -7264,7 +7274,7 @@
                   next=reward.data;
                   if(reward.messages.length || add>0)contextCore?.baoNguoiChoi?.(ctx,
                     `Tiên Duyên: Song Tu +${add} tu vi; cảnh giới ${Math.round(dualRealmRate(run).factor*100)}% × công pháp ${Math.round(factors.factor*100)}%${extraPercent?` ×${100+extraPercent}% duyên ngộ`:''}.${reward.messages.length?' Duyên ngộ: '+reward.messages.join('; '):''}`);
-                }else if(add>0)contextCore?.baoNguoiChoi?.(ctx,`Tiên Duyên Song Tu: +${add} tu vi bổ sung (cảnh giới ${Math.round(dualRealmRate(run).factor*100)}% × công pháp ${Math.round(factors.factor*100)}%).`);
+                }else if(add>0)vktNotice.minor(tt,ctx,`Tiên Duyên Song Tu: +${add} tu vi bổ sung (cảnh giới ${Math.round(dualRealmRate(run).factor*100)}% × công pháp ${Math.round(factors.factor*100)}%).`);
                 next={...next,nativeDualRewardLast:sourceKey};
               }
               const rng = typeof ctx.rngFor === 'function' ? ctx.rngFor('van_kiep_tien_tai_gia_that') : ctx.rng;
@@ -7893,7 +7903,7 @@
         if (!['nam', 'nu', 'mac_dinh'].includes(gender)) userError(tt, 'Chọn Nam, Nữ hoặc Mặc định.');
         const meta = h.metaData() || {};
         h.setMetaData({ ...meta, nextLifeGender: gender });
-        contextCore?.baoNguoiChoi?.(ctx, `Đã lưu lựa chọn giới tính kiếp sau: ${gender === 'nu' ? 'Nữ' : gender === 'nam' ? 'Nam' : 'Mặc định theo game'}.`);
+        vktNotice.minor(tt,ctx, `Đã lưu lựa chọn giới tính kiếp sau: ${gender === 'nu' ? 'Nữ' : gender === 'nam' ? 'Nam' : 'Mặc định theo game'}.`);
         return 'khong_tick';
       });
       mod.addAction('gia_that_ap_gioi_tinh_dau_kiep', (ctx, _args, h) => {
@@ -7907,7 +7917,7 @@
         if (Number(nv.tuoi) > 13) return 'khong_tick';
         nv.gioiTinh = setting;
         h.setData({ ...prior, nextLifeGenderApplied: true });
-        contextCore?.baoNguoiChoi?.(ctx, `Tiên Tài: giới tính kiếp mới được đặt thành ${setting === 'nu' ? 'Nữ' : 'Nam'}.`);
+        vktNotice.minor(tt,ctx, `Tiên Tài: giới tính kiếp mới được đặt thành ${setting === 'nu' ? 'Nữ' : 'Nam'}.`);
         return 'khong_tick';
       });
       // Cài đặt: tắt mang thai TỰ NHIÊN; Đồng Sinh Ấn vẫn có tác dụng 100% khi song tu khác giới.
@@ -8136,7 +8146,7 @@
           &&run.npc?.[k]?.song!==false&&run.npc?.[k]?.danhPhan==='dao_lu');
         if(active.length>=VKT_HOUSEHOLD_TITLES_LIMIT)userError(tt,'Đã đủ 6 danh xưng Thiếp Thất của Tiên Duyên trong kiếp này.');
         h.setData({...data,householdTitlesV1:{scope,clan,titles:{...titles,[id]:'thiep'}}});
-        contextCore?.baoNguoiChoi?.(ctx,'Đã ghi '+String(npc.ten||'Đạo Lữ')+' là Thiếp Thất trong sổ Tiên Duyên. Quan hệ game không thay đổi.');
+        vktNotice.minor(tt,ctx,'Đã ghi '+String(npc.ten||'Đạo Lữ')+' là Thiếp Thất trong sổ Tiên Duyên. Quan hệ game không thay đổi.');
         return 'khong_tick';
       });
       mod.addAction('gia_that_huy_thiep_that_2014',(ctx,args,h)=>{
@@ -8148,7 +8158,7 @@
           userError(tt,'NPC không có danh xưng Thiếp Thất hợp lệ ở kiếp này.');
         const titles={...saved.titles};delete titles[id];
         h.setData({...data,householdTitlesV1:{scope,clan:saved.clan,titles}});
-        contextCore?.baoNguoiChoi?.(ctx,'Đã bỏ danh xưng Thiếp Thất trong sổ Tiên Duyên, không thay đổi Đạo Lữ game.');
+        vktNotice.minor(tt,ctx,'Đã bỏ danh xưng Thiếp Thất trong sổ Tiên Duyên, không thay đổi Đạo Lữ game.');
         return 'khong_tick';
       });
       // Register actual game-native constitutions; unique IDs avoid clashing with Đa Năng / Huyền Vũ Thể.
@@ -8181,7 +8191,7 @@
           conceivedBefore:Number(run.nam),memberIds:run.family.members.slice(),
           petId:kind==='bao_thai'?link.petId:null,petTemplate:kind==='bao_thai'?link.petTemplate:null};
         h.setData({...data,thaiCareV1:record});
-        contextCore?.baoNguoiChoi?.(ctx,'Đã đăng ký '+def.name+'. Chưa trừ vật phẩm; chỉ trừ khi đúng NPC con sinh thật và có hiệu ứng hợp lệ.');
+        vktNotice.minor(tt,ctx,'Đã đăng ký '+def.name+'. Chưa trừ vật phẩm; chỉ trừ khi đúng NPC con sinh thật và có hiệu ứng hợp lệ.');
         return 'khong_tick';
       });
       mod.addAction('gia_that_huy_duong_thai_2013',(ctx,args,h)=>{
@@ -8189,7 +8199,7 @@
         if(args?.expectedSeed!==run?.seed||args?.expectedKiep!==run?.kiep)userError(tt,'Save/kiếp đã đổi.');
         if(!row||row.scope!==beast20Scope(run)||row.status!=='waiting')userError(tt,'Không có lượt dưỡng thai chờ hủy.');
         h.setData({...data,thaiCareV1:{...row,status:'cancelled'}});
-        contextCore?.baoNguoiChoi?.(ctx,'Đã hủy dưỡng thai; chưa từng trừ nguyên liệu.');
+        vktNotice.minor(tt,ctx,'Đã hủy dưỡng thai; chưa từng trừ nguyên liệu.');
         return 'khong_tick';
       });
       mod.addAction('gia_that_hoan_tat_duong_thai_2013',(ctx,_args,h)=>{
@@ -8850,7 +8860,7 @@
               : Number(pet.realm) >= 3 ? 'Đã đủ thân thiết để dùng Hóa Hình Đan từ Tam giai.'
               : 'Đã đủ thân thiết, cần đạt Tam giai và dùng Hóa Hình Đan hoặc tu lên Ngũ giai.')
           : `Cần thêm ${TRANSFORM_BOND-newBond} thân thiết để đạt mốc 85.`;
-        contextCore?.baoNguoiChoi?.(ctx, `${pet.name || pet.template} nhận +${gained} thân thiết (${oldBond} → ${newBond}/100). ${near}`);
+        vktNotice.minor(tt,ctx, `${pet.name || pet.template} nhận +${gained} thân thiết (${oldBond} → ${newBond}/100). ${near}`);
         return 'khong_tick';
       });
 
@@ -9409,7 +9419,7 @@
           insight,history:[...history,entry]};
         h.setData({...data,petCompanionV1:{...old,[pet.id]:record}});
         appendJourney(h,ctx,'dong_hanh',`${name}: ${PET_COMPANION_KINDS[kind]}${reward?` · ${reward.name} ×1`:''}`.slice(0,150));
-        contextCore?.baoNguoiChoi?.(ctx,`${name} · ${PET_COMPANION_KINDS[kind]}: ${text}`.slice(0,350));
+        vktNotice.minor(tt,ctx,`${name} · ${PET_COMPANION_KINDS[kind]}: ${text}`.slice(0,350));
         return 'khong_tick';
       });
       // RC17: verified Hỏa Lân ownership and sequential, scoped story receipt only.
@@ -9436,7 +9446,7 @@
         h.setData({...data,hoaLanStoryV1:{...all,[next.pet.id]:{
           scope:petCompanionScope(run),lastYear:year,completed:{...completed,[step.id]:receipt}
         }}});
-        contextCore?.baoNguoiChoi?.(ctx,`Hỏa Lân · ${step.title} đã ghi vào sổ truyền thừa. Không có thưởng chỉ số hoặc vật phẩm.`);
+        vktNotice.minor(tt,ctx,`Hỏa Lân · ${step.title} đã ghi vào sổ truyền thừa. Không có thưởng chỉ số hoặc vật phẩm.`);
         return 'khong_tick';
       });
       // RC20: Thanh Loan chapters are only a scoped narrative receipt.
@@ -9468,7 +9478,7 @@
         h.setData({...data,thanhLoanStoryV1:{...all,[next.pet.id]:{
           scope,lastYear:year,completed:{...completed,[step.id]:receipt}
         }}});
-        contextCore?.baoNguoiChoi?.(ctx,`Thanh Loan · ${step.title} đã ghi. Không có thưởng chỉ số, vật phẩm hoặc tiến hóa.`);
+        vktNotice.minor(tt,ctx,`Thanh Loan · ${step.title} đã ghi. Không có thưởng chỉ số, vật phẩm hoặc tiến hóa.`);
         return 'khong_tick';
       });
       // RC19: Hỏa Loan chapters are only a scoped narrative receipt.
@@ -9500,7 +9510,7 @@
         h.setData({...data,hoaLoanStoryV1:{...all,[next.pet.id]:{
           scope,lastYear:year,completed:{...completed,[step.id]:receipt}
         }}});
-        contextCore?.baoNguoiChoi?.(ctx,`Hỏa Loan · ${step.title} đã ghi. Không có thưởng chỉ số, vật phẩm hoặc tiến hóa.`);
+        vktNotice.minor(tt,ctx,`Hỏa Loan · ${step.title} đã ghi. Không có thưởng chỉ số, vật phẩm hoặc tiến hóa.`);
         return 'khong_tick';
       });
       // RC18: four read-only bloodline-themed chapters for *owned* Huyền Quy.
@@ -9531,7 +9541,7 @@
         h.setData({...data,huyenQuyStoryV1:{...all,[next.pet.id]:{
           scope,lastYear:year,completed:{...completed,[step.id]:receipt}
         }}});
-        contextCore?.baoNguoiChoi?.(ctx,`Huyền Quy · ${step.title} đã ghi. Không có thưởng chỉ số, vật phẩm hoặc tiến hóa.`);
+        vktNotice.minor(tt,ctx,`Huyền Quy · ${step.title} đã ghi. Không có thưởng chỉ số, vật phẩm hoặc tiến hóa.`);
         return 'khong_tick';
       });
       // RC21 — Truyền Thừa Vạn Linh: claim at most one native-registered item
@@ -9635,7 +9645,7 @@
         if(stages.some(s=>s?.realm===realm))userError(tt,'Đại cảnh giới này đã khảo huyết; không tạo bản ghi trùng.');
         const entry={realm,year:Math.floor(Number(run.nam)||0),template:String(pet.template||'').slice(0,100)};
         h.setData({...data,huyetMachKhaoV1:{scope,records:{...prior,[pet.id]:{stages:[...stages,entry]}}}});
-        contextCore?.baoNguoiChoi?.(ctx,'Đã ghi dấu mốc Khảo Huyết cho '+String(pet.name||pet.template).slice(0,65)+'. Không thay đổi sức mạnh hay tiến hóa.');
+        vktNotice.minor(tt,ctx,'Đã ghi dấu mốc Khảo Huyết cho '+String(pet.name||pet.template).slice(0,65)+'. Không thay đổi sức mạnh hay tiến hóa.');
         return 'khong_tick';
       });
       mod.addAction('linh_cu_nang_canh_beta2',(ctx,args,h)=>{
@@ -9663,7 +9673,7 @@
         const zones={...before.zones,[zone]:{level:plan.level+1,
           history:[...history,{year,level:plan.level+1,kind:'decorate'}]}};
         h.setData({...data,linhCuDecorV1:{scope,zones}});
-        contextCore?.baoNguoiChoi?.(ctx,`${PET_RESIDENCE_ZONES[zone].name} đạt ${plan.next.name}. Chỉ mở cảnh quan/kỷ niệm, không đổi công trình hoặc chỉ số game.`);
+        vktNotice.minor(tt,ctx,`${PET_RESIDENCE_ZONES[zone].name} đạt ${plan.next.name}. Chỉ mở cảnh quan/kỷ niệm, không đổi công trình hoặc chỉ số game.`);
         return 'khong_tick';
       });
       // Alpha.17: gathering is purely narrative, 1/group/month, no extra pet buff.
@@ -10149,7 +10159,7 @@
           const result = gameApi.inviteCompanionLiving(ctx,npcId);
           if (!result?.ok) userError(tt, `Game chưa cho đồng hành (${String(result?.reason || 'không rõ').slice(0,70)}). Hãy xem trạng thái trong Nhân Mạch.`);
         } else gameApi.recruitCompanion(ctx, npcId);
-        contextCore?.baoNguoiChoi?.(ctx, `${npc.ten || 'Đạo Lữ'} bắt đầu đồng hành cùng ngươi.`);
+        vktNotice.minor(tt,ctx, `${npc.ten || 'Đạo Lữ'} bắt đầu đồng hành cùng ngươi.`);
         return 'khong_tick';
       });
 
@@ -10402,7 +10412,7 @@
         const problem=gameApi.toggleNpcPin(ctx,npcId);
         if(problem || run.npc?.[npcId]?.pinned!==true)
           userError(tt,'Game từ chối ghim NPC: '+String(problem||'không xác nhận thay đổi'));
-        contextCore?.baoNguoiChoi?.(ctx,'Đã ghim NPC liên kết. Game sẽ không tự làm phai người quen vì lâu không gặp; NPC vẫn có thể chết theo luật thế giới.');
+        vktNotice.minor(tt,ctx,'Đã ghim NPC liên kết. Game sẽ không tự làm phai người quen vì lâu không gặp; NPC vẫn có thể chết theo luật thế giới.');
         return 'khong_tick';
       });
 
@@ -10667,7 +10677,7 @@
           // Song tu linh thú do mod xử lý riêng; game không chạy afterIntimacy cho lệnh này.
           const conception={pregnant:reward.pregnant};
           const giftText=giftDescription();
-          contextCore?.baoNguoiChoi?.(ctx, `Song tu · ${familiarDisplayName(ctx.content, familiar)}: bạn +${gain.toLocaleString('vi-VN')} tu vi, linh thú +${Math.floor(Number(petGain) || 0).toLocaleString('vi-VN')} tu vi (cảnh giới ×${ticket.realmFactor}).${extraPercent ? ` Duyên ngộ +${extraPercent}%.` : ''}${reward.messages.length ? ' '+reward.messages.join('; ')+'.' : ''}${giftText}${conception?.pregnant ? ' Gia thất: đã có thai kỳ.' : ''}`);
+          vktNotice.minor(tt,ctx, `Song tu · ${familiarDisplayName(ctx.content, familiar)}: bạn +${gain.toLocaleString('vi-VN')} tu vi, linh thú +${Math.floor(Number(petGain) || 0).toLocaleString('vi-VN')} tu vi (cảnh giới ×${ticket.realmFactor}).${extraPercent ? ` Duyên ngộ +${extraPercent}%.` : ''}${reward.messages.length ? ' '+reward.messages.join('; ')+'.' : ''}${giftText}${conception?.pregnant ? ' Gia thất: đã có thai kỳ.' : ''}`);
           return 'khong_tick';
         }
         // Không cần NPC/Đạo Lữ, nhưng vẫn giữ cooldown 1/năm và phạm vi theo kiếp.
@@ -10692,7 +10702,7 @@
         ctx.run.nhanVat.dualYear=ctx.run.nam;
         appendJourney(h, ctx, 'song_tu_linh_thu', `${familiar.name || familiar.template}: Song Tu Tâm Khế (${bond}/100 thân thiết, không cần Đạo Lữ)`);
         const giftText=giftDescription();
-        contextCore?.baoNguoiChoi?.(ctx, `Song tu Tâm Khế · ${familiarDisplayName(ctx.content, familiar)}: bạn +${gain.toLocaleString('vi-VN')} tu vi, linh thú +${Math.floor(Number(petGain) || 0).toLocaleString('vi-VN')} tu vi (cảnh giới ×${dualRealmRate(ctx.run).factor}).${extraPercent ? ` Duyên ngộ +${extraPercent}%.` : ''}${reward.messages.length ? ' '+reward.messages.join('; ')+'.' : ''}${giftText} Không phát sinh thai kỳ.`);
+        vktNotice.minor(tt,ctx, `Song tu Tâm Khế · ${familiarDisplayName(ctx.content, familiar)}: bạn +${gain.toLocaleString('vi-VN')} tu vi, linh thú +${Math.floor(Number(petGain) || 0).toLocaleString('vi-VN')} tu vi (cảnh giới ×${dualRealmRate(ctx.run).factor}).${extraPercent ? ` Duyên ngộ +${extraPercent}%.` : ''}${reward.messages.length ? ' '+reward.messages.join('; ')+'.' : ''}${giftText} Không phát sinh thai kỳ.`);
         return 'khong_tick';
       });
 
@@ -10935,6 +10945,7 @@
     },
 
     ready(tt, mod) {
+      try { vktNotice.setUi(typeof mod.ui?.toast==='function' ? (t)=>mod.ui.toast(t) : null, mod.options?.thong_bao_nho===false); } catch (_) {}
       installPetNpcCardSlot(tt,mod);
       const petCore = tt.core?.['familiar/pet'] || tt.core?.['familiar/index'];
       try {

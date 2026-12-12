@@ -101,7 +101,21 @@
       return val.bind(ui);
     }});
   }
+  // RC56: ghi lỗi thật (không phải lỗi người chơi) của hành động/nhịp thời gian vào sổ lỗi rồi ném lại như cũ.
+  function guardMod(tt, mod) {
+    const wrap = (where, fn) => function (...args) {
+      try { return fn.apply(this, args); } catch (e) { vktNotice.error(where, e, tt); throw e; }
+    };
+    return new Proxy(mod, { get(target, key) {
+      const v = target[key];
+      if (key === 'addAction' && typeof v === 'function') return (name, fn) => v.call(target, name, wrap('action:' + name, fn));
+      if (key === 'addTickHook' && typeof v === 'function') return (fn) => v.call(target, wrap('tick', fn));
+      if (key === 'addEffect' && typeof v === 'function') return (name, fn, opts) => v.call(target, name, wrap('effect:' + name, fn), opts);
+      return typeof v === 'function' ? v.bind(target) : v;
+    } });
+  }
   function start(phase, tt, mod) {
+    if (phase === 'boot') mod = guardMod(tt, mod);
     if (phase === 'boot') vktI18n.registerBoot(mod);
     const enabled = children.filter(child => isOn(child, mod));
     const defs=new Map();

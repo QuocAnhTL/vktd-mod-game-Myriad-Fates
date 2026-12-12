@@ -54,8 +54,7 @@
     if (ctx.run.active || ctx.run.combat) fail('Đang trong sự kiện hoặc chiến đấu, chưa thể xuống bếp.');
   }
   function addMessage(tt, ctx, text) {
-    const log = tt.core?.['kernel/context']?.baoNguoiChoi;
-    if (typeof log === 'function') log(ctx, text);
+    vktNotice.minor(tt, ctx, text); // RC56: kết quả nấu/mua/hái hiện dạng thông báo nhanh
   }
   function drawMessage(tt, mod, text) {
     if (mod.options.thong_bao !== false && typeof tt.ui?.toast === 'function') tt.ui.toast(text);
@@ -202,6 +201,24 @@
     name: 'Vạn Kiếp · Ẩm Thực',
     version: '0.1.0',
     boot(tt,mod){
+      // RC56: chú thích vật phẩm (itemTooltip, API chính thức): nguyên liệu ghi món dùng tới; linh thiện ghi cách dùng.
+      if(typeof mod.modify==='function'){
+        const PFX='item.van_kiep_tien_tai_am_thuc_';
+        const USES={};
+        for(const r of RECIPES)for(const [code,n] of Object.entries(r.requires||{}))(USES[code]??=[]).push(`${r.name} ×${n}`);
+        try{mod.modify('itemTooltip',({item,value})=>{
+          const lines=Array.isArray(value)?value:[];
+          if(typeof item!=='string'||!item.startsWith(PFX))return lines;
+          const code=item.slice(PFX.length);
+          if(BY_INGREDIENT[code]){
+            const uses=USES[code]||[];
+            if(!uses.length)return lines;
+            return [...lines,'Bếp Linh · dùng cho: '+uses.slice(0,3).join(', ')+(uses.length>3?` (+${uses.length-3} món)`:'')];
+          }
+          if(BY_RECIPE[code])return [...lines,'Linh thiện · tặng NPC (hộp quà gốc) hoặc ban cho người phục dịch (Tà Mạch)'];
+          return lines;
+        });}catch(e){mod.log('Chưa gắn được chú thích vật phẩm:',String(e?.message||e));}
+      }
       const coreBag=tt.core?.['character/tui_do'];
       const fail=text=>{const Type=tt.core?.['kernel/context']?.LoiNguoiChoi; if(Type)throw new Type(text);throw new Error(text);};
       const requireBag=()=>{
