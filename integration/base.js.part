@@ -6448,6 +6448,18 @@
     const tier=Math.min(realm,DUAL_REALM_TOTAL.length-1);
     return {realm,label:DUAL_REALM_NAMES[tier],factor:DUAL_REALM_TOTAL[tier]};
   }
+  // RC60 (game 0.3.3): dualGain() đã nhân ×2 cho lối Hợp hoan. Hệ số song tu của Tiên Duyên tính trên phần GỐC
+  // (chưa nhân Hợp hoan); kết quả lấy MỨC CAO HƠN giữa hai bên, không nhân chồng ×2 với hệ số mod.
+  function vktDualGainParts(ctx, core) {
+    const full = Math.floor(Number(gameApi.dualGain?.(ctx)) || 0);
+    let hop = false;
+    for (const p of ['character/dualCultivation', 'index']) {
+      const f = core?.[p]?.hasHopHoan;
+      if (typeof f === 'function') { try { hop = !!f(ctx); } catch (_) { hop = false; } break; }
+    }
+    const raw = hop ? Math.floor(full / 2) : full;
+    return {full, raw, hopBonus: Math.max(0, full - raw), hopHoan: hop};
+  }
   function dualRealmTotalGain(base, run, techniqueFactor=1, extraPercent=0) {
     const gain=Number(base),tech=Number(techniqueFactor),extra=Number(extraPercent);
     if (![gain,tech,extra].every(Number.isFinite) || gain<=0 || tech<=0 || extra<0 || extra>100) return 0;
@@ -7264,11 +7276,11 @@
                 const rand=()=>typeof luckRng?.next==='function'?luckRng.next():1;
                 const extraPercent=species==='thien_ho'?(5+Math.floor(rand()*6))
                   :species==='ngoc_tho'?(2+Math.floor(rand()*4)):0;
-                const base=Math.floor(Number(gameApi.dualGain?.(ctx))||0);
+                const parts60=vktDualGainParts(ctx,tt.core),base=parts60.raw; // RC60: hệ số Tiên Duyên tính trên gốc, không nhân chồng Hợp hoan ×2.
                 const factors=tucCanDualFactor(run,String(npcId),!!familiar,tt.core);
                 const total=dualRealmTotalGain(base,run,factors.factor,extraPercent);
                 // Game đã cộng 100% gốc, chỉ thêm phần chênh, tuyệt đối không cộng lại toàn bộ.
-                const add=total>base ? total-base : 0;
+                const add=total>parts60.full ? total-parts60.full : 0; // RC60: lấy mức cao hơn giữa Hợp hoan của game và hệ số Tiên Duyên.
                 if(add>0 && typeof characterCore?.addTuVi==='function')characterCore.addTuVi(ctx,add);
                 if(familiar){
                   const reward=rollPetDualRewards(ctx,next,species,rand,characterCore);
@@ -10693,7 +10705,8 @@
         const fallbackBondDual = bond >= 100;
         if (!fallbackBondDual && !normalDaoLu)
           userError(tt,'Chưa có Đạo Lữ hợp lệ. Hãy nâng thân thiết đến 100 và Hóa Hình để Song Tu Tâm Khế không cần NPC.');
-        const baseGain = Math.floor(Number(gameApi.dualGain(ctx)) || 0);
+        const dualParts = vktDualGainParts(ctx, tt.core); // RC60: tách phần Hợp hoan ×2 của game
+        const baseGain = dualParts.raw;
         if (baseGain <= 0) userError(tt, 'Cảnh giới hiện tại chưa nhận được tu vi từ song tu.');
         const species = petArtSpecies(ctx, familiar) || 'linh_thu';
         const giftDescription=()=>{
@@ -10704,7 +10717,7 @@
         };
         if (!fallbackBondDual) {
           const ticket=petDualServices.prepare(ctx,{npcId:linkedNpcId,baseGain,source:MOD_ID});
-          const extraPercent=ticket.extraPercent, gain=ticket.gain;
+          const extraPercent=ticket.extraPercent, gain=Math.max(ticket.gain, dualParts.full); // RC60: không cộng chồng Hợp hoan
           characterCore.addTuVi(ctx,gain);
           const petGain=familiarGrowth.addFamiliarExp(familiar,gain);
           const reward=petDualServices.complete(ctx,ticket);
@@ -10724,8 +10737,9 @@
         const extraPercent = species==='thien_ho' ? 5+Math.min(5,Math.floor(random()*6))
           : species==='ngoc_tho' ? 2+Math.min(3,Math.floor(random()*4)) : 0;
         const factors=tucCanDualFactor(ctx.run,null,true,tt.core);
-        const gain=dualRealmTotalGain(baseGain,ctx.run,factors.factor,extraPercent);
-        if (!gain) userError(tt,'Không tính được tu vi Song Tu Tâm Khế an toàn theo cảnh giới.');
+        const gain0=dualRealmTotalGain(baseGain,ctx.run,factors.factor,extraPercent);
+        if (!gain0) userError(tt,'Không tính được tu vi Song Tu Tâm Khế an toàn theo cảnh giới.');
+        const gain=Math.max(gain0, dualParts.full); // RC60: lấy mức cao hơn giữa Hợp hoan của game và hệ số Tiên Duyên.
         characterCore.addTuVi(ctx,gain);
         const petGain=familiarGrowth.addFamiliarExp(familiar,gain);
         let next=data; const reward=rollPetDualRewards(ctx,next,species,random,characterCore);
