@@ -1,11 +1,12 @@
 {
  "schema": 1,
  "id": "van_kiep_tien_tai",
- "version": "2.0.0-beta.2-rc.60",
- "released": "2026-12-12",
+ "version": "2.0.0-beta.2-rc.61",
+ "released": "2026-12-13",
  "min_game": "0.3.3",
- "notes": "Tối ưu cho game 0.3.3. Bản thử nghiệm, chưa kiểm tra đầy đủ trong game thật.",
+ "notes": "Sửa lỗi khởi động trên game thật của RC56–RC60. Nên cập nhật ngay.",
  "changelog": [
+  "Sửa lỗi \"'get' on proxy: property 'log' is a read-only…\" khiến mod không khởi động (RC56–RC60).",
   "Song tu không còn nhân chồng với Hợp hoan ×2 của game 0.3.3 (lấy mức cao hơn).",
   "Bảo khố Khai Tông tối đa 2 món/năm theo mức đồ rơi mới.",
   "Rủ đồng hành báo đúng lý do game từ chối (RC59).",
@@ -15,8 +16,8 @@
  "packages": {
   "install": {
    "url": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/tien_duyen_cai_dat.zip",
-   "size": 13874924,
-   "sha256": "f7105e856b5b6935c54973c3c1d75d93ab31300d302ce283a42a0b244980b48f"
+   "size": 13875102,
+   "sha256": "c28eb9edd04eb14f9fb738abbaf17eca2cab24a72f5e6a6f095e1c600d028171"
   }
  },
  "previous": []

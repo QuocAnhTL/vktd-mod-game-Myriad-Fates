@@ -106,7 +106,10 @@
     const wrap = (where, fn) => function (...args) {
       try { return fn.apply(this, args); } catch (e) { vktNotice.error(where, e, tt); throw e; }
     };
-    return new Proxy(mod, { get(target, key) {
+    // RC61: target PHẢI là {} rỗng. Đối tượng mod thật của game có thuộc tính chỉ-đọc, không cấu hình được (vd. log);
+    // Proxy trực tiếp trên nó mà trả hàm đã bind là vi phạm bất biến Proxy → lỗi khởi động trên game thật (RC56–RC60).
+    const target = mod;
+    return new Proxy({}, { has(_, key) { return key in target; }, get(_, key) {
       const v = target[key];
       if (key === 'addAction' && typeof v === 'function') return (name, fn) => v.call(target, name, wrap('action:' + name, fn));
       if (key === 'addTickHook' && typeof v === 'function') return (fn) => v.call(target, wrap('tick', fn));

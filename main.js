@@ -26,7 +26,7 @@ const vktNotice = (() => {
     },
     _queue: queue,
     // RC56: sổ lỗi thật của mod (không gồm lỗi người chơi như "thiếu linh thạch"), để người chơi sao chép gửi tác giả.
-    version: '2.0.0-beta.2-rc.60',
+    version: '2.0.0-beta.2-rc.61',
     errors: (() => { try { const x = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); return Array.isArray(x) ? x.slice(-20) : []; } catch (_) { return []; } })(),
     error(where, e, tt) {
       try {
@@ -52,13 +52,13 @@ const vktNotice = (() => {
 if (typeof window !== 'undefined') window.vktNotice = vktNotice;
 let base;
 (function(capture){
-/* Vạn Kiếp · Tiên Duyên · 2.0.0-beta.2-rc.60 · tương thích NPC Đợt 3, bằng chứng quà cùng kiếp & bảo vệ save
+/* Vạn Kiếp · Tiên Duyên · 2.0.0-beta.2-rc.61 · tương thích NPC Đợt 3, bằng chứng quà cùng kiếp & bảo vệ save
  * Mod chuyên Linh thú · Hóa Hình · Đạo Lữ cho Vạn Kiếp Tu Tiên.
  * Mọi thay đổi save đi qua modAction để game tự giao dịch và lưu trạng thái.
  */
 (function () {
   const MOD_ID = 'van_kiep_tien_tai';
-  const MOD_VERSION = '2.0.0-beta.2-rc.60';
+  const MOD_VERSION = '2.0.0-beta.2-rc.61';
   // RC7: game builds may throw, return false, or return {ok:false}.
   // An undefined return is historically permitted by older game actions;
   // don't turn it into failure without a documented API contract.
@@ -18649,7 +18649,7 @@ const rc37Shops = {
  * Phương pháp học từ Hỗ Trợ Tân Thủ (ký + băm); mã tự viết.
  */
 const VKT_UPDATE_CONFIG = {"manifestUrl": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/latest.json", "pageUrl": "https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates", "publicKey": null, "allowedHosts": []};
-const VKT_UPDATE_VERSION = '2.0.0-beta.2-rc.60';
+const VKT_UPDATE_VERSION = '2.0.0-beta.2-rc.61';
 const vktUpdateCore = (() => {
   const MOD_ID = 'van_kiep_tien_tai';
   const MAX_MANIFEST_CHARS = 200000;
@@ -19606,7 +19606,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
   side.append(search,nav,sideFoot);
   const content=element('main','content');content.id='vkt-td-content';
   workspace.append(side,content);
-  const footer=element('footer','footer');footer.append(element('span','',(window.vktI18n?.T?.hubFoot || 'RC60 · Trung tâm Tiên Duyên')),element('span','','Alt + Shift + T · Esc'));
+  const footer=element('footer','footer');footer.append(element('span','',(window.vktI18n?.T?.hubFoot || 'RC61 · Trung tâm Tiên Duyên')),element('span','','Alt + Shift + T · Esc'));
   win.append(header,settings,workspace,footer);
   const launcher=element('button','launcher');const launcherImg=element('img');launcherImg.src=VKT_HUB_EMBLEM;launcherImg.alt='';launcher.append(launcherImg);launcher.type='button';launcher.title='Mở Trung tâm Tiên Duyên';launcher.setAttribute('aria-label','Mở Trung tâm Tiên Duyên');let drag=null, suppressClick=false;
   launcher.onclick=e=>{if(suppressClick && e.detail!==0){suppressClick=false;return;}suppressClick=false;opened?closeHub():openHub();};
@@ -19826,7 +19826,7 @@ const vktI18n = (() => {
     nav: S('Bản dịch · Translation', 'Translations', '翻译'),
     navDesc: S('Chỉnh, nhập hoặc xuất bản dịch riêng cho English và 简体中文', 'Edit, import or export your own English and Simplified Chinese translations', '编辑、导入或导出你自己的英文与简体中文翻译'),
     title: S('Bản dịch', 'Translations', '翻译'),
-    hubSub: S('Trung tâm Tiên Duyên · Giao diện RC60', 'Immortal Affinity Hub · RC57 interface', '仙缘中枢 · RC57 界面'),
+    hubSub: S('Trung tâm Tiên Duyên · Giao diện RC61', 'Immortal Affinity Hub · RC57 interface', '仙缘中枢 · RC57 界面'),
     hubFoot: S('RC57 · Trung tâm Tiên Duyên', 'RC57 · Immortal Affinity Hub', 'RC57 · 仙缘中枢'),
     intro: S('Chữ trong mod đổi theo ngôn ngữ bạn chọn ở Cài đặt → Chung → Ngôn ngữ của game (game tự tải lại trang). Chỗ nào chưa có bản dịch sẽ giữ tiếng Việt.', 'Mod text follows the language chosen in the game under Settings → General → Language (the game reloads itself). Anything without a translation stays in Vietnamese.', '模组文字会跟随游戏「设置 → 通用 → 语言」中选择的语言（游戏会自动重新加载）。没有翻译的地方保持越南语。'),
     cur: S('Ngôn ngữ game đang chọn:', 'Game language currently selected:', '游戏当前语言：'),
@@ -20325,7 +20325,10 @@ if (typeof window !== 'undefined') window.vktI18n = vktI18n;
     const wrap = (where, fn) => function (...args) {
       try { return fn.apply(this, args); } catch (e) { vktNotice.error(where, e, tt); throw e; }
     };
-    return new Proxy(mod, { get(target, key) {
+    // RC61: target PHẢI là {} rỗng. Đối tượng mod thật của game có thuộc tính chỉ-đọc, không cấu hình được (vd. log);
+    // Proxy trực tiếp trên nó mà trả hàm đã bind là vi phạm bất biến Proxy → lỗi khởi động trên game thật (RC56–RC60).
+    const target = mod;
+    return new Proxy({}, { has(_, key) { return key in target; }, get(_, key) {
       const v = target[key];
       if (key === 'addAction' && typeof v === 'function') return (name, fn) => v.call(target, name, wrap('action:' + name, fn));
       if (key === 'addTickHook' && typeof v === 'function') return (fn) => v.call(target, wrap('tick', fn));
