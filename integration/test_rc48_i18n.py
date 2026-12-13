@@ -41,6 +41,12 @@ with sync_playwright() as p:
     for lang in ('en', 'zh'):
         page, errs = setup_lang(browser, 1280, 860, lang)
         assert page.evaluate('window.vktI18n.active()') is True
+        # RC61: câu mới (Dịch Ước, Bảo khố, Bếp Linh, Đồng hành) đã có bản dịch, kể cả câu ghép và mẫu có biến.
+        got = page.evaluate('''()=>["Tụ hội Dịch Ước","Đã đủ số người đồng hành (tối đa 2). Hãy cho một người rời đi trước.",
+          "Lâm A dùng Cháo Linh Túc, hảo cảm 40 → 47 (năm nay 7/15).","Tín Nhiệm Tâm Giao 12/100","Cần đạt Kết Đan để đổi cuốn này."].map(s=>window.vktI18n.tx(s))''')
+        print('rc61', lang, got)
+        for g in got:
+            assert not any(c in g for c in 'ụồảướđ'), (lang, got)
         # nút Tiên Tài trong dock/launcher cũng phải được dịch (ngoài shadow DOM)
         page.locator('.launcher').click(); page.wait_for_selector('.window')
         names = page.locator('.nav-btn').all_inner_texts()

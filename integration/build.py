@@ -47,4 +47,5 @@ i18n_data = (root/'i18n_data.json').read_text(encoding='utf-8')
 assert i18n_src.count('__VKT_I18N_DATA__')==1
 parts.append(i18n_src.replace('__VKT_I18N_DATA__', json.dumps(i18n_data, ensure_ascii=False)))
 parts.extend([(root/'compose.js.part').read_text(),'\n})();\n'])
-(root.parent/'main.js').write_text(''.join(parts))
+RC_LABEL = 'RC' + (re.search(r'rc\.(\d+)', VERSION).group(1) if re.search(r'rc\.(\d+)', VERSION) else VERSION)
+(root.parent/'main.js').write_text(''.join(parts).replace('__VKT_RC__', RC_LABEL))  # nhãn RC tự theo mod.yaml

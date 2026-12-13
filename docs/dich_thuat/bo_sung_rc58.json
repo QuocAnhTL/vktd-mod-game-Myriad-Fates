@@ -1,14 +1,14 @@
 [
  [
   "Bếp Linh · Mời dùng {name} (+{n} hảo cảm)",
-  "Spirit Kitchen · Offer {name} (+{n} affinity)",
-  "灵厨 · 请用{name}（好感+{n}）",
+  "Spirit Stove · Offer {name} (+{n} affinity)",
+  "灵灶 · 请用{name}（好感+{n}）",
   1
  ],
  [
   "Bếp Linh · năm nay đã mời đủ ({a}/{b} hảo cảm).",
-  "Spirit Kitchen · yearly offering limit reached ({a}/{b} affinity).",
-  "灵厨 · 今年已请满（好感{a}/{b}）。",
+  "Spirit Stove · yearly offering limit reached ({a}/{b} affinity).",
+  "灵灶 · 今年已请满（好感{a}/{b}）。",
   1
  ],
  [

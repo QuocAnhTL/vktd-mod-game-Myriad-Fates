@@ -1,0 +1,470 @@
+[
+ [
+  "Chưa tâm sự được: ",
+  "Heart-to-heart failed: ",
+  "未能谈心：",
+  0
+ ],
+ [
+  "Chưa Tri giác được: ",
+  "Could not use Perception: ",
+  "未能感知：",
+  0
+ ],
+ [
+  "Tín Nhiệm Tâm Giao {lt}/100",
+  "Heart-bond Trust {lt}/100",
+  "心交信任 {lt}/100",
+  1
+ ],
+ [
+  " · Đã Tri giác tháng này",
+  " · Perception used this month",
+  "·本月已感知",
+  0
+ ],
+ [
+  " · Còn 1 lượt tháng này",
+  " · 1 use left this month",
+  "·本月剩1次",
+  0
+ ],
+ [
+  "Tâm sự · Ly Long: “",
+  "Heart-to-heart · Chi Dragon: “",
+  "谈心·螭龙：“",
+  0
+ ],
+ [
+  "{v1}: Tâm sự · {text} Tín Nhiệm {next}/100",
+  "{v1}: Heart-to-heart · {text} Trust {next}/100",
+  "{v1}：谈心·{text} 信任 {next}/100",
+  1
+ ],
+ [
+  "Tương tác Tri giác không hợp lệ.",
+  "Invalid Perception interaction.",
+  "无效的感知互动。",
+  0
+ ],
+ [
+  "{v1}: Tri giác · {label} · Tín Nhiệm {next}/100",
+  "{v1}: Perception · {label} · Trust {next}/100",
+  "{v1}：感知·{label}·信任 {next}/100",
+  1
+ ],
+ [
+  "NPC không còn sống.",
+  "This NPC is no longer alive.",
+  "此NPC已不在人世。",
+  0
+ ],
+ [
+  "Cháu",
+  "Grandchild",
+  "孙辈",
+  0
+ ],
+ [
+  "Hiềm khích",
+  "Hostile",
+  "嫌隙",
+  0
+ ],
+ [
+  "Tử thù",
+  "Mortal enemy",
+  "死仇",
+  0
+ ],
+ [
+  "đang bận (",
+  "is busy (",
+  "正忙（",
+  0
+ ],
+ [
+  "Túi không có ",
+  "Your bag has no ",
+  "背包中没有",
+  0
+ ],
+ [
+  "Không lấy được ",
+  "Could not take ",
+  "无法取出",
+  0
+ ],
+ [
+  " khỏi túi.",
+  " from the bag.",
+  "。",
+  0
+ ],
+ [
+  " Cơn oán giận trong lòng người ấy nguôi đi thấy rõ.",
+  " Their resentment visibly eases.",
+  "其心中怨气明显消散。",
+  0
+ ],
+ [
+  " được ban ",
+  " receives ",
+  "获赐",
+  0
+ ],
+ [
+  "; lòng tin +",
+  "; trust +",
+  "；信任+",
+  0
+ ],
+ [
+  "Tâm sự · ",
+  "Heart-to-heart · ",
+  "谈心·",
+  0
+ ],
+ [
+  "Mỗi ",
+  "Only once every ",
+  "每",
+  0
+ ],
+ [
+  " năm mới tụ hội một lần.",
+  " years can a gathering be held.",
+  "年才能聚会一次。",
+  0
+ ],
+ [
+  "Tụ hội Dịch Ước",
+  "Servitude Pact Gathering",
+  "役约聚会",
+  0
+ ],
+ [
+  "Mở tiệc nhỏ cho ",
+  "Hold a small banquet for ",
+  "为",
+  0
+ ],
+ [
+  " người phục dịch (",
+  " servants (",
+  "名仆人设小宴（",
+  0
+ ],
+ [
+  " linh thạch): trung thành mỗi người +5; truy xét +1 vì tụ tập đông người.",
+  " spirit stones): loyalty +5 each; scrutiny +1 because of the crowd.",
+  "灵石）：每人忠诚+5；因人多聚集，追查+1。",
+  0
+ ],
+ [
+  " · phẩm ",
+  " · grade ",
+  "·品阶",
+  0
+ ],
+ [
+  " (phẩm ",
+  " (grade ",
+  "（品阶",
+  0
+ ],
+ [
+  "người này",
+  "this person",
+  "此人",
+  0
+ ],
+ [
+  ": lòng tin +",
+  ": trust +",
+  "：信任+",
+  0
+ ],
+ [
+  ", xoa dịu oán giận. Mỗi người một món mỗi năm.",
+  ", soothing resentment. One dish per person per year.",
+  "，平息怨气。每人每年一道。",
+  0
+ ],
+ [
+  "Người phục dịch",
+  "Servant",
+  "仆人",
+  0
+ ],
+ [
+  "Tụ hội Dịch Ước: còn ",
+  "Servitude Pact Gathering: ",
+  "役约聚会：还需",
+  0
+ ],
+ [
+  " năm mới mở lại.",
+  " more years until it reopens.",
+  "年才能再开。",
+  0
+ ],
+ [
+  "Tụ hội Dịch Ước · ",
+  "Servitude Pact Gathering · ",
+  "役约聚会·",
+  0
+ ],
+ [
+  "Mở tiệc nhỏ cho người phục dịch: ",
+  "Hold a small banquet for your servants: ",
+  "为仆人设小宴：",
+  0
+ ],
+ [
+  " linh thạch mỗi người, trung thành mỗi người +5, truy xét +1. Mỗi ",
+  " spirit stones each, loyalty +5 each, scrutiny +1. Once every ",
+  "灵石/人，每人忠诚+5，追查+1。每",
+  0
+ ],
+ [
+  " năm một lần.",
+  " years.",
+  "年一次。",
+  0
+ ],
+ [
+  "Ban linh thiện · ",
+  "Bestow a spirit dish · ",
+  "赐灵膳·",
+  0
+ ],
+ [
+  ". Mỗi người một món mỗi năm.",
+  ". One dish per person per year.",
+  "。每人每年一道。",
+  0
+ ],
+ [
+  "Cho uống Âm Dương Chuyển Linh Đan (",
+  "Give Yin-Yang Spirit Transfer Pill (",
+  "服下阴阳转灵丹（",
+  0
+ ],
+ [
+  "Người này",
+  "This person",
+  "此人",
+  0
+ ],
+ [
+  " sẽ đổi giới tính trong save; tuổi, tu vi và quan hệ giữ nguyên. Tiêu 1 viên.",
+  " will change gender in the save; age, cultivation and relationships are kept. Uses 1 pill.",
+  "将在存档中转换性别；年龄、修为与关系不变。消耗1枚。",
+  0
+ ],
+ [
+  "Đệ tử",
+  "Disciple",
+  "弟子",
+  0
+ ],
+ [
+  " mang về ",
+  " brought back ",
+  "带回",
+  0
+ ],
+ [
+  " vật phẩm (",
+  " items (",
+  "件物品（",
+  0
+ ],
+ [
+  "Giao nhiệm vụ tìm đồ: ưu tiên ",
+  "Assign a search mission: prioritise ",
+  "派发寻物任务：优先",
+  0
+ ],
+ [
+  "Vật phẩm không còn trong dữ liệu game; không rút được.",
+  "This item no longer exists in the game data; it cannot be withdrawn.",
+  "该物品已不在游戏数据中，无法取出。",
+  0
+ ],
+ [
+  " từ Bảo khố.",
+  " from the Vault.",
+  "（自宝库）。",
+  0
+ ],
+ [
+  ": tín nhiệm +",
+  ": trust +",
+  "：信任+",
+  0
+ ],
+ [
+  " vật phẩm cho Bảo khố.",
+  " items for the Vault.",
+  "件物品入宝库。",
+  0
+ ],
+ [
+  " mỗi năm có thể mang vật phẩm thường về kho (tối đa 2 món/năm, phẩm ≤ ",
+  " may bring ordinary items back to the vault each year (up to 2 per year, grade ≤ ",
+  "每年可能带回普通物品入库（每年最多2件，品阶≤",
+  0
+ ],
+ [
+  "). Đang có ",
+  "). Currently ",
+  "）。目前有",
+  0
+ ],
+ [
+  " người đi tìm. Kho riêng của mod, không trộn với kho gốc của game.",
+  " people are searching. This is the mod's own vault, separate from the game's storage.",
+  "人在寻找。此为模组独立宝库，不与游戏原有仓库混合。",
+  0
+ ],
+ [
+  "phẩm ",
+  "grade ",
+  "品阶",
+  0
+ ],
+ [
+  " loại khác (hiện 60 loại phẩm cao nhất).",
+  " other kinds (showing the 60 highest grades).",
+  "种其他物品（仅显示品阶最高的60种）。",
+  0
+ ],
+ [
+  "cộng ngay 3 + 2×phẩm hảo cảm (tối đa {cap} mỗi người mỗi năm)",
+  "instantly +3 + 2×grade affinity (up to {cap} per person per year)",
+  "立即好感+3+2×品阶（每人每年最多{cap}）",
+  1
+ ],
+ [
+  "cộng ngay 3 + 2×phẩm hảo cảm",
+  "instantly +3 + 2×grade affinity",
+  "立即好感+3+2×品阶",
+  0
+ ],
+ [
+  "Mời dùng món: {v1}, cộng thêm vào phần quà của game. Giúp nhanh tới mức kết Đạo Lữ.",
+  "Offer a dish: {v1}, on top of the game's gifts. Helps reach Dao Companion faster.",
+  "请用菜肴：{v1}，叠加于游戏原本的赠礼。更快结为道侣。",
+  1
+ ],
+ [
+  "Bếp Linh · dùng cho: ",
+  "Spirit Stove · used in: ",
+  "灵灶·用于：",
+  0
+ ],
+ [
+  " (+{v1} món)",
+  " (+{v1} dishes)",
+  "（另{v1}道）",
+  1
+ ],
+ [
+  "{ten} dùng {name}, hảo cảm {before} → {after}",
+  "{ten} enjoys {name}; affinity {before} → {after}",
+  "{ten}享用了{name}，好感{before} → {after}",
+  1
+ ],
+ [
+  " (năm nay {v1}/{cap}).",
+  " ({v1}/{cap} this year).",
+  "（今年{v1}/{cap}）。",
+  1
+ ],
+ [
+  "cảnh giới ",
+  "realm ",
+  "境界",
+  0
+ ],
+ [
+  "Cần đạt {realm} để đổi cuốn này.",
+  "Reach {realm} to exchange for this volume.",
+  "需达到{realm}才能兑换此卷。",
+  1
+ ],
+ [
+  "{v1} linh thạch{v2}",
+  "{v1} spirit stones{v2}",
+  "{v1} 灵石{v2}",
+  1
+ ],
+ [
+  "Chưa nạp vật phẩm này. Kiểm tra Nhật ký Mods.",
+  "This item is not loaded. Check the Mods log.",
+  "此物品未载入。请查看模组日志。",
+  0
+ ],
+ [
+  "Tiên Duyên ghi nhận ",
+  "Immortal Affinity recorded ",
+  "仙缘记录了",
+  0
+ ],
+ [
+  " lỗi gần đây. Sao chép rồi gửi tác giả để sửa. ",
+  " recent errors. Copy and send them to the author to fix. ",
+  "个近期错误。复制后发给作者修复。",
+  0
+ ],
+ [
+  "Gợi ý: gõ vào ô tìm kiếm để tới nhanh Tà Mạch, Đoạt Xá, Thương Phường, Ảnh riêng… Mod con đang bật: ",
+  "Tip: type in the search box to jump to Heterodox Lineage, Soul Seizure, Merchant Quarter, Custom images… Sub-mods enabled: ",
+  "提示：在搜索框输入即可快速前往邪脉、夺舍、商坊、自定义图片……已启用的子模组：",
+  0
+ ],
+ [
+  "Trung tâm Tiên Duyên · Giao diện",
+  "Immortal Affinity Hub · interface",
+  "仙缘中枢 · 界面",
+  0
+ ],
+ [
+  "Chọn Ly Long",
+  "Choose Chi Dragon",
+  "选择螭龙",
+  0
+ ],
+ [
+  "Chọn ngoại truyện đã mở",
+  "Choose an unlocked side story",
+  "选择已解锁的外传",
+  0
+ ],
+ [
+  "🎨 Mở Họa Quyển · {length} tranh",
+  "🎨 Open Painted Scroll · {length} pictures",
+  "🎨 打开画卷·{length}幅图",
+  1
+ ],
+ [
+  "📖 Tâm tính & Ký ức · Xem nhật ký",
+  "📖 Temperament & Memories · View journal",
+  "📖 心性与记忆·查看日志",
+  0
+ ],
+ [
+  "Gia Phả · 0/{FAMILY_MAX_CHILDREN} người con",
+  "Family Tree · 0/{FAMILY_MAX_CHILDREN} children",
+  "家谱·0/{FAMILY_MAX_CHILDREN}名子女",
+  1
+ ],
+ [
+  "Gia Phả · {n}/{FAMILY_MAX_CHILDREN} người con",
+  "Family Tree · {n}/{FAMILY_MAX_CHILDREN} children",
+  "家谱·{n}/{FAMILY_MAX_CHILDREN}名子女",
+  1
+ ]
+]

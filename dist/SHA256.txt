@@ -1,2 +1,2 @@
-c28eb9edd04eb14f9fb738abbaf17eca2cab24a72f5e6a6f095e1c600d028171  tien_duyen_cai_dat.zip
-Phiên bản: 2.0.0-beta.2-rc.61 (RC61, game 0.3.3)
+f8b8e3c869db7734fe4a8da20b59d7f1ef181d5a28d035cb99223cc4bde51fc8  tien_duyen_cai_dat.zip
+Phiên bản: 2.0.0-beta.2-rc.62 (RC62, game 0.3.3)
