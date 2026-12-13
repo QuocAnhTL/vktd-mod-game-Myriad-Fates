@@ -10186,6 +10186,27 @@
         return `Game chưa cho ${n.ten || 'NPC'} đồng hành (busy): có thể người ấy còn quá nhỏ tuổi. Xem trạng thái trong Nhân Mạch.`;
       }
       vktCompanionWhyNot = companionWhyNot;
+      // RC63: hiện thân linh thú đi theo chủ nhân, không "bế quan / gặp nạn" theo lịch ngẫu nhiên của NPC thường.
+      // Lý do: lịch bận của game băm chuỗi `seed|busy|retreat|<id>|<cửa sổ 3 năm>` (FNV-1a); với id dài của hiện thân,
+      // các cửa sổ liền nhau cho giá trị gần nhau nên có save bị "bế quan" liên tục ~100 năm (save Krim: 1698–1800),
+      // chặn cả Kết giao lẫn Rủ đồng hành. Chỉ bỏ be_quan/gap_nan cho NPC đang là hiện thân của linh thú CÒN trong túi
+      // của người chơi; đi xa / ở nước khác vẫn giữ luật gốc. Dùng mod.patch chính thức (đường "không ổn định").
+      function vktIsOwnedPetNpc(run, npcId) {
+        const links = run?.modData?.van_kiep_tien_tai?.familiarNpcLinks;
+        if (!links || typeof links !== 'object' || !npcId) return false;
+        const owned = new Set((run?.nhanVat?.familiars || []).map(f => f?.id).filter(Boolean));
+        for (const [famId, nid] of Object.entries(links)) if (nid === npcId && owned.has(famId)) return true;
+        return false;
+      }
+      if (typeof mod.patch === 'function' && mod.options?.hien_than_khong_ban !== false) {
+        try {
+          mod.patch('core/character/npc_busy', 'npcBusyReason', (orig) => function vktPetNpcBusy(ctx, npcId, npc) {
+            const why = orig.apply(this, arguments);
+            if ((why === 'be_quan' || why === 'gap_nan') && vktIsOwnedPetNpc(ctx?.run, npcId)) return undefined;
+            return why;
+          });
+        } catch (error) { try { console.warn('[Tiên Duyên RC63] Không gắn được luật hiện thân không bế quan:', error); } catch (_) {} }
+      }
       mod.addAction('linh_thu_dong_hanh', (ctx, args, h) => {
         if (!isLivingWorldRun(ctx.run) && !gameApi.recruitCompanion) userError(tt, `API Đồng Hành không khả dụng. Đã kiểm tra index / character/nhan_vat / dev/dev_npc: ${apiSources.recruitCompanion}. Hãy gửi nhật ký tương thích cho modder.`);
         const id = String(args?.id || '');
