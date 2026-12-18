@@ -28,7 +28,7 @@ with sync_playwright() as p:
         root=page.evaluate("document.getElementById('vkt-tien-duyen-hub-rc39').shadowRoot.textContent")
         assert 'ghi nhận 1 lỗi' in root, root[:400]
         page.evaluate("window.vktNotice.clearErrors()")
-        page.screenshot(path=f'/tmp/claude-0/s/982209733680/scratchpad/shots48/rc56_card_{w}.png')
+        page.screenshot(path=f'/home/claude/work_tmp/shots48/rc56_card_{w}.png')
         assert not errs, errs
         page.close()
     b.close()

@@ -35,7 +35,7 @@ with sync_playwright() as p:
         box.locator('select').select_option('S1'); page.wait_for_timeout(100)
         assert not tg.is_visible()
         b = box.bounding_box(); assert b['x']>=-1 and b['x']+b['width']<=w+1, b
-        page.screenshot(path=f'/tmp/claude-0/s/982209733680/scratchpad/shots48/rc51_tri_giac_{w}.png')
+        page.screenshot(path=f'/home/claude/work_tmp/shots48/rc51_tri_giac_{w}.png')
         assert not errs, errs
         page.close()
     browser.close()

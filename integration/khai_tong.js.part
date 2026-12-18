@@ -1754,6 +1754,63 @@
           .catch((err) => { mod.log('Không thể mở xác nhận chuyển cơ nghiệp:', err); });
       };
       const { kit } = tt.ui;
+      // RC64: bảng Khai Tông vẽ lại mỗi khi state game đổi (tt.subscribe). Trước đây mỗi lần vẽ lại làm mọi
+      // mục <details> (Kho tông của game, Tiện ích bổ sung…) đóng lại, ô nhập bị xóa và thanh cuộn nhảy về đầu,
+      // nên người chơi phải mở + cuộn lại sau mỗi thao tác. Hàm này giữ trạng thái giao diện qua lần vẽ lại
+      // và gộp nhiều lần đổi state liền nhau vào một khung hình. Chỉ đụng DOM của mod, không đụng save.
+      const uiKey = (node) => {
+        if (node.dataset && node.dataset.vktKey) return node.dataset.vktKey;
+        const sum = node.tagName === 'DETAILS' ? node.querySelector(':scope > summary') : null;
+        const raw = sum ? sum.textContent : (node.getAttribute('aria-label') || node.placeholder || node.name || '');
+        return String(raw).replace(/[\d.,·:%+\-–—()\[\]✓▸▾]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
+      };
+      const keyed = (root, sel) => {
+        const out = new Map(), seen = new Map();
+        for (const node of root.querySelectorAll(sel)) {
+          const base = uiKey(node), n = (seen.get(base) || 0) + 1; seen.set(base, n);
+          out.set(base + '#' + n, node);
+        }
+        return out;
+      };
+      const scrollers = (el) => {
+        const list = [];
+        for (let node = el; node && node !== document.documentElement; node = node.parentElement) {
+          if (node.scrollHeight > node.clientHeight + 1 || node.scrollTop > 0) list.push([node, node.scrollTop, node.scrollLeft]);
+        }
+        return list;
+      };
+      const keepUiState = (el, build) => {
+        const open = new Set(), closed = new Set(), values = new Map();
+        for (const [k, d] of keyed(el, 'details')) (d.open ? open : closed).add(k);
+        // Chỉ giữ chữ của ô đang gõ dở (đang focus); ô khác vẽ lại như mới để không lặp lại số vừa nộp.
+      for (const [k, inp] of keyed(el, 'input,select,textarea')) if (inp === document.activeElement && inp.type !== 'checkbox' && inp.type !== 'radio' && inp.value !== '') values.set(k, inp.value);
+        const active = document.activeElement && el.contains(document.activeElement) ? document.activeElement : null;
+        const activeKey = active ? [...keyed(el, active.tagName.toLowerCase())].find(([, n]) => n === active)?.[0] : null;
+        const caret = active && typeof active.selectionStart === 'number' ? [active.selectionStart, active.selectionEnd] : null;
+        const scroll = scrollers(el);
+        build();
+        for (const [k, d] of keyed(el, 'details')) { if (open.has(k)) d.open = true; else if (closed.has(k)) d.open = false; }
+        for (const [k, inp] of keyed(el, 'input,select,textarea')) {
+          if (values.has(k) && inp.value === '' ) { try { inp.value = values.get(k); } catch (_) {} }
+        }
+        if (activeKey) {
+          const tag = activeKey && active.tagName.toLowerCase();
+          const again = keyed(el, tag).get(activeKey);
+          if (again) { try { again.focus({ preventScroll: true }); if (caret && typeof again.setSelectionRange === 'function') again.setSelectionRange(caret[0], caret[1]); } catch (_) {} }
+        }
+        for (const [node, top, left] of scroll) { if (node.isConnected) { node.scrollTop = top; node.scrollLeft = left; } }
+      };
+      const repainter = (el, paint) => {
+        let queued = false;
+        const now = () => keepUiState(el, paint);
+        const later = () => {
+          if (queued) return; queued = true;
+          const go = () => { queued = false; if (el.isConnected) now(); };
+          if (typeof requestAnimationFrame === 'function') requestAnimationFrame(go); else setTimeout(go, 16);
+        };
+        return { now, later };
+      };
+
       const elText = (tag, value, css = '') => {
         const e = document.createElement(tag);
         e.textContent = value;
@@ -2660,13 +2717,14 @@
             }
             showCampaignNative(el);
             const nav = flex();
-            nav.append(actionButton(`Thôn → Tiên thành ${selected === 'village' ? '✓' : ''}`, () => { selected = 'village'; paint(); }),
-              actionButton(`Tông → Thánh địa ${selected === 'sect' ? '✓' : ''}`, () => { selected = 'sect'; paint(); }));
+            nav.append(actionButton(`Thôn → Tiên thành ${selected === 'village' ? '✓' : ''}`, () => { selected = 'village'; keepUiState(el, paint); }),
+              actionButton(`Tông → Thánh địa ${selected === 'sect' ? '✓' : ''}`, () => { selected = 'sect'; keepUiState(el, paint); }));
             el.append(nav);
             renderKind(el, selected, run);
           };
-          paint();
-          return tt.subscribe(paint);
+          const rp = repainter(el, paint);
+          rp.now();
+          return tt.subscribe(rp.later);
         },
       });
       mod.ui.addSlot('placeInfo', {
@@ -2687,8 +2745,9 @@
               el.append(actionButton('Xem cơ nghiệp', () => mod.ui.openPanel('lanh_dia')));
             }
           };
-          paint();
-          return tt.subscribe(paint);
+          const rp = repainter(el, paint);
+          rp.now();
+          return tt.subscribe(rp.later);
         },
       });
       const dock = mod.ui.addDock({
@@ -2712,8 +2771,9 @@
             el.append(elText('div', `⛰️ ${sect ? `${sect.name} · ${PATHS.sect.levels[sect.level]}` : 'Chưa lập tông'}`));
             el.append(actionButton('Quản lý', () => mod.ui.openPanel('lanh_dia')));
           };
-          paint();
-          return tt.subscribe(paint);
+          const rp = repainter(el, paint);
+          rp.now();
+          return tt.subscribe(rp.later);
         },
       });
       tt.subscribe((s) => {

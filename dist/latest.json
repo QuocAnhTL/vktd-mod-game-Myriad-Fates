@@ -1,24 +1,24 @@
 {
  "schema": 1,
  "id": "van_kiep_tien_tai",
- "version": "2.0.0-beta.2-rc.63",
- "released": "2026-12-13",
+ "version": "2.0.0-beta.2-rc.64",
+ "released": "2026-12-18",
  "min_game": "0.3.3",
- "notes": "Hiện thân linh thú không còn bị lịch bế quan ngẫu nhiên của game chặn Kết giao / đồng hành.",
+ "notes": "Bảng Khai Tông không còn tự đóng mục / nhảy về đầu sau mỗi thao tác.",
  "changelog": [
+  "Bảng Khai Tông giữ mục đang mở và vị trí cuộn sau mỗi thao tác (điện thoại và PC).",
   "Hiện thân linh thú không bị 'bế quan / gặp nạn' ngẫu nhiên chặn Kết giao, Rủ đồng hành (có tùy chọn tắt).",
   "Dịch nốt ~80 câu mới (RC52–RC61) sang English/简体中文, thống nhất thuật ngữ.",
   "Sửa lỗi \"'get' on proxy: property 'log' is a read-only…\" khiến mod không khởi động (RC56–RC60).",
   "Song tu không còn nhân chồng với Hợp hoan ×2 của game 0.3.3 (lấy mức cao hơn).",
-  "Bảo khố Khai Tông tối đa 2 món/năm theo mức đồ rơi mới.",
-  "Rủ đồng hành báo đúng lý do game từ chối (RC59)."
+  "Bảo khố Khai Tông tối đa 2 món/năm theo mức đồ rơi mới."
  ],
  "page": "https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates",
  "packages": {
   "install": {
    "url": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/tien_duyen_cai_dat.zip",
-   "size": 13878117,
-   "sha256": "b55a99c1e2970025c1e48e7219a408fc2212c42051b46b9e1531e93ad775378e"
+   "size": 13879053,
+   "sha256": "74ed8c593e4003a801065af0982d4bf67856016d098d2f5e1a9ad6bf0d07268f"
   }
  },
  "previous": []

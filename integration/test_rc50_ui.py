@@ -57,7 +57,7 @@ with sync_playwright() as p:
         acts = [c for c in page.evaluate('calls') if c[0] == 'action']
         assert acts and acts[-1][1] == 'van_kiep_tien_tai' and acts[-1][2] == 'tang_phuong_doi_rc50' and acts[-1][3]['price'] == 4200, acts
         check_bounds(page)
-        page.screenshot(path=f'/tmp/claude-0/s/982209733680/scratchpad/shots48/rc50_tang_phuong_{w}.png')
+        page.screenshot(path=f'/home/claude/work_tmp/shots48/rc50_tang_phuong_{w}.png')
         assert not errs, errs
         page.close()
     browser.close()

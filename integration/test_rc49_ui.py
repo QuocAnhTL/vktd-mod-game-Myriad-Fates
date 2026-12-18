@@ -23,7 +23,7 @@ with sync_playwright() as p:
         body = page.locator('.embedded').inner_text()
         assert 'Ban linh thiện' in body and 'Lâm A' in body, body[:500]
         check_bounds(page)
-        if w == 1280: page.screenshot(path='/tmp/claude-0/s/982209733680/scratchpad/shots48/rc49_ta_mach.png')
+        if w == 1280: page.screenshot(path='/home/claude/work_tmp/shots48/rc49_ta_mach.png')
         page.close()
     browser.close()
 print('PASS RC49 UI (mock)')

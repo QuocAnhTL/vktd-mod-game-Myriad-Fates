@@ -15,7 +15,7 @@ with sync_playwright() as p:
     assert info['docked'] and info['bd'] and info['pressed']=='true' and abs(info['right']-1440)<=2 and info['left']>=700 and info['h']>=880, info
     hit = page.evaluate("document.elementFromPoint(200,450)?.id||document.elementFromPoint(200,450)?.tagName")
     assert hit != 'vkt-tien-duyen-hub-rc39', hit
-    page.screenshot(path='/tmp/claude-0/s/982209733680/scratchpad/shots48/rc52_dock_1440.png')
+    page.screenshot(path='/home/claude/work_tmp/shots48/rc52_dock_1440.png')
     page.set_viewport_size({'width':900,'height':800}); page.wait_for_timeout(150)
     small_ = page.evaluate("""()=>{const r=document.getElementById('vkt-tien-duyen-hub-rc39').shadowRoot;return {docked:r.querySelector('.window').classList.contains('docked'),bd:r.querySelector('.backdrop').hidden}}""")
     assert not small_['docked'] and not small_['bd'], small_
@@ -37,7 +37,7 @@ with sync_playwright() as p:
         acts=[c for c in page.evaluate('calls') if c[0]=='action']
         assert acts[-1][2]=='ly_long_tam_su_rc52' and acts[-1][3]['topic'] and acts[-1][3]['choice'], acts
         box = page.locator('#vkt36-beast-compact').bounding_box(); assert box['x']>=-1 and box['x']+box['width']<=w+1, box
-        page.screenshot(path=f'/tmp/claude-0/s/982209733680/scratchpad/shots48/rc52_tam_su_{w}.png')
+        page.screenshot(path=f'/home/claude/work_tmp/shots48/rc52_tam_su_{w}.png')
         assert not errs, errs
         page.close()
     browser.close()

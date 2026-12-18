@@ -26,7 +26,7 @@ const vktNotice = (() => {
     },
     _queue: queue,
     // RC56: sổ lỗi thật của mod (không gồm lỗi người chơi như "thiếu linh thạch"), để người chơi sao chép gửi tác giả.
-    version: '2.0.0-beta.2-rc.63',
+    version: '2.0.0-beta.2-rc.64',
     errors: (() => { try { const x = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); return Array.isArray(x) ? x.slice(-20) : []; } catch (_) { return []; } })(),
     error(where, e, tt) {
       try {
@@ -52,13 +52,13 @@ const vktNotice = (() => {
 if (typeof window !== 'undefined') window.vktNotice = vktNotice;
 let base;
 (function(capture){
-/* Vạn Kiếp · Tiên Duyên · 2.0.0-beta.2-rc.63 · tương thích NPC Đợt 3, bằng chứng quà cùng kiếp & bảo vệ save
+/* Vạn Kiếp · Tiên Duyên · 2.0.0-beta.2-rc.64 · tương thích NPC Đợt 3, bằng chứng quà cùng kiếp & bảo vệ save
  * Mod chuyên Linh thú · Hóa Hình · Đạo Lữ cho Vạn Kiếp Tu Tiên.
  * Mọi thay đổi save đi qua modAction để game tự giao dịch và lưu trạng thái.
  */
 (function () {
   const MOD_ID = 'van_kiep_tien_tai';
-  const MOD_VERSION = '2.0.0-beta.2-rc.63';
+  const MOD_VERSION = '2.0.0-beta.2-rc.64';
   // RC7: game builds may throw, return false, or return {ok:false}.
   // An undefined return is historically permitted by older game actions;
   // don't turn it into failure without a documented API contract.
@@ -16915,6 +16915,63 @@ let khaiTong;
           .catch((err) => { mod.log('Không thể mở xác nhận chuyển cơ nghiệp:', err); });
       };
       const { kit } = tt.ui;
+      // RC64: bảng Khai Tông vẽ lại mỗi khi state game đổi (tt.subscribe). Trước đây mỗi lần vẽ lại làm mọi
+      // mục <details> (Kho tông của game, Tiện ích bổ sung…) đóng lại, ô nhập bị xóa và thanh cuộn nhảy về đầu,
+      // nên người chơi phải mở + cuộn lại sau mỗi thao tác. Hàm này giữ trạng thái giao diện qua lần vẽ lại
+      // và gộp nhiều lần đổi state liền nhau vào một khung hình. Chỉ đụng DOM của mod, không đụng save.
+      const uiKey = (node) => {
+        if (node.dataset && node.dataset.vktKey) return node.dataset.vktKey;
+        const sum = node.tagName === 'DETAILS' ? node.querySelector(':scope > summary') : null;
+        const raw = sum ? sum.textContent : (node.getAttribute('aria-label') || node.placeholder || node.name || '');
+        return String(raw).replace(/[\d.,·:%+\-–—()\[\]✓▸▾]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
+      };
+      const keyed = (root, sel) => {
+        const out = new Map(), seen = new Map();
+        for (const node of root.querySelectorAll(sel)) {
+          const base = uiKey(node), n = (seen.get(base) || 0) + 1; seen.set(base, n);
+          out.set(base + '#' + n, node);
+        }
+        return out;
+      };
+      const scrollers = (el) => {
+        const list = [];
+        for (let node = el; node && node !== document.documentElement; node = node.parentElement) {
+          if (node.scrollHeight > node.clientHeight + 1 || node.scrollTop > 0) list.push([node, node.scrollTop, node.scrollLeft]);
+        }
+        return list;
+      };
+      const keepUiState = (el, build) => {
+        const open = new Set(), closed = new Set(), values = new Map();
+        for (const [k, d] of keyed(el, 'details')) (d.open ? open : closed).add(k);
+        // Chỉ giữ chữ của ô đang gõ dở (đang focus); ô khác vẽ lại như mới để không lặp lại số vừa nộp.
+      for (const [k, inp] of keyed(el, 'input,select,textarea')) if (inp === document.activeElement && inp.type !== 'checkbox' && inp.type !== 'radio' && inp.value !== '') values.set(k, inp.value);
+        const active = document.activeElement && el.contains(document.activeElement) ? document.activeElement : null;
+        const activeKey = active ? [...keyed(el, active.tagName.toLowerCase())].find(([, n]) => n === active)?.[0] : null;
+        const caret = active && typeof active.selectionStart === 'number' ? [active.selectionStart, active.selectionEnd] : null;
+        const scroll = scrollers(el);
+        build();
+        for (const [k, d] of keyed(el, 'details')) { if (open.has(k)) d.open = true; else if (closed.has(k)) d.open = false; }
+        for (const [k, inp] of keyed(el, 'input,select,textarea')) {
+          if (values.has(k) && inp.value === '' ) { try { inp.value = values.get(k); } catch (_) {} }
+        }
+        if (activeKey) {
+          const tag = activeKey && active.tagName.toLowerCase();
+          const again = keyed(el, tag).get(activeKey);
+          if (again) { try { again.focus({ preventScroll: true }); if (caret && typeof again.setSelectionRange === 'function') again.setSelectionRange(caret[0], caret[1]); } catch (_) {} }
+        }
+        for (const [node, top, left] of scroll) { if (node.isConnected) { node.scrollTop = top; node.scrollLeft = left; } }
+      };
+      const repainter = (el, paint) => {
+        let queued = false;
+        const now = () => keepUiState(el, paint);
+        const later = () => {
+          if (queued) return; queued = true;
+          const go = () => { queued = false; if (el.isConnected) now(); };
+          if (typeof requestAnimationFrame === 'function') requestAnimationFrame(go); else setTimeout(go, 16);
+        };
+        return { now, later };
+      };
+
       const elText = (tag, value, css = '') => {
         const e = document.createElement(tag);
         e.textContent = value;
@@ -17821,13 +17878,14 @@ let khaiTong;
             }
             showCampaignNative(el);
             const nav = flex();
-            nav.append(actionButton(`Thôn → Tiên thành ${selected === 'village' ? '✓' : ''}`, () => { selected = 'village'; paint(); }),
-              actionButton(`Tông → Thánh địa ${selected === 'sect' ? '✓' : ''}`, () => { selected = 'sect'; paint(); }));
+            nav.append(actionButton(`Thôn → Tiên thành ${selected === 'village' ? '✓' : ''}`, () => { selected = 'village'; keepUiState(el, paint); }),
+              actionButton(`Tông → Thánh địa ${selected === 'sect' ? '✓' : ''}`, () => { selected = 'sect'; keepUiState(el, paint); }));
             el.append(nav);
             renderKind(el, selected, run);
           };
-          paint();
-          return tt.subscribe(paint);
+          const rp = repainter(el, paint);
+          rp.now();
+          return tt.subscribe(rp.later);
         },
       });
       mod.ui.addSlot('placeInfo', {
@@ -17848,8 +17906,9 @@ let khaiTong;
               el.append(actionButton('Xem cơ nghiệp', () => mod.ui.openPanel('lanh_dia')));
             }
           };
-          paint();
-          return tt.subscribe(paint);
+          const rp = repainter(el, paint);
+          rp.now();
+          return tt.subscribe(rp.later);
         },
       });
       const dock = mod.ui.addDock({
@@ -17873,8 +17932,9 @@ let khaiTong;
             el.append(elText('div', `⛰️ ${sect ? `${sect.name} · ${PATHS.sect.levels[sect.level]}` : 'Chưa lập tông'}`));
             el.append(actionButton('Quản lý', () => mod.ui.openPanel('lanh_dia')));
           };
-          paint();
-          return tt.subscribe(paint);
+          const rp = repainter(el, paint);
+          rp.now();
+          return tt.subscribe(rp.later);
         },
       });
       tt.subscribe((s) => {
@@ -18670,7 +18730,7 @@ const rc37Shops = {
  * Phương pháp học từ Hỗ Trợ Tân Thủ (ký + băm); mã tự viết.
  */
 const VKT_UPDATE_CONFIG = {"manifestUrl": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/latest.json", "pageUrl": "https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates", "publicKey": null, "allowedHosts": []};
-const VKT_UPDATE_VERSION = '2.0.0-beta.2-rc.63';
+const VKT_UPDATE_VERSION = '2.0.0-beta.2-rc.64';
 const vktUpdateCore = (() => {
   const MOD_ID = 'van_kiep_tien_tai';
   const MAX_MANIFEST_CHARS = 200000;
@@ -19585,7 +19645,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
   win.setAttribute('role','dialog');win.setAttribute('aria-modal','true');win.setAttribute('aria-label','Vạn Kiếp · Tiên Duyên');
   const header=element('header','top');
   const emblem=element('div','emblem');const emblemImg=element('img');emblemImg.src=VKT_HUB_EMBLEM;emblemImg.alt='';emblem.append(emblemImg);header.append(emblem);
-  const brand=element('div','brand');brand.append(element('strong','', 'Vạn Kiếp · Tiên Duyên'),element('small','',(window.vktI18n?.T?.hubSub || 'Trung tâm Tiên Duyên · Giao diện RC63')));header.append(brand);
+  const brand=element('div','brand');brand.append(element('strong','', 'Vạn Kiếp · Tiên Duyên'),element('small','',(window.vktI18n?.T?.hubSub || 'Trung tâm Tiên Duyên · Giao diện RC64')));header.append(brand);
   const reload=element('button','btn-icon','↻');reload.type='button';reload.title='Làm mới thông tin';reload.setAttribute('aria-label','Làm mới');
   const close=element('button','btn-icon','✕');close.type='button';close.title='Đóng';close.setAttribute('aria-label','Đóng');const tools=element('div','tools');header.append(tools);
   const tool=(glyph,label,fn)=>{const b=element('button','btn-icon',glyph);b.type='button';b.title=label;b.setAttribute('aria-label',label);b.onclick=fn;return b;};
@@ -19627,7 +19687,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
   side.append(search,nav,sideFoot);
   const content=element('main','content');content.id='vkt-td-content';
   workspace.append(side,content);
-  const footer=element('footer','footer');footer.append(element('span','',(window.vktI18n?.T?.hubFoot || 'RC63 · Trung tâm Tiên Duyên')),element('span','','Alt + Shift + T · Esc'));
+  const footer=element('footer','footer');footer.append(element('span','',(window.vktI18n?.T?.hubFoot || 'RC64 · Trung tâm Tiên Duyên')),element('span','','Alt + Shift + T · Esc'));
   win.append(header,settings,workspace,footer);
   const launcher=element('button','launcher');const launcherImg=element('img');launcherImg.src=VKT_HUB_EMBLEM;launcherImg.alt='';launcher.append(launcherImg);launcher.type='button';launcher.title='Mở Trung tâm Tiên Duyên';launcher.setAttribute('aria-label','Mở Trung tâm Tiên Duyên');let drag=null, suppressClick=false;
   launcher.onclick=e=>{if(suppressClick && e.detail!==0){suppressClick=false;return;}suppressClick=false;opened?closeHub():openHub();};
@@ -19847,8 +19907,8 @@ const vktI18n = (() => {
     nav: S('Bản dịch · Translation', 'Translations', '翻译'),
     navDesc: S('Chỉnh, nhập hoặc xuất bản dịch riêng cho English và 简体中文', 'Edit, import or export your own English and Simplified Chinese translations', '编辑、导入或导出你自己的英文与简体中文翻译'),
     title: S('Bản dịch', 'Translations', '翻译'),
-    hubSub: S('Trung tâm Tiên Duyên · Giao diện RC63', 'Immortal Affinity Hub · RC63 interface', '仙缘中枢 · RC63 界面'),
-    hubFoot: S('RC63 · Trung tâm Tiên Duyên', 'RC63 · Immortal Affinity Hub', 'RC63 · 仙缘中枢'),
+    hubSub: S('Trung tâm Tiên Duyên · Giao diện RC64', 'Immortal Affinity Hub · RC64 interface', '仙缘中枢 · RC64 界面'),
+    hubFoot: S('RC64 · Trung tâm Tiên Duyên', 'RC64 · Immortal Affinity Hub', 'RC64 · 仙缘中枢'),
     intro: S('Chữ trong mod đổi theo ngôn ngữ bạn chọn ở Cài đặt → Chung → Ngôn ngữ của game (game tự tải lại trang). Chỗ nào chưa có bản dịch sẽ giữ tiếng Việt.', 'Mod text follows the language chosen in the game under Settings → General → Language (the game reloads itself). Anything without a translation stays in Vietnamese.', '模组文字会跟随游戏「设置 → 通用 → 语言」中选择的语言（游戏会自动重新加载）。没有翻译的地方保持越南语。'),
     cur: S('Ngôn ngữ game đang chọn:', 'Game language currently selected:', '游戏当前语言：'),
     viNote: S('Đang là tiếng Việt: bản dịch chưa chạy. Bạn vẫn có thể soạn bản dịch riêng bên dưới.', 'Vietnamese is active, so translations are not running. You can still prepare your own translations below.', '当前为越南语，翻译未生效。你仍可在下方准备自己的翻译。'),
