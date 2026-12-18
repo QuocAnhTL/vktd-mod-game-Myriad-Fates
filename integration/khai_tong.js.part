@@ -1723,7 +1723,10 @@
           }
           s.year = last + elapsed;
           try {
-            const got = vaultFind(ctx.content, kind, s, () => h.random(), elapsed, Math.floor(Number(ctx.run?.nhanVat?.canhGioi) || 0));
+            // RC65 (game 0.3.4): tông/nhà gốc đã có "Sai người · Sai đi tìm vật". Với cơ nghiệp gắn thế lực gốc,
+            // mod ngừng tự tìm đồ để không nhân đôi nguồn đồ; đồ đã có trong Bảo khố vẫn rút được.
+            const nativeErrand = inheritedHolding(s) && typeof tt.game?.adminSendErrand === 'function';
+            const got = nativeErrand ? 0 : vaultFind(ctx.content, kind, s, () => h.random(), elapsed, Math.floor(Number(ctx.run?.nhanVat?.canhGioi) || 0));
             if (got) log(s, s.year, (kind === 'sect' ? 'Đệ tử' : 'Người nhà') + ' mang về ' + got + ' vật phẩm cho Bảo khố.');
           } catch (_) { /* Bảo khố lỗi không được chặn nội vụ */ }
           next[kind] = s;
@@ -1850,7 +1853,7 @@
         try { return tt.game?.adminView?.(kind === 'sect' ? 'sect' : 'clan') || null; }
         catch (_) { return null; }
       };
-      const openNative = (kind) => {
+      const openNative = (kind, tab) => {
         const which = kind === 'sect' ? 'sect' : 'clan';
         const view = nativeView(kind);
         if (!view) { tt.ui.toast('Nhân vật chưa có quyền mở bảng quản lý ' + (which === 'sect' ? 'Tông' : 'Nhà') + ' của game.'); return; }
@@ -1859,7 +1862,10 @@
           if (!hud || typeof hud.setState !== 'function' || !('adminOpen' in (hud.getState?.() || {})))
             throw Error('Không có trường HUD adminOpen');
           window.vktTienDuyenHub?.close?.();
-          hud.setState({ adminOpen: which });
+          // RC65: game 0.3.4 có adminTab (council / treasury / people / diplomacy) để mở đúng thẻ.
+          const st = hud.getState?.() || {};
+          if (tab && 'adminTab' in st) hud.setState({ adminOpen: which, adminTab: tab });
+          else hud.setState({ adminOpen: which });
         } catch (_) {
           tt.ui.toast('Phiên bản game này chưa hỗ trợ mở nhanh bảng quản lý gốc từ mod. Hãy mở qua mục Tông/Nhà trong game.');
         }
@@ -1905,6 +1911,19 @@
           row.append(elText('span', `🏯 ${view.name || s?.name || label}${view.tierName ? ' · ' + view.tierName : ''} · ${view.seat || 'Quản lý'}`, 'flex:1 1 220px;font-weight:650'));
           row.append(actionButton(`Mở quản lý ${label} của game`, () => openNative(kind), false, true));
           el.append(row);
+          const g = tt.game || {};
+          const nativeFeats = [
+            ['adminSendErrand', 'people', 'Sai người · tìm vật · hầu cận'],
+            ['adminRewardMerit', 'people', 'Sổ công · thưởng người có công'],
+            ['adminSendEnvoy', 'diplomacy', 'Đi sứ · kết minh · chư hầu'],
+            ['adminEndow', 'treasury', 'Truyền thừa · trấn phái'],
+          ].filter(([fn]) => typeof g[fn] === 'function');
+          if (!compact && nativeFeats.length) {
+            const row2 = flex();
+            row2.append(elText('small', 'Game đã có sẵn (mở đúng thẻ):', 'flex:1 1 100%;opacity:.8'));
+            for (const [, tab, text] of nativeFeats) row2.append(actionButton(text, () => openNative(kind, tab)));
+            el.append(row2);
+          }
           if (!compact && view.treasury) {
             el.append(elText('small', `Kho game: ${format(Number(view.treasury.stones) || 0)} LT · Thu chi: ${Number(view.treasury.net) >= 0 ? '+' : ''}${format(Number(view.treasury.net) || 0)} LT/kỳ${view.council?.open ? ' · ' + view.council.open + ' việc nghị sự' : ''}. Dữ liệu từ game gốc, không phải kho mod.`, 'opacity:.82;display:block;margin:5px 0'));
           }
@@ -2587,16 +2606,21 @@
         {
           // RC57: Bảo khố & nhiệm vụ tìm đồ.
           heading(el, 'Bảo khố · nhiệm vụ tìm đồ');
+          const nativeErrandUi = inheritedHolding(s) && typeof tt.game?.adminSendErrand === 'function';
+          if (nativeErrandUi) {
+            el.append(elText('small', 'Tông/nhà gốc của game đã có "Sai người · Sai đi tìm vật", nên Bảo khố của mod ngừng tự tìm đồ cho cơ nghiệp này. Đồ đã có vẫn rút / tặng được bên dưới.', 'display:block;color:var(--cam-do);margin:4px 0'));
+            el.append(actionButton('Mở Sai người của game', () => openNative(kind, 'people')));
+          }
           const v = vaultOf(s);
           const helpers = vaultHelpers(kind, s);
-          el.append(elText('small', (kind === 'sect' ? 'Đệ tử tín nhiệm ≥60' : 'Người nhà') + ' mỗi năm có thể mang vật phẩm thường về kho (tối đa 2 món/năm, phẩm ≤ ' + Math.min(6, number(s.level, 1, 9) + 1) + '). Đang có ' + helpers + ' người đi tìm. Kho riêng của mod, không trộn với kho gốc của game.', 'display:block;opacity:.8;line-height:1.5'));
+          if (!nativeErrandUi) el.append(elText('small', (kind === 'sect' ? 'Đệ tử tín nhiệm ≥60' : 'Người nhà') + ' mỗi năm có thể mang vật phẩm thường về kho (tối đa 2 món/năm, phẩm ≤ ' + Math.min(6, number(s.level, 1, 9) + 1) + '). Đang có ' + helpers + ' người đi tìm. Kho riêng của mod, không trộn với kho gốc của game.', 'display:block;opacity:.8;line-height:1.5'));
           const q = flex();
           const pick = document.createElement('select');
           pick.style.cssText = 'padding:6px;border:1px solid var(--vien-hud);background:var(--giay);color:var(--muc);max-width:100%';
           for (const [code, g] of Object.entries(VAULT_GROUPS)) { const o = document.createElement('option'); o.value = code; o.textContent = g.label; if (code === v.quest) o.selected = true; pick.append(o); }
           q.append(elText('span', 'Ưu tiên tìm:'), pick, actionButton('Giao nhiệm vụ', () => send(kind, 'vaultQuest57', { quest: pick.value }), disabled || pick.value === v.quest));
           pick.addEventListener('change', () => { q.lastChild.disabled = disabled || pick.value === v.quest; });
-          el.append(q);
+          if (!nativeErrandUi) el.append(q);
           if (v.last) el.append(elText('small', v.last, 'display:block;opacity:.75'));
           const entries = Object.entries(v.items).filter(([, n]) => n > 0)
             .map(([id, n]) => ({ id, n, def: tt.content?.items?.get?.(id) }))

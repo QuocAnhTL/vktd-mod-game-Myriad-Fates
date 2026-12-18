@@ -1,0 +1,44 @@
+[
+ [
+  "Game đã có sẵn (mở đúng thẻ):",
+  "Built into the game (opens the right tab):",
+  "游戏已内置（直接打开对应页）：",
+  0
+ ],
+ [
+  "Sai người · tìm vật · hầu cận",
+  "Assign people · item search · attendants",
+  "差遣·寻物·侍从",
+  0
+ ],
+ [
+  "Sổ công · thưởng người có công",
+  "Merit ledger · reward contributors",
+  "功劳簿·奖赏有功者",
+  0
+ ],
+ [
+  "Đi sứ · kết minh · chư hầu",
+  "Envoys · alliances · vassals",
+  "出使·结盟·附庸",
+  0
+ ],
+ [
+  "Truyền thừa · trấn phái",
+  "Legacy · sect treasures",
+  "传承·镇派之宝",
+  0
+ ],
+ [
+  "Tông/nhà gốc của game đã có \"Sai người · Sai đi tìm vật\", nên Bảo khố của mod ngừng tự tìm đồ cho cơ nghiệp này. Đồ đã có vẫn rút / tặng được bên dưới.",
+  "The game's own sect/house already has \"Assign people · Send to search\", so the mod Vault stops searching for this holding. Items already stored can still be withdrawn / gifted below.",
+  "游戏原有宗门/家族已有“差遣·派人寻物”，因此模组宝库不再为此基业自动寻物。已有物品仍可在下方取出/赠送。",
+  0
+ ],
+ [
+  "Mở Sai người của game",
+  "Open the game's Assign people",
+  "打开游戏的差遣",
+  0
+ ]
+]
