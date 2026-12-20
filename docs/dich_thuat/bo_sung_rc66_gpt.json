@@ -1,0 +1,308 @@
+[
+ [
+  "Nam",
+  "Male",
+  "男",
+  0
+ ],
+ [
+  "Mua",
+  "Buy",
+  "购买",
+  0
+ ],
+ [
+  "Con",
+  "Children",
+  "子女",
+  0
+ ],
+ [
+  "Uy danh",
+  "Prestige",
+  "威望",
+  0
+ ],
+ [
+  "Ly Long",
+  "Chi Dragon",
+  "螭龙",
+  0
+ ],
+ [
+  "Thanh Loan",
+  "Azure Luan",
+  "青鸾",
+  0
+ ],
+ [
+  "Linh Nhi",
+  "Ling’er",
+  "灵儿",
+  0
+ ],
+ [
+  "Trang sau",
+  "Next page",
+  "下一页",
+  0
+ ],
+ [
+  "Sau →",
+  "Next →",
+  "下一页 →",
+  0
+ ],
+ [
+  "Sau ›",
+  "Next ›",
+  "下一页 ›",
+  0
+ ],
+ [
+  "uy danh",
+  "prestige",
+  "威望",
+  0
+ ],
+ [
+  "Tam giai+",
+  "Rank III+",
+  "三阶以上",
+  0
+ ],
+ [
+  "phàm thể",
+  "mortal physique",
+  "凡体",
+  0
+ ],
+ [
+  "Trang {page}/{pages}",
+  "Page {page}/{pages}",
+  "第{page}/{pages}页",
+  1
+ ],
+ [
+  "Ly Long · {name}",
+  "Chi Dragon · {name}",
+  "螭龙·{name}",
+  1
+ ],
+ [
+  "{name} · {rank} giai · {info}",
+  "{name} · Rank {rank} · {info}",
+  "{name}·{rank}阶·{info}",
+  1
+ ],
+ [
+  "{name} · {bond} · HC {n}",
+  "{name} · {bond} · Favor {n}",
+  "{name}·{bond}·好感{n}",
+  1
+ ],
+ [
+  "{name} · CG {realm} · {role}",
+  "{name} · Realm {realm} · {role}",
+  "{name}·境界{realm}·{role}",
+  1
+ ],
+ [
+  "{choice} ({cost} LT)",
+  "{choice} ({cost} spirit stones)",
+  "{choice}（{cost}灵石）",
+  1
+ ],
+ [
+  "Có {n} việc nghị sự đang chờ bạn xử.",
+  "Council matters awaiting your decision: {n}.",
+  "有{n}项议事待你裁决。",
+  1
+ ],
+ [
+  "Kho {label} của game · {n} LT",
+  "{label} treasury · {n} spirit stones",
+  "{label}府库·{n}灵石",
+  1
+ ],
+ [
+  "{name} · {seat} · Thu chi {net} LT/kỳ. Trong túi: {purse} LT.",
+  "{name} · {seat} · Net income: {net} spirit stones per period. In pouch: {purse} spirit stones.",
+  "{name}·{seat}·每期净收入{net}灵石。背包中有{purse}灵石。",
+  1
+ ],
+ [
+  "Ban {dish} (phẩm {grade}) cho {npc}: lòng tin +{gain}. Mỗi người một món mỗi năm.",
+  "Give {dish} (grade {grade}) to {npc} for +{gain} Trust. One dish per person each year.",
+  "赐予{npc}{grade}品{dish}，信任+{gain}。每人每年限一道菜。",
+  1
+ ],
+ [
+  "{name} bị ép nhận công việc {years} năm. Phí lập ước {fee}, thù lao {pay} linh thạch/năm.",
+  "{name} was forced to serve for {years} years. Contract fee: {fee} spirit stones. Annual pay: {pay} spirit stones.",
+  "{name}被迫服役{years}年。立约费{fee}灵石，每年报酬{pay}灵石。",
+  1
+ ],
+ [
+  "{name} nhận {n} linh thạch, lòng tin trong dịch ước tăng.",
+  "{name} received {n} spirit stones. Trust under the service contract increased.",
+  "{name}收下{n}灵石，役契信任度提升。",
+  1
+ ],
+ [
+  "Mở tiệc nhỏ cho {count} người phục dịch ({cost} linh thạch): trung thành mỗi người +5; truy xét +1 vì tụ tập đông người.",
+  "Hold a feast for {count} servants ({cost} spirit stones). Each gains 5 Loyalty. The gathering raises Suspicion by 1.",
+  "花费{cost}灵石为{count}名仆从设宴。每人忠诚+5，因众人聚集，追查+1。",
+  1
+ ],
+ [
+  "Người dò dấu trong bóng tối khiến bạn tiêu {cost} linh thạch để giấu tung tích. Chưa phải truy sát của game gốc.",
+  "Someone is tracking you in secret. You spend {cost} spirit stones to cover your tracks. This does not trigger a pursuit in the base game.",
+  "有人暗中追踪，你花费{cost}灵石隐匿行踪。尚未触发原版追杀。",
+  1
+ ],
+ [
+  "Vận {art}, trả {cost} linh thạch và gánh phản phệ khi đột phá?",
+  "Use {art} for {cost} spirit stones and suffer backlash when you break through?",
+  "是否运转{art}，支付{cost}灵石并在突破时承受反噬？",
+  1
+ ],
+ [
+  "Mở tiệc nhỏ cho người phục dịch: {cost} linh thạch mỗi người, trung thành mỗi người +5, truy xét +1. Mỗi {years} năm một lần.",
+  "Feast for servants: {cost} spirit stones per person. Each gains 5 Loyalty. Suspicion increases by 1. Available every {years} years.",
+  "为仆从设宴，每人花费{cost}灵石，每人忠诚+5，追查+1。每{years}年可举办一次。",
+  1
+ ],
+ [
+  "[Tiên Duyên RC63] Không gắn được luật hiện thân không bế quan:",
+  "[Immortal Affinity RC63] Could not prevent manifestations from entering seclusion:",
+  "[仙缘 RC63] 无法为化身应用禁止闭关规则：",
+  0
+ ],
+ [
+  "[Tiên Duyên RC54] Không ghi được tin Nhân Mạch:",
+  "[Immortal Affinity RC54] Could not record network news:",
+  "[仙缘 RC54] 无法记录人脉消息：",
+  0
+ ],
+ [
+  "Chưa gắn được chú thích vật phẩm:",
+  "Could not attach item tooltip:",
+  "无法添加物品提示：",
+  0
+ ],
+ [
+  "Chưa gắn được chú thích đan phương:",
+  "Could not attach recipe tooltip:",
+  "无法添加丹方提示：",
+  0
+ ],
+ [
+  "Ưu tiên khôi phục save trước cập nhật nếu còn. Nếu tiếp tục, mod chỉ phục dựng hồ sơ TỐI THIỂU theo ĐÚNG ID cũ; tên, tuổi, ký ức có thể không còn chính xác. HÃY XUẤT SAVE DỰ PHÒNG TRƯỚC KHI BẤM TIẾP TỤC.",
+  "Restore a pre-update save if possible. Continuing will recreate only a minimal record with the original ID. The name, age and memories may be inaccurate. EXPORT A BACKUP BEFORE CONTINUING.",
+  "请优先恢复更新前的存档。若继续，模组仅按原ID重建最简档案，姓名、年龄和记忆可能有误。继续前请务必导出备份存档！",
+  0
+ ],
+ [
+  "NPC {npcId} không có trong save hiện tại và chưa có bản sao đầy đủ. Ưu tiên khôi phục save trước cập nhật nếu còn. Nếu tiếp tục, mod chỉ phục dựng hồ sơ TỐI THIỂU theo ĐÚNG ID cũ; tên, tuổi, ký ức có thể không còn chính xác. HÃY XUẤT SAVE DỰ PHÒNG TRƯỚC KHI BẤM TIẾP TỤC.",
+  "NPC {npcId} is missing from this save and has no complete backup. Restore a pre-update save if possible. Continuing will recreate only a minimal record with the original ID. The name, age and memories may be inaccurate. EXPORT A BACKUP BEFORE CONTINUING.",
+  "当前存档中没有NPC {npcId}，也没有完整备份。请优先恢复更新前的存档。若继续，模组仅按原ID重建最简档案，姓名、年龄和记忆可能有误。继续前请务必导出备份存档！",
+  1
+ ],
+ [
+  "Xuất phát thương đội {name} ({duration} năm, có hộ tống).",
+  "Caravan {name} set out with an escort for {duration} years.",
+  "商队{name}出发，为期{duration}年，有人护送。",
+  1
+ ],
+ [
+  "Xuất phát thương đội {name} ({duration} năm, không hộ tống).",
+  "Caravan {name} set out without an escort for {duration} years.",
+  "商队{name}出发，为期{duration}年，无人护送。",
+  1
+ ],
+ [
+  "Nhận {v1} {v2} từ {name}.",
+  "Received {v1} {v2} from {name}.",
+  "从{name}获得{v1}{v2}。",
+  1
+ ],
+ [
+  "Nhận {v1} {v2} từ {name} sau khi thương đội gặp nạn.",
+  "Received {v1} {v2} from {name} after the caravan met with disaster.",
+  "商队遇险后，从{name}获得{v1}{v2}。",
+  1
+ ],
+ [
+  "Tin từ Nhân Mạch: {v1} thắng trận giao đấu với {v2}. Sóng gió ngoài tiên lộ chưa từng ngừng.",
+  "Network news: {v1} defeated {v2} in a duel. Turmoil never ceases beyond the path of immortality.",
+  "人脉消息：{v1}在比斗中战胜了{v2}。仙路之外，风波从未平息。",
+  1
+ ],
+ [
+  "Tin từ Nhân Mạch: {v1} thắng trận giao đấu với {v2}, người thua đã bỏ mạng. Sóng gió ngoài tiên lộ chưa từng ngừng.",
+  "Network news: {v1} defeated {v2} in a duel. The loser died. Turmoil never ceases beyond the path of immortality.",
+  "人脉消息：{v1}在比斗中战胜了{v2}，败者身亡。仙路之外，风波从未平息。",
+  1
+ ],
+ [
+  "Thay ảnh Hóa Hình trong cửa sổ Ngự Linh gốc (có thể xung đột với mod ảnh)",
+  "Replace transformation portraits in the original Spirit Taming window (may conflict with portrait mods)",
+  "替换原版御灵窗口中的化形立绘（可能与立绘模组冲突）",
+  0
+ ],
+ [
+  "Tẩy Huyết Đan cũ (tránh trùng cơ chế game mới)",
+  "Legacy Blood Purification Pill (avoid conflicts with the new game mechanic)",
+  "旧版洗血丹（避免与新版游戏机制重复）",
+  0
+ ],
+ [
+  "Độ khó bếp",
+  "Cooking difficulty",
+  "烹饪难度",
+  0
+ ],
+ [
+  "Tự kiểm tra bản cập nhật mỗi 12 giờ (kết nối nguồn cập nhật do chủ mod khai báo; không gửi dữ liệu save hay thông tin cá nhân)",
+  "Check for updates every 12 hours using the source specified by the mod author. No save data or personal information is sent.",
+  "每12小时自动连接模组作者指定的来源检查更新，不发送存档或个人信息。",
+  0
+ ],
+ [
+  "Thông báo nấu ăn",
+  "Cooking notifications",
+  "烹饪通知",
+  0
+ ],
+ [
+  "Thư giãn",
+  "Relaxed",
+  "休闲",
+  0
+ ],
+ [
+  "Sinh tồn",
+  "Survival",
+  "生存",
+  0
+ ],
+ [
+  "Linh thú, Ngự thú, Đạo Lữ, Gia thất, Long Đàm và Họa Quyển.",
+  "Spirit Beasts, Beast Taming, Dao Companions, Family, Dragon Pool and the Art Gallery.",
+  "灵兽、驭兽、道侣、家眷、龙潭与画卷。",
+  0
+ ],
+ [
+  "Gồm Tà Mạch, Khai Tông và Ngự Trù (dữ liệu tách namespace). Mở Bật/tắt mod phụ để chọn và áp dụng.",
+  "Includes the Heterodox Lineage, Sect Founding and Imperial Kitchen modules, each with separate data. Select and apply them under Turn sub-mods on/off.",
+  "内含邪脉、开宗与御厨，各模块数据独立。请在开启／关闭附属模组中勾选并应用。",
+  0
+ ],
+ [
+  "Linh thú, Ngự thú, Đạo Lữ, Gia thất, Long Đàm và Họa Quyển.\nGồm Tà Mạch, Khai Tông và Ngự Trù (dữ liệu tách namespace). Mở Bật/tắt mod phụ để chọn và áp dụng.",
+  "Spirit Beasts, Beast Taming, Dao Companions, Family, Dragon Pool and the Art Gallery.\nIncludes the Heterodox Lineage, Sect Founding and Imperial Kitchen modules, each with separate data. Select and apply them under Turn sub-mods on/off.",
+  "灵兽、驭兽、道侣、家眷、龙潭与画卷。\n内含邪脉、开宗与御厨，各模块数据独立。请在开启／关闭附属模组中勾选并应用。",
+  0
+ ]
+]

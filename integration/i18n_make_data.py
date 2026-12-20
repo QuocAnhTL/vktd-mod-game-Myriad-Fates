@@ -16,10 +16,22 @@ for extra in sorted(kit.glob('bo_sung_rc*.json')):  # câu mới thêm sau khi b
     have = {r[0].strip() for r in u}
     for row in json.loads(extra.read_text(encoding='utf-8')):
         if row[0].strip() not in have: u.append(row)
+# RC66: bản SỬA (ghi đè) câu đã có — sua_rc*.json [vi, en, zh, loai]. Áp sau cùng, theo thứ tự tên file.
+for fix in sorted(kit.glob('sua_rc*.json')):
+    idx = {r[0].strip(): i for i, r in enumerate(u)}
+    for row in json.loads(fix.read_text(encoding='utf-8')):
+        i = idx.get(row[0].strip())
+        if i is None: u.append(row)
+        else: u[i] = row
 c = []
 for e in cat['content']:
     k = e['k']
     if k not in en or k not in zh: continue
     c.append([e['tep'], e['id'], e['truong'], e['vi'], en[k], zh[k]])
+for fix in sorted(kit.glob('sua_noi_dung_rc*.json')):  # [tep, id, truong, vi, en, zh]
+    idx = {(r[1], r[2]): i for i, r in enumerate(c)}
+    for row in json.loads(fix.read_text(encoding='utf-8')):
+        i = idx.get((row[1], row[2]))
+        if i is not None: c[i] = row
 (root / 'i18n_data.json').write_text(json.dumps({'u': u, 'c': c}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 print('ui', len(u), 'content', len(c))

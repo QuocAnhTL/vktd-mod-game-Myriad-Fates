@@ -43,7 +43,7 @@ with sync_playwright() as p:
         assert page.evaluate('window.vktI18n.active()') is True
         # RC61: câu mới (Dịch Ước, Bảo khố, Bếp Linh, Đồng hành) đã có bản dịch, kể cả câu ghép và mẫu có biến.
         got = page.evaluate('''()=>["Tụ hội Dịch Ước","Đã đủ số người đồng hành (tối đa 2). Hãy cho một người rời đi trước.",
-          "Lâm A dùng Cháo Linh Túc, hảo cảm 40 → 47 (năm nay 7/15).","Tín Nhiệm Tâm Giao 12/100","Cần đạt Kết Đan để đổi cuốn này."].map(s=>window.vktI18n.tx(s))''')
+          "Lâm A dùng Cháo Linh Túc, hảo cảm 40 → 47 (năm nay 7/15).","Tín Nhiệm Tâm Giao 12/100","Cần đạt Kết Đan để đổi cuốn này.","Trang 2/5","Độ khó bếp","Khuôn linh thú đã đổi; hãy chọn lại."].map(s=>window.vktI18n.tx(s))''')
         print('rc61', lang, got)
         for g in got:
             assert not any(c in g for c in 'ụồảướđ'), (lang, got)

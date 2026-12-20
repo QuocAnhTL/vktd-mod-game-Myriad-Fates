@@ -1,24 +1,24 @@
 {
  "schema": 1,
  "id": "van_kiep_tien_tai",
- "version": "2.0.0-beta.2-rc.65",
- "released": "2026-12-18",
+ "version": "2.0.0-beta.2-rc.66",
+ "released": "2026-12-20",
  "min_game": "0.3.3",
- "notes": "Khai Tông tương thích game 0.3.4: nhường 'Sai người tìm vật' cho game, nút mở đúng thẻ Tông/Nhà gốc.",
+ "notes": "Bổ sung bản dịch EN/ZH (nhập từ bản GPT, giữ thuật ngữ đã chốt) và rà lại chữ chưa dịch.",
  "changelog": [
+  "Thêm 52 câu dịch EN/ZH còn thiếu và sửa 33 câu; giữ thuật ngữ đã chốt.",
   "Khai Tông × game 0.3.4: Bảo khố nhường 'Sai người · tìm vật' của game; nút mở đúng thẻ Sai người / Sổ công / Đi sứ / Truyền thừa.",
   "Bảng Khai Tông giữ mục đang mở và vị trí cuộn sau mỗi thao tác (điện thoại và PC).",
   "Hiện thân linh thú không bị 'bế quan / gặp nạn' ngẫu nhiên chặn Kết giao, Rủ đồng hành (có tùy chọn tắt).",
   "Dịch nốt ~80 câu mới (RC52–RC61) sang English/简体中文, thống nhất thuật ngữ.",
-  "Sửa lỗi \"'get' on proxy: property 'log' is a read-only…\" khiến mod không khởi động (RC56–RC60).",
-  "Song tu không còn nhân chồng với Hợp hoan ×2 của game 0.3.3 (lấy mức cao hơn)."
+  "Sửa lỗi \"'get' on proxy: property 'log' is a read-only…\" khiến mod không khởi động (RC56–RC60)."
  ],
  "page": "https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates",
  "packages": {
   "install": {
    "url": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/tien_duyen_cai_dat.zip",
-   "size": 13880302,
-   "sha256": "c850ed312de38fae4a5f2b36e767a82e7a3f26cf2e42f02ee9898c7d79c09c5f"
+   "size": 13883702,
+   "sha256": "661263726aa2930bcdf48fed0f59864c973b53163f6de770fd9501c1e1757de6"
   }
  },
  "previous": []

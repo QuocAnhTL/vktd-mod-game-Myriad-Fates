@@ -1,0 +1,194 @@
+[
+ [
+  "Cửu Vĩ Mê Tâm",
+  "Nine-Tailed Heart Charm",
+  "九尾迷心",
+  0
+ ],
+ [
+  "Chỉ hỗ trợ Ly Long thật đang sở hữu trong game; khuôn thú đã đổi hoặc không hợp lệ.",
+  "Only a real Chi Dragon owned in the game is supported; the beast template has changed or is invalid.",
+  "仅支持游戏中真实在养的螭龙；灵兽模板已变更或无效。",
+  0
+ ],
+ [
+  "Khuôn game hiện tại: {v1} ({template}).",
+  "Current game template: {v1} ({template}).",
+  "当前游戏模板：{v1}（{template}）。",
+  1
+ ],
+ [
+  "{length}/{length_1} cá thể · {size} khuôn đang sở hữu. Không phải lịch sử loài đã gặp.",
+  "{length}/{length_1} individuals · {size} owned molds. This is not a history of species encountered.",
+  "{length}/{length_1}个个体·在养{size}种模板。这不是已遇见物种的历史记录。",
+  1
+ ],
+ [
+  "Khuôn: {species}\nLinh Cư: {residence}\nTín nhiệm: {v1} · Ly Long chưa có Hóa Hình NPC thật.",
+  "Mold: {species}\nSpirit Abode: {residence}\nTrust: {v1} · The Chi Dragon has no real Shapeshifted NPC.",
+  "模板：{species}\n灵居：{residence}\n信任：{v1}·螭龙尚无真实的化形NPC。",
+  1
+ ],
+ [
+  "Đã có",
+  "Owned",
+  "已有",
+  0
+ ],
+ [
+  "Bình Yên đã ghi nhận song tu với đối tượng này trong năm hiện tại.",
+  "The Peaceful Life mod has already recorded dual cultivation with this partner this year.",
+  "安宁生活模组已记录你今年与此人的双修。",
+  0
+ ],
+ [
+  "Ngự thú không còn thuộc sở hữu hoặc đã đổi khuôn.",
+  "The beast is no longer owned or its template changed.",
+  "该御兽已不再归你所有，或其模板已变更。",
+  0
+ ],
+ [
+  "Không tìm thấy linh thú đang sở hữu hoặc khuôn đã thay đổi.",
+  "The owned spirit beast was not found or its template changed.",
+  "未找到在养的灵兽，或其模板已变更。",
+  0
+ ],
+ [
+  "Khuôn linh thú đã đổi; hãy chọn lại.",
+  "The spirit beast's template changed; choose again.",
+  "灵兽的模板已变更；请重新选择。",
+  0
+ ],
+ [
+  "Khuôn gốc {goc} không còn trong game/mod. Không phục hồi để tránh lỗi save.",
+  "The original template {goc} is no longer in the game/mod. Not restored, to avoid save errors.",
+  "原始模板{goc}已不在游戏／模组中。未恢复，以免存档出错。",
+  1
+ ],
+ [
+  "Thiếu khuôn gốc {goc}. Không thêm NPC có khuôn lỗi vào save.",
+  "Missing original template {goc}. No NPC with a faulty template is added to the save.",
+  "缺少原始模板{goc}。不会将模板有误的NPC加入存档。",
+  1
+ ],
+ [
+  "Thiếu khuôn Linh thú {template}; chưa tạo bản sao không hợp lệ.",
+  "Missing the Spirit Beast template {template}; no invalid copy created.",
+  "缺少灵兽模板{template}；未创建无效副本。",
+  1
+ ],
+ [
+  "Không tìm thấy khuôn tiến hóa trong dữ liệu game.",
+  "The evolution template was not found in the game data.",
+  "在游戏数据中未找到进化模板。",
+  0
+ ],
+ [
+  "Thiếu khuôn NPC hóa hình trong gói; chưa tạo mới.",
+  "The Shapeshifted NPC template is missing from the package; nothing created.",
+  "包中缺少化形NPC模板；未创建。",
+  0
+ ],
+ [
+  "♡ Đạo Lữ · Bình Yên 1.3.1 (quan hệ riêng)",
+  "♡ Dao Companion · Peaceful Life 1.3.1 (separate relationship)",
+  "♡ 道侣·安宁生活 1.3.1（独立关系）",
+  0
+ ],
+ [
+  "Chưa chọn",
+  "None selected",
+  "未选择",
+  0
+ ],
+ [
+  "Gia Phả · {length}/{FAMILY_MAX_CHILDREN} người con",
+  "Family Tree · {length}/{FAMILY_MAX_CHILDREN} children",
+  "家谱·{length}/{FAMILY_MAX_CHILDREN}名子女",
+  1
+ ],
+ [
+  "Ao linh ngư",
+  "Spirit Fish Pond",
+  "灵鱼池",
+  0
+ ],
+ [
+  "Còn {wait} năm mới mở lại",
+  "{wait} years until available again",
+  "还需{wait}年才能再次开启",
+  1
+ ],
+ [
+  "Thiếu nguyên liệu",
+  "Missing ingredients",
+  "材料不足",
+  0
+ ],
+ [
+  "Mở ",
+  "Open ",
+  "开启",
+  0
+ ],
+ [
+  "Muốn đổi nhánh tiến hóa, dùng nghi thức Ngự Linh gốc; sổ truyện không mở khóa hay tăng huyết mạch.",
+  "Use the original Spirit Taming ritual to switch evolution paths. The story journal cannot unlock or strengthen bloodlines.",
+  "请通过原版御灵仪式切换进化分支。故事簿无法解锁或提升血脉。",
+  0
+ ],
+ [
+  "Tiên Tài tập trung Linh thú · Hóa Hình · Đạo Lữ; hệ Tứ nghệ và chăm linh điền do Bình Yên hoặc game gốc quản lý. Đan Luân Hồi cũ tiếp tục tồn tại để tương thích save.",
+  "Immortal Wealth focuses on Spirit Beast · Shapeshifting · Dao Companion; the Four Arts system and spirit field care are managed by Peaceful Life or the base game. The old Reincarnation Pill remains for save compatibility.",
+  "仙财专注于灵兽·化形·道侣；四艺系统与灵田照料由安宁生活或原版游戏管理。旧的轮回丹仍保留，以兼容存档。",
+  0
+ ],
+ [
+  "[Tiên Duyên RC23] ",
+  "[Immortal Affinity RC23] ",
+  "[仙缘 RC23]",
+  0
+ ],
+ [
+  "[Tiên Duyên RC22] Game từ chối nội dung; hãy xem Nhật ký Mods/validator:",
+  "[Immortal Affinity RC22] Content rejected. Check the mod log or validator:",
+  "[仙缘 RC22] 游戏拒绝加载内容，请查看模组日志或校验器：",
+  0
+ ],
+ [
+  "[Tiên Duyên] RC41: trung tâm, bảng nhúng và thiết lập giao diện riêng.",
+  "[Immortal Affinity] RC41: hub, embedded panels and custom interface settings.",
+  "[仙缘] RC41：中枢、嵌入式面板和自定义界面设置。",
+  0
+ ],
+ [
+  "Truyền thừa Ngự thú: Huyền Quy, Ly Long, Hỏa Loan đủ thân thiết sẽ trao bí phương riêng.",
+  "Beast Taming Legacy: The Mystic Tortoise, Chi Dragon and Fire Luan each teach a secret recipe once your bond is strong enough.",
+  "御兽传承：玄龟、螭龙、火鸾亲密度足够时会传授专属秘方。",
+  0
+ ],
+ [
+  "Rút hết",
+  "Withdraw All",
+  "全部取出",
+  0
+ ],
+ [
+  "Người nhà",
+  "Household",
+  "家中之人",
+  0
+ ],
+ [
+  "Tử thù",
+  "Mortal Enemy",
+  "死仇",
+  0
+ ],
+ [
+  "📖 Tâm tính & Ký ức · Xem nhật ký",
+  "📖 Temperament & Memories · View journal",
+  "📖 心性与回忆·查看日志",
+  0
+ ]
+]
