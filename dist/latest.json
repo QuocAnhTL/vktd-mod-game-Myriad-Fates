@@ -1,24 +1,24 @@
 {
  "schema": 1,
  "id": "van_kiep_tien_tai",
- "version": "2.0.0-beta.2-rc.69",
+ "version": "2.0.0-beta.2-rc.70",
  "released": "2026-12-20",
  "min_game": "0.3.3",
- "notes": "19 ảnh mới (cảnh Ôm/Gối đùi, Thánh tử/Thánh nữ, Bệnh Kiều) tải từ Cloudinary; gói cài nhẹ hơn.",
+ "notes": "Nối 8 ảnh Tà Mạch (thân mật thấp/cao) và quy tắc chọn ảnh; thêm vào Chân dung mẫu.",
  "changelog": [
+  "8 ảnh Tà Mạch + quy tắc chọn ảnh theo cảnh/thân mật hai chiều (chờ tính năng bắt giữ).",
   "19 ảnh RC68 chuyển sang Cloudinary, gói cài nhẹ hơn.",
   "7 cảnh Ôm/Gối đùi mới; thư viện 12 chân dung mẫu trong Ảnh riêng.",
   "Huyền Dực Bức hóa hình có chân dung; thêm bộ rà ảnh linh thú tự động.",
   "Thêm 52 câu dịch EN/ZH còn thiếu và sửa 33 câu; giữ thuật ngữ đã chốt.",
-  "Khai Tông × game 0.3.4: Bảo khố nhường 'Sai người · tìm vật' của game; nút mở đúng thẻ Sai người / Sổ công / Đi sứ / Truyền thừa.",
-  "Bảng Khai Tông giữ mục đang mở và vị trí cuộn sau mỗi thao tác (điện thoại và PC)."
+  "Khai Tông × game 0.3.4: Bảo khố nhường 'Sai người · tìm vật' của game; nút mở đúng thẻ Sai người / Sổ công / Đi sứ / Truyền thừa."
  ],
  "page": "https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates",
  "packages": {
   "install": {
    "url": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/tien_duyen_cai_dat.zip",
-   "size": 13886596,
-   "sha256": "45deec1c3204d6c3b3ae3581fed7b1b2e664455bcd36b25c363e3cc802ef51d2"
+   "size": 13888411,
+   "sha256": "83506755d400178a589a711272a4990c196192e84209406c253cf918f24b1fbe"
   }
  },
  "previous": []

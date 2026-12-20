@@ -1,0 +1,22 @@
+// RC70: quy tắc chọn tranh Tà Mạch (thuần dữ liệu, không cần game).
+const fs=require('fs');const s=fs.readFileSync(__dirname+'/base.js.part','utf8');
+const a=s.indexOf('  const VKT_TA_MACH_SCENES');const b=s.indexOf('  function vktTaMachSceneUrl');
+const f=new Function(s.slice(a,b)+';return vktTaMachScene;')();
+const eq=(x,y,m)=>{if(JSON.stringify(x)!==JSON.stringify(y)){console.error('FAIL',m,x,y);process.exit(1);}};
+const base={faction:'chanh',gender:'nu',highAt:70,lowAt:30};
+eq(f({...base,scene:'ap_giai'}).file,'ta_mach_than_mat_thap_chanh_dao_nu.webp','áp giải → dây trói');
+eq(f({...base,scene:'tra_khao'}).file,null,'tra khảo → bat_coc chưa có → chân dung thường');
+eq(f({...base,scene:'moi_bat',closenessToCaptor:90,closenessToCaptive:90}).kind,'bat_coc','sự kiện ưu tiên hơn thân mật');
+eq(f({...base,closenessToCaptor:80,closenessToCaptive:75}).file,'ta_mach_than_mat_cao_chanh_dao_nu.webp','cả hai cao');
+eq(f({...base,closenessToCaptor:95,closenessToCaptive:40}).file,null,'chỉ một chiều cao → không cao (không lấy trung bình)');
+eq(f({...base,closenessToCaptor:95}).reason,'chỉ có một chiều thân mật','thiếu một chiều');
+eq(f({...base,closenessToCaptor:10,closenessToCaptive:20}).file,'ta_mach_than_mat_thap_chanh_dao_nu.webp','cả hai thấp');
+eq(f({...base,closenessToCaptor:50,closenessToCaptive:50}).file,null,'trung gian → chân dung thường');
+eq(f({faction:'ta',gender:'nam',closenessToCaptor:90,closenessToCaptive:90}).reason,'chưa có ngưỡng thân mật','không tự đặt ngưỡng');
+eq(f({...base,faction:'ta',gender:'nam',closenessToCaptor:90,closenessToCaptive:90}).file,'ta_mach_than_mat_cao_ta_dao_nam.webp','tà đạo nam');
+eq(f({...base,scene:'ap_giai',escaped:true}).file,null,'đã thoát');
+eq(f({...base,scene:'ap_giai',released:true}).file,null,'được thả');
+eq(f({...base,faction:'ma',scene:'ap_giai'}).file,null,'phe lạ');
+eq(f({gender:'nu',scene:'ap_giai'}).file,null,'thiếu phe');
+eq(f(null).file,null,'null');
+console.log('PASS RC70 chọn tranh Tà Mạch');

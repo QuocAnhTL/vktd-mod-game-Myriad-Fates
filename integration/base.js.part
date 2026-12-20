@@ -853,6 +853,15 @@
     'ta_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ta_dao_nu.webp',
     'thuc_thiet_thu_nu_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/thuc_thiet_thu_nu_hug.webp',
     'thuc_thiet_thu_nu_lap.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/thuc_thiet_thu_nu_lap.webp',
+    // RC70: 8 cảnh Tà Mạch (thân mật thấp/cao) đã có trên Cloudinary. 4 ảnh bat_coc chưa upload nên không khai báo.
+    'ta_mach_than_mat_thap_chanh_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ta_mach_than_mat_thap_chanh_dao_nu.webp',
+    'ta_mach_than_mat_cao_chanh_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ta_mach_than_mat_cao_chanh_dao_nu.webp',
+    'ta_mach_than_mat_thap_chanh_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ta_mach_than_mat_thap_chanh_dao_nam.webp',
+    'ta_mach_than_mat_cao_chanh_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ta_mach_than_mat_cao_chanh_dao_nam.webp',
+    'ta_mach_than_mat_thap_ta_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ta_mach_than_mat_thap_ta_dao_nu.webp',
+    'ta_mach_than_mat_cao_ta_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ta_mach_than_mat_cao_ta_dao_nu.webp',
+    'ta_mach_than_mat_thap_ta_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ta_mach_than_mat_thap_ta_dao_nam.webp',
+    'ta_mach_than_mat_cao_ta_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ta_mach_than_mat_cao_ta_dao_nam.webp',
   });
   // 1.9.57: route 212 art files via public Cloudinary IDs; retain 5 local item icons.
   function artSource(filename) {
@@ -5774,8 +5783,46 @@
     const file = vktSharedPortraitFile(group, variant, gender);
     return file ? artSource(file) : null;
   }
+  // RC70: tranh Tà Mạch theo phe gốc (chanh|ta) + giới tính của NPC bị bắt, KHÔNG theo phe người bắt.
+  // bat_coc để null cho tới khi ảnh được upload: chọn cảnh đó sẽ trả null → dùng chân dung thường.
+  const VKT_TA_MACH_SCENES = Object.freeze({
+    chanh: Object.freeze({
+      nu: Object.freeze({thap:'ta_mach_than_mat_thap_chanh_dao_nu.webp', bat_coc:null, cao:'ta_mach_than_mat_cao_chanh_dao_nu.webp'}),
+      nam: Object.freeze({thap:'ta_mach_than_mat_thap_chanh_dao_nam.webp', bat_coc:null, cao:'ta_mach_than_mat_cao_chanh_dao_nam.webp'}),
+    }),
+    ta: Object.freeze({
+      nu: Object.freeze({thap:'ta_mach_than_mat_thap_ta_dao_nu.webp', bat_coc:null, cao:'ta_mach_than_mat_cao_ta_dao_nu.webp'}),
+      nam: Object.freeze({thap:'ta_mach_than_mat_thap_ta_dao_nam.webp', bat_coc:null, cao:'ta_mach_than_mat_cao_ta_dao_nam.webp'}),
+    }),
+  });
+  const VKT_TA_MACH_KIND_LABELS = Object.freeze({thap:'áp giải / thân mật thấp', bat_coc:'mới bắt về / tra khảo', cao:'thân mật cao'});
+  const vktFinite = (v) => v !== null && v !== undefined && v !== '' && Number.isFinite(Number(v));
+  // Chọn cảnh Tà Mạch. Trả {kind, file, reason}; file null = giữ chân dung thường (ảnh riêng của người chơi luôn ưu tiên ở nơi hiển thị).
+  // s = {faction:'chanh'|'ta', gender:'nam'|'nu', scene:'ap_giai'|'moi_bat'|'tra_khao'|null, escaped, released,
+  //      closenessToCaptor, closenessToCaptive, highAt, lowAt}. Không lấy trung bình, không xét một chiều, không tự đặt ngưỡng.
+  function vktTaMachScene(s) {
+    const none = (reason, kind = null) => ({kind, file:null, reason});
+    if (!s || typeof s !== 'object') return none('thiếu dữ liệu');
+    const byGender = VKT_TA_MACH_SCENES[s.faction]?.[s.gender];
+    if (!byGender) return none('thiếu phe gốc hoặc giới tính');
+    if (s.escaped || s.released) return none('đã thoát hoặc được thả');
+    const pick = (kind, reason) => byGender[kind] ? {kind, file:byGender[kind], reason} : none(reason + ' · chưa có ảnh', kind);
+    if (s.scene === 'ap_giai') return pick('thap', 'áp giải');
+    if (s.scene === 'moi_bat' || s.scene === 'tra_khao') return pick('bat_coc', s.scene === 'moi_bat' ? 'mới bắt về' : 'tra khảo');
+    const a = s.closenessToCaptor, b = s.closenessToCaptive;
+    if (!vktFinite(a) || !vktFinite(b)) return none(!vktFinite(a) && !vktFinite(b) ? 'thiếu cả hai chiều thân mật' : 'chỉ có một chiều thân mật');
+    if (!vktFinite(s.highAt) || !vktFinite(s.lowAt)) return none('chưa có ngưỡng thân mật');
+    if (Number(a) >= Number(s.highAt) && Number(b) >= Number(s.highAt)) return pick('cao', 'cả hai chiều cao');
+    if (Number(a) <= Number(s.lowAt) && Number(b) <= Number(s.lowAt)) return pick('thap', 'cả hai chiều thấp');
+    return none('mức trung gian');
+  }
+  function vktTaMachSceneUrl(s) {
+    const r = vktTaMachScene(s);
+    return r.file ? artSource(r.file) : null;
+  }
   try {
-    window.vktTienDuyenPortraits = Object.freeze({schema:'vkt-portraits/1', groups:VKT_SHARED_PORTRAITS, file:vktSharedPortraitFile, url:vktSharedPortraitUrl});
+    window.vktTienDuyenPortraits = Object.freeze({schema:'vkt-portraits/1', groups:VKT_SHARED_PORTRAITS, file:vktSharedPortraitFile, url:vktSharedPortraitUrl,
+      taMach:Object.freeze({scenes:VKT_TA_MACH_SCENES, pick:vktTaMachScene, url:vktTaMachSceneUrl})});
   } catch (_) {}
   async function vktSharedToFile(file) {
     const url = artSource(file);
@@ -5802,16 +5849,24 @@
     how.append(summary,manual);controls.append(upload,remove,reload);frame.append(img);root.append(note,select,frame,result,controls,how);el.append(root);
     // RC68: thư viện chân dung mẫu — xem trước 12 ảnh, bấm để gán làm ảnh riêng cho NPC đang chọn.
     const shared=document.createElement('details');const sharedSum=document.createElement('summary');
-    sharedSum.textContent='Chân dung mẫu: Thánh tử / Thánh nữ, Bệnh Kiều (12 ảnh)';shared.append(sharedSum);
+    sharedSum.textContent='Chân dung mẫu: Thánh tử / Thánh nữ, Bệnh Kiều, Tà Mạch';shared.append(sharedSum);
     const sharedNote=document.createElement('p');sharedNote.style.cssText='margin:6px 0;font-size:12.5px;opacity:.85';
-    sharedNote.textContent='Ảnh dùng chung, chưa tự gán cho NPC nào (tính năng Thánh tử/Thánh nữ và Bệnh Kiều đang chờ làm). Chọn một NPC ở trên rồi bấm ảnh để dùng làm ảnh riêng.';
+    sharedNote.textContent='Ảnh dùng chung, chưa tự gán cho NPC nào (tính năng Thánh tử/Thánh nữ, Bệnh Kiều và cảnh bắt giữ Tà Mạch đang chờ làm). Chọn một NPC ở trên rồi bấm ảnh để dùng làm ảnh riêng.';
     const grid=document.createElement('div');grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px';
     shared.append(sharedNote,grid);root.append(shared);
     const sharedButtons=[];
+    const sharedEntries=[];
     for(const [group,variants] of Object.entries(VKT_SHARED_PORTRAITS))for(const [variant,byGender] of Object.entries(variants))for(const gender of ['nu','nam']){
       const file=byGender[gender];if(!file)continue;
       const who=group==='thanh'?(gender==='nam'?'Thánh tử':'Thánh nữ'):'Bệnh Kiều';
-      const label=who+' · '+VKT_SHARED_LABELS[variant]+(group==='benh_kieu'?(gender==='nam'?' · nam':' · nữ'):'');
+      sharedEntries.push([file,who+' · '+VKT_SHARED_LABELS[variant]+(group==='benh_kieu'?(gender==='nam'?' · nam':' · nữ'):'')]);
+    }
+    for(const [faction,byG] of Object.entries(VKT_TA_MACH_SCENES))for(const gender of ['nu','nam'])for(const kind of ['thap','cao']){
+      const file=byG[gender]?.[kind];if(!file)continue;
+      sharedEntries.push([file,'Tà Mạch · '+(gender==='nam'?'Thánh tử':'Thánh nữ')+' '+VKT_SHARED_LABELS[faction].toLowerCase()+' · '+VKT_TA_MACH_KIND_LABELS[kind]]);
+    }
+    sharedSum.textContent+=' ('+sharedEntries.length+' ảnh)';
+    for(const [file,label] of sharedEntries){
       const b=document.createElement('button');b.type='button';b.dataset.vktShared=file;b.title=label;
       b.style.cssText='display:grid;gap:3px;padding:4px;border:1px solid #bfae94;border-radius:6px;background:#f5ecda;cursor:pointer;color:inherit;font:12px/1.25 system-ui,sans-serif';
       const im=document.createElement('img');im.loading='lazy';im.alt=label;im.src=artSource(file);im.style.cssText='width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px';
