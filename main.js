@@ -26,7 +26,7 @@ const vktNotice = (() => {
     },
     _queue: queue,
     // RC56: sổ lỗi thật của mod (không gồm lỗi người chơi như "thiếu linh thạch"), để người chơi sao chép gửi tác giả.
-    version: '2.0.0-beta.2-rc.66',
+    version: '2.0.0-beta.2-rc.67',
     errors: (() => { try { const x = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); return Array.isArray(x) ? x.slice(-20) : []; } catch (_) { return []; } })(),
     error(where, e, tt) {
       try {
@@ -52,13 +52,13 @@ const vktNotice = (() => {
 if (typeof window !== 'undefined') window.vktNotice = vktNotice;
 let base;
 (function(capture){
-/* Vạn Kiếp · Tiên Duyên · 2.0.0-beta.2-rc.66 · tương thích NPC Đợt 3, bằng chứng quà cùng kiếp & bảo vệ save
+/* Vạn Kiếp · Tiên Duyên · 2.0.0-beta.2-rc.67 · tương thích NPC Đợt 3, bằng chứng quà cùng kiếp & bảo vệ save
  * Mod chuyên Linh thú · Hóa Hình · Đạo Lữ cho Vạn Kiếp Tu Tiên.
  * Mọi thay đổi save đi qua modAction để game tự giao dịch và lưu trạng thái.
  */
 (function () {
   const MOD_ID = 'van_kiep_tien_tai';
-  const MOD_VERSION = '2.0.0-beta.2-rc.66';
+  const MOD_VERSION = '2.0.0-beta.2-rc.67';
   // RC7: game builds may throw, return false, or return {ok:false}.
   // An undefined return is historically permitted by older game actions;
   // don't turn it into failure without a documented API contract.
@@ -5936,6 +5936,11 @@ let base;
     if (species === 'thien_ho') return gender === 'nam' ? 'thien_ho_hoa_hinh_nam.webp' : 'thien_ho_hoa_hinh_chan_dung.webp';
     if (species === 'da_anh_kieu') {
       return ['nam','nu'].includes(gender) ? `da_anh_kieu_hoa_hinh_${gender}_chan_dung.webp` : null;
+    }
+    // RC67: Huyền Dực Bức chưa có chân dung riêng → dùng tranh Xoa đầu đúng giới tính (cùng cách 7 loài mới),
+    // thay vì không có ảnh khi hóa hình thành NPC. Không dùng ảnh khác giới làm thay.
+    if (species === 'huyen_duc_buc') {
+      return ['nam','nu'].includes(gender) ? `huyen_duc_buc_hoa_hinh_${gender}_xoa_dau.webp` : null;
     }
     if (species === 'cam_ly') {
       return ['nam','nu'].includes(gender) ? `cam_ly_hoa_hinh_${gender}.webp` : null;
@@ -18754,7 +18759,7 @@ const rc37Shops = {
  * Phương pháp học từ Hỗ Trợ Tân Thủ (ký + băm); mã tự viết.
  */
 const VKT_UPDATE_CONFIG = {"manifestUrl": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/latest.json", "pageUrl": "https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates", "publicKey": null, "allowedHosts": []};
-const VKT_UPDATE_VERSION = '2.0.0-beta.2-rc.66';
+const VKT_UPDATE_VERSION = '2.0.0-beta.2-rc.67';
 const vktUpdateCore = (() => {
   const MOD_ID = 'van_kiep_tien_tai';
   const MAX_MANIFEST_CHARS = 200000;
@@ -19669,7 +19674,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
   win.setAttribute('role','dialog');win.setAttribute('aria-modal','true');win.setAttribute('aria-label','Vạn Kiếp · Tiên Duyên');
   const header=element('header','top');
   const emblem=element('div','emblem');const emblemImg=element('img');emblemImg.src=VKT_HUB_EMBLEM;emblemImg.alt='';emblem.append(emblemImg);header.append(emblem);
-  const brand=element('div','brand');brand.append(element('strong','', 'Vạn Kiếp · Tiên Duyên'),element('small','',(window.vktI18n?.T?.hubSub || 'Trung tâm Tiên Duyên · Giao diện RC66')));header.append(brand);
+  const brand=element('div','brand');brand.append(element('strong','', 'Vạn Kiếp · Tiên Duyên'),element('small','',(window.vktI18n?.T?.hubSub || 'Trung tâm Tiên Duyên · Giao diện RC67')));header.append(brand);
   const reload=element('button','btn-icon','↻');reload.type='button';reload.title='Làm mới thông tin';reload.setAttribute('aria-label','Làm mới');
   const close=element('button','btn-icon','✕');close.type='button';close.title='Đóng';close.setAttribute('aria-label','Đóng');const tools=element('div','tools');header.append(tools);
   const tool=(glyph,label,fn)=>{const b=element('button','btn-icon',glyph);b.type='button';b.title=label;b.setAttribute('aria-label',label);b.onclick=fn;return b;};
@@ -19711,7 +19716,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
   side.append(search,nav,sideFoot);
   const content=element('main','content');content.id='vkt-td-content';
   workspace.append(side,content);
-  const footer=element('footer','footer');footer.append(element('span','',(window.vktI18n?.T?.hubFoot || 'RC66 · Trung tâm Tiên Duyên')),element('span','','Alt + Shift + T · Esc'));
+  const footer=element('footer','footer');footer.append(element('span','',(window.vktI18n?.T?.hubFoot || 'RC67 · Trung tâm Tiên Duyên')),element('span','','Alt + Shift + T · Esc'));
   win.append(header,settings,workspace,footer);
   const launcher=element('button','launcher');const launcherImg=element('img');launcherImg.src=VKT_HUB_EMBLEM;launcherImg.alt='';launcher.append(launcherImg);launcher.type='button';launcher.title='Mở Trung tâm Tiên Duyên';launcher.setAttribute('aria-label','Mở Trung tâm Tiên Duyên');let drag=null, suppressClick=false;
   launcher.onclick=e=>{if(suppressClick && e.detail!==0){suppressClick=false;return;}suppressClick=false;opened?closeHub():openHub();};
@@ -19931,8 +19936,8 @@ const vktI18n = (() => {
     nav: S('Bản dịch · Translation', 'Translations', '翻译'),
     navDesc: S('Chỉnh, nhập hoặc xuất bản dịch riêng cho English và 简体中文', 'Edit, import or export your own English and Simplified Chinese translations', '编辑、导入或导出你自己的英文与简体中文翻译'),
     title: S('Bản dịch', 'Translations', '翻译'),
-    hubSub: S('Trung tâm Tiên Duyên · Giao diện RC66', 'Immortal Affinity Hub · RC66 interface', '仙缘中枢 · RC66 界面'),
-    hubFoot: S('RC66 · Trung tâm Tiên Duyên', 'RC66 · Immortal Affinity Hub', 'RC66 · 仙缘中枢'),
+    hubSub: S('Trung tâm Tiên Duyên · Giao diện RC67', 'Immortal Affinity Hub · RC67 interface', '仙缘中枢 · RC67 界面'),
+    hubFoot: S('RC67 · Trung tâm Tiên Duyên', 'RC67 · Immortal Affinity Hub', 'RC67 · 仙缘中枢'),
     intro: S('Chữ trong mod đổi theo ngôn ngữ bạn chọn ở Cài đặt → Chung → Ngôn ngữ của game (game tự tải lại trang). Chỗ nào chưa có bản dịch sẽ giữ tiếng Việt.', 'Mod text follows the language chosen in the game under Settings → General → Language (the game reloads itself). Anything without a translation stays in Vietnamese.', '模组文字会跟随游戏「设置 → 通用 → 语言」中选择的语言（游戏会自动重新加载）。没有翻译的地方保持越南语。'),
     cur: S('Ngôn ngữ game đang chọn:', 'Game language currently selected:', '游戏当前语言：'),
     viNote: S('Đang là tiếng Việt: bản dịch chưa chạy. Bạn vẫn có thể soạn bản dịch riêng bên dưới.', 'Vietnamese is active, so translations are not running. You can still prepare your own translations below.', '当前为越南语，翻译未生效。你仍可在下方准备自己的翻译。'),

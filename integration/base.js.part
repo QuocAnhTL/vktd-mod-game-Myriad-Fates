@@ -5871,6 +5871,11 @@
     if (species === 'da_anh_kieu') {
       return ['nam','nu'].includes(gender) ? `da_anh_kieu_hoa_hinh_${gender}_chan_dung.webp` : null;
     }
+    // RC67: Huyền Dực Bức chưa có chân dung riêng → dùng tranh Xoa đầu đúng giới tính (cùng cách 7 loài mới),
+    // thay vì không có ảnh khi hóa hình thành NPC. Không dùng ảnh khác giới làm thay.
+    if (species === 'huyen_duc_buc') {
+      return ['nam','nu'].includes(gender) ? `huyen_duc_buc_hoa_hinh_${gender}_xoa_dau.webp` : null;
+    }
     if (species === 'cam_ly') {
       return ['nam','nu'].includes(gender) ? `cam_ly_hoa_hinh_${gender}.webp` : null;
     }
