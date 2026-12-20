@@ -1,0 +1,98 @@
+[
+ [
+  "Chân dung mẫu: Thánh tử / Thánh nữ, Bệnh Kiều (12 ảnh)",
+  "Sample portraits: Holy Sons / Holy Maidens, Yandere (12 images)",
+  "样例立绘：圣子／圣女、病娇（12张）",
+  0
+ ],
+ [
+  "Ảnh dùng chung, chưa tự gán cho NPC nào (tính năng Thánh tử/Thánh nữ và Bệnh Kiều đang chờ làm). Chọn một NPC ở trên rồi bấm ảnh để dùng làm ảnh riêng.",
+  "Shared images, not yet assigned to any NPC automatically (the Holy Son/Maiden and Yandere features are still pending). Pick an NPC above, then click an image to use it as their custom portrait.",
+  "共用图片，尚未自动分配给任何NPC（圣子／圣女与病娇功能仍待制作）。先在上方选择一名NPC，再点击图片作为其自定义立绘。",
+  0
+ ],
+ [
+  "Thánh nữ",
+  "Holy Maiden",
+  "圣女",
+  0
+ ],
+ [
+  "Thánh tử",
+  "Holy Son",
+  "圣子",
+  0
+ ],
+ [
+  "Bệnh Kiều",
+  "Yandere",
+  "病娇",
+  0
+ ],
+ [
+  "Chính đạo",
+  "Righteous Path",
+  "正道",
+  0
+ ],
+ [
+  "Tà đạo",
+  "Heterodox Path",
+  "邪道",
+  0
+ ],
+ [
+  "Si tình",
+  "Devoted",
+  "痴情",
+  0
+ ],
+ [
+  "Ghen tuông",
+  "Jealous",
+  "嫉妒",
+  0
+ ],
+ [
+  "Kiểm soát",
+  "Controlling",
+  "控制",
+  0
+ ],
+ [
+  "Tự hủy",
+  "Self-destructive",
+  "自毁",
+  0
+ ],
+ [
+  "Chọn một NPC (Nhân Mạch) ở ô trên trước.",
+  "Pick an NPC (Relations) in the box above first.",
+  "请先在上方选择一名NPC（人脉）。",
+  0
+ ],
+ [
+  "Đã dùng \"{label}\" làm ảnh riêng cho {name}.",
+  "Used \"{label}\" as {name}'s custom portrait.",
+  "已将“{label}”设为{name}的自定义立绘。",
+  1
+ ],
+ [
+  "Không gán được ảnh: ",
+  "Could not assign the image: ",
+  "无法分配图片：",
+  0
+ ],
+ [
+  "Không tải được ảnh mẫu (",
+  "Could not load the sample image (",
+  "无法加载样例图片（",
+  0
+ ],
+ [
+  "NPC không còn trong save.",
+  "The NPC is no longer in the save.",
+  "该NPC已不在存档中。",
+  0
+ ]
+]

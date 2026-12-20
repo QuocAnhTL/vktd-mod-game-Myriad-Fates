@@ -23,3 +23,11 @@ const bad=Object.entries(out).filter(([,r])=>r.missingFile.length);
 if(bad.length){console.error('Ảnh được gọi nhưng không có file:',JSON.stringify(bad));process.exit(1);}
 if(out.huyen_duc_buc.noArt.some(x=>x.startsWith('portrait'))){console.error('Huyền Dực Bức thiếu chân dung');process.exit(1);}
 console.log('PASS RC67 rà ảnh linh thú: không có tên ảnh trỏ vào file thiếu');
+// RC68: 7 cảnh Ôm/Gối đùi mới đã có tranh, đúng file.
+const want={ngan_giac_loc:['nam_hug','nu_hug'],thuc_thiet_thu:['nu_hug','nu_lap'],bach_hac:['nu_lap'],ngan_nguyet_lang:['nam_lap'],ngoc_tho:['nu_lap']};
+for(const [sp,list] of Object.entries(want))for(const k of list){
+  if(out[sp].noArt.includes(k)){console.error('Vẫn thiếu',sp,k);process.exit(1);}
+  const [g,kind]=k.split('_');const n=f.petSceneArtFile({species:sp,gender:g,kind,transformed:true});
+  if(n!==`${sp}_${g}_${kind}.webp`){console.error('Sai file',sp,k,n);process.exit(1);}
+}
+console.log('PASS RC68 7 cảnh Ôm/Gối đùi mới');

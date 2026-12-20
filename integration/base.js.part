@@ -1354,22 +1354,23 @@
     }),
     thuc_thiet_thu:Object.freeze({
       nam:Object.freeze({hug:'thuc_thiet_thu_nam_hug.webp',lap:'thuc_thiet_thu_nam_lap.webp'}),
+      nu:Object.freeze({hug:'thuc_thiet_thu_nu_hug.webp',lap:'thuc_thiet_thu_nu_lap.webp'}), // RC68
     }),
     ngan_giac_loc:Object.freeze({
-      nu:Object.freeze({lap:'ngan_giac_loc_nu_lap.webp'}),
-      nam:Object.freeze({lap:'ngan_giac_loc_nam_lap.webp'}),
+      nu:Object.freeze({lap:'ngan_giac_loc_nu_lap.webp',hug:'ngan_giac_loc_nu_hug.webp'}), // RC68: thêm Ôm
+      nam:Object.freeze({lap:'ngan_giac_loc_nam_lap.webp',hug:'ngan_giac_loc_nam_hug.webp'}),
     }),
     ngan_nguyet_lang:Object.freeze({
       nu:Object.freeze({lap:'ngan_nguyet_lang_nu_lap.webp',hug:'ngan_nguyet_lang_nu_hug.webp'}),
-      nam:Object.freeze({hug:'ngan_nguyet_lang_nam_hug.webp'}),
+      nam:Object.freeze({hug:'ngan_nguyet_lang_nam_hug.webp',lap:'ngan_nguyet_lang_nam_lap.webp'}), // RC68
     }),
     bach_hac:Object.freeze({
       nam:Object.freeze({lap:'bach_hac_nam_lap.webp',hug:'bach_hac_nam_hug.webp'}),
-      nu:Object.freeze({hug:'bach_hac_nu_hug.webp'}),
+      nu:Object.freeze({hug:'bach_hac_nu_hug.webp',lap:'bach_hac_nu_lap.webp'}), // RC68
     }),
     ngoc_tho:Object.freeze({
       nam:Object.freeze({lap:'ngoc_tho_nam_lap.webp',hug:'ngoc_tho_nam_hug.webp'}),
-      nu:Object.freeze({hug:'ngoc_tho_nu_hug.webp'}),
+      nu:Object.freeze({hug:'ngoc_tho_nu_hug.webp',lap:'ngoc_tho_nu_lap.webp'}), // RC68
     }),
     thanh_dieu:Object.freeze({
       nam:Object.freeze({hug:'thanh_dieu_nam_hug.webp',lap:'thanh_dieu_nam_lap.webp'}),
@@ -5729,6 +5730,41 @@
         name:String(npc.ten||id).slice(0,75),label:'Nhân Mạch'});
     return rows;
   }
+  // RC68 · Bộ chân dung dùng chung (ảnh trong ui/ của mod). Chưa có tính năng Thánh tử/Thánh nữ, Bệnh Kiều
+  // nên CHƯA tự gán cho NPC nào; người chơi có thể gán tay làm "ảnh riêng" cho NPC đang chọn.
+  const VKT_SHARED_PORTRAITS = Object.freeze({
+    thanh: Object.freeze({
+      chanh: Object.freeze({nam:'chanh_dao_nam.webp', nu:'chanh_dao_nu.webp'}),
+      ta: Object.freeze({nam:'ta_dao_nam.webp', nu:'ta_dao_nu.webp'}),
+    }),
+    benh_kieu: Object.freeze({
+      si_tinh: Object.freeze({nam:'benh_kieu_si_tinh_nam.webp', nu:'benh_kieu_si_tinh_nu.webp'}),
+      ghen_tuong: Object.freeze({nam:'benh_kieu_ghen_tuong_nam.webp', nu:'benh_kieu_ghen_tuong_nu.webp'}),
+      kiem_soat: Object.freeze({nam:'benh_kieu_kiem_soat_nam.webp', nu:'benh_kieu_kiem_soat_nu.webp'}),
+      tu_huy: Object.freeze({nam:'benh_kieu_tu_huy_nam.webp', nu:'benh_kieu_tu_huy_nu.webp'}),
+    }),
+  });
+  const VKT_SHARED_LABELS = Object.freeze({
+    chanh:'Chính đạo', ta:'Tà đạo', si_tinh:'Si tình', ghen_tuong:'Ghen tuông', kiem_soat:'Kiểm soát', tu_huy:'Tự hủy',
+  });
+  // Tra cứu: group 'thanh' + phái 'chanh'|'ta', hoặc 'benh_kieu' + biến thể; giới tính 'nam'|'nu'. Không đoán: thiếu → null.
+  function vktSharedPortraitFile(group, variant, gender) {
+    return VKT_SHARED_PORTRAITS[group]?.[variant]?.[gender] || null;
+  }
+  function vktSharedPortraitUrl(group, variant, gender) {
+    const file = vktSharedPortraitFile(group, variant, gender);
+    return file ? artSource(file) : null;
+  }
+  try {
+    window.vktTienDuyenPortraits = Object.freeze({schema:'vkt-portraits/1', groups:VKT_SHARED_PORTRAITS, file:vktSharedPortraitFile, url:vktSharedPortraitUrl});
+  } catch (_) {}
+  async function vktSharedToFile(file) {
+    const url = artSource(file);
+    const res = await fetch(url, {cache:'force-cache'});
+    if (!res.ok) throw Error('Không tải được ảnh mẫu (' + res.status + ').');
+    const blob = await res.blob();
+    return new File([blob], file, {type: blob.type && blob.type.startsWith('image/') ? blob.type : 'image/webp'});
+  }
   function vkt36MountArtPanel(el,tt,mod) {
     el.replaceChildren();
     const root=document.createElement('section');root.style.cssText='display:grid;gap:8px;max-width:600px;font:14px/1.4 system-ui,sans-serif;color:var(--muc,#432e25)';
@@ -5745,6 +5781,35 @@
     summary.textContent='Hướng dẫn và giới hạn';
     const manual=document.createElement('p');manual.textContent='Chọn một NPC hoặc Ngự Linh từ save đang chơi, tải ảnh từ máy; ảnh được thu nhỏ 512×512 không cắt nhân vật, lưu bằng IndexedDB. Chọn lại để đổi, nhấn Khôi phục để xóa. Người chơi trên thiết bị khác cần nhập lại ảnh. Tùy chọn thay ảnh trong Ngự Linh gốc phải bật ở Cấu hình Mods; ảnh NPC game gốc do game/mod chân dung quản lý.';
     how.append(summary,manual);controls.append(upload,remove,reload);frame.append(img);root.append(note,select,frame,result,controls,how);el.append(root);
+    // RC68: thư viện chân dung mẫu — xem trước 12 ảnh, bấm để gán làm ảnh riêng cho NPC đang chọn.
+    const shared=document.createElement('details');const sharedSum=document.createElement('summary');
+    sharedSum.textContent='Chân dung mẫu: Thánh tử / Thánh nữ, Bệnh Kiều (12 ảnh)';shared.append(sharedSum);
+    const sharedNote=document.createElement('p');sharedNote.style.cssText='margin:6px 0;font-size:12.5px;opacity:.85';
+    sharedNote.textContent='Ảnh dùng chung, chưa tự gán cho NPC nào (tính năng Thánh tử/Thánh nữ và Bệnh Kiều đang chờ làm). Chọn một NPC ở trên rồi bấm ảnh để dùng làm ảnh riêng.';
+    const grid=document.createElement('div');grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px';
+    shared.append(sharedNote,grid);root.append(shared);
+    const sharedButtons=[];
+    for(const [group,variants] of Object.entries(VKT_SHARED_PORTRAITS))for(const [variant,byGender] of Object.entries(variants))for(const gender of ['nu','nam']){
+      const file=byGender[gender];if(!file)continue;
+      const who=group==='thanh'?(gender==='nam'?'Thánh tử':'Thánh nữ'):'Bệnh Kiều';
+      const label=who+' · '+VKT_SHARED_LABELS[variant]+(group==='benh_kieu'?(gender==='nam'?' · nam':' · nữ'):'');
+      const b=document.createElement('button');b.type='button';b.dataset.vktShared=file;b.title=label;
+      b.style.cssText='display:grid;gap:3px;padding:4px;border:1px solid #bfae94;border-radius:6px;background:#f5ecda;cursor:pointer;color:inherit;font:12px/1.25 system-ui,sans-serif';
+      const im=document.createElement('img');im.loading='lazy';im.alt=label;im.src=artSource(file);im.style.cssText='width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px';
+      const cap=document.createElement('span');cap.textContent=label;
+      b.append(im,cap);grid.append(b);sharedButtons.push(b);
+      b.addEventListener('click',async()=>{
+        const entry=chosen();
+        if(!entry||entry.kind!=='npc'){mod.ui?.toast?.('Chọn một NPC (Nhân Mạch) ở ô trên trước.');return;}
+        if(busy)return;busy=true;paint();
+        try{const src=await vkt36ProcessImage(await vktSharedToFile(file));
+          const still=vkt36ArtItems(tt.state?.()?.run).some(r=>r.id===entry.id&&r.kind==='npc');
+          if(!still)throw Error('NPC không còn trong save.');
+          await vkt36SaveImage('npc',entry.id,src);mod.ui?.toast?.('Đã dùng "'+label+'" làm ảnh riêng cho '+entry.name+'.');
+        }catch(e){mod.ui?.toast?.('Không gán được ảnh: '+String(e?.message||e).slice(0,120));}
+        finally{busy=false;paint();}
+      });
+    }
     let rows=[],busy=false;
     const chosen=()=>rows.find(r=>r.kind+':'+r.id===select.value);
     function paint(){

@@ -1,0 +1,42 @@
+"""RC68: 7 cảnh Ôm/Gối đùi mới + thư viện 12 chân dung mẫu (Thánh tử/Thánh nữ, Bệnh Kiều). Chromium + mock, KHÔNG phải game thật."""
+from pathlib import Path
+code=(Path(__file__).resolve().parent/'test_rc40_ui.py').read_text().split('with sync_playwright() as p:')[0]
+exec(code)
+UI=Path(__file__).resolve().parent.parent/'ui'
+def serve(route):
+    url=route.request.url
+    if '/mods/van_kiep_tien_tai/ui/' in url:
+        f=UI/url.split('/ui/')[-1].split('?')[0]
+        if f.exists(): return route.fulfill(status=200,body=f.read_bytes(),headers={'content-type':'image/webp'})
+        return route.fulfill(status=404,body='')
+    return route.fulfill(status=200,body='<html><head><meta charset="utf-8"></head><body style="background:#e3ddcb"></body></html>',headers={'content-type':'text/html'})
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+    for w,h in ((1280,860),(390,844)):
+        page=b.new_page(viewport={'width':w,'height':h});errs=[];page.on('pageerror',lambda e:errs.append(str(e)))
+        page.route('http://game.test/**',serve);page.goto('http://game.test/')
+        page.add_script_tag(content=src);page.evaluate(fixture)
+        page.evaluate("""()=>{state.run={seed:'s',kiep:1,nam:70,nhanVat:{ten:'A',canhGioi:3,tuiDo:{},familiars:[]},npc:{n1:{ten:'Lâm Thanh',song:true}},modData:{}};
+          const el=document.createElement('div');el.id='art';document.body.append(el);window.artOff=panels.get('anh_rieng_rc36').mount(el);}""")
+        page.locator('#art summary',has_text='Chân dung mẫu').click()
+        btns=page.locator('#art [data-vkt-shared]')
+        assert btns.count()==12, btns.count()
+        page.wait_for_timeout(600)
+        sizes=page.evaluate("[...document.querySelectorAll('#art [data-vkt-shared] img')].map(i=>[i.alt,i.naturalWidth,i.naturalHeight])")
+        assert all(s[1]==576 and s[2]==768 for s in sizes), sizes
+        labels=[s[0] for s in sizes]
+        assert 'Thánh nữ · Chính đạo' in labels and 'Thánh tử · Tà đạo' in labels and 'Bệnh Kiều · Tự hủy · nam' in labels, labels
+        # lookup API
+        api=page.evaluate("[window.vktTienDuyenPortraits.file('thanh','ta','nu'),window.vktTienDuyenPortraits.file('benh_kieu','si_tinh','nam'),window.vktTienDuyenPortraits.file('thanh','x','nu')]")
+        assert api==['ta_dao_nu.webp','benh_kieu_si_tinh_nam.webp',None], api
+        # gán cho NPC đang chọn
+        page.select_option('#art select','npc:n1')
+        btns.filter(has_text='Thánh nữ · Chính đạo').click(); page.wait_for_timeout(900)
+        toasts=[c[1] for c in page.evaluate('calls') if c[0]=='toast']
+        assert any('Đã dùng' in t and 'Lâm Thanh' in t for t in toasts), toasts
+        bb=page.locator('#art').bounding_box(); assert bb['x']+bb['width']<=w+1
+        page.screenshot(path=f'/home/claude/work_tmp/rc68_art_{w}.png',full_page=True)
+        assert not errs, errs
+        page.evaluate('window.artOff&&window.artOff()'); page.close()
+    b.close()
+print('PASS RC68 thư viện chân dung (mock)')
