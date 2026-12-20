@@ -853,15 +853,71 @@
     'ta_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ta_dao_nu.webp',
     'thuc_thiet_thu_nu_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/thuc_thiet_thu_nu_hug.webp',
     'thuc_thiet_thu_nu_lap.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/thuc_thiet_thu_nu_lap.webp',
-    // RC70: 8 cảnh Tà Mạch (thân mật thấp/cao) đã có trên Cloudinary. 4 ảnh bat_coc chưa upload nên không khai báo.
-    'ta_mach_than_mat_thap_chanh_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ta_mach_than_mat_thap_chanh_dao_nu.webp',
-    'ta_mach_than_mat_cao_chanh_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ta_mach_than_mat_cao_chanh_dao_nu.webp',
-    'ta_mach_than_mat_thap_chanh_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ta_mach_than_mat_thap_chanh_dao_nam.webp',
-    'ta_mach_than_mat_cao_chanh_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ta_mach_than_mat_cao_chanh_dao_nam.webp',
-    'ta_mach_than_mat_thap_ta_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ta_mach_than_mat_thap_ta_dao_nu.webp',
-    'ta_mach_than_mat_cao_ta_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ta_mach_than_mat_cao_ta_dao_nu.webp',
-    'ta_mach_than_mat_thap_ta_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ta_mach_than_mat_thap_ta_dao_nam.webp',
-    'ta_mach_than_mat_cao_ta_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ta_mach_than_mat_cao_ta_dao_nam.webp',
+    // RC71: 64 tranh Tà Mạch (URL có phiên bản để tránh cache ảnh cũ). 52 ảnh mới đối chiếu SHA-256 với file nguồn.
+    'ta_mach_bat_coc_chanh_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760529/ta_mach_bat_coc_chanh_dao_nam.webp',
+    'ta_mach_bat_coc_chanh_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760534/ta_mach_bat_coc_chanh_dao_nu.webp',
+    'ta_mach_bat_coc_ta_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760524/ta_mach_bat_coc_ta_dao_nam.webp',
+    'ta_mach_bat_coc_ta_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760539/ta_mach_bat_coc_ta_dao_nu.webp',
+    'ta_mach_chua_thuong_chanh_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760249/ta_mach_chua_thuong_chanh_dao_nam.webp',
+    'ta_mach_chua_thuong_chanh_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760232/ta_mach_chua_thuong_chanh_dao_nu.webp',
+    'ta_mach_chua_thuong_ta_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760259/ta_mach_chua_thuong_ta_dao_nam.webp',
+    'ta_mach_chua_thuong_ta_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760255/ta_mach_chua_thuong_ta_dao_nu.webp',
+    'ta_mach_dao_thoat_chanh_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760355/ta_mach_dao_thoat_chanh_dao_nam.webp',
+    'ta_mach_dao_thoat_chanh_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760330/ta_mach_dao_thoat_chanh_dao_nu.webp',
+    'ta_mach_dao_thoat_ta_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760360/ta_mach_dao_thoat_ta_dao_nam.webp',
+    'ta_mach_dao_thoat_ta_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760374/ta_mach_dao_thoat_ta_dao_nu.webp',
+    'ta_mach_dut_an_chanh_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760279/ta_mach_dut_an_chanh_dao_nam.webp',
+    'ta_mach_dut_an_chanh_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760245/ta_mach_dut_an_chanh_dao_nu.webp',
+    'ta_mach_dut_an_ta_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760265/ta_mach_dut_an_ta_dao_nam.webp',
+    'ta_mach_dut_an_ta_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760269/ta_mach_dut_an_ta_dao_nu.webp',
+    'ta_mach_goi_dui_chanh_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760348/ta_mach_goi_dui_chanh_dao_nam.webp',
+    'ta_mach_goi_dui_chanh_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760319/ta_mach_goi_dui_chanh_dao_nu.webp',
+    'ta_mach_goi_dui_ta_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760336/ta_mach_goi_dui_ta_dao_nam.webp',
+    'ta_mach_goi_dui_ta_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760340/ta_mach_goi_dui_ta_dao_nu.webp',
+    'ta_mach_nen_biet_vien.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760454/ta_mach_nen_biet_vien.webp',
+    'ta_mach_nen_dai_dien.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760464/ta_mach_nen_dai_dien.webp',
+    'ta_mach_nen_dai_tran_ho_son.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760473/ta_mach_nen_dai_tran_ho_son.webp',
+    'ta_mach_nen_dia_lao.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760422/ta_mach_nen_dia_lao.webp',
+    'ta_mach_nen_dinh_vien_trang.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760468/ta_mach_nen_dinh_vien_trang.webp',
+    'ta_mach_nen_mat_that.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760458/ta_mach_nen_mat_that.webp',
+    'ta_mach_nen_on_tuyen.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760448/ta_mach_nen_on_tuyen.webp',
+    'ta_mach_nen_phong_giam_cao_cap.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760443/ta_mach_nen_phong_giam_cao_cap.webp',
+    'ta_mach_om_chanh_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760324/ta_mach_om_chanh_dao_nam.webp',
+    'ta_mach_om_chanh_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760302/ta_mach_om_chanh_dao_nu.webp',
+    'ta_mach_om_ta_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760313/ta_mach_om_ta_dao_nam.webp',
+    'ta_mach_om_ta_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760307/ta_mach_om_ta_dao_nu.webp',
+    'ta_mach_phan_kich_chanh_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760380/ta_mach_phan_kich_chanh_dao_nam.webp',
+    'ta_mach_phan_kich_chanh_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760369/ta_mach_phan_kich_chanh_dao_nu.webp',
+    'ta_mach_phan_kich_ta_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760389/ta_mach_phan_kich_ta_dao_nam.webp',
+    'ta_mach_phan_kich_ta_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760393/ta_mach_phan_kich_ta_dao_nu.webp',
+    'ta_mach_than_mat_cao_chanh_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797740534/ta_mach_than_mat_cao_chanh_dao_nam.webp',
+    'ta_mach_than_mat_cao_chanh_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797740534/ta_mach_than_mat_cao_chanh_dao_nu.webp',
+    'ta_mach_than_mat_cao_ta_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797740534/ta_mach_than_mat_cao_ta_dao_nam.webp',
+    'ta_mach_than_mat_cao_ta_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797740535/ta_mach_than_mat_cao_ta_dao_nu.webp',
+    'ta_mach_than_mat_thap_chanh_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797740535/ta_mach_than_mat_thap_chanh_dao_nam.webp',
+    'ta_mach_than_mat_thap_chanh_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797740538/ta_mach_than_mat_thap_chanh_dao_nu.webp',
+    'ta_mach_than_mat_thap_ta_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797740536/ta_mach_than_mat_thap_ta_dao_nam.webp',
+    'ta_mach_than_mat_thap_ta_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797740535/ta_mach_than_mat_thap_ta_dao_nu.webp',
+    'ta_mach_than_mat_trung_binh_chanh_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760208/ta_mach_than_mat_trung_binh_chanh_dao_nam.webp',
+    'ta_mach_than_mat_trung_binh_chanh_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760186/ta_mach_than_mat_trung_binh_chanh_dao_nu.webp',
+    'ta_mach_than_mat_trung_binh_ta_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760218/ta_mach_than_mat_trung_binh_ta_dao_nam.webp',
+    'ta_mach_than_mat_trung_binh_ta_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760213/ta_mach_than_mat_trung_binh_ta_dao_nu.webp',
+    'ta_mach_thu_han_cuc_cao_chanh_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760228/ta_mach_thu_han_cuc_cao_chanh_dao_nam.webp',
+    'ta_mach_thu_han_cuc_cao_chanh_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760203/ta_mach_thu_han_cuc_cao_chanh_dao_nu.webp',
+    'ta_mach_thu_han_cuc_cao_ta_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760223/ta_mach_thu_han_cuc_cao_ta_dao_nam.webp',
+    'ta_mach_thu_han_cuc_cao_ta_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760239/ta_mach_thu_han_cuc_cao_ta_dao_nu.webp',
+    'ta_mach_tra_tu_do_chanh_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760400/ta_mach_tra_tu_do_chanh_dao_nam.webp',
+    'ta_mach_tra_tu_do_chanh_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760384/ta_mach_tra_tu_do_chanh_dao_nu.webp',
+    'ta_mach_tra_tu_do_ta_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760416/ta_mach_tra_tu_do_ta_dao_nam.webp',
+    'ta_mach_tra_tu_do_ta_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760404/ta_mach_tra_tu_do_ta_dao_nu.webp',
+    'ta_mach_tu_nguyen_o_lai_chanh_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760427/ta_mach_tu_nguyen_o_lai_chanh_dao_nam.webp',
+    'ta_mach_tu_nguyen_o_lai_chanh_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760409/ta_mach_tu_nguyen_o_lai_chanh_dao_nu.webp',
+    'ta_mach_tu_nguyen_o_lai_ta_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760437/ta_mach_tu_nguyen_o_lai_ta_dao_nam.webp',
+    'ta_mach_tu_nguyen_o_lai_ta_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760432/ta_mach_tu_nguyen_o_lai_ta_dao_nu.webp',
+    'ta_mach_xoa_dau_chanh_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760290/ta_mach_xoa_dau_chanh_dao_nam.webp',
+    'ta_mach_xoa_dau_chanh_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760273/ta_mach_xoa_dau_chanh_dao_nu.webp',
+    'ta_mach_xoa_dau_ta_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760297/ta_mach_xoa_dau_ta_dao_nam.webp',
+    'ta_mach_xoa_dau_ta_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760286/ta_mach_xoa_dau_ta_dao_nu.webp',
   });
   // 1.9.57: route 212 art files via public Cloudinary IDs; retain 5 local item icons.
   function artSource(filename) {
@@ -5783,46 +5839,76 @@
     const file = vktSharedPortraitFile(group, variant, gender);
     return file ? artSource(file) : null;
   }
-  // RC70: tranh Tà Mạch theo phe gốc (chanh|ta) + giới tính của NPC bị bắt, KHÔNG theo phe người bắt.
-  // bat_coc để null cho tới khi ảnh được upload: chọn cảnh đó sẽ trả null → dùng chân dung thường.
-  const VKT_TA_MACH_SCENES = Object.freeze({
-    chanh: Object.freeze({
-      nu: Object.freeze({thap:'ta_mach_than_mat_thap_chanh_dao_nu.webp', bat_coc:null, cao:'ta_mach_than_mat_cao_chanh_dao_nu.webp'}),
-      nam: Object.freeze({thap:'ta_mach_than_mat_thap_chanh_dao_nam.webp', bat_coc:null, cao:'ta_mach_than_mat_cao_chanh_dao_nam.webp'}),
-    }),
-    ta: Object.freeze({
-      nu: Object.freeze({thap:'ta_mach_than_mat_thap_ta_dao_nu.webp', bat_coc:null, cao:'ta_mach_than_mat_cao_ta_dao_nu.webp'}),
-      nam: Object.freeze({thap:'ta_mach_than_mat_thap_ta_dao_nam.webp', bat_coc:null, cao:'ta_mach_than_mat_cao_ta_dao_nam.webp'}),
-    }),
+  // RC71: tranh Tà Mạch theo phe gốc (chanh|ta) + giới tính của NPC bị giữ, KHÔNG theo phe người bắt.
+  // Trạng thái = chân dung 3:4; sự kiện = ảnh ngang 16:9. Tên file cố định theo bàn giao, không tự đặt mã mới.
+  const VKT_TA_MACH_STATE_KINDS = Object.freeze({thap:'than_mat_thap', trung_binh:'than_mat_trung_binh', cao:'than_mat_cao', bat_coc:'bat_coc', thu_han:'thu_han_cuc_cao'});
+  const VKT_TA_MACH_EVENT_KINDS = Object.freeze(['chua_thuong','dut_an','xoa_dau','om','goi_dui','dao_thoat','phan_kich','tra_tu_do','tu_nguyen_o_lai']);
+  const VKT_TA_MACH_INTIMATE = Object.freeze(['xoa_dau','om','goi_dui']);
+  const VKT_TA_MACH_AFTER_CAPTIVITY = Object.freeze(['dao_thoat','phan_kich','tra_tu_do','tu_nguyen_o_lai']);
+  const vktTaMachTable = (kinds) => {
+    const out = {};
+    for (const faction of ['chanh','ta']) {
+      out[faction] = {};
+      for (const gender of ['nu','nam']) {
+        const row = {};
+        for (const [key, stem] of Object.entries(kinds)) row[key] = 'ta_mach_' + stem + '_' + faction + '_dao_' + gender + '.webp';
+        out[faction][gender] = Object.freeze(row);
+      }
+      Object.freeze(out[faction]);
+    }
+    return Object.freeze(out);
+  };
+  const VKT_TA_MACH_SCENES = vktTaMachTable(VKT_TA_MACH_STATE_KINDS);
+  const VKT_TA_MACH_EVENTS = vktTaMachTable(Object.fromEntries(VKT_TA_MACH_EVENT_KINDS.map((k) => [k, k])));
+  const VKT_TA_MACH_BACKGROUNDS = Object.freeze(Object.fromEntries(['dia_lao','mat_that','phong_giam_cao_cap','biet_vien','on_tuyen','dinh_vien_trang','dai_dien','dai_tran_ho_son'].map((k) => [k, 'ta_mach_nen_' + k + '.webp'])));
+  const VKT_TA_MACH_KIND_LABELS = Object.freeze({
+    thap:'áp giải / thân mật thấp', trung_binh:'thân mật trung bình', cao:'thân mật cao', bat_coc:'mới bắt về / tra khảo', thu_han:'thù hận cực cao',
+    chua_thuong:'chữa thương', dut_an:'đút ăn', xoa_dau:'xoa đầu', om:'ôm', goi_dui:'gối đùi', dao_thoat:'đào thoát', phan_kich:'phản kích', tra_tu_do:'trả tự do', tu_nguyen_o_lai:'tự nguyện ở lại',
   });
-  const VKT_TA_MACH_KIND_LABELS = Object.freeze({thap:'áp giải / thân mật thấp', bat_coc:'mới bắt về / tra khảo', cao:'thân mật cao'});
+  const VKT_TA_MACH_BG_LABELS = Object.freeze({dia_lao:'Địa lao', mat_that:'Mật thất', phong_giam_cao_cap:'Phòng giam cao cấp', biet_vien:'Biệt viện', on_tuyen:'Ôn tuyền', dinh_vien_trang:'Đình viễn trăng', dai_dien:'Đại điện', dai_tran_ho_son:'Đại trận hộ sơn'});
   const vktFinite = (v) => v !== null && v !== undefined && v !== '' && Number.isFinite(Number(v));
-  // Chọn cảnh Tà Mạch. Trả {kind, file, reason}; file null = giữ chân dung thường (ảnh riêng của người chơi luôn ưu tiên ở nơi hiển thị).
-  // s = {faction:'chanh'|'ta', gender:'nam'|'nu', scene:'ap_giai'|'moi_bat'|'tra_khao'|null, escaped, released,
-  //      closenessToCaptor, closenessToCaptive, highAt, lowAt}. Không lấy trung bình, không xét một chiều, không tự đặt ngưỡng.
+  // Chọn tranh Tà Mạch. Trả {kind, file, aspect, reason}; file null = giữ chân dung thường
+  // (ảnh riêng người chơi đặt luôn ưu tiên ở nơi hiển thị). Thứ tự: sự kiện đang xảy ra → áp giải/giam → thù hận cực cao → thân mật hai chiều.
+  // s = {faction:'chanh'|'ta', gender:'nam'|'nu', event, willing, scene:'ap_giai'|'moi_bat'|'tra_khao'|null, escaped, released,
+  //      hatred, hatredExtremeAt, closenessToCaptor, closenessToCaptive, highAt, lowAt}.
+  // Không lấy trung bình, không xét một chiều, không tự đặt ngưỡng: thiếu gì thì trả null kèm lý do.
   function vktTaMachScene(s) {
-    const none = (reason, kind = null) => ({kind, file:null, reason});
+    const none = (reason, kind = null) => ({kind, file:null, aspect:null, reason});
     if (!s || typeof s !== 'object') return none('thiếu dữ liệu');
-    const byGender = VKT_TA_MACH_SCENES[s.faction]?.[s.gender];
-    if (!byGender) return none('thiếu phe gốc hoặc giới tính');
+    const states = VKT_TA_MACH_SCENES[s.faction]?.[s.gender];
+    const events = VKT_TA_MACH_EVENTS[s.faction]?.[s.gender];
+    if (!states || !events) return none('thiếu phe gốc hoặc giới tính');
+    const state = (kind, reason) => ({kind, file:states[kind], aspect:'3:4', reason});
+    if (s.event != null) {
+      if (!VKT_TA_MACH_EVENT_KINDS.includes(s.event)) return none('sự kiện không có tranh');
+      if ((s.escaped || s.released) && !VKT_TA_MACH_AFTER_CAPTIVITY.includes(s.event)) return none('đã thoát hoặc được thả');
+      if (VKT_TA_MACH_INTIMATE.includes(s.event) && s.willing !== true) return none('tương tác thân mật cần tự nguyện', s.event);
+      return {kind:s.event, file:events[s.event], aspect:'16:9', reason:'sự kiện ' + VKT_TA_MACH_KIND_LABELS[s.event]};
+    }
     if (s.escaped || s.released) return none('đã thoát hoặc được thả');
-    const pick = (kind, reason) => byGender[kind] ? {kind, file:byGender[kind], reason} : none(reason + ' · chưa có ảnh', kind);
-    if (s.scene === 'ap_giai') return pick('thap', 'áp giải');
-    if (s.scene === 'moi_bat' || s.scene === 'tra_khao') return pick('bat_coc', s.scene === 'moi_bat' ? 'mới bắt về' : 'tra khảo');
+    if (s.scene === 'ap_giai') return state('thap', 'áp giải');
+    if (s.scene === 'moi_bat' || s.scene === 'tra_khao') return state('bat_coc', s.scene === 'moi_bat' ? 'mới bắt về' : 'tra khảo');
+    if (vktFinite(s.hatred) && vktFinite(s.hatredExtremeAt) && Number(s.hatred) >= Number(s.hatredExtremeAt)) return state('thu_han', 'thù hận cực cao');
     const a = s.closenessToCaptor, b = s.closenessToCaptive;
     if (!vktFinite(a) || !vktFinite(b)) return none(!vktFinite(a) && !vktFinite(b) ? 'thiếu cả hai chiều thân mật' : 'chỉ có một chiều thân mật');
-    if (!vktFinite(s.highAt) || !vktFinite(s.lowAt)) return none('chưa có ngưỡng thân mật');
-    if (Number(a) >= Number(s.highAt) && Number(b) >= Number(s.highAt)) return pick('cao', 'cả hai chiều cao');
-    if (Number(a) <= Number(s.lowAt) && Number(b) <= Number(s.lowAt)) return pick('thap', 'cả hai chiều thấp');
-    return none('mức trung gian');
+    if (!vktFinite(s.highAt) || !vktFinite(s.lowAt) || Number(s.lowAt) >= Number(s.highAt)) return none('chưa có ngưỡng thân mật');
+    const hi = Number(s.highAt), lo = Number(s.lowAt), A = Number(a), B = Number(b);
+    if (A >= hi && B >= hi) return state('cao', 'cả hai chiều cao');
+    if (A <= lo && B <= lo) return state('thap', 'cả hai chiều thấp');
+    if (A > lo && A < hi && B > lo && B < hi) return state('trung_binh', 'cả hai chiều trung bình');
+    return none('hai chiều thân mật lệch mức nhau');
   }
   function vktTaMachSceneUrl(s) {
     const r = vktTaMachScene(s);
     return r.file ? artSource(r.file) : null;
   }
+  function vktTaMachBackground(place) {
+    const file = VKT_TA_MACH_BACKGROUNDS[place] || null;
+    return file ? {file, url:artSource(file), aspect:'16:9'} : null;
+  }
   try {
     window.vktTienDuyenPortraits = Object.freeze({schema:'vkt-portraits/1', groups:VKT_SHARED_PORTRAITS, file:vktSharedPortraitFile, url:vktSharedPortraitUrl,
-      taMach:Object.freeze({scenes:VKT_TA_MACH_SCENES, pick:vktTaMachScene, url:vktTaMachSceneUrl})});
+      taMach:Object.freeze({scenes:VKT_TA_MACH_SCENES, events:VKT_TA_MACH_EVENTS, backgrounds:VKT_TA_MACH_BACKGROUNDS, pick:vktTaMachScene, url:vktTaMachSceneUrl, background:vktTaMachBackground})});
   } catch (_) {}
   async function vktSharedToFile(file) {
     const url = artSource(file);
@@ -5861,7 +5947,7 @@
       const who=group==='thanh'?(gender==='nam'?'Thánh tử':'Thánh nữ'):'Bệnh Kiều';
       sharedEntries.push([file,who+' · '+VKT_SHARED_LABELS[variant]+(group==='benh_kieu'?(gender==='nam'?' · nam':' · nữ'):'')]);
     }
-    for(const [faction,byG] of Object.entries(VKT_TA_MACH_SCENES))for(const gender of ['nu','nam'])for(const kind of ['thap','cao']){
+    for(const [faction,byG] of Object.entries(VKT_TA_MACH_SCENES))for(const gender of ['nu','nam'])for(const kind of ['bat_coc','thap','trung_binh','cao','thu_han']){
       const file=byG[gender]?.[kind];if(!file)continue;
       sharedEntries.push([file,'Tà Mạch · '+(gender==='nam'?'Thánh tử':'Thánh nữ')+' '+VKT_SHARED_LABELS[faction].toLowerCase()+' · '+VKT_TA_MACH_KIND_LABELS[kind]]);
     }
@@ -5884,6 +5970,24 @@
         finally{busy=false;paint();}
       });
     }
+    // RC71: xem trước tranh sự kiện và nền Tà Mạch, ảnh ngang 16:9. Chỉ để xem: không gán làm ảnh đại diện, chỉ tải khi mở.
+    const evBox=document.createElement('details');const evSum=document.createElement('summary');
+    const evItems=[];
+    for(const [faction,byG] of Object.entries(VKT_TA_MACH_EVENTS))for(const gender of ['nu','nam'])for(const kind of VKT_TA_MACH_EVENT_KINDS){
+      evItems.push([byG[gender][kind],(gender==='nam'?'Thánh tử':'Thánh nữ')+' '+VKT_SHARED_LABELS[faction].toLowerCase()+' · '+VKT_TA_MACH_KIND_LABELS[kind]]);
+    }
+    for(const [place,file] of Object.entries(VKT_TA_MACH_BACKGROUNDS))evItems.push([file,'Nền · '+VKT_TA_MACH_BG_LABELS[place]]);
+    evSum.textContent='Tranh sự kiện và nền Tà Mạch ('+evItems.length+' ảnh, chỉ xem)';evBox.append(evSum);
+    const evNote=document.createElement('p');evNote.style.cssText='margin:6px 0;font-size:12.5px;opacity:.85';
+    evNote.textContent='Tranh chỉ hiện khi sự kiện tương ứng thật sự xảy ra; tính năng bắt giữ Tà Mạch chưa có nên hiện chỉ xem trước tại đây.';
+    const evGrid=document.createElement('div');evGrid.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px';
+    evBox.append(evNote,evGrid);root.append(evBox);
+    for(const [file,label] of evItems){
+      const fig=document.createElement('figure');fig.dataset.vktTaMachPreview=file;fig.style.cssText='margin:0;display:grid;gap:3px;font:12px/1.25 system-ui,sans-serif';
+      const im=document.createElement('img');im.alt=label;im.title=label;im.dataset.src=artSource(file);im.style.cssText='width:100%;aspect-ratio:16/9;object-fit:contain;background:#eadfca;border-radius:4px';
+      const cap=document.createElement('figcaption');cap.textContent=label;fig.append(im,cap);evGrid.append(fig);
+    }
+    evBox.addEventListener('toggle',()=>{if(!evBox.open)return;for(const im of evGrid.querySelectorAll('img[data-src]')){im.loading='lazy';im.src=im.dataset.src;im.removeAttribute('data-src');}});
     let rows=[],busy=false;
     const chosen=()=>rows.find(r=>r.kind+':'+r.id===select.value);
     function paint(){

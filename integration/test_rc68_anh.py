@@ -7,12 +7,15 @@ CLOUD=Path(__file__).resolve().parent.parent/'docs'/'anh_goc_cloud'
 import io
 from PIL import Image as _I
 _b=io.BytesIO();_I.new('RGB',(576,768),(200,190,170)).save(_b,'PNG');PLACE=_b.getvalue()
+_b=io.BytesIO();_I.new('RGB',(1280,720),(190,180,160)).save(_b,'PNG');WIDE=_b.getvalue()
+PORTRAIT_KINDS=('than_mat_','bat_coc','thu_han_cuc_cao')
 def serve(route):
     url=route.request.url
     if url.startswith('https://res.cloudinary.com/y9t6jwmc/image/upload/'):
         f=CLOUD/url.rsplit('/',1)[-1].split('?')[0]
         if f.exists(): return route.fulfill(status=200,body=f.read_bytes(),headers={'content-type':'image/webp'})
-        if f.name.startswith('ta_mach_than_mat_'): return route.fulfill(status=200,body=PLACE,headers={'content-type':'image/png'})  # RC70: ảnh thật chỉ có trên cloud, mock bằng ảnh 576×768
+        if f.name.startswith('ta_mach_'):  # ảnh thật chỉ có trên cloud: mock đúng khổ (chân dung 576×768, sự kiện/nền 1280×720)
+            return route.fulfill(status=200,body=PLACE if any(k in f.name for k in PORTRAIT_KINDS) else WIDE,headers={'content-type':'image/png'})
         return route.fulfill(status=404,body='')
     if '/mods/van_kiep_tien_tai/ui/' in url:
         f=UI/url.split('/ui/')[-1].split('?')[0]
@@ -29,12 +32,24 @@ with sync_playwright() as p:
           const el=document.createElement('div');el.id='art';document.body.append(el);window.artOff=panels.get('anh_rieng_rc36').mount(el);}""")
         page.locator('#art summary',has_text='Chân dung mẫu').click()
         btns=page.locator('#art [data-vkt-shared]')
-        assert btns.count()==20, btns.count()
+        assert btns.count()==32, btns.count()
+        for i in range(32): btns.nth(i).scroll_into_view_if_needed()
         page.wait_for_timeout(600)
         sizes=page.evaluate("[...document.querySelectorAll('#art [data-vkt-shared] img')].map(i=>[i.alt,i.naturalWidth,i.naturalHeight])")
         assert all(s[1]==576 and s[2]==768 for s in sizes), sizes
         labels=[s[0] for s in sizes]
-        assert 'Tà Mạch · Thánh nữ chính đạo · thân mật cao' in labels and 'Tà Mạch · Thánh tử tà đạo · áp giải / thân mật thấp' in labels and 'Thánh nữ · Chính đạo' in labels and 'Thánh tử · Tà đạo' in labels and 'Bệnh Kiều · Tự hủy · nam' in labels, labels
+        assert 'Tà Mạch · Thánh nữ chính đạo · thân mật cao' in labels and 'Tà Mạch · Thánh tử tà đạo · áp giải / thân mật thấp' in labels and 'Tà Mạch · Thánh nữ tà đạo · thù hận cực cao' in labels and 'Tà Mạch · Thánh tử chính đạo · mới bắt về / tra khảo' in labels and 'Thánh nữ · Chính đạo' in labels and 'Thánh tử · Tà đạo' in labels and 'Bệnh Kiều · Tự hủy · nam' in labels, labels
+        # RC71: tranh sự kiện/nền chỉ xem, chỉ tải khi mở
+        figs=page.locator('#art [data-vkt-ta-mach-preview]'); assert figs.count()==44, figs.count()
+        assert page.evaluate("[...document.querySelectorAll('#art [data-vkt-ta-mach-preview] img')].every(i=>!i.getAttribute('src'))")
+        page.locator('#art summary',has_text='Tranh sự kiện').click(); page.wait_for_timeout(300)
+        for i in range(44): page.locator('#art [data-vkt-ta-mach-preview]').nth(i).scroll_into_view_if_needed()
+        page.wait_for_timeout(900)
+        ev=page.evaluate("[...document.querySelectorAll('#art [data-vkt-ta-mach-preview] img')].map(i=>[i.alt,i.naturalWidth,i.naturalHeight])")
+        assert all(e[1]==1280 and e[2]==720 for e in ev), ev[:3]
+        assert 'Thánh nữ chính đạo · chữa thương' in [e[0] for e in ev] and 'Nền · Địa lao' in [e[0] for e in ev]
+        api2=page.evaluate("[vktTienDuyenPortraits.taMach.url({faction:'ta',gender:'nu',scene:'tra_khao'}),vktTienDuyenPortraits.taMach.background('on_tuyen').aspect]")
+        assert api2[0].startswith('https://res.cloudinary.com/y9t6jwmc/image/upload/v') and api2[0].endswith('/ta_mach_bat_coc_ta_dao_nu.webp') and api2[1]=='16:9', api2
         # lookup API
         api=page.evaluate("[window.vktTienDuyenPortraits.file('thanh','ta','nu'),window.vktTienDuyenPortraits.file('benh_kieu','si_tinh','nam'),window.vktTienDuyenPortraits.file('thanh','x','nu')]")
         assert api==['ta_dao_nu.webp','benh_kieu_si_tinh_nam.webp',None], api
