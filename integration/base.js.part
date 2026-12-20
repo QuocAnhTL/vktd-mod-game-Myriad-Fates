@@ -1881,6 +1881,77 @@
     if(month===null)userError(tt,'Không xác minh được tháng game; Tâm Giao tạm khóa để bảo vệ lượt và save.');
     return {run,pet,id,month,scope:beast20Scope(run)};
   }
+  // RC72 · Khôi phục dữ liệu linh thú "mồ côi".
+  // Khi mod lỗi/thiếu lúc nạp save (vd. game vừa cập nhật), game dọn mọi linh thú có khuôn của mod (enemy.van_kiep_tien_tai_*)
+  // nhưng GIỮ modData. Cài lại mod và có lại linh thú thì đó là cá thể mới (ID mới) nên Tín Nhiệm/ký ức trông như bị reset.
+  // Công cụ này chỉ chuyển bản ghi của mod (không đụng dữ liệu game) từ ID cũ sang linh thú hiện có, do người chơi chọn.
+  const VKT_PET_DATA_MAPS = Object.freeze(['beastTrustV1','beastResidenceV1','beastStoryV1','thanhLoanStoryV1','hoaLoanStoryV1',
+    'huyenQuyStoryV1','hoaLanStoryV1','petCompanionV1','lyLongTriGiacRc51','lyLongTamSuRc52','petResidenceV1','beastCompanionRc36',
+    'petMomentsV1','familiarGenders']);
+  const vktPlain = (v) => v && typeof v === 'object' && !Array.isArray(v) ? v : null;
+  function vktPetTrustOf(data, id) {
+    const values=[data?.beastTrustV1?.[id]?.trust, data?.petCompanionV1?.[id]?.trust].map(Number).filter(Number.isFinite);
+    return values.length ? Math.max(0, Math.min(100, Math.floor(Math.max(...values)))) : null;
+  }
+  // Liệt kê bản ghi theo ID linh thú: mồ côi (ID không còn) hoặc khác kiếp (scope cũ trên linh thú còn tồn tại).
+  function vktPetRestoreScan(run, data) {
+    const scope = petCompanionScope(run);
+    const pets = new Map((run?.nhanVat?.familiars || []).filter(p => p && typeof p.id === 'string').map(p => [p.id, p]));
+    const rows = new Map();
+    for (const key of VKT_PET_DATA_MAPS) {
+      const map = vktPlain(data?.[key]); if (!map) continue;
+      for (const [id, rec] of Object.entries(map).slice(0, 400)) {
+        if (typeof id !== 'string' || !id || id.length > 120) continue;
+        const row = rows.get(id) || {id, maps:[], template:'', oldScope:false};
+        row.maps.push(key);
+        const r = vktPlain(rec);
+        if (r && typeof r.template === 'string' && !row.template) row.template = r.template.slice(0, 120);
+        if (r && typeof r.scope === 'string' && r.scope !== scope) row.oldScope = true;
+        rows.set(id, row);
+      }
+    }
+    const out = [];
+    for (const row of rows.values()) {
+      const pet = pets.get(row.id);
+      if (pet && !row.oldScope) continue;
+      const template = row.template || (pet ? String(pet.template || '') : '');
+      out.push({...row, template, alive:!!pet, trust:vktPetTrustOf(data, row.id), moments:Array.isArray(data?.petMomentsV1?.[row.id]?.moments) ? data.petMomentsV1[row.id].moments.length : 0});
+    }
+    return out.sort((a,b) => (b.trust ?? -1) - (a.trust ?? -1) || a.id.localeCompare(b.id));
+  }
+  function vktPetRestoreTargets(run, row) {
+    return (run?.nhanVat?.familiars || []).filter(p => p && typeof p.id === 'string' &&
+      (row.alive ? p.id === row.id : (!row.template || String(p.template || '') === row.template)));
+  }
+  // Chuyển dữ liệu: trả về {next, moved}. Không đụng run; chỉ dựng object modData mới.
+  function vktPetRestoreApply(run, data, from, to) {
+    const scope = petCompanionScope(run), next = {...data}, moved = [], undo = {from, to, maps:{}};
+    for (const key of VKT_PET_DATA_MAPS) {
+      const map = vktPlain(data?.[key]); if (!map || !Object.prototype.hasOwnProperty.call(map, from)) continue;
+      const copy = {...map};
+      undo.maps[key] = {from: map[from] ?? null, to: Object.prototype.hasOwnProperty.call(map, to) ? map[to] : null};
+      const rec = map[from];
+      const r = vktPlain(rec);
+      copy[to] = r ? JSON.parse(JSON.stringify(r.scope !== undefined ? {...r, scope} : r)) : rec;
+      if (from !== to) delete copy[from];
+      next[key] = copy; moved.push(key);
+    }
+    return {next, moved, undo};
+  }
+  function vktPetRestoreUndo(data) {
+    const u = vktPlain(data?.petRestoreUndoV1);
+    if (!u || typeof u.from !== 'string' || typeof u.to !== 'string' || !vktPlain(u.maps)) return null;
+    const next = {...data};
+    for (const [key, pair] of Object.entries(u.maps)) {
+      if (!VKT_PET_DATA_MAPS.includes(key)) continue;
+      const copy = {...(vktPlain(data?.[key]) || {})};
+      if (pair?.to === null || pair?.to === undefined) delete copy[u.to]; else copy[u.to] = pair.to;
+      if (pair?.from !== null && pair?.from !== undefined) copy[u.from] = pair.from;
+      next[key] = copy;
+    }
+    delete next.petRestoreUndoV1;
+    return next;
+  }
   function beast20CopyObject(value) {
     return value && typeof value==='object' && !Array.isArray(value) ? value : {};
   }
@@ -5908,6 +5979,7 @@
   }
   try {
     window.vktTienDuyenPortraits = Object.freeze({schema:'vkt-portraits/1', groups:VKT_SHARED_PORTRAITS, file:vktSharedPortraitFile, url:vktSharedPortraitUrl,
+      customNpc:(id)=>{try{return vkt36ImageOf('npc',String(id))||null;}catch(_){return null;}},
       taMach:Object.freeze({scenes:VKT_TA_MACH_SCENES, events:VKT_TA_MACH_EVENTS, backgrounds:VKT_TA_MACH_BACKGROUNDS, pick:vktTaMachScene, url:vktTaMachSceneUrl, background:vktTaMachBackground})});
   } catch (_) {}
   async function vktSharedToFile(file) {
@@ -5916,6 +5988,65 @@
     if (!res.ok) throw Error('Không tải được ảnh mẫu (' + res.status + ').');
     const blob = await res.blob();
     return new File([blob], file, {type: blob.type && blob.type.startsWith('image/') ? blob.type : 'image/webp'});
+  }
+  // RC72 · Bảng Khôi phục dữ liệu linh thú. Chỉ đọc state để liệt kê; mọi thay đổi qua modAction 'khoi_phuc_linh_thu_rc72'.
+  function vktMountPetRestore(el,tt,mod){
+    el.replaceChildren();
+    const root=document.createElement('section');root.style.cssText='display:grid;gap:10px;max-width:640px;font:14px/1.45 system-ui,sans-serif;color:var(--muc,#432e25)';
+    const p=(text,css='')=>{const x=document.createElement('p');x.style.cssText='margin:0;'+css;x.textContent=text;return x;};
+    root.append(
+      p('Khi mod bị lỗi hoặc thiếu lúc game nạp save (thường ngay sau khi game cập nhật), game tự gỡ các linh thú thuộc mod khỏi save nhưng vẫn giữ dữ liệu riêng của mod. Có lại linh thú thì đó là cá thể mới, nên Tín Nhiệm, ký ức, cốt truyện trông như bị xóa. Bảng này chuyển dữ liệu cũ sang linh thú cùng loài bạn đang có.'),
+      p('Cách tránh: khi game báo thiếu mod hoặc mod lỗi, đừng chơi tiếp lúc thiếu mod. Cài bản mod mới nhất trước rồi mới mở lại save. Thân thiết, cảnh giới, kỹ năng của chính game không nằm trong dữ liệu mod nên không khôi phục được ở đây.','font-size:12.5px;opacity:.85'));
+    const list=document.createElement('div');list.style.cssText='display:grid;gap:8px';
+    const status=document.createElement('p');status.setAttribute('role','status');status.style.cssText='margin:0;min-height:1.4em';
+    const undo=document.createElement('button');undo.type='button';undo.textContent='Hoàn tác lần chuyển gần nhất';
+    root.append(list,undo,status);el.append(root);
+    let busy=false,armed='';
+    const state=()=>tt.state?.()||{};
+    const nameOf=(tpl)=>tt.content?.enemies?.get?.(tpl)?.ten||String(tpl||'Không rõ loài').replace(/^enemy\./,'');
+    async function call(args,okText){
+      if(busy)return;busy=true;paint();
+      try{const r=tt.game?.modAction?.(MOD_ID,'khoi_phuc_linh_thu_rc72',{...args,confirmed:true});if(r&&typeof r.then==='function')await r;status.textContent=okText;}
+      catch(e){status.textContent='Không thực hiện được: '+String(e?.message||e).slice(0,160);}
+      finally{busy=false;armed='';paint();}
+    }
+    function paint(){
+      const run=state().run,data=run?.modData?.[MOD_ID]||{};
+      list.replaceChildren();
+      undo.hidden=!data.petRestoreUndoV1;undo.disabled=busy;
+      if(!run?.nhanVat){list.append(p('Vào kiếp để xem dữ liệu linh thú.'));return;}
+      const rows=vktPetRestoreScan(run,data);
+      if(!rows.length){list.append(p('Không có dữ liệu linh thú bị tách rời. Mọi bản ghi đều khớp với linh thú đang có.'));return;}
+      for(const row of rows){
+        const box=document.createElement('div');box.dataset.vktRestore=row.id;
+        box.style.cssText='display:grid;gap:6px;padding:8px;border:1px solid #bfae94;border-radius:7px;background:#f5ecda';
+        const info=[nameOf(row.template),row.trust!==null?'Tín Nhiệm '+row.trust+'/100':'',row.moments?row.moments+' ký ức':'',row.maps.length+' loại dữ liệu',
+          row.alive?'linh thú vẫn còn, dữ liệu thuộc kiếp/save cũ':'linh thú cũ không còn trong save'].filter(Boolean).join(' · ');
+        box.append(p(info,'font-weight:600'));
+        const targets=vktPetRestoreTargets(run,row);
+        if(!targets.length){box.append(p('Chưa có linh thú cùng loài để nhận dữ liệu. Có lại linh thú rồi mở lại bảng này.','font-size:12.5px'));list.append(box);continue;}
+        const line=document.createElement('div');line.style.cssText='display:flex;flex-wrap:wrap;gap:6px;align-items:center';
+        const sel=document.createElement('select');sel.setAttribute('aria-label','Linh thú nhận dữ liệu');sel.style.cssText='min-height:34px;max-width:100%';
+        for(const t of targets){const o=document.createElement('option');o.value=t.id;const tr=vktPetTrustOf(data,t.id);
+          o.textContent=(t.name||nameOf(t.template))+(tr!==null?' · Tín Nhiệm hiện '+tr:'');sel.append(o);}
+        const go=document.createElement('button');go.type='button';go.disabled=busy;
+        const key=row.id;go.textContent=armed===key?'Bấm lần nữa để xác nhận':(row.alive?'Nhận lại cho kiếp này':'Chuyển sang linh thú này');
+        go.addEventListener('click',()=>{
+          if(armed!==key){armed=key;paint();return;}
+          call({from:row.id,to:sel.value},'Đã chuyển dữ liệu. Dữ liệu cũ của linh thú đích được giữ để hoàn tác.');
+        });
+        line.append(sel,go);box.append(line);
+        box.append(p('Dữ liệu của mod trên linh thú đích (nếu có) sẽ bị thay bằng dữ liệu cũ; có thể hoàn tác một lần.','font-size:12px;opacity:.8'));
+        list.append(box);
+      }
+    }
+    undo.addEventListener('click',()=>{
+      if(armed!=='undo'){armed='undo';undo.textContent='Bấm lần nữa để hoàn tác';return;}
+      undo.textContent='Hoàn tác lần chuyển gần nhất';call({undo:true},'Đã hoàn tác.');
+    });
+    paint();
+    const off=tt.on?.('timePass',()=>{if(!busy)paint();});
+    return ()=>{try{typeof off==='function'&&off();}catch(_){}};
   }
   function vkt36MountArtPanel(el,tt,mod) {
     el.replaceChildren();
@@ -9393,6 +9524,27 @@
         return 'khong_tick';
       }
       // 2.0 Alpha – chỉ gọi trong giao dịch modAction thành công, giữ save và API Ngự Linh gốc.
+      // RC72 · Khôi phục dữ liệu linh thú: người chơi tự chọn nguồn và đích; có hoàn tác một bước.
+      mod.addAction('khoi_phuc_linh_thu_rc72',(ctx,args,h)=>{
+        const run=ctx?.run;
+        if(!run?.nhanVat)userError(tt,'Chưa vào kiếp.');
+        if(args?.confirmed!==true)userError(tt,'Cần xác nhận trước khi chuyển dữ liệu.');
+        const data=readModData(h);
+        if(args?.undo===true){
+          const back=vktPetRestoreUndo(data);
+          if(!back)userError(tt,'Không có lần khôi phục nào để hoàn tác.');
+          h.setData(back);return 'khong_tick';
+        }
+        const from=String(args?.from||''),to=String(args?.to||'');
+        const row=vktPetRestoreScan(run,data).find(r=>r.id===from);
+        if(!row)userError(tt,'Không còn dữ liệu cũ của linh thú này.');
+        const target=vktPetRestoreTargets(run,row).find(p=>p.id===to);
+        if(!target)userError(tt,'Linh thú đích không hợp lệ (phải đang sở hữu và cùng loài).');
+        const {next,moved,undo}=vktPetRestoreApply(run,data,from,to);
+        if(!moved.length)userError(tt,'Không có bản ghi nào để chuyển.');
+        h.setData({...next,petRestoreUndoV1:{...undo,year:Math.floor(Number(run.nam)||0)}});
+        return 'khong_tick';
+      });
       mod.addAction('ngu_thu_tam_giao_20',(ctx,args,h)=>{
         const {run,pet,id,month,scope}=beast20CheckAction(tt,ctx,args,petCore);
         const kind=String(args?.kind||'');
@@ -11317,6 +11469,7 @@
       const getState = () => typeof tt.state === 'function' ? tt.state() : null;
       mod.ui.addPanel({id:'anh_rieng_rc36',title:'Ảnh riêng · Tiên Duyên',fab:false,
         mount(el){return vkt36MountArtPanel(el,tt,mod);}});
+      mod.ui.addPanel({id:'khoi_phuc_rc72',title:'Khôi phục dữ liệu linh thú',fab:false,mount(el){return vktMountPetRestore(el,tt,mod);}});
       vkt36LoadImages().then(ok=>{if(!ok)mod.log('[RC36] IndexedDB chưa khả dụng: ảnh riêng tạm thời chưa có.');});
       installFamiliarNativeBridge(tt, mod, getState);
       // Tự nhận diện giới tính cho linh thú đã Hóa Hình sẵn trong save khi cài/cập nhật mod.

@@ -1,6 +1,6 @@
 /* Vạn Kiếp · Tà Mạch — mod con độc lập của Tiên Duyên 2.0 Beta.2 RC2.
  * Chỉ sử dụng modAction/h.setData, reserveNpc, modifiers và UI đã công bố.
- * Không bắt NPC sau giao chiến, không đổi danh phận/hảo cảm/giới tính game.
+ * RC72: bắt giữ NPC vừa bị đánh bại (combatEnd) bằng reserveNpc; không đổi danh phận/hảo cảm/giới tính game.
  */
 (function () {
   'use strict';
@@ -536,8 +536,259 @@
     return 'khong_tick';
   }
 
+  // ───────── RC72 · Giam Giữ (bắt sau trận thắng) ─────────
+  // Chỉ bắt được NPC vừa bị người chơi đánh bại (sự kiện combatEnd của game), giữ bằng reserveNpc như Dịch Ước.
+  // Không đổi hảo cảm/danh phận/giới tính game. Hai chiều thân mật + thù hận là chỉ số RIÊNG của mod.
+  // Tương tác thân mật (xoa đầu, ôm, gối đùi) chỉ xảy ra khi người bị giữ TỰ NGUYỆN; giam giữ không bao giờ tự thành tình cảm.
+  const CAPTIVE_LABEL = 'Giam giữ Tà Mạch';
+  const MAX_CAPTIVES = 2;
+  const CAP_LOW = 30, CAP_HIGH = 70, HATRED_EXTREME = 85;
+  const CAPTIVE_PLACES = Object.freeze({
+    dia_lao: { name: 'Địa lao', cost: 0, guard: 0.08, calm: 0, needs: 0 },
+    mat_that: { name: 'Mật thất', cost: 80, guard: 0.06, calm: 1, needs: 0 },
+    phong_giam_cao_cap: { name: 'Phòng giam cao cấp', cost: 200, guard: 0.04, calm: 3, needs: 0 },
+    biet_vien: { name: 'Biệt viện', cost: 300, guard: 0.01, calm: 5, needs: 60 }
+  });
+  const CAPTIVE_CARE = Object.freeze({
+    chua_thuong: { name: 'Chữa thương', cost: 60, toCaptive: 6, toCaptor: 5, hatred: -6,
+      text: 'Bạn tự tay đắp thuốc, điều khí chữa thương cho {ten}. Người ấy im lặng nhìn, không còn né tránh như trước.' },
+    dut_an: { name: 'Đút ăn', cost: 30, toCaptive: 5, toCaptor: 4, hatred: -4,
+      text: 'Bát cháo còn ấm. {ten} ngập ngừng một lúc rồi cũng chịu ăn từ tay bạn.' }
+  });
+  const CAPTIVE_INTIMATE = Object.freeze({
+    xoa_dau: { name: 'Xoa đầu', need: 55, text: '{ten} khẽ nghiêng đầu theo tay bạn, ánh mắt dịu đi.' },
+    om: { name: 'Ôm', need: 70, text: '{ten} chủ động dựa vào lòng bạn, lặng yên rất lâu.' },
+    goi_dui: { name: 'Gối đùi', need: 80, text: '{ten} gối đầu lên đùi bạn, thiếp đi trong yên bình.' }
+  });
+  const CAPTIVE_EVENT_KINDS = ['chua_thuong', 'dut_an', 'xoa_dau', 'om', 'goi_dui', 'dao_thoat', 'phan_kich', 'tra_tu_do', 'tu_nguyen_o_lai'];
+  const fill = (text, n) => String(text).replace(/\{ten\}/g, String(n?.ten || 'Người ấy').slice(0, 48));
+  function captiveJobIsMine(n) {
+    const j = n && n.modJob;
+    return !!j && (j.mod === ROOT_ID || j.mod === ID) && j.label === CAPTIVE_LABEL;
+  }
+  function cleanCaptives(raw) {
+    const out = {};
+    for (const [id, c] of Object.entries(cleanObject(raw)).slice(0, MAX_CAPTIVES + 2)) {
+      if (typeof id !== 'string' || !id || id.length > 120 || !c || typeof c !== 'object') continue;
+      out[id] = {
+        since: safeInt(c.since, 0), stage: ['ap_giai', 'moi_bat', 'giam', 'o_lai'].includes(c.stage) ? c.stage : 'giam',
+        stageYear: safeInt(c.stageYear, safeInt(c.since, 0)),
+        place: Object.prototype.hasOwnProperty.call(CAPTIVE_PLACES, c.place) ? c.place : 'dia_lao',
+        toCaptor: clamp(c.toCaptor, 0, 100), toCaptive: clamp(c.toCaptive, 0, 100), hatred: clamp(c.hatred, 0, 100),
+        faction: c.faction === 'chanh' || c.faction === 'ta' ? c.faction : null, core: c.core === true,
+        gender: c.gender === 'nam' || c.gender === 'nu' ? c.gender : null,
+        careYear: safeInt(c.careYear, -999), careCount: clamp(c.careCount, 0, 9),
+        lastTraKhao: safeInt(c.lastTraKhao, -999), lastMove: safeInt(c.lastMove, -999),
+        lastEvent: c.lastEvent && CAPTIVE_EVENT_KINDS.includes(c.lastEvent.kind) ? { kind: c.lastEvent.kind, year: safeInt(c.lastEvent.year, 0) } : null
+      };
+    }
+    return out;
+  }
+  function cleanCaptiveEvents(raw) {
+    return (Array.isArray(raw) ? raw : []).filter(e => e && CAPTIVE_EVENT_KINDS.includes(e.kind) && typeof e.npcId === 'string').slice(-6)
+      .map(e => ({ npcId: e.npcId.slice(0, 120), name: String(e.name || '').slice(0, 48), kind: e.kind, year: safeInt(e.year, 0),
+        faction: e.faction === 'chanh' || e.faction === 'ta' ? e.faction : null, gender: e.gender === 'nam' || e.gender === 'nu' ? e.gender : null }));
+  }
+  function withCaptives(d) {
+    return { ...d, captives: cleanCaptives(d.captives), captureChances: recentLedger(d.captureChances), captiveEvents: cleanCaptiveEvents(d.captiveEvents) };
+  }
+  // Phe gốc của Thánh tử/Thánh nữ (chân truyền): đọc trường chinh_ma của tông môn trong game. Không rõ → null (giữ chân dung thường).
+  function captiveFaction(ctx, run, n) {
+    if (!n || n.factionRank !== 'core_disciple' || typeof n.theLuc !== 'string') return { core: false, faction: null };
+    let cm = run.factionOverlay?.[n.theLuc]?.chinhMa;
+    if (cm === undefined) { try { cm = ctx?.world?.info?.(n.theLuc)?.diaDanh?.chinh_ma; } catch (_) { cm = undefined; } }
+    return { core: true, faction: cm === 'chinh' ? 'chanh' : (cm === 'ma' || cm === 'ta') ? 'ta' : null };
+  }
+  function npcCanCapture(run, id, d) {
+    const n = knownNpc(run, id);
+    if (!n) return 'NPC không còn, chưa gặp hoặc đã qua đời.';
+    if (d.path !== 'ta') return 'Chỉ người theo Tà Mạch mới giam giữ người khác.';
+    if (Object.prototype.hasOwnProperty.call(d.captives, id)) return 'Người này đang bị giữ.';
+    if (Object.prototype.hasOwnProperty.call(d.contracts, id)) return 'Người này đang trong dịch ước.';
+    if (Object.keys(d.captives).length >= MAX_CAPTIVES) return 'Chỉ giữ được tối đa ' + MAX_CAPTIVES + ' người cùng lúc.';
+    if (n.byMod && n.byMod !== ID && n.byMod !== ROOT_ID) return 'NPC do mod ngoài gói Tiên Duyên tạo; không giữ để tránh xung đột.';
+    if (PROTECTED.has(n.danhPhan) || n.danhPhan === 'dao_lu') return 'Không giam giữ đạo lữ hoặc thân nhân.';
+    if (!Number.isFinite(n.namSinh) || Number(run.nam) - n.namSinh < 18) return 'Chỉ áp dụng cho NPC trưởng thành đã xác thực tuổi.';
+    const busy = busyReason(run, n, id);
+    if (busy) return busy;
+    if (d.heat >= 90) return 'Truy xét quá cao, không thể giấu thêm người.';
+    if (yearOf(run) - safeInt(d.captureChances[id], -999) > 1) return 'Chỉ bắt được người vừa bị bạn đánh bại trong năm nay hoặc năm trước.';
+    return '';
+  }
+  // Thân mật chỉ khi người bị giữ tự nguyện: ít thù hận và đủ thân mật với bạn.
+  function captiveWilling(c, kind) {
+    const rule = CAPTIVE_INTIMATE[kind];
+    return !!rule && c.stage !== 'ap_giai' && c.hatred <= CAP_LOW && c.toCaptor >= rule.need;
+  }
+  function captiveEvent(d, run, id, n, c, kind) {
+    const ev = { npcId: id, name: String(n?.ten || '').slice(0, 48), kind, year: yearOf(run), faction: c.faction, gender: c.gender };
+    return { ...d, captiveEvents: [...d.captiveEvents, ev].slice(-6) };
+  }
+  function releaseCaptive(h, run, id) {
+    if (captiveJobIsMine(run.npc?.[id]) && typeof h.releaseNpc === 'function') { try { h.releaseNpc(id); } catch (_) {} }
+  }
+  // Mỗi năm: áp giải → mới bắt về → giam; thù hận dịu theo nơi giữ; có thể đào thoát/phản kích; đủ thân mật thì tự nguyện ở lại.
+  function resolveCaptives(ctx, h, data) {
+    const run = ctx.run, now = yearOf(run);
+    if (!Object.keys(cleanObject(data.captives)).length) return data;
+    let d = withCaptives(data);
+    const captives = { ...d.captives };
+    let changed = false;
+    const roll = typeof h.random === 'function' ? () => h.random() : () => 0.5;
+    for (const [id, c0] of Object.entries(captives)) {
+      const n = run.npc?.[id];
+      if (!n || n.song === false) {
+        delete captives[id]; changed = true;
+        d = journal(d, run, 'Giam giữ · Mất người', 'Người bị giữ không còn trên đời. Cờ giữ người đã được gỡ.');
+        continue;
+      }
+      if (!captiveJobIsMine(n)) {
+        delete captives[id]; changed = true;
+        d = journal(d, run, 'Giam giữ · Mất dấu', String(n.ten).slice(0, 48) + ' không còn trong vòng giữ của bạn (game đã giải phóng người này).');
+        continue;
+      }
+      if (safeInt(c0.stageYear, now) >= now) continue;
+      const c = { ...c0 };
+      const place = CAPTIVE_PLACES[c.place];
+      if (c.stage === 'ap_giai') { c.stage = 'moi_bat'; c.stageYear = now; }
+      else if (c.stage === 'moi_bat') { c.stage = 'giam'; c.stageYear = now; }
+      else c.stageYear = now;
+      c.hatred = clamp(c.hatred - 2 - place.calm, 0, 100);
+      if (c.place === 'biet_vien') c.toCaptor = clamp(c.toCaptor + 1, 0, 100);
+      if (c.stage === 'giam' && c.toCaptor >= CAP_HIGH && c.toCaptive >= CAP_HIGH && c.hatred <= CAP_LOW - 10) {
+        c.stage = 'o_lai'; c.lastEvent = { kind: 'tu_nguyen_o_lai', year: now };
+        d = captiveEvent(d, run, id, n, c, 'tu_nguyen_o_lai');
+        d = journal(d, run, 'Tự nguyện ở lại · ' + String(n.ten).slice(0, 40),
+          String(n.ten).slice(0, 48) + ' nói rằng dù cửa có mở, người ấy cũng muốn ở lại. Từ nay không còn là tù nhân, có thể rời đi bất cứ lúc nào bạn cho phép.');
+      } else if (c.stage !== 'o_lai') {
+        const gap = coercionGap(run, n);
+        const chance = clamp(0.03 + c.hatred / 400 + place.guard - 0.03 * gap, 0, 0.35);
+        if (roll() < chance) {
+          const kind = c.hatred >= HATRED_EXTREME ? 'phan_kich' : 'dao_thoat';
+          releaseCaptive(h, run, id);
+          delete captives[id]; changed = true;
+          d = captiveEvent(d, run, id, n, c, kind);
+          if (kind === 'phan_kich') {
+            const loss = Math.min(Number(run.nhanVat?.linhThach) || 0, 120);
+            if (loss > 0) run.nhanVat.linhThach -= loss;
+            d = changeMeter(d, 8, 2);
+            d = journal(d, run, 'Phản kích · ' + String(n.ten).slice(0, 40), String(n.ten).slice(0, 48) +
+              ' phá vòng giam, đánh trả rồi biến mất. Mất ' + loss + ' linh thạch sửa trận cấm; truy xét tăng. Hảo cảm và danh phận game không đổi.');
+          } else {
+            d = changeMeter(d, 4, 0);
+            d = journal(d, run, 'Đào thoát · ' + String(n.ten).slice(0, 40), String(n.ten).slice(0, 48) + ' lợi dụng sơ hở canh gác mà trốn thoát.');
+          }
+          continue;
+        }
+      }
+      // Gia hạn cờ giữ người mỗi năm.
+      if (typeof h.reserveNpc === 'function' && typeof h.releaseNpc === 'function') {
+        try { h.releaseNpc(id); h.reserveNpc(id, { label: CAPTIVE_LABEL, until: now + 1 }); } catch (_) {}
+      }
+      captives[id] = c; changed = true;
+    }
+    return changed ? { ...d, captives } : d;
+  }
   function installActions(tt, mod) {
     mod.addAction('vkt_ta_mach_duyen_su_mon', (ctx, args, h) => proposeSchoolBond(tt, ctx, args, h));
+    // RC72 · Giam Giữ: ghi cơ hội bắt (sau trận thắng), bắt, và tương tác.
+    mod.addAction('vkt_ta_mach_co_hoi_bat', (ctx, args, h) => {
+      const run = requireRun(tt, ctx, args);
+      const d = withCaptives(current(run, h.data()));
+      const id = String(args.npcId || '');
+      const n = knownNpc(run, id);
+      if (!n || d.path !== 'ta' || d.captives[id]) return 'khong_tick';
+      h.setData({ ...d, captureChances: recentLedger({ ...d.captureChances, [id]: yearOf(run) }) });
+      return 'khong_tick';
+    });
+    mod.addAction('vkt_ta_mach_bat_giu', (ctx, args, h) => {
+      const run = requireRun(tt, ctx, args);
+      let d = withCaptives(current(run, h.data()));
+      const id = String(args.npcId || '');
+      const denial = npcCanCapture(run, id, d);
+      if (denial) userError(tt, denial);
+      const n = run.npc[id];
+      const chances = { ...d.captureChances }; delete chances[id];
+      const gap = coercionGap(run, n);
+      if (h.random() >= clamp(0.55 + 0.1 * gap, 0.25, 0.9)) {
+        h.setData(journal({ ...d, captureChances: chances }, run, 'Bắt giữ bất thành',
+          String(n.ten).slice(0, 48) + ' gắng gượng phá vòng trói rồi chạy thoát. Không đổi hảo cảm hay danh phận.'));
+        return 'khong_tick';
+      }
+      try { h.reserveNpc(id, { label: CAPTIVE_LABEL, until: yearOf(run) + 1 }); }
+      catch (e) { userError(tt, 'Game không cho giữ người này lúc này: ' + String(e && e.message || e).slice(0, 120)); }
+      const who = captiveFaction(ctx, run, n);
+      const foe = FOES.has(n.danhPhan);
+      const c = { since: yearOf(run), stage: 'ap_giai', stageYear: yearOf(run), place: 'dia_lao', toCaptor: 10, toCaptive: 10,
+        hatred: foe ? 60 : 40, faction: who.faction, core: who.core, gender: n.gioiTinh === 'nam' || n.gioiTinh === 'nu' ? n.gioiTinh : null,
+        careYear: -999, careCount: 0, lastTraKhao: -999, lastMove: -999, lastEvent: null };
+      d = changeMeter({ ...d, captureChances: chances, captives: { ...d.captives, [id]: c } }, 6, 4);
+      h.setData(journal(d, run, 'Bắt giữ · ' + String(n.ten).slice(0, 40),
+        String(n.ten).slice(0, 48) + ' bị trói giải về. Đây là giam giữ, không phải tình cảm: thân mật chỉ đến khi người ấy tự nguyện.'));
+      return 'khong_tick';
+    });
+    mod.addAction('vkt_ta_mach_giam_giu', (ctx, args, h) => {
+      const run = requireRun(tt, ctx, args);
+      let d = withCaptives(current(run, h.data()));
+      const id = String(args.npcId || ''), act = String(args.act || '');
+      const c0 = d.captives[id], n = knownNpc(run, id);
+      if (!c0 || !n) userError(tt, 'Người này không còn trong vòng giữ.');
+      if (!captiveJobIsMine(n)) userError(tt, 'Game đã giải phóng người này; hãy mở lại bảng.');
+      const c = { ...c0 }, y = yearOf(run), name = String(n.ten).slice(0, 48);
+      const setCaptive = (next) => ({ ...next, captives: { ...next.captives, [id]: c } });
+      if (act === 'tra_tu_do') {
+        releaseCaptive(h, run, id);
+        const captives = { ...d.captives }; delete captives[id];
+        d = captiveEvent({ ...d, captives }, run, id, n, c, 'tra_tu_do');
+        d = changeMeter(d, -4, c.stage === 'o_lai' ? 0 : -2);
+        h.setData(journal(d, run, 'Trả tự do · ' + name, name + (c.stage === 'o_lai' ? ' cúi chào rồi rời đi, hẹn ngày gặp lại.' : ' được thả. Người ấy đi không ngoảnh lại.')));
+        return 'khong_tick';
+      }
+      if (act === 'doi_cho') {
+        const place = String(args.place || ''), info = CAPTIVE_PLACES[place];
+        if (!info || place === c.place) userError(tt, 'Nơi giữ không hợp lệ.');
+        if (c.lastMove === y) userError(tt, 'Mỗi năm chỉ đổi nơi giữ một lần.');
+        if (c.toCaptor < info.needs) userError(tt, info.name + ' cần người ấy thân mật với bạn từ ' + info.needs + '.');
+        charge(tt, run, info.cost);
+        c.place = place; c.lastMove = y;
+        h.setData(journal(setCaptive(d), run, 'Đổi nơi giữ · ' + name, name + ' được chuyển sang ' + info.name + '.'));
+        return 'khong_tick';
+      }
+      if (c.stage === 'ap_giai') userError(tt, 'Đang áp giải về, sang năm mới tương tác được.');
+      if (act === 'tra_khao') {
+        if (c.stage === 'o_lai') userError(tt, 'Người tự nguyện ở lại không còn là tù nhân.');
+        if (c.lastTraKhao === y) userError(tt, 'Mỗi năm chỉ tra khảo một lần.');
+        const gain = 40 + Math.floor(h.random() * 81);
+        run.nhanVat.linhThach = (Number(run.nhanVat.linhThach) || 0) + gain;
+        c.toCaptor = clamp(c.toCaptor - 10, 0, 100); c.hatred = clamp(c.hatred + 12, 0, 100); c.lastTraKhao = y;
+        if (c.stage === 'moi_bat') { c.stage = 'giam'; c.stageYear = y; }
+        d = changeMeter(setCaptive(d), 2, 3, 1);
+        h.setData(journal(d, run, 'Tra khảo · ' + name, 'Moi được tin tức đổi lấy ' + gain + ' linh thạch. Thù hận của ' + name + ' tăng.'));
+        return 'khong_tick';
+      }
+      const care = CAPTIVE_CARE[act], soft = CAPTIVE_INTIMATE[act];
+      if (!care && !soft) userError(tt, 'Hành động không hợp lệ.');
+      if (c.careYear !== y) { c.careYear = y; c.careCount = 0; }
+      if (c.careCount >= 2) userError(tt, 'Mỗi năm chỉ chăm sóc, gần gũi mỗi người hai lần.');
+      c.careCount += 1;
+      if (care) {
+        charge(tt, run, care.cost);
+        c.toCaptive = clamp(c.toCaptive + care.toCaptive, 0, 100); c.toCaptor = clamp(c.toCaptor + care.toCaptor, 0, 100);
+        c.hatred = clamp(c.hatred + care.hatred, 0, 100); c.lastEvent = { kind: act, year: y };
+        d = captiveEvent(setCaptive(d), run, id, n, c, act);
+        h.setData(journal(d, run, care.name + ' · ' + name, fill(care.text, n)));
+        return 'khong_tick';
+      }
+      if (!captiveWilling(c0, act)) {
+        c.toCaptor = clamp(c.toCaptor - 2, 0, 100);
+        h.setData(journal(setCaptive(d), run, soft.name + ' · bị từ chối', name + ' lùi lại, không muốn. Bạn dừng tay; thân mật chỉ đến khi người ấy tự nguyện.'));
+        return 'khong_tick';
+      }
+      c.toCaptor = clamp(c.toCaptor + 3, 0, 100); c.toCaptive = clamp(c.toCaptive + 3, 0, 100); c.lastEvent = { kind: act, year: y };
+      d = captiveEvent(setCaptive(d), run, id, n, c, act);
+      h.setData(journal(d, run, soft.name + ' · ' + name, fill(soft.text, n)));
+      return 'khong_tick';
+    });
     mod.addAction('vkt_ta_mach_mo_bang', () => {
       mod.ui?.openPanel?.('ta_mach');
       return 'khong_tick';
@@ -555,6 +806,10 @@
         const released = Object.keys(before.contracts);
         for (const id of released) if (jobIsMine(run.npc?.[id])) h.releaseNpc(id);
         d = { ...d, contracts: {} };
+        // RC72: về Chính Đạo thì thả mọi người đang bị giữ.
+        const held = withCaptives(d);
+        for (const [cid, c] of Object.entries(held.captives)) { releaseCaptive(h, run, cid); d = captiveEvent(withCaptives(d), run, cid, run.npc?.[cid], c, 'tra_tu_do'); }
+        d = { ...d, captives: {}, captureChances: {} };
         d = changeMeter(d, -28, -12);
         d = journal(d, run, 'Trở về Chính Đạo', 'Buông tà ấn và giải mọi dịch ước. Nhân quả cũ không thể một đêm xóa sạch.');
       } else {
@@ -778,6 +1033,7 @@
       if (!raw || raw.schema !== DATA_SCHEMA || raw.scope !== scopeOf(run)) return;
       const d = current(run, raw);
       let next = resolveContracts(ctx, h, d);
+      next = resolveCaptives(ctx, h, next);
       const y = yearOf(run);
       // Áp lực truy xét chỉ là hao phí vật tư trong Tà Mạch, KHÔNG tạo truy sát NPC game.
       if (next.path === 'ta' && next.heat >= 70 && y > safeInt(next.lastInquiryYear, -999)) {
@@ -861,6 +1117,33 @@
       return button('Cầu duyên · ' + n.ten, () => callAction('vkt_ta_mach_duyen_su_mon',
         {npcId:id, tie}, detail + ' Nếu từ chối, quan hệ hiện tại được giữ. Cần gặp mặt, 75 hảo cảm. Mỗi năm ngỏ lời một lần với mỗi người.'));
     }
+    // RC72: thắng trận với NPC → ghi cơ hội bắt giữ. Ghi sau khi trận đã khép (không gọi modAction giữa trận).
+    const pendingChances = new Map();
+    const flushChances = () => {
+      const run = tt.state()?.run;
+      if (!run || !pendingChances.size || run.tran || run.active) return;
+      for (const [id, yr] of [...pendingChances]) {
+        pendingChances.delete(id);
+        if (yearOf(run) - yr > 1 || !run.npc?.[id] || run.npc[id].song === false) continue;
+        try {
+          Promise.resolve(tt.game.modAction(ID, 'vkt_ta_mach_co_hoi_bat', { ...signature(run), npcId: id }))
+            .then(() => mod.ui.toast('Tà Mạch: có thể bắt giữ ' + String(run.npc[id]?.ten || 'người vừa bại trận').slice(0, 40) + ' (mở bảng Tà Mạch).'))
+            .catch(error => mod.log('[Tà Mạch] Chưa ghi được cơ hội bắt:', String(error)));
+        } catch (error) { mod.log('[Tà Mạch] Chưa ghi được cơ hội bắt:', String(error)); }
+      }
+    };
+    try {
+      tt.on?.('combatEnd', (a, b) => {
+        const p = a && a.result ? a : b && b.result ? b : null;
+        if (!p || p.result !== 'win' || !Array.isArray(p.enemies)) return;
+        const run = tt.state()?.run;
+        if (!run || current(run, run.modData?.[ID]).path !== 'ta') return;
+        for (const id of [...new Set(p.enemies)].slice(0, 6))
+          if (typeof id === 'string' && run.npc?.[id] && run.npc[id].song !== false) pendingChances.set(id, yearOf(run));
+        setTimeout(flushChances, 0);
+      });
+      tt.subscribe?.(() => { if (pendingChances.size) setTimeout(flushChances, 0); });
+    } catch (error) { mod.log('[Tà Mạch] Không nghe được combatEnd:', String(error)); }
     let rosterOpen = false, rosterScope = '', sectFilter = '', statusFilter = '', titleFilter = '', realmFilter = '', rosterPage = 0;
     const statusOf = (r,d) => jobIsMine(r.npc) && d.contracts[r.id] ? 'Đang dịch ước' :
       r.npc.chuaGap ? 'Chưa gặp' : FOES.has(r.npc.danhPhan) ? 'Địch đối' :
@@ -1104,6 +1387,90 @@
         }
       } else contracts.append(small('Chưa có NPC trưởng thành, đã quen biết để lựa chọn.'));
       const completed = Object.keys(d.storyChoices || {}).length;
+      // RC72 · Giam Giữ
+      {
+        const dc = withCaptives(d);
+        const held = Object.entries(dc.captives);
+        const box = section(el, `Giam Giữ (${held.length}/${MAX_CAPTIVES})`);
+        box.append(small('Chỉ bắt được người vừa bị bạn đánh bại trong trận (năm nay hoặc năm trước). Giam giữ không phải tình cảm: xoa đầu, ôm, gối đùi chỉ xảy ra khi người ấy TỰ NGUYỆN (ít thù hận, đủ thân mật). Hai chiều thân mật và thù hận là chỉ số riêng của mod; hảo cảm, danh phận game không đổi.'));
+        const P = window.vktTienDuyenPortraits, tm = P?.taMach;
+        const img = (src, ratio, w) => {
+          const i = node('img', undefined, `display:block;width:${w};aspect-ratio:${ratio};object-fit:${ratio === '16/9' ? 'contain' : 'cover'};border-radius:6px;background:rgba(160,140,110,.15)`);
+          i.loading = 'lazy'; i.alt = ''; i.src = src; i.onerror = () => i.remove(); return i;
+        };
+        const stageName = { ap_giai: 'Đang áp giải', moi_bat: 'Mới bắt về', giam: 'Đang giam', o_lai: 'Tự nguyện ở lại' };
+        const y = yearOf(run);
+        if (d.path !== 'ta') box.append(small('Chọn Tà Mạch để giam giữ.'));
+        const chances = Object.entries(dc.captureChances).filter(([id, yr]) => !dc.captives[id] && y - yr <= 1 && run.npc?.[id]);
+        for (const [id, yr] of chances) {
+          const n = run.npc[id], why = npcCanCapture(run, id, dc), line = row();
+          line.append(node('span', `${n.ten || id} · bị bạn đánh bại năm ${yr}`));
+          if (!why) line.append(button('Bắt giữ', () => callAction('vkt_ta_mach_bat_giu', { npcId: id },
+            'Bắt giữ ' + (n.ten || 'người này') + '? Thành bại tùy chênh lệch cảnh giới; thất bại thì người ấy chạy thoát. Bắt được thì truy xét +6, nghiệp +4.')));
+          else line.append(small(why));
+          box.append(line);
+        }
+        if (!held.length && !chances.length && d.path === 'ta') box.append(small('Chưa có ai. Thắng một trận với NPC để có cơ hội bắt giữ.'));
+        for (const [id, c] of held) {
+          const n = run.npc?.[id];
+          const card = node('div', undefined, 'border:1px solid rgba(160,140,110,.55);border-radius:8px;padding:8px;margin:8px 0;display:grid;gap:6px');
+          card.dataset.vktCaptive = id;
+          const base = { faction: c.faction, gender: c.gender };
+          const ev = c.lastEvent && c.lastEvent.year === y ? tm?.pick?.({ ...base, event: c.lastEvent.kind, willing: true }) : null;
+          const banner = ev?.file ? tm.url({ ...base, event: c.lastEvent.kind, willing: true }) : tm?.background?.(c.place)?.url;
+          if (banner) card.append(img(banner, '16/9', '100%'));
+          const head = node('div', undefined, 'display:flex;gap:8px;align-items:flex-start');
+          const scene = c.stage === 'ap_giai' ? 'ap_giai' : c.stage === 'moi_bat' ? 'moi_bat' : c.lastTraKhao === y ? 'tra_khao' : null;
+          const portrait = P?.customNpc?.(id) || tm?.url?.({ ...base, scene, hatred: c.hatred, hatredExtremeAt: HATRED_EXTREME,
+            closenessToCaptor: c.toCaptor, closenessToCaptive: c.toCaptive, highAt: CAP_HIGH, lowAt: CAP_LOW });
+          if (portrait) head.append(img(portrait, '3/4', '84px'));
+          const info = node('div', undefined, 'font-size:13px;line-height:1.5');
+          info.append(node('strong', n?.ten || id));
+          info.append(node('div', `${stageName[c.stage]} · ${CAPTIVE_PLACES[c.place].name}${c.core ? ' · Chân truyền ' + (c.faction === 'chanh' ? 'chính đạo' : c.faction === 'ta' ? 'tà đạo' : '') : ''}`));
+          info.append(node('div', `Người ấy với bạn ${c.toCaptor}/100 · Bạn với người ấy ${c.toCaptive}/100 · Thù hận ${c.hatred}/100`, 'opacity:.85'));
+          head.append(info); card.append(head);
+          const acts = row();
+          if (c.stage === 'ap_giai') acts.append(small('Đang áp giải về, sang năm mới tương tác được.'));
+          else {
+            const careLeft = c.careYear === y ? Math.max(0, 2 - c.careCount) : 2;
+            if (c.stage !== 'o_lai' && c.lastTraKhao !== y) acts.append(button('Tra khảo', () => callAction('vkt_ta_mach_giam_giu', { npcId: id, act: 'tra_khao' },
+              'Tra khảo ' + (n?.ten || 'người này') + ': được 40–120 linh thạch, người ấy bớt thân mật 10 và thù hận +12. Mỗi năm một lần.')));
+            if (careLeft > 0) {
+              for (const [k, v] of Object.entries(CAPTIVE_CARE)) acts.append(button(`${v.name} · ${v.cost} LT`, () => callAction('vkt_ta_mach_giam_giu', { npcId: id, act: k })));
+              for (const [k, v] of Object.entries(CAPTIVE_INTIMATE)) {
+                if (captiveWilling(c, k)) acts.append(button(v.name, () => callAction('vkt_ta_mach_giam_giu', { npcId: id, act: k })));
+              }
+            }
+            card.append(acts);
+            card.append(small(`Chăm sóc, gần gũi còn ${careLeft}/2 lượt năm nay. ` + Object.values(CAPTIVE_INTIMATE).map(v => `${v.name}: cần thân mật ≥ ${v.need}`).join(' · ') + `, thù hận ≤ ${CAP_LOW}.`));
+          }
+          const move = row();
+          const options = Object.entries(CAPTIVE_PLACES).filter(([k, v]) => k !== c.place && c.toCaptor >= v.needs);
+          if (options.length && c.lastMove !== y) {
+            let pick = options[0][0];
+            move.append(kit.select({ options: options.map(([k, v]) => ({ value: k, label: v.name + (v.cost ? ' · ' + v.cost + ' LT' : '') })), value: pick, onChange: v => { pick = v; } }));
+            move.append(button('Chuyển nơi giữ', () => callAction('vkt_ta_mach_giam_giu', { npcId: id, act: 'doi_cho', place: pick })));
+          }
+          move.append(button('Trả tự do', () => callAction('vkt_ta_mach_giam_giu', { npcId: id, act: 'tra_tu_do' },
+            'Thả ' + (n?.ten || 'người này') + ' đi? Truy xét giảm 4. Không đổi hảo cảm hay danh phận game.')));
+          card.append(move);
+          box.append(card);
+        }
+        const past = dc.captiveEvents.filter(e => ['dao_thoat', 'phan_kich', 'tra_tu_do', 'tu_nguyen_o_lai'].includes(e.kind)).slice(-3).reverse();
+        if (past.length) {
+          box.append(node('div', 'Biến cố gần đây', 'font-weight:700;margin-top:8px'));
+          const names = { dao_thoat: 'Đào thoát', phan_kich: 'Phản kích', tra_tu_do: 'Trả tự do', tu_nguyen_o_lai: 'Tự nguyện ở lại' };
+          const grid = node('div', undefined, 'display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px');
+          for (const e of past) {
+            const fig = node('figure', undefined, 'margin:0;font-size:12px');
+            const src = tm?.url?.({ faction: e.faction, gender: e.gender, event: e.kind, escaped: e.kind !== 'tu_nguyen_o_lai', released: e.kind === 'tra_tu_do' });
+            if (src) fig.append(img(src, '16/9', '100%'));
+            fig.append(node('figcaption', `${names[e.kind]} · ${e.name} · năm ${e.year}`));
+            grid.append(fig);
+          }
+          box.append(grid);
+        }
+      }
       const stories = section(el, `IV · Tà Đạo Duyên Ký (${completed}/20 hồi đã trải)`);
       stories.append(small('4 tuyến truyện, 20 hồi viết sẵn, hai lựa chọn/hồi. Mỗi tuyến có nhánh loại trừ, nên một kiếp trải được tối đa 16 hồi. Mỗi hồi chỉ nhận hậu quả một lần; muốn đọc lại xem Nhật Ký.'));
       stories.append(kit.select({ options: Object.entries(STORY_ARCS).map(([id, arc]) => ({value:id, label:arc.title})),
@@ -1135,7 +1502,7 @@
         history.append(node('strong', `Năm ${entry.year} · ${entry.title}`, 'font-size:12px;display:block;margin:8px 0 1px'));
         history.append(small(entry.text));
       }
-      el.append(small('Chưa hỗ trợ: bắt giam sau trận, ấn phong giam giữ, truy sát chiến đấu tự động, tranh theo nhánh. Xem API_CHO.md.'));
+      el.append(small('Chưa hỗ trợ: ấn phong giam giữ, truy sát chiến đấu tự động.'));
     }
     mod.ui.addPanel({ id: 'ta_mach', title: 'Tà Mạch', fab: false, mount(el) {
       const repaint = () => draw(el);

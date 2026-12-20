@@ -1,0 +1,236 @@
+[
+ [
+  "Khôi phục dữ liệu linh thú",
+  "Restore spirit beast data",
+  "恢复灵兽数据",
+  0
+ ],
+ [
+  "Lấy lại Tín Nhiệm, ký ức của linh thú khi mod lỗi làm mất linh thú",
+  "Recover Trust and memories when a mod error removed your spirit beast",
+  "在模组出错导致灵兽丢失时，找回信任与记忆",
+  0
+ ],
+ [
+  "Khi mod bị lỗi hoặc thiếu lúc game nạp save (thường ngay sau khi game cập nhật), game tự gỡ các linh thú thuộc mod khỏi save nhưng vẫn giữ dữ liệu riêng của mod. Có lại linh thú thì đó là cá thể mới, nên Tín Nhiệm, ký ức, cốt truyện trông như bị xóa. Bảng này chuyển dữ liệu cũ sang linh thú cùng loài bạn đang có.",
+  "When the mod errors or is missing while the game loads a save (usually right after a game update), the game removes the mod's spirit beasts from the save but keeps the mod's own data. A beast you get back is a new individual, so Trust, memories and story look wiped. This panel moves the old data onto a beast of the same species that you own now.",
+  "当游戏读档时模组出错或缺失（通常在游戏更新后），游戏会把属于模组的灵兽从存档中移除，但保留模组自身的数据。重新获得的灵兽是新个体，所以信任、记忆、剧情看起来像被清空。此面板可把旧数据转移到你现有的同种灵兽身上。",
+  0
+ ],
+ [
+  "Cách tránh: khi game báo thiếu mod hoặc mod lỗi, đừng chơi tiếp lúc thiếu mod. Cài bản mod mới nhất trước rồi mới mở lại save. Thân thiết, cảnh giới, kỹ năng của chính game không nằm trong dữ liệu mod nên không khôi phục được ở đây.",
+  "How to avoid it: when the game says a mod is missing or broken, do not keep playing without it. Install the latest mod first, then reopen the save. The game's own Closeness, realm and skills are not mod data and cannot be restored here.",
+  "避免方法：游戏提示缺少模组或模组出错时，不要在缺少模组的情况下继续游玩。先安装最新版模组，再重新打开存档。游戏自身的亲密度、境界、技能不属于模组数据，无法在此恢复。",
+  0
+ ],
+ [
+  "Hoàn tác lần chuyển gần nhất",
+  "Undo the last transfer",
+  "撤销最近一次转移",
+  0
+ ],
+ [
+  "Bấm lần nữa để xác nhận",
+  "Click again to confirm",
+  "再次点击以确认",
+  0
+ ],
+ [
+  "Bấm lần nữa để hoàn tác",
+  "Click again to undo",
+  "再次点击以撤销",
+  0
+ ],
+ [
+  "Chuyển sang linh thú này",
+  "Move to this beast",
+  "转移到这只灵兽",
+  0
+ ],
+ [
+  "Nhận lại cho kiếp này",
+  "Reclaim for this life",
+  "为本世领回",
+  0
+ ],
+ [
+  "Vào kiếp để xem dữ liệu linh thú.",
+  "Enter a life to see spirit beast data.",
+  "进入一世以查看灵兽数据。",
+  0
+ ],
+ [
+  "Không có dữ liệu linh thú bị tách rời. Mọi bản ghi đều khớp với linh thú đang có.",
+  "No detached spirit beast data. Every record matches a beast you own.",
+  "没有脱离的灵兽数据。所有记录都与现有灵兽相符。",
+  0
+ ],
+ [
+  "Chưa có linh thú cùng loài để nhận dữ liệu. Có lại linh thú rồi mở lại bảng này.",
+  "No beast of the same species to receive the data. Get the beast again, then reopen this panel.",
+  "还没有可接收数据的同种灵兽。重新获得灵兽后再打开此面板。",
+  0
+ ],
+ [
+  "Dữ liệu của mod trên linh thú đích (nếu có) sẽ bị thay bằng dữ liệu cũ; có thể hoàn tác một lần.",
+  "The mod's data on the target beast (if any) will be replaced by the old data; you can undo once.",
+  "目标灵兽上的模组数据（如有）将被旧数据替换；可撤销一次。",
+  0
+ ],
+ [
+  "Đã chuyển dữ liệu. Dữ liệu cũ của linh thú đích được giữ để hoàn tác.",
+  "Data moved. The target beast's previous data is kept for undo.",
+  "数据已转移。目标灵兽原有数据已保留以便撤销。",
+  0
+ ],
+ [
+  "Đã hoàn tác.",
+  "Undone.",
+  "已撤销。",
+  0
+ ],
+ [
+  "linh thú cũ không còn trong save",
+  "the old beast is no longer in the save",
+  "旧灵兽已不在存档中",
+  0
+ ],
+ [
+  "linh thú vẫn còn, dữ liệu thuộc kiếp/save cũ",
+  "the beast is still here; the data belongs to an older life/save",
+  "灵兽仍在，数据属于旧一世／旧存档",
+  0
+ ],
+ [
+  "Chỉ bắt được người vừa bị bạn đánh bại trong trận (năm nay hoặc năm trước). Giam giữ không phải tình cảm: xoa đầu, ôm, gối đùi chỉ xảy ra khi người ấy TỰ NGUYỆN (ít thù hận, đủ thân mật). Hai chiều thân mật và thù hận là chỉ số riêng của mod; hảo cảm, danh phận game không đổi.",
+  "You can only capture someone you just defeated in battle (this year or last year). Captivity is not affection: head pats, hugs and lap pillows only happen when the person is WILLING (little hatred, enough closeness). Two-way closeness and hatred are the mod's own stats; the game's affinity and relationship stay unchanged.",
+  "只能擒获刚在战斗中被你击败的人（今年或去年）。囚禁不等于感情：摸头、拥抱、膝枕只在对方自愿时发生（仇恨少、亲密度足够）。双向亲密度与仇恨是模组自身的数值；游戏好感与名分不变。",
+  0
+ ],
+ [
+  "Chọn Tà Mạch để giam giữ.",
+  "Choose the Heterodox Lineage to hold captives.",
+  "选择邪脉后才能囚禁他人。",
+  0
+ ],
+ [
+  "Chưa có ai. Thắng một trận với NPC để có cơ hội bắt giữ.",
+  "No one yet. Win a battle against an NPC for a chance to capture them.",
+  "暂无。与NPC交战获胜即可获得擒获机会。",
+  0
+ ],
+ [
+  "Bắt giữ",
+  "Capture",
+  "擒获",
+  0
+ ],
+ [
+  "Tra khảo",
+  "Interrogate",
+  "审讯",
+  0
+ ],
+ [
+  "Trả tự do",
+  "Set free",
+  "放归自由",
+  0
+ ],
+ [
+  "Chuyển nơi giữ",
+  "Move to another place",
+  "转移关押地",
+  0
+ ],
+ [
+  "Đang áp giải",
+  "Being escorted",
+  "押解中",
+  0
+ ],
+ [
+  "Mới bắt về",
+  "Just captured",
+  "初擒归来",
+  0
+ ],
+ [
+  "Đang giam",
+  "Held",
+  "关押中",
+  0
+ ],
+ [
+  "Tự nguyện ở lại",
+  "Chooses to stay",
+  "自愿留下",
+  0
+ ],
+ [
+  "Đang áp giải về, sang năm mới tương tác được.",
+  "Still being escorted; you can interact next year.",
+  "尚在押解途中，明年才能互动。",
+  0
+ ],
+ [
+  "Biến cố gần đây",
+  "Recent events",
+  "近期变故",
+  0
+ ],
+ [
+  "Địa lao",
+  "Dungeon",
+  "地牢",
+  0
+ ],
+ [
+  "Mật thất",
+  "Secret Chamber",
+  "密室",
+  0
+ ],
+ [
+  "Phòng giam cao cấp",
+  "Luxury Cell",
+  "上等囚室",
+  0
+ ],
+ [
+  "Biệt viện",
+  "Detached Manor",
+  "别院",
+  0
+ ],
+ [
+  "Chữa thương",
+  "Tend wounds",
+  "疗伤",
+  0
+ ],
+ [
+  "Đút ăn",
+  "Hand-feed",
+  "喂食",
+  0
+ ],
+ [
+  "Đào thoát",
+  "Escape",
+  "逃脱",
+  0
+ ],
+ [
+  "Phản kích",
+  "Counterattack",
+  "反击",
+  0
+ ],
+ [
+  "Chưa hỗ trợ: ấn phong giam giữ, truy sát chiến đấu tự động.",
+  "Not supported yet: sealing captives, automatic pursuit battles.",
+  "尚未支持：封印囚禁、自动追杀战斗。",
+  0
+ ]
+]

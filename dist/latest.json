@@ -1,24 +1,24 @@
 {
  "schema": 1,
  "id": "van_kiep_tien_tai",
- "version": "2.0.0-beta.2-rc.71",
+ "version": "2.0.0-beta.2-rc.72",
  "released": "2026-12-20",
  "min_game": "0.3.3",
- "notes": "Nối đủ 64 tranh Tà Mạch (URL có phiên bản), quy tắc chọn tranh theo sự kiện/thù hận/thân mật hai chiều; xem trước trong Ảnh riêng.",
+ "notes": "Tà Mạch · Giam Giữ (bắt sau trận thắng, tranh theo trạng thái) và bảng Khôi phục dữ liệu linh thú khi mod lỗi làm mất linh thú.",
  "changelog": [
+  "Giam Giữ Tà Mạch; Khôi phục dữ liệu linh thú.",
   "64 tranh Tà Mạch + quy tắc chọn tranh mở rộng (chờ tính năng bắt giữ).",
   "8 ảnh Tà Mạch + quy tắc chọn ảnh theo cảnh/thân mật hai chiều (chờ tính năng bắt giữ).",
   "19 ảnh RC68 chuyển sang Cloudinary, gói cài nhẹ hơn.",
   "7 cảnh Ôm/Gối đùi mới; thư viện 12 chân dung mẫu trong Ảnh riêng.",
-  "Huyền Dực Bức hóa hình có chân dung; thêm bộ rà ảnh linh thú tự động.",
-  "Thêm 52 câu dịch EN/ZH còn thiếu và sửa 33 câu; giữ thuật ngữ đã chốt."
+  "Huyền Dực Bức hóa hình có chân dung; thêm bộ rà ảnh linh thú tự động."
  ],
  "page": "https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates",
  "packages": {
   "install": {
    "url": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/tien_duyen_cai_dat.zip",
-   "size": 13892597,
-   "sha256": "78def7e4cef6295bafe661bd974b7fa43ddaab49e604efbc2788a0528082aabd"
+   "size": 13906812,
+   "sha256": "2ccd968fa9f913331c6c04a16fffe163230a82884a3bee99684b3b9e3c103328"
   }
  },
  "previous": []
