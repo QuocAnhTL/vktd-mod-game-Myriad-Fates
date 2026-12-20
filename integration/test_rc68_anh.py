@@ -3,8 +3,13 @@ from pathlib import Path
 code=(Path(__file__).resolve().parent/'test_rc40_ui.py').read_text().split('with sync_playwright() as p:')[0]
 exec(code)
 UI=Path(__file__).resolve().parent.parent/'ui'
+CLOUD=Path(__file__).resolve().parent.parent/'docs'/'anh_goc_cloud'
 def serve(route):
     url=route.request.url
+    if url.startswith('https://res.cloudinary.com/y9t6jwmc/image/upload/'):
+        f=CLOUD/url.rsplit('/',1)[-1].split('?')[0]
+        if f.exists(): return route.fulfill(status=200,body=f.read_bytes(),headers={'content-type':'image/webp'})
+        return route.fulfill(status=404,body='')
     if '/mods/van_kiep_tien_tai/ui/' in url:
         f=UI/url.split('/ui/')[-1].split('?')[0]
         if f.exists(): return route.fulfill(status=200,body=f.read_bytes(),headers={'content-type':'image/webp'})
@@ -14,7 +19,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
     for w,h in ((1280,860),(390,844)):
         page=b.new_page(viewport={'width':w,'height':h});errs=[];page.on('pageerror',lambda e:errs.append(str(e)))
-        page.route('http://game.test/**',serve);page.goto('http://game.test/')
+        page.route('http://game.test/**',serve);page.route('https://res.cloudinary.com/**',serve);page.goto('http://game.test/')
         page.add_script_tag(content=src);page.evaluate(fixture)
         page.evaluate("""()=>{state.run={seed:'s',kiep:1,nam:70,nhanVat:{ten:'A',canhGioi:3,tuiDo:{},familiars:[]},npc:{n1:{ten:'Lâm Thanh',song:true}},modData:{}};
           const el=document.createElement('div');el.id='art';document.body.append(el);window.artOff=panels.get('anh_rieng_rc36').mount(el);}""")

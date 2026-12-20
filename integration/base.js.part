@@ -833,7 +833,26 @@
     'kim_mao_thu_nu_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/kim_mao_thu_nu_hug.webp',
     'kim_mao_thu_nu_lap.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/kim_mao_thu_nu_lap.webp',
     'kim_mao_thu_thu_so_duoi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/kim_mao_thu_thu_so_duoi.webp',
-    'kim_mao_thu_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/kim_mao_thu_thu_xoa_dau.webp',
+    'kim_mao_thu_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/kim_mao_thu_thu_xoa_dau.webp',    // RC69: 19 ảnh RC68 đã lên Cloudinary (khớp từng byte với docs/anh_goc_cloud/).
+    'bach_hac_nu_lap.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bach_hac_nu_lap.webp',
+    'benh_kieu_ghen_tuong_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/benh_kieu_ghen_tuong_nam.webp',
+    'benh_kieu_ghen_tuong_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/benh_kieu_ghen_tuong_nu.webp',
+    'benh_kieu_kiem_soat_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/benh_kieu_kiem_soat_nam.webp',
+    'benh_kieu_kiem_soat_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/benh_kieu_kiem_soat_nu.webp',
+    'benh_kieu_si_tinh_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/benh_kieu_si_tinh_nam.webp',
+    'benh_kieu_si_tinh_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/benh_kieu_si_tinh_nu.webp',
+    'benh_kieu_tu_huy_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/benh_kieu_tu_huy_nam.webp',
+    'benh_kieu_tu_huy_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/benh_kieu_tu_huy_nu.webp',
+    'chanh_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/chanh_dao_nam.webp',
+    'chanh_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/chanh_dao_nu.webp',
+    'ngan_giac_loc_nam_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ngan_giac_loc_nam_hug.webp',
+    'ngan_giac_loc_nu_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ngan_giac_loc_nu_hug.webp',
+    'ngan_nguyet_lang_nam_lap.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ngan_nguyet_lang_nam_lap.webp',
+    'ngoc_tho_nu_lap.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ngoc_tho_nu_lap.webp',
+    'ta_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ta_dao_nam.webp',
+    'ta_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ta_dao_nu.webp',
+    'thuc_thiet_thu_nu_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/thuc_thiet_thu_nu_hug.webp',
+    'thuc_thiet_thu_nu_lap.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/thuc_thiet_thu_nu_lap.webp',
   });
   // 1.9.57: route 212 art files via public Cloudinary IDs; retain 5 local item icons.
   function artSource(filename) {
