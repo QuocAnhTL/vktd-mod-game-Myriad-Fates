@@ -576,6 +576,7 @@
         place: Object.prototype.hasOwnProperty.call(CAPTIVE_PLACES, c.place) ? c.place : 'dia_lao',
         toCaptor: clamp(c.toCaptor, 0, 100), toCaptive: clamp(c.toCaptive, 0, 100), hatred: clamp(c.hatred, 0, 100),
         faction: c.faction === 'chanh' || c.faction === 'ta' ? c.faction : null, core: c.core === true,
+        artFaction: c.artFaction === 'chanh' || c.artFaction === 'ta' ? c.artFaction : null,
         gender: c.gender === 'nam' || c.gender === 'nu' ? c.gender : null,
         careYear: safeInt(c.careYear, -999), careCount: clamp(c.careCount, 0, 9),
         lastTraKhao: safeInt(c.lastTraKhao, -999), lastMove: safeInt(c.lastMove, -999),
@@ -592,12 +593,14 @@
   function withCaptives(d) {
     return { ...d, captives: cleanCaptives(d.captives), captureChances: recentLedger(d.captureChances), captiveEvents: cleanCaptiveEvents(d.captiveEvents) };
   }
-  // Phe gốc của Thánh tử/Thánh nữ (chân truyền): đọc trường chinh_ma của tông môn trong game. Không rõ → null (giữ chân dung thường).
+  // Phe gốc theo tông môn của NPC (mọi thành viên, không riêng chân truyền): đọc trường chinh_ma của game.
+  // Không thuộc tông môn hoặc không rõ → null; giao diện dùng kiểu tranh người chơi chọn (mặc định chính đạo).
   function captiveFaction(ctx, run, n) {
-    if (!n || n.factionRank !== 'core_disciple' || typeof n.theLuc !== 'string') return { core: false, faction: null };
+    const core = !!n && n.factionRank === 'core_disciple';
+    if (!n || typeof n.theLuc !== 'string') return { core, faction: null };
     let cm = run.factionOverlay?.[n.theLuc]?.chinhMa;
     if (cm === undefined) { try { cm = ctx?.world?.info?.(n.theLuc)?.diaDanh?.chinh_ma; } catch (_) { cm = undefined; } }
-    return { core: true, faction: cm === 'chinh' ? 'chanh' : (cm === 'ma' || cm === 'ta') ? 'ta' : null };
+    return { core, faction: cm === 'chinh' ? 'chanh' : (cm === 'ma' || cm === 'ta') ? 'ta' : null };
   }
   function npcCanCapture(run, id, d) {
     const n = knownNpc(run, id);
@@ -621,7 +624,7 @@
     return !!rule && c.stage !== 'ap_giai' && c.hatred <= CAP_LOW && c.toCaptor >= rule.need;
   }
   function captiveEvent(d, run, id, n, c, kind) {
-    const ev = { npcId: id, name: String(n?.ten || '').slice(0, 48), kind, year: yearOf(run), faction: c.faction, gender: c.gender };
+    const ev = { npcId: id, name: String(n?.ten || '').slice(0, 48), kind, year: yearOf(run), faction: c.faction || c.artFaction || null, gender: c.gender };
     return { ...d, captiveEvents: [...d.captiveEvents, ev].slice(-6) };
   }
   function releaseCaptive(h, run, id) {
@@ -647,8 +650,9 @@
         d = journal(d, run, 'Giam giữ · Mất dấu', String(n.ten).slice(0, 48) + ' không còn trong vòng giữ của bạn (game đã giải phóng người này).');
         continue;
       }
+      if (!c0.faction && ctx.world) { const who = captiveFaction(ctx, run, n); if (who.faction) { captives[id] = { ...c0, faction: who.faction, core: who.core }; changed = true; } }
       if (safeInt(c0.stageYear, now) >= now) continue;
-      const c = { ...c0 };
+      const c = { ...captives[id] };
       const place = CAPTIVE_PLACES[c.place];
       if (c.stage === 'ap_giai') { c.stage = 'moi_bat'; c.stageYear = now; }
       else if (c.stage === 'moi_bat') { c.stage = 'giam'; c.stageYear = now; }
@@ -742,6 +746,13 @@
         d = captiveEvent({ ...d, captives }, run, id, n, c, 'tra_tu_do');
         d = changeMeter(d, -4, c.stage === 'o_lai' ? 0 : -2);
         h.setData(journal(d, run, 'Trả tự do · ' + name, name + (c.stage === 'o_lai' ? ' cúi chào rồi rời đi, hẹn ngày gặp lại.' : ' được thả. Người ấy đi không ngoảnh lại.')));
+        return 'khong_tick';
+      }
+      if (act === 'kieu_tranh') {
+        const style = String(args.style || '');
+        if (style !== 'chanh' && style !== 'ta') userError(tt, 'Kiểu tranh không hợp lệ.');
+        c.artFaction = style;
+        h.setData(setCaptive(d));
         return 'khong_tick';
       }
       if (act === 'doi_cho') {
@@ -1415,7 +1426,7 @@
           const n = run.npc?.[id];
           const card = node('div', undefined, 'border:1px solid rgba(160,140,110,.55);border-radius:8px;padding:8px;margin:8px 0;display:grid;gap:6px');
           card.dataset.vktCaptive = id;
-          const base = { faction: c.faction, gender: c.gender };
+          const base = { faction: c.faction || c.artFaction || 'chanh', gender: c.gender || (n?.gioiTinh === 'nam' || n?.gioiTinh === 'nu' ? n.gioiTinh : null) };
           const ev = c.lastEvent && c.lastEvent.year === y ? tm?.pick?.({ ...base, event: c.lastEvent.kind, willing: true }) : null;
           const banner = ev?.file ? tm.url({ ...base, event: c.lastEvent.kind, willing: true }) : tm?.background?.(c.place)?.url;
           if (banner) card.append(img(banner, '16/9', '100%'));
@@ -1429,6 +1440,13 @@
           info.append(node('div', `${stageName[c.stage]} · ${CAPTIVE_PLACES[c.place].name}${c.core ? ' · Chân truyền ' + (c.faction === 'chanh' ? 'chính đạo' : c.faction === 'ta' ? 'tà đạo' : '') : ''}`));
           info.append(node('div', `Người ấy với bạn ${c.toCaptor}/100 · Bạn với người ấy ${c.toCaptive}/100 · Thù hận ${c.hatred}/100`, 'opacity:.85'));
           head.append(info); card.append(head);
+          if (!c.faction) {
+            const style = row();
+            style.append(node('span', 'Kiểu tranh', 'font-size:12px;opacity:.85'));
+            style.append(kit.select({ options: [{ value: 'chanh', label: 'Chính đạo' }, { value: 'ta', label: 'Tà đạo' }], value: c.artFaction || 'chanh',
+              onChange: v => callAction('vkt_ta_mach_giam_giu', { npcId: id, act: 'kieu_tranh', style: v }) }));
+            card.append(style);
+          }
           const acts = row();
           if (c.stage === 'ap_giai') acts.append(small('Đang áp giải về, sang năm mới tương tác được.'));
           else {
@@ -1463,7 +1481,7 @@
           const grid = node('div', undefined, 'display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px');
           for (const e of past) {
             const fig = node('figure', undefined, 'margin:0;font-size:12px');
-            const src = tm?.url?.({ faction: e.faction, gender: e.gender, event: e.kind, escaped: e.kind !== 'tu_nguyen_o_lai', released: e.kind === 'tra_tu_do' });
+            const src = tm?.url?.({ faction: e.faction || 'chanh', gender: e.gender, event: e.kind, escaped: e.kind !== 'tu_nguyen_o_lai', released: e.kind === 'tra_tu_do' });
             if (src) fig.append(img(src, '16/9', '100%'));
             fig.append(node('figcaption', `${names[e.kind]} · ${e.name} · năm ${e.year}`));
             grid.append(fig);

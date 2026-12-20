@@ -24,8 +24,8 @@
     loai:
     - linh_thu
     exp: 1
-  mo_ta: 'Kiếp Thế giới sống: Cầu tự với Đạo Lữ khác giới trong Tiên Tài; tỷ lệ gốc ×2 (tối đa 95%) hoặc 75% với Linh thú Hóa
-    Hình, con sinh theo Gia đình game. Kiếp cũ giữ cơ chế Đồng Sinh Ấn.'
+  mo_ta: 'Kiếp Thế giới sống: Cầu tự với Đạo Lữ (khác giới hay cùng giới đều được) trong Tiên Tài; tỷ lệ gốc ×2 (tối đa 95%)
+    hoặc 75% với Linh thú Hóa Hình, con sinh theo Gia đình game. Kiếp cũ giữ cơ chế Đồng Sinh Ấn.'
 - id: item.van_kiep_tien_tai_am_duong_chuyen_linh_dan
   ten: Âm Dương Chuyển Linh Đan
   loai: dan_duoc

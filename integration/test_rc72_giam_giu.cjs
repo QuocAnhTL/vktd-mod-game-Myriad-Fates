@@ -10,7 +10,7 @@ const run={nam:70,seed:'s',kiep:1,nhanVat:{tuoi:50,linhThach:5000,tuVi:0,canhGio
  factionOverlay:{'slot.x':{chinhMa:'chinh'}},
  npc:{foe:mk({ten:'Bạch Tuyết Y',danhPhan:'ke_thu',factionRank:'core_disciple',theLuc:'slot.x'}),
       tu:mk({ten:'Mặc Ảnh',gioiTinh:'nam',theLuc:'slot.y',factionRank:'core_disciple'}),
-      lu:mk({ten:'Đạo lữ',danhPhan:'dao_lu'}),nho:mk({ten:'Trẻ',namSinh:60}),xa:mk({ten:'Lạ'})},
+      lu:mk({ten:'Đạo lữ',danhPhan:'dao_lu'}),mon:mk({ten:'Đệ tử thường',gioiTinh:'nam',theLuc:'slot.y'}),nho:mk({ten:'Trẻ',namSinh:60}),xa:mk({ten:'Lạ'})},
  modData:{vkt_ta_mach:{schema:'vkt-ta-mach/1',scope:'s:1',path:'ta',heat:0,karma:0,ink:0,offers:{},contracts:{},journal:[]}}};
 const actions=new Map();let tick=null;
 const tt={core:{index:{LoiNguoiChoi:Error},'kernel/context':{LoiNguoiChoi:Error},'kernel/realms':{CANH_GIOI:[]},'character/mod_npc':modNpc,'character/tui_do':{layKhoiTui(){return 0},nhanVaoTui(){}}},
@@ -87,4 +87,11 @@ assert.throws(()=>act('vkt_ta_mach_bat_giu',A('tu')),/Tà Mạch/);
 const old={schema:'vkt-ta-mach/1',scope:'s:1',path:'ta',heat:0,karma:0,ink:0,offers:{},contracts:{},journal:[]};
 run.modData.vkt_ta_mach=JSON.parse(JSON.stringify(old));tickYear();
 assert.equal(run.modData.vkt_ta_mach.captives,undefined,'save cũ không bị thêm trường khi không giam ai');
-console.log('PASS RC72 Tà Mạch · Giam Giữ');
+// RC73: thành viên tông môn thường cũng có phe; người không tông môn được chọn kiểu tranh
+run.modData.vkt_ta_mach.path='ta';run.modData.vkt_ta_mach.lastPathYear=run.nam;
+act('vkt_ta_mach_co_hoi_bat',A('mon'));R=0.1;act('vkt_ta_mach_bat_giu',A('mon'));
+assert.equal(D().captives.mon.faction,'ta');assert.equal(D().captives.mon.core,false);
+act('vkt_ta_mach_co_hoi_bat',A('xa'));act('vkt_ta_mach_bat_giu',A('xa'));assert.equal(D().captives.xa.faction,null);
+act('vkt_ta_mach_giam_giu',A('xa',{act:'kieu_tranh',style:'ta'}));assert.equal(D().captives.xa.artFaction,'ta');
+assert.throws(()=>act('vkt_ta_mach_giam_giu',A('xa',{act:'kieu_tranh',style:'x'})),/Kiểu tranh/);
+console.log('PASS RC72/73 Tà Mạch · Giam Giữ');

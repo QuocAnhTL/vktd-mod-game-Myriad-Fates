@@ -556,8 +556,10 @@
     if(!isLivingWorldRun(run) || !nv)
       userError(tt,'Chỉ kiếp Thế giới sống có Gia đình gốc mới dùng được Đồng Sinh Cầu tự.');
     if(!npc || npc.song===false || npc.danhPhan!=='dao_lu')userError(tt,'Cần Đạo Lữ còn sống và được game xác nhận.');
-    if(!['nam','nu'].includes(nv.gioiTinh)||!['nam','nu'].includes(npc.gioiTinh)||nv.gioiTinh===npc.gioiTinh)
-      userError(tt,'Cầu tự cần cặp khác giới.');
+    // RC73: Nhân Yêu Đồng Sinh Đan cho cả cặp cùng giới. Game không kiểm giới tính khi sinh (giveBirth/createChild);
+    // chỉ conceiveBlock (Cầu tự thường) chặn cùng giới, mà đan này không đi qua conceiveBlock.
+    if(!['nam','nu'].includes(nv.gioiTinh)||!['nam','nu'].includes(npc.gioiTinh))
+      userError(tt,'Cần xác định giới tính của cả hai người.');
     if(!Number.isFinite(nv.tuoi) || nv.tuoi<18 || !Number.isFinite(npc.namSinh) || !(run.nam-npc.namSinh>=18))
       userError(tt,'Cả hai phải đủ 18 tuổi.');
     if(run.tran || run.active)userError(tt,'Không thể Cầu tự khi đang trong trận hoặc sự kiện.');
@@ -4390,7 +4392,7 @@
       'aff-hug':'linh_thu_yeu_cau_than_mat','aff-lap':'linh_thu_yeu_cau_than_mat'};
     if (!routes[action]) return;
     const prompts={
-      dao:`Kết Đạo Lữ với ${name}? ${sameSex?'Hai người cùng giới; xác nhận riêng quan hệ cùng giới, không có thai cùng nhau.':''} Giữ các quan hệ cũ theo khả năng game.`,
+      dao:`Kết Đạo Lữ với ${name}? ${sameSex?'Hai người cùng giới; xác nhận riêng quan hệ cùng giới. Không mang thai tự nhiên, nhưng có con được nhờ Nhân Yêu Đồng Sinh Đan · Cầu tự.':''} Giữ các quan hệ cũ theo khả năng game.`,
       release:`Hạ danh phận Đạo Lữ của ${name}? Giữ hồ sơ NPC và Gia Phả.`,
       'gender-pill':`Cho ${name} dùng 1 Chuyển Linh Đan để đổi ${gender==='nam'?'Nam → Nữ':'Nữ → Nam'}? Giữ ID, Đạo Lữ và Gia Phả.`,
       'bond-pill':`Cho ${name} ăn 1 Tâm Giao Đan để cộng tối đa ${BOND_PILL_GAIN} thân thiết (không vượt 100)? Không tự Hóa Hình khi chưa đủ cảnh giới.`,
@@ -7730,7 +7732,7 @@
           { id: FERTILITY_PILL_ID, ten: 'Nhân Yêu Đồng Sinh Đan', loai: 'dan_duoc', pham_cap: 5, canh_gioi: 3,
             he: ['moc', 'thuy'], gia: 11000,
             cho_an: { loai: ['linh_thu'], exp: 1 },
-            mo_ta: 'Kiếp Thế giới sống: Cầu tự với Đạo Lữ khác giới trong Tiên Tài; tỷ lệ gốc ×2 (tối đa 95%) hoặc 75% với Linh thú Hóa Hình, con sinh theo Gia đình game. Kiếp cũ giữ cơ chế Đồng Sinh Ấn.' },
+            mo_ta: 'Kiếp Thế giới sống: Cầu tự với Đạo Lữ (khác giới hay cùng giới đều được) trong Tiên Tài; tỷ lệ gốc ×2 (tối đa 95%) hoặc 75% với Linh thú Hóa Hình, con sinh theo Gia đình game. Kiếp cũ giữ cơ chế Đồng Sinh Ấn.' },
           { id: GENDER_PILL_ID, ten: 'Âm Dương Chuyển Linh Đan', loai: 'dan_duoc', pham_cap: 5, canh_gioi: 3,
             he: ['hoa', 'thuy'], gia: 9500,
             dung: [{ van_kiep_tien_tai_chuyen_linh_gioi_tinh: 1 }],
@@ -14102,7 +14104,7 @@
                   const partnerId = selectedNpc, partner = run.npc?.[partnerId];
                   if (!partner) return;
                   mod.ui.confirm({title:'Nhân Yêu Đồng Sinh Đan · Cầu tự',
-                    text:`Dùng 1 viên với ${partner.ten}. NPC ×2 tỷ lệ gốc (tối đa 95%), Linh thú Hóa Hình 75%. Trúng sẽ sinh con sau 1 năm. Mỗi lần cách nhau ít nhất 5 năm.`,ok:'Dùng đan'
+                    text:`Dùng 1 viên với ${partner.ten}. NPC ×2 tỷ lệ gốc (tối đa 95%), Linh thú Hóa Hình 75%. Cặp cùng giới cũng có con nhờ đan. Trúng sẽ sinh con sau 1 năm. Mỗi lần cách nhau ít nhất 5 năm.`,ok:'Dùng đan'
                   }).then(yes => {
                     if (!yes) return;
                     const now = getState()?.run;
@@ -14135,7 +14137,7 @@
                 const currentNpc = getState()?.run?.npc?.[selectedNpc];
                 const existing = Object.entries(getState()?.run?.npc || {}).find(([id, n]) => id !== selectedNpc && n?.song !== false && n?.danhPhan === 'dao_lu');
                 const sameSex=!!currentNpc && currentNpc.gioiTinh===getState()?.run?.nhanVat?.gioiTinh;
-                const text = (sameSex ? 'Hai người cùng giới. Xác nhận kết Đạo Lữ cùng giới? Quy tắc mang thai vẫn yêu cầu khác giới. ' : '') + (existing
+                const text = (sameSex ? 'Hai người cùng giới. Xác nhận kết Đạo Lữ cùng giới? Không mang thai tự nhiên, nhưng có con được nhờ Nhân Yêu Đồng Sinh Đan · Cầu tự. ' : '') + (existing
                   ? `Đặt ${currentNpc?.ten || 'NPC này'} làm Đạo Lữ. ${supportsMultipleDaoLu(getState()?.run) ? (isLivingWorldRun(getState()?.run) ? 'Game 0.0.3 cho nhiều Đạo Lữ; quan hệ gốc do game quyết định.' : 'Mod nhiều Đạo Lữ sẽ giữ các Đạo Lữ khác nếu game cho phép.') : `Đạo Lữ hiện tại (${existing[1]?.ten || 'người cũ'}) có thể bị hạ danh phận.`}`
                   : `Đặt ${currentNpc?.ten || 'NPC này'} làm Đạo Lữ theo luật game.`);
                 mod.ui.confirm({ title: sameSex ? 'Xác nhận Đạo Lữ cùng giới' : 'Xác nhận kết Đạo Lữ', text, ok: 'Xác nhận' })

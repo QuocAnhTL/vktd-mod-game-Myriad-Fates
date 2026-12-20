@@ -19,11 +19,12 @@ def serve(route):
 RUN='''()=>{state.run={seed:'s',kiep:1,nam:72,nhanVat:{ten:'A',canhGioi:3,linhThach:900,tuiDo:{},
   familiars:[{id:'new1',template:'enemy.van_kiep_tien_tai_ly_long',name:'Ly Long Ấu Tử'}]},
   npc:{foe:{ten:'Bạch Tuyết Y',song:true,gioiTinh:'nu',namSinh:20,danhPhan:'ke_thu',modJob:{mod:'van_kiep_tien_tai',label:'Giam giữ Tà Mạch',until:73}},
+       bs:{ten:'Bành Sương',song:true,gioiTinh:'nu',namSinh:20,danhPhan:'hiem_khich',modJob:{mod:'van_kiep_tien_tai',label:'Giam giữ Tà Mạch',until:73}},
        x:{ten:'Lạ Khách',song:true,gioiTinh:'nam',namSinh:20,danhPhan:'quen_biet'}},
   modData:{van_kiep_tien_tai:{beastTrustV1:{old1:{scope:'s|1',template:'enemy.van_kiep_tien_tai_ly_long',trust:45}}},
     vkt_ta_mach:{schema:'vkt-ta-mach/1',scope:'s:1',path:'ta',heat:6,karma:4,ink:0,offers:{},contracts:{},journal:[],
       captureChances:{x:72},
-      captives:{foe:{since:70,stage:'giam',stageYear:72,place:'dia_lao',toCaptor:75,toCaptive:72,hatred:10,faction:'chanh',core:true,gender:'nu',careYear:72,careCount:1,lastTraKhao:-999,lastMove:-999,lastEvent:{kind:'om',year:72}}},
+      captives:{bs:{since:72,stage:'ap_giai',stageYear:72,place:'phong_giam_cao_cap',toCaptor:10,toCaptive:10,hatred:60,faction:null,core:false,gender:'nu',careYear:-999,careCount:0,lastTraKhao:-999,lastMove:-999,lastEvent:null},foe:{since:70,stage:'giam',stageYear:72,place:'dia_lao',toCaptor:75,toCaptive:72,hatred:10,faction:'chanh',core:true,gender:'nu',careYear:72,careCount:1,lastTraKhao:-999,lastMove:-999,lastEvent:{kind:'om',year:72}}},
       captiveEvents:[{npcId:'z',name:'Mặc Ảnh',kind:'dao_thoat',year:71,faction:'ta',gender:'nam'}]}}};}'''
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
@@ -34,15 +35,17 @@ with sync_playwright() as p:
         page.evaluate("()=>{const el=document.createElement('div');el.id='tm';document.body.append(el);window.off1=panels.get('ta_mach').mount(el);}")
         card=page.locator('#tm [data-vkt-captive="foe"]');assert card.count()==1
         txt=card.inner_text();assert 'Đang giam' in txt and 'Người ấy với bạn 75/100' in txt and 'Thù hận 10/100' in txt, txt
-        for t in ('Tra khảo','Chữa thương · 60 LT','Đút ăn · 30 LT','Xoa đầu','Ôm','Trả tự do'): assert card.get_by_role('button',name=t,exact=True).count()==1,t
+        for t_ in ('Tra khảo','Chữa thương · 60 LT','Đút ăn · 30 LT','Xoa đầu','Ôm','Trả tự do'): assert card.get_by_role('button',name=t_,exact=True).count()==1,t_
         assert card.get_by_role('button',name='Gối đùi',exact=True).count()==0,'gối đùi cần thân mật 80'
         page.wait_for_timeout(700)
         srcs=page.evaluate("[...document.querySelectorAll('#tm img')].map(i=>i.src.split('/').pop())")
         assert 'ta_mach_om_chanh_dao_nu.webp' in srcs and 'ta_mach_than_mat_cao_chanh_dao_nu.webp' in srcs and 'ta_mach_dao_thoat_ta_dao_nam.webp' in srcs, srcs
         assert page.locator('#tm').get_by_text('Lạ Khách · bị bạn đánh bại năm 72').count()==1
-        page.locator('#tm').get_by_role('button',name='Bắt giữ',exact=True).click();page.wait_for_timeout(200)
-        acts=[c for c in page.evaluate('calls') if c[0]=='action']
-        assert acts and acts[-1][2]=='vkt_ta_mach_bat_giu' and acts[-1][3]['npcId']=='x', acts
+        bs=page.locator('#tm [data-vkt-captive="bs"]');assert 'Kiểu tranh' in bs.inner_text()
+        bsrc=page.evaluate("[...document.querySelectorAll('#tm [data-vkt-captive=\"bs\"] img')].map(i=>i.src.split('/').pop())")
+        assert 'ta_mach_than_mat_thap_chanh_dao_nu.webp' in bsrc and 'ta_mach_nen_phong_giam_cao_cap.webp' in bsrc, bsrc
+        assert page.locator('#tm').get_by_role('button',name='Bắt giữ',exact=True).count()==0
+        assert page.locator('#tm').get_by_text('tối đa 2 người',exact=False).count()>=1
         card.get_by_role('button',name='Ôm',exact=True).click();page.wait_for_timeout(200)
         acts=[c for c in page.evaluate('calls') if c[0]=='action'];assert acts[-1][3]['act']=='om',acts[-1]
         bb=page.locator('#tm').bounding_box();assert bb['x']+bb['width']<=w+1
