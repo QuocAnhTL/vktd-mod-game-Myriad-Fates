@@ -67,7 +67,7 @@ with sync_playwright() as p:
     for scale in [50,200,125]:
         page.get_by_role('slider',name='Cỡ giao diện').evaluate('(e,v)=>{e.value=v;e.dispatchEvent(new Event("change",{bubbles:true}));}',scale);check_bounds(page)
     page.get_by_role('combobox',name='Vị trí nút nổi').select_option('left');assert page.locator('.launcher').evaluate('(e)=>e.style.left')=='16px'
-    page.get_by_role('button',name='Cỡ 100%').click();page.get_by_role('button',name='Bật/tắt làm mờ nền').click();assert page.locator('.backdrop').evaluate('(e)=>e.style.backdropFilter')=='none'
+    page.get_by_role('button',name='Cỡ 100%').click();page.get_by_role('button',name='Bật/tắt làm mờ nền').click();assert page.locator('.backdrop').evaluate('(e)=>e.style.backdropFilter')=='blur(3px)'  # RC74: mặc định tắt, bấm thì bật
     page.get_by_role('button',name='Phóng rộng cửa sổ').click();check_bounds(page)
     page.screenshot(path=str(r.parent/'RC40_giao_dien_tuy_chinh.png'))
     assert set(page.evaluate('prefWrites'))=={'vkt-tien-duyen:hub-ui:v1'}
