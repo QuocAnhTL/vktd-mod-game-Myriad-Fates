@@ -83,6 +83,12 @@ act('vkt_ta_mach_co_hoi_bat',A('tu'));R=0.1;act('vkt_ta_mach_bat_giu',A('tu'));
 D().lastPathYear=0;act('vkt_ta_mach_chon_duong',{confirmed:true,scope:'s:1',year:run.nam,direction:'chinh'});
 jeq(D().captives,{});assert.equal(run.npc.tu.modJob,undefined);
 assert.throws(()=>act('vkt_ta_mach_bat_giu',A('tu')),/Tà Mạch/);
+// RC75: hồ sơ bền vững theo NPC
+const H=()=>D().captiveHistory;
+assert.equal(H().foe.outcome,'tra_tu_do');assert.equal(H().foe.times,1);assert.equal(H().foe.faction,'chanh');assert.equal(H().foe.peakCaptor>=75,true);
+assert.equal(H().xa.times,2);assert.equal(H().xa.outcome,'dao_thoat');assert.equal(H().xa.peakHatred,93,'giữ đỉnh thù hận từ lần phản kích (95 − 2 giảm tự nhiên)');
+assert.equal(H().tu.outcome,'tha_khi_doi_dao');assert.equal(H().tu.times,2);
+assert.equal(H().nho,undefined,'không ghi người chưa từng bị giữ');
 // save cũ không có trường mới: tick không ghi gì thêm
 const old={schema:'vkt-ta-mach/1',scope:'s:1',path:'ta',heat:0,karma:0,ink:0,offers:{},contracts:{},journal:[]};
 run.modData.vkt_ta_mach=JSON.parse(JSON.stringify(old));tickYear();

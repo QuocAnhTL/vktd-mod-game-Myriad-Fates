@@ -5905,6 +5905,30 @@
     chanh:'Chính đạo', ta:'Tà đạo', si_tinh:'Si tình', ghen_tuong:'Ghen tuông', kiem_soat:'Kiểm soát', tu_huy:'Tự hủy',
   });
   // Tra cứu: group 'thanh' + phái 'chanh'|'ta', hoặc 'benh_kieu' + biến thể; giới tính 'nam'|'nu'. Không đoán: thiếu → null.
+  // RC75 · Sổ tranh mở rộng (kế hoạch 112 ảnh, 21/12/2026). Mọi mục đang 'pending': CHƯA có URL thật nên resolver trả null
+  // và giao diện dùng fallback (ảnh cũ đúng nhân vật hoặc chữ). Khi nhận manifest Cloudinary đã xác minh: thêm vào VKT_ART_READY
+  // (tên file → URL có phiên bản). Không đoán URL, không ghi đè public ID cũ.
+  const VKT_ART_PLAN = Object.freeze({
+    ngu_thu:{name:'Ngự thú mở rộng',total:36,files:Object.freeze(['bich_lan_mang_hoa_hinh_nam.webp','bich_lan_mang_hoa_hinh_nu.webp','bich_lan_mang_hoa_hinh_nu_so_duoi.webp','bich_lan_mang_hoa_hinh_nu_xoa_dau.webp','bich_lan_mang_nam_hug.webp','bich_lan_mang_nam_lap.webp','liet_khong_ung_hoa_hinh_nam.webp','liet_khong_ung_hoa_hinh_nu.webp','liet_khong_ung_hoa_hinh_nu_so_canh.webp','liet_khong_ung_hoa_hinh_nu_xoa_dau.webp','liet_khong_ung_nam_hug.webp','liet_khong_ung_nam_lap.webp','ly_long_v2_hoa_hinh_nam.webp','ly_long_v2_hoa_hinh_nu.webp','ly_long_v2_nam_lap.webp','ly_long_v2_nam_vuot_sung.webp','ly_long_v2_nu_thuy_lien.webp','ly_long_v2_nu_tra_dao.webp','phan_son_ho_hoa_hinh_nam.webp','phan_son_ho_hoa_hinh_nu.webp','phan_son_ho_hoa_hinh_nu_so_duoi.webp','phan_son_ho_hoa_hinh_nu_so_tai.webp','phan_son_ho_nam_hug.webp','phan_son_ho_nam_lap.webp'])},
+    ta_mach_hau_truyen:{name:'Hậu truyện Tà Mạch',total:16,files:Object.freeze([])},
+    benh_kieu:{name:'Tương tác Bệnh Kiều',total:24,files:Object.freeze([])},
+    dong_phu:{name:'Bối cảnh động phủ',total:16,files:Object.freeze([])},
+    dai_hon_le_hoi:{name:'Đại hôn và lễ hội',total:12,files:Object.freeze([])},
+    tien_kiep:{name:'Ký ức tiền kiếp',total:8,files:Object.freeze([])},
+  });
+  const VKT_ART_READY = Object.freeze({});
+  const VKT_ART_URL_OK = /^https:\/\/res\.cloudinary\.com\/y9t6jwmc\/image\/upload\/v\d+\/[a-z0-9_]+\.webp$/;
+  function vktPlanArtStatus(file) {
+    const url = VKT_ART_READY[file];
+    if (typeof url === 'string' && VKT_ART_URL_OK.test(url) && url.endsWith('/' + file)) return 'ready';
+    return Object.values(VKT_ART_PLAN).some(g => g.files.includes(file)) ? 'pending' : 'unknown';
+  }
+  function vktPlanArtUrl(file) { return vktPlanArtStatus(file) === 'ready' ? VKT_ART_READY[file] : null; }
+  function vktPlanArtProgress() {
+    const groups = Object.entries(VKT_ART_PLAN).map(([id, g]) => ({id, name:g.name, total:g.total, named:g.files.length,
+      ready:g.files.filter(f => vktPlanArtStatus(f) === 'ready').length}));
+    return {total:groups.reduce((a, g) => a + g.total, 0), ready:groups.reduce((a, g) => a + g.ready, 0), groups};
+  }
   function vktSharedPortraitFile(group, variant, gender) {
     return VKT_SHARED_PORTRAITS[group]?.[variant]?.[gender] || null;
   }
@@ -5982,6 +6006,7 @@
   try {
     window.vktTienDuyenPortraits = Object.freeze({schema:'vkt-portraits/1', groups:VKT_SHARED_PORTRAITS, file:vktSharedPortraitFile, url:vktSharedPortraitUrl,
       customNpc:(id)=>{try{return vkt36ImageOf('npc',String(id))||null;}catch(_){return null;}},
+      plan:Object.freeze({groups:VKT_ART_PLAN,status:vktPlanArtStatus,url:vktPlanArtUrl,progress:vktPlanArtProgress}),
       taMach:Object.freeze({scenes:VKT_TA_MACH_SCENES, events:VKT_TA_MACH_EVENTS, backgrounds:VKT_TA_MACH_BACKGROUNDS, pick:vktTaMachScene, url:vktTaMachSceneUrl, background:vktTaMachBackground})});
   } catch (_) {}
   async function vktSharedToFile(file) {

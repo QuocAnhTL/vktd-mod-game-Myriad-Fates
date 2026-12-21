@@ -591,7 +591,7 @@
         faction: e.faction === 'chanh' || e.faction === 'ta' ? e.faction : null, gender: e.gender === 'nam' || e.gender === 'nu' ? e.gender : null }));
   }
   function withCaptives(d) {
-    return { ...d, captives: cleanCaptives(d.captives), captureChances: recentLedger(d.captureChances), captiveEvents: cleanCaptiveEvents(d.captiveEvents) };
+    return { ...d, captives: cleanCaptives(d.captives), captureChances: recentLedger(d.captureChances), captiveEvents: cleanCaptiveEvents(d.captiveEvents), captiveHistory: cleanHistory(d.captiveHistory) };
   }
   // Phe gốc theo tông môn của NPC (mọi thành viên, không riêng chân truyền): đọc trường chinh_ma của game.
   // Không thuộc tông môn hoặc không rõ → null; giao diện dùng kiểu tranh người chơi chọn (mặc định chính đạo).
@@ -601,6 +601,36 @@
     let cm = run.factionOverlay?.[n.theLuc]?.chinhMa;
     if (cm === undefined) { try { cm = ctx?.world?.info?.(n.theLuc)?.diaDanh?.chinh_ma; } catch (_) { cm = undefined; } }
     return { core, faction: cm === 'chinh' ? 'chanh' : (cm === 'ma' || cm === 'ta') ? 'ta' : null };
+  }
+  // RC75 · Hồ sơ người từng bị giữ (bền vững, theo NPC) cho hậu truyện sau này. Tối đa 40 người, mỗi người 1 bản ghi;
+  // ghi lại kết cục thật đã xảy ra. Không sinh thưởng, không đổi quan hệ game.
+  const HISTORY_MAX = 40;
+  const HISTORY_OUTCOMES = ['dang_giu', 'tra_tu_do', 'dao_thoat', 'phan_kich', 'tu_nguyen_o_lai', 'qua_doi', 'mat_dau', 'tha_khi_doi_dao'];
+  function cleanHistory(raw) {
+    const rows = Object.entries(cleanObject(raw)).filter(([id, r]) => typeof id === 'string' && id && id.length <= 120 && r && typeof r === 'object')
+      .map(([id, r]) => [id, {
+        name: String(r.name || '').slice(0, 48), faction: r.faction === 'chanh' || r.faction === 'ta' ? r.faction : null,
+        gender: r.gender === 'nam' || r.gender === 'nu' ? r.gender : null, core: r.core === true,
+        times: clamp(r.times, 0, 99), firstYear: safeInt(r.firstYear, 0), lastYear: safeInt(r.lastYear, 0),
+        outcome: HISTORY_OUTCOMES.includes(r.outcome) ? r.outcome : 'dang_giu', outcomeYear: safeInt(r.outcomeYear, 0),
+        toCaptor: clamp(r.toCaptor, 0, 100), toCaptive: clamp(r.toCaptive, 0, 100), hatred: clamp(r.hatred, 0, 100),
+        peakCaptor: clamp(r.peakCaptor, 0, 100), peakHatred: clamp(r.peakHatred, 0, 100)
+      }]);
+    rows.sort((a, b) => b[1].lastYear - a[1].lastYear || b[1].outcomeYear - a[1].outcomeYear);
+    return Object.fromEntries(rows.slice(0, HISTORY_MAX));
+  }
+  function recordHistory(d, run, id, n, c, outcome) {
+    const history = cleanHistory(d.captiveHistory);
+    const old = history[id];
+    const y = yearOf(run);
+    const row = {
+      name: String(n?.ten || old?.name || '').slice(0, 48), faction: c?.faction || old?.faction || null, gender: c?.gender || old?.gender || null,
+      core: !!(c?.core || old?.core), times: (old?.times || 0) + (outcome === 'dang_giu' ? 1 : 0),
+      firstYear: old?.firstYear || y, lastYear: y, outcome, outcomeYear: y,
+      toCaptor: clamp(c?.toCaptor ?? old?.toCaptor, 0, 100), toCaptive: clamp(c?.toCaptive ?? old?.toCaptive, 0, 100), hatred: clamp(c?.hatred ?? old?.hatred, 0, 100),
+      peakCaptor: Math.max(old?.peakCaptor || 0, clamp(c?.toCaptor, 0, 100)), peakHatred: Math.max(old?.peakHatred || 0, clamp(c?.hatred, 0, 100))
+    };
+    return { ...d, captiveHistory: cleanHistory({ ...history, [id]: row }) };
   }
   function npcCanCapture(run, id, d) {
     const n = knownNpc(run, id);
@@ -625,7 +655,8 @@
   }
   function captiveEvent(d, run, id, n, c, kind) {
     const ev = { npcId: id, name: String(n?.ten || '').slice(0, 48), kind, year: yearOf(run), faction: c.faction || c.artFaction || null, gender: c.gender };
-    return { ...d, captiveEvents: [...d.captiveEvents, ev].slice(-6) };
+    const next = { ...d, captiveEvents: [...cleanCaptiveEvents(d.captiveEvents), ev].slice(-6) };
+    return ['tra_tu_do', 'dao_thoat', 'phan_kich', 'tu_nguyen_o_lai'].includes(kind) ? recordHistory(next, run, id, n, { ...c, faction: c.faction || c.artFaction || null }, kind) : next;
   }
   function releaseCaptive(h, run, id) {
     if (captiveJobIsMine(run.npc?.[id]) && typeof h.releaseNpc === 'function') { try { h.releaseNpc(id); } catch (_) {} }
@@ -642,11 +673,13 @@
       const n = run.npc?.[id];
       if (!n || n.song === false) {
         delete captives[id]; changed = true;
+        d = recordHistory(d, run, id, n, c0, 'qua_doi');
         d = journal(d, run, 'Giam giữ · Mất người', 'Người bị giữ không còn trên đời. Cờ giữ người đã được gỡ.');
         continue;
       }
       if (!captiveJobIsMine(n)) {
         delete captives[id]; changed = true;
+        d = recordHistory(d, run, id, n, c0, 'mat_dau');
         d = journal(d, run, 'Giam giữ · Mất dấu', String(n.ten).slice(0, 48) + ' không còn trong vòng giữ của bạn (game đã giải phóng người này).');
         continue;
       }
@@ -727,6 +760,7 @@
         hatred: foe ? 60 : 40, faction: who.faction, core: who.core, gender: n.gioiTinh === 'nam' || n.gioiTinh === 'nu' ? n.gioiTinh : null,
         careYear: -999, careCount: 0, lastTraKhao: -999, lastMove: -999, lastEvent: null };
       d = changeMeter({ ...d, captureChances: chances, captives: { ...d.captives, [id]: c } }, 6, 4);
+      d = recordHistory(d, run, id, n, c, 'dang_giu');
       h.setData(journal(d, run, 'Bắt giữ · ' + String(n.ten).slice(0, 40),
         String(n.ten).slice(0, 48) + ' bị trói giải về. Đây là giam giữ, không phải tình cảm: thân mật chỉ đến khi người ấy tự nguyện.'));
       return 'khong_tick';
@@ -819,7 +853,7 @@
         d = { ...d, contracts: {} };
         // RC72: về Chính Đạo thì thả mọi người đang bị giữ.
         const held = withCaptives(d);
-        for (const [cid, c] of Object.entries(held.captives)) { releaseCaptive(h, run, cid); d = captiveEvent(withCaptives(d), run, cid, run.npc?.[cid], c, 'tra_tu_do'); }
+        for (const [cid, c] of Object.entries(held.captives)) { releaseCaptive(h, run, cid); d = recordHistory(withCaptives(d), run, cid, run.npc?.[cid], c, 'tha_khi_doi_dao'); }
         d = { ...d, captives: {}, captureChances: {} };
         d = changeMeter(d, -28, -12);
         d = journal(d, run, 'Trở về Chính Đạo', 'Buông tà ấn và giải mọi dịch ước. Nhân quả cũ không thể một đêm xóa sạch.');
@@ -1473,6 +1507,15 @@
             'Thả ' + (n?.ten || 'người này') + ' đi? Truy xét giảm 4. Không đổi hảo cảm hay danh phận game.')));
           card.append(move);
           box.append(card);
+        }
+        const hist = Object.entries(dc.captiveHistory).filter(([hid, r]) => r.outcome !== 'dang_giu' && !dc.captives[hid]).slice(0, 5);
+        if (hist.length) {
+          const out = { tra_tu_do: 'Đã trả tự do', dao_thoat: 'Đã đào thoát', phan_kich: 'Phản kích rồi trốn', tu_nguyen_o_lai: 'Tự nguyện ở lại', qua_doi: 'Đã qua đời', mat_dau: 'Mất dấu', tha_khi_doi_dao: 'Thả khi đổi đạo' };
+          box.append(node('div', 'Hồ sơ người từng bị giữ', 'font-weight:700;margin-top:8px'));
+          for (const [hid, r] of hist) {
+            const alive = run.npc?.[hid] && run.npc[hid].song !== false;
+            box.append(small(`${r.name || hid} · ${out[r.outcome] || r.outcome} năm ${r.outcomeYear} · bị giữ ${r.times} lần · lúc cuối: với bạn ${r.toCaptor}, thù hận ${r.hatred}${alive ? '' : ' · không còn trên đời'}`));
+          }
         }
         const past = dc.captiveEvents.filter(e => ['dao_thoat', 'phan_kich', 'tra_tu_do', 'tu_nguyen_o_lai'].includes(e.kind)).slice(-3).reverse();
         if (past.length) {
