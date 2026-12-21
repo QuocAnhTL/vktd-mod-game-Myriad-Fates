@@ -855,6 +855,63 @@
     'ta_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ta_dao_nu.webp',
     'thuc_thiet_thu_nu_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/thuc_thiet_thu_nu_hug.webp',
     'thuc_thiet_thu_nu_lap.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/thuc_thiet_thu_nu_lap.webp',
+    // RC76: 56 tranh (16 hậu truyện Tà Mạch, 24 Bệnh Kiều, 16 động phủ) đã lên Cloudinary, khớp SHA-256 với docs/anh_goc_cloud/. /v1/ = bản mới nhất.
+    'benh_kieu_an_nhan_nam_01.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_an_nhan_nam_01.webp',
+    'benh_kieu_an_nhan_nam_02.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_an_nhan_nam_02.webp',
+    'benh_kieu_an_nhan_nam_03.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_an_nhan_nam_03.webp',
+    'benh_kieu_an_nhan_nu_01.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_an_nhan_nu_01.webp',
+    'benh_kieu_an_nhan_nu_02.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_an_nhan_nu_02.webp',
+    'benh_kieu_an_nhan_nu_03.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_an_nhan_nu_03.webp',
+    'benh_kieu_chiem_huu_nam_01.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_chiem_huu_nam_01.webp',
+    'benh_kieu_chiem_huu_nam_02.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_chiem_huu_nam_02.webp',
+    'benh_kieu_chiem_huu_nam_03.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_chiem_huu_nam_03.webp',
+    'benh_kieu_chiem_huu_nu_01.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_chiem_huu_nu_01.webp',
+    'benh_kieu_chiem_huu_nu_02.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_chiem_huu_nu_02.webp',
+    'benh_kieu_chiem_huu_nu_03.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_chiem_huu_nu_03.webp',
+    'benh_kieu_dien_cuong_nam_01.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_dien_cuong_nam_01.webp',
+    'benh_kieu_dien_cuong_nam_02.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_dien_cuong_nam_02.webp',
+    'benh_kieu_dien_cuong_nam_03.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_dien_cuong_nam_03.webp',
+    'benh_kieu_dien_cuong_nu_01.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_dien_cuong_nu_01.webp',
+    'benh_kieu_dien_cuong_nu_02.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_dien_cuong_nu_02.webp',
+    'benh_kieu_dien_cuong_nu_03.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_dien_cuong_nu_03.webp',
+    'benh_kieu_on_nhu_nam_01.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_on_nhu_nam_01.webp',
+    'benh_kieu_on_nhu_nam_02.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_on_nhu_nam_02.webp',
+    'benh_kieu_on_nhu_nam_03.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_on_nhu_nam_03.webp',
+    'benh_kieu_on_nhu_nu_01.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_on_nhu_nu_01.webp',
+    'benh_kieu_on_nhu_nu_02.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_on_nhu_nu_02.webp',
+    'benh_kieu_on_nhu_nu_03.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_on_nhu_nu_03.webp',
+    'dong_phu_linh_hoa_vien_dem.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/dong_phu_linh_hoa_vien_dem.webp',
+    'dong_phu_linh_hoa_vien_ngay.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/dong_phu_linh_hoa_vien_ngay.webp',
+    'dong_phu_linh_thu_vien_dem.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/dong_phu_linh_thu_vien_dem.webp',
+    'dong_phu_linh_thu_vien_ngay.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/dong_phu_linh_thu_vien_ngay.webp',
+    'dong_phu_linh_tuyen_dem.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/dong_phu_linh_tuyen_dem.webp',
+    'dong_phu_linh_tuyen_ngay.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/dong_phu_linh_tuyen_ngay.webp',
+    'dong_phu_mat_that_dem.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/dong_phu_mat_that_dem.webp',
+    'dong_phu_mat_that_ngay.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/dong_phu_mat_that_ngay.webp',
+    'dong_phu_tam_dien_dem.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/dong_phu_tam_dien_dem.webp',
+    'dong_phu_tam_dien_ngay.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/dong_phu_tam_dien_ngay.webp',
+    'dong_phu_thien_phong_dem.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/dong_phu_thien_phong_dem.webp',
+    'dong_phu_thien_phong_ngay.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/dong_phu_thien_phong_ngay.webp',
+    'dong_phu_thu_phong_dem.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/dong_phu_thu_phong_dem.webp',
+    'dong_phu_thu_phong_ngay.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/dong_phu_thu_phong_ngay.webp',
+    'dong_phu_vong_nguyet_dai_dem.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/dong_phu_vong_nguyet_dai_dem.webp',
+    'dong_phu_vong_nguyet_dai_ngay.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/dong_phu_vong_nguyet_dai_ngay.webp',
+    'thanh_nu_chanh_dao_hau_truyen_ho_dao.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/thanh_nu_chanh_dao_hau_truyen_ho_dao.webp',
+    'thanh_nu_chanh_dao_hau_truyen_hoa_giai.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/thanh_nu_chanh_dao_hau_truyen_hoa_giai.webp',
+    'thanh_nu_chanh_dao_hau_truyen_tai_ngo.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/thanh_nu_chanh_dao_hau_truyen_tai_ngo.webp',
+    'thanh_nu_chanh_dao_hau_truyen_tu_do.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/thanh_nu_chanh_dao_hau_truyen_tu_do.webp',
+    'thanh_nu_ma_mon_hau_truyen_ho_dao.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/thanh_nu_ma_mon_hau_truyen_ho_dao.webp',
+    'thanh_nu_ma_mon_hau_truyen_hoa_giai.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/thanh_nu_ma_mon_hau_truyen_hoa_giai.webp',
+    'thanh_nu_ma_mon_hau_truyen_tai_ngo.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/thanh_nu_ma_mon_hau_truyen_tai_ngo.webp',
+    'thanh_nu_ma_mon_hau_truyen_tu_do.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/thanh_nu_ma_mon_hau_truyen_tu_do.webp',
+    'thanh_tu_chanh_dao_hau_truyen_ho_dao.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/thanh_tu_chanh_dao_hau_truyen_ho_dao.webp',
+    'thanh_tu_chanh_dao_hau_truyen_hoa_giai.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/thanh_tu_chanh_dao_hau_truyen_hoa_giai.webp',
+    'thanh_tu_chanh_dao_hau_truyen_tai_ngo.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/thanh_tu_chanh_dao_hau_truyen_tai_ngo.webp',
+    'thanh_tu_chanh_dao_hau_truyen_tu_do.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/thanh_tu_chanh_dao_hau_truyen_tu_do.webp',
+    'thanh_tu_ma_mon_hau_truyen_ho_dao.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/thanh_tu_ma_mon_hau_truyen_ho_dao.webp',
+    'thanh_tu_ma_mon_hau_truyen_hoa_giai.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/thanh_tu_ma_mon_hau_truyen_hoa_giai.webp',
+    'thanh_tu_ma_mon_hau_truyen_tai_ngo.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/thanh_tu_ma_mon_hau_truyen_tai_ngo.webp',
+    'thanh_tu_ma_mon_hau_truyen_tu_do.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/thanh_tu_ma_mon_hau_truyen_tu_do.webp',
     // RC71: 64 tranh Tà Mạch (URL có phiên bản để tránh cache ảnh cũ). 52 ảnh mới đối chiếu SHA-256 với file nguồn.
     'ta_mach_bat_coc_chanh_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760529/ta_mach_bat_coc_chanh_dao_nam.webp',
     'ta_mach_bat_coc_chanh_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760534/ta_mach_bat_coc_chanh_dao_nu.webp',
@@ -1883,6 +1940,113 @@
     if(month===null)userError(tt,'Không xác minh được tháng game; Tâm Giao tạm khóa để bảo vệ lượt và save.');
     return {run,pet,id,month,scope:beast20Scope(run)};
   }
+  // RC76 · Bệnh Kiều. Người chơi chốt: ngẫu nhiên có hoặc không sau khi kết giao (bằng hữu/tri kỷ) và thêm một lần khi kết Đạo Lữ;
+  // NPC từng bị người chơi giam (Tà Mạch) thì ×2. Chỉ số riêng của mod (tin cậy, chấp niệm); KHÔNG đổi hảo cảm/danh phận/tính cách game.
+  // ID cũ (RC68) giữ nguyên: si_tinh=Ôn Nhu, ghen_tuong=Chiếm Hữu, kiem_soat=Ẩn Nhẫn, tu_huy=Điên Cuồng.
+  const BK_VARIANTS = Object.freeze({
+    si_tinh:{name:'Ôn Nhu',art:'on_nhu',together:[1,2],soothe:2,pressure:3,gain:4},
+    ghen_tuong:{name:'Chiếm Hữu',art:'chiem_huu',together:[1,2],soothe:2,pressure:3,gain:6},
+    kiem_soat:{name:'Ẩn Nhẫn',art:'an_nhan',together:[1],soothe:3,pressure:2,gain:4},
+    tu_huy:{name:'Điên Cuồng',art:'dien_cuong',together:[1],soothe:3,pressure:2,gain:5}
+  });
+  const BK_FRIEND = new Set(['bang_huu','tri_ky']);
+  const BK_CHANCE = Object.freeze({ban:0.10,dao_lu:0.20});
+  const BK_MAX = 8;
+  const BK_TEXT = Object.freeze({
+    si_tinh:['{ten} pha trà đợi bạn từ sớm, chén trà vẫn còn ấm.','{ten} khẽ tựa vào vai bạn: "Chỉ cần ngươi ở đây là đủ."','Đêm nào {ten} cũng đứng bên cửa sổ chờ bóng bạn trở về.'],
+    ghen_tuong:['{ten} nắm chặt tay bạn: "Người kia là ai? Ngươi cười với họ lâu thế."','{ten} ôm bạn từ phía sau, không nói gì, chỉ siết nhẹ.','{ten} ngồi quay lưng, giận dỗi vì bạn đi lâu không về.'],
+    kiem_soat:['{ten} vội gấp lá thư lại khi thấy bạn, cười như chưa có gì.','{ten} vẫn mỉm cười, nhưng nỗi buồn giấu không kín sau đôi mắt.','Bạn xoa đầu {ten}. Người ấy cúi mặt, lần đầu để nước mắt rơi.'],
+    tu_huy:['Ánh mắt {ten} chập chờn ma khí, gọi tên bạn như sợ bạn biến mất.','{ten} một mình trong điện tối, giằng xé giữa yêu và hận chính mình.','Bạn ngồi cùng {ten} vận công trấn tâm ma. Lần đầu, người ấy ngủ yên.']
+  });
+  const BK_BOUNDARY = 'Bạn nói rõ giới hạn của mình. {ten} im lặng rất lâu rồi gật đầu, dù ánh mắt chưa cam lòng.';
+  function bkScopeData(run, data) {
+    const raw = data?.benhKieuV1;
+    const fresh = {scope:petCompanionScope(run), seen:{}, npcs:{}};
+    if (!raw || typeof raw !== 'object' || raw.scope !== fresh.scope) return fresh;
+    const seen = {}, npcs = {};
+    for (const [id, v] of Object.entries(raw.seen || {}).slice(0, 600)) if (v === 'ban' || v === 'dao_lu') seen[id] = v;
+    for (const [id, r] of Object.entries(raw.npcs || {}).slice(0, BK_MAX + 4)) {
+      if (!r || !BK_VARIANTS[r.variant]) continue;
+      const n = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(Number(v) || 0)));
+      npcs[id] = {variant:r.variant, since:n(r.since,-99999,99999), source:r.source === 'dao_lu' ? 'dao_lu' : 'ban', fromTaMach:r.fromTaMach === true,
+        trust:n(r.trust,0,100), obsession:n(r.obsession,0,100), careYear:n(r.careYear,-99999,99999), careCount:n(r.careCount,0,9),
+        lastScene:r.lastScene && Number.isFinite(Number(r.lastScene.n)) ? {n:n(r.lastScene.n,1,3), year:n(r.lastScene.year,-99999,99999), act:String(r.lastScene.act || '').slice(0,16)} : null,
+        maxYears:n(r.maxYears,0,9), ended:['','chia_ly','qua_doi'].includes(r.ended) ? r.ended : ''};
+    }
+    return {scope:fresh.scope, seen, npcs};
+  }
+  function bkStageOf(n) { return n?.danhPhan === 'dao_lu' ? 'dao_lu' : BK_FRIEND.has(n?.danhPhan) ? 'ban' : null; }
+  // Tung xúc xắc cho NPC vừa lên bằng hữu/tri kỷ hoặc Đạo Lữ (mỗi mốc một lần). rand() ∈ [0,1).
+  function bkRoll(run, bk, rand) {
+    const year = Math.floor(Number(run.nam) || 0), born = [];
+    const held = run.modData?.vkt_ta_mach?.captiveHistory || {};
+    let count = Object.values(bk.npcs).filter(r => !r.ended).length;
+    for (const [id, n] of Object.entries(run.npc || {})) {
+      if (!n || n.song === false) continue;
+      const stage = bkStageOf(n); if (!stage) continue;
+      const prev = bk.seen[id];
+      if (prev === stage || prev === 'dao_lu') continue;
+      bk.seen[id] = stage;
+      if (bk.npcs[id] || count >= BK_MAX) continue;
+      if (!['nam','nu'].includes(n.gioiTinh) || !Number.isFinite(n.namSinh) || year - n.namSinh < 18) continue;
+      if (n.byMod && n.byMod !== MOD_ID) continue;
+      const fromTaMach = !!held[id];
+      const chance = BK_CHANCE[stage] * (fromTaMach ? 2 : 1);
+      if (rand() >= chance) continue;
+      const keys = Object.keys(BK_VARIANTS), variant = keys[Math.min(keys.length - 1, Math.floor(rand() * keys.length))];
+      bk.npcs[id] = {variant, since:year, source:stage, fromTaMach, trust:30, obsession:40, careYear:-99999, careCount:0, lastScene:null, maxYears:0, ended:''};
+      born.push(id); count++;
+    }
+    return born;
+  }
+  function bkSceneFile(variant, gender, n) {
+    const v = BK_VARIANTS[variant];
+    return v && (gender === 'nam' || gender === 'nu') && n >= 1 && n <= 3 ? `benh_kieu_${v.art}_${gender}_0${n}.webp` : null;
+  }
+  // RC76 · Sao lưu tài sản thuộc mod (công pháp, vật phẩm, thuần thục, linh thú) để khôi phục khi game gỡ chúng
+  // (mod lỗi/thiếu lúc nạp save → game xóa mọi tham chiếu item.van_kiep_tien_tai_* / enemy.van_kiep_tien_tai_* nhưng giữ modData).
+  // Đếm cả túi, kinh mạch, trang bị, kho động phủ và tĩnh thất để đồ cất kho không bị tính là "mất".
+  const VKT_ITEM_PREFIX = 'item.van_kiep_tien_tai_', VKT_PET_PREFIX = 'enemy.van_kiep_tien_tai_';
+  function vktAssetCount(run) {
+    const nv = run?.nhanVat; if (!nv) return null;
+    const items = {};
+    const add = (id, n = 1) => { n = Math.max(0, Math.floor(Number(n) || 0)); if (n && typeof id === 'string' && id.startsWith(VKT_ITEM_PREFIX) && id.length < 140) items[id] = (items[id] || 0) + n; };
+    const bag = (o) => { if (o && typeof o === 'object' && !Array.isArray(o)) for (const [id, n] of Object.entries(o)) add(id, n); };
+    bag(nv.tuiDo);
+    if (Array.isArray(nv.kinhMach?.manh)) for (const p of nv.kinhMach.manh) add(p?.item, 1);
+    if (nv.trangBi && typeof nv.trangBi === 'object') for (const v of Object.values(nv.trangBi)) add(v, 1);
+    if (run.noiChon && typeof run.noiChon === 'object') for (const place of Object.values(run.noiChon)) bag(place?.dongPhu?.kho);
+    bag(run.tongMon?.storage);
+    const mastery = {};
+    if (nv.kinhMach?.mastery && typeof nv.kinhMach.mastery === 'object')
+      for (const [id, v] of Object.entries(nv.kinhMach.mastery)) if (id.startsWith(VKT_ITEM_PREFIX) && Number.isFinite(Number(v))) mastery[id] = Number(v);
+    const pets = (Array.isArray(nv.familiars) ? nv.familiars : [])
+      .filter(p => p && typeof p.id === 'string' && typeof p.template === 'string' && p.template.startsWith(VKT_PET_PREFIX)).slice(0, 12);
+    return {items, mastery, pets};
+  }
+  function vktAssetSnapshot(run) {
+    const c = vktAssetCount(run); if (!c) return null;
+    let pets = [];
+    try { pets = JSON.parse(JSON.stringify(c.pets)); } catch (_) { pets = []; }
+    return {scope:petCompanionScope(run), year:Math.floor(Number(run.nam) || 0), items:c.items, mastery:c.mastery, pets};
+  }
+  // So với bản sao lưu cùng kiếp: món còn thiếu, thuần thục bị mất, linh thú bị gỡ. contentHas(kind,id) kiểm tra nội dung còn tồn tại.
+  function vktAssetMissing(run, snap, contentHas) {
+    const out = {items:{}, mastery:{}, pets:[]};
+    if (!snap || typeof snap !== 'object' || snap.scope !== petCompanionScope(run)) return out;
+    const cur = vktAssetCount(run); if (!cur) return out;
+    for (const [id, n] of Object.entries(snap.items || {})) {
+      const lack = Math.floor(Number(n) || 0) - (cur.items[id] || 0);
+      if (lack > 0 && lack <= 999 && contentHas('item', id)) out.items[id] = lack;
+    }
+    for (const [id, v] of Object.entries(snap.mastery || {}))
+      if (Number.isFinite(Number(v)) && !(id in (run.nhanVat?.kinhMach?.mastery || {})) && contentHas('item', id)) out.mastery[id] = Number(v);
+    const have = new Set((run.nhanVat?.familiars || []).map(p => p?.id));
+    for (const p of Array.isArray(snap.pets) ? snap.pets : [])
+      if (p && typeof p.id === 'string' && !have.has(p.id) && typeof p.template === 'string' && contentHas('enemy', p.template)) out.pets.push(p);
+    return out;
+  }
+  const vktAssetEmpty = (m) => !Object.keys(m.items).length && !Object.keys(m.mastery).length && !m.pets.length;
   // RC72 · Khôi phục dữ liệu linh thú "mồ côi".
   // Khi mod lỗi/thiếu lúc nạp save (vd. game vừa cập nhật), game dọn mọi linh thú có khuôn của mod (enemy.van_kiep_tien_tai_*)
   // nhưng GIỮ modData. Cài lại mod và có lại linh thú thì đó là cá thể mới (ID mới) nên Tín Nhiệm/ký ức trông như bị reset.
@@ -5910,13 +6074,70 @@
   // (tên file → URL có phiên bản). Không đoán URL, không ghi đè public ID cũ.
   const VKT_ART_PLAN = Object.freeze({
     ngu_thu:{name:'Ngự thú mở rộng',total:36,files:Object.freeze(['bich_lan_mang_hoa_hinh_nam.webp','bich_lan_mang_hoa_hinh_nu.webp','bich_lan_mang_hoa_hinh_nu_so_duoi.webp','bich_lan_mang_hoa_hinh_nu_xoa_dau.webp','bich_lan_mang_nam_hug.webp','bich_lan_mang_nam_lap.webp','liet_khong_ung_hoa_hinh_nam.webp','liet_khong_ung_hoa_hinh_nu.webp','liet_khong_ung_hoa_hinh_nu_so_canh.webp','liet_khong_ung_hoa_hinh_nu_xoa_dau.webp','liet_khong_ung_nam_hug.webp','liet_khong_ung_nam_lap.webp','ly_long_v2_hoa_hinh_nam.webp','ly_long_v2_hoa_hinh_nu.webp','ly_long_v2_nam_lap.webp','ly_long_v2_nam_vuot_sung.webp','ly_long_v2_nu_thuy_lien.webp','ly_long_v2_nu_tra_dao.webp','phan_son_ho_hoa_hinh_nam.webp','phan_son_ho_hoa_hinh_nu.webp','phan_son_ho_hoa_hinh_nu_so_duoi.webp','phan_son_ho_hoa_hinh_nu_so_tai.webp','phan_son_ho_nam_hug.webp','phan_son_ho_nam_lap.webp'])},
-    ta_mach_hau_truyen:{name:'Hậu truyện Tà Mạch',total:16,files:Object.freeze([])},
-    benh_kieu:{name:'Tương tác Bệnh Kiều',total:24,files:Object.freeze([])},
-    dong_phu:{name:'Bối cảnh động phủ',total:16,files:Object.freeze([])},
+    ta_mach_hau_truyen:{name:'Hậu truyện Tà Mạch',total:16,files:Object.freeze(['thanh_nu_chanh_dao_hau_truyen_ho_dao.webp','thanh_nu_chanh_dao_hau_truyen_hoa_giai.webp','thanh_nu_chanh_dao_hau_truyen_tai_ngo.webp','thanh_nu_chanh_dao_hau_truyen_tu_do.webp','thanh_nu_ma_mon_hau_truyen_ho_dao.webp','thanh_nu_ma_mon_hau_truyen_hoa_giai.webp','thanh_nu_ma_mon_hau_truyen_tai_ngo.webp','thanh_nu_ma_mon_hau_truyen_tu_do.webp','thanh_tu_chanh_dao_hau_truyen_ho_dao.webp','thanh_tu_chanh_dao_hau_truyen_hoa_giai.webp','thanh_tu_chanh_dao_hau_truyen_tai_ngo.webp','thanh_tu_chanh_dao_hau_truyen_tu_do.webp','thanh_tu_ma_mon_hau_truyen_ho_dao.webp','thanh_tu_ma_mon_hau_truyen_hoa_giai.webp','thanh_tu_ma_mon_hau_truyen_tai_ngo.webp','thanh_tu_ma_mon_hau_truyen_tu_do.webp'])},
+    benh_kieu:{name:'Tương tác Bệnh Kiều',total:24,files:Object.freeze(['benh_kieu_an_nhan_nam_01.webp','benh_kieu_an_nhan_nam_02.webp','benh_kieu_an_nhan_nam_03.webp','benh_kieu_an_nhan_nu_01.webp','benh_kieu_an_nhan_nu_02.webp','benh_kieu_an_nhan_nu_03.webp','benh_kieu_chiem_huu_nam_01.webp','benh_kieu_chiem_huu_nam_02.webp','benh_kieu_chiem_huu_nam_03.webp','benh_kieu_chiem_huu_nu_01.webp','benh_kieu_chiem_huu_nu_02.webp','benh_kieu_chiem_huu_nu_03.webp','benh_kieu_dien_cuong_nam_01.webp','benh_kieu_dien_cuong_nam_02.webp','benh_kieu_dien_cuong_nam_03.webp','benh_kieu_dien_cuong_nu_01.webp','benh_kieu_dien_cuong_nu_02.webp','benh_kieu_dien_cuong_nu_03.webp','benh_kieu_on_nhu_nam_01.webp','benh_kieu_on_nhu_nam_02.webp','benh_kieu_on_nhu_nam_03.webp','benh_kieu_on_nhu_nu_01.webp','benh_kieu_on_nhu_nu_02.webp','benh_kieu_on_nhu_nu_03.webp'])},
+    dong_phu:{name:'Bối cảnh động phủ',total:16,files:Object.freeze(['dong_phu_linh_hoa_vien_dem.webp','dong_phu_linh_hoa_vien_ngay.webp','dong_phu_linh_thu_vien_dem.webp','dong_phu_linh_thu_vien_ngay.webp','dong_phu_linh_tuyen_dem.webp','dong_phu_linh_tuyen_ngay.webp','dong_phu_mat_that_dem.webp','dong_phu_mat_that_ngay.webp','dong_phu_tam_dien_dem.webp','dong_phu_tam_dien_ngay.webp','dong_phu_thien_phong_dem.webp','dong_phu_thien_phong_ngay.webp','dong_phu_thu_phong_dem.webp','dong_phu_thu_phong_ngay.webp','dong_phu_vong_nguyet_dai_dem.webp','dong_phu_vong_nguyet_dai_ngay.webp'])},
     dai_hon_le_hoi:{name:'Đại hôn và lễ hội',total:12,files:Object.freeze([])},
     tien_kiep:{name:'Ký ức tiền kiếp',total:8,files:Object.freeze([])},
   });
-  const VKT_ART_READY = Object.freeze({});
+  const VKT_ART_READY = Object.freeze({
+    'benh_kieu_an_nhan_nam_01.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_an_nhan_nam_01.webp',
+    'benh_kieu_an_nhan_nam_02.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_an_nhan_nam_02.webp',
+    'benh_kieu_an_nhan_nam_03.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_an_nhan_nam_03.webp',
+    'benh_kieu_an_nhan_nu_01.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_an_nhan_nu_01.webp',
+    'benh_kieu_an_nhan_nu_02.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_an_nhan_nu_02.webp',
+    'benh_kieu_an_nhan_nu_03.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_an_nhan_nu_03.webp',
+    'benh_kieu_chiem_huu_nam_01.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_chiem_huu_nam_01.webp',
+    'benh_kieu_chiem_huu_nam_02.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_chiem_huu_nam_02.webp',
+    'benh_kieu_chiem_huu_nam_03.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_chiem_huu_nam_03.webp',
+    'benh_kieu_chiem_huu_nu_01.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_chiem_huu_nu_01.webp',
+    'benh_kieu_chiem_huu_nu_02.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_chiem_huu_nu_02.webp',
+    'benh_kieu_chiem_huu_nu_03.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_chiem_huu_nu_03.webp',
+    'benh_kieu_dien_cuong_nam_01.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_dien_cuong_nam_01.webp',
+    'benh_kieu_dien_cuong_nam_02.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_dien_cuong_nam_02.webp',
+    'benh_kieu_dien_cuong_nam_03.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_dien_cuong_nam_03.webp',
+    'benh_kieu_dien_cuong_nu_01.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_dien_cuong_nu_01.webp',
+    'benh_kieu_dien_cuong_nu_02.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_dien_cuong_nu_02.webp',
+    'benh_kieu_dien_cuong_nu_03.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_dien_cuong_nu_03.webp',
+    'benh_kieu_on_nhu_nam_01.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_on_nhu_nam_01.webp',
+    'benh_kieu_on_nhu_nam_02.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_on_nhu_nam_02.webp',
+    'benh_kieu_on_nhu_nam_03.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_on_nhu_nam_03.webp',
+    'benh_kieu_on_nhu_nu_01.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_on_nhu_nu_01.webp',
+    'benh_kieu_on_nhu_nu_02.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_on_nhu_nu_02.webp',
+    'benh_kieu_on_nhu_nu_03.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_on_nhu_nu_03.webp',
+    'dong_phu_linh_hoa_vien_dem.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/dong_phu_linh_hoa_vien_dem.webp',
+    'dong_phu_linh_hoa_vien_ngay.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/dong_phu_linh_hoa_vien_ngay.webp',
+    'dong_phu_linh_thu_vien_dem.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/dong_phu_linh_thu_vien_dem.webp',
+    'dong_phu_linh_thu_vien_ngay.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/dong_phu_linh_thu_vien_ngay.webp',
+    'dong_phu_linh_tuyen_dem.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/dong_phu_linh_tuyen_dem.webp',
+    'dong_phu_linh_tuyen_ngay.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/dong_phu_linh_tuyen_ngay.webp',
+    'dong_phu_mat_that_dem.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/dong_phu_mat_that_dem.webp',
+    'dong_phu_mat_that_ngay.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/dong_phu_mat_that_ngay.webp',
+    'dong_phu_tam_dien_dem.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/dong_phu_tam_dien_dem.webp',
+    'dong_phu_tam_dien_ngay.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/dong_phu_tam_dien_ngay.webp',
+    'dong_phu_thien_phong_dem.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/dong_phu_thien_phong_dem.webp',
+    'dong_phu_thien_phong_ngay.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/dong_phu_thien_phong_ngay.webp',
+    'dong_phu_thu_phong_dem.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/dong_phu_thu_phong_dem.webp',
+    'dong_phu_thu_phong_ngay.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/dong_phu_thu_phong_ngay.webp',
+    'dong_phu_vong_nguyet_dai_dem.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/dong_phu_vong_nguyet_dai_dem.webp',
+    'dong_phu_vong_nguyet_dai_ngay.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/dong_phu_vong_nguyet_dai_ngay.webp',
+    'thanh_nu_chanh_dao_hau_truyen_ho_dao.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/thanh_nu_chanh_dao_hau_truyen_ho_dao.webp',
+    'thanh_nu_chanh_dao_hau_truyen_hoa_giai.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/thanh_nu_chanh_dao_hau_truyen_hoa_giai.webp',
+    'thanh_nu_chanh_dao_hau_truyen_tai_ngo.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/thanh_nu_chanh_dao_hau_truyen_tai_ngo.webp',
+    'thanh_nu_chanh_dao_hau_truyen_tu_do.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/thanh_nu_chanh_dao_hau_truyen_tu_do.webp',
+    'thanh_nu_ma_mon_hau_truyen_ho_dao.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/thanh_nu_ma_mon_hau_truyen_ho_dao.webp',
+    'thanh_nu_ma_mon_hau_truyen_hoa_giai.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/thanh_nu_ma_mon_hau_truyen_hoa_giai.webp',
+    'thanh_nu_ma_mon_hau_truyen_tai_ngo.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/thanh_nu_ma_mon_hau_truyen_tai_ngo.webp',
+    'thanh_nu_ma_mon_hau_truyen_tu_do.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/thanh_nu_ma_mon_hau_truyen_tu_do.webp',
+    'thanh_tu_chanh_dao_hau_truyen_ho_dao.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/thanh_tu_chanh_dao_hau_truyen_ho_dao.webp',
+    'thanh_tu_chanh_dao_hau_truyen_hoa_giai.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/thanh_tu_chanh_dao_hau_truyen_hoa_giai.webp',
+    'thanh_tu_chanh_dao_hau_truyen_tai_ngo.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/thanh_tu_chanh_dao_hau_truyen_tai_ngo.webp',
+    'thanh_tu_chanh_dao_hau_truyen_tu_do.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/thanh_tu_chanh_dao_hau_truyen_tu_do.webp',
+    'thanh_tu_ma_mon_hau_truyen_ho_dao.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/thanh_tu_ma_mon_hau_truyen_ho_dao.webp',
+    'thanh_tu_ma_mon_hau_truyen_hoa_giai.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/thanh_tu_ma_mon_hau_truyen_hoa_giai.webp',
+    'thanh_tu_ma_mon_hau_truyen_tai_ngo.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/thanh_tu_ma_mon_hau_truyen_tai_ngo.webp',
+    'thanh_tu_ma_mon_hau_truyen_tu_do.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/thanh_tu_ma_mon_hau_truyen_tu_do.webp',
+  });
   const VKT_ART_URL_OK = /^https:\/\/res\.cloudinary\.com\/y9t6jwmc\/image\/upload\/v\d+\/[a-z0-9_]+\.webp$/;
   function vktPlanArtStatus(file) {
     const url = VKT_ART_READY[file];
@@ -6006,6 +6227,7 @@
   try {
     window.vktTienDuyenPortraits = Object.freeze({schema:'vkt-portraits/1', groups:VKT_SHARED_PORTRAITS, file:vktSharedPortraitFile, url:vktSharedPortraitUrl,
       customNpc:(id)=>{try{return vkt36ImageOf('npc',String(id))||null;}catch(_){return null;}},
+      hauTruyen:vktHauTruyenUrl, dongPhu:vktDongPhuUrl, benhKieuScene:(variant,gender,n)=>vktArtIfKnown(bkSceneFile(variant,gender,n)),
       plan:Object.freeze({groups:VKT_ART_PLAN,status:vktPlanArtStatus,url:vktPlanArtUrl,progress:vktPlanArtProgress}),
       taMach:Object.freeze({scenes:VKT_TA_MACH_SCENES, events:VKT_TA_MACH_EVENTS, backgrounds:VKT_TA_MACH_BACKGROUNDS, pick:vktTaMachScene, url:vktTaMachSceneUrl, background:vktTaMachBackground})});
   } catch (_) {}
@@ -6015,6 +6237,104 @@
     if (!res.ok) throw Error('Không tải được ảnh mẫu (' + res.status + ').');
     const blob = await res.blob();
     return new File([blob], file, {type: blob.type && blob.type.startsWith('image/') ? blob.type : 'image/webp'});
+  }
+  // RC76 · Tự sao lưu tài sản của mod: lần đầu sau khi mod khởi động (hoặc đổi save/kiếp) gửi boot:true; sau đó gom thay đổi đồ đạc.
+  function vktInstallAssetGuard(tt, mod) {
+    let timer = 0, pendingBoot = true, lastScope = '';
+    const fire = () => {
+      timer = 0;
+      const run = tt.state?.()?.run;
+      if (!run?.nhanVat) return;
+      if (run.active || run.tran) { timer = setTimeout(fire, 2000); return; }
+      const scope = petCompanionScope(run);
+      if (scope !== lastScope) { pendingBoot = true; lastScope = scope; }
+      const boot = pendingBoot;
+      try {
+        Promise.resolve(tt.game?.modAction?.(MOD_ID, 'sao_luu_tai_san_rc76', {boot}))
+          .then(() => { if (boot) pendingBoot = false; })
+          .catch(error => mod.log?.('[Tiên Duyên] Chưa sao lưu được tài sản mod:', String(error)));
+      } catch (error) { mod.log?.('[Tiên Duyên] Chưa sao lưu được tài sản mod:', String(error)); }
+    };
+    const schedule = (ms = 1500) => { if (!timer) timer = setTimeout(fire, ms); };
+    let relSig = '', bkTimer = 0;
+    const relationSig = (run) => { let out = ''; for (const [id, n] of Object.entries(run?.npc || {})) if (n && n.song !== false && bkStageOf(n)) out += id + ':' + n.danhPhan + ';'; return out; };
+    const bkCheck = () => {
+      bkTimer = 0;
+      const run = tt.state?.()?.run; if (!run?.nhanVat) return;
+      if (run.active || run.tran) { bkTimer = setTimeout(bkCheck, 2500); return; }
+      const sig = relationSig(run); if (sig === relSig) return;
+      try { Promise.resolve(tt.game?.modAction?.(MOD_ID, 'benh_kieu_kiem_tra_rc76', {})).then(() => { relSig = sig; }).catch(error => mod.log?.('[Tiên Duyên] Bệnh Kiều:', String(error))); }
+      catch (error) { mod.log?.('[Tiên Duyên] Bệnh Kiều:', String(error)); }
+    };
+    try { tt.subscribe?.(() => { if (!bkTimer) bkTimer = setTimeout(bkCheck, 2000); }); } catch (_) {}
+    for (const ev of ['itemGained', 'itemLost', 'itemUsed', 'itemDonated', 'craft', 'timePass', 'breakthrough'])
+      try { tt.on?.(ev, () => schedule()); } catch (_) {}
+    try { tt.subscribe?.(() => { const run = tt.state?.()?.run; if (run?.nhanVat && petCompanionScope(run) !== lastScope) schedule(800); }); } catch (_) {}
+    schedule(2500);
+  }
+  // RC76 · tranh hậu truyện / Bệnh Kiều / động phủ: chỉ trả URL khi ảnh đã có trong CLOUDINARY_ART (không đoán).
+  const vktArtIfKnown = (file) => file && Object.prototype.hasOwnProperty.call(CLOUDINARY_ART, file) ? artSource(file) : null;
+  function vktHauTruyenUrl(faction, gender, scene) {
+    if (!['chanh','ta'].includes(faction) || !['nam','nu'].includes(gender) || !['tu_do','tai_ngo','hoa_giai','ho_dao'].includes(scene)) return null;
+    return vktArtIfKnown(`thanh_${gender === 'nu' ? 'nu' : 'tu'}_${faction === 'chanh' ? 'chanh_dao' : 'ma_mon'}_hau_truyen_${scene}.webp`);
+  }
+  const VKT_DONG_PHU_ROOMS = Object.freeze({tam_dien:'Tẩm điện',linh_hoa_vien:'Linh hoa viên',linh_tuyen:'Linh tuyền',vong_nguyet_dai:'Vọng nguyệt đài',
+    thu_phong:'Thư phòng',linh_thu_vien:'Linh thú viên',thien_phong:'Thiện phòng',mat_that:'Mật thất'});
+  function vktDongPhuUrl(room, time) {
+    return VKT_DONG_PHU_ROOMS[room] && (time === 'ngay' || time === 'dem') ? vktArtIfKnown(`dong_phu_${room}_${time}.webp`) : null;
+  }
+  function vktMountBenhKieu(el, tt, mod) {
+    el.replaceChildren();
+    const root = document.createElement('section'); root.style.cssText = 'display:grid;gap:10px;max-width:680px;font:14px/1.45 system-ui,sans-serif;color:var(--muc,#432e25)';
+    const p = (text, css = '') => { const x = document.createElement('p'); x.style.cssText = 'margin:0;' + css; x.textContent = text; return x; };
+    root.append(p('Bệnh Kiều xuất hiện ngẫu nhiên: 10% khi kết giao bằng hữu/tri kỷ, thêm một lần 20% khi kết Đạo Lữ; người từng bị bạn giam giữ (Tà Mạch) thì gấp đôi. Tin cậy và chấp niệm là chỉ số riêng của mod; hảo cảm, danh phận, tính cách game không đổi.', 'font-size:12.5px;opacity:.85'));
+    const list = document.createElement('div'); list.style.cssText = 'display:grid;gap:10px';
+    const status = document.createElement('p'); status.setAttribute('role', 'status'); status.style.cssText = 'margin:0;min-height:1.4em';
+    root.append(list, status); el.append(root);
+    let busy = false;
+    const img = (src, ratio, w) => { const i = document.createElement('img'); i.loading = 'lazy'; i.alt = ''; i.src = src; i.onerror = () => i.remove();
+      i.style.cssText = `display:block;width:${w};aspect-ratio:${ratio};object-fit:${ratio === '16/9' ? 'contain' : 'cover'};border-radius:6px;background:rgba(160,140,110,.15)`; return i; };
+    async function call(npcId, act) {
+      if (busy) return; busy = true; paint();
+      try { const r = tt.game?.modAction?.(MOD_ID, 'benh_kieu_tuong_tac_rc76', {npcId, act}); if (r && typeof r.then === 'function') await r; status.textContent = ''; }
+      catch (e) { status.textContent = 'Không thực hiện được: ' + String(e?.message || e).slice(0, 160); }
+      finally { busy = false; paint(); }
+    }
+    function paint() {
+      const run = tt.state?.()?.run, data = run?.modData?.[MOD_ID] || {};
+      list.replaceChildren();
+      if (!run?.nhanVat) { list.append(p('Vào kiếp để xem.')); return; }
+      const bk = bkScopeData(run, data), y = Math.floor(Number(run.nam) || 0);
+      const rows = Object.entries(bk.npcs).filter(([id, r]) => !r.ended && run.npc?.[id]?.song !== false);
+      if (!rows.length) list.append(p('Chưa có ai mang Bệnh Kiều. Kết giao hoặc kết Đạo Lữ để duyên phận tự quyết.'));
+      for (const [id, r] of rows) {
+        const n = run.npc[id], v = BK_VARIANTS[r.variant], g = n.gioiTinh;
+        const card = document.createElement('div'); card.dataset.vktBenhKieu = id;
+        card.style.cssText = 'display:grid;gap:6px;padding:8px;border:1px solid #bfae94;border-radius:8px;background:#f5ecda';
+        const scene = r.lastScene && r.lastScene.year >= y - 1 ? vktArtIfKnown(bkSceneFile(r.variant, g, r.lastScene.n)) : null;
+        if (scene) card.append(img(scene, '16/9', '100%'));
+        const head = document.createElement('div'); head.style.cssText = 'display:flex;gap:8px;align-items:flex-start';
+        let portrait = null; try { portrait = vkt36ImageOf('npc', id) || null; } catch (_) {}
+        portrait = portrait || vktSharedPortraitUrl('benh_kieu', r.variant, g);
+        if (portrait) head.append(img(portrait, '3/4', '84px'));
+        const info = document.createElement('div'); info.style.cssText = 'font-size:13px;line-height:1.5';
+        const nm = document.createElement('strong'); nm.textContent = n.ten || id; info.append(nm);
+        info.append(p(`Bệnh Kiều · ${v.name}${r.fromTaMach ? ' · từng bị bạn giam giữ' : ''} · từ năm ${r.since}`));
+        info.append(p(`Tin cậy ${r.trust}/100 · Chấp niệm ${r.obsession}/100${r.obsession <= 15 && r.trust >= 70 ? ' · đã an nhiên' : r.obsession >= 90 ? ' · đang bị chấp niệm giày vò' : ''}`, 'opacity:.85'));
+        head.append(info); card.append(head);
+        const left = r.careYear === y ? Math.max(0, 2 - r.careCount) : 2;
+        const line = document.createElement('div'); line.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px';
+        const b = (label, act, enabled = true) => { const x = document.createElement('button'); x.type = 'button'; x.textContent = label; x.disabled = busy || !enabled || left <= 0; x.addEventListener('click', () => call(id, act)); line.append(x); };
+        b('Ở bên', 'o_ben'); b('Xoa dịu', 'xoa_diu', r.trust >= 50); b('Đặt ranh giới', 'ranh_gioi');
+        card.append(line, p(`Còn ${left}/2 lần gặp riêng năm nay. Xoa dịu cần tin cậy ≥ 50. Lâu không gặp thì chấp niệm tăng; chấp niệm 100 suốt hai năm thì người ấy rời xa.`, 'font-size:12px;opacity:.8'));
+        list.append(card);
+      }
+      const gone = Object.entries(bk.npcs).filter(([, r]) => r.ended === 'chia_ly');
+      if (gone.length) list.append(p('Đã rời xa: ' + gone.map(([id]) => run.npc?.[id]?.ten || id).join(', '), 'font-size:12.5px;opacity:.8'));
+    }
+    paint();
+    const off = tt.on?.('timePass', () => { if (!busy) paint(); });
+    return () => { try { typeof off === 'function' && off(); } catch (_) {} };
   }
   // RC72 · Bảng Khôi phục dữ liệu linh thú. Chỉ đọc state để liệt kê; mọi thay đổi qua modAction 'khoi_phuc_linh_thu_rc72'.
   function vktMountPetRestore(el,tt,mod){
@@ -6031,6 +6351,37 @@
     let busy=false,armed='';
     const state=()=>tt.state?.()||{};
     const nameOf=(tpl)=>tt.content?.enemies?.get?.(tpl)?.ten||String(tpl||'Không rõ loài').replace(/^enemy\./,'');
+    // RC76: tài sản của mod bị game gỡ (công pháp, vật phẩm, thuần thục, linh thú).
+    const lostBox=document.createElement('div');lostBox.style.cssText='display:grid;gap:6px';
+    root.insertBefore(lostBox,list);
+    let lostArmed='';
+    function paintLost(run,data){
+      lostBox.replaceChildren();
+      const lost=data.modAssetsLostV1;
+      if(!run?.nhanVat||!lost||lost.scope!==petCompanionScope(run))return;
+      const box=document.createElement('div');box.dataset.vktLostAssets='1';
+      box.style.cssText='display:grid;gap:6px;padding:8px;border:1px solid #b9704f;border-radius:7px;background:#f7e6d6';
+      const itemName=(id)=>tt.content?.items?.get?.(id)?.ten||id.replace(VKT_ITEM_PREFIX,'');
+      const items=Object.entries(lost.items||{}),pets=Array.isArray(lost.pets)?lost.pets:[],mastery=Object.keys(lost.mastery||{});
+      box.append(p('Game đã gỡ tài sản của mod khỏi save (mod lỗi hoặc thiếu lúc nạp). Mod còn giữ bản sao lưu:','font-weight:600'));
+      if(items.length)box.append(p('Vật phẩm, công pháp: '+items.map(([id,n])=>itemName(id)+' ×'+n).join(', ')));
+      if(mastery.length)box.append(p('Mức thuần thục công pháp: '+mastery.map(itemName).join(', ')));
+      if(pets.length)box.append(p('Linh thú: '+pets.map(x=>x.name||nameOf(x.template)).join(', ')+' (về lại nguyên con, kèm Tín Nhiệm và ký ức)'));
+      const line=document.createElement('div');line.style.cssText='display:flex;flex-wrap:wrap;gap:6px';
+      const go=document.createElement('button');go.type='button';go.disabled=busy;go.textContent=lostArmed==='go'?'Bấm lần nữa để xác nhận':'Khôi phục vào túi';
+      go.addEventListener('click',()=>{if(lostArmed!=='go'){lostArmed='go';paint();return;}lostArmed='';callAssets({},'Đã khôi phục. Công pháp nằm trong túi, hãy đặt lại lên kinh mạch.');});
+      const skip=document.createElement('button');skip.type='button';skip.disabled=busy;skip.textContent=lostArmed==='skip'?'Bấm lần nữa để bỏ':'Bỏ qua';
+      skip.addEventListener('click',()=>{if(lostArmed!=='skip'){lostArmed='skip';paint();return;}lostArmed='';callAssets({dismiss:true},'Đã bỏ bản sao lưu.');});
+      line.append(go,skip);box.append(line);
+      box.append(p('Đồ về lại túi; công pháp cần tự đặt lại lên kinh mạch. Mỗi bản sao lưu chỉ khôi phục được một lần.','font-size:12px;opacity:.8'));
+      lostBox.append(box);
+    }
+    async function callAssets(args,okText){
+      if(busy)return;busy=true;paint();
+      try{const r=tt.game?.modAction?.(MOD_ID,'khoi_phuc_tai_san_rc76',{...args,confirmed:true});if(r&&typeof r.then==='function')await r;status.textContent=okText;}
+      catch(e){status.textContent='Không thực hiện được: '+String(e?.message||e).slice(0,160);}
+      finally{busy=false;paint();}
+    }
     async function call(args,okText){
       if(busy)return;busy=true;paint();
       try{const r=tt.game?.modAction?.(MOD_ID,'khoi_phuc_linh_thu_rc72',{...args,confirmed:true});if(r&&typeof r.then==='function')await r;status.textContent=okText;}
@@ -6039,6 +6390,7 @@
     }
     function paint(){
       const run=state().run,data=run?.modData?.[MOD_ID]||{};
+      paintLost(run,data);
       list.replaceChildren();
       undo.hidden=!data.petRestoreUndoV1;undo.disabled=busy;
       if(!run?.nhanVat){list.append(p('Vào kiếp để xem dữ liệu linh thú.'));return;}
@@ -6135,9 +6487,21 @@
       evItems.push([byG[gender][kind],(gender==='nam'?'Thánh tử':'Thánh nữ')+' '+VKT_SHARED_LABELS[faction].toLowerCase()+' · '+VKT_TA_MACH_KIND_LABELS[kind]]);
     }
     for(const [place,file] of Object.entries(VKT_TA_MACH_BACKGROUNDS))evItems.push([file,'Nền · '+VKT_TA_MACH_BG_LABELS[place]]);
-    evSum.textContent='Tranh sự kiện và nền Tà Mạch ('+evItems.length+' ảnh, chỉ xem)';evBox.append(evSum);
+    // RC76: hậu truyện Tà Mạch, cảnh Bệnh Kiều, nền động phủ.
+    const htName={tu_do:'được trả tự do',tai_ngo:'tái ngộ',hoa_giai:'hóa giải',ho_dao:'hộ đạo'};
+    for(const faction of ['chanh','ta'])for(const gender of ['nu','nam'])for(const sc of Object.keys(htName)){
+      const file=`thanh_${gender==='nu'?'nu':'tu'}_${faction==='chanh'?'chanh_dao':'ma_mon'}_hau_truyen_${sc}.webp`;
+      if(Object.prototype.hasOwnProperty.call(CLOUDINARY_ART,file))evItems.push([file,'Hậu truyện · '+(gender==='nam'?'Thánh tử':'Thánh nữ')+' '+VKT_SHARED_LABELS[faction].toLowerCase()+' · '+htName[sc]]);
+    }
+    for(const [variant,v] of Object.entries(BK_VARIANTS))for(const gender of ['nu','nam'])for(const k of [1,2,3]){
+      const file=bkSceneFile(variant,gender,k);if(Object.prototype.hasOwnProperty.call(CLOUDINARY_ART,file))evItems.push([file,'Bệnh Kiều · '+v.name+' · '+(gender==='nam'?'nam':'nữ')+' · cảnh '+k]);
+    }
+    for(const [room,label] of Object.entries(VKT_DONG_PHU_ROOMS))for(const time of ['ngay','dem']){
+      const file=`dong_phu_${room}_${time}.webp`;if(Object.prototype.hasOwnProperty.call(CLOUDINARY_ART,file))evItems.push([file,'Động phủ · '+label+' · '+(time==='ngay'?'ngày':'đêm')]);
+    }
+    evSum.textContent='Tranh sự kiện, hậu truyện, Bệnh Kiều, động phủ ('+evItems.length+' ảnh, chỉ xem)';evBox.append(evSum);
     const evNote=document.createElement('p');evNote.style.cssText='margin:6px 0;font-size:12.5px;opacity:.85';
-    evNote.textContent='Tranh chỉ hiện khi sự kiện tương ứng thật sự xảy ra; tính năng bắt giữ Tà Mạch chưa có nên hiện chỉ xem trước tại đây.';
+    evNote.textContent='Tranh chỉ hiện khi sự kiện tương ứng thật sự xảy ra (Giam Giữ, hậu truyện, Bệnh Kiều). Mục này để xem trước; nền động phủ chưa có tính năng dùng.';
     const evGrid=document.createElement('div');evGrid.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px';
     evBox.append(evNote,evGrid);root.append(evBox);
     for(const [file,label] of evItems){
@@ -9551,6 +9915,105 @@
         return 'khong_tick';
       }
       // 2.0 Alpha – chỉ gọi trong giao dịch modAction thành công, giữ save và API Ngự Linh gốc.
+      // RC76 · Bệnh Kiều: kiểm tra mốc quan hệ (tung xúc xắc) và tương tác.
+      mod.addAction('benh_kieu_kiem_tra_rc76',(ctx,_args,h)=>{
+        const run=ctx?.run;if(!run?.nhanVat||!run.npc)return 'khong_tick';
+        const data=readModData(h),bk=bkScopeData(run,data),before=JSON.stringify(bk);
+        const born=bkRoll(run,bk,()=>h.random());
+        if(JSON.stringify(bk)!==before)h.setData({...data,benhKieuV1:bk});
+        for(const id of born){const n=run.npc[id];contextCore?.baoNguoiChoi?.(ctx,`Ánh mắt ${String(n?.ten||'người ấy').slice(0,40)} nhìn bạn có gì đó khác thường… (Bệnh Kiều · ${BK_VARIANTS[bk.npcs[id].variant].name}; xem ở Trung tâm Tiên Duyên).`);}
+        return 'khong_tick';
+      });
+      mod.addAction('benh_kieu_tuong_tac_rc76',(ctx,args,h)=>{
+        const run=ctx?.run;if(!run?.nhanVat)userError(tt,'Chưa vào kiếp.');
+        const data=readModData(h),bk=bkScopeData(run,data),id=String(args?.npcId||''),r=bk.npcs[id],n=run.npc?.[id];
+        if(!r||r.ended)userError(tt,'Người này không còn trong danh sách Bệnh Kiều.');
+        if(!n||n.song===false)userError(tt,'Người này không còn trên đời.');
+        const y=Math.floor(Number(run.nam)||0),act=String(args?.act||''),v=BK_VARIANTS[r.variant];
+        if(r.careYear!==y){r.careYear=y;r.careCount=0;}
+        if(r.careCount>=2)userError(tt,'Mỗi năm chỉ gặp riêng mỗi người hai lần.');
+        const say=(i)=>String(BK_TEXT[r.variant][i]).replace(/\{ten\}/g,String(n.ten||'Người ấy').slice(0,48));
+        let msg='';
+        if(act==='o_ben'){
+          const pool=v.together.filter(k=>k!==2||r.trust>=50);const k=pool[(r.careCount+y)%pool.length]||v.together[0];
+          r.trust=Math.min(100,r.trust+6);r.obsession=Math.min(100,r.obsession+v.gain);r.lastScene={n:k,year:y,act};msg=say(k-1);
+        }else if(act==='xoa_diu'){
+          if(r.trust<50)userError(tt,'Cần tin cậy từ 50 để người ấy để bạn xoa dịu.');
+          r.obsession=Math.max(0,r.obsession-(r.variant==='tu_huy'?12:8));r.trust=Math.min(100,r.trust+4);r.lastScene={n:v.soothe,year:y,act};msg=say(v.soothe-1);
+        }else if(act==='ranh_gioi'){
+          r.obsession=Math.max(0,r.obsession-10);r.trust=Math.max(0,r.trust-4);r.lastScene=null;msg=BK_BOUNDARY.replace(/\{ten\}/g,String(n.ten||'Người ấy').slice(0,48));
+        }else userError(tt,'Hành động không hợp lệ.');
+        r.careCount+=1;
+        h.setData({...data,benhKieuV1:bk});
+        contextCore?.baoNguoiChoi?.(ctx,msg);
+        return 'khong_tick';
+      });
+      // Mỗi năm: không gặp thì chấp niệm tăng; ≥ 90 thì cảnh áp lực; 100 suốt 2 năm thì người ấy rời xa (trạng thái của mod).
+      mod.addTickHook((ctx,years,h)=>{
+        try{
+          const run=ctx?.run,data=readModData(h);if(!run?.nhanVat||!data.benhKieuV1)return;
+          const bk=bkScopeData(run,data),y=Math.floor(Number(run.nam)||0);let changed=false;
+          for(const [id,r] of Object.entries(bk.npcs)){
+            if(r.ended)continue;
+            const n=run.npc?.[id];
+            if(!n||n.song===false){r.ended='qua_doi';changed=true;continue;}
+            if(r.careYear>=y-1)continue;
+            const v=BK_VARIANTS[r.variant];
+            r.obsession=Math.min(100,r.obsession+(r.variant==='ghen_tuong'||r.variant==='tu_huy'?5:3));
+            if(r.obsession>=90){r.lastScene={n:v.pressure,year:y,act:'ap_luc'};}
+            r.maxYears=r.obsession>=100?r.maxYears+1:0;
+            if(r.maxYears>=2){r.ended='chia_ly';contextCore?.baoNguoiChoi?.(ctx,`${String(n.ten||'Người ấy').slice(0,40)} để lại một lá thư rồi rời đi: "Ở cạnh ngươi, ta sợ chính mình." (Bệnh Kiều · chia ly)`);}
+            r.careYear=y-1;changed=true;
+          }
+          if(changed)h.setData({...data,benhKieuV1:bk});
+        }catch(error){mod.log?.('[Tiên Duyên] Bệnh Kiều tick:',String(error));}
+      });
+      // RC76 · Sao lưu / khôi phục tài sản của mod.
+      const contentHasOf = (ctx) => (kind, id) => {
+        const map = kind === 'item' ? (ctx?.content?.items || tt.content?.items) : (ctx?.content?.enemies || tt.content?.enemies);
+        try { return typeof map?.has === 'function' ? map.has(id) : !!map?.get?.(id); } catch (_) { return false; }
+      };
+      // boot:true = lần kiểm tra đầu tiên sau khi mod khởi động. Game chỉ gỡ đồ của mod LÚC NẠP SAVE khi mod không chạy,
+      // nên phần thiếu so với bản sao lưu lúc này được chốt vào modAssetsLostV1. Sau đó mọi thay đổi (dùng đan, bán đồ…) là hợp lệ.
+      mod.addAction('sao_luu_tai_san_rc76',(ctx,args,h)=>{
+        const run=ctx?.run;if(!run?.nhanVat)return 'khong_tick';
+        const data=readModData(h),snap=vktAssetSnapshot(run);if(!snap)return 'khong_tick';
+        let next=data;
+        if(args?.boot===true){
+          const miss=vktAssetMissing(run,data.modAssetsV1,contentHasOf(ctx));
+          if(!vktAssetEmpty(miss)){
+            const old=data.modAssetsLostV1&&data.modAssetsLostV1.scope===snap.scope?data.modAssetsLostV1:{items:{},mastery:{},pets:[]};
+            const items={...old.items};for(const [id,n] of Object.entries(miss.items))items[id]=Math.min(999,(items[id]||0)+n);
+            const pets=[...(Array.isArray(old.pets)?old.pets:[])];for(const pet of miss.pets)if(!pets.some(x=>x?.id===pet.id))pets.push(pet);
+            next={...next,modAssetsLostV1:{scope:snap.scope,year:snap.year,items,mastery:{...old.mastery,...miss.mastery},pets:pets.slice(0,12)}};
+          }
+        }
+        const old=data.modAssetsV1;
+        if(next===data&&old&&old.scope===snap.scope&&JSON.stringify({...old,year:0})===JSON.stringify({...snap,year:0}))return 'khong_tick';
+        h.setData({...next,modAssetsV1:snap});return 'khong_tick';
+      });
+      mod.addAction('khoi_phuc_tai_san_rc76',(ctx,args,h)=>{
+        const run=ctx?.run;
+        if(!run?.nhanVat)userError(tt,'Chưa vào kiếp.');
+        if(args?.confirmed!==true)userError(tt,'Cần xác nhận trước khi khôi phục.');
+        const data=readModData(h),lost=data.modAssetsLostV1;
+        if(!lost||lost.scope!==petCompanionScope(run))userError(tt,'Không có gì cần khôi phục trong kiếp này.');
+        const {next:rest}=(()=>{const {modAssetsLostV1,...r}=data;return {next:r};})();
+        if(args?.dismiss===true){h.setData(rest);return 'khong_tick';}
+        const has=contentHasOf(ctx),nv=run.nhanVat,haveIds=new Set((nv.familiars||[]).map(p=>p?.id));
+        nv.tuiDo=nv.tuiDo&&typeof nv.tuiDo==='object'?nv.tuiDo:{};
+        let nItems=0,nMastery=0,nPets=0;
+        for(const [id,n] of Object.entries(lost.items||{})){const k=Math.max(0,Math.min(999,Math.floor(Number(n)||0)));if(k&&has('item',id)){nv.tuiDo[id]=(Math.floor(Number(nv.tuiDo[id])||0))+k;nItems+=k;}}
+        if(nv.kinhMach&&typeof nv.kinhMach==='object'){
+          nv.kinhMach.mastery=nv.kinhMach.mastery&&typeof nv.kinhMach.mastery==='object'?nv.kinhMach.mastery:{};
+          for(const [id,v] of Object.entries(lost.mastery||{}))if(Number.isFinite(Number(v))&&has('item',id)&&!(Number(nv.kinhMach.mastery[id])>=Number(v))){nv.kinhMach.mastery[id]=Number(v);nMastery++;}
+        }
+        nv.familiars=Array.isArray(nv.familiars)?nv.familiars:[];
+        for(const pet of Array.isArray(lost.pets)?lost.pets:[])if(pet&&typeof pet.id==='string'&&!haveIds.has(pet.id)&&has('enemy',pet.template)){nv.familiars.push(JSON.parse(JSON.stringify(pet)));nPets++;}
+        h.setData({...rest,modAssetsV1:vktAssetSnapshot(run)});
+        contextCore?.baoNguoiChoi?.(ctx,`Đã khôi phục ${nItems} món vào túi, ${nMastery} mức thuần thục, ${nPets} linh thú của mod. Công pháp cần tự đặt lại lên kinh mạch.`);
+        return 'khong_tick';
+      });
       // RC72 · Khôi phục dữ liệu linh thú: người chơi tự chọn nguồn và đích; có hoàn tác một bước.
       mod.addAction('khoi_phuc_linh_thu_rc72',(ctx,args,h)=>{
         const run=ctx?.run;
@@ -11496,7 +11959,9 @@
       const getState = () => typeof tt.state === 'function' ? tt.state() : null;
       mod.ui.addPanel({id:'anh_rieng_rc36',title:'Ảnh riêng · Tiên Duyên',fab:false,
         mount(el){return vkt36MountArtPanel(el,tt,mod);}});
-      mod.ui.addPanel({id:'khoi_phuc_rc72',title:'Khôi phục dữ liệu linh thú',fab:false,mount(el){return vktMountPetRestore(el,tt,mod);}});
+      mod.ui.addPanel({id:'khoi_phuc_rc72',title:'Khôi phục dữ liệu & tài sản mod',fab:false,mount(el){return vktMountPetRestore(el,tt,mod);}});
+      mod.ui.addPanel({id:'benh_kieu_rc76',title:'Bệnh Kiều · Tiên Duyên',fab:false,mount(el){return vktMountBenhKieu(el,tt,mod);}});
+      try { vktInstallAssetGuard(tt, mod); } catch (error) { mod.log?.('[Tiên Duyên] Không bật được sao lưu tài sản:', String(error)); }
       vkt36LoadImages().then(ok=>{if(!ok)mod.log('[RC36] IndexedDB chưa khả dụng: ảnh riêng tạm thời chưa có.');});
       installFamiliarNativeBridge(tt, mod, getState);
       // Tự nhận diện giới tính cho linh thú đã Hóa Hình sẵn trong save khi cài/cập nhật mod.

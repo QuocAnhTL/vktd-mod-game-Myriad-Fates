@@ -1,24 +1,24 @@
 {
  "schema": 1,
  "id": "van_kiep_tien_tai",
- "version": "2.0.0-beta.2-rc.75",
+ "version": "2.0.0-beta.2-rc.76",
  "released": "2026-12-21",
  "min_game": "0.3.3",
- "notes": "Hồ sơ bền vững cho người từng bị giữ (Tà Mạch) và sổ tranh mở rộng chuẩn bị cho 112 ảnh mới.",
+ "notes": "Chống mất công pháp/vật phẩm/linh thú khi mod lỗi; Tà Mạch chuộc người 5 kết cục + tái ngộ; Bệnh Kiều; 56 ảnh mới.",
  "changelog": [
+  "Sao lưu & khôi phục tài sản mod; chuộc người, tái ngộ; Bệnh Kiều; 56 ảnh.",
   "Hồ sơ người từng bị giữ; sổ tranh mở rộng (pending).",
   "Tắt làm mờ nền trung tâm theo mặc định (máy yếu bị đơ khi mở).",
   "Đồng Sinh Đan cùng giới; tranh Giam Giữ cho mọi người bị giữ.",
   "Giam Giữ Tà Mạch; Khôi phục dữ liệu linh thú.",
-  "64 tranh Tà Mạch + quy tắc chọn tranh mở rộng (chờ tính năng bắt giữ).",
-  "8 ảnh Tà Mạch + quy tắc chọn ảnh theo cảnh/thân mật hai chiều (chờ tính năng bắt giữ)."
+  "64 tranh Tà Mạch + quy tắc chọn tranh mở rộng (chờ tính năng bắt giữ)."
  ],
  "page": "https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates",
  "packages": {
   "install": {
    "url": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/tien_duyen_cai_dat.zip",
-   "size": 13910420,
-   "sha256": "f465490faefbeeeedece2f98faff9fcbf55b4fee9f60552efe36c32e9ea6e576"
+   "size": 13927707,
+   "sha256": "016cb96b0b79681703ce0dd0f35e299e9769d6308865beed19398b77c2964465"
   }
  },
  "previous": []

@@ -100,4 +100,34 @@ assert.equal(D().captives.mon.faction,'ta');assert.equal(D().captives.mon.core,f
 act('vkt_ta_mach_co_hoi_bat',A('xa'));act('vkt_ta_mach_bat_giu',A('xa'));assert.equal(D().captives.xa.faction,null);
 act('vkt_ta_mach_giam_giu',A('xa',{act:'kieu_tranh',style:'ta'}));assert.equal(D().captives.xa.artFaction,'ta');
 assert.throws(()=>act('vkt_ta_mach_giam_giu',A('xa',{act:'kieu_tranh',style:'x'})),/Kiểu tranh/);
-console.log('PASS RC72/73 Tà Mạch · Giam Giữ');
+// RC76: thương lượng chuộc người — tiền theo cảnh giới × chức vị, kết cục theo tình cảm hai bên
+run.modData.vkt_ta_mach.path='ta';
+for(const k of Object.keys(D().captives))act('vkt_ta_mach_giam_giu',A(k,{act:'tra_tu_do'}));
+run.npc.chu=mk({ten:'Chân truyền Lục',gioiTinh:'nu',canhGioi:4,tieuCanhGioi:2,factionRank:'core_disciple',theLuc:'slot.x'});
+act('vkt_ta_mach_co_hoi_bat',A('chu'));R=0.1;act('vkt_ta_mach_bat_giu',A('chu'));
+Object.assign(D().captives.chu,{toCaptor:80,toCaptive:75,hatred:20,stage:'giam'});
+let g=run.nhanVat.linhThach;act('vkt_ta_mach_giam_giu',A('chu',{act:'thuong_luong'}));
+const offer=Math.round(Math.min(40000,80*25*1.2*3)/10)*10;
+assert.equal(run.nhanVat.linhThach-g,Math.round(offer*0.3),'lưu luyến: chỉ nhận 30%');
+assert.equal(D().captives.chu,undefined);assert.equal(run.npc.chu.modJob,undefined);
+assert.equal(D().captiveHistory.chu.outcome,'chuoc');assert.equal(D().captiveHistory.chu.ending,'luu_luyen');
+assert.equal(D().captiveEvents.slice(-1)[0].kind,'chuoc');
+// oán hận: 120%
+act('vkt_ta_mach_co_hoi_bat',A('mon'));R=0.1;act('vkt_ta_mach_bat_giu',A('mon'));
+Object.assign(D().captives.mon,{hatred:80,stage:'giam'});g=run.nhanVat.linhThach;act('vkt_ta_mach_giam_giu',A('mon',{act:'thuong_luong'}));
+assert.equal(D().captiveHistory.mon.ending,'oan_han');assert(run.nhanVat.linhThach-g>0);
+// thả không lấy tiền: +10 thân mật, −10 thù hận trước khi xét kết cục
+act('vkt_ta_mach_co_hoi_bat',A('xa'));R=0.1;act('vkt_ta_mach_bat_giu',A('xa'));
+Object.assign(D().captives.xa,{toCaptor:62,toCaptive:20,hatred:30,stage:'giam'});g=run.nhanVat.linhThach;
+act('vkt_ta_mach_giam_giu',A('xa',{act:'thuong_luong',goodwill:true}));
+assert.equal(run.nhanVat.linhThach,g,'không lấy tiền');assert.equal(D().captiveHistory.xa.ending,'nguoi_ay_vuong_van');
+// tái ngộ: chưa đủ 1 năm thì chưa gặp
+assert.throws(()=>act('vkt_ta_mach_tai_ngo',A('chu')),/Vừa chia tay/);
+run.nam+=1;act('vkt_ta_mach_tai_ngo',A('chu'));assert.equal(D().captiveHistory.chu.bond,'tai_ngo');
+assert.throws(()=>act('vkt_ta_mach_tai_ngo',A('chu')),/ba năm/);
+run.nam+=3;act('vkt_ta_mach_tai_ngo',A('chu'));assert.equal(D().captiveHistory.chu.bond,'hoa_giai');
+run.nam+=3;act('vkt_ta_mach_tai_ngo',A('chu'));assert.equal(D().captiveHistory.chu.bond,'ho_dao');
+assert.equal(D().reunionEvents.slice(-1)[0].scene,'ho_dao');
+// oán hận: tái ngộ thù địch, không lên bậc
+act('vkt_ta_mach_tai_ngo',A('mon'));assert.equal(D().captiveHistory.mon.bond,'');assert.equal(D().reunionEvents.slice(-1)[0].scene,'thu_dich');
+console.log('PASS RC72–76 Tà Mạch · Giam Giữ, chuộc người, tái ngộ');

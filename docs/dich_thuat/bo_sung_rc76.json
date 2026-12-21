@@ -1,0 +1,308 @@
+[
+ [
+  "Bệnh Kiều",
+  "Yandere",
+  "病娇",
+  0
+ ],
+ [
+  "Ôn Nhu",
+  "Gentle",
+  "温柔",
+  0
+ ],
+ [
+  "Chiếm Hữu",
+  "Possessive",
+  "占有",
+  0
+ ],
+ [
+  "Ẩn Nhẫn",
+  "Forbearing",
+  "隐忍",
+  0
+ ],
+ [
+  "Điên Cuồng",
+  "Frenzied",
+  "疯狂",
+  0
+ ],
+ [
+  "Ở bên",
+  "Stay together",
+  "陪伴",
+  0
+ ],
+ [
+  "Xoa dịu",
+  "Soothe",
+  "安抚",
+  0
+ ],
+ [
+  "Đặt ranh giới",
+  "Set a boundary",
+  "划清界限",
+  0
+ ],
+ [
+  "Người mang Bệnh Kiều: ở bên, xoa dịu, đặt ranh giới",
+  "People with yandere traits: stay together, soothe, set boundaries",
+  "病娇之人：陪伴、安抚、划清界限",
+  0
+ ],
+ [
+  "Bệnh Kiều xuất hiện ngẫu nhiên: 10% khi kết giao bằng hữu/tri kỷ, thêm một lần 20% khi kết Đạo Lữ; người từng bị bạn giam giữ (Tà Mạch) thì gấp đôi. Tin cậy và chấp niệm là chỉ số riêng của mod; hảo cảm, danh phận, tính cách game không đổi.",
+  "Yandere traits appear at random: 10% when you become friends/confidants, another 20% roll when you become Dao Companions; people you once held captive (Heterodox Lineage) have double the chance. Trust and obsession are the mod's own stats; the game's affinity, relationship and personality stay unchanged.",
+  "病娇随机出现：结为好友／知己时10%，结为道侣时再判定一次20%；曾被你囚禁过的人（邪脉）几率翻倍。信任与执念是模组自身数值；游戏好感、名分、性格不变。",
+  0
+ ],
+ [
+  "Chưa có ai mang Bệnh Kiều. Kết giao hoặc kết Đạo Lữ để duyên phận tự quyết.",
+  "No one has yandere traits yet. Make friends or Dao Companions and let fate decide.",
+  "暂无病娇之人。结交或结为道侣，缘分自会决定。",
+  0
+ ],
+ [
+  "Cần tin cậy từ 50 để người ấy để bạn xoa dịu.",
+  "Needs trust of 50 or more before they let you soothe them.",
+  "信任需达50以上，对方才会让你安抚。",
+  0
+ ],
+ [
+  "Mỗi năm chỉ gặp riêng mỗi người hai lần.",
+  "You can meet each person privately only twice a year.",
+  "每人每年只能私下相见两次。",
+  0
+ ],
+ [
+  "{ten} pha trà đợi bạn từ sớm, chén trà vẫn còn ấm.",
+  "{ten} made tea and waited for you since early morning; the cup is still warm.",
+  "{ten}一早便沏茶等你，茶盏仍温。",
+  1
+ ],
+ [
+  "{ten} khẽ tựa vào vai bạn: \"Chỉ cần ngươi ở đây là đủ.\"",
+  "{ten} leans gently on your shoulder: \"As long as you're here, that's enough.\"",
+  "{ten}轻轻靠在你肩上：“只要你在这里就够了。”",
+  1
+ ],
+ [
+  "Đêm nào {ten} cũng đứng bên cửa sổ chờ bóng bạn trở về.",
+  "Every night {ten} stands by the window waiting for your silhouette to return.",
+  "{ten}每夜都站在窗边，等你的身影归来。",
+  1
+ ],
+ [
+  "{ten} nắm chặt tay bạn: \"Người kia là ai? Ngươi cười với họ lâu thế.\"",
+  "{ten} grips your hand: \"Who was that? You smiled at them for so long.\"",
+  "{ten}紧握你的手：“那人是谁？你对他笑了那么久。”",
+  1
+ ],
+ [
+  "{ten} ôm bạn từ phía sau, không nói gì, chỉ siết nhẹ.",
+  "{ten} hugs you from behind without a word, just holding a little tighter.",
+  "{ten}从身后抱住你，一言不发，只是轻轻收紧。",
+  1
+ ],
+ [
+  "{ten} ngồi quay lưng, giận dỗi vì bạn đi lâu không về.",
+  "{ten} sits with their back to you, sulking because you were gone so long.",
+  "{ten}背对着你坐着，因你久久不归而赌气。",
+  1
+ ],
+ [
+  "{ten} vội gấp lá thư lại khi thấy bạn, cười như chưa có gì.",
+  "{ten} hurriedly folds a letter when you appear, smiling as if nothing happened.",
+  "{ten}一见你便匆匆折起信，笑得若无其事。",
+  1
+ ],
+ [
+  "{ten} vẫn mỉm cười, nhưng nỗi buồn giấu không kín sau đôi mắt.",
+  "{ten} keeps smiling, but the sorrow behind those eyes can't be hidden.",
+  "{ten}仍在微笑，眼底的哀伤却藏不住。",
+  1
+ ],
+ [
+  "Bạn xoa đầu {ten}. Người ấy cúi mặt, lần đầu để nước mắt rơi.",
+  "You pat {ten}'s head. They lower their face and, for the first time, let the tears fall.",
+  "你轻抚{ten}的头。对方低下头，第一次任泪水落下。",
+  1
+ ],
+ [
+  "Ánh mắt {ten} chập chờn ma khí, gọi tên bạn như sợ bạn biến mất.",
+  "Demonic qi flickers in {ten}'s eyes; they call your name as if afraid you'll vanish.",
+  "{ten}眼中魔气明灭，唤着你的名字，像怕你消失。",
+  1
+ ],
+ [
+  "{ten} một mình trong điện tối, giằng xé giữa yêu và hận chính mình.",
+  "{ten} sits alone in a dark hall, torn between love and self-loathing.",
+  "{ten}独坐暗殿，在爱与自恨之间挣扎。",
+  1
+ ],
+ [
+  "Bạn ngồi cùng {ten} vận công trấn tâm ma. Lần đầu, người ấy ngủ yên.",
+  "You sit with {ten} and circulate qi to suppress the heart demon. For the first time, they sleep peacefully.",
+  "你陪{ten}运功镇压心魔。第一次，对方安然入睡。",
+  1
+ ],
+ [
+  "Bạn nói rõ giới hạn của mình. {ten} im lặng rất lâu rồi gật đầu, dù ánh mắt chưa cam lòng.",
+  "You state your limits clearly. {ten} is silent for a long time, then nods, though their eyes aren't reconciled.",
+  "你说清了自己的底线。{ten}沉默良久才点头，眼神却仍不甘。",
+  1
+ ],
+ [
+  "Khôi phục dữ liệu & tài sản mod",
+  "Restore mod data & assets",
+  "恢复模组数据与资产",
+  0
+ ],
+ [
+  "Lấy lại công pháp, vật phẩm, linh thú, Tín Nhiệm khi mod lỗi làm game gỡ đồ",
+  "Recover techniques, items, spirit beasts and Trust when a mod error made the game remove them",
+  "模组出错导致游戏移除物品时，找回功法、物品、灵兽与信任",
+  0
+ ],
+ [
+  "Game đã gỡ tài sản của mod khỏi save (mod lỗi hoặc thiếu lúc nạp). Mod còn giữ bản sao lưu:",
+  "The game removed the mod's assets from the save (the mod failed or was missing on load). The mod still has a backup:",
+  "游戏已从存档中移除模组资产（读档时模组出错或缺失）。模组仍保留备份：",
+  0
+ ],
+ [
+  "Khôi phục vào túi",
+  "Restore to bag",
+  "恢复到背包",
+  0
+ ],
+ [
+  "Bỏ qua",
+  "Dismiss",
+  "忽略",
+  0
+ ],
+ [
+  "Bấm lần nữa để bỏ",
+  "Click again to dismiss",
+  "再次点击以忽略",
+  0
+ ],
+ [
+  "Đồ về lại túi; công pháp cần tự đặt lại lên kinh mạch. Mỗi bản sao lưu chỉ khôi phục được một lần.",
+  "Items return to your bag; techniques must be placed back on your meridians yourself. Each backup can be restored only once.",
+  "物品回到背包；功法需自行重新放回经脉。每份备份只能恢复一次。",
+  0
+ ],
+ [
+  "Đã khôi phục. Công pháp nằm trong túi, hãy đặt lại lên kinh mạch.",
+  "Restored. Techniques are in your bag; place them back on your meridians.",
+  "已恢复。功法在背包中，请重新放回经脉。",
+  0
+ ],
+ [
+  "Đã bỏ bản sao lưu.",
+  "Backup dismissed.",
+  "已忽略备份。",
+  0
+ ],
+ [
+  "Nhận tiền chuộc",
+  "Accept ransom",
+  "收取赎金",
+  0
+ ],
+ [
+  "Thả không lấy tiền",
+  "Release without ransom",
+  "不收赎金放人",
+  0
+ ],
+ [
+  "Tái ngộ",
+  "Reunion",
+  "重逢",
+  0
+ ],
+ [
+  "Được chuộc",
+  "Ransomed",
+  "被赎回",
+  0
+ ],
+ [
+  "Lưu luyến",
+  "Lingering attachment",
+  "依依不舍",
+  0
+ ],
+ [
+  "Người ấy vương vấn",
+  "They still care",
+  "对方牵挂",
+  0
+ ],
+ [
+  "Bạn vương vấn",
+  "You still care",
+  "你仍牵挂",
+  0
+ ],
+ [
+  "Oán hận",
+  "Resentment",
+  "怨恨",
+  0
+ ],
+ [
+  "Sòng phẳng",
+  "Even",
+  "两清",
+  0
+ ],
+ [
+  "Hóa giải ân oán",
+  "Grievances resolved",
+  "化解恩怨",
+  0
+ ],
+ [
+  "Hộ đạo",
+  "Dao guardian",
+  "护道",
+  0
+ ],
+ [
+  "Tái ngộ · thù địch",
+  "Reunion · hostile",
+  "重逢 · 敌对",
+  0
+ ],
+ [
+  "Tái ngộ · giữ khoảng cách",
+  "Reunion · distant",
+  "重逢 · 保持距离",
+  0
+ ],
+ [
+  "đã tái ngộ",
+  "reunited",
+  "已重逢",
+  0
+ ],
+ [
+  "đã hóa giải",
+  "reconciled",
+  "已化解",
+  0
+ ],
+ [
+  "đang hộ đạo",
+  "guarding your Dao",
+  "正在护道",
+  0
+ ]
+]

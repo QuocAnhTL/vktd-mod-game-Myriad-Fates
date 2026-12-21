@@ -40,13 +40,13 @@ with sync_playwright() as p:
         labels=[s[0] for s in sizes]
         assert 'Tà Mạch · Thánh nữ chính đạo · thân mật cao' in labels and 'Tà Mạch · Thánh tử tà đạo · áp giải / thân mật thấp' in labels and 'Tà Mạch · Thánh nữ tà đạo · thù hận cực cao' in labels and 'Tà Mạch · Thánh tử chính đạo · mới bắt về / tra khảo' in labels and 'Thánh nữ · Chính đạo' in labels and 'Thánh tử · Tà đạo' in labels and 'Bệnh Kiều · Tự hủy · nam' in labels, labels
         # RC71: tranh sự kiện/nền chỉ xem, chỉ tải khi mở
-        figs=page.locator('#art [data-vkt-ta-mach-preview]'); assert figs.count()==44, figs.count()
+        figs=page.locator('#art [data-vkt-ta-mach-preview]'); assert figs.count()==100, figs.count()  # RC76: +56
         assert page.evaluate("[...document.querySelectorAll('#art [data-vkt-ta-mach-preview] img')].every(i=>!i.getAttribute('src'))")
         page.locator('#art summary',has_text='Tranh sự kiện').click(); page.wait_for_timeout(300)
-        for i in range(44): page.locator('#art [data-vkt-ta-mach-preview]').nth(i).scroll_into_view_if_needed()
+        for i in range(100): page.locator('#art [data-vkt-ta-mach-preview]').nth(i).scroll_into_view_if_needed()
         page.wait_for_timeout(900)
         ev=page.evaluate("[...document.querySelectorAll('#art [data-vkt-ta-mach-preview] img')].map(i=>[i.alt,i.naturalWidth,i.naturalHeight])")
-        assert all(e[1]==1280 and e[2]==720 for e in ev), ev[:3]
+        assert all(e[1]==1280 and e[2]==720 for e in ev), [e for e in ev if e[1]!=1280][:3]
         assert 'Thánh nữ chính đạo · chữa thương' in [e[0] for e in ev] and 'Nền · Địa lao' in [e[0] for e in ev]
         api2=page.evaluate("[vktTienDuyenPortraits.taMach.url({faction:'ta',gender:'nu',scene:'tra_khao'}),vktTienDuyenPortraits.taMach.background('on_tuyen').aspect]")
         assert api2[0].startswith('https://res.cloudinary.com/y9t6jwmc/image/upload/v') and api2[0].endswith('/ta_mach_bat_coc_ta_dao_nu.webp') and api2[1]=='16:9', api2
