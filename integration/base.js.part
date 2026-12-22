@@ -2134,7 +2134,9 @@
   const TD_FEST_DECLINE = 'Bạn khéo từ chối lời mời của {ten}. Người ấy gật đầu, chỉ dặn năm sau đừng quên.';
   const TD_WEDDING_TEXT = Object.freeze({
     chanh_dao:'Nến hồng thắp sáng sảnh đường, lễ phục trắng bạc thêu mây. Bạn và {ten} cùng bái thiên địa, chén trà đầu tiên dâng nhau bằng hai tay.',
-    ma_mon:'Hắc y đỏ son, nến đỏ cháy suốt đêm. {ten} nâng chén rượu hợp cẩn: "Từ nay thiên hạ có trách, cũng trách cả hai ta."'
+    ma_mon:'Hắc y đỏ son, nến đỏ cháy suốt đêm. {ten} nâng chén rượu hợp cẩn: "Từ nay thiên hạ có trách, cũng trách cả hai ta."',
+    bien_hoa:'Giữa biển hoa xuân, cánh hoa phủ kín lối đi. Bạn và {ten} cử hành hôn lễ trước những người thân quen nhất.',
+    bi_mat:'Trong am núi chỉ có một ngọn nến. Bạn và {ten} tự nguyện thành hôn, trời đất làm chứng là đủ.'
   });
   const TD_PAST = Object.freeze({
     co_nhan_tai_ngo:Object.freeze({name:'Cố nhân tái ngộ',style:'chanh_dao',
@@ -2148,7 +2150,41 @@
   });
   const TD_PAST_LINK = 'Bạn tự thấy bóng dáng trong mộng có nét giống {ten}. Đó chỉ là cảm giác của riêng bạn — không có gì chứng minh hai người là một.';
   const tdFestFile = (fest, g) => TD_FESTIVALS[fest] && (g === 'nam' || g === 'nu') ? `le_hoi_${fest}_${g}.webp` : null;
-  const tdWeddingFile = (style, g) => TD_WEDDING_TEXT[style] && (g === 'nam' || g === 'nu') ? `dai_hon_${style}_${g}.webp` : null;
+  const tdWeddingFile = (style, g) => TD_WEDDING_TEXT[style] && (g === 'nam' || g === 'nu') ? (style === 'bien_hoa' || style === 'bi_mat' ? `td120_dh_${style}_${g}.webp` : `dai_hon_${style}_${g}.webp`) : null;
+  // TD120 · DH · Đại Hôn mở rộng: cầu hôn tự nguyện, chuẩn bị lễ (mở thêm Biển hoa / Bí mật), tân hôn, mốc 10/100/1.000 năm.
+  // Lễ cũ (Chính Đạo / Ma Môn) giữ nguyên và không bắt buộc cầu hôn. Không đổi hảo cảm / danh phận game.
+  const TD_WEDDING_VENUES = Object.freeze(['bien_hoa', 'bi_mat']);
+  const TD_STYLE_NAME = Object.freeze({chanh_dao:'Chính Đạo', ma_mon:'Ma Môn', bien_hoa:'Biển hoa', bi_mat:'Bí mật'});
+  const DH_MILESTONES = Object.freeze([10, 100, 1000]);
+  const DH_TEXT = Object.freeze({
+    cau_hon:'Trong đình ngắm trăng, bạn dâng tín vật cầu hôn. {ten} nhìn rất lâu rồi đưa tay nhận: "Ta đồng ý."',
+    cau_hon_doi:'{ten} nắm tay bạn nhưng chưa nhận tín vật: "Cho ta thêm thời gian." Sang năm có thể hỏi lại.',
+    chuan_bi:'Bạn và {ten} chọn vải may hỉ phục bên cửa sổ, thước lụa vắt ngang bàn.',
+    tan_hon:'Sáng sớm sau lễ cưới, bạn và {ten} dạo thuyền trên mặt hồ còn phủ sương.',
+    10:'Mười năm sau ngày cưới, bạn và {ten} cùng đào vò rượu chôn dưới gốc đào năm ấy.',
+    100:'Trăm năm sau, hai người cùng sửa lại mái đình nơi từng hẹn ước.',
+    1000:'Nghìn năm trôi qua, sơn môn đã đổi thay. Tín vật năm xưa trong tay {ten} vẫn còn nguyên.'
+  });
+  const DH_FILE = Object.freeze({cau_hon:'cau_hon', chuan_bi:'chuan_bi', tan_hon:'tan_hon', 10:'muoi_nam', 100:'tram_nam', 1000:'nghin_nam'});
+  const dhFile = (k, g) => DH_FILE[k] && (g === 'nam' || g === 'nu') ? `td120_dh_${DH_FILE[k]}_${g}.webp` : null;
+  function dhClean(raw) {
+    const out = {}, yr = (v) => Math.max(-99999, Math.min(99999, Math.round(Number(v) || 0)));
+    for (const [id, v] of Object.entries(raw && typeof raw === 'object' ? raw : {}).slice(0, 30)) {
+      if (!v || typeof v !== 'object' || typeof id !== 'string' || id.length > 160) continue;
+      const ms = {};
+      for (const m of DH_MILESTONES) if (typeof v.ms?.[m] === 'number' && Number.isFinite(v.ms[m])) ms[m] = yr(v.ms[m]);
+      out[id] = {
+        prop: v.prop && typeof v.prop === 'object' ? {y:yr(v.prop.y), ok:v.prop.ok === true} : null,
+        prep: v.prep && (TD_WEDDING_VENUES.includes(v.prep.venue) || v.prep.venue === 'chanh_dao' || v.prep.venue === 'ma_mon') ? {y:yr(v.prep.y), venue:v.prep.venue} : null,
+        honey: typeof v.honey === 'number' && Number.isFinite(v.honey) ? yr(v.honey) : null, ms
+      };
+    }
+    return out;
+  }
+  // Mốc đã tới nhưng chưa xem (bế quan vượt nhiều mốc thì hiện cả danh sách).
+  const dhPending = (w, r, y) => w ? DH_MILESTONES.filter(m => y - w.year >= m && !(r?.ms && Object.prototype.hasOwnProperty.call(r.ms, m))) : [];
+  const dhHoneyOpen = (w, r, y) => !!w && !(r && r.honey !== null) && y >= w.year && y <= w.year + 3;
+
   const tdPastFile = (theme, g) => TD_PAST[theme] && (g === 'nam' || g === 'nu') ? `tien_kiep_${theme}_${g}.webp` : null;
   function tdMonthOfYear(petCore, run) {
     const m = petCompanionMonth(petCore, run);
@@ -2165,7 +2201,7 @@
   }
   function tdScopeData(run, data) {
     const raw = data?.tienDuyenLeHoiV1, scope = petCompanionScope(run);
-    const out = {scope, fest:{}, declined:{}, wed:{}, past:{year:-99999, seen:{}}, log:[]};
+    const out = {scope, fest:{}, declined:{}, wed:{}, dh:{}, past:{year:-99999, seen:{}}, log:[]};
     if (!raw || typeof raw !== 'object' || raw.scope !== scope) return out;
     const yr = (v) => Math.max(-99999, Math.min(99999, Math.round(Number(v) || 0)));
     for (const [k, v] of Object.entries(raw.fest || {}).slice(-80)) if (/^-?\d+\|[a-z_]+$/.test(k) && v && typeof v === 'object')
@@ -2177,6 +2213,7 @@
     }
     for(const k of Object.keys(out.declined))if(!k.startsWith(td120Year(run)+'|'))delete out.declined[k];
     for (const [id, v] of Object.entries(raw.wed || {}).slice(0, 30)) if (v && TD_WEDDING_TEXT[v.style]) out.wed[id] = {year:yr(v.year), style:v.style};
+    out.dh = dhClean(raw.dh);
     out.past.year = yr(raw.past?.year ?? -99999);
     for (const [k, v] of Object.entries(raw.past?.seen || {})) if (TD_PAST[k] && v && (v.gender === 'nam' || v.gender === 'nu'))
       out.past.seen[k] = {year:yr(v.year), gender:v.gender, link:v.link ? String(v.link).slice(0, 80) : ''};
@@ -6538,6 +6575,7 @@
   try {
     window.vktTienDuyenPortraits = Object.freeze({schema:'vkt-portraits/1', groups:VKT_SHARED_PORTRAITS, file:vktSharedPortraitFile, url:vktSharedPortraitUrl,
       customNpc:(id)=>{try{return vkt36ImageOf('npc',String(id))||null;}catch(_){return null;}},
+      art:(file)=>typeof file==='string'&&/^[a-z0-9_]+\.webp$/.test(file)?vktArtIfKnown(file):null, // TD120: chỉ trả URL đã đăng ký
       hauTruyen:vktHauTruyenUrl, dongPhu:vktDongPhuUrl, benhKieuScene:(variant,gender,n)=>vktArtIfKnown(bkSceneFile(variant,gender,n)),
       plan:Object.freeze({groups:VKT_ART_PLAN,status:vktPlanArtStatus,url:vktPlanArtUrl,progress:vktPlanArtProgress}),
       taMach:Object.freeze({scenes:VKT_TA_MACH_SCENES, events:VKT_TA_MACH_EVENTS, backgrounds:VKT_TA_MACH_BACKGROUNDS, pick:vktTaMachScene, url:vktTaMachSceneUrl, background:vktTaMachBackground})});
@@ -6943,10 +6981,38 @@
       if (!partners.length) wb.append(p('Chưa có Đạo Lữ.'));
       for (const [id, n] of partners) {
         const w = td.wed[id], line = document.createElement('div'); line.style.cssText = 'display:grid;gap:5px';
-        if (w) { line.append(p(`${pname(id)} · đã cử hành Đại hôn (${w.style === 'ma_mon' ? 'Ma Môn' : 'Chính Đạo'}) năm ${w.year}.`)); const im = img(tdWeddingFile(w.style, n.gioiTinh), true); if (im) line.append(im); }
+        const dr = td.dh[id] || {prop:null, prep:null, honey:null, ms:{}}, g = n.gioiTinh;
+        line.dataset.vktDh = id;
+        // Tranh DH gần nhất (cầu hôn, chuẩn bị, tân hôn, mốc kỷ niệm), chỉ hiện khi đã có URL.
+        const dhShots = [dr.prop?.ok ? ['cau_hon', dr.prop.y] : null, dr.prep ? ['chuan_bi', dr.prep.y] : null, dr.honey !== null ? ['tan_hon', dr.honey] : null,
+          ...Object.entries(dr.ms).map(([m, yy]) => [Number(m), yy])].filter(Boolean).sort((a, b) => b[1] - a[1]);
+        if (w) { line.append(p(`${pname(id)} · đã cử hành Đại hôn (${TD_STYLE_NAME[w.style]}) năm ${w.year}.`)); const im = img(tdWeddingFile(w.style, n.gioiTinh), true); if (im) line.append(im);
+          const acts = document.createElement('div'); acts.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px';
+          if (dhHoneyOpen(w, dr, y)) acts.append(btn('Du ngoạn tân hôn', () => call('dai_hon_td120', {npcId:id, step:'tan_hon'})));
+          const pend = td120Adult(run, n) ? dhPending(w, dr, y) : [];
+          if (pend.length > 1) line.append(p(`Có ${pend.length} mốc kỷ niệm đang chờ (bạn đã bế quan qua nhiều mốc).`, 'font-size:12.5px'));
+          for (const m of pend) acts.append(btn(`Xem kỷ niệm ${m.toLocaleString('vi-VN')} năm`, () => call('dai_hon_td120', {npcId:id, step:'moc', m})));
+          if (acts.childNodes.length) line.append(acts);
+          const seen = [dr.honey !== null ? 'tân hôn năm ' + dr.honey : '', ...Object.keys(dr.ms).map(m => `kỷ niệm ${Number(m).toLocaleString('vi-VN')} năm`)].filter(Boolean);
+          if (seen.length) line.append(p('Đã có: ' + seen.join(' · '), 'font-size:12.5px;opacity:.85'));
+          if (dhShots[0]) { const last = dhShots[0][0]; line.append(p(DH_TEXT[last].replace(/\{ten\}/g, pname(id)), 'font-size:12.5px;font-style:italic')); const im2 = img(dhFile(last, g), true); if (im2) line.append(im2); }
+        }
         else { const row = document.createElement('div'); row.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center';
           const nm = document.createElement('strong'); nm.textContent = pname(id);
-          const s = sel([['chanh_dao', 'Kiểu Chính Đạo'], ['ma_mon', 'Kiểu Ma Môn']], tdStyleHint(run, n)); s.dataset.vktWedStyle = id;
+          // TD120 · DH: cầu hôn + chuẩn bị là tùy chọn; chỉ mở thêm kiểu Biển hoa / Bí mật. Kiểu cũ vẫn cưới được ngay.
+          const pre = document.createElement('div'); pre.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center';
+          if (!dr.prop?.ok) {
+            if (td120Adult(run, n)) pre.append(btn(dr.prop && dr.prop.y >= y ? 'Đã hỏi năm nay' : 'Cầu hôn', () => call('dai_hon_td120', {npcId:id, step:'cau_hon'}), !(dr.prop && dr.prop.y >= y)));
+            if (dr.prop && !dr.prop.ok) pre.append(p('Người ấy xin thêm thời gian.', 'font-size:12.5px'));
+          } else {
+            const vs = sel([['bien_hoa', 'Lễ giữa biển hoa'], ['bi_mat', 'Lễ bí mật trong am núi'], ['chanh_dao', 'Lễ Chính Đạo'], ['ma_mon', 'Lễ Ma Môn']], dr.prep?.venue || 'bien_hoa'); vs.dataset.vktDhVenue = id;
+            pre.append(p('Đã nhận lời cầu hôn.', 'font-size:12.5px'), vs, btn(dr.prep ? 'Đổi chuẩn bị' : 'Chuẩn bị lễ', () => call('dai_hon_td120', {npcId:id, step:'chuan_bi', venue:vs.value})));
+          }
+          line.append(pre);
+          if (dhShots[0]) { const im2 = img(dhFile(dhShots[0][0], g), true); if (im2) line.append(im2); }
+          const styleOpts = [['chanh_dao', 'Kiểu Chính Đạo'], ['ma_mon', 'Kiểu Ma Môn']];
+          if (dr.prep && TD_WEDDING_VENUES.includes(dr.prep.venue)) styleOpts.unshift([dr.prep.venue, 'Kiểu ' + TD_STYLE_NAME[dr.prep.venue]]);
+          const s = sel(styleOpts, dr.prep?.venue || tdStyleHint(run, n)); s.dataset.vktWedStyle = id;
           const styleKey=td.scope+'|'+id;
           if(td120Styles.has(styleKey))s.value=td120Styles.get(styleKey);
           s.onchange=()=>td120Styles.set(styleKey,s.value);
@@ -10657,10 +10723,45 @@
         if(args?.confirmed!==true)userError(tt,'Cần xác nhận cử hành Đại hôn.');
         const data=readModData(h),td=tdScopeData(run,data);
         if(td.wed[id])userError(tt,'Đã cử hành Đại hôn với người này.');
+        if(TD_WEDDING_VENUES.includes(style)&&td.dh[id]?.prep?.venue!==style)userError(tt,'Kiểu này cần cầu hôn và chuẩn bị lễ trước.');
         const y=Math.floor(Number(run.nam)||0);td.wed[id]={year:y,style};
-        td.log=[...td.log,{y,t:`Đại hôn · ${tdName(n)} · ${style==='ma_mon'?'Ma Môn':'Chính Đạo'}`}].slice(-40);
+        td.log=[...td.log,{y,t:`Đại hôn · ${tdName(n)} · ${TD_STYLE_NAME[style]}`}].slice(-40);
         h.setData({...data,tienDuyenLeHoiV1:td});
         const msg=TD_WEDDING_TEXT[style].replace(/\{ten\}/g,tdName(n));
+        appendJourney(h,ctx,'dao_lu',msg.slice(0,145));contextCore?.baoNguoiChoi?.(ctx,msg);
+        return 'khong_tick';
+      });
+      // TD120 · DH: cầu hôn / chuẩn bị lễ / tân hôn / xem mốc kỷ niệm. Chỉ đánh dấu sau khi ghi thành công (h.setData).
+      mod.addAction('dai_hon_td120',(ctx,args,h)=>{
+        const run=tdBase(ctx),id=String(args?.npcId||''),n=tdPartner(run,id),step=String(args?.step||'');
+        if(!td120Adult(run,n))userError(tt,'Chỉ dành cho Đạo Lữ trưởng thành.');
+        const data=readModData(h),td=tdScopeData(run,data),y=Math.floor(Number(run.nam)||0),w=td.wed[id];
+        const r=td.dh[id]||{prop:null,prep:null,honey:null,ms:{}};
+        let text='';
+        if(step==='cau_hon'){
+          if(w)userError(tt,'Hai người đã thành hôn.');
+          if(r.prop?.ok)userError(tt,'Người ấy đã nhận lời.');
+          if(r.prop&&r.prop.y>=y)userError(tt,'Năm nay đã hỏi; sang năm hãy hỏi lại.');
+          const hc=Number(n.haoCam),ok=!Number.isFinite(hc)||hc>=50; // tự nguyện: theo hảo cảm game (chỉ đọc)
+          r.prop={y,ok};text=ok?DH_TEXT.cau_hon:DH_TEXT.cau_hon_doi;
+        }else if(step==='chuan_bi'){
+          if(w)userError(tt,'Hai người đã thành hôn.');
+          if(!r.prop?.ok)userError(tt,'Cần cầu hôn và được nhận lời trước.');
+          const venue=String(args?.venue||'');
+          if(!TD_WEDDING_TEXT[venue])userError(tt,'Kiểu lễ không hợp lệ.');
+          r.prep={y,venue};text=DH_TEXT.chuan_bi+' Lễ sẽ theo kiểu '+TD_STYLE_NAME[venue]+'.';
+        }else if(step==='tan_hon'){
+          if(!dhHoneyOpen(w,r,y))userError(tt,'Tân hôn chỉ trong ba năm đầu sau cưới, một lần.');
+          r.honey=y;text=DH_TEXT.tan_hon;
+        }else if(step==='moc'){
+          const m=Number(args?.m);
+          if(!dhPending(w,r,y).includes(m))userError(tt,'Mốc này chưa tới hoặc đã xem.');
+          r.ms={...r.ms,[m]:y};text=DH_TEXT[m];
+        }else userError(tt,'Bước không hợp lệ.');
+        td.dh={...td.dh,[id]:r};
+        td.log=[...td.log,{y,t:`${{cau_hon:'Cầu hôn',chuan_bi:'Chuẩn bị lễ',tan_hon:'Tân hôn',moc:'Kỷ niệm '+args?.m+' năm'}[step]} · ${tdName(n)}`}].slice(-40);
+        h.setData({...data,tienDuyenLeHoiV1:td});
+        const msg=text.replace(/\{ten\}/g,tdName(n));
         appendJourney(h,ctx,'dao_lu',msg.slice(0,145));contextCore?.baoNguoiChoi?.(ctx,msg);
         return 'khong_tick';
       });

@@ -2188,7 +2188,9 @@ let base;
   const TD_FEST_DECLINE = 'Bạn khéo từ chối lời mời của {ten}. Người ấy gật đầu, chỉ dặn năm sau đừng quên.';
   const TD_WEDDING_TEXT = Object.freeze({
     chanh_dao:'Nến hồng thắp sáng sảnh đường, lễ phục trắng bạc thêu mây. Bạn và {ten} cùng bái thiên địa, chén trà đầu tiên dâng nhau bằng hai tay.',
-    ma_mon:'Hắc y đỏ son, nến đỏ cháy suốt đêm. {ten} nâng chén rượu hợp cẩn: "Từ nay thiên hạ có trách, cũng trách cả hai ta."'
+    ma_mon:'Hắc y đỏ son, nến đỏ cháy suốt đêm. {ten} nâng chén rượu hợp cẩn: "Từ nay thiên hạ có trách, cũng trách cả hai ta."',
+    bien_hoa:'Giữa biển hoa xuân, cánh hoa phủ kín lối đi. Bạn và {ten} cử hành hôn lễ trước những người thân quen nhất.',
+    bi_mat:'Trong am núi chỉ có một ngọn nến. Bạn và {ten} tự nguyện thành hôn, trời đất làm chứng là đủ.'
   });
   const TD_PAST = Object.freeze({
     co_nhan_tai_ngo:Object.freeze({name:'Cố nhân tái ngộ',style:'chanh_dao',
@@ -2202,7 +2204,41 @@ let base;
   });
   const TD_PAST_LINK = 'Bạn tự thấy bóng dáng trong mộng có nét giống {ten}. Đó chỉ là cảm giác của riêng bạn — không có gì chứng minh hai người là một.';
   const tdFestFile = (fest, g) => TD_FESTIVALS[fest] && (g === 'nam' || g === 'nu') ? `le_hoi_${fest}_${g}.webp` : null;
-  const tdWeddingFile = (style, g) => TD_WEDDING_TEXT[style] && (g === 'nam' || g === 'nu') ? `dai_hon_${style}_${g}.webp` : null;
+  const tdWeddingFile = (style, g) => TD_WEDDING_TEXT[style] && (g === 'nam' || g === 'nu') ? (style === 'bien_hoa' || style === 'bi_mat' ? `td120_dh_${style}_${g}.webp` : `dai_hon_${style}_${g}.webp`) : null;
+  // TD120 · DH · Đại Hôn mở rộng: cầu hôn tự nguyện, chuẩn bị lễ (mở thêm Biển hoa / Bí mật), tân hôn, mốc 10/100/1.000 năm.
+  // Lễ cũ (Chính Đạo / Ma Môn) giữ nguyên và không bắt buộc cầu hôn. Không đổi hảo cảm / danh phận game.
+  const TD_WEDDING_VENUES = Object.freeze(['bien_hoa', 'bi_mat']);
+  const TD_STYLE_NAME = Object.freeze({chanh_dao:'Chính Đạo', ma_mon:'Ma Môn', bien_hoa:'Biển hoa', bi_mat:'Bí mật'});
+  const DH_MILESTONES = Object.freeze([10, 100, 1000]);
+  const DH_TEXT = Object.freeze({
+    cau_hon:'Trong đình ngắm trăng, bạn dâng tín vật cầu hôn. {ten} nhìn rất lâu rồi đưa tay nhận: "Ta đồng ý."',
+    cau_hon_doi:'{ten} nắm tay bạn nhưng chưa nhận tín vật: "Cho ta thêm thời gian." Sang năm có thể hỏi lại.',
+    chuan_bi:'Bạn và {ten} chọn vải may hỉ phục bên cửa sổ, thước lụa vắt ngang bàn.',
+    tan_hon:'Sáng sớm sau lễ cưới, bạn và {ten} dạo thuyền trên mặt hồ còn phủ sương.',
+    10:'Mười năm sau ngày cưới, bạn và {ten} cùng đào vò rượu chôn dưới gốc đào năm ấy.',
+    100:'Trăm năm sau, hai người cùng sửa lại mái đình nơi từng hẹn ước.',
+    1000:'Nghìn năm trôi qua, sơn môn đã đổi thay. Tín vật năm xưa trong tay {ten} vẫn còn nguyên.'
+  });
+  const DH_FILE = Object.freeze({cau_hon:'cau_hon', chuan_bi:'chuan_bi', tan_hon:'tan_hon', 10:'muoi_nam', 100:'tram_nam', 1000:'nghin_nam'});
+  const dhFile = (k, g) => DH_FILE[k] && (g === 'nam' || g === 'nu') ? `td120_dh_${DH_FILE[k]}_${g}.webp` : null;
+  function dhClean(raw) {
+    const out = {}, yr = (v) => Math.max(-99999, Math.min(99999, Math.round(Number(v) || 0)));
+    for (const [id, v] of Object.entries(raw && typeof raw === 'object' ? raw : {}).slice(0, 30)) {
+      if (!v || typeof v !== 'object' || typeof id !== 'string' || id.length > 160) continue;
+      const ms = {};
+      for (const m of DH_MILESTONES) if (typeof v.ms?.[m] === 'number' && Number.isFinite(v.ms[m])) ms[m] = yr(v.ms[m]);
+      out[id] = {
+        prop: v.prop && typeof v.prop === 'object' ? {y:yr(v.prop.y), ok:v.prop.ok === true} : null,
+        prep: v.prep && (TD_WEDDING_VENUES.includes(v.prep.venue) || v.prep.venue === 'chanh_dao' || v.prep.venue === 'ma_mon') ? {y:yr(v.prep.y), venue:v.prep.venue} : null,
+        honey: typeof v.honey === 'number' && Number.isFinite(v.honey) ? yr(v.honey) : null, ms
+      };
+    }
+    return out;
+  }
+  // Mốc đã tới nhưng chưa xem (bế quan vượt nhiều mốc thì hiện cả danh sách).
+  const dhPending = (w, r, y) => w ? DH_MILESTONES.filter(m => y - w.year >= m && !(r?.ms && Object.prototype.hasOwnProperty.call(r.ms, m))) : [];
+  const dhHoneyOpen = (w, r, y) => !!w && !(r && r.honey !== null) && y >= w.year && y <= w.year + 3;
+
   const tdPastFile = (theme, g) => TD_PAST[theme] && (g === 'nam' || g === 'nu') ? `tien_kiep_${theme}_${g}.webp` : null;
   function tdMonthOfYear(petCore, run) {
     const m = petCompanionMonth(petCore, run);
@@ -2219,7 +2255,7 @@ let base;
   }
   function tdScopeData(run, data) {
     const raw = data?.tienDuyenLeHoiV1, scope = petCompanionScope(run);
-    const out = {scope, fest:{}, declined:{}, wed:{}, past:{year:-99999, seen:{}}, log:[]};
+    const out = {scope, fest:{}, declined:{}, wed:{}, dh:{}, past:{year:-99999, seen:{}}, log:[]};
     if (!raw || typeof raw !== 'object' || raw.scope !== scope) return out;
     const yr = (v) => Math.max(-99999, Math.min(99999, Math.round(Number(v) || 0)));
     for (const [k, v] of Object.entries(raw.fest || {}).slice(-80)) if (/^-?\d+\|[a-z_]+$/.test(k) && v && typeof v === 'object')
@@ -2231,6 +2267,7 @@ let base;
     }
     for(const k of Object.keys(out.declined))if(!k.startsWith(td120Year(run)+'|'))delete out.declined[k];
     for (const [id, v] of Object.entries(raw.wed || {}).slice(0, 30)) if (v && TD_WEDDING_TEXT[v.style]) out.wed[id] = {year:yr(v.year), style:v.style};
+    out.dh = dhClean(raw.dh);
     out.past.year = yr(raw.past?.year ?? -99999);
     for (const [k, v] of Object.entries(raw.past?.seen || {})) if (TD_PAST[k] && v && (v.gender === 'nam' || v.gender === 'nu'))
       out.past.seen[k] = {year:yr(v.year), gender:v.gender, link:v.link ? String(v.link).slice(0, 80) : ''};
@@ -6604,6 +6641,7 @@ let base;
   try {
     window.vktTienDuyenPortraits = Object.freeze({schema:'vkt-portraits/1', groups:VKT_SHARED_PORTRAITS, file:vktSharedPortraitFile, url:vktSharedPortraitUrl,
       customNpc:(id)=>{try{return vkt36ImageOf('npc',String(id))||null;}catch(_){return null;}},
+      art:(file)=>typeof file==='string'&&/^[a-z0-9_]+\.webp$/.test(file)?vktArtIfKnown(file):null, // TD120: chỉ trả URL đã đăng ký
       hauTruyen:vktHauTruyenUrl, dongPhu:vktDongPhuUrl, benhKieuScene:(variant,gender,n)=>vktArtIfKnown(bkSceneFile(variant,gender,n)),
       plan:Object.freeze({groups:VKT_ART_PLAN,status:vktPlanArtStatus,url:vktPlanArtUrl,progress:vktPlanArtProgress}),
       taMach:Object.freeze({scenes:VKT_TA_MACH_SCENES, events:VKT_TA_MACH_EVENTS, backgrounds:VKT_TA_MACH_BACKGROUNDS, pick:vktTaMachScene, url:vktTaMachSceneUrl, background:vktTaMachBackground})});
@@ -7009,10 +7047,38 @@ let base;
       if (!partners.length) wb.append(p('Chưa có Đạo Lữ.'));
       for (const [id, n] of partners) {
         const w = td.wed[id], line = document.createElement('div'); line.style.cssText = 'display:grid;gap:5px';
-        if (w) { line.append(p(`${pname(id)} · đã cử hành Đại hôn (${w.style === 'ma_mon' ? 'Ma Môn' : 'Chính Đạo'}) năm ${w.year}.`)); const im = img(tdWeddingFile(w.style, n.gioiTinh), true); if (im) line.append(im); }
+        const dr = td.dh[id] || {prop:null, prep:null, honey:null, ms:{}}, g = n.gioiTinh;
+        line.dataset.vktDh = id;
+        // Tranh DH gần nhất (cầu hôn, chuẩn bị, tân hôn, mốc kỷ niệm), chỉ hiện khi đã có URL.
+        const dhShots = [dr.prop?.ok ? ['cau_hon', dr.prop.y] : null, dr.prep ? ['chuan_bi', dr.prep.y] : null, dr.honey !== null ? ['tan_hon', dr.honey] : null,
+          ...Object.entries(dr.ms).map(([m, yy]) => [Number(m), yy])].filter(Boolean).sort((a, b) => b[1] - a[1]);
+        if (w) { line.append(p(`${pname(id)} · đã cử hành Đại hôn (${TD_STYLE_NAME[w.style]}) năm ${w.year}.`)); const im = img(tdWeddingFile(w.style, n.gioiTinh), true); if (im) line.append(im);
+          const acts = document.createElement('div'); acts.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px';
+          if (dhHoneyOpen(w, dr, y)) acts.append(btn('Du ngoạn tân hôn', () => call('dai_hon_td120', {npcId:id, step:'tan_hon'})));
+          const pend = td120Adult(run, n) ? dhPending(w, dr, y) : [];
+          if (pend.length > 1) line.append(p(`Có ${pend.length} mốc kỷ niệm đang chờ (bạn đã bế quan qua nhiều mốc).`, 'font-size:12.5px'));
+          for (const m of pend) acts.append(btn(`Xem kỷ niệm ${m.toLocaleString('vi-VN')} năm`, () => call('dai_hon_td120', {npcId:id, step:'moc', m})));
+          if (acts.childNodes.length) line.append(acts);
+          const seen = [dr.honey !== null ? 'tân hôn năm ' + dr.honey : '', ...Object.keys(dr.ms).map(m => `kỷ niệm ${Number(m).toLocaleString('vi-VN')} năm`)].filter(Boolean);
+          if (seen.length) line.append(p('Đã có: ' + seen.join(' · '), 'font-size:12.5px;opacity:.85'));
+          if (dhShots[0]) { const last = dhShots[0][0]; line.append(p(DH_TEXT[last].replace(/\{ten\}/g, pname(id)), 'font-size:12.5px;font-style:italic')); const im2 = img(dhFile(last, g), true); if (im2) line.append(im2); }
+        }
         else { const row = document.createElement('div'); row.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center';
           const nm = document.createElement('strong'); nm.textContent = pname(id);
-          const s = sel([['chanh_dao', 'Kiểu Chính Đạo'], ['ma_mon', 'Kiểu Ma Môn']], tdStyleHint(run, n)); s.dataset.vktWedStyle = id;
+          // TD120 · DH: cầu hôn + chuẩn bị là tùy chọn; chỉ mở thêm kiểu Biển hoa / Bí mật. Kiểu cũ vẫn cưới được ngay.
+          const pre = document.createElement('div'); pre.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center';
+          if (!dr.prop?.ok) {
+            if (td120Adult(run, n)) pre.append(btn(dr.prop && dr.prop.y >= y ? 'Đã hỏi năm nay' : 'Cầu hôn', () => call('dai_hon_td120', {npcId:id, step:'cau_hon'}), !(dr.prop && dr.prop.y >= y)));
+            if (dr.prop && !dr.prop.ok) pre.append(p('Người ấy xin thêm thời gian.', 'font-size:12.5px'));
+          } else {
+            const vs = sel([['bien_hoa', 'Lễ giữa biển hoa'], ['bi_mat', 'Lễ bí mật trong am núi'], ['chanh_dao', 'Lễ Chính Đạo'], ['ma_mon', 'Lễ Ma Môn']], dr.prep?.venue || 'bien_hoa'); vs.dataset.vktDhVenue = id;
+            pre.append(p('Đã nhận lời cầu hôn.', 'font-size:12.5px'), vs, btn(dr.prep ? 'Đổi chuẩn bị' : 'Chuẩn bị lễ', () => call('dai_hon_td120', {npcId:id, step:'chuan_bi', venue:vs.value})));
+          }
+          line.append(pre);
+          if (dhShots[0]) { const im2 = img(dhFile(dhShots[0][0], g), true); if (im2) line.append(im2); }
+          const styleOpts = [['chanh_dao', 'Kiểu Chính Đạo'], ['ma_mon', 'Kiểu Ma Môn']];
+          if (dr.prep && TD_WEDDING_VENUES.includes(dr.prep.venue)) styleOpts.unshift([dr.prep.venue, 'Kiểu ' + TD_STYLE_NAME[dr.prep.venue]]);
+          const s = sel(styleOpts, dr.prep?.venue || tdStyleHint(run, n)); s.dataset.vktWedStyle = id;
           const styleKey=td.scope+'|'+id;
           if(td120Styles.has(styleKey))s.value=td120Styles.get(styleKey);
           s.onchange=()=>td120Styles.set(styleKey,s.value);
@@ -10724,10 +10790,45 @@ let base;
         if(args?.confirmed!==true)userError(tt,'Cần xác nhận cử hành Đại hôn.');
         const data=readModData(h),td=tdScopeData(run,data);
         if(td.wed[id])userError(tt,'Đã cử hành Đại hôn với người này.');
+        if(TD_WEDDING_VENUES.includes(style)&&td.dh[id]?.prep?.venue!==style)userError(tt,'Kiểu này cần cầu hôn và chuẩn bị lễ trước.');
         const y=Math.floor(Number(run.nam)||0);td.wed[id]={year:y,style};
-        td.log=[...td.log,{y,t:`Đại hôn · ${tdName(n)} · ${style==='ma_mon'?'Ma Môn':'Chính Đạo'}`}].slice(-40);
+        td.log=[...td.log,{y,t:`Đại hôn · ${tdName(n)} · ${TD_STYLE_NAME[style]}`}].slice(-40);
         h.setData({...data,tienDuyenLeHoiV1:td});
         const msg=TD_WEDDING_TEXT[style].replace(/\{ten\}/g,tdName(n));
+        appendJourney(h,ctx,'dao_lu',msg.slice(0,145));contextCore?.baoNguoiChoi?.(ctx,msg);
+        return 'khong_tick';
+      });
+      // TD120 · DH: cầu hôn / chuẩn bị lễ / tân hôn / xem mốc kỷ niệm. Chỉ đánh dấu sau khi ghi thành công (h.setData).
+      mod.addAction('dai_hon_td120',(ctx,args,h)=>{
+        const run=tdBase(ctx),id=String(args?.npcId||''),n=tdPartner(run,id),step=String(args?.step||'');
+        if(!td120Adult(run,n))userError(tt,'Chỉ dành cho Đạo Lữ trưởng thành.');
+        const data=readModData(h),td=tdScopeData(run,data),y=Math.floor(Number(run.nam)||0),w=td.wed[id];
+        const r=td.dh[id]||{prop:null,prep:null,honey:null,ms:{}};
+        let text='';
+        if(step==='cau_hon'){
+          if(w)userError(tt,'Hai người đã thành hôn.');
+          if(r.prop?.ok)userError(tt,'Người ấy đã nhận lời.');
+          if(r.prop&&r.prop.y>=y)userError(tt,'Năm nay đã hỏi; sang năm hãy hỏi lại.');
+          const hc=Number(n.haoCam),ok=!Number.isFinite(hc)||hc>=50; // tự nguyện: theo hảo cảm game (chỉ đọc)
+          r.prop={y,ok};text=ok?DH_TEXT.cau_hon:DH_TEXT.cau_hon_doi;
+        }else if(step==='chuan_bi'){
+          if(w)userError(tt,'Hai người đã thành hôn.');
+          if(!r.prop?.ok)userError(tt,'Cần cầu hôn và được nhận lời trước.');
+          const venue=String(args?.venue||'');
+          if(!TD_WEDDING_TEXT[venue])userError(tt,'Kiểu lễ không hợp lệ.');
+          r.prep={y,venue};text=DH_TEXT.chuan_bi+' Lễ sẽ theo kiểu '+TD_STYLE_NAME[venue]+'.';
+        }else if(step==='tan_hon'){
+          if(!dhHoneyOpen(w,r,y))userError(tt,'Tân hôn chỉ trong ba năm đầu sau cưới, một lần.');
+          r.honey=y;text=DH_TEXT.tan_hon;
+        }else if(step==='moc'){
+          const m=Number(args?.m);
+          if(!dhPending(w,r,y).includes(m))userError(tt,'Mốc này chưa tới hoặc đã xem.');
+          r.ms={...r.ms,[m]:y};text=DH_TEXT[m];
+        }else userError(tt,'Bước không hợp lệ.');
+        td.dh={...td.dh,[id]:r};
+        td.log=[...td.log,{y,t:`${{cau_hon:'Cầu hôn',chuan_bi:'Chuẩn bị lễ',tan_hon:'Tân hôn',moc:'Kỷ niệm '+args?.m+' năm'}[step]} · ${tdName(n)}`}].slice(-40);
+        h.setData({...data,tienDuyenLeHoiV1:td});
+        const msg=text.replace(/\{ten\}/g,tdName(n));
         appendJourney(h,ctx,'dao_lu',msg.slice(0,145));contextCore?.baoNguoiChoi?.(ctx,msg);
         return 'khong_tick';
       });
@@ -16032,6 +16133,8 @@ let taMach;
     for (const [id, record] of Object.entries(old)) {
       const r = cleanObject(record), npc = run.npc?.[id];
       if (!npc || npc.song === false || !jobIsMine(npc) || !Number.isFinite(Number(r.until))) {
+        // TD120 · DU: game tự gỡ cờ khi tới hạn → vẫn là mãn ước, ghi hồ sơ trước khi xóa hợp đồng.
+        if (npc && npc.song !== false && Number.isFinite(Number(r.until)) && now >= safeInt(r.until)) d = duClose(d, run, id, r, 'man_han', r.loyalty);
         delete next[id]; changed = true;
         d = journal(d, run, 'Dịch ước chấm dứt', 'Một dịch ước đã không còn hiệu lực hoặc người ký không còn hiện diện.');
         continue;
@@ -16075,6 +16178,7 @@ let taMach;
       }
       if (now >= safeInt(r.until)) {
         h.releaseNpc(id);
+        d = duClose(d, run, id, r, 'man_han', loyalty);
         delete next[id]; changed = true;
         d = journal(d, run, 'Mãn hạn dịch ước', String(npc.ten).slice(0, 48) + ' rời khỏi vị trí phục dịch đúng thời hạn. Biến cố chưa quyết cũng kết thúc.');
         continue;
@@ -16083,6 +16187,7 @@ let taMach;
         changed = true;
         if (loyalty <= 22 && h.random() < 0.38) {
           h.releaseNpc(id);
+          d = duClose(d, run, id, r, 'bo_di', loyalty);
           delete next[id];
           d = changeMeter(d, 11, 7);
           d = journal(d, run, 'Phản kháng và bỏ đi', String(npc.ten).slice(0, 48) + ' hủy dịch ước rồi rời đi. Danh phận với game giữ nguyên.');
@@ -16227,7 +16332,8 @@ let taMach;
         toCaptor: clamp(r.toCaptor, 0, 100), toCaptive: clamp(r.toCaptive, 0, 100), hatred: clamp(r.hatred, 0, 100),
         peakCaptor: clamp(r.peakCaptor, 0, 100), peakHatred: clamp(r.peakHatred, 0, 100),
         ending: Object.prototype.hasOwnProperty.call(RANSOM_ENDINGS, r.ending) ? r.ending : '', ransom: clamp(r.ransom, 0, 99999),
-        reunions: clamp(r.reunions, 0, 99), lastReunion: safeInt(r.lastReunion, -999), bond: HISTORY_BONDS.includes(r.bond) ? r.bond : ''
+        reunions: clamp(r.reunions, 0, 99), lastReunion: safeInt(r.lastReunion, -999), bond: HISTORY_BONDS.includes(r.bond) ? r.bond : '',
+        tm: tmClean(r.tm), hoDaoPaid: r.hoDaoPaid === true
       }]);
     rows.sort((a, b) => b[1].lastYear - a[1].lastYear || b[1].outcomeYear - a[1].outcomeYear);
     return Object.fromEntries(rows.slice(0, HISTORY_MAX));
@@ -16243,7 +16349,8 @@ let taMach;
       toCaptor: clamp(c?.toCaptor ?? old?.toCaptor, 0, 100), toCaptive: clamp(c?.toCaptive ?? old?.toCaptive, 0, 100), hatred: clamp(c?.hatred ?? old?.hatred, 0, 100),
       peakCaptor: Math.max(old?.peakCaptor || 0, clamp(c?.toCaptor, 0, 100)), peakHatred: Math.max(old?.peakHatred || 0, clamp(c?.hatred, 0, 100)),
       ending: outcome === 'dang_giu' ? '' : (extra?.ending || ''), ransom: extra?.ransom || 0,
-      reunions: old?.reunions || 0, lastReunion: old?.lastReunion ?? -999, bond: outcome === 'dang_giu' ? '' : (old?.bond || '')
+      reunions: old?.reunions || 0, lastReunion: old?.lastReunion ?? -999, bond: outcome === 'dang_giu' ? '' : (old?.bond || ''),
+      tm: old?.tm, hoDaoPaid: old?.hoDaoPaid === true
     };
     return { ...d, captiveHistory: cleanHistory({ ...history, [id]: row }) };
   }
@@ -16294,6 +16401,146 @@ let taMach;
     hoa_giai: '{ten} tự rót trà mời bạn. Ân oán năm xưa, cuối cùng cũng được nói ra và đặt xuống.',
     ho_dao: 'Khi bạn gặp hiểm, {ten} rút kiếm đứng chắn phía trước: "Lần này, để ta hộ đạo cho ngươi."'
   });
+  // ───────── TD120 · DU · Hồ sơ Dịch Ước sau khi chia tay ─────────
+  // Lưu lựa chọn quan trọng theo NPC (dữ liệu Tà Mạch vốn đã theo save + kiếp). Hồ sơ được ghi TRƯỚC khi xóa hợp đồng.
+  // Bản cũ không có lời hứa → không bao giờ tính thất hứa. Không tạo NPC mới, không thưởng lặp: mỗi sự kiện một lần.
+  const DU_MAX = 24, KK_WAGE = 60;
+  const DU_OUTCOMES = ['dang_uoc', 'man_han', 'giai_uoc', 'bo_di'];
+  const DU_CONTACTS = ['', 'thu_tu', 'khach_khanh', 'cat_dut'];
+  const DU_EVENTS = Object.freeze({
+    ve_que: { name: 'Tiễn về quê', art: 've_que', text: '{ten} ôm bọc hành lý đứng trước cổng làng. Lời hứa cho về thăm quê, hôm nay bạn đã giữ.', choices: [
+      { id: 'lo_phi', t: 'Tặng lộ phí', cost: 60, meet: true, text: 'Bạn dúi vào tay {ten} một túi lộ phí. Người ấy cúi đầu thật sâu rồi mới bước qua cổng làng.' },
+      { id: 'chao', t: 'Chào tạm biệt', cost: 0, meet: true, text: 'Hai người chào nhau trước cổng làng. {ten} đi xa rồi vẫn ngoảnh lại vẫy tay.' }] },
+    tra_quan: { name: 'Thư mời khai trương', art: 'tra_quan', text: '{ten} gửi thư: quán trà nhỏ năm xưa từng mơ nay đã mở, chén đầu tiên xin để dành cho bạn.', choices: [
+      { id: 'nhan_loi', t: 'Nhận lời đến dự (hẹn trong 2 năm)', cost: 0, text: 'Bạn hồi âm sẽ tới. Lịch hẹn được ghi lại: trong hai năm phải đến.' },
+      { id: 'gui_loi', t: 'Gửi lời mừng', cost: 30, meet: true, text: 'Bạn gửi một bức hoành phi mừng khai trương. {ten} treo nó ngay trên quầy.' }] },
+    tra_quan_den: { name: 'Đến trà quán', art: 'tra_quan', text: '{ten} tự tay pha chén trà đầu tiên, đặt trước mặt bạn: "Ta đã đợi ngày này."', choices: [
+      { id: 'uong_tra', t: 'Ngồi uống trà', cost: 0, meet: true, text: 'Hai người ngồi đến khi ấm trà nguội. Lời hẹn được giữ trọn.' }] },
+    khach_khanh: { name: 'Đề nghị làm khách khanh', art: 'khach_khanh', text: '{ten} tìm đến: "Ngày trước ngươi đối đãi tử tế. Nếu cần, ta nguyện làm khách khanh, có việc thì nhận công."', choices: [
+      { id: 'nhan', t: 'Nhận làm khách khanh', cost: KK_WAGE, estate: true, meet: true, text: '{ten} nhận thẻ khách khanh. Công trả mỗi năm, thiếu tiền thì người ấy sẽ tự xin thôi.' },
+      { id: 'thu_tu', t: 'Giữ thư từ qua lại', cost: 0, meet: true, text: 'Không có cơ nghiệp để mời, bạn hẹn {ten} giữ thư từ. Mỗi mùa lại có một lá thư đến.' },
+      { id: 'tu_choi', t: 'Khéo từ chối', cost: 0, text: 'Bạn cảm tạ rồi từ chối. {ten} không giận, chỉ dặn có việc thì gửi thư.' }] },
+    that_hua: { name: 'Lời hứa bị quên', art: 'that_hua', text: 'Hạn hẹn đã qua mà bạn không đến trà quán. {ten} gửi trả phong thư mời, vẫn còn niêm kín.', choices: [
+      { id: 'xin_loi', t: 'Viết thư xin lỗi', cost: 40, text: 'Bạn gửi thư xin lỗi kèm chút quà. {ten} hồi âm đúng một chữ: "Được."' },
+      { id: 'cham_dut', t: 'Chấm dứt liên lạc', cost: 0, text: 'Bạn không hồi âm. Từ đó hai người không còn tin tức của nhau.' }] },
+    doi_thu: { name: 'Thương hội đối thủ', art: 'doi_thu', text: 'Ở chợ phiên, bạn gặp lại {ten}: nay là đại diện một thương hội đối thủ, chào bạn bằng nụ cười rất xã giao.', choices: [
+      { id: 'canh_tranh', t: 'Cạnh tranh sòng phẳng', cost: 0, text: 'Hai bên ra giá công khai. Không ai chịu nhường, nhưng cũng không ai chơi xấu.' },
+      { id: 'hoa_hao', t: 'Mời một chén giảng hòa', cost: 50, text: 'Bạn mời {ten} một chén. Người ấy uống cạn: "Làm ăn là làm ăn, chuyện cũ là chuyện cũ."' }] },
+    bao_tin: { name: 'Tin dữ trong mưa', art: 'bao_tin', text: '{ten} đội mưa tìm đến báo tin: một đoàn buôn của thành đang gặp nạn ngoài đèo. Người ấy tự nguyện tới, không đòi gì.', choices: [
+      { id: 'cuu', t: 'Thuê người đi cứu', cost: 120, heat: -2, karma: -3, text: 'Bạn bỏ tiền thuê người, kịp kéo đoàn buôn ra khỏi đèo. {ten} gật đầu rồi lặng lẽ rời đi.' },
+      { id: 'bao_quan', t: 'Báo cho quan thành', cost: 0, text: 'Bạn chuyển tin lên quan thành. Đoàn buôn được tiếp ứng muộn, may không ai thiệt mạng.' }] }
+  });
+  const DU_ORDER = ['ve_que', 'tra_quan', 'tra_quan_den', 'that_hua', 'khach_khanh', 'doi_thu', 'bao_tin'];
+  const duFile = (key, g) => DU_EVENTS[key] && (g === 'nam' || g === 'nu') ? 'td120_du_' + DU_EVENTS[key].art + '_' + g + '.webp' : null;
+  function duClean(raw) {
+    const yr = (v, f) => safeInt(v, f);
+    const rows = Object.entries(cleanObject(raw)).filter(([id, p]) => typeof id === 'string' && id && id.length <= 120 && p && typeof p === 'object')
+      .map(([id, p]) => {
+        const ev = {};
+        for (const [k, v] of Object.entries(cleanObject(p.events))) if (DU_EVENTS[k] && v && DU_EVENTS[k].choices.some(c => c.id === v.c)) ev[k] = { y: yr(v.y, 0), c: v.c };
+        const pr = cleanObject(p.promises);
+        return [id, {
+          name: String(p.name || '').slice(0, 48), gender: p.gender === 'nam' || p.gender === 'nu' ? p.gender : null,
+          outcome: DU_OUTCOMES.includes(p.outcome) ? p.outcome : 'dang_uoc', end: yr(p.end, -999), loyalty: clamp(p.loyalty, 0, 100),
+          promises: { ve_que: pr.ve_que === true, tra_quan: pr.tra_quan === true }, events: ev,
+          appt: p.appt && Number.isSafeInteger(p.appt.due) ? { due: p.appt.due } : null,
+          contact: DU_CONTACTS.includes(p.contact) ? p.contact : '', kkPaid: yr(p.kkPaid, -999), lastMeet: yr(p.lastMeet, -999), touched: yr(p.touched, 0)
+        }];
+      });
+    rows.sort((a, b) => b[1].touched - a[1].touched);
+    return Object.fromEntries(rows.slice(0, DU_MAX));
+  }
+  function duTouch(d, run, id, n, patch) {
+    const all = duClean(d.duProfiles), old = all[id] || { name: '', gender: null, outcome: 'dang_uoc', end: -999, loyalty: 50, promises: { ve_que: false, tra_quan: false }, events: {}, appt: null, contact: '', kkPaid: -999, lastMeet: -999 };
+    const row = { ...old, ...patch, promises: { ...old.promises, ...(patch.promises || {}) }, name: String(n?.ten || old.name || '').slice(0, 48),
+      gender: n?.gioiTinh === 'nam' || n?.gioiTinh === 'nu' ? n.gioiTinh : old.gender, touched: yearOf(run) };
+    return { ...d, duProfiles: duClean({ ...all, [id]: row }) };
+  }
+  // Ghi kết cục ngay trước khi hợp đồng bị xóa (mãn hạn, giải ước, bỏ đi).
+  function duClose(d, run, id, record, outcome, loyalty) {
+    const n = run.npc?.[id], pr = cleanObject(record?.promises);
+    return duTouch(d, run, id, n, { outcome, end: yearOf(run), loyalty: clamp(loyalty ?? record?.loyalty, 0, 100), promises: { ve_que: pr.ve_que === true, tra_quan: pr.tra_quan === true } });
+  }
+  function hasEstate(run) {
+    const kt = run?.modData?.van_kiep_khai_tong_lap_thanh;
+    return !!(kt && typeof kt === 'object' && (kt.village || kt.sect)) || !!(run?.tongMon && typeof run.tongMon === 'object');
+  }
+  // Danh sách sự kiện đang mở cho một hồ sơ. NPC đã mất hoặc chưa còn gặp được thì không xuất hiện trực tiếp.
+  function duAvailable(p, n, y) {
+    if (!p || p.outcome === 'dang_uoc' || !n || n.song === false) return [];
+    const ev = p.events, free = p.outcome === 'man_han' || p.outcome === 'giai_uoc', out = [];
+    if (free && p.promises.ve_que && !ev.ve_que && y <= p.end + 2) out.push('ve_que');
+    if (free && p.promises.tra_quan && !ev.tra_quan && y >= p.end + 1 && p.contact !== 'cat_dut') out.push('tra_quan');
+    if (ev.tra_quan?.c === 'nhan_loi' && !ev.tra_quan_den && !ev.that_hua && p.appt) out.push(y <= p.appt.due ? 'tra_quan_den' : 'that_hua');
+    if (free && p.loyalty >= 80 && !ev.khach_khanh && y >= p.end + 1 && p.contact !== 'cat_dut') out.push('khach_khanh');
+    if (!ev.doi_thu && !ev.bao_tin && p.lastMeet > -999 && y >= p.lastMeet + 2 && p.contact !== 'cat_dut') {
+      if (ev.that_hua || p.loyalty < 50) out.push('doi_thu');
+      else if (p.loyalty >= 60 && (p.contact === 'thu_tu' || p.contact === 'khach_khanh' || ev.tra_quan_den)) out.push('bao_tin');
+    }
+    return DU_ORDER.filter(k => out.includes(k));
+  }
+  // Khách khanh: trả công mỗi năm; thiếu tiền thì người ấy tự xin thôi (về lại thư từ), không phải phản bội.
+  function duTick(d, run) {
+    const all = duClean(d.duProfiles), y = yearOf(run);
+    let changed = false, next = d;
+    for (const [id, p] of Object.entries(all)) {
+      if (p.contact !== 'khach_khanh') continue;
+      const n = run.npc?.[id];
+      if (!n || n.song === false) { all[id] = { ...p, contact: '' }; changed = true; next = journal(next, run, 'Khách khanh', p.name + ' không còn nữa; ghế khách khanh để trống.'); continue; }
+      const due = Math.max(0, Math.min(20, y - p.kkPaid));
+      let paid = p.kkPaid;
+      for (let i = 0; i < due; i++) {
+        if (Number(run.nhanVat?.linhThach) >= KK_WAGE && hasEstate(run)) { run.nhanVat.linhThach -= KK_WAGE; paid += 1; next = changeMeter(next, -2, 0); }
+        else { all[id] = { ...p, contact: 'thu_tu', kkPaid: paid }; next = journal(next, run, 'Khách khanh xin thôi', p.name + ' xin thôi chức khách khanh vì không còn được trả công; thư từ vẫn giữ.'); paid = null; break; }
+      }
+      if (paid !== null && paid !== p.kkPaid) all[id] = { ...p, kkPaid: paid };
+      if (due) changed = true;
+    }
+    return changed ? { ...next, duProfiles: duClean(all) } : d;
+  }
+
+  // ───────── TD120 · TM · Hậu truyện Tà Mạch: vấn tội, báo oán, lưỡng thanh, hợp tác ─────────
+  // Theo phe gốc của người từng bị giữ (Chính Đạo / Ma Môn). Dùng chung mốc tái ngộ 3 năm. Không giả lập thắng thua trận đấu.
+  const TM_ORDER = ['van_toi', 'bao_oan', 'luong_thanh', 'hop_tac'];
+  const TM_BRANCHES = Object.freeze({
+    van_toi: { name: 'Vấn tội', text: { chanh: 'Đại diện tông môn của {ten} trình chứng vật trước hội đồng, đòi bạn giải thích chuyện giam giữ năm xưa.', ta: 'Sứ giả Ma Môn đặt lệnh bài của {ten} xuống bàn dưới ánh đèn đỏ: "Người của bọn ta, ngươi trả lời thế nào?"' }, choices: [
+      { id: 'lam_chung', t: 'Đứng ra làm chứng', cost: 0, heat: 4, karma: -4, hatred: -10, settle: true, text: 'Bạn kể đúng sự việc, không chối. Hội đồng ghi nhận; {ten} lần đầu nhìn bạn khác đi.' },
+      { id: 'boi_thuong', t: 'Bồi thường', cost: 'ransom', heat: -6, karma: -2, hatred: -15, settle: true, text: 'Bạn bồi thường theo lệ. Món nợ được ghi là đã trả.' },
+      { id: 'tu_choi', t: 'Từ chối', cost: 0, heat: 6, karma: 2, hatred: 10, text: 'Bạn không nhận. Thế lực kia ghi thù, {ten} càng thêm oán.' }] },
+    bao_oan: { name: 'Báo oán', text: { chanh: '{ten} hẹn bạn lên đỉnh tuyết phân định ân oán, kiếm vẫn còn trong vỏ.', ta: '{ten} áo đen chặn đường ở rừng phong, đặt chiến thư xuống phiến đá.' }, choices: [
+      { id: 'nhan_chien', t: 'Nhận lời thách đấu', cost: 0, hatred: -25, settle: true, text: 'Hai người giao thủ đến khi trời tối. Không ai tuyên bố thắng thua; điều cần nói đã nói bằng kiếm.' },
+      { id: 'hen_hoa_giai', t: 'Hẹn ngày hòa giải', cost: 80, hatred: -15, settle: true, text: 'Bạn gửi lễ, hẹn một buổi nghị sự. {ten} nhận lễ, chịu ngồi xuống nói chuyện.' },
+      { id: 'ne_tranh', t: 'Né tránh', cost: 0, hatred: 0, text: 'Bạn rẽ sang đường khác. Ân oán còn đó; ba năm sau có thể gặp lại.' }] },
+    luong_thanh: { name: 'Lưỡng thanh', text: { chanh: 'Trước cổng chùa, {ten} trả lại tín vật cũ: "Sổ nợ giữa hai ta, khép tại đây."', ta: '{ten} đốt khế thư cũ trong đỉnh đồng rồi quay lưng rời điện, không ngoảnh lại.' }, choices: [
+      { id: 'khep_so', t: 'Khép sổ', cost: 0, text: 'Ân oán khép lại. Không ai nợ ai, cũng không ai buộc phải tha thứ hay gần gũi.' }] },
+    hop_tac: { name: 'Hợp tác', text: { chanh: 'Mưa đá trút xuống thôn. {ten} tìm đến: "Trận pháp cần hai người giữ. Chỉ lần này, cùng làm."', ta: 'Vết nứt ma khí mở dưới chân cổ tháp. {ten} đứng cạnh bạn: "Phong ấn xong rồi ai về nhà nấy."' }, choices: [
+      { id: 'cung_giu', t: 'Cùng ra tay', cost: 0, heat: -3, karma: -2, text: 'Hai người giữ trận đến sáng. Đây là hỗ trợ nhất thời, không phải Đạo Lữ.' },
+      { id: 'tu_choi', t: 'Để người ấy tự lo', cost: 0, text: 'Bạn từ chối. {ten} gật đầu, tự đi một mình.' }] }
+  });
+  const TM_HOP_TAC_MAX = 3;
+  const tmFactionKey = (f) => f === 'ta' ? 'ma_mon' : 'chanh_dao';
+  const tmFile = (branch, faction, g) => TM_BRANCHES[branch] && (g === 'nam' || g === 'nu') ? 'td120_tm_' + tmFactionKey(faction) + '_' + branch + '_' + g + '.webp' : null;
+  function tmClean(raw) {
+    const t = cleanObject(raw), out = { closed: t.closed === true, hopTac: clamp(t.hopTac, 0, TM_HOP_TAC_MAX) };
+    for (const k of ['van_toi', 'bao_oan', 'luong_thanh']) {
+      const v = t[k];
+      if (v && TM_BRANCHES[k].choices.some(c => c.id === v.c)) out[k] = { y: safeInt(v.y, 0), c: v.c };
+    }
+    return out;
+  }
+  const tmSettled = (tm, k) => !!tm[k] && TM_BRANCHES[k].choices.find(c => c.id === tm[k].c)?.settle === true;
+  const TM_RELEASED = ['tra_tu_do', 'dao_thoat', 'phan_kich', 'chuoc', 'tha_khi_doi_dao'];
+  function tmAvailable(r, n, y) {
+    if (!r || !n || n.song === false || !TM_RELEASED.includes(r.outcome)) return [];
+    if (y - r.outcomeYear < 1 || y - r.lastReunion < 3) return [];
+    const tm = r.tm, out = [];
+    if (!tm.closed && r.faction && !tm.van_toi) out.push('van_toi');
+    if (!tm.closed && reunionMood(r, n) === 'thu_dich' && !tmSettled(tm, 'bao_oan')) out.push('bao_oan');
+    if (!tm.closed && r.hatred <= 40 && (tmSettled(tm, 'van_toi') || tmSettled(tm, 'bao_oan') || r.ending === 'song_phang' || r.outcome === 'chuoc')) out.push('luong_thanh');
+    if (tm.hopTac < TM_HOP_TAC_MAX && r.hatred <= 30 && (r.bond === 'hoa_giai' || r.bond === 'ho_dao' || r.toCaptor >= 60)) out.push('hop_tac');
+    return TM_ORDER.filter(k => out.includes(k));
+  }
+  const tmRansomShare = (run, n) => Math.min(4000, Math.max(50, Math.round(ransomOffer(run, n).amount * 0.3 / 10) * 10));
   function npcCanCapture(run, id, d) {
     const n = knownNpc(run, id);
     if (!n) return 'NPC không còn, chưa gặp hoặc đã qua đời.';
@@ -16440,9 +16687,11 @@ let taMach;
       const mood = reunionMood(r, n);
       let scene = mood, bond = r.bond;
       if (mood === 'than_thien') { scene = !bond ? 'tai_ngo' : bond === 'tai_ngo' ? 'hoa_giai' : 'ho_dao'; bond = scene; }
-      const row = { ...r, reunions: r.reunions + 1, lastReunion: y, bond };
+      // TD120: lợi ích Hộ đạo (truy xét −3) chỉ tính một lần cho mỗi người, chặn lặp lại mỗi 3 năm.
+      const payHoDao = scene === 'ho_dao' && !r.hoDaoPaid;
+      const row = { ...r, reunions: r.reunions + 1, lastReunion: y, bond, hoDaoPaid: r.hoDaoPaid || payHoDao };
       d = { ...d, captiveHistory: cleanHistory({ ...d.captiveHistory, [id]: row }) };
-      if (scene === 'ho_dao') d = changeMeter(d, -3, 0);
+      if (payHoDao) d = changeMeter(d, -3, 0);
       d = { ...d, reunionEvents: [...(Array.isArray(d.reunionEvents) ? d.reunionEvents : []), { npcId: id, name: String(n.ten || '').slice(0, 48), scene, year: y, faction: r.faction, gender: r.gender }].slice(-4) };
       const titles = { thu_dich: 'Tái ngộ · thù địch', khoang_cach: 'Tái ngộ · giữ khoảng cách', tai_ngo: 'Tái ngộ', hoa_giai: 'Hóa giải ân oán', ho_dao: 'Hộ đạo' };
       h.setData(journal(d, run, titles[scene] + ' · ' + String(n.ten).slice(0, 40), fill(REUNION_TEXT[scene], n)));
@@ -16662,7 +16911,7 @@ let taMach;
       const copy = { ...d.contracts };
       delete copy[id];
       if (jobIsMine(run.npc?.[id])) h.releaseNpc(id);
-      let next = changeMeter({ ...d, contracts: copy }, -3, -2);
+      let next = changeMeter(duClose({ ...d, contracts: copy }, run, id, cleanObject(d.contracts[id]), 'giai_uoc'), -3, -2);
       next = journal(next, run, 'Giải phóng dịch ước', String(run.npc?.[id]?.ten || 'Cố nhân').slice(0, 48) + ' được giải ước. Không sửa danh phận trong game.');
       h.setData(next);
       return 'khong_tick';
@@ -16699,6 +16948,56 @@ let taMach;
       vktNotice.minor(tt, ctx, String(run.npc[id].ten).slice(0, 48) + ' được ban ' + dish[0] + '; lòng tin +' + (loyalty - before) + '.' + calm);
       return 'khong_tick';
     });
+    // TD120 · DU: một lựa chọn cho một sự kiện hồ sơ Dịch Ước. Kiểm tra lại điều kiện, tiền, NPC còn sống ngay lúc thực thi.
+    mod.addAction('vkt_ta_mach_du', (ctx, args, h) => {
+      const run = requireRun(tt, ctx, args);
+      let d = current(run, h.data());
+      const id = String(args.npcId || ''), key = String(args.event || ''), y = yearOf(run);
+      const all = duClean(d.duProfiles), p = all[id], n = knownNpc(run, id);
+      if (!p || !n) userError(tt, 'Hồ sơ không còn, hoặc người này đã qua đời / chưa gặp lại được.');
+      if (!duAvailable(p, n, y).includes(key)) userError(tt, 'Sự kiện này chưa mở hoặc đã qua. Hãy mở lại bảng Tà Mạch.');
+      const ev = DU_EVENTS[key], choice = ev.choices.find(c => c.id === args.choice);
+      if (!choice) userError(tt, 'Lựa chọn không hợp lệ.');
+      if (choice.estate && !hasEstate(run)) userError(tt, 'Cần có cơ nghiệp (thôn/tông của Khai Tông hoặc tông môn riêng) để mời khách khanh.');
+      if (choice.cost > 0) charge(tt, run, choice.cost);
+      const row = { ...p, events: { ...p.events, [key]: { y, c: choice.id } } };
+      if (choice.meet) row.lastMeet = y;
+      if (key === 'tra_quan' && choice.id === 'nhan_loi') row.appt = { due: y + 2 };
+      if (key === 'tra_quan_den') row.appt = null;
+      if (key === 'that_hua') { row.appt = null; if (choice.id === 'cham_dut') row.contact = 'cat_dut'; }
+      if (key === 'khach_khanh') { if (choice.id === 'nhan') { row.contact = 'khach_khanh'; row.kkPaid = y; } else if (choice.id === 'thu_tu') row.contact = 'thu_tu'; }
+      d = { ...d, duProfiles: duClean({ ...all, [id]: { ...row, touched: y } }) };
+      if (choice.heat || choice.karma) d = changeMeter(d, choice.heat || 0, choice.karma || 0);
+      d = { ...d, duScenes: [...(Array.isArray(d.duScenes) ? d.duScenes : []), { npcId: id, name: String(n.ten).slice(0, 48), key, choice: choice.id, year: y, gender: n.gioiTinh === 'nam' || n.gioiTinh === 'nu' ? n.gioiTinh : null }].slice(-4) };
+      h.setData(journal(d, run, ev.name + ' · ' + String(n.ten).slice(0, 40), fill(choice.text, n) + (choice.cost > 0 ? ' (−' + choice.cost + ' linh thạch)' : '')));
+      return 'khong_tick';
+    });
+    // TD120 · TM: một nhánh hậu truyện với người từng bị giữ. Dùng chung mốc 3 năm với tái ngộ.
+    mod.addAction('vkt_ta_mach_tm', (ctx, args, h) => {
+      const run = requireRun(tt, ctx, args);
+      let d = withCaptives(current(run, h.data()));
+      const id = String(args.npcId || ''), branch = String(args.branch || ''), y = yearOf(run);
+      const r = d.captiveHistory[id], n = knownNpc(run, id);
+      if (!r || !n) userError(tt, 'Người này không còn hoặc chưa từng bị bạn giữ.');
+      if (d.captives[id]) userError(tt, 'Người này đang bị giữ.');
+      if (!tmAvailable(r, n, y).includes(branch)) userError(tt, 'Nhánh này chưa mở (mỗi người ba năm một lần gặp). Hãy mở lại bảng.');
+      const b = TM_BRANCHES[branch], choice = b.choices.find(c => c.id === args.choice);
+      if (!choice) userError(tt, 'Lựa chọn không hợp lệ.');
+      const cost = choice.cost === 'ransom' ? tmRansomShare(run, n) : choice.cost;
+      if (Number(args.cost) !== cost) userError(tt, 'Chi phí đã đổi (' + cost + ' LT). Hãy mở lại bảng.');
+      if (cost > 0) charge(tt, run, cost);
+      const tm = { ...r.tm };
+      if (branch === 'hop_tac') { if (choice.id === 'cung_giu') tm.hopTac = r.tm.hopTac + 1; }
+      else tm[branch] = { y, c: choice.id };
+      if (branch === 'luong_thanh') tm.closed = true;
+      const row = { ...r, tm, hatred: clamp(r.hatred + (choice.hatred || 0), 0, 100), reunions: r.reunions + 1, lastReunion: y };
+      d = { ...d, captiveHistory: cleanHistory({ ...d.captiveHistory, [id]: row }) };
+      if (choice.heat || choice.karma) d = changeMeter(d, choice.heat || 0, choice.karma || 0);
+      d = { ...d, tmEvents: [...(Array.isArray(d.tmEvents) ? d.tmEvents : []), { npcId: id, name: String(n.ten).slice(0, 48), branch, choice: choice.id, year: y, faction: r.faction, gender: r.gender }].slice(-4) };
+      const intro = fill(b.text[r.faction === 'ta' ? 'ta' : 'chanh'], n);
+      h.setData(journal(d, run, b.name + ' · ' + String(n.ten).slice(0, 40), intro + ' ' + fill(choice.text, n) + (cost > 0 ? ' (−' + cost + ' linh thạch)' : '')));
+      return 'khong_tick';
+    });
     mod.addAction('vkt_ta_mach_tam_su', (ctx, args, h) => {
       const run = requireRun(tt, ctx, args), d = current(run, h.data());
       const id = args.npcId, record = cleanObject(d.contracts[id]);
@@ -16710,8 +17009,12 @@ let taMach;
       const choice = talk.choices.find(c => c.id === args.choice);
       if (!choice) userError(tt, 'Lựa chọn tâm sự không hợp lệ.');
       const before = clamp(record.loyalty, 0, 100), loyalty = clamp(before + choice.loyalty, 0, 100);
-      const contracts = { ...d.contracts, [id]: { ...record, loyalty, lastTalkYear: yearOf(run) } };
+      // TD120 · DU: ghi lời hứa cụ thể vào hợp đồng + hồ sơ (để sau mãn ước mở đúng sự kiện; không có lời hứa thì không bao giờ thất hứa).
+      const promise = talk.id === 'que_nha' && choice.id === 'hua' ? 've_que' : talk.id === 'uoc_mo' && choice.id === 'khich_le' ? 'tra_quan' : '';
+      const promises = promise ? { ...cleanObject(record.promises), [promise]: true } : cleanObject(record.promises);
+      const contracts = { ...d.contracts, [id]: { ...record, loyalty, lastTalkYear: yearOf(run), promises } };
       let next = changeMeter({ ...d, contracts }, choice.heat, choice.karma);
+      if (promise) next = duTouch(next, run, id, run.npc[id], { promises: { [promise]: true }, loyalty });
       next = journal(next, run, 'Tâm sự · ' + choice.t, String(run.npc[id].ten).slice(0, 48) + ': ' + choice.text + ' Trung thành ' + (loyalty - before >= 0 ? '+' : '') + (loyalty - before) + '.');
       h.setData(next);
       vktNotice.minor(tt, ctx, String(run.npc[id].ten).slice(0, 48) + ': ' + choice.text + ' Trung thành ' + (loyalty - before >= 0 ? '+' : '') + (loyalty - before) + '.');
@@ -16779,6 +17082,7 @@ let taMach;
       const d = current(run, raw);
       let next = resolveContracts(ctx, h, d);
       next = resolveCaptives(ctx, h, next);
+      next = duTick(next, run);
       const y = yearOf(run);
       // Áp lực truy xét chỉ là hao phí vật tư trong Tà Mạch, KHÔNG tạo truy sát NPC game.
       if (next.path === 'ta' && next.heat >= 70 && y > safeInt(next.lastInquiryYear, -999)) {
@@ -17057,7 +17361,8 @@ let taMach;
       for (const [id, c] of Object.entries(d.contracts)) {
         const n = run.npc?.[id];
         const line = row();
-        line.append(node('span', `${n?.ten || '(NPC không còn)'} · Trung thành ${Math.round(clamp(c.loyalty,0,100))}/100 · ${JOBS[c.task] || JOBS.canh_cua} · Hết hạn năm ${c.until}`, 'font-size:12px'));
+        const pr = cleanObject(c.promises), prText = [pr.ve_que ? 'đã hứa cho về quê' : '', pr.tra_quan ? 'đã khích lệ mở trà quán' : ''].filter(Boolean).join(', ');
+        line.append(node('span', `${n?.ten || '(NPC không còn)'} · Trung thành ${Math.round(clamp(c.loyalty,0,100))}/100 · ${JOBS[c.task] || JOBS.canh_cua} · Hết hạn năm ${c.until}${prText ? ' · ' + prText : ''}`, 'font-size:12px'));
         for (const [task, title] of Object.entries(JOBS)) if (task !== c.task)
           line.append(button(title, () => callAction('vkt_ta_mach_giao_viec', { npcId: id, task }, 'Điều chuyển nhiệm vụ sang ' + title + '? Mỗi năm chỉ đổi một lần.')));
         line.append(button('Thưởng công · 125 LT', () => callAction('vkt_ta_mach_thuong_cong', { npcId: id }, 'Trả 125 linh thạch tăng 12 trung thành; mỗi 2 năm một lần.')));
@@ -17108,6 +17413,41 @@ let taMach;
         else g.append(button('Tụ hội Dịch Ước · ' + (GATHER_PRICE * count) + ' LT', () => callAction('vkt_ta_mach_tu_hoi', {},
           'Mở tiệc nhỏ cho người phục dịch: ' + GATHER_PRICE + ' linh thạch mỗi người, trung thành mỗi người +5, truy xét +1. Mỗi ' + GATHER_YEARS + ' năm một lần.')));
         contracts.append(g);
+      }
+      // TD120 · DU · Hồ sơ Dịch Ước cũ: sự kiện sau mãn ước, theo lời hứa và trung thành lúc chia tay.
+      {
+        const P = window.vktTienDuyenPortraits, yNow = yearOf(run);
+        const profiles = Object.entries(duClean(d.duProfiles)).filter(([, p]) => p.outcome !== 'dang_uoc');
+        if (profiles.length) {
+          contracts.append(node('div', 'Hồ sơ Dịch Ước cũ', 'font-weight:700;margin-top:8px'));
+          const outName = { man_han: 'Mãn ước', giai_uoc: 'Được giải ước sớm', bo_di: 'Phản kháng bỏ đi' };
+          const contactName = { thu_tu: 'giữ thư từ', khach_khanh: 'khách khanh', cat_dut: 'đã cắt liên lạc' };
+          for (const [pid, p] of profiles.slice(0, 8)) {
+            const n = run.npc?.[pid], alive = !!n && n.song !== false;
+            const promises = [p.promises.ve_que ? 'hứa cho về quê' : '', p.promises.tra_quan ? 'khích lệ mở trà quán' : ''].filter(Boolean).join(', ');
+            contracts.append(small(`${p.name || pid} · ${outName[p.outcome]} năm ${p.end} · trung thành lúc chia tay ${p.loyalty}${promises ? ' · ' + promises : ''}${p.contact ? ' · ' + contactName[p.contact] : ''}${p.appt ? ' · hẹn đến trà quán trước hết năm ' + p.appt.due : ''}${alive ? '' : ' · đã qua đời'}`));
+            for (const key of duAvailable(p, knownNpc(run, pid), yNow)) {
+              const ev = DU_EVENTS[key], evBox = node('div', undefined, 'margin:2px 0 8px 10px;padding:6px 8px;border-left:3px solid rgba(120,140,90,.6);font-size:12px');
+              evBox.dataset.vktDu = key;
+              evBox.append(node('div', ev.name + ' · ' + fill(ev.text, n), 'margin-bottom:4px'));
+              const opts = row();
+              for (const c of ev.choices) {
+                if (c.estate && !hasEstate(run)) continue;
+                opts.append(button(c.t + (c.cost ? ' · ' + c.cost + ' LT' : ''), () => callAction('vkt_ta_mach_du', { npcId: pid, event: key, choice: c.id },
+                  c.t + (c.cost ? ': tốn ' + c.cost + ' linh thạch.' : '.') + (c.estate ? ' Sau đó mỗi năm trả ' + KK_WAGE + ' LT; thiếu tiền thì người ấy tự xin thôi.' : '') + ' Mỗi sự kiện chỉ xảy ra một lần.')));
+              }
+              if (key === 'khach_khanh' && !hasEstate(run)) evBox.append(small('Chưa có cơ nghiệp nên chưa mời làm khách khanh được; vẫn giữ thư từ được.'));
+              evBox.append(opts); contracts.append(evBox);
+            }
+          }
+          for (const e of (Array.isArray(d.duScenes) ? d.duScenes : []).filter(e => e && DU_EVENTS[e.key]).slice(-2).reverse()) {
+            const fig = node('figure', undefined, 'margin:4px 0;font-size:12px;max-width:360px');
+            const src = P?.art?.(duFile(e.key, e.gender));
+            if (src) { const i = node('img', undefined, 'display:block;width:100%;aspect-ratio:16/9;object-fit:contain;border-radius:6px;background:rgba(160,140,110,.15)'); i.loading = 'lazy'; i.alt = ''; i.src = src; i.onerror = () => i.remove(); fig.append(i); }
+            fig.append(node('figcaption', `${DU_EVENTS[e.key].name} · ${String(e.name || '').slice(0, 40)} · năm ${safeInt(e.year, 0)}`));
+            contracts.append(fig);
+          }
+        }
       }
       const roster = Object.entries(run.npc || {}).filter(([id, n]) => knownNpc(run, id) && Number(run.nam) - Number(n.namSinh) >= 18)
         .sort((a, b) => String(a[1].ten).localeCompare(String(b[1].ten), 'vi'));
@@ -17231,6 +17571,19 @@ let taMach;
             if (canMeet) line.append(button('Tái ngộ', () => callAction('vkt_ta_mach_tai_ngo', { npcId: hid },
               'Tìm gặp lại ' + (r.name || 'người này') + '? Thái độ của người ấy tùy cách hai bên chia tay; ba năm một lần.')));
             box.append(line);
+            // TD120 · TM: các nhánh hậu truyện theo thứ tự vấn tội → báo oán → lưỡng thanh → hợp tác.
+            for (const br of tmAvailable(r, knownNpc(run, hid), y)) {
+              const b = TM_BRANCHES[br], tb = node('div', undefined, 'margin:2px 0 8px 10px;padding:6px 8px;border-left:3px solid rgba(150,90,90,.6);font-size:12px');
+              tb.dataset.vktTm = br;
+              tb.append(node('div', b.name + ' · ' + fill(b.text[r.faction === 'ta' ? 'ta' : 'chanh'], nn), 'margin-bottom:4px'));
+              const opts = row();
+              for (const c of b.choices) {
+                const cost = c.cost === 'ransom' ? tmRansomShare(run, nn) : c.cost;
+                opts.append(button(c.t + (cost ? ' · ' + cost + ' LT' : ''), () => callAction('vkt_ta_mach_tm', { npcId: hid, branch: br, choice: c.id, cost },
+                  c.t + (cost ? ': tốn ' + cost + ' linh thạch' : '') + (c.heat ? ', truy xét ' + (c.heat > 0 ? '+' : '') + c.heat : '') + '. Dùng lượt gặp ba năm một lần của người này.')));
+              }
+              tb.append(opts); box.append(tb);
+            }
           }
         }
         const reunions = (Array.isArray(d.reunionEvents) ? d.reunionEvents : []).filter(e => e && typeof e.npcId === 'string').slice(-2).reverse();
@@ -17242,6 +17595,18 @@ let taMach;
             const src = ['tai_ngo', 'hoa_giai', 'ho_dao'].includes(e.scene) ? P?.hauTruyen?.(e.faction || 'chanh', e.gender, e.scene) : null;
             if (src) fig.append(img(src, '16/9', '100%'));
             fig.append(node('figcaption', `${names[e.scene] || e.scene} · ${String(e.name || '').slice(0, 40)} · năm ${safeInt(e.year, 0)}`));
+            grid.append(fig);
+          }
+          box.append(grid);
+        }
+        const tmEv = (Array.isArray(d.tmEvents) ? d.tmEvents : []).filter(e => e && TM_BRANCHES[e.branch] && typeof e.npcId === 'string').slice(-2).reverse();
+        if (tmEv.length) {
+          const grid = node('div', undefined, 'display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:6px');
+          for (const e of tmEv) {
+            const fig = node('figure', undefined, 'margin:0;font-size:12px');
+            const src = P?.art?.(tmFile(e.branch, e.faction, e.gender));
+            if (src) fig.append(img(src, '16/9', '100%'));
+            fig.append(node('figcaption', `${TM_BRANCHES[e.branch].name} · ${String(e.name || '').slice(0, 40)} · năm ${safeInt(e.year, 0)}`));
             grid.append(fig);
           }
           box.append(grid);
