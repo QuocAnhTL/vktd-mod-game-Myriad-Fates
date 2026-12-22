@@ -2084,6 +2084,8 @@
       npcs[id] = {variant:r.variant, since:n(r.since,-99999,99999), source:r.source === 'dao_lu' ? 'dao_lu' : 'ban', fromTaMach:r.fromTaMach === true,
         trust:n(r.trust,0,100), obsession:n(r.obsession,0,100), careYear:n(r.careYear,-99999,99999), careCount:n(r.careCount,0,9),
         lastScene:r.lastScene && Number.isFinite(Number(r.lastScene.n)) ? {n:n(r.lastScene.n,1,3), year:n(r.lastScene.year,-99999,99999), act:String(r.lastScene.act || '').slice(0,16)} : null,
+        chapter:n(r.chapter,0,4),chapterYear:n(r.chapterYear??-99999,-99999,99999),
+        countedUntil:Number.isSafeInteger(r.countedUntil)?Math.min(td120Year(run)-1,r.countedUntil):undefined,
         maxYears:n(r.maxYears,0,9), ended:['','chia_ly','qua_doi'].includes(r.ended) ? r.ended : ''};
     }
     return {scope:fresh.scope, seen, npcs};
@@ -2107,7 +2109,7 @@
       const chance = BK_CHANCE[stage] * (fromTaMach ? 2 : 1);
       if (rand() >= chance) continue;
       const keys = Object.keys(BK_VARIANTS), variant = keys[Math.min(keys.length - 1, Math.floor(rand() * keys.length))];
-      bk.npcs[id] = {variant, since:year, source:stage, fromTaMach, trust:30, obsession:40, careYear:-99999, careCount:0, lastScene:null, maxYears:0, ended:''};
+      bk.npcs[id] = {variant, since:year, source:stage, fromTaMach, trust:30, obsession:40, chapter:0,chapterYear:-99999,countedUntil:year-1, careYear:-99999, careCount:0, lastScene:null, maxYears:0, ended:''};
       born.push(id); count++;
     }
     return born;
@@ -2163,11 +2165,17 @@
   }
   function tdScopeData(run, data) {
     const raw = data?.tienDuyenLeHoiV1, scope = petCompanionScope(run);
-    const out = {scope, fest:{}, wed:{}, past:{year:-99999, seen:{}}, log:[]};
+    const out = {scope, fest:{}, declined:{}, wed:{}, past:{year:-99999, seen:{}}, log:[]};
     if (!raw || typeof raw !== 'object' || raw.scope !== scope) return out;
     const yr = (v) => Math.max(-99999, Math.min(99999, Math.round(Number(v) || 0)));
     for (const [k, v] of Object.entries(raw.fest || {}).slice(-80)) if (/^-?\d+\|[a-z_]+$/.test(k) && v && typeof v === 'object')
-      out.fest[k] = {npc:String(v.npc || '').slice(0, 80), choice:v.choice === 'tu_choi' ? 'tu_choi' : 'nhan'};
+      if(v.choice==='tu_choi')out.declined[k]=[String(v.npc||'').slice(0,80)];
+      else out.fest[k]={npc:String(v.npc||'').slice(0,80),choice:'nhan'};
+    for(const [k,ids] of Object.entries(raw.declined||{}).slice(-4)){
+      if(Array.isArray(ids)&&Object.keys(TD_FESTIVALS).some(f=>k===td120Year(run)+'|'+f))
+        out.declined[k]=[...new Set(ids.filter(id=>typeof id==='string'&&id.length<=160))].slice(0,24);
+    }
+    for(const k of Object.keys(out.declined))if(!k.startsWith(td120Year(run)+'|'))delete out.declined[k];
     for (const [id, v] of Object.entries(raw.wed || {}).slice(0, 30)) if (v && TD_WEDDING_TEXT[v.style]) out.wed[id] = {year:yr(v.year), style:v.style};
     out.past.year = yr(raw.past?.year ?? -99999);
     for (const [k, v] of Object.entries(raw.past?.seen || {})) if (TD_PAST[k] && v && (v.gender === 'nam' || v.gender === 'nu'))
@@ -6586,6 +6594,243 @@
   function vktDongPhuUrl(room, time) {
     return VKT_DONG_PHU_ROOMS[room] && (time === 'ngay' || time === 'dem') ? vktArtIfKnown(`dong_phu_${room}_${time}.webp`) : null;
   }
+  // TD120 BEGIN · DP/BK/LH. Only scene IDs and local progress enter the save.
+  const td120Scenes = Object.freeze([
+    {"text":["Người ấy thay chiếc khăn mát rồi ngồi lại. “Đừng vội vận công. Ta đã xin nghỉ cả buổi rồi.”","Your companion changes the cool cloth. “Rest a little. I have the whole afternoon.”","那人换了凉帕，坐在榻边。“别急着运功，我今日有空。”"],"files":{"nam":"td120_dp_tam_dien_nam.webp","nu":"td120_dp_tam_dien_nu.webp"}},
+    {"text":["Hai người buộc dải lụa lên cành đào. Gốc cây ngày dọn đến giờ đã cao hơn mái hiên.","Together you tie a ribbon to the peach tree. It has grown taller than the eaves since you moved in.","两人把绸带系上桃枝。搬来时种的树，已高过屋檐。"],"files":{"nam":"td120_dp_linh_hoa_vien_nam.webp","nu":"td120_dp_linh_hoa_vien_nu.webp"}},
+    {"text":["Bên bờ linh tuyền, người ấy gác hộp thuốc sang bên. Cả hai ngồi yên nghe nước chảy.","The herb case is set aside. Together you listen to the spring.","灵泉边，那人搁下药匣，与你静听流水。"],"files":{"nam":"td120_dp_linh_tuyen_nam.webp","nu":"td120_dp_linh_tuyen_nu.webp"}},
+    {"text":["Chiếc chuông vừa treo rung lên. “Khi trăng lại tròn, ta vẫn đợi ngươi ở đây.”","The new chime rings. “When the moon is full again, meet me here.”","新挂的风铃轻响。“下次月圆，我还在此等你。”"],"files":{"nam":"td120_dp_vong_nguyet_dai_nam.webp","nu":"td120_dp_vong_nguyet_dai_nu.webp"}},
+    {"text":["Hộp thư đầy ắp chuyện vụn vặt những ngày xa nhau. Lá trên cùng chỉ vẽ một nụ hoa.","The letters hold small stories from your days apart. On top is a drawing of a flower bud.","匣中尽是别后的琐事。最上面一封只画了一朵花苞。"],"files":{"nam":"td120_dp_thu_phong_nam.webp","nu":"td120_dp_thu_phong_nu.webp"}},
+    {"text":["Người ấy giữ cành trúc để bạn gỡ chiếc chuông mắc vào lá. Tiểu thú thoát ra, lập tức chui vào tay áo.","Your companion holds the bamboo while you free the little bell. The creature dives into a sleeve.","那人扶住竹枝，你解下被叶片勾住的铃铛。小兽一头钻进了衣袖。"],"files":{"nam":"td120_dp_linh_thu_vien_nam.webp","nu":"td120_dp_linh_thu_vien_nu.webp"}},
+    {"text":["Hai người gói đến chiếc bánh cuối cùng mới nhận ra trên má đối phương còn vương bột.","Only as the last cake is wrapped do you notice the flour on each other’s cheeks.","包完最后一只糕点，两人才发现彼此脸上都沾了面粉。"],"files":{"nam":"td120_dp_thien_phong_nam.webp","nu":"td120_dp_thien_phong_nu.webp"}},
+    {"text":["Cửa đá hé mở. Trên khay là hai chén trà, một chén vừa được rót đầy.","The stone door opens. Two cups wait on a tray, one freshly filled.","石门初开，盘中摆着两盏茶，一盏刚刚斟满。"],"files":{"nam":"td120_dp_mat_that_nam.webp","nu":"td120_dp_mat_that_nu.webp"}},
+    {"text":["“Ta chỉ thay thêm bấc đèn lần này thôi.” Trời đã hửng sáng sau song cửa.","“Just one more wick.” Dawn is already breaking beyond the lattice.","“我只再换一次灯芯。”窗外天已微明。"],"files":{"nam":"td120_bk_on_nhu_den_khuya_nam.webp","nu":"td120_bk_on_nhu_den_khuya_nu.webp"}},
+    {"text":["Tin bạn về muộn đến khi chén trà đã cạn. Người ấy lặng lẽ lau đi vệt trà khô.","The news of your delay arrives after the tea is gone. A dry ring is quietly wiped away.","归期推迟的消息传来时，茶早已尽。那人默默擦去茶痕。"],"files":{"nam":"td120_bk_on_nhu_tra_cu_nam.webp","nu":"td120_bk_on_nhu_tra_cu_nu.webp"}},
+    {"text":["Hai người hẹn ngày gặp lại. Sợi chỉ đỏ trên cành mai khẽ lay trong gió.","You agree on a day to meet. Red thread stirs on a plum branch.","你们约好重逢之日，梅枝上的红线随风轻动。"],"files":{"nam":"td120_bk_on_nhu_loi_hen_nam.webp","nu":"td120_bk_on_nhu_loi_hen_nu.webp"}},
+    {"text":["Đêm nay đèn tắt đúng giờ. Người ấy đã có thể yên lòng ngủ trước.","The lamp goes out on time tonight. At last, your companion can sleep in peace.","今夜灯按时熄了。那人终于能安心先睡。"],"files":{"nam":"td120_bk_on_nhu_an_nhien_nam.webp","nu":"td120_bk_on_nhu_an_nhien_nu.webp"}},
+    {"text":["Dưới chân cầu là tín vật đánh rơi. Người ấy phủi bụi thật lâu rồi mới chịu ngẩng đầu.","The lost token lies beside the bridge. Your companion brushes it clean before looking up.","桥下寻回了信物。那人拂了许久的尘，才肯抬头。"],"files":{"nam":"td120_bk_chiem_huu_tin_vat_nam.webp","nu":"td120_bk_chiem_huu_tin_vat_nu.webp"}},
+    {"text":["“Ngày mai có muốn cùng ta chèo thuyền? Nếu bận, mình hẹn hôm khác.”","“Shall we go rowing tomorrow? If you are busy, another day will do.”","“明日可愿同我泛舟？若有事，改日也好。”"],"files":{"nam":"td120_bk_chiem_huu_mot_ngay_nam.webp","nu":"td120_bk_chiem_huu_mot_ngay_nu.webp"}},
+    {"text":["Chiếc chìa khóa được đặt xuống. Lần này, người ấy lắng nghe cho đến khi bạn nói hết.","The key is set down. This time your companion listens until you finish.","钥匙被轻轻放下。这一次，那人听你把话说完。"],"files":{"nam":"td120_bk_chiem_huu_ranh_gioi_nam.webp","nu":"td120_bk_chiem_huu_ranh_gioi_nu.webp"}},
+    {"text":["Chim bay khỏi lồng vàng. “Cứ để cửa mở. Về hay đi là tùy nó.”","The bird flies free. “Leave the door open. It can choose whether to return.”","鸟儿飞出金笼。“门就开着吧，去留由它。”"],"files":{"nam":"td120_bk_chiem_huu_mo_long_nam.webp","nu":"td120_bk_chiem_huu_mo_long_nu.webp"}},
+    {"text":["Dưới đáy hộp quạt có một lá thư chưa gửi. Bạn khép nắp, chờ người ấy tự kể.","An unsent letter lies in the fan case. You close it and wait to be told.","扇匣底藏着一封未寄的信。你合上匣盖，等那人亲口说。"],"files":{"nam":"td120_bk_an_nhan_chua_gui_nam.webp","nu":"td120_bk_an_nhan_chua_gui_nu.webp"}},
+    {"text":["Mưa rơi qua giàn tử đằng. Chiếc quạt khép che đi khóe mắt đỏ hoe.","Rain falls through wisteria. A folded fan hides tearful eyes.","雨穿过紫藤花架，折扇遮住了泛红的眼角。"],"files":{"nam":"td120_bk_an_nhan_mua_tim_nam.webp","nu":"td120_bk_an_nhan_mua_tim_nu.webp"}},
+    {"text":["“Giờ thì ta muốn ngươi đọc.” Nét mực trên phong thư vẫn chưa khô.","“Now I want you to read it.” The ink is still wet.","“如今，我想让你读一读。”信上墨迹未干。"],"files":{"nam":"td120_bk_an_nhan_mo_long_nam.webp","nu":"td120_bk_an_nhan_mo_long_nu.webp"}},
+    {"text":["Dưới cùng một tán ô, người ấy bật cười, quên cả đưa quạt lên che mặt.","Under one umbrella, your companion laughs without lifting the fan.","同撑一把伞，那人笑出了声，忘了举扇遮面。"],"files":{"nam":"td120_bk_an_nhan_dong_hanh_nam.webp","nu":"td120_bk_an_nhan_dong_hanh_nu.webp"}},
+    {"text":["Tỉnh giấc, người ấy nhìn ánh trăng vỡ trên mặt ngọc. Bên ngoài chỉ có tiếng gió.","On waking, your companion sees moonlight split by the jade. Only wind stirs outside.","梦醒时，月光碎在玉上。窗外只有风声。"],"files":{"nam":"td120_bk_dien_cuong_ac_mong_nam.webp","nu":"td120_bk_dien_cuong_ac_mong_nu.webp"}},
+    {"text":["Bóng trong hồ méo đi theo sóng nước. Người ấy thôi đuổi theo bóng mình.","Ripples distort the reflection. Your companion stops chasing it.","水纹揉碎倒影。那人终于不再追逐自己的影子。"],"files":{"nam":"td120_bk_dien_cuong_tam_canh_nam.webp","nu":"td120_bk_dien_cuong_tam_canh_nu.webp"}},
+    {"text":["Bên suối, người ấy tự điều hòa từng nhịp thở. Làn ma khí cuối tan như mực loãng.","By the stream, breathing steadies. The last dark wisp fades like diluted ink.","溪边，那人自行调息，最后一缕魔气如淡墨散去。"],"files":{"nam":"td120_bk_dien_cuong_tu_cuu_nam.webp","nu":"td120_bk_dien_cuong_tu_cuu_nu.webp"}},
+    {"text":["Vết nứt trên miếng ngọc được nối bằng một đường vàng. “Ta vẫn nhận ra nó.”","A vein of gold mends the jade. “I still recognize it.”","金线补好了玉上的裂痕。“我仍认得它。”"],"files":{"nam":"td120_bk_dien_cuong_han_ngoc_nam.webp","nu":"td120_bk_dien_cuong_han_ngoc_nu.webp"}},
+    {"text":["Bến đò lạ, tiếng sáo quen. Người bên kia sông bỏ lửng đúng nốt cuối mà bạn vẫn nhớ.","A strange ferry, a familiar flute. Across the river someone leaves out the very last note you remember.","陌生的渡口，熟悉的笛声。对岸的人恰好漏掉了你记得的尾音。"],"files":{"nam":"td120_lh_quen_thuoc_nam.webp","nu":"td120_lh_quen_thuoc_nu.webp"}},
+    {"text":["Sau bình phong loang mực, một bóng người khẽ nghiêng đầu. Bạn tỉnh dậy trước khi kịp gọi tên.","A figure tilts their head behind an ink-stained screen. You wake before calling a name.","墨染的屏风后，人影微微偏头。你还没喊出名字便醒了。"],"files":{"nam":"td120_lh_mong_vo_nam.webp","nu":"td120_lh_mong_vo_nu.webp"}},
+    {"text":["Hai nửa khóa đồng khép vừa khít. Trong lòng khóa không có tên, chỉ có một cánh đào.","The two halves of the clasp fit. Inside there is no name, only a peach petal.","两半铜锁严丝合缝。锁中没有姓名，只有一瓣桃花。"],"files":{"nam":"td120_lh_di_vat_nam.webp","nu":"td120_lh_di_vat_nu.webp"}},
+    {"text":["Trong gương nước, gốc đào cũ hiện ra. Một người ngồi dưới cây, chờ bạn tự chọn lời đáp.","An old peach tree appears in the water. Beneath it, someone waits for your answer.","水镜里现出旧日桃树。树下的人等你自己作答。"],"files":{"nam":"td120_lh_ky_uc_nam.webp","nu":"td120_lh_ky_uc_nu.webp"}},
+    {"text":["Hai người cùng thắp đèn bên bến cũ. “Lần này, ta muốn bắt đầu bằng một lời chào.”","You light a lamp together at the old ferry. “This time, let us begin with a greeting.”","你们在旧渡口一同燃灯。“这一回，先从相识开始吧。”"],"files":{"nam":"td120_lh_tiep_duyen_nam.webp","nu":"td120_lh_tiep_duyen_nu.webp"}},
+    {"text":["Bạn thả đèn trôi theo nước. Hai người mỉm cười từ biệt, ai cũng có đường về.","You release the lantern. You part smiling, each with a path home.","你放灯随水而去。两人含笑作别，各有归途。"],"files":{"nam":"td120_lh_buong_bo_nam.webp","nu":"td120_lh_buong_bo_nu.webp"}}
+  ]);
+  function td120Text(vi,en,zh) {
+    const lang=typeof window==='undefined'?'vi':window.vktI18n?.lang?.();
+    return lang==='zh'?zh:lang==='en'?en:vi;
+  }
+  const td120Story=i=>td120Text(...td120Scenes[i].text);
+  const td120File=(i,g)=>td120Scenes[i]?.files[g] || null;
+  const td120Own=(o,k)=>Object.prototype.hasOwnProperty.call(o||{},k);
+  const td120Adult=(run,n)=>n && n.song!==false && Number.isFinite(n.namSinh) &&
+    Math.floor(run.nam)-n.namSinh>=18 && ['nam','nu'].includes(n.gioiTinh);
+  const td120Year=run=>Math.floor(Number(run.nam)||0);
+  function td120Cave(run) {
+    const slot=run?.viTri;
+    return typeof slot==='string' && run.noiChon?.[slot]?.dongPhu && typeof run.noiChon[slot].dongPhu==='object' ? slot : null;
+  }
+  const td120Rooms=[{"room":"tam_dien","name":["Tẩm điện","Bedchamber","寝殿"]},{"room":"linh_hoa_vien","name":["Linh hoa viên","Flower garden","灵花园"]},{"room":"linh_tuyen","name":["Linh tuyền","Spirit spring","灵泉"]},{"room":"vong_nguyet_dai","name":["Vọng nguyệt đài","Moon terrace","望月台"]},{"room":"thu_phong","name":["Thư phòng","Study","书房"]},{"room":"linh_thu_vien","name":["Linh thú viên","Beast garden","灵兽园"]},{"room":"thien_phong","name":["Thiện phòng","Kitchen","膳房"]},{"room":"mat_that","name":["Mật thất","Retreat","密室"]}];
+  const td120RoomLabel=i=>td120Text(...td120Rooms[i].name);
+  function td120State(run,data) {
+    const scope=petCompanionScope(run),raw=data?.td120V1;
+    const d=raw?.scope===scope?raw:{};
+    const home=typeof d.home?.id==='string' && typeof d.home.slot==='string'?{id:d.home.id,slot:d.home.slot}:null;
+    const dreams=Array.isArray(d.dreams)?d.dreams.filter(x=>['nam','nu'].includes(x?.g)&&Number.isInteger(x?.step)&&x.step>=0&&x.step<=6).slice(0,2):[];
+    const history=Array.isArray(d.history)?d.history.filter(x=>Number.isInteger(x?.i)&&x.i>=0&&x.i<30&&Number.isSafeInteger(x.y)&&typeof x.id==='string'&&['nam','nu'].includes(x.g)).slice(-32):[];
+    return {scope,home,dreams,history,lastVisit:Number.isSafeInteger(d.lastVisit)?d.lastVisit:null};
+  }
+  const td120Eligible=(run,id)=>td120Own(run.npc,id)&&td120Adult(run,run.npc[id])&&run.npc[id].danhPhan==='dao_lu';
+  function td120DreamOptions(td,d,y) {
+    if(td.past.year>=y)return [];
+    const options=[];
+    for(const g of ['nam','nu']){
+      const s=d.dreams.find(x=>x.g===g)?.step||0;
+      if(!s&&!Object.values(td.past.seen).some(x=>x.gender===g))continue;
+      if(s<4)options.push({g,i:24+s});
+      else if(s===4)options.push({g,i:28},{g,i:29});
+    }
+    return options;
+  }
+  function td120BK(r,y) {
+    const k=['si_tinh','ghen_tuong','kiem_soat','tu_huy'].indexOf(r?.variant);
+    if(k<0||r.ended||r.chapter>=4||r.chapterYear>=y||(r.careYear===y&&r.careCount>=2))return null;
+    const step=r.chapter||0;
+    if(r.trust<[0,40,50,70][step]||(step===3&&r.obsession>15))return null;
+    return 8+4*k+step;
+  }
+  // Process completed years once. On a legacy record never bill old years again.
+  function td120Tick(r,y,years) {
+    const base=Number.isSafeInteger(r.countedUntil)?r.countedUntil:Math.max(r.since-1,y-Math.max(1,Math.ceil(Number(years)||0))-1,r.careYear);
+    if(y-1<=base) {
+      if(!Number.isSafeInteger(r.countedUntil)){ r.countedUntil=base; return true; }
+      return false;
+    }
+    const start=Math.max(base+1,r.since,r.careYear+1);
+    const elapsed=Math.max(0,y-start);
+    r.countedUntil=y-1;
+    if(!elapsed){r.maxYears=0;return true;}
+    const inc=['ghen_tuong','tu_huy'].includes(r.variant)?5:3;
+    const toFull=Math.max(1,Math.ceil((100-r.obsession)/inc));
+    const prev=r.obsession>=100?r.maxYears:0;
+    r.obsession=Math.min(100,r.obsession+elapsed*inc);
+    r.maxYears=Math.min(2,prev+Math.max(0,elapsed-toFull+1));
+    if(r.obsession>=90)r.lastScene={n:BK_VARIANTS[r.variant].pressure,year:y,act:'ap_luc'};
+    if(r.maxYears>=2)r.ended='chia_ly';
+    return true;
+  }
+  function td120Run(tt,ctx,a,h) {
+    const run=ctx?.run;
+    const fail=()=>userError(tt,td120Text('Điều kiện đã thay đổi. Hãy mở lại bảng.','Conditions changed. Reopen this panel.','条件已变，请重新打开面板。'));
+    if(!run?.nhanVat||run.tran||run.active||!a||a.scope!==petCompanionScope(run)||a.year!==td120Year(run))fail();
+    const data=readModData(h),d=td120State(run,data),y=td120Year(run),id=a.id;
+    let next={...data,td120V1:d},i=a.i,g=a.g;
+    if(a.kind==='dream'){
+      const td=tdScopeData(run,data);
+      if(!td120DreamOptions(td,d,y).some(x=>x.g===g&&x.i===i))fail();
+      d.dreams=[...d.dreams.filter(x=>x.g!==g),{g,step:i-23}];
+      td.past.year=y;
+      next.tienDuyenLeHoiV1=td;
+    }else{
+      if(typeof id!=='string'||!id||id.length>160||!td120Own(run.npc,id))fail();
+      const n=run.npc[id];
+      g=n.gioiTinh;
+      if(a.kind==='chapter'){
+        const bk=bkScopeData(run,data),r=bk.npcs[id];
+        if(!td120Adult(run,n)||!bkStageOf(n)||!td120Own(bk.npcs,id)||!Number.isInteger(i)||td120BK(r,y)!==i)fail();
+        r.careCount=(r.careYear===y?r.careCount:0)+1;r.careYear=y;
+        r.chapter=(r.chapter||0)+1;r.chapterYear=y;r.maxYears=0;r.lastScene=null;
+        next.benhKieuV1=bk;
+      }else{
+        const slot=td120Cave(run);
+        if(a.kind==='leave'){
+          if(d.home?.id!==id)fail();
+          d.home=null;h.setData(next);return 'khong_tick';
+        }
+        if(!slot||slot!==a.slot||!td120Eligible(run,id))fail();
+        if(a.kind==='invite'){
+          if(d.home&&td120Eligible(run,d.home.id)&&run.noiChon?.[d.home.slot]?.dongPhu)fail();
+          d.home={slot,id};h.setData(next);return 'khong_tick';
+        }
+        if(a.kind!=='visit'||d.home?.slot!==slot||d.home?.id!==id||!Number.isInteger(i)||i<0||i>7||d.lastVisit===y)fail();
+        d.lastVisit=y;
+      }
+    }
+    d.history=[...d.history,{i,g,y,id:a.kind==='dream'?'':id}].slice(-32);
+    h.setData(next);return 'khong_tick';
+  }
+  function td120Mount(el,tt) {
+    let tab=0,room=0,time='ngay',busy=false,closed=false,sel='',scope='',view=null;
+    const ui=td120Text;
+    const make=(tag,text,css='')=>{const x=document.createElement(tag);if(text!=null)x.textContent=text;x.style.cssText=css;return x;};
+    const root=make('section',null,'display:grid;gap:12px;max-width:760px;line-height:1.55;color:var(--td-ink,inherit);min-width:0');
+    const status=make('div');status.setAttribute('role','status');
+    el.replaceChildren(root,status);
+    const row=()=>make('div',null,'display:flex;align-items:center;flex-wrap:wrap;gap:7px');
+    const btn=(t,fn,current=false,disabled=false)=>{
+      const x=make('button',t,'border:1px solid #ae976e;border-radius:7px;min-height:36px;padding:6px 11px;cursor:pointer;background:'+(current?'#365e55;color:white':'#f8f2e5;color:#4a3a28'));
+      x.type='button';x.disabled=busy||disabled;if(x.disabled)x.style.opacity='.55';x.onclick=fn;return x;
+    };
+    function image(box,url,alt){
+      if(!url)return;
+      const x=make('img',null,'width:100%;display:block;aspect-ratio:16/9;object-fit:contain;border-radius:10px');
+      x.alt=alt;x.loading='lazy';x.onerror=()=>x.remove();x.src=url;box.append(x);
+    }
+    async function act(args) {
+      if(busy||closed)return;
+      busy=true;status.textContent='';paint();
+      try{
+        const res=await tt.game.modAction(MOD_ID,'td120_event',args);
+        if(!vktActionAccepted(res))throw Error(ui('Chưa ghi được.','Could not save.','未能保存。'));
+        view=null;
+      }catch(e){status.textContent=String(e?.message||e).slice(0,170);}
+      finally{busy=false;paint();}
+    }
+    function paint(){
+      if(closed)return;root.replaceChildren();
+      const run=tt.state?.()?.run;
+      if(!run?.nhanVat){root.append(ui('Hãy vào kiếp.','Enter a life first.','请先进入游戏。'));return;}
+      const data=run.modData?.[MOD_ID]||{},d=td120State(run,data),y=td120Year(run),slot=td120Cave(run);
+      if(scope!==d.scope){scope=d.scope;sel='';view=null;status.textContent='';}
+      const send=a=>act({...a,scope:d.scope,year:y,slot});
+      const name=id=>String(run.npc?.[id]?.ten||ui('Cố nhân','Old friend','故人')).slice(0,48);
+      const tabs=row();
+      [ui('Động Phủ','Residence','洞府'),ui('Bệnh Kiều','Devotion','执念'),ui('Duyên mộng','Dreams','梦缘')].forEach((s,j)=>tabs.append(btn(s,()=>{tab=j;view=null;status.textContent='';paint();},tab===j)));
+      root.append(tabs);
+      const choices=row();
+      if(tab===0){
+        const rooms=row();
+        td120Rooms.forEach((x,j)=>rooms.append(btn(td120RoomLabel(j),()=>{room=j;paint();},room===j)));
+        const light=row();
+        for(const k of ['ngay','dem'])light.append(btn(k==='ngay'?ui('Ngày','Day','昼'):ui('Đêm','Night','夜'),()=>{time=k;paint();},time===k));
+        root.append(rooms,light);image(root,vktDongPhuUrl(td120Rooms[room].room,time),td120RoomLabel(room));
+        const home=d.home&&td120Eligible(run,d.home.id)&&run.noiChon?.[d.home.slot]?.dongPhu?d.home:null;
+        if(home){
+          root.append(ui('Đang chung sống cùng ','Living with ','同住者 ')+name(home.id));
+          if(slot===home.slot)choices.append(btn(d.lastVisit===y?ui('Năm nay đã cùng sinh hoạt','Already spent time together this year','本年已相伴'):ui('Cùng sinh hoạt · ','Spend time · ','相伴 · ')+td120RoomLabel(room),()=>send({kind:'visit',id:home.id,i:room}),true,d.lastVisit===y));
+          else root.append(ui('Hãy về động phủ đã chọn.','Return to your shared home.','请回同住的洞府。'));
+          choices.append(btn(ui('Thôi chung sống','End stay','结束同住'),()=>send({kind:'leave',id:home.id})));
+        }else if(!slot)root.append(ui('Đang xem cảnh. Hãy về động phủ của bạn để mời Đạo Lữ.','Preview only. Visit your residence to invite a partner.','当前仅预览。回到自己的洞府可邀请道侣。'));
+        else{
+          const ids=Object.keys(run.npc||{}).filter(id=>td120Eligible(run,id));
+          if(!ids.length)root.append(ui('Cần Đạo Lữ trưởng thành.','An adult partner is required.','需要成年道侣。'));
+          else{
+            if(!ids.includes(sel))sel=ids[0];
+            const s=make('select',null,'max-width:100%;min-height:36px');s.setAttribute('aria-label',ui('Đạo Lữ','Partner','道侣'));
+            for(const id of ids){const o=make('option',name(id));o.value=id;s.append(o);}
+            s.value=sel;s.onchange=()=>{sel=s.value;};
+            choices.append(s,btn(ui('Hẹn cùng chung sống','Agree to live together','相约同住'),()=>send({kind:'invite',id:sel}),true));
+          }
+        }
+        root.append(ui('Một kỷ niệm mỗi năm. Việc chung sống chỉ ghi trong Tiên Duyên, không đổi nơi ở hay danh phận gốc.','One memory per year. This does not change native residence or relationship status.','每年一次回忆，不改变原游戏的住处和关系。'));
+      }else if(tab===1){
+        const bk=bkScopeData(run,data);
+        root.append(ui('Mỗi chương dùng một lượt gặp riêng. Mở lần lượt ở Tin cậy 0, 40, 50, 70. Chương cuối cần Chấp niệm ≤ 15.','Each chapter uses a meeting. Trust thresholds are 0, 40, 50, 70. Final chapter needs obsession ≤ 15.','每章占一次相见。信赖门槛依次为 0、40、50、70，末章还需执念 ≤ 15。'));
+        for(const [id,r] of Object.entries(bk.npcs)){
+          const n=run.npc?.[id];if(r.ended||!td120Adult(run,n)||!bkStageOf(n))continue;
+          const i=td120BK(r,y);
+          const label=r.chapter>=4?ui('Trọn truyện','Complete','已完结'):r.chapterYear===y?ui('Chờ năm sau','Next year','明年再来'):r.careYear===y&&r.careCount>=2?ui('Hết lượt','No meetings left','次数用尽'):ui('Chương ','Chapter ','章节 ')+(1+(r.chapter||0));
+          choices.append(btn(name(id)+' · '+label+' ('+r.trust+' / '+r.obsession+')',()=>send({kind:'chapter',id,i}),i!==null,i===null));
+        }
+        if(!choices.childNodes.length)root.append(ui('Chưa có nhân duyên phù hợp.','No eligible companion yet.','暂无合适人选。'));
+      }else{
+        const td=tdScopeData(run,data);
+        root.append(ui('Mở đầu bằng một Mộng Ảnh trong Lễ hội · Đại hôn. Mỗi năm chỉ một giấc mộng chung cho hai bảng. Hai kết thúc chỉ khép lại giấc mộng này.','Start with a dream in Festivals. Both panels share one dream per year. The ending affects only this dream.','先在节庆面板入梦。两处共用每年一次的机会。结局只影响此梦。'));
+        const opts=td120DreamOptions(td,d,y);
+        for(const {g,i} of opts){
+          const t=i===28?ui('Tiếp duyên','Renew the bond','续缘'):i===29?ui('Buông bỏ','Let go','放下'):ui('Vào mộng ','Dream ','入梦 ')+(i-23);
+          choices.append(btn(t+' · '+(g==='nam'?ui('Nam','Male','男'):ui('Nữ','Female','女')),()=>send({kind:'dream',g,i})));
+        }
+        if(!opts.length)root.append(td.past.year>=y?ui('Năm nay đã mộng.','Already dreamed this year.','本年已入梦。'):ui('Chưa có giấc mộng mới.','No new dream.','暂无新梦。'));
+      }
+      root.append(choices);
+      const log=d.history.filter(x=>tab===0?x.i<8:tab===1?x.i>=8&&x.i<24:x.i>=24).reverse();
+      if(log.length){
+        const last=log.find(x=>JSON.stringify(x)===view)||log[0];
+        const card=make('div',null,'display:grid;gap:7px;border-left:3px solid #a68c56;padding:8px 12px');
+        const title=x=>ui('Năm ','Year ','年份 ')+x.y+' · '+(x.id?name(x.id):x.g==='nam'?ui('Nam','Male','男'):ui('Nữ','Female','女'))+(x.i<8?' · '+td120RoomLabel(x.i):'');
+        card.append(make('strong',title(last)));
+        image(card,vktArtIfKnown(td120File(last.i,last.g)),title(last));
+        card.append(make('div',td120Story(last.i)));root.append(card);
+        if(log.length>1){const more=make('details');more.append(make('summary',ui('Đọc lại','Revisit','回顾')));const list=row();
+          for(const x of log)list.append(btn(title(x),()=>{view=JSON.stringify(x);paint();}));more.append(list);root.append(more);}
+      }
+    }
+    paint();const off=tt.on?.('timePass',()=>{if(!busy){view=null;paint();}});
+    return ()=>{closed=true;if(typeof off==='function')off();};
+  }
+  // TD120 END
   function vktMountBenhKieu(el, tt, mod) {
     el.replaceChildren();
     const root = document.createElement('section'); root.style.cssText = 'display:grid;gap:10px;max-width:680px;font:14px/1.45 system-ui,sans-serif;color:var(--muc,#432e25)';
@@ -6608,7 +6853,7 @@
       list.replaceChildren();
       if (!run?.nhanVat) { list.append(p('Vào kiếp để xem.')); return; }
       const bk = bkScopeData(run, data), y = Math.floor(Number(run.nam) || 0);
-      const rows = Object.entries(bk.npcs).filter(([id, r]) => !r.ended && run.npc?.[id]?.song !== false);
+      const rows = Object.entries(bk.npcs).filter(([id, r]) => !r.ended && run.npc?.[id] && run.npc[id].song !== false);
       if (!rows.length) list.append(p('Chưa có ai mang Bệnh Kiều. Kết giao hoặc kết Đạo Lữ để duyên phận tự quyết.'));
       for (const [id, r] of rows) {
         const n = run.npc[id], v = BK_VARIANTS[r.variant], g = n.gioiTinh;
@@ -6656,7 +6901,7 @@
     const body = document.createElement('div'); body.style.cssText = 'display:grid;gap:12px';
     const status = document.createElement('p'); status.setAttribute('role', 'status'); status.style.cssText = 'margin:0;min-height:1.4em';
     root.append(body, status); el.append(root);
-    let busy = false, armed = '', shown = null;
+    let busy = false, armed = '', shown = null; const td120Styles=new Map();
     async function call(action, args, after) {
       if (busy) return; busy = true; paint();
       try { const r = tt.game?.modAction?.(MOD_ID, action, args); if (r && typeof r.then === 'function') await r; status.textContent = ''; after?.(); }
@@ -6685,6 +6930,7 @@
         else {
           fb.append(p(`Đang mùa ${f.name}. Mỗi năm một lần, chọn người cùng dự:`));
           for (const [id] of partners) { const line = document.createElement('div'); line.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center';
+            if(td.declined[y+'|'+fest]?.includes(id)){line.textContent=pname(id)+td120Text(' · đã từ chối',' · declined',' · 已婉拒');fb.append(line);continue;}
             const nm = document.createElement('strong'); nm.textContent = pname(id); line.append(nm,
               btn('Cùng dự lễ', () => call('le_hoi_rc77', {fest, npcId:id, choice:'nhan'})), btn('Từ chối', () => call('le_hoi_rc77', {fest, npcId:id, choice:'tu_choi'})));
             fb.append(line); }
@@ -6701,9 +6947,12 @@
         else { const row = document.createElement('div'); row.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center';
           const nm = document.createElement('strong'); nm.textContent = pname(id);
           const s = sel([['chanh_dao', 'Kiểu Chính Đạo'], ['ma_mon', 'Kiểu Ma Môn']], tdStyleHint(run, n)); s.dataset.vktWedStyle = id;
-          const isArmed = armed === 'wed:' + id;
+          const styleKey=td.scope+'|'+id;
+          if(td120Styles.has(styleKey))s.value=td120Styles.get(styleKey);
+          s.onchange=()=>td120Styles.set(styleKey,s.value);
+          const isArmed = armed === 'wed:'+styleKey;
           row.append(nm, s, btn(isArmed ? 'Xác nhận cử hành' : 'Cử hành Đại hôn', () => {
-            if (!isArmed) { armed = 'wed:' + id; paint(); return; }
+            if (!isArmed) { td120Styles.set(styleKey,s.value); armed = 'wed:'+styleKey; paint(); return; }
             call('dai_hon_rc77', {npcId:id, style:s.value, confirmed:true}); }));
           line.append(row); }
         wb.append(line);
@@ -6712,7 +6961,7 @@
       // Tiền kiếp
       const pb = box(); pb.dataset.vktLeHoi = 'past'; pb.append(h3('Mộng Ảnh tiền kiếp'));
       pb.append(p('Giấc mộng về một kiếp trước, mỗi năm một lần. Mod không khẳng định ai trong kiếp này là người trong mộng; nếu muốn, bạn tự liên tưởng tới một Đạo Lữ.', 'font-size:12.5px;opacity:.85'));
-      const used = td.past.year === y;
+      const used = td.past.year >= y;
       const gsel = sel([['nu', 'Bóng dáng nữ'], ['nam', 'Bóng dáng nam']]);
       const lsel = sel([['', 'Không liên tưởng ai'], ...partners.map(([id]) => [id, 'Thấy giống ' + pname(id)])]);
       const hasQuy = (run.nhanVat.familiars || []).some(f => f?.kind === 'thu' && mongAnhSpeciesOf(f.template) === 'huyen_quy');
@@ -6902,7 +7151,7 @@
     }
     evSum.textContent='Tranh sự kiện, hậu truyện, Bệnh Kiều, động phủ ('+evItems.length+' ảnh, chỉ xem)';evBox.append(evSum);
     const evNote=document.createElement('p');evNote.style.cssText='margin:6px 0;font-size:12.5px;opacity:.85';
-    evNote.textContent='Tranh chỉ hiện khi sự kiện tương ứng thật sự xảy ra (Giam Giữ, hậu truyện, Bệnh Kiều). Mục này để xem trước; nền động phủ chưa có tính năng dùng.';
+    evNote.textContent='Tranh chỉ hiện khi sự kiện tương ứng thật sự xảy ra (Giam Giữ, hậu truyện, Bệnh Kiều). Mục này để xem trước; nền động phủ dùng trong Động Phủ · Duyên mộng.';
     const evGrid=document.createElement('div');evGrid.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px';
     evBox.append(evNote,evGrid);root.append(evBox);
     for(const [file,label] of evItems){
@@ -10347,6 +10596,7 @@
         for(const id of born){const n=run.npc[id];contextCore?.baoNguoiChoi?.(ctx,`Ánh mắt ${String(n?.ten||'người ấy').slice(0,40)} nhìn bạn có gì đó khác thường… (Bệnh Kiều · ${BK_VARIANTS[bk.npcs[id].variant].name}; xem ở Trung tâm Tiên Duyên).`);}
         return 'khong_tick';
       });
+      mod.addAction('td120_event',(ctx,args,h)=>td120Run(tt,ctx,args,h));
       mod.addAction('benh_kieu_tuong_tac_rc76',(ctx,args,h)=>{
         const run=ctx?.run;if(!run?.nhanVat)userError(tt,'Chưa vào kiếp.');
         const data=readModData(h),bk=bkScopeData(run,data),id=String(args?.npcId||''),r=bk.npcs[id],n=run.npc?.[id];
@@ -10366,7 +10616,7 @@
         }else if(act==='ranh_gioi'){
           r.obsession=Math.max(0,r.obsession-10);r.trust=Math.max(0,r.trust-4);r.lastScene=null;msg=BK_BOUNDARY.replace(/\{ten\}/g,String(n.ten||'Người ấy').slice(0,48));
         }else userError(tt,'Hành động không hợp lệ.');
-        r.careCount+=1;
+        r.careCount+=1;r.maxYears=0;
         h.setData({...data,benhKieuV1:bk});
         contextCore?.baoNguoiChoi?.(ctx,msg);
         return 'khong_tick';
@@ -10385,13 +10635,18 @@
         const id=String(args?.npcId||''),n=tdPartner(run,id),choice=args?.choice==='tu_choi'?'tu_choi':'nhan';
         const data=readModData(h),td=tdScopeData(run,data),y=Math.floor(Number(run.nam)||0),key=y+'|'+fest;
         if(td.fest[key])userError(tt,`Năm nay đã qua ${f.name}.`);
-        td.fest[key]={npc:id,choice};
+        const prior=td.declined[key]||[];
+        if(prior.includes(id))userError(tt,td120Text('Đã từ chối lời mời này.','Already declined.','已婉拒。'));
+        if(choice==='tu_choi'){
+          if(prior.length>=24||id.length>160)userError(tt,td120Text('Đã đủ lượt.','Limit reached.','已达上限。'));
+          td.declined[key]=[...prior,id];
+        }else{td.fest[key]={npc:id,choice};delete td.declined[key];}
         const msg=(choice==='nhan'?f.text:TD_FEST_DECLINE).replace(/\{ten\}/g,tdName(n));
         td.log=[...td.log,{y,t:`${f.name} · ${tdName(n)} · ${choice==='nhan'?'cùng dự':'từ chối'}`}].slice(-40);
         const next={...data,tienDuyenLeHoiV1:td};
         // Nhỏ và chỉ trong mod: người mang Bệnh Kiều được cùng dự lễ thì yên lòng hơn một chút.
         if(choice==='nhan'&&data.benhKieuV1){const bk=bkScopeData(run,data),r=bk.npcs[id];
-          if(r&&!r.ended){r.trust=Math.min(100,r.trust+3);r.obsession=Math.max(0,r.obsession-3);next.benhKieuV1=bk;}}
+          if(r&&!r.ended){r.trust=Math.min(100,r.trust+3);r.obsession=Math.max(0,r.obsession-3);r.maxYears=0;next.benhKieuV1=bk;}}
         h.setData(next);
         appendJourney(h,ctx,'dao_lu',msg.slice(0,145));contextCore?.baoNguoiChoi?.(ctx,msg);
         return 'khong_tick';
@@ -10412,7 +10667,7 @@
       mod.addAction('tien_kiep_rc77',(ctx,args,h)=>{
         const run=tdBase(ctx),theme=String(args?.theme||''),t=TD_PAST[theme];if(!t)userError(tt,'Mộng Ảnh không hợp lệ.');
         const data=readModData(h),td=tdScopeData(run,data),y=Math.floor(Number(run.nam)||0);
-        if(td.past.year===y)userError(tt,'Mỗi năm chỉ một giấc Mộng Ảnh tiền kiếp.');
+        if(td.past.year>=y)userError(tt,'Mỗi năm chỉ một giấc Mộng Ảnh tiền kiếp.');
         let gender=String(args?.gender||'');
         if(t.needs==='huyen_quy'){
           const pet=(run.nhanVat.familiars||[]).find(f=>f?.kind==='thu'&&mongAnhSpeciesOf(f.template)==='huyen_quy');
@@ -10437,13 +10692,9 @@
             if(r.ended)continue;
             const n=run.npc?.[id];
             if(!n||n.song===false){r.ended='qua_doi';changed=true;continue;}
-            if(r.careYear>=y-1)continue;
-            const v=BK_VARIANTS[r.variant];
-            r.obsession=Math.min(100,r.obsession+(r.variant==='ghen_tuong'||r.variant==='tu_huy'?5:3));
-            if(r.obsession>=90){r.lastScene={n:v.pressure,year:y,act:'ap_luc'};}
-            r.maxYears=r.obsession>=100?r.maxYears+1:0;
-            if(r.maxYears>=2){r.ended='chia_ly';contextCore?.baoNguoiChoi?.(ctx,`${String(n.ten||'Người ấy').slice(0,40)} để lại một lá thư rồi rời đi: "Ở cạnh ngươi, ta sợ chính mình." (Bệnh Kiều · chia ly)`);}
-            r.careYear=y-1;changed=true;
+            if(!td120Tick(r,y,years))continue;
+            changed=true;
+            if(r.ended==='chia_ly')contextCore?.baoNguoiChoi?.(ctx,String(n.ten||'Người ấy').slice(0,40)+td120Text(' đã để lại thư từ biệt. (Bệnh Kiều · chia ly)',' left a farewell letter.',' 留下了诀别信。'));
           }
           if(changed)h.setData({...data,benhKieuV1:bk});
         }catch(error){mod.log?.('[Tiên Duyên] Bệnh Kiều tick:',String(error));}
@@ -12484,6 +12735,7 @@
       mod.ui.addPanel({id:'anh_rieng_rc36',title:'Ảnh riêng · Tiên Duyên',fab:false,
         mount(el){return vkt36MountArtPanel(el,tt,mod);}});
       mod.ui.addPanel({id:'khoi_phuc_rc72',title:'Khôi phục dữ liệu & tài sản mod',fab:false,mount(el){return vktMountPetRestore(el,tt,mod);}});
+      mod.ui.addPanel({id:'td120_home',title:td120Text('Động Phủ · Duyên mộng','Residence · Dreams','洞府 · 梦缘'),fab:false,mount(el){return td120Mount(el,tt);}});
       mod.ui.addPanel({id:'benh_kieu_rc76',title:'Bệnh Kiều · Tiên Duyên',fab:false,mount(el){return vktMountBenhKieu(el,tt,mod);}});
       mod.ui.addPanel({id:'le_hoi_rc77',title:'Lễ hội · Đại hôn · Tiền kiếp',fab:false,mount(el){return vktMountLeHoi(el,tt,mod);}});
       try { vktInstallAssetGuard(tt, mod); } catch (error) { mod.log?.('[Tiên Duyên] Không bật được sao lưu tài sản:', String(error)); }

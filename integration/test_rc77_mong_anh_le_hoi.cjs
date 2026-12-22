@@ -46,7 +46,7 @@ const before=JSON.stringify(run.npc.d);
 A('le_hoi_rc77',{fest:'that_tich',npcId:'d',choice:'nhan'});assert.equal(JSON.stringify(run.npc.d),before,'không đổi NPC game');
 assert.ok(said.at(-1).includes('Dao'));assert.throws(()=>A('le_hoi_rc77',{fest:'that_tich',npcId:'d'}),/Năm nay đã qua/);
 run.nam=101+6/12;A('le_hoi_rc77',{fest:'that_tich',npcId:'d',choice:'tu_choi'});
-assert.equal(Object.keys(D().tienDuyenLeHoiV1.fest).length,2);
+assert.equal(Object.keys(D().tienDuyenLeHoiV1.fest).length,1);jeq(D().tienDuyenLeHoiV1.declined,{'101|that_tich':['d']},'TD120: từ chối lưu riêng, năm này vẫn mời được người khác');
 // ---- Đại hôn
 assert.throws(()=>A('dai_hon_rc77',{npcId:'d',style:'ma_mon'}),/xác nhận/);
 assert.throws(()=>A('dai_hon_rc77',{npcId:'e',style:'ma_mon',confirmed:true}),/Đạo Lữ/);

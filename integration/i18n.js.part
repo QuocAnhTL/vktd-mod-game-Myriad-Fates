@@ -12,7 +12,7 @@ const vktI18n = (() => {
   const SKIP = '[data-vkt-skip],textarea,script,style,[contenteditable="true"]';
   const ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
   const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const EXTRA = [];
+  const EXTRA = [['Động Phủ · Duyên mộng','Residence · Dreams','洞府 · 梦缘',0],['Chung sống, truyện Bệnh Kiều và giấc mộng nhiều chương','Shared home, devotion stories and dreams','同住、执念故事与梦境',0]];
   const S = (vi, en, zh) => { EXTRA.push([vi, en, zh, 0]); return vi; };
 
   // Chuỗi của chính lớp dịch (bảng "Bản dịch") và nhãn phiên bản hub.
