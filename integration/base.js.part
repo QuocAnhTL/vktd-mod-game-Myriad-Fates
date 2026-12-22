@@ -6773,6 +6773,7 @@
     const ui=td120Text;
     const make=(tag,text,css='')=>{const x=document.createElement(tag);if(text!=null)x.textContent=text;x.style.cssText=css;return x;};
     const root=make('section',null,'display:grid;gap:12px;max-width:760px;line-height:1.55;color:var(--td-ink,inherit);min-width:0');
+    const note=text=>root.append(make('div',text));
     const status=make('div');status.setAttribute('role','status');
     el.replaceChildren(root,status);
     const row=()=>make('div',null,'display:flex;align-items:center;flex-wrap:wrap;gap:7px');
@@ -6798,7 +6799,7 @@
     function paint(){
       if(closed)return;root.replaceChildren();
       const run=tt.state?.()?.run;
-      if(!run?.nhanVat){root.append(ui('Hãy vào kiếp.','Enter a life first.','请先进入游戏。'));return;}
+      if(!run?.nhanVat){note(ui('Hãy vào kiếp.','Enter a life first.','请先进入游戏。'));return;}
       const data=run.modData?.[MOD_ID]||{},d=td120State(run,data),y=td120Year(run),slot=td120Cave(run);
       if(scope!==d.scope){scope=d.scope;sel='';view=null;status.textContent='';}
       const send=a=>act({...a,scope:d.scope,year:y,slot});
@@ -6815,14 +6816,14 @@
         root.append(rooms,light);image(root,vktDongPhuUrl(td120Rooms[room].room,time),td120RoomLabel(room));
         const home=d.home&&td120Eligible(run,d.home.id)&&run.noiChon?.[d.home.slot]?.dongPhu?d.home:null;
         if(home){
-          root.append(ui('Đang chung sống cùng ','Living with ','同住者 ')+name(home.id));
+          note(ui('Đang chung sống cùng ','Living with ','同住者 ')+name(home.id));
           if(slot===home.slot)choices.append(btn(d.lastVisit===y?ui('Năm nay đã cùng sinh hoạt','Already spent time together this year','本年已相伴'):ui('Cùng sinh hoạt · ','Spend time · ','相伴 · ')+td120RoomLabel(room),()=>send({kind:'visit',id:home.id,i:room}),true,d.lastVisit===y));
-          else root.append(ui('Hãy về động phủ đã chọn.','Return to your shared home.','请回同住的洞府。'));
+          else note(ui('Hãy về động phủ đã chọn.','Return to your shared home.','请回同住的洞府。'));
           choices.append(btn(ui('Thôi chung sống','End stay','结束同住'),()=>send({kind:'leave',id:home.id})));
-        }else if(!slot)root.append(ui('Đang xem cảnh. Hãy về động phủ của bạn để mời Đạo Lữ.','Preview only. Visit your residence to invite a partner.','当前仅预览。回到自己的洞府可邀请道侣。'));
+        }else if(!slot)note(ui('Đang xem cảnh. Hãy về động phủ của bạn để mời Đạo Lữ.','Preview only. Visit your residence to invite a partner.','当前仅预览。回到自己的洞府可邀请道侣。'));
         else{
           const ids=Object.keys(run.npc||{}).filter(id=>td120Eligible(run,id));
-          if(!ids.length)root.append(ui('Cần Đạo Lữ trưởng thành.','An adult partner is required.','需要成年道侣。'));
+          if(!ids.length)note(ui('Cần Đạo Lữ trưởng thành.','An adult partner is required.','需要成年道侣。'));
           else{
             if(!ids.includes(sel))sel=ids[0];
             const s=make('select',null,'max-width:100%;min-height:36px');s.setAttribute('aria-label',ui('Đạo Lữ','Partner','道侣'));
@@ -6831,26 +6832,26 @@
             choices.append(s,btn(ui('Hẹn cùng chung sống','Agree to live together','相约同住'),()=>send({kind:'invite',id:sel}),true));
           }
         }
-        root.append(ui('Một kỷ niệm mỗi năm. Việc chung sống chỉ ghi trong Tiên Duyên, không đổi nơi ở hay danh phận gốc.','One memory per year. This does not change native residence or relationship status.','每年一次回忆，不改变原游戏的住处和关系。'));
+        note(ui('Một kỷ niệm mỗi năm. Việc chung sống chỉ ghi trong Tiên Duyên, không đổi nơi ở hay danh phận gốc.','One memory per year. This does not change native residence or relationship status.','每年一次回忆，不改变原游戏的住处和关系。'));
       }else if(tab===1){
         const bk=bkScopeData(run,data);
-        root.append(ui('Mỗi chương dùng một lượt gặp riêng. Mở lần lượt ở Tin cậy 0, 40, 50, 70. Chương cuối cần Chấp niệm ≤ 15.','Each chapter uses a meeting. Trust thresholds are 0, 40, 50, 70. Final chapter needs obsession ≤ 15.','每章占一次相见。信赖门槛依次为 0、40、50、70，末章还需执念 ≤ 15。'));
+        note(ui('Mỗi chương dùng một lượt gặp riêng. Mở lần lượt ở Tin cậy 0, 40, 50, 70. Chương cuối cần Chấp niệm ≤ 15.','Each chapter uses a meeting. Trust thresholds are 0, 40, 50, 70. Final chapter needs obsession ≤ 15.','每章占一次相见。信赖门槛依次为 0、40、50、70，末章还需执念 ≤ 15。'));
         for(const [id,r] of Object.entries(bk.npcs)){
           const n=run.npc?.[id];if(r.ended||!td120Adult(run,n)||!bkStageOf(n))continue;
           const i=td120BK(r,y);
           const label=r.chapter>=4?ui('Trọn truyện','Complete','已完结'):r.chapterYear===y?ui('Chờ năm sau','Next year','明年再来'):r.careYear===y&&r.careCount>=2?ui('Hết lượt','No meetings left','次数用尽'):ui('Chương ','Chapter ','章节 ')+(1+(r.chapter||0));
           choices.append(btn(name(id)+' · '+label+' ('+r.trust+' / '+r.obsession+')',()=>send({kind:'chapter',id,i}),i!==null,i===null));
         }
-        if(!choices.childNodes.length)root.append(ui('Chưa có nhân duyên phù hợp.','No eligible companion yet.','暂无合适人选。'));
+        if(!choices.childNodes.length)note(ui('Chưa có nhân duyên phù hợp.','No eligible companion yet.','暂无合适人选。'));
       }else{
         const td=tdScopeData(run,data);
-        root.append(ui('Mở đầu bằng một Mộng Ảnh trong Lễ hội · Đại hôn. Mỗi năm chỉ một giấc mộng chung cho hai bảng. Hai kết thúc chỉ khép lại giấc mộng này.','Start with a dream in Festivals. Both panels share one dream per year. The ending affects only this dream.','先在节庆面板入梦。两处共用每年一次的机会。结局只影响此梦。'));
+        note(ui('Mở đầu bằng một Mộng Ảnh trong Lễ hội · Đại hôn. Mỗi năm chỉ một giấc mộng chung cho hai bảng. Hai kết thúc chỉ khép lại giấc mộng này.','Start with a dream in Festivals. Both panels share one dream per year. The ending affects only this dream.','先在节庆面板入梦。两处共用每年一次的机会。结局只影响此梦。'));
         const opts=td120DreamOptions(td,d,y);
         for(const {g,i} of opts){
           const t=i===28?ui('Tiếp duyên','Renew the bond','续缘'):i===29?ui('Buông bỏ','Let go','放下'):ui('Vào mộng ','Dream ','入梦 ')+(i-23);
           choices.append(btn(t+' · '+(g==='nam'?ui('Nam','Male','男'):ui('Nữ','Female','女')),()=>send({kind:'dream',g,i})));
         }
-        if(!opts.length)root.append(td.past.year>=y?ui('Năm nay đã mộng.','Already dreamed this year.','本年已入梦。'):ui('Chưa có giấc mộng mới.','No new dream.','暂无新梦。'));
+        if(!opts.length)note(td.past.year>=y?ui('Năm nay đã mộng.','Already dreamed this year.','本年已入梦。'):ui('Chưa có giấc mộng mới.','No new dream.','暂无新梦。'));
       }
       root.append(choices);
       const log=d.history.filter(x=>tab===0?x.i<8:tab===1?x.i>=8&&x.i<24:x.i>=24).reverse();

@@ -1,4 +1,4 @@
-// node test_gpt.cjs [path/to/main.js]   (Node 18+)
+// node integration/test_td120_gpt.cjs [path/to/main.js]   (Node 18+)
 const fs=require('node:fs'), assert=require('node:assert/strict'),vm=require('node:vm');
 const js=fs.readFileSync(process.argv[2]||'main.js','utf8');
 const box={window:{},console,setTimeout,clearTimeout};
@@ -78,6 +78,22 @@ await click('Đêm');await click('Thư phòng');await click('Hẹn cùng chung s
 await click('Bệnh Kiều');await click('Chương 1');assert(find('div','bấc đèn'));
 await click('Duyên mộng');await click('Vào mộng');assert(find('div','tiếng sáo'));
 console.log('OK DOM mock · 3 tabs, room, companion, chapter, dream');
+// Keep each instruction and empty-state message on its own line in the panel.
+reset();
+run.viTri='away';
+dom.window.__testUI[0](el,env);
+const separate=(a,b)=>{
+ const items=el.childNodes[0].childNodes;
+ const i=items.findIndex(x=>x.tag==='div' && x.textContent.includes(a));
+ assert(i>=0 && items[i+1]?.tag==='div' && items[i+1].textContent.includes(b),a);
+};
+separate('Đang xem cảnh','Một kỷ niệm');
+await click('Bệnh Kiều');
+separate('Mỗi chương','Chưa có nhân duyên');
+await click('Duyên mộng');
+separate('Mở đầu','Chưa có giấc mộng');
+console.log('OK DOM mock · three empty states have separate instructions');
+reset();
 dom.window.__testUI[1](el,env,{});
 const style=()=>[...el.nodes()].find(x=>x.dataset.vktWedStyle==='a');
 style().value='ma_mon';style().onchange();await click('Cử hành Đại hôn');assert.equal(style().value,'ma_mon');await click('Xác nhận cử hành');assert.equal(d.tienDuyenLeHoiV1.wed.a.style,'ma_mon');
