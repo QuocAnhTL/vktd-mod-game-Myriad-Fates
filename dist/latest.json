@@ -1,24 +1,24 @@
 {
   "schema": 1,
   "id": "van_kiep_tien_tai",
-  "version": "2.0.0-beta.2-rc.77",
+  "version": "2.0.0-beta.2-rc.78",
   "released": "2026-12-22",
   "min_game": "0.3.3",
-  "notes": "Đủ 112 ảnh: Mộng Ảnh 6 loài Ngự thú (theo mã gốc game), Lễ hội · Đại hôn · Tiền kiếp cho Đạo Lữ.",
+  "notes": "TD120: Động Phủ · Duyên mộng, Bệnh Kiều 16 chương; hồ sơ Dịch Ước, hậu truyện Tà Mạch, Đại Hôn mở rộng, khẩu vị & yến tiệc, nghị sự năm phe Khai Tông.",
   "changelog": [
+    "TD120: Động Phủ, Bệnh Kiều 16 chương, Duyên mộng; DU, TM, DH, NT, KT (60 cảnh chờ ảnh).",
     "Mộng Ảnh 6 loài Ngự thú; Lễ hội theo tháng, Đại hôn, Mộng Ảnh tiền kiếp; 56 ảnh.",
     "Sao lưu & khôi phục tài sản mod; chuộc người, tái ngộ; Bệnh Kiều; 56 ảnh.",
     "Hồ sơ người từng bị giữ; sổ tranh mở rộng (pending).",
     "Tắt làm mờ nền trung tâm theo mặc định (máy yếu bị đơ khi mở).",
-    "Đồng Sinh Đan cùng giới; tranh Giam Giữ cho mọi người bị giữ.",
-    "Giam Giữ Tà Mạch; Khôi phục dữ liệu linh thú."
+    "Đồng Sinh Đan cùng giới; tranh Giam Giữ cho mọi người bị giữ."
   ],
   "page": "https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates",
   "packages": {
     "install": {
       "url": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/tien_duyen_cai_dat.zip",
-      "size": 13944855,
-      "sha256": "532c0b429bf9fe0dae90d7684f946cd89cc0ce00c6612400828c35009c386368"
+      "size": 13982254,
+      "sha256": "7296db1fc75d8ac2c403d50043f9caf94fcbe84e8018cefd9d4dfcd00b8ab187"
     }
   },
   "previous": []

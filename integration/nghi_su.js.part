@@ -137,6 +137,16 @@ function vktCouncilMount(el, tt, mod) {
     p(head, 'Bảng này chỉ xem. Việc nghị sự vẫn do bạn xử ở màn quản lý của game (thẻ Tông môn hoặc Gia đình → Quản lý). Việc chưa xử đến cuối kỳ sẽ do trưởng lão tự quyết; dưới đây cho biết trước họ sẽ chọn gì.');
     const refresh = make('button', '', 'Làm mới'); refresh.addEventListener('click', render); head.append(refresh); root.append(head);
 
+    // TD120 · KT: nhắc vụ nghị sự nội bộ của Khai Tông (chỉ đọc; quyết ở bảng Khai Tông). Tắt Khai Tông thì không hiện gì.
+    try {
+      const run = tt.state?.()?.run, kc = run?.modData?.van_kiep_khai_tong_lap_thanh?.sect?.council120, km = kc?.matter;
+      if (km && typeof km.id === 'string' && mod?.options?.khai_tong !== false) {
+        const b = make('div', 'box'); b.dataset.vktKtNotice = km.id;
+        p(b, 'Nghị sự nội bộ Khai Tông có một vụ chờ quyết, hạn hết năm ' + km.deadline + '. Bỏ lỡ thì trưởng lão tự quyết.', 'warn');
+        const go = make('button', '', 'Mở bảng Khai Tông'); go.addEventListener('click', () => { try { mod.ui?.openPanel?.('lanh_dia'); } catch (_) {} }); b.append(go);
+        root.append(b);
+      }
+    } catch (_) {}
     const data = vktCouncil.build(tt);
     if (data.error) { const b = make('div', 'box'); p(b, data.error, 'warn'); root.append(b); return; }
     if (!data.sections.length) { const b = make('div', 'box'); p(b, 'Bạn hiện không đứng đầu tông hay gia tộc nào nên chưa có nghị sự.', 'muted'); root.append(b); }

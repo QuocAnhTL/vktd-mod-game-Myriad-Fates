@@ -801,6 +801,104 @@
     if (got) s.vault57 = { ...v, items, found: v.found + got, last: (kind === 'sect' ? 'Đệ tử' : 'Người nhà') + ' mang về ' + got + ' vật phẩm (' + VAULT_GROUPS[v.quest].label + ').' };
     return got;
   }
+  // ───────── TD120 · KT · Nghị sự nội bộ tông (5 phe, 8 vụ việc) ─────────
+  // Chỉ dùng dữ liệu tông DO MOD quản lý (data.sect). Không đụng run.admin / thế lực gốc. Mỗi phương án đổi tối đa 2 chỉ số sẵn có.
+  // Một vụ mỗi lần, hạn 2 năm; quá hạn thì trưởng lão tự quyết theo phương án đã nêu trước. Mất quyền / tông tạm ngưng → hủy vụ.
+  const KT_FACTIONS = { bao_thu: 'Bảo Thủ', khai_phai: 'Khai Phái', thuong_dao: 'Thương Đạo', truyen_thua: 'Truyền Thừa', am_phai: 'Ám Phái' };
+  const KT_FACTION_GOAL = { bao_thu: 'ổn định', khai_phai: 'mở cõi', thuong_dao: 'kinh tế', truyen_thua: 'đào tạo', am_phai: 'tranh quyền' };
+  const KT_STAT = { treasury: 'Ngân khố', materials: 'Vật liệu', people: 'Đệ tử', morale: 'Ổn định', defense: 'Phòng thủ', reputation: 'Danh vọng' };
+  const KT_GAP = 3, KT_DEADLINE = 2, KT_REPEAT = 24;
+  const KT_CASES = [
+    { id: 'ke_vi', name: 'Ghế chủ tọa trống', art: 'ke_vi', text: 'Trưởng lão đặt ấn tông chủ trước ghế chủ tọa trống: tông chủ vắng mặt đã lâu, ai sẽ chủ trì?',
+      when: (s, c) => c.auto >= 1, auto: 'nhiep_chinh', options: [
+        { id: 'giu_an', t: 'Giữ ấn, tông chủ tự chủ trì', stats: { morale: 4 }, support: { bao_thu: 8, am_phai: -6 } },
+        { id: 'nhiep_chinh', t: 'Đại trưởng lão nhiếp chính tạm thời', stats: { morale: 2 }, support: { truyen_thua: 6, am_phai: 4, bao_thu: -4 } }] },
+    { id: 'chieu_mo', name: 'Tranh người tài', art: 'chieu_mo', text: 'Hai đoàn sứ giả cùng đến mời một đệ tử trưởng thành xuất sắc của tông.',
+      when: (s) => s.people >= 10, auto: 'cho_di', options: [
+        { id: 'giu_lai', t: 'Giữ đệ tử lại, tăng bổng lộc', cost: { treasury: 40 }, stats: { morale: 3 }, support: { truyen_thua: 8, thuong_dao: -4 } },
+        { id: 'cho_di', t: 'Cho đi giao lưu một thời gian', stats: { reputation: 5, people: -1 }, support: { khai_phai: 6, truyen_thua: -6 } }] },
+    { id: 'thuong_hoi', name: 'Kho hàng sắp cạn', art: 'thuong_hoi', text: 'Thương nhân đối chiếu giá dược liệu trước kho hàng sắp cạn. Mua gấp thì đắt, chờ thì thiếu.',
+      when: (s) => s.materials < 60, auto: 'tiet_kiem', options: [
+        { id: 'mua_gap', t: 'Mua gấp từ thương hội', cost: { treasury: 60 }, stats: { materials: 40 }, support: { thuong_dao: 6, bao_thu: -2 } },
+        { id: 'tiet_kiem', t: 'Thắt lưng buộc bụng', stats: { materials: 10, morale: -3 }, support: { bao_thu: 6, thuong_dao: -6 } }] },
+    { id: 'doc_lap', name: 'Gia tộc xin tự lập', art: 'doc_lap', text: 'Đại diện một gia tộc phụ thuộc đứng trước hội đồng, xin được tự lập.',
+      when: (s) => s.people >= 20, auto: 'giu_lai', options: [
+        { id: 'chap_thuan', t: 'Chấp thuận, giữ tình đồng minh', stats: { reputation: 6, people: -2 }, support: { khai_phai: 6, am_phai: -4 } },
+        { id: 'giu_lai', t: 'Giữ lại, tăng phòng thủ chung', stats: { defense: 3, morale: -2 }, support: { bao_thu: 6, khai_phai: -6 } }] },
+    { id: 'be_quan', name: 'Tông chủ bế quan', art: 'be_quan', text: 'Đại trưởng lão chủ trì cuộc họp khi tông chủ bế quan, xin quyền xử lý việc thường ngày.',
+      when: (s, c) => c.auto >= 1, auto: 'uy_quyen', options: [
+        { id: 'uy_quyen', t: 'Ủy quyền việc thường ngày', stats: { morale: 3 }, support: { truyen_thua: 5, am_phai: 5 } },
+        { id: 'thu_quyen', t: 'Giữ quyền, việc lớn chờ tông chủ', stats: { morale: -2 }, support: { bao_thu: 6, am_phai: -8 } }] },
+    { id: 'lien_minh', name: 'Lời mời liên minh', art: 'lien_minh', text: 'Một tông môn láng giềng mang tín vật đến cầu đá, đề nghị kết minh.',
+      when: (s) => s.reputation >= 40, auto: 'tu_choi', options: [
+        { id: 'ket_minh', t: 'Kết minh, đáp lễ', cost: { treasury: 50 }, stats: { reputation: 6, defense: 4 }, support: { khai_phai: 8, bao_thu: -4 } },
+        { id: 'tu_choi', t: 'Khéo từ chối, giữ thế độc lập', stats: { morale: 2 }, support: { bao_thu: 6, khai_phai: -6 } }] },
+    { id: 'co_do', name: 'Cố đồ trở về', art: 'co_do', text: 'Một đệ tử cũ trở về, nay là tông chủ một phái khác, xin vào bái kiến.',
+      when: (s) => s.level >= 1, auto: 'lanh_dam', options: [
+        { id: 'tiep_don', t: 'Mở yến tiếp đón', cost: { treasury: 30 }, stats: { reputation: 5 }, support: { truyen_thua: 8, am_phai: -2 } },
+        { id: 'lanh_dam', t: 'Tiếp theo lễ, giữ khoảng cách', stats: { morale: 1 }, support: { am_phai: 4, truyen_thua: -6 } }] },
+    { id: 'quyet_nghi', name: 'Đại quyết nghị', art: 'quyet_nghi', text: 'Năm phe đặt thẻ biểu quyết quanh sa bàn lãnh địa: năm tới dồn sức vào đâu?',
+      when: () => true, auto: 'top', options: [
+        { id: 'mo_coi', t: 'Mở cõi (theo Khai Phái)', lead: 'khai_phai', cost: { materials: 30 }, stats: { reputation: 4, people: 2 }, support: { khai_phai: 8, bao_thu: -4 } },
+        { id: 'cung_co', t: 'Củng cố (theo Bảo Thủ)', lead: 'bao_thu', cost: { treasury: 30 }, stats: { defense: 6 }, support: { bao_thu: 8, khai_phai: -4 } },
+        { id: 'buon_ban', t: 'Buôn bán (theo Thương Đạo)', lead: 'thuong_dao', stats: { treasury: 40, morale: -2 }, support: { thuong_dao: 8, truyen_thua: -4 } },
+        { id: 'dao_tao', t: 'Đào tạo (theo Truyền Thừa)', lead: 'truyen_thua', cost: { treasury: 20 }, stats: { morale: 3 }, support: { truyen_thua: 8, am_phai: -4 } },
+        { id: 'tap_quyen', t: 'Tập quyền (theo Ám Phái)', lead: 'am_phai', stats: { defense: 2, morale: -3 }, support: { am_phai: 8, bao_thu: -4 } }] }
+  ];
+  const KT_BY_ID = Object.fromEntries(KT_CASES.map(c => [c.id, c]));
+  const ktFile = (c) => c ? `td120_kt_${c.art}.webp` : null;
+  function ktCouncil(s) {
+    const raw = s?.council120 && typeof s.council120 === 'object' ? s.council120 : {};
+    const sup = {};
+    for (const k of Object.keys(KT_FACTIONS)) sup[k] = bounded(Number.isFinite(Number(raw.support?.[k])) ? Number(raw.support[k]) : 50);
+    const m = raw.matter && KT_BY_ID[raw.matter.id] && Number.isSafeInteger(raw.matter.deadline) ? { id: raw.matter.id, since: Math.floor(Number(raw.matter.since) || 0), deadline: raw.matter.deadline } : null;
+    const done = {};
+    for (const [k, v] of Object.entries(raw.done || {})) if (KT_BY_ID[k] && Number.isSafeInteger(v)) done[k] = v;
+    return { support: sup, matter: m, done, last: Number.isSafeInteger(raw.last) ? raw.last : -99999, auto: Math.max(0, Math.min(99, Math.floor(Number(raw.auto) || 0))),
+      history: (Array.isArray(raw.history) ? raw.history : []).filter(x => x && KT_BY_ID[x.id]).slice(-8) };
+  }
+  // Lý do không chọn được một phương án (không âm quỹ). '' = được.
+  function ktOptionReason(s, o) {
+    for (const [k, v] of Object.entries(o.cost || {})) if (!(Number(s[k]) >= v)) return `Thiếu ${KT_STAT[k].toLowerCase()} (cần ${v}, có ${Math.floor(Number(s[k]) || 0)}).`;
+    for (const [k, v] of Object.entries(o.stats || {})) if (v < 0 && Number(s[k]) + v < 0) return `${KT_STAT[k]} không đủ để giảm ${-v}.`;
+    return '';
+  }
+  // Phương án trưởng lão tự chọn khi bỏ lỡ: theo vụ (hoặc theo phe được ủng hộ nhất), luôn lấy phương án trả nổi.
+  function ktAutoOption(s, c, council) {
+    const affordable = c.options.filter(o => !ktOptionReason(s, o));
+    let pick = c.auto === 'top' ? affordable.slice().sort((a, b) => council.support[b.lead] - council.support[a.lead])[0] : affordable.find(o => o.id === c.auto);
+    return pick || affordable[0] || null;
+  }
+  function ktApply(s, council, c, o, y, how) {
+    for (const [k, v] of Object.entries(o.cost || {})) s[k] = Math.max(0, Math.floor(Number(s[k]) || 0) - v);
+    for (const [k, v] of Object.entries(o.stats || {})) s[k] = k === 'morale' || k === 'defense' ? bounded(Number(s[k]) + v) : Math.max(0, Math.floor(Number(s[k]) || 0) + v);
+    for (const [k, v] of Object.entries(o.support || {})) council.support[k] = bounded(council.support[k] + v);
+    council.matter = null; council.done[c.id] = y; council.last = y;
+    if (how === 'auto') council.auto = Math.min(99, council.auto + 1);
+    council.history = [...council.history, { id: c.id, o: o.id, y, how }].slice(-8);
+    log(s, y, `Nghị sự · ${c.name}: ${how === 'auto' ? 'trưởng lão tự quyết' : 'tông chủ quyết'} "${o.t}".`);
+  }
+  // Nhịp năm: mở vụ mới (3 năm một lần) hoặc trưởng lão tự quyết khi quá hạn.
+  function ktTick(s, y) {
+    const council = ktCouncil(s);
+    if (council.matter && y > council.matter.deadline) {
+      const c = KT_BY_ID[council.matter.id], o = ktAutoOption(s, c, council);
+      if (o) ktApply(s, council, c, o, y, 'auto');
+      else { council.matter = null; council.last = y; log(s, y, `Nghị sự · ${c.name}: quá hạn, không phương án nào khả thi; vụ việc khép lại không tốn gì.`); }
+    } else if (!council.matter && y - council.last >= KT_GAP) {
+      const open = KT_CASES.filter(c => c.when(s, council) && !(y - (council.done[c.id] ?? -99999) < KT_REPEAT));
+      if (open.length) { const c = open[y % open.length]; council.matter = { id: c.id, since: y, deadline: y + KT_DEADLINE }; log(s, y, `Nghị sự · ${c.name}: chờ tông chủ quyết trước hết năm ${y + KT_DEADLINE}.`); }
+    } else return false;
+    s.council120 = council;
+    return true;
+  }
+  function ktCancel(s, y, why) {
+    const council = ktCouncil(s);
+    if (!council.matter) return false;
+    log(s, y, `Nghị sự · ${KT_BY_ID[council.matter.id].name}: hủy vì ${why}. Không tốn gì.`);
+    s.council120 = { ...council, matter: null, last: y };
+    return true;
+  }
   function annual(kind, s, random, year, staffOn, availableRoles) {
     const n = (id) => count(s, id);
     if (kind === 'village') {
@@ -915,6 +1013,27 @@
   const modEntry = {
     id: ID,
     boot(tt, mod) {
+      // TD120 · KT: tông chủ quyết một vụ nghị sự. Kiểm lại quyền, vụ còn mở (chống chi hai lần) và quỹ không âm.
+      mod.addAction('kt120_nghi_su', (ctx, args, h) => {
+        if (!ctx.run?.nhanVat) fail(tt, 'Cần bắt đầu một kiếp chơi.');
+        const raw = dataOf(h.data());
+        if (!raw.sect) fail(tt, 'Chưa khai lập tông môn (Khai Tông).');
+        const s = { ...raw.sect, buildings: { ...raw.sect.buildings } };
+        if (inheritedHolding(s) && !nativeAtHome(ctx, tt, 'sect', s)) fail(tt, 'Bạn không còn quyền quản lý tông này; vụ việc tạm khóa.');
+        if (caveHolding(s) && !ownCave(ctx.run, s.slot)) fail(tt, 'Động phủ gốc không còn; tông tạm ngưng nội vụ.');
+        const council = ktCouncil(s), c = council.matter && KT_BY_ID[council.matter.id];
+        if (!c || council.matter.id !== String(args?.id || '')) fail(tt, 'Vụ việc này đã được quyết hoặc đã hủy. Hãy mở lại bảng.');
+        const y = Math.floor(Number(ctx.run.nam) || 0);
+        if (y > council.matter.deadline) fail(tt, 'Đã quá hạn; trưởng lão sẽ tự quyết ở nhịp năm tới.');
+        const o = c.options.find(x => x.id === String(args?.choice || ''));
+        if (!o) fail(tt, 'Phương án không hợp lệ.');
+        const why = ktOptionReason(s, o);
+        if (why) fail(tt, why);
+        ktApply(s, council, c, o, y, 'chu');
+        s.council120 = council;
+        h.setData({ ...raw, sect: s });
+        return 'khong_tick';
+      });
       mod.addAction('quan_ly', (ctx, args, h) => {
         const kind = args?.kind;
         const command = args?.command;
@@ -1699,6 +1818,7 @@
           if (inheritedHolding(s) && !nativeAtHome(ctx, tt, kind, s)) {
             // Mất ghế/đổi chủ/diệt vong: không tạo thu nhập hồi tố và không xóa save.
             s.year = targetYear;
+            if (kind === 'sect') ktCancel(s, targetYear, 'tông chủ mất quyền quản lý');
             log(s, targetYear, 'Không còn quyền quản lý thế lực gốc; nội vụ mod tạm ngừng tới khi khôi phục quyền hợp lệ.');
             next[kind] = s;
             changed = true;
@@ -1708,6 +1828,7 @@
             // Động phủ bị bỏ/xóa: giữ nguyên cơ nghiệp trong save, ngưng thu nhập,
             // không cộng dồn thời gian hoang phế khi chủ nhân tái lập động phủ.
             s.year = targetYear;
+            if (kind === 'sect') ktCancel(s, targetYear, 'cơ nghiệp tạm ngưng (mất động phủ gốc)');
             log(s, targetYear, 'Động phủ gốc không còn, cơ nghiệp tạm ngừng sản xuất đến khi được gắn lại.');
             next[kind] = s;
             changed = true;
@@ -1720,6 +1841,7 @@
             const before = s.governance12?.enabled === true && y > Number(s.governance12.started) ? auditSnapshot(s) : null;
             annual(kind, s, () => h.random(), y, officialActive(ctx.run, s, y), activeRoles(kind, s, ctx.run, y));
             if (before) recordAudit12(s, y, before);
+            if (kind === 'sect') { try { ktTick(s, y); } catch (_) { /* nghị sự lỗi không chặn nội vụ */ } }
           }
           s.year = last + elapsed;
           try {
@@ -2649,6 +2771,42 @@
             el.append(list);
             if (entries.length > 60) el.append(elText('small', 'Còn ' + (entries.length - 60) + ' loại khác (hiện 60 loại phẩm cao nhất).', 'display:block;opacity:.75'));
           }
+        }
+        // TD120 · KT: nghị sự nội bộ (5 phe, 8 vụ việc). Hiện cái giá, hạn chót và lựa chọn của trưởng lão nếu bỏ lỡ.
+        if (kind === 'sect') {
+          const council = ktCouncil(s), y = Math.floor(Number(run.nam) || 0);
+          heading(el, 'Nghị sự nội bộ · năm phe');
+          const box = document.createElement('div'); box.dataset.vktKt = 'council'; box.style.cssText = 'display:grid;gap:6px;margin-bottom:8px';
+          box.append(elText('div', Object.entries(KT_FACTIONS).map(([k, n]) => `${n} (${KT_FACTION_GOAL[k]}) ${council.support[k]}`).join(' · '), 'font-size:.9em;opacity:.85'));
+          const c = council.matter && KT_BY_ID[council.matter.id];
+          if (!c) box.append(elText('small', `Chưa có vụ việc. Vụ mới mở mỗi ${KT_GAP} năm${council.last > -99999 ? ' (sớm nhất năm ' + (council.last + KT_GAP) + ')' : ''}.`, 'opacity:.8'));
+          else {
+            const src = window.vktTienDuyenPortraits?.art?.(ktFile(c));
+            if (src) { const im = document.createElement('img'); im.loading = 'lazy'; im.alt = ''; im.src = src; im.onerror = () => im.remove(); im.style.cssText = 'width:100%;max-width:480px;aspect-ratio:16/9;object-fit:contain;border-radius:8px'; box.append(im); }
+            box.dataset.vktKtMatter = c.id;
+            box.append(elText('strong', c.name), elText('div', c.text, 'font-size:.92em'));
+            const auto = ktAutoOption(s, c, council);
+            box.append(elText('small', `Hạn chót: hết năm ${council.matter.deadline}. Nếu bỏ lỡ, trưởng lão tự chọn: ${auto ? '"' + auto.t + '"' : 'không phương án nào (khép lại, không tốn gì)'}.`, 'opacity:.85'));
+            const blocked = inheritedHolding(s) && !nativeAtHome({ run }, tt, 'sect', s);
+            for (const o of c.options) {
+              const why = blocked ? 'Không còn quyền quản lý.' : ktOptionReason(s, o);
+              const eff = [...Object.entries(o.cost || {}).map(([k, v]) => `${KT_STAT[k]} −${v}`), ...Object.entries(o.stats || {}).map(([k, v]) => `${KT_STAT[k]} ${v > 0 ? '+' : ''}${v}`),
+                ...Object.entries(o.support || {}).map(([k, v]) => `${KT_FACTIONS[k]} ${v > 0 ? '+' : ''}${v}`)].join(', ');
+              const row = flex();
+              const ob = actionButton(o.t, () => {
+                try { const r = tt.game.modAction(ID, 'kt120_nghi_su', { id: c.id, choice: o.id }); if (r && typeof r.catch === 'function') r.catch(err => tt.ui.toast(err?.message || 'Không thể quyết.')); }
+                catch (err) { tt.ui.toast(err?.message || 'Không thể quyết.'); }
+              }, !!why);
+              if (why && ob && 'disabled' in ob) ob.disabled = true;
+              row.append(ob, elText('small', eff + (why ? ' · ' + why : ''), 'opacity:.85'));
+              box.append(row);
+            }
+          }
+          for (const hrow of council.history.slice(-3).reverse()) {
+            const cc = KT_BY_ID[hrow.id], oo = cc.options.find(x => x.id === hrow.o);
+            box.append(elText('small', `Năm ${hrow.y} · ${cc.name}: ${oo ? oo.t : hrow.o} (${hrow.how === 'auto' ? 'trưởng lão tự quyết' : 'tông chủ quyết'})`, 'opacity:.75'));
+          }
+          el.append(box);
         }
         heading(el, 'Biên niên sự nghiệp');
         for (const entry of [...(s.history || [])].slice(-7).reverse())
