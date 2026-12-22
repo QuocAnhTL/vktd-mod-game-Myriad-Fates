@@ -977,6 +977,63 @@
     'ta_mach_xoa_dau_chanh_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760273/ta_mach_xoa_dau_chanh_dao_nu.webp',
     'ta_mach_xoa_dau_ta_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760297/ta_mach_xoa_dau_ta_dao_nam.webp',
     'ta_mach_xoa_dau_ta_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797760286/ta_mach_xoa_dau_ta_dao_nu.webp',
+    // RC77 · 56 ảnh bàn giao 'Tiên Duyên mở rộng' (thư mục tien_duyen_mo_rong_112/, URL có phiên bản).
+    'bich_lan_mang_hoa_hinh_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918120/tien_duyen_mo_rong_112/bich_lan_mang_hoa_hinh_nam.webp',
+    'bich_lan_mang_hoa_hinh_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918103/tien_duyen_mo_rong_112/bich_lan_mang_hoa_hinh_nu.webp',
+    'bich_lan_mang_hoa_hinh_nu_so_duoi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918108/tien_duyen_mo_rong_112/bich_lan_mang_hoa_hinh_nu_so_duoi.webp',
+    'bich_lan_mang_hoa_hinh_nu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918098/tien_duyen_mo_rong_112/bich_lan_mang_hoa_hinh_nu_xoa_dau.webp',
+    'bich_lan_mang_nam_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918146/tien_duyen_mo_rong_112/bich_lan_mang_nam_hug.webp',
+    'bich_lan_mang_nam_lap.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918139/tien_duyen_mo_rong_112/bich_lan_mang_nam_lap.webp',
+    'dai_hon_chanh_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918268/tien_duyen_mo_rong_112/dai_hon_chanh_dao_nam.webp',
+    'dai_hon_chanh_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918249/tien_duyen_mo_rong_112/dai_hon_chanh_dao_nu.webp',
+    'dai_hon_ma_mon_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918254/tien_duyen_mo_rong_112/dai_hon_ma_mon_nam.webp',
+    'dai_hon_ma_mon_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918244/tien_duyen_mo_rong_112/dai_hon_ma_mon_nu.webp',
+    'hoa_loan_hoa_hinh_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918189/tien_duyen_mo_rong_112/hoa_loan_hoa_hinh_nam.webp',
+    'hoa_loan_hoa_hinh_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918221/tien_duyen_mo_rong_112/hoa_loan_hoa_hinh_nu.webp',
+    'hoa_loan_hoa_hinh_nu_so_canh.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918231/tien_duyen_mo_rong_112/hoa_loan_hoa_hinh_nu_so_canh.webp',
+    'hoa_loan_hoa_hinh_nu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918226/tien_duyen_mo_rong_112/hoa_loan_hoa_hinh_nu_xoa_dau.webp',
+    'hoa_loan_nam_hong_vu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918216/tien_duyen_mo_rong_112/hoa_loan_nam_hong_vu.webp',
+    'hoa_loan_nam_lap.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918237/tien_duyen_mo_rong_112/hoa_loan_nam_lap.webp',
+    'huyen_quy_hoa_hinh_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918157/tien_duyen_mo_rong_112/huyen_quy_hoa_hinh_nam.webp',
+    'huyen_quy_hoa_hinh_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918162/tien_duyen_mo_rong_112/huyen_quy_hoa_hinh_nu.webp',
+    'huyen_quy_hoa_hinh_nu_so_mai.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918209/tien_duyen_mo_rong_112/huyen_quy_hoa_hinh_nu_so_mai.webp',
+    'huyen_quy_hoa_hinh_nu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918205/tien_duyen_mo_rong_112/huyen_quy_hoa_hinh_nu_xoa_dau.webp',
+    'huyen_quy_nam_lap.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918195/tien_duyen_mo_rong_112/huyen_quy_nam_lap.webp',
+    'huyen_quy_nam_luan_dao.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918200/tien_duyen_mo_rong_112/huyen_quy_nam_luan_dao.webp',
+    'le_hoi_hoa_dang_xuan_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918260/tien_duyen_mo_rong_112/le_hoi_hoa_dang_xuan_nam.webp',
+    'le_hoi_hoa_dang_xuan_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918297/tien_duyen_mo_rong_112/le_hoi_hoa_dang_xuan_nu.webp',
+    'le_hoi_nguyen_tieu_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918286/tien_duyen_mo_rong_112/le_hoi_nguyen_tieu_nam.webp',
+    'le_hoi_nguyen_tieu_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918292/tien_duyen_mo_rong_112/le_hoi_nguyen_tieu_nu.webp',
+    'le_hoi_that_tich_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918274/tien_duyen_mo_rong_112/le_hoi_that_tich_nam.webp',
+    'le_hoi_that_tich_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918279/tien_duyen_mo_rong_112/le_hoi_that_tich_nu.webp',
+    'le_hoi_trung_thu_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918315/tien_duyen_mo_rong_112/le_hoi_trung_thu_nam.webp',
+    'le_hoi_trung_thu_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918321/tien_duyen_mo_rong_112/le_hoi_trung_thu_nu.webp',
+    'liet_khong_ung_hoa_hinh_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918021/tien_duyen_mo_rong_112/liet_khong_ung_hoa_hinh_nam.webp',
+    'liet_khong_ung_hoa_hinh_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918056/tien_duyen_mo_rong_112/liet_khong_ung_hoa_hinh_nu.webp',
+    'liet_khong_ung_hoa_hinh_nu_so_canh.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918062/tien_duyen_mo_rong_112/liet_khong_ung_hoa_hinh_nu_so_canh.webp',
+    'liet_khong_ung_hoa_hinh_nu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918051/tien_duyen_mo_rong_112/liet_khong_ung_hoa_hinh_nu_xoa_dau.webp',
+    'liet_khong_ung_nam_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918041/tien_duyen_mo_rong_112/liet_khong_ung_nam_hug.webp',
+    'liet_khong_ung_nam_lap.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918046/tien_duyen_mo_rong_112/liet_khong_ung_nam_lap.webp',
+    'ly_long_v2_hoa_hinh_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918133/tien_duyen_mo_rong_112/ly_long_v2_hoa_hinh_nam.webp',
+    'ly_long_v2_hoa_hinh_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918126/tien_duyen_mo_rong_112/ly_long_v2_hoa_hinh_nu.webp',
+    'ly_long_v2_nam_lap.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918151/tien_duyen_mo_rong_112/ly_long_v2_nam_lap.webp',
+    'ly_long_v2_nam_vuot_sung.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918174/tien_duyen_mo_rong_112/ly_long_v2_nam_vuot_sung.webp',
+    'ly_long_v2_nu_thuy_lien.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918179/tien_duyen_mo_rong_112/ly_long_v2_nu_thuy_lien.webp',
+    'ly_long_v2_nu_tra_dao.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918167/tien_duyen_mo_rong_112/ly_long_v2_nu_tra_dao.webp',
+    'phan_son_ho_hoa_hinh_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918087/tien_duyen_mo_rong_112/phan_son_ho_hoa_hinh_nam.webp',
+    'phan_son_ho_hoa_hinh_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918074/tien_duyen_mo_rong_112/phan_son_ho_hoa_hinh_nu.webp',
+    'phan_son_ho_hoa_hinh_nu_so_duoi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918069/tien_duyen_mo_rong_112/phan_son_ho_hoa_hinh_nu_so_duoi.webp',
+    'phan_son_ho_hoa_hinh_nu_so_tai.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918092/tien_duyen_mo_rong_112/phan_son_ho_hoa_hinh_nu_so_tai.webp',
+    'phan_son_ho_nam_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918081/tien_duyen_mo_rong_112/phan_son_ho_nam_hug.webp',
+    'phan_son_ho_nam_lap.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918114/tien_duyen_mo_rong_112/phan_son_ho_nam_lap.webp',
+    'tien_kiep_co_nhan_tai_ngo_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918303/tien_duyen_mo_rong_112/tien_kiep_co_nhan_tai_ngo_nam.webp',
+    'tien_kiep_co_nhan_tai_ngo_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918307/tien_duyen_mo_rong_112/tien_kiep_co_nhan_tai_ngo_nu.webp',
+    'tien_kiep_di_vat_tinh_thuc_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918326/tien_duyen_mo_rong_112/tien_kiep_di_vat_tinh_thuc_nam.webp',
+    'tien_kiep_di_vat_tinh_thuc_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918352/tien_duyen_mo_rong_112/tien_kiep_di_vat_tinh_thuc_nu.webp',
+    'tien_kiep_linh_thu_doi_chu_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918343/tien_duyen_mo_rong_112/tien_kiep_linh_thu_doi_chu_nam.webp',
+    'tien_kiep_linh_thu_doi_chu_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918348/tien_duyen_mo_rong_112/tien_kiep_linh_thu_doi_chu_nu.webp',
+    'tien_kiep_loi_hua_luan_hoi_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918338/tien_duyen_mo_rong_112/tien_kiep_loi_hua_luan_hoi_nam.webp',
+    'tien_kiep_loi_hua_luan_hoi_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918332/tien_duyen_mo_rong_112/tien_kiep_loi_hua_luan_hoi_nu.webp',
   });
   // 1.9.57: route 212 art files via public Cloudinary IDs; retain 5 local item icons.
   function artSource(filename) {
@@ -1724,6 +1781,62 @@
     goi_dui:Object.freeze({label:'Gối đùi',min:70,art:'ly_long_nu_lap.webp',
       text:'Bạn gối đầu lên đùi Ly Long. Nàng dịu dàng vuốt tóc bạn, tiếng nước hồ đều như hơi thở.'})
   });
+  // RC77 · Mộng Ảnh cho 6 loài Ngự thú của game gốc (36 ảnh ChatGPT, URL Cloudinary có phiên bản).
+  // Template đối chiếu enemy.csv của game (0.3.1): không suy từ tên ảnh, không tạo trứng/linh thú/NPC.
+  // Chỉ là Mộng Ảnh minh họa: không Hóa Hình thật, không đổi giới tính cá thể, không phát quà hay số liệu từ ảnh.
+  // Ly Long giữ nguyên Tri giác nữ cũ (LY_LONG_TRI_GIAC); bản v2 chỉ THÊM lựa chọn.
+  const MONG_ANH_SPECIES = Object.freeze({
+    liet_khong_ung:Object.freeze({name:'Liệt Không Ưng',art:'liet_khong_ung',templates:Object.freeze(['enemy.liet_khong_au_ung','enemy.liet_khong_ung']),
+      nu:Object.freeze({xoa_dau:{label:'Xoa đầu',min:0,art:'liet_khong_ung_hoa_hinh_nu_xoa_dau.webp',text:'Mộng Ảnh hiện lên: nàng ưng khẽ cúi đầu cho bạn xoa, đôi cánh đen bạc thu lại sau lưng như mây tạnh.'},
+        so_canh:{label:'Vuốt cánh',min:30,art:'liet_khong_ung_hoa_hinh_nu_so_canh.webp',text:'Bạn vuốt dọc mép lông vũ. Nàng ưng giật mình, rồi chầm chậm xòe cánh cho bạn chạm hết.'}}),
+      nam:Object.freeze({om:{label:'Ôm',min:50,art:'liet_khong_ung_nam_hug.webp',text:'Chàng ưng dang cánh khép bạn vào lòng, che cả gió núi lẫn trời cao.'},
+        goi_dau:{label:'Gối đầu',min:70,art:'liet_khong_ung_nam_lap.webp',text:'Chàng ưng gối đầu lên đùi bạn, mắt khép hờ, lần đầu chịu thôi canh trời.'}})}),
+    phan_son_ho:Object.freeze({name:'Phần Sơn Hổ',art:'phan_son_ho',templates:Object.freeze(['enemy.phan_son_au_ho','enemy.phan_son_ho']),
+      nu:Object.freeze({so_tai:{label:'Xoa tai',min:0,art:'phan_son_ho_hoa_hinh_nu_so_tai.webp',text:'Bạn xoa đôi tai hổ vằn. Nàng hổ nheo mắt, cổ họng rung lên tiếng gừ khe khẽ.'},
+        so_duoi:{label:'Vuốt đuôi',min:30,art:'phan_son_ho_hoa_hinh_nu_so_duoi.webp',text:'Chiếc đuôi vằn quấn nhẹ quanh cổ tay bạn, như sợ bạn buông ra.'}}),
+      nam:Object.freeze({om:{label:'Ôm',min:50,art:'phan_son_ho_nam_hug.webp',text:'Chàng hổ ôm chặt bạn, hơi ấm như lửa núi Phần Sơn.'},
+        goi_dau:{label:'Gối đầu',min:70,art:'phan_son_ho_nam_lap.webp',text:'Chàng hổ gối đầu lên đùi bạn, đuôi vằn đập nhè nhẹ xuống đất.'}})}),
+    bich_lan_mang:Object.freeze({name:'Bích Lân Mãng',art:'bich_lan_mang',templates:Object.freeze(['enemy.bich_lan_au_mang','enemy.bich_lan_xa','enemy.bich_lan_mang']),
+      nu:Object.freeze({xoa_dau:{label:'Xoa đầu',min:0,art:'bich_lan_mang_hoa_hinh_nu_xoa_dau.webp',text:'Nàng mãng khẽ nghiêng đầu theo tay bạn, vảy lục ngọc nơi thái dương ánh lên.'},
+        so_duoi:{label:'Vuốt vảy đuôi',min:30,art:'bich_lan_mang_hoa_hinh_nu_so_duoi.webp',text:'Bạn vuốt dọc thân rắn xanh bạc. Nàng mãng rùng mình, rồi cuộn đuôi quanh bạn thật khẽ.'}}),
+      nam:Object.freeze({om:{label:'Ôm',min:50,art:'bich_lan_mang_nam_hug.webp',text:'Chàng mãng ôm bạn, thân rắn vòng quanh như một tấm khiên ngọc.'},
+        goi_dau:{label:'Gối đầu',min:70,art:'bich_lan_mang_nam_lap.webp',text:'Chàng mãng gối đầu lên đùi bạn, mắt lục ngọc lim dim trong nắng.'}})}),
+    huyen_quy:Object.freeze({name:'Huyền Quy',art:'huyen_quy',templates:Object.freeze(['enemy.huyen_quy_au_tu','enemy.huyen_quy']),
+      nu:Object.freeze({xoa_dau:{label:'Xoa đầu',min:0,art:'huyen_quy_hoa_hinh_nu_xoa_dau.webp',text:'Nàng Huyền Quy mỉm cười, mái tóc bạc ánh lam mát như nước hồ.'},
+        so_mai:{label:'Vuốt mai',min:30,art:'huyen_quy_hoa_hinh_nu_so_mai.webp',text:'Bạn lần theo vân mai đen. Nàng kể từng đường vân là một năm đợi chờ.'}}),
+      nam:Object.freeze({luan_dao:{label:'Luận đạo',min:20,art:'huyen_quy_nam_luan_dao.webp',text:'Chàng Huyền Quy trải tinh đồ, cùng bạn luận đạo đến khi Bắc Đẩu xoay hết một vòng.'},
+        goi_dau:{label:'Gối đầu',min:70,art:'huyen_quy_nam_lap.webp',text:'Chàng Huyền Quy gối đầu lên đùi bạn, hơi thở chậm như sóng triều.'}})}),
+    hoa_loan:Object.freeze({name:'Hỏa Loan',art:'hoa_loan',templates:Object.freeze(['enemy.hoa_loan_au_so','enemy.hoa_loan']),
+      nu:Object.freeze({xoa_dau:{label:'Xoa đầu',min:0,art:'hoa_loan_hoa_hinh_nu_xoa_dau.webp',text:'Dưới tán ngô đồng, nàng Hỏa Loan nhắm mắt khi bạn xoa đầu, lông vũ đỏ son khẽ rung.'},
+        so_canh:{label:'Vuốt cánh',min:30,art:'hoa_loan_hoa_hinh_nu_so_canh.webp',text:'Bạn vuốt cánh đỏ đen. Hơi ấm từ lông vũ lan khắp lòng bàn tay.'}}),
+      nam:Object.freeze({hong_vu:{label:'Nhận hồng vũ',min:40,art:'hoa_loan_nam_hong_vu.webp',text:'Chàng Hỏa Loan rút một chiếc hồng vũ trao cho bạn: "Giữ lấy, lửa này không tắt."'},
+        goi_dau:{label:'Gối đầu',min:70,art:'hoa_loan_nam_lap.webp',text:'Chàng Hỏa Loan gối đầu lên đùi bạn, đôi cánh xếp gọn như tấm chăn lửa.'}})}),
+    ly_long:Object.freeze({name:'Ly Long',art:'ly_long_v2',templates:Object.freeze(Object.keys(BEAST20_LY_LONG)),
+      nu:Object.freeze({tra_dao:{label:'Trà đạo',min:20,art:'ly_long_v2_nu_tra_dao.webp',text:'Bên Long Đàm, Ly Long pha trà bằng nước hồ trăng, rót cho bạn chén đầu tiên.'},
+        thuy_lien:{label:'Thủy liên',min:40,art:'ly_long_v2_nu_thuy_lien.webp',text:'Ly Long kết thủy khí thành một đóa sen, đặt vào lòng bàn tay bạn.'}}),
+      nam:Object.freeze({vuot_sung:{label:'Vuốt long giác',min:30,art:'ly_long_v2_nam_vuot_sung.webp',text:'Bạn chạm lên long giác bạc. Chàng Ly Long khựng lại, rồi cúi đầu cho bạn chạm tiếp.'},
+        goi_dau:{label:'Gối đầu',min:70,art:'ly_long_v2_nam_lap.webp',text:'Chàng Ly Long gối đầu lên đùi bạn, hơi nước Long Đàm mát lạnh quanh hai người.'}})})
+  });
+  const MONG_ANH_BY_TEMPLATE = new Map(Object.entries(MONG_ANH_SPECIES).flatMap(([k, v]) => v.templates.map(t => [t, k])));
+  const mongAnhSpeciesOf = (template) => MONG_ANH_BY_TEMPLATE.get(String(template || '')) || null;
+  const mongAnhPortrait = (species, gender) => MONG_ANH_SPECIES[species] && (gender === 'nam' || gender === 'nu') ? `${MONG_ANH_SPECIES[species].art}_hoa_hinh_${gender}.webp` : null;
+  // Giới tính Mộng Ảnh: giới tính game/mod đã biết của cá thể thì dùng và khóa. Chưa biết: Ly Long mặc định nữ (như save cũ, có thể chọn nam);
+  // loài khác người chơi chọn một lần.
+  function mongAnhGender(run, data, pet, species) {
+    const real = effectivePetGender(run, data, pet);
+    if (real === 'nam' || real === 'nu') return {gender:real, locked:true, source:'ca_the'};
+    const row = data?.mongAnhGenderV1?.[pet?.id];
+    if (row && row.scope === petCompanionScope(run) && (row.gender === 'nam' || row.gender === 'nu'))
+      return {gender:row.gender, locked:species !== 'ly_long', source:'chon'};
+    if (species === 'ly_long') return {gender:'nu', locked:false, source:'mac_dinh'};
+    return {gender:null, locked:false, source:'chua_chon'};
+  }
+  function mongAnhTrust(run, data, pet, species) {
+    const scope = petCompanionScope(run), vals = [];
+    const a = data?.beastTrustV1?.[pet.id]; if (a && a.scope === scope) vals.push(Number(a.trust) || 0);
+    const b = data?.beastCompanionRc36?.[pet.id]; if (b && b.scope === scope) vals.push(Number(b.trust) || 0);
+    return Math.max(0, Math.min(100, Math.floor(vals.length ? Math.max(...vals) : 0)));
+  }
   // RC52: Tâm sự với Ly Long (Mộng Ảnh) — 1 lần/năm/cá thể; chủ đề cố định theo (cá thể, năm).
   const LY_LONG_TAM_SU = Object.freeze([
     {id:'long_dam', q:'Long Đàm đêm nay lặng quá… ngươi có bao giờ thấy cô đơn không?', choices:[
@@ -2003,6 +2116,65 @@
     const v = BK_VARIANTS[variant];
     return v && (gender === 'nam' || gender === 'nu') && n >= 1 && n <= 3 ? `benh_kieu_${v.art}_${gender}_0${n}.webp` : null;
   }
+  // RC77 · Lễ hội, Đại hôn, Tiền kiếp (20 ảnh ChatGPT). Chỉ trên quan hệ đã có (Đạo Lữ do game quyết), KHÔNG tự kết đôi,
+  // KHÔNG đổi danh phận/hảo cảm game, KHÔNG thưởng vật phẩm/tu vi. Game 0.3.4 không có ngày Thất Tịch/Trung Thu:
+  // mod đặt lễ theo tháng trong năm, lấy từ bộ đếm tháng của game (familiar/pet.currentMonth).
+  const TD_FESTIVALS = Object.freeze({
+    nguyen_tieu:Object.freeze({name:'Nguyên Tiêu',month:1,style:'chanh_dao',
+      text:'Phố đèn rằm tháng Giêng sáng rực. {ten} đưa bạn chén chè viên còn ấm, hai người lẫn vào dòng người ngắm đèn.'}),
+    hoa_dang_xuan:Object.freeze({name:'Hoa đăng xuân',month:3,style:'ma_mon',
+      text:'Bên hồ xuân, {ten} thả một ngọn đèn sen rồi trao bạn ngọn thứ hai: "Thả cùng ta, ước gì cũng được."'}),
+    that_tich:Object.freeze({name:'Thất Tịch',month:7,style:'chanh_dao',
+      text:'Dưới dải Ngân Hà đêm Thất Tịch, {ten} đặt vào tay bạn một tín vật nhỏ, nói rất khẽ: "Năm nào cũng muốn cùng ngươi ngắm sao."'}),
+    trung_thu:Object.freeze({name:'Trung Thu',month:8,style:'ma_mon',
+      text:'Trăng rằm tháng Tám tròn vành. {ten} rót trà, bẻ đôi bánh nguyệt, hai người ngồi đến khi trăng lặn.'})
+  });
+  const TD_FEST_DECLINE = 'Bạn khéo từ chối lời mời của {ten}. Người ấy gật đầu, chỉ dặn năm sau đừng quên.';
+  const TD_WEDDING_TEXT = Object.freeze({
+    chanh_dao:'Nến hồng thắp sáng sảnh đường, lễ phục trắng bạc thêu mây. Bạn và {ten} cùng bái thiên địa, chén trà đầu tiên dâng nhau bằng hai tay.',
+    ma_mon:'Hắc y đỏ son, nến đỏ cháy suốt đêm. {ten} nâng chén rượu hợp cẩn: "Từ nay thiên hạ có trách, cũng trách cả hai ta."'
+  });
+  const TD_PAST = Object.freeze({
+    co_nhan_tai_ngo:Object.freeze({name:'Cố nhân tái ngộ',style:'chanh_dao',
+      text:'Trong mộng, dưới gốc đào cổ, một bóng người quay lại nhìn bạn. Gương mặt ấy mờ như sương, chỉ đôi mắt là quen đến lạ.'}),
+    di_vat_tinh_thuc:Object.freeze({name:'Di vật tỉnh thức',style:'ma_mon',
+      text:'Bạn mơ thấy một hộp di vật phủ bụi. Bàn tay ai đó nhặt lên mảnh ngọc cũ, và một đoạn ký ức không thuộc về kiếp này khẽ rung lên.'}),
+    linh_thu_doi_chu:Object.freeze({name:'Linh thú đợi chủ',style:'huyen_quy',needs:'huyen_quy',
+      text:'Bên bến hồ trong mộng, Huyền Quy của bạn hóa thành người, ngồi đợi cạnh chồng cổ thư như đã đợi rất nhiều kiếp.'}),
+    loi_hua_luan_hoi:Object.freeze({name:'Lời hứa luân hồi',style:'chanh_dao',
+      text:'Bên bờ sông luân hồi, có người đặt tay lên ngực hứa: "Kiếp sau, ta vẫn sẽ tìm thấy ngươi." Bạn tỉnh dậy, lời hứa vẫn còn vang.'})
+  });
+  const TD_PAST_LINK = 'Bạn tự thấy bóng dáng trong mộng có nét giống {ten}. Đó chỉ là cảm giác của riêng bạn — không có gì chứng minh hai người là một.';
+  const tdFestFile = (fest, g) => TD_FESTIVALS[fest] && (g === 'nam' || g === 'nu') ? `le_hoi_${fest}_${g}.webp` : null;
+  const tdWeddingFile = (style, g) => TD_WEDDING_TEXT[style] && (g === 'nam' || g === 'nu') ? `dai_hon_${style}_${g}.webp` : null;
+  const tdPastFile = (theme, g) => TD_PAST[theme] && (g === 'nam' || g === 'nu') ? `tien_kiep_${theme}_${g}.webp` : null;
+  function tdMonthOfYear(petCore, run) {
+    const m = petCompanionMonth(petCore, run);
+    return m === null ? null : (((m % 12) + 12) % 12) + 1;
+  }
+  const tdFestivalNow = (moy) => Object.keys(TD_FESTIVALS).find(k => TD_FESTIVALS[k].month === moy) || null;
+  function tdPartners(run) {
+    return Object.entries(run?.npc || {}).filter(([, n]) => n && n.song !== false && n.danhPhan === 'dao_lu' && (n.gioiTinh === 'nam' || n.gioiTinh === 'nu')).slice(0, 24);
+  }
+  // Phe gợi ý cho kiểu Đại hôn (người chơi vẫn chọn được): ma/tà → Ma Môn, còn lại Chính Đạo.
+  function tdStyleHint(run, n) {
+    const cm = n?.theLuc ? run?.factionOverlay?.[n.theLuc]?.chinhMa : undefined;
+    return cm === 'ma' || cm === 'ta' ? 'ma_mon' : 'chanh_dao';
+  }
+  function tdScopeData(run, data) {
+    const raw = data?.tienDuyenLeHoiV1, scope = petCompanionScope(run);
+    const out = {scope, fest:{}, wed:{}, past:{year:-99999, seen:{}}, log:[]};
+    if (!raw || typeof raw !== 'object' || raw.scope !== scope) return out;
+    const yr = (v) => Math.max(-99999, Math.min(99999, Math.round(Number(v) || 0)));
+    for (const [k, v] of Object.entries(raw.fest || {}).slice(-80)) if (/^-?\d+\|[a-z_]+$/.test(k) && v && typeof v === 'object')
+      out.fest[k] = {npc:String(v.npc || '').slice(0, 80), choice:v.choice === 'tu_choi' ? 'tu_choi' : 'nhan'};
+    for (const [id, v] of Object.entries(raw.wed || {}).slice(0, 30)) if (v && TD_WEDDING_TEXT[v.style]) out.wed[id] = {year:yr(v.year), style:v.style};
+    out.past.year = yr(raw.past?.year ?? -99999);
+    for (const [k, v] of Object.entries(raw.past?.seen || {})) if (TD_PAST[k] && v && (v.gender === 'nam' || v.gender === 'nu'))
+      out.past.seen[k] = {year:yr(v.year), gender:v.gender, link:v.link ? String(v.link).slice(0, 80) : ''};
+    out.log = (Array.isArray(raw.log) ? raw.log : []).slice(-40).filter(x => x && typeof x.t === 'string').map(x => ({y:yr(x.y), t:String(x.t).slice(0, 160)}));
+    return out;
+  }
   // RC76 · Sao lưu tài sản thuộc mod (công pháp, vật phẩm, thuần thục, linh thú) để khôi phục khi game gỡ chúng
   // (mod lỗi/thiếu lúc nạp save → game xóa mọi tham chiếu item.van_kiep_tien_tai_* / enemy.van_kiep_tien_tai_* nhưng giữ modData).
   // Đếm cả túi, kinh mạch, trang bị, kho động phủ và tĩnh thất để đồ cất kho không bị tính là "mất".
@@ -2053,7 +2225,7 @@
   // Công cụ này chỉ chuyển bản ghi của mod (không đụng dữ liệu game) từ ID cũ sang linh thú hiện có, do người chơi chọn.
   const VKT_PET_DATA_MAPS = Object.freeze(['beastTrustV1','beastResidenceV1','beastStoryV1','thanhLoanStoryV1','hoaLoanStoryV1',
     'huyenQuyStoryV1','hoaLanStoryV1','petCompanionV1','lyLongTriGiacRc51','lyLongTamSuRc52','petResidenceV1','beastCompanionRc36',
-    'petMomentsV1','familiarGenders']);
+    'petMomentsV1','familiarGenders','mongAnhRc77','mongAnhGenderV1']);
   const vktPlain = (v) => v && typeof v === 'object' && !Array.isArray(v) ? v : null;
   function vktPetTrustOf(data, id) {
     const values=[data?.beastTrustV1?.[id]?.trust, data?.petCompanionV1?.[id]?.trust].map(Number).filter(Number.isFinite);
@@ -4772,7 +4944,77 @@
       }catch(error){mod.ui?.toast?.('Chưa Tri giác được: '+String(error?.message||error).slice(0,120));}
       finally{vkt36BeastBusy=false;vkt36BeastRefresh();}
     });
-    vkt36BeastBox.append(vkt36BeastTitle,vkt36BeastSelect,vkt36BeastStatus,vkt36BeastButtons,vkt51Tg,vkt36BeastNote);
+    // RC77: Mộng Ảnh 6 loài (Liệt Không Ưng, Phần Sơn Hổ, Bích Lân Mãng, Huyền Quy, Hỏa Loan, Ly Long v2).
+    const vkt77=document.createElement('div');vkt77.id='vkt77-mong-anh';vkt77.hidden=true;vkt77.style.cssText='margin:8px 0 4px;padding-top:7px;border-top:1px dashed #ab9077';
+    const vkt77Head=document.createElement('div');vkt77Head.style.cssText='display:flex;gap:8px;align-items:flex-start';
+    const vkt77Img=document.createElement('img');vkt77Img.alt='';vkt77Img.loading='lazy';vkt77Img.style.cssText='width:72px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;background:rgba(160,140,110,.15);flex:none';
+    vkt77Img.onerror=()=>{vkt77Img.hidden=true;};
+    const vkt77Info=document.createElement('div');vkt77Info.style.cssText='font-size:12px;line-height:1.45';
+    const vkt77Title=document.createElement('strong');const vkt77Status=document.createElement('p');vkt77Status.style.cssText='margin:3px 0';
+    const vkt77Gender=document.createElement('div');vkt77Gender.style.cssText='display:flex;gap:5px;flex-wrap:wrap';
+    vkt77Info.append(vkt77Title,vkt77Status,vkt77Gender);vkt77Head.append(vkt77Img,vkt77Info);
+    const vkt77Buttons=document.createElement('div');vkt77Buttons.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:6px';
+    const vkt77Note=document.createElement('small');vkt77Note.textContent='Mộng Ảnh minh họa: Ngự thú chưa Hóa Hình thật. 1 lượt Tri giác/tháng mỗi cá thể, +1 Tín Nhiệm.';vkt77Note.style.cssText='display:block;margin-top:4px;opacity:.75';
+    vkt77.append(vkt77Head,vkt77Buttons,vkt77Note);
+    const vkt77Show=(scene,pet,species)=>{
+      const kit=mod.ui?.kit||tt.ui?.kit;
+      if(typeof kit?.modal!=='function'){mod.ui?.toast?.(scene.text);return;}
+      kit.modal({title:`${String(pet.name||MONG_ANH_SPECIES[species].name).slice(0,40)} · ${scene.label}`,size:'md',mount(host){
+        host.style.maxHeight='min(80vh,680px)';host.style.overflowY='auto';
+        const img=document.createElement('img');img.alt=`${MONG_ANH_SPECIES[species].name} · ${scene.label}`;img.src=artSource(scene.art)||'';
+        img.style.cssText='display:block;width:100%;max-height:min(50vh,460px);object-fit:contain;border-radius:8px;margin:0 auto 8px';
+        const miss=document.createElement('p');miss.hidden=true;miss.textContent='Chưa tải được ảnh (kiểm tra mạng hoặc ảnh trên cloud).';miss.style.cssText='font-size:12px;opacity:.8';
+        img.onerror=()=>{img.remove();miss.hidden=false;};
+        const p=document.createElement('p');p.textContent=scene.text;p.style.cssText='margin:6px 0;line-height:1.55';
+        const note=document.createElement('small');note.textContent='Mộng Ảnh minh họa — vẫn là Ngự thú, chưa Hóa Hình thật.';note.style.opacity='.75';
+        host.append(img,miss,p,note);
+      }});
+    };
+    const vkt77Act=async(action,extra,after)=>{
+      const run=getState()?.run,pet=vkt36BeastPets().find(p=>p.id===vkt36BeastSelect.value);
+      if(!pet||!run||run.tran||vkt36BeastBusy)return;
+      vkt36BeastBusy=true;vkt36BeastRefresh();
+      try{const ok=await tt.game.modAction(MOD_ID,action,{id:pet.id,template:pet.template,expectedSeed:run.seed,expectedKiep:run.kiep,...extra});
+        if(!vktActionAccepted(ok))mod.ui?.toast?.('Game từ chối Mộng Ảnh.');else after?.(pet);
+      }catch(error){mod.ui?.toast?.('Chưa thực hiện được: '+String(error?.message||error).slice(0,120));}
+      finally{vkt36BeastBusy=false;vkt36BeastRefresh();}
+    };
+    vkt77Buttons.addEventListener('click',(event)=>{
+      const b=event.target.closest('button[data-vkt77-kind]');if(!b)return;
+      const species=b.dataset.vkt77Species,g=b.dataset.vkt77Gender,scene=MONG_ANH_SPECIES[species]?.[g]?.[b.dataset.vkt77Kind];if(!scene)return;
+      vkt77Act('mong_anh_tri_giac_rc77',{kind:b.dataset.vkt77Kind},(pet)=>vkt77Show(scene,pet,species));
+    });
+    vkt77Gender.addEventListener('click',(event)=>{
+      const b=event.target.closest('button[data-vkt77-set]');if(!b)return;
+      vkt77Act('mong_anh_gioi_tinh_rc77',{gender:b.dataset.vkt77Set},()=>mod.ui?.toast?.('Đã chọn Mộng Ảnh '+(b.dataset.vkt77Set==='nam'?'nam':'nữ')+'.'));
+    });
+    const vkt77Refresh=(pet,run,month)=>{
+      const species=pet?mongAnhSpeciesOf(pet.template):null;
+      vkt77.hidden=!species;if(!species)return null;
+      const data=run?.modData?.[MOD_ID]||{},info=MONG_ANH_SPECIES[species],gi=mongAnhGender(run,data,pet,species),trust=mongAnhTrust(run,data,pet,species);
+      const scope=petCompanionScope(run),a=data.lyLongTriGiacRc51?.[pet.id],b=data.mongAnhRc77?.[pet.id];
+      const used=(a?.scope===scope&&a.month===month)||(b?.scope===scope&&b.month===month);
+      vkt77Title.textContent=`Mộng Ảnh · ${info.name}${gi.gender?' · '+(gi.gender==='nam'?'nam':'nữ'):''}`;
+      vkt77Status.textContent=`Tín Nhiệm ${trust}/100`+(month===null?' · Chưa có API tháng game':used?' · Đã Tri giác tháng này':' · Còn 1 lượt tháng này');
+      const portrait=gi.gender?mongAnhPortrait(species,gi.gender):null;
+      if(portrait){const src=artSource(portrait);if(vkt77Img.dataset.src!==src){vkt77Img.dataset.src=src;vkt77Img.hidden=false;vkt77Img.src=src;}}else vkt77Img.hidden=true;
+      const gkey=gi.source+'|'+gi.gender+'|'+(vkt36BeastBusy?1:0);
+      if(vkt77Gender.dataset.key!==gkey){vkt77Gender.dataset.key=gkey;vkt77Gender.replaceChildren();
+        if(!gi.locked){
+          const lab=document.createElement('span');lab.textContent=gi.source==='chua_chon'?'Chọn Mộng Ảnh (một lần):':'Đổi Mộng Ảnh:';vkt77Gender.append(lab);
+          for(const [g,t] of [['nu','Nữ'],['nam','Nam']]){if(g===gi.gender)continue;const x=document.createElement('button');x.type='button';x.dataset.vkt77Set=g;x.textContent=t;x.disabled=vkt36BeastBusy;
+            x.style.cssText='padding:3px 10px;border:1px solid #9e8570;border-radius:4px;background:#f3ead8;color:#542b24;cursor:pointer';vkt77Gender.append(x);}
+        }else if(gi.source==='ca_the'){const s=document.createElement('span');s.textContent='Theo giới tính của cá thể.';s.style.opacity='.75';vkt77Gender.append(s);}
+      }
+      vkt77Buttons.replaceChildren();
+      if(gi.gender)for(const [kind,sc] of Object.entries(info[gi.gender])){
+        const x=document.createElement('button');x.type='button';x.dataset.vkt77Kind=kind;x.dataset.vkt77Species=species;x.dataset.vkt77Gender=gi.gender;
+        x.textContent=trust>=sc.min?sc.label:`${sc.label} · cần ${sc.min}`;x.disabled=vkt36BeastBusy||used||month===null||!!run?.tran||trust<sc.min;
+        x.style.cssText='padding:7px 4px;min-height:36px;cursor:pointer;border:1px solid #9e8570;border-radius:4px;background:#efe0f0;color:#542b24;white-space:normal';vkt77Buttons.append(x);
+      }
+      return gi;
+    };
+    vkt36BeastBox.append(vkt36BeastTitle,vkt36BeastSelect,vkt36BeastStatus,vkt36BeastButtons,vkt51Tg,vkt77,vkt36BeastNote);
     portal.append(vkt36BeastBox);
     let vkt36BeastOpen=false,vkt36BeastBusy=false;
     const vkt36BeastPets=()=>((getState()?.run?.nhanVat?.familiars)||[])
@@ -4798,10 +5040,14 @@
       for(const button of vkt36BeastButtons.children)button.disabled=vkt36BeastBusy||!pet||used||month===null||!!run?.tran;
       const isLong=!!pet&&Object.prototype.hasOwnProperty.call(BEAST20_LY_LONG,String(pet.template));
       vkt51Tg.hidden=!isLong;
+      const mongGi=vkt77Refresh(pet,run,month);
+      // Mộng Ảnh nam: ẩn 4 Tri giác nữ cũ (tranh nữ) để không dùng sai giới; giữ Tâm sự.
+      vkt51TgButtons.hidden=isLong&&mongGi?.gender==='nam';
       if(isLong){
         const tRow=run?.modData?.[MOD_ID]?.beastTrustV1?.[pet.id],tgRow=run?.modData?.[MOD_ID]?.lyLongTriGiacRc51?.[pet.id];
         const lt=tRow?.scope===scope?Math.max(0,Math.min(100,Math.floor(Number(tRow.trust)||0))):0;
-        const tgUsed=tgRow?.scope===scope&&tgRow.month===month;
+        const m77Row=run?.modData?.[MOD_ID]?.mongAnhRc77?.[pet.id];
+        const tgUsed=(tgRow?.scope===scope&&tgRow.month===month)||(m77Row?.scope===scope&&m77Row.month===month);
         vkt51TgStatus.textContent=`Tín Nhiệm Tâm Giao ${lt}/100`+(month===null?' · Chưa có API tháng game':tgUsed?' · Đã Tri giác tháng này':' · Còn 1 lượt tháng này');
         for(const b of vkt51TgButtons.children){const sc=LY_LONG_TRI_GIAC[b.dataset.vkt51Tg];
           b.textContent=lt>=sc.min?sc.label:`${sc.label} · cần ${sc.min}`;
@@ -6073,12 +6319,12 @@
   // và giao diện dùng fallback (ảnh cũ đúng nhân vật hoặc chữ). Khi nhận manifest Cloudinary đã xác minh: thêm vào VKT_ART_READY
   // (tên file → URL có phiên bản). Không đoán URL, không ghi đè public ID cũ.
   const VKT_ART_PLAN = Object.freeze({
-    ngu_thu:{name:'Ngự thú mở rộng',total:36,files:Object.freeze(['bich_lan_mang_hoa_hinh_nam.webp','bich_lan_mang_hoa_hinh_nu.webp','bich_lan_mang_hoa_hinh_nu_so_duoi.webp','bich_lan_mang_hoa_hinh_nu_xoa_dau.webp','bich_lan_mang_nam_hug.webp','bich_lan_mang_nam_lap.webp','liet_khong_ung_hoa_hinh_nam.webp','liet_khong_ung_hoa_hinh_nu.webp','liet_khong_ung_hoa_hinh_nu_so_canh.webp','liet_khong_ung_hoa_hinh_nu_xoa_dau.webp','liet_khong_ung_nam_hug.webp','liet_khong_ung_nam_lap.webp','ly_long_v2_hoa_hinh_nam.webp','ly_long_v2_hoa_hinh_nu.webp','ly_long_v2_nam_lap.webp','ly_long_v2_nam_vuot_sung.webp','ly_long_v2_nu_thuy_lien.webp','ly_long_v2_nu_tra_dao.webp','phan_son_ho_hoa_hinh_nam.webp','phan_son_ho_hoa_hinh_nu.webp','phan_son_ho_hoa_hinh_nu_so_duoi.webp','phan_son_ho_hoa_hinh_nu_so_tai.webp','phan_son_ho_nam_hug.webp','phan_son_ho_nam_lap.webp'])},
+    ngu_thu:{name:'Ngự thú mở rộng',total:36,files:Object.freeze(['bich_lan_mang_hoa_hinh_nam.webp','bich_lan_mang_hoa_hinh_nu.webp','bich_lan_mang_hoa_hinh_nu_so_duoi.webp','bich_lan_mang_hoa_hinh_nu_xoa_dau.webp','bich_lan_mang_nam_hug.webp','bich_lan_mang_nam_lap.webp','hoa_loan_hoa_hinh_nam.webp','hoa_loan_hoa_hinh_nu.webp','hoa_loan_hoa_hinh_nu_so_canh.webp','hoa_loan_hoa_hinh_nu_xoa_dau.webp','hoa_loan_nam_hong_vu.webp','hoa_loan_nam_lap.webp','huyen_quy_hoa_hinh_nam.webp','huyen_quy_hoa_hinh_nu.webp','huyen_quy_hoa_hinh_nu_so_mai.webp','huyen_quy_hoa_hinh_nu_xoa_dau.webp','huyen_quy_nam_lap.webp','huyen_quy_nam_luan_dao.webp','liet_khong_ung_hoa_hinh_nam.webp','liet_khong_ung_hoa_hinh_nu.webp','liet_khong_ung_hoa_hinh_nu_so_canh.webp','liet_khong_ung_hoa_hinh_nu_xoa_dau.webp','liet_khong_ung_nam_hug.webp','liet_khong_ung_nam_lap.webp','ly_long_v2_hoa_hinh_nam.webp','ly_long_v2_hoa_hinh_nu.webp','ly_long_v2_nam_lap.webp','ly_long_v2_nam_vuot_sung.webp','ly_long_v2_nu_thuy_lien.webp','ly_long_v2_nu_tra_dao.webp','phan_son_ho_hoa_hinh_nam.webp','phan_son_ho_hoa_hinh_nu.webp','phan_son_ho_hoa_hinh_nu_so_duoi.webp','phan_son_ho_hoa_hinh_nu_so_tai.webp','phan_son_ho_nam_hug.webp','phan_son_ho_nam_lap.webp'])},
     ta_mach_hau_truyen:{name:'Hậu truyện Tà Mạch',total:16,files:Object.freeze(['thanh_nu_chanh_dao_hau_truyen_ho_dao.webp','thanh_nu_chanh_dao_hau_truyen_hoa_giai.webp','thanh_nu_chanh_dao_hau_truyen_tai_ngo.webp','thanh_nu_chanh_dao_hau_truyen_tu_do.webp','thanh_nu_ma_mon_hau_truyen_ho_dao.webp','thanh_nu_ma_mon_hau_truyen_hoa_giai.webp','thanh_nu_ma_mon_hau_truyen_tai_ngo.webp','thanh_nu_ma_mon_hau_truyen_tu_do.webp','thanh_tu_chanh_dao_hau_truyen_ho_dao.webp','thanh_tu_chanh_dao_hau_truyen_hoa_giai.webp','thanh_tu_chanh_dao_hau_truyen_tai_ngo.webp','thanh_tu_chanh_dao_hau_truyen_tu_do.webp','thanh_tu_ma_mon_hau_truyen_ho_dao.webp','thanh_tu_ma_mon_hau_truyen_hoa_giai.webp','thanh_tu_ma_mon_hau_truyen_tai_ngo.webp','thanh_tu_ma_mon_hau_truyen_tu_do.webp'])},
     benh_kieu:{name:'Tương tác Bệnh Kiều',total:24,files:Object.freeze(['benh_kieu_an_nhan_nam_01.webp','benh_kieu_an_nhan_nam_02.webp','benh_kieu_an_nhan_nam_03.webp','benh_kieu_an_nhan_nu_01.webp','benh_kieu_an_nhan_nu_02.webp','benh_kieu_an_nhan_nu_03.webp','benh_kieu_chiem_huu_nam_01.webp','benh_kieu_chiem_huu_nam_02.webp','benh_kieu_chiem_huu_nam_03.webp','benh_kieu_chiem_huu_nu_01.webp','benh_kieu_chiem_huu_nu_02.webp','benh_kieu_chiem_huu_nu_03.webp','benh_kieu_dien_cuong_nam_01.webp','benh_kieu_dien_cuong_nam_02.webp','benh_kieu_dien_cuong_nam_03.webp','benh_kieu_dien_cuong_nu_01.webp','benh_kieu_dien_cuong_nu_02.webp','benh_kieu_dien_cuong_nu_03.webp','benh_kieu_on_nhu_nam_01.webp','benh_kieu_on_nhu_nam_02.webp','benh_kieu_on_nhu_nam_03.webp','benh_kieu_on_nhu_nu_01.webp','benh_kieu_on_nhu_nu_02.webp','benh_kieu_on_nhu_nu_03.webp'])},
     dong_phu:{name:'Bối cảnh động phủ',total:16,files:Object.freeze(['dong_phu_linh_hoa_vien_dem.webp','dong_phu_linh_hoa_vien_ngay.webp','dong_phu_linh_thu_vien_dem.webp','dong_phu_linh_thu_vien_ngay.webp','dong_phu_linh_tuyen_dem.webp','dong_phu_linh_tuyen_ngay.webp','dong_phu_mat_that_dem.webp','dong_phu_mat_that_ngay.webp','dong_phu_tam_dien_dem.webp','dong_phu_tam_dien_ngay.webp','dong_phu_thien_phong_dem.webp','dong_phu_thien_phong_ngay.webp','dong_phu_thu_phong_dem.webp','dong_phu_thu_phong_ngay.webp','dong_phu_vong_nguyet_dai_dem.webp','dong_phu_vong_nguyet_dai_ngay.webp'])},
-    dai_hon_le_hoi:{name:'Đại hôn và lễ hội',total:12,files:Object.freeze([])},
-    tien_kiep:{name:'Ký ức tiền kiếp',total:8,files:Object.freeze([])},
+    dai_hon_le_hoi:{name:'Đại hôn và lễ hội',total:12,files:Object.freeze(['dai_hon_chanh_dao_nam.webp','dai_hon_chanh_dao_nu.webp','dai_hon_ma_mon_nam.webp','dai_hon_ma_mon_nu.webp','le_hoi_hoa_dang_xuan_nam.webp','le_hoi_hoa_dang_xuan_nu.webp','le_hoi_nguyen_tieu_nam.webp','le_hoi_nguyen_tieu_nu.webp','le_hoi_that_tich_nam.webp','le_hoi_that_tich_nu.webp','le_hoi_trung_thu_nam.webp','le_hoi_trung_thu_nu.webp'])},
+    tien_kiep:{name:'Ký ức tiền kiếp',total:8,files:Object.freeze(['tien_kiep_co_nhan_tai_ngo_nam.webp','tien_kiep_co_nhan_tai_ngo_nu.webp','tien_kiep_di_vat_tinh_thuc_nam.webp','tien_kiep_di_vat_tinh_thuc_nu.webp','tien_kiep_linh_thu_doi_chu_nam.webp','tien_kiep_linh_thu_doi_chu_nu.webp','tien_kiep_loi_hua_luan_hoi_nam.webp','tien_kiep_loi_hua_luan_hoi_nu.webp'])},
   });
   const VKT_ART_READY = Object.freeze({
     'benh_kieu_an_nhan_nam_01.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/benh_kieu_an_nhan_nam_01.webp',
@@ -6137,8 +6383,65 @@
     'thanh_tu_ma_mon_hau_truyen_hoa_giai.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/thanh_tu_ma_mon_hau_truyen_hoa_giai.webp',
     'thanh_tu_ma_mon_hau_truyen_tai_ngo.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/thanh_tu_ma_mon_hau_truyen_tai_ngo.webp',
     'thanh_tu_ma_mon_hau_truyen_tu_do.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1/thanh_tu_ma_mon_hau_truyen_tu_do.webp',
+    'bich_lan_mang_hoa_hinh_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918120/tien_duyen_mo_rong_112/bich_lan_mang_hoa_hinh_nam.webp',
+    'bich_lan_mang_hoa_hinh_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918103/tien_duyen_mo_rong_112/bich_lan_mang_hoa_hinh_nu.webp',
+    'bich_lan_mang_hoa_hinh_nu_so_duoi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918108/tien_duyen_mo_rong_112/bich_lan_mang_hoa_hinh_nu_so_duoi.webp',
+    'bich_lan_mang_hoa_hinh_nu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918098/tien_duyen_mo_rong_112/bich_lan_mang_hoa_hinh_nu_xoa_dau.webp',
+    'bich_lan_mang_nam_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918146/tien_duyen_mo_rong_112/bich_lan_mang_nam_hug.webp',
+    'bich_lan_mang_nam_lap.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918139/tien_duyen_mo_rong_112/bich_lan_mang_nam_lap.webp',
+    'dai_hon_chanh_dao_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918268/tien_duyen_mo_rong_112/dai_hon_chanh_dao_nam.webp',
+    'dai_hon_chanh_dao_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918249/tien_duyen_mo_rong_112/dai_hon_chanh_dao_nu.webp',
+    'dai_hon_ma_mon_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918254/tien_duyen_mo_rong_112/dai_hon_ma_mon_nam.webp',
+    'dai_hon_ma_mon_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918244/tien_duyen_mo_rong_112/dai_hon_ma_mon_nu.webp',
+    'hoa_loan_hoa_hinh_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918189/tien_duyen_mo_rong_112/hoa_loan_hoa_hinh_nam.webp',
+    'hoa_loan_hoa_hinh_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918221/tien_duyen_mo_rong_112/hoa_loan_hoa_hinh_nu.webp',
+    'hoa_loan_hoa_hinh_nu_so_canh.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918231/tien_duyen_mo_rong_112/hoa_loan_hoa_hinh_nu_so_canh.webp',
+    'hoa_loan_hoa_hinh_nu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918226/tien_duyen_mo_rong_112/hoa_loan_hoa_hinh_nu_xoa_dau.webp',
+    'hoa_loan_nam_hong_vu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918216/tien_duyen_mo_rong_112/hoa_loan_nam_hong_vu.webp',
+    'hoa_loan_nam_lap.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918237/tien_duyen_mo_rong_112/hoa_loan_nam_lap.webp',
+    'huyen_quy_hoa_hinh_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918157/tien_duyen_mo_rong_112/huyen_quy_hoa_hinh_nam.webp',
+    'huyen_quy_hoa_hinh_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918162/tien_duyen_mo_rong_112/huyen_quy_hoa_hinh_nu.webp',
+    'huyen_quy_hoa_hinh_nu_so_mai.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918209/tien_duyen_mo_rong_112/huyen_quy_hoa_hinh_nu_so_mai.webp',
+    'huyen_quy_hoa_hinh_nu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918205/tien_duyen_mo_rong_112/huyen_quy_hoa_hinh_nu_xoa_dau.webp',
+    'huyen_quy_nam_lap.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918195/tien_duyen_mo_rong_112/huyen_quy_nam_lap.webp',
+    'huyen_quy_nam_luan_dao.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918200/tien_duyen_mo_rong_112/huyen_quy_nam_luan_dao.webp',
+    'le_hoi_hoa_dang_xuan_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918260/tien_duyen_mo_rong_112/le_hoi_hoa_dang_xuan_nam.webp',
+    'le_hoi_hoa_dang_xuan_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918297/tien_duyen_mo_rong_112/le_hoi_hoa_dang_xuan_nu.webp',
+    'le_hoi_nguyen_tieu_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918286/tien_duyen_mo_rong_112/le_hoi_nguyen_tieu_nam.webp',
+    'le_hoi_nguyen_tieu_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918292/tien_duyen_mo_rong_112/le_hoi_nguyen_tieu_nu.webp',
+    'le_hoi_that_tich_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918274/tien_duyen_mo_rong_112/le_hoi_that_tich_nam.webp',
+    'le_hoi_that_tich_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918279/tien_duyen_mo_rong_112/le_hoi_that_tich_nu.webp',
+    'le_hoi_trung_thu_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918315/tien_duyen_mo_rong_112/le_hoi_trung_thu_nam.webp',
+    'le_hoi_trung_thu_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918321/tien_duyen_mo_rong_112/le_hoi_trung_thu_nu.webp',
+    'liet_khong_ung_hoa_hinh_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918021/tien_duyen_mo_rong_112/liet_khong_ung_hoa_hinh_nam.webp',
+    'liet_khong_ung_hoa_hinh_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918056/tien_duyen_mo_rong_112/liet_khong_ung_hoa_hinh_nu.webp',
+    'liet_khong_ung_hoa_hinh_nu_so_canh.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918062/tien_duyen_mo_rong_112/liet_khong_ung_hoa_hinh_nu_so_canh.webp',
+    'liet_khong_ung_hoa_hinh_nu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918051/tien_duyen_mo_rong_112/liet_khong_ung_hoa_hinh_nu_xoa_dau.webp',
+    'liet_khong_ung_nam_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918041/tien_duyen_mo_rong_112/liet_khong_ung_nam_hug.webp',
+    'liet_khong_ung_nam_lap.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918046/tien_duyen_mo_rong_112/liet_khong_ung_nam_lap.webp',
+    'ly_long_v2_hoa_hinh_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918133/tien_duyen_mo_rong_112/ly_long_v2_hoa_hinh_nam.webp',
+    'ly_long_v2_hoa_hinh_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918126/tien_duyen_mo_rong_112/ly_long_v2_hoa_hinh_nu.webp',
+    'ly_long_v2_nam_lap.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918151/tien_duyen_mo_rong_112/ly_long_v2_nam_lap.webp',
+    'ly_long_v2_nam_vuot_sung.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918174/tien_duyen_mo_rong_112/ly_long_v2_nam_vuot_sung.webp',
+    'ly_long_v2_nu_thuy_lien.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918179/tien_duyen_mo_rong_112/ly_long_v2_nu_thuy_lien.webp',
+    'ly_long_v2_nu_tra_dao.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918167/tien_duyen_mo_rong_112/ly_long_v2_nu_tra_dao.webp',
+    'phan_son_ho_hoa_hinh_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918087/tien_duyen_mo_rong_112/phan_son_ho_hoa_hinh_nam.webp',
+    'phan_son_ho_hoa_hinh_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918074/tien_duyen_mo_rong_112/phan_son_ho_hoa_hinh_nu.webp',
+    'phan_son_ho_hoa_hinh_nu_so_duoi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918069/tien_duyen_mo_rong_112/phan_son_ho_hoa_hinh_nu_so_duoi.webp',
+    'phan_son_ho_hoa_hinh_nu_so_tai.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918092/tien_duyen_mo_rong_112/phan_son_ho_hoa_hinh_nu_so_tai.webp',
+    'phan_son_ho_nam_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918081/tien_duyen_mo_rong_112/phan_son_ho_nam_hug.webp',
+    'phan_son_ho_nam_lap.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918114/tien_duyen_mo_rong_112/phan_son_ho_nam_lap.webp',
+    'tien_kiep_co_nhan_tai_ngo_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918303/tien_duyen_mo_rong_112/tien_kiep_co_nhan_tai_ngo_nam.webp',
+    'tien_kiep_co_nhan_tai_ngo_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918307/tien_duyen_mo_rong_112/tien_kiep_co_nhan_tai_ngo_nu.webp',
+    'tien_kiep_di_vat_tinh_thuc_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918326/tien_duyen_mo_rong_112/tien_kiep_di_vat_tinh_thuc_nam.webp',
+    'tien_kiep_di_vat_tinh_thuc_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918352/tien_duyen_mo_rong_112/tien_kiep_di_vat_tinh_thuc_nu.webp',
+    'tien_kiep_linh_thu_doi_chu_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918343/tien_duyen_mo_rong_112/tien_kiep_linh_thu_doi_chu_nam.webp',
+    'tien_kiep_linh_thu_doi_chu_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918348/tien_duyen_mo_rong_112/tien_kiep_linh_thu_doi_chu_nu.webp',
+    'tien_kiep_loi_hua_luan_hoi_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918338/tien_duyen_mo_rong_112/tien_kiep_loi_hua_luan_hoi_nam.webp',
+    'tien_kiep_loi_hua_luan_hoi_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918332/tien_duyen_mo_rong_112/tien_kiep_loi_hua_luan_hoi_nu.webp',
   });
-  const VKT_ART_URL_OK = /^https:\/\/res\.cloudinary\.com\/y9t6jwmc\/image\/upload\/v\d+\/[a-z0-9_]+\.webp$/;
+  // RC77: cho phép đúng một thư mục đã duyệt (tien_duyen_mo_rong_112/).
+  const VKT_ART_URL_OK = /^https:\/\/res\.cloudinary\.com\/y9t6jwmc\/image\/upload\/v\d+\/(?:tien_duyen_mo_rong_112\/)?[a-z0-9_]+\.webp$/;
   function vktPlanArtStatus(file) {
     const url = VKT_ART_READY[file];
     if (typeof url === 'string' && VKT_ART_URL_OK.test(url) && url.endsWith('/' + file)) return 'ready';
@@ -6336,6 +6639,104 @@
     const off = tt.on?.('timePass', () => { if (!busy) paint(); });
     return () => { try { typeof off === 'function' && off(); } catch (_) {} };
   }
+  // RC77 · Bảng Lễ hội · Đại hôn · Tiền kiếp. Chỉ đọc state để vẽ; mọi thay đổi qua modAction.
+  function vktMountLeHoi(el, tt, mod) {
+    el.replaceChildren();
+    const root = document.createElement('section'); root.style.cssText = 'display:grid;gap:12px;max-width:700px;font:14px/1.45 system-ui,sans-serif;color:var(--muc,#432e25)';
+    const p = (text, css = '') => { const x = document.createElement('p'); x.style.cssText = 'margin:0;' + css; x.textContent = text; return x; };
+    const h3 = (text) => { const x = document.createElement('h3'); x.style.cssText = 'margin:4px 0 0;font-size:15px'; x.textContent = text; return x; };
+    const img = (file, wide) => { const src = file ? vktArtIfKnown(file) : null; if (!src) return null;
+      const i = document.createElement('img'); i.loading = 'lazy'; i.alt = ''; i.src = src; i.onerror = () => i.remove(); i.dataset.vktLeHoiArt = file;
+      i.style.cssText = `display:block;width:100%;max-height:${wide ? '360px' : '300px'};aspect-ratio:16/9;object-fit:contain;border-radius:8px;background:rgba(160,140,110,.15)`; return i; };
+    const btn = (label, fn, enabled = true) => { const x = document.createElement('button'); x.type = 'button'; x.textContent = label; x.disabled = busy || !enabled;
+      x.style.cssText = 'padding:6px 10px;min-height:34px;border:1px solid #9e8570;border-radius:4px;background:#f3ead8;color:#542b24;cursor:pointer'; x.addEventListener('click', fn); return x; };
+    const sel = (pairs, value) => { const s = document.createElement('select'); for (const [v, t] of pairs) { const o = document.createElement('option'); o.value = v; o.textContent = t; s.append(o); } if (value != null) s.value = value; return s; };
+    const box = () => { const d = document.createElement('div'); d.style.cssText = 'display:grid;gap:6px;padding:8px;border:1px solid #bfae94;border-radius:8px;background:#f5ecda'; return d; };
+    root.append(p('Chỉ dành cho Đạo Lữ đã kết trong game. Mod không tự kết đôi, không đổi danh phận hay hảo cảm của game, không thưởng vật phẩm/tu vi; chỉ ghi kỷ niệm và hiện tranh.', 'font-size:12.5px;opacity:.85'));
+    const body = document.createElement('div'); body.style.cssText = 'display:grid;gap:12px';
+    const status = document.createElement('p'); status.setAttribute('role', 'status'); status.style.cssText = 'margin:0;min-height:1.4em';
+    root.append(body, status); el.append(root);
+    let busy = false, armed = '', shown = null;
+    async function call(action, args, after) {
+      if (busy) return; busy = true; paint();
+      try { const r = tt.game?.modAction?.(MOD_ID, action, args); if (r && typeof r.then === 'function') await r; status.textContent = ''; after?.(); }
+      catch (e) { status.textContent = 'Không thực hiện được: ' + String(e?.message || e).slice(0, 160); }
+      finally { busy = false; armed = ''; paint(); }
+    }
+    function paint() {
+      const run = tt.state?.()?.run, data = run?.modData?.[MOD_ID] || {};
+      body.replaceChildren();
+      if (!run?.nhanVat) { body.append(p('Vào kiếp để xem.')); return; }
+      const petCore = tt.core?.['familiar/pet'] || tt.core?.['familiar/index'];
+      const td = tdScopeData(run, data), y = Math.floor(Number(run.nam) || 0), moy = tdMonthOfYear(petCore, run), partners = tdPartners(run);
+      const pname = (id) => String(run.npc?.[id]?.ten || id).slice(0, 48);
+      // Lễ hội
+      const fb = box(); fb.dataset.vktLeHoi = 'fest'; fb.append(h3('Lễ hội'));
+      fb.append(p('Lịch của mod theo tháng game: ' + Object.values(TD_FESTIVALS).map(f => `${f.name} tháng ${f.month}`).join(' · ') + '.', 'font-size:12.5px;opacity:.85'));
+      const fest = moy === null ? null : tdFestivalNow(moy);
+      if (moy === null) fb.append(p('Chưa đọc được tháng game.'));
+      else if (!fest) fb.append(p(`Hiện là tháng ${moy}. Chưa đến mùa lễ hội.`));
+      else {
+        const f = TD_FESTIVALS[fest], done = td.fest[y + '|' + fest];
+        if (done) {
+          fb.append(p(`${f.name} năm nay: ${done.choice === 'nhan' ? 'đã cùng ' + pname(done.npc) + ' dự lễ' : 'đã từ chối lời mời của ' + pname(done.npc)}.`));
+          const g = run.npc?.[done.npc]?.gioiTinh; const im = done.choice === 'nhan' ? img(tdFestFile(fest, g), true) : null; if (im) fb.append(im);
+        } else if (!partners.length) fb.append(p(`Đang mùa ${f.name}, nhưng bạn chưa có Đạo Lữ.`));
+        else {
+          fb.append(p(`Đang mùa ${f.name}. Mỗi năm một lần, chọn người cùng dự:`));
+          for (const [id] of partners) { const line = document.createElement('div'); line.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center';
+            const nm = document.createElement('strong'); nm.textContent = pname(id); line.append(nm,
+              btn('Cùng dự lễ', () => call('le_hoi_rc77', {fest, npcId:id, choice:'nhan'})), btn('Từ chối', () => call('le_hoi_rc77', {fest, npcId:id, choice:'tu_choi'})));
+            fb.append(line); }
+        }
+      }
+      body.append(fb);
+      // Đại hôn
+      const wb = box(); wb.dataset.vktLeHoi = 'wed'; wb.append(h3('Đại hôn'));
+      wb.append(p('Nghi lễ cho Đạo Lữ đã kết, mỗi người một lần. Không đổi danh phận; chỉ là lễ và tranh kỷ niệm.', 'font-size:12.5px;opacity:.85'));
+      if (!partners.length) wb.append(p('Chưa có Đạo Lữ.'));
+      for (const [id, n] of partners) {
+        const w = td.wed[id], line = document.createElement('div'); line.style.cssText = 'display:grid;gap:5px';
+        if (w) { line.append(p(`${pname(id)} · đã cử hành Đại hôn (${w.style === 'ma_mon' ? 'Ma Môn' : 'Chính Đạo'}) năm ${w.year}.`)); const im = img(tdWeddingFile(w.style, n.gioiTinh), true); if (im) line.append(im); }
+        else { const row = document.createElement('div'); row.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center';
+          const nm = document.createElement('strong'); nm.textContent = pname(id);
+          const s = sel([['chanh_dao', 'Kiểu Chính Đạo'], ['ma_mon', 'Kiểu Ma Môn']], tdStyleHint(run, n)); s.dataset.vktWedStyle = id;
+          const isArmed = armed === 'wed:' + id;
+          row.append(nm, s, btn(isArmed ? 'Xác nhận cử hành' : 'Cử hành Đại hôn', () => {
+            if (!isArmed) { armed = 'wed:' + id; paint(); return; }
+            call('dai_hon_rc77', {npcId:id, style:s.value, confirmed:true}); }));
+          line.append(row); }
+        wb.append(line);
+      }
+      body.append(wb);
+      // Tiền kiếp
+      const pb = box(); pb.dataset.vktLeHoi = 'past'; pb.append(h3('Mộng Ảnh tiền kiếp'));
+      pb.append(p('Giấc mộng về một kiếp trước, mỗi năm một lần. Mod không khẳng định ai trong kiếp này là người trong mộng; nếu muốn, bạn tự liên tưởng tới một Đạo Lữ.', 'font-size:12.5px;opacity:.85'));
+      const used = td.past.year === y;
+      const gsel = sel([['nu', 'Bóng dáng nữ'], ['nam', 'Bóng dáng nam']]);
+      const lsel = sel([['', 'Không liên tưởng ai'], ...partners.map(([id]) => [id, 'Thấy giống ' + pname(id)])]);
+      const hasQuy = (run.nhanVat.familiars || []).some(f => f?.kind === 'thu' && mongAnhSpeciesOf(f.template) === 'huyen_quy');
+      const opts = document.createElement('div'); opts.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px'; opts.append(gsel, lsel); pb.append(opts);
+      const themes = document.createElement('div'); themes.style.cssText = 'display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px';
+      for (const [k, t] of Object.entries(TD_PAST)) {
+        const ok = !t.needs || hasQuy;
+        const b = btn(ok ? t.name : t.name + ' · cần Huyền Quy', () => call('tien_kiep_rc77', {theme:k, gender:gsel.value, link:lsel.value || undefined}, () => { shown = k; }), !used && ok);
+        b.dataset.vktPast = k; themes.append(b);
+      }
+      pb.append(themes, p(used ? 'Năm nay đã mộng một lần.' : 'Năm nay còn một giấc mộng.', 'font-size:12.5px;opacity:.8'));
+      const seen = Object.entries(td.past.seen).sort((a, b) => b[1].year - a[1].year);
+      const view = shown && td.past.seen[shown] ? [shown, td.past.seen[shown]] : seen[0];
+      if (view) { const [k, v] = view, t = TD_PAST[k]; const im = img(tdPastFile(k, v.gender), true); if (im) pb.append(im);
+        pb.append(p(t.text, 'line-height:1.55')); if (v.link && run.npc?.[v.link]) pb.append(p(TD_PAST_LINK.replace(/\{ten\}/g, pname(v.link)), 'font-size:12.5px;font-style:italic;opacity:.85')); }
+      if (seen.length > 1) { const again = document.createElement('div'); again.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px';
+        for (const [k] of seen) again.append(btn('Xem lại · ' + TD_PAST[k].name, () => { shown = k; paint(); })); pb.append(again); }
+      body.append(pb);
+      if (td.log.length) { const lb = box(); lb.append(h3('Sổ kỷ niệm')); for (const r of td.log.slice(-12).reverse()) lb.append(p(`Năm ${r.y} · ${r.t}`, 'font-size:12.5px')); body.append(lb); }
+    }
+    paint();
+    const off = tt.on?.('timePass', () => { if (!busy && !armed) paint(); });
+    return () => { try { typeof off === 'function' && off(); } catch (_) {} };
+  }
   // RC72 · Bảng Khôi phục dữ liệu linh thú. Chỉ đọc state để liệt kê; mọi thay đổi qua modAction 'khoi_phuc_linh_thu_rc72'.
   function vktMountPetRestore(el,tt,mod){
     el.replaceChildren();
@@ -6510,6 +6911,28 @@
       const cap=document.createElement('figcaption');cap.textContent=label;fig.append(im,cap);evGrid.append(fig);
     }
     evBox.addEventListener('toggle',()=>{if(!evBox.open)return;for(const im of evGrid.querySelectorAll('img[data-src]')){im.loading='lazy';im.src=im.dataset.src;im.removeAttribute('data-src');}});
+    // RC77: xem trước 56 tranh mở rộng (Ngự thú, lễ hội, Đại hôn, tiền kiếp). Chỉ tải khi mở.
+    const moBox=document.createElement('details');moBox.dataset.vktMoRong='1';const moSum=document.createElement('summary');
+    const moItems=[];
+    for(const [sp,info] of Object.entries(MONG_ANH_SPECIES))for(const g of ['nu','nam']){
+      moItems.push([mongAnhPortrait(sp,g),info.name+' · Mộng Ảnh '+(g==='nam'?'nam':'nữ'),'3/4']);
+      for(const sc of Object.values(info[g]))moItems.push([sc.art,info.name+' · '+(g==='nam'?'nam':'nữ')+' · '+sc.label,'16/9']);
+    }
+    for(const [k,f] of Object.entries(TD_FESTIVALS))for(const g of ['nu','nam'])moItems.push([tdFestFile(k,g),'Lễ hội · '+f.name+' · '+(g==='nam'?'nam':'nữ'),'16/9']);
+    for(const st of Object.keys(TD_WEDDING_TEXT))for(const g of ['nu','nam'])moItems.push([tdWeddingFile(st,g),'Đại hôn · '+(st==='ma_mon'?'Ma Môn':'Chính Đạo')+' · '+(g==='nam'?'nam':'nữ'),'16/9']);
+    for(const [k,t] of Object.entries(TD_PAST))for(const g of ['nu','nam'])moItems.push([tdPastFile(k,g),'Tiền kiếp · '+t.name+' · '+(g==='nam'?'nam':'nữ'),'16/9']);
+    const moList=moItems.filter(([f])=>f&&Object.prototype.hasOwnProperty.call(CLOUDINARY_ART,f));
+    moSum.textContent='Tranh Ngự thú, lễ hội, Đại hôn, tiền kiếp ('+moList.length+' ảnh, chỉ xem)';moBox.append(moSum);
+    const moNote=document.createElement('p');moNote.style.cssText='margin:6px 0;font-size:12.5px;opacity:.85';
+    moNote.textContent='Ngự thú: dùng trong mục Mộng Ảnh khi chọn đúng loài ở bảng Ngự thú. Lễ hội/Đại hôn/tiền kiếp: bảng "Lễ hội · Đại hôn · Tiền kiếp".';
+    const moGrid=document.createElement('div');moGrid.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px';
+    moBox.append(moNote,moGrid);root.append(moBox);
+    for(const [file,label,ratio] of moList){
+      const fig=document.createElement('figure');fig.dataset.vktMoRongPreview=file;fig.style.cssText='margin:0;display:grid;gap:3px;font:12px/1.25 system-ui,sans-serif';
+      const im=document.createElement('img');im.alt=label;im.title=label;im.dataset.src=artSource(file);im.style.cssText=`width:100%;aspect-ratio:${ratio};object-fit:contain;background:#eadfca;border-radius:4px`;
+      const cap=document.createElement('figcaption');cap.textContent=label;fig.append(im,cap);moGrid.append(fig);
+    }
+    moBox.addEventListener('toggle',()=>{if(!moBox.open)return;for(const im of moGrid.querySelectorAll('img[data-src]')){im.loading='lazy';im.src=im.dataset.src;im.removeAttribute('data-src');}});
     let rows=[],busy=false;
     const chosen=()=>rows.find(r=>r.kind+':'+r.id===select.value);
     function paint(){
@@ -9948,6 +10371,63 @@
         contextCore?.baoNguoiChoi?.(ctx,msg);
         return 'khong_tick';
       });
+      // RC77 · Lễ hội / Đại hôn / Tiền kiếp: chỉ ghi kỷ niệm của mod; không đổi danh phận, hảo cảm game, vật phẩm, tu vi.
+      const tdBase=(ctx)=>{const run=ctx?.run;if(!run?.nhanVat||run.tran||run.active)userError(tt,'Hãy vào kiếp và kết thúc sự kiện/chiến đấu trước.');return run;};
+      const tdPartner=(run,id)=>{const n=run.npc?.[id];
+        if(!n||n.song===false)userError(tt,'Người này không còn trên đời.');
+        if(n.danhPhan!=='dao_lu')userError(tt,'Chỉ dành cho Đạo Lữ đã kết trong game.');
+        if(n.gioiTinh!=='nam'&&n.gioiTinh!=='nu')userError(tt,'Chưa rõ giới tính người này.');return n;};
+      const tdName=(n)=>String(n?.ten||'Người ấy').slice(0,48);
+      mod.addAction('le_hoi_rc77',(ctx,args,h)=>{
+        const run=tdBase(ctx),fest=String(args?.fest||''),f=TD_FESTIVALS[fest];if(!f)userError(tt,'Lễ hội không hợp lệ.');
+        const moy=tdMonthOfYear(petCore,run);if(moy===null)userError(tt,'Không xác minh được tháng game.');
+        if(moy!==f.month)userError(tt,`${f.name} rơi vào tháng ${f.month}; hiện là tháng ${moy}.`);
+        const id=String(args?.npcId||''),n=tdPartner(run,id),choice=args?.choice==='tu_choi'?'tu_choi':'nhan';
+        const data=readModData(h),td=tdScopeData(run,data),y=Math.floor(Number(run.nam)||0),key=y+'|'+fest;
+        if(td.fest[key])userError(tt,`Năm nay đã qua ${f.name}.`);
+        td.fest[key]={npc:id,choice};
+        const msg=(choice==='nhan'?f.text:TD_FEST_DECLINE).replace(/\{ten\}/g,tdName(n));
+        td.log=[...td.log,{y,t:`${f.name} · ${tdName(n)} · ${choice==='nhan'?'cùng dự':'từ chối'}`}].slice(-40);
+        const next={...data,tienDuyenLeHoiV1:td};
+        // Nhỏ và chỉ trong mod: người mang Bệnh Kiều được cùng dự lễ thì yên lòng hơn một chút.
+        if(choice==='nhan'&&data.benhKieuV1){const bk=bkScopeData(run,data),r=bk.npcs[id];
+          if(r&&!r.ended){r.trust=Math.min(100,r.trust+3);r.obsession=Math.max(0,r.obsession-3);next.benhKieuV1=bk;}}
+        h.setData(next);
+        appendJourney(h,ctx,'dao_lu',msg.slice(0,145));contextCore?.baoNguoiChoi?.(ctx,msg);
+        return 'khong_tick';
+      });
+      mod.addAction('dai_hon_rc77',(ctx,args,h)=>{
+        const run=tdBase(ctx),id=String(args?.npcId||''),n=tdPartner(run,id),style=String(args?.style||'');
+        if(!TD_WEDDING_TEXT[style])userError(tt,'Kiểu Đại hôn không hợp lệ.');
+        if(args?.confirmed!==true)userError(tt,'Cần xác nhận cử hành Đại hôn.');
+        const data=readModData(h),td=tdScopeData(run,data);
+        if(td.wed[id])userError(tt,'Đã cử hành Đại hôn với người này.');
+        const y=Math.floor(Number(run.nam)||0);td.wed[id]={year:y,style};
+        td.log=[...td.log,{y,t:`Đại hôn · ${tdName(n)} · ${style==='ma_mon'?'Ma Môn':'Chính Đạo'}`}].slice(-40);
+        h.setData({...data,tienDuyenLeHoiV1:td});
+        const msg=TD_WEDDING_TEXT[style].replace(/\{ten\}/g,tdName(n));
+        appendJourney(h,ctx,'dao_lu',msg.slice(0,145));contextCore?.baoNguoiChoi?.(ctx,msg);
+        return 'khong_tick';
+      });
+      mod.addAction('tien_kiep_rc77',(ctx,args,h)=>{
+        const run=tdBase(ctx),theme=String(args?.theme||''),t=TD_PAST[theme];if(!t)userError(tt,'Mộng Ảnh không hợp lệ.');
+        const data=readModData(h),td=tdScopeData(run,data),y=Math.floor(Number(run.nam)||0);
+        if(td.past.year===y)userError(tt,'Mỗi năm chỉ một giấc Mộng Ảnh tiền kiếp.');
+        let gender=String(args?.gender||'');
+        if(t.needs==='huyen_quy'){
+          const pet=(run.nhanVat.familiars||[]).find(f=>f?.kind==='thu'&&mongAnhSpeciesOf(f.template)==='huyen_quy');
+          if(!pet)userError(tt,'Cần một Huyền Quy đồng hành.');
+          const g=mongAnhGender(run,data,pet,'huyen_quy').gender;if(g)gender=g;
+        }
+        if(gender!=='nam'&&gender!=='nu')userError(tt,'Chọn bóng dáng trong mộng là nam hay nữ.');
+        let link='';
+        if(args?.link){const id=String(args.link);tdPartner(run,id);link=id;}
+        td.past={year:y,seen:{...td.past.seen,[theme]:{year:y,gender,link}}};
+        td.log=[...td.log,{y,t:`Mộng Ảnh tiền kiếp · ${t.name}`}].slice(-40);
+        h.setData({...data,tienDuyenLeHoiV1:td});
+        appendJourney(h,ctx,'tien_kiep',`Mộng Ảnh tiền kiếp · ${t.name}`.slice(0,145));
+        return 'khong_tick';
+      });
       // Mỗi năm: không gặp thì chấp niệm tăng; ≥ 90 thì cảnh áp lực; 100 suốt 2 năm thì người ấy rời xa (trạng thái của mod).
       mod.addTickHook((ctx,years,h)=>{
         try{
@@ -10217,6 +10697,49 @@
       // Standalone receipt; no NPC changes, inventory reward, combat or save-schema migration.
       // RC51 · Tri giác Ly Long: 1 lượt/tháng/cá thể, cần Tín Nhiệm Tâm Giao đủ ngưỡng, +1 Tín Nhiệm.
       // Không đổi danh phận, không vật phẩm, không Hóa Hình thật. Biên nhận riêng: lyLongTriGiacRc51.
+      // RC77 · Mộng Ảnh 6 loài: chọn giới tính Mộng Ảnh (khi cá thể chưa có giới tính) và Tri giác 1 lượt/tháng (chung với Tri giác Ly Long cũ).
+      const mongAnhCheck=(ctx,args)=>{
+        const run=ctx?.run;
+        if(!run?.nhanVat||run.tran||run.active)userError(tt,'Hãy vào kiếp và kết thúc sự kiện/chiến đấu trước.');
+        if(args?.expectedSeed!==run.seed||args?.expectedKiep!==run.kiep)userError(tt,'Save hoặc kiếp đã đổi; hãy chọn lại Ngự thú.');
+        const id=String(args?.id||''),pet=(run.nhanVat.familiars||[]).find(f=>f?.id===id&&f.kind==='thu');
+        const species=pet?mongAnhSpeciesOf(pet.template):null;
+        if(!pet||pet.template!==args?.template||!species)userError(tt,'Chỉ hỗ trợ Ngự thú đang sở hữu thuộc 6 loài có Mộng Ảnh.');
+        return {run,pet,id,species,scope:petCompanionScope(run)};
+      };
+      mod.addAction('mong_anh_gioi_tinh_rc77',(ctx,args,h)=>{
+        const {run,pet,id,species,scope}=mongAnhCheck(ctx,args);
+        const g=String(args?.gender||'');if(g!=='nam'&&g!=='nu')userError(tt,'Giới tính Mộng Ảnh không hợp lệ.');
+        const data=readModData(h),cur=mongAnhGender(run,data,pet,species);
+        if(cur.source==='ca_the')userError(tt,'Cá thể này đã có giới tính trong game; Mộng Ảnh theo đúng giới tính đó.');
+        if(cur.locked)userError(tt,'Đã chọn giới tính Mộng Ảnh cho cá thể này.');
+        h.setData({...data,mongAnhGenderV1:{...beast20CopyObject(data.mongAnhGenderV1),[id]:{scope,gender:g}}});
+        return 'khong_tick';
+      });
+      mod.addAction('mong_anh_tri_giac_rc77',(ctx,args,h)=>{
+        const {run,pet,id,species,scope}=mongAnhCheck(ctx,args);
+        const month=petCompanionMonth(petCore,run);
+        if(month===null)userError(tt,'Không xác minh được tháng game; Tri giác tạm khóa.');
+        const data=readModData(h),g=mongAnhGender(run,data,pet,species).gender;
+        if(!g)userError(tt,'Hãy chọn giới tính Mộng Ảnh trước.');
+        const kind=String(args?.kind||''),table=MONG_ANH_SPECIES[species][g],scene=Object.prototype.hasOwnProperty.call(table,kind)?table[kind]:null;
+        if(!scene)userError(tt,'Tương tác Mộng Ảnh không hợp lệ.');
+        const trust=mongAnhTrust(run,data,pet,species);
+        if(trust<scene.min)userError(tt,`Cần Tín Nhiệm ${scene.min} để ${scene.label} (hiện ${trust}).`);
+        const oldA=data.lyLongTriGiacRc51?.[id],oldB=data.mongAnhRc77?.[id];
+        if((oldA?.scope===scope&&oldA.month===month)||(oldB?.scope===scope&&oldB.month===month))userError(tt,'Cá thể này đã Tri giác trong tháng này.');
+        let next={...data,mongAnhRc77:{...beast20CopyObject(data.mongAnhRc77),[id]:{scope,month,kind,gender:g,year:Math.floor(Number(run.nam)||0)}}};
+        if(species==='ly_long'){
+          const all=beast20CopyObject(data.beastTrustV1),prev=all[id]?.scope===scope?beast20CopyObject(all[id]):{scope,template:pet.template};
+          next={...next,beastTrustV1:{...all,[id]:{...prev,trust:Math.min(100,Math.max(0,Math.floor(Number(prev.trust)||0))+1)}}};
+        }else{
+          const all=beast20CopyObject(data.beastCompanionRc36),prev=all[id]?.scope===scope?beast20CopyObject(all[id]):{scope,month:-1,trust:0,history:[]};
+          next={...next,beastCompanionRc36:{...all,[id]:{...prev,trust:Math.min(100,Math.max(0,Math.floor(Number(prev.trust)||0))+1)}}};
+        }
+        h.setData(next);
+        appendJourney(h,ctx,'ngu_thu',`${String(pet.name||pet.template).slice(0,50)}: Mộng Ảnh · ${scene.label} · Tín Nhiệm ${Math.min(100,trust+1)}/100`.slice(0,145));
+        return 'khong_tick';
+      });
       mod.addAction('ly_long_tam_su_rc52',(ctx,args,h)=>{
         const {run,pet,id,scope}=beast20CheckAction(tt,ctx,args,petCore);
         const year=Math.floor(Number(run.nam)||0),talk=lyLongTalkFor(id,year);
@@ -10244,6 +10767,7 @@
         const receipts=beast20CopyObject(data.lyLongTriGiacRc51);
         const old=receipts[id]?.scope===scope?receipts[id]:null;
         if(old&&old.month===month)userError(tt,'Ly Long đã Tri giác trong tháng này.');
+        const m77=data.mongAnhRc77?.[id];if(m77&&m77.scope===scope&&m77.month===month)userError(tt,'Ly Long đã Tri giác trong tháng này.');
         const next=Math.min(100,trust+1);
         h.setData({...data,beastTrustV1:{...trustAll,[id]:{...prev,trust:next}},
           lyLongTriGiacRc51:{...receipts,[id]:{scope,month,kind,year:Math.floor(Number(run.nam)||0)}}});
@@ -11961,6 +12485,7 @@
         mount(el){return vkt36MountArtPanel(el,tt,mod);}});
       mod.ui.addPanel({id:'khoi_phuc_rc72',title:'Khôi phục dữ liệu & tài sản mod',fab:false,mount(el){return vktMountPetRestore(el,tt,mod);}});
       mod.ui.addPanel({id:'benh_kieu_rc76',title:'Bệnh Kiều · Tiên Duyên',fab:false,mount(el){return vktMountBenhKieu(el,tt,mod);}});
+      mod.ui.addPanel({id:'le_hoi_rc77',title:'Lễ hội · Đại hôn · Tiền kiếp',fab:false,mount(el){return vktMountLeHoi(el,tt,mod);}});
       try { vktInstallAssetGuard(tt, mod); } catch (error) { mod.log?.('[Tiên Duyên] Không bật được sao lưu tài sản:', String(error)); }
       vkt36LoadImages().then(ok=>{if(!ok)mod.log('[RC36] IndexedDB chưa khả dụng: ảnh riêng tạm thời chưa có.');});
       installFamiliarNativeBridge(tt, mod, getState);

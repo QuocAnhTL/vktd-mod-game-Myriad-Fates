@@ -35,6 +35,7 @@ function installVkt39Hub(tt, mod, panelDefs = new Map()) {
       {id:'familiar',name:'Ngự Thú & Họa Quyển',icon:'♧',desc:'Tương tác và xem kỷ niệm linh thú trong Tiên Tài',panel:'bang_tien_tai',tab:'linh',fold:'#vkt-pet-results'},
       {id:'art',name:'Ảnh tùy chỉnh',icon:'▧',desc:'Tải ảnh riêng cho NPC và linh thú',panel:'anh_rieng_rc36'},
       {id:'benh_kieu',name:'Bệnh Kiều',icon:'♡',desc:'Người mang Bệnh Kiều: ở bên, xoa dịu, đặt ranh giới',panel:'benh_kieu_rc76'},
+      {id:'le_hoi',name:'Lễ hội · Đại hôn',icon:'❀',desc:'Lễ hội theo tháng, Đại hôn cho Đạo Lữ, Mộng Ảnh tiền kiếp',panel:'le_hoi_rc77'},
       {id:'restore',name:'Khôi phục dữ liệu & tài sản mod',icon:'↺',desc:'Lấy lại công pháp, vật phẩm, linh thú, Tín Nhiệm khi mod lỗi làm game gỡ đồ',panel:'khoi_phuc_rc72'},
     ]},
     {group:'TU LUYỆN & NGỰ TRÙ',items:[

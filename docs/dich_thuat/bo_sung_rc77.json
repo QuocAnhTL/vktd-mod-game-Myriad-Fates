@@ -1,0 +1,392 @@
+[
+[
+"Lễ hội · Đại hôn · Tiền kiếp",
+"Festivals · Grand Wedding · Past Lives",
+"节庆 · 大婚 · 前世",
+0
+],
+[
+"Lễ hội · Đại hôn",
+"Festivals · Wedding",
+"节庆 · 大婚",
+0
+],
+[
+"Lễ hội theo tháng, Đại hôn cho Đạo Lữ, Mộng Ảnh tiền kiếp",
+"Monthly festivals, a grand wedding for Dao Companions, past-life Dream Images",
+"按月节庆、道侣大婚、前世梦影",
+0
+],
+[
+"Lễ hội",
+"Festivals",
+"节庆",
+0
+],
+[
+"Đại hôn",
+"Grand Wedding",
+"大婚",
+0
+],
+[
+"Mộng Ảnh tiền kiếp",
+"Past-Life Dream Image",
+"前世梦影",
+0
+],
+[
+"Sổ kỷ niệm",
+"Keepsake Log",
+"纪念簿",
+0
+],
+[
+"Nguyên Tiêu",
+"Lantern Festival",
+"元宵",
+0
+],
+[
+"Hoa đăng xuân",
+"Spring Lotus Lanterns",
+"春日花灯",
+0
+],
+[
+"Thất Tịch",
+"Qixi",
+"七夕",
+0
+],
+[
+"Trung Thu",
+"Mid-Autumn",
+"中秋",
+0
+],
+[
+"Cùng dự lễ",
+"Attend together",
+"一同赴会",
+0
+],
+[
+"Từ chối",
+"Decline",
+"婉拒",
+0
+],
+[
+"Cử hành Đại hôn",
+"Hold the grand wedding",
+"举行大婚",
+0
+],
+[
+"Xác nhận cử hành",
+"Confirm the ceremony",
+"确认举行",
+0
+],
+[
+"Kiểu Chính Đạo",
+"Righteous style",
+"正道礼制",
+0
+],
+[
+"Kiểu Ma Môn",
+"Demonic Sect style",
+"魔门礼制",
+0
+],
+[
+"Bóng dáng nữ",
+"Female figure",
+"女子身影",
+0
+],
+[
+"Bóng dáng nam",
+"Male figure",
+"男子身影",
+0
+],
+[
+"Không liên tưởng ai",
+"Think of no one",
+"不联想任何人",
+0
+],
+[
+"Cố nhân tái ngộ",
+"Reunion with an Old Friend",
+"故人重逢",
+0
+],
+[
+"Di vật tỉnh thức",
+"Awakened Keepsake",
+"遗物觉醒",
+0
+],
+[
+"Linh thú đợi chủ",
+"The Beast Who Waited",
+"灵兽候主",
+0
+],
+[
+"Lời hứa luân hồi",
+"Vow Across Rebirth",
+"轮回之约",
+0
+],
+[
+"Năm nay đã mộng một lần.",
+"You have already dreamed once this year.",
+"今年已入梦一次。",
+0
+],
+[
+"Năm nay còn một giấc mộng.",
+"One dream remains this year.",
+"今年尚余一梦。",
+0
+],
+[
+"Chưa có Đạo Lữ.",
+"No Dao Companion yet.",
+"尚无道侣。",
+0
+],
+[
+"Chưa đọc được tháng game.",
+"Cannot read the game month yet.",
+"尚无法读取游戏月份。",
+0
+],
+[
+"Chỉ dành cho Đạo Lữ đã kết trong game. Mod không tự kết đôi, không đổi danh phận hay hảo cảm của game, không thưởng vật phẩm/tu vi; chỉ ghi kỷ niệm và hiện tranh.",
+"Only for Dao Companions already bound in the game. The mod never pairs anyone automatically, never changes the game's relationship or affinity, and gives no items or cultivation; it only records keepsakes and shows art.",
+"仅限游戏中已结成的道侣。模组不会自动配对，不改游戏名分与好感，不奖励物品或修为；只记录纪念并显示画作。",
+0
+],
+[
+"Nghi lễ cho Đạo Lữ đã kết, mỗi người một lần. Không đổi danh phận; chỉ là lễ và tranh kỷ niệm.",
+"A ceremony for a bound Dao Companion, once per person. The relationship does not change; it is only a rite and a keepsake picture.",
+"为已结道侣举行的仪式，每人一次。名分不变，只是礼仪与纪念画。",
+0
+],
+[
+"Giấc mộng về một kiếp trước, mỗi năm một lần. Mod không khẳng định ai trong kiếp này là người trong mộng; nếu muốn, bạn tự liên tưởng tới một Đạo Lữ.",
+"A dream of a former life, once a year. The mod never claims anyone in this life is the person in the dream; if you wish, you may associate it with a Dao Companion yourself.",
+"梦见前世，每年一次。模组不断言今生何人即梦中人；若愿意，你可自行联想到某位道侣。",
+0
+],
+[
+"Mộng Ảnh minh họa: Ngự thú chưa Hóa Hình thật. 1 lượt Tri giác/tháng mỗi cá thể, +1 Tín Nhiệm.",
+"Illustrative Dream Image: the beast has not truly transformed. One Perception per beast per month, +1 Trust.",
+"梦影仅为示意：灵兽并未真正化形。每只每月一次感知，信任+1。",
+0
+],
+[
+"Mộng Ảnh minh họa — vẫn là Ngự thú, chưa Hóa Hình thật.",
+"Illustrative Dream Image — still a tamed beast, not truly transformed.",
+"梦影示意——仍是御兽，并未真正化形。",
+0
+],
+[
+"Chọn Mộng Ảnh (một lần):",
+"Choose the Dream Image (once):",
+"选择梦影（仅一次）：",
+0
+],
+[
+"Đổi Mộng Ảnh:",
+"Switch Dream Image:",
+"切换梦影：",
+0
+],
+[
+"Theo giới tính của cá thể.",
+"Follows this beast's own gender.",
+"依个体自身性别。",
+0
+],
+[
+"Nữ",
+"Female",
+"女",
+0
+],
+[
+"Nam",
+"Male",
+"男",
+0
+],
+[
+"Liệt Không Ưng",
+"Sky-Rending Hawk",
+"裂空鹰",
+0
+],
+[
+"Phần Sơn Hổ",
+"Mountain-Burning Tiger",
+"焚山虎",
+0
+],
+[
+"Bích Lân Mãng",
+"Jade-Scale Python",
+"碧鳞蟒",
+0
+],
+[
+"Vuốt cánh",
+"Stroke wings",
+"抚翼",
+0
+],
+[
+"Xoa tai",
+"Rub ears",
+"揉耳",
+0
+],
+[
+"Vuốt đuôi",
+"Stroke tail",
+"抚尾",
+0
+],
+[
+"Vuốt vảy đuôi",
+"Stroke tail scales",
+"抚尾鳞",
+0
+],
+[
+"Vuốt mai",
+"Stroke shell",
+"抚甲",
+0
+],
+[
+"Gối đầu",
+"Head on lap",
+"枕膝",
+0
+],
+[
+"Luận đạo",
+"Discuss the Dao",
+"论道",
+0
+],
+[
+"Nhận hồng vũ",
+"Accept a red feather",
+"收下红羽",
+0
+],
+[
+"Trà đạo",
+"Tea ceremony",
+"茶道",
+0
+],
+[
+"Thủy liên",
+"Water lotus",
+"水莲",
+0
+],
+[
+"Vuốt long giác",
+"Stroke dragon horns",
+"抚龙角",
+0
+],
+[
+"Phố đèn rằm tháng Giêng sáng rực. {ten} đưa bạn chén chè viên còn ấm, hai người lẫn vào dòng người ngắm đèn.",
+"The lantern street blazes on the first full moon. {ten} hands you a warm bowl of sweet rice balls, and the two of you vanish into the crowd admiring the lanterns.",
+"正月十五灯街通明。{ten}递给你一碗温热的汤圆，两人融入赏灯人潮。",
+1
+],
+[
+"Bên hồ xuân, {ten} thả một ngọn đèn sen rồi trao bạn ngọn thứ hai: \"Thả cùng ta, ước gì cũng được.\"",
+"By the spring lake, {ten} sets a lotus lantern afloat and hands you a second: \"Release it with me, wish for anything.\"",
+"春湖畔，{ten}放下一盏莲灯，又递给你一盏：“与我同放，许什么愿都好。”",
+1
+],
+[
+"Dưới dải Ngân Hà đêm Thất Tịch, {ten} đặt vào tay bạn một tín vật nhỏ, nói rất khẽ: \"Năm nào cũng muốn cùng ngươi ngắm sao.\"",
+"Beneath the Milky Way on Qixi night, {ten} places a small token in your hand and whispers: \"Every year, I want to watch the stars with you.\"",
+"七夕银河下，{ten}将一枚小信物放进你掌心，轻声道：“年年都想与你看星。”",
+1
+],
+[
+"Trăng rằm tháng Tám tròn vành. {ten} rót trà, bẻ đôi bánh nguyệt, hai người ngồi đến khi trăng lặn.",
+"The eighth-month moon is full. {ten} pours tea and breaks a mooncake in two; you sit together until the moon sets.",
+"八月十五月正圆。{ten}斟茶，掰开月饼，两人坐到月落。",
+1
+],
+[
+"Bạn khéo từ chối lời mời của {ten}. Người ấy gật đầu, chỉ dặn năm sau đừng quên.",
+"You gently decline {ten}'s invitation. They nod, only asking you not to forget next year.",
+"你婉拒了{ten}的邀约。对方点头，只叮嘱明年别忘了。",
+1
+],
+[
+"Nến hồng thắp sáng sảnh đường, lễ phục trắng bạc thêu mây. Bạn và {ten} cùng bái thiên địa, chén trà đầu tiên dâng nhau bằng hai tay.",
+"Pink candles light the hall; ceremonial robes of silver-white embroidered with clouds. You and {ten} bow to heaven and earth and offer each other the first cup of tea with both hands.",
+"红烛照亮厅堂，银白礼服绣着云纹。你与{ten}同拜天地，双手互奉第一盏茶。",
+1
+],
+[
+"Hắc y đỏ son, nến đỏ cháy suốt đêm. {ten} nâng chén rượu hợp cẩn: \"Từ nay thiên hạ có trách, cũng trách cả hai ta.\"",
+"Black robes trimmed in vermilion, red candles burning all night. {ten} raises the nuptial cup: \"From now on, if the world blames anyone, it blames us both.\"",
+"黑衣朱红，红烛彻夜。{ten}举起合卺酒：“从今往后，天下若要怪罪，便怪我们两个。”",
+1
+],
+[
+"Bạn tự thấy bóng dáng trong mộng có nét giống {ten}. Đó chỉ là cảm giác của riêng bạn — không có gì chứng minh hai người là một.",
+"You feel the figure in the dream resembles {ten}. That is only your own feeling — nothing proves they are the same person.",
+"你觉得梦中身影有几分像{ten}。那只是你自己的感觉——没有任何证据表明两人是同一人。",
+1
+],
+[
+"Trong mộng, dưới gốc đào cổ, một bóng người quay lại nhìn bạn. Gương mặt ấy mờ như sương, chỉ đôi mắt là quen đến lạ.",
+"In the dream, beneath an ancient peach tree, a figure turns to look at you. The face is misty, only the eyes strangely familiar.",
+"梦中古桃树下，一道身影回首望你。面容如雾，唯有那双眼熟悉得出奇。",
+0
+],
+[
+"Bạn mơ thấy một hộp di vật phủ bụi. Bàn tay ai đó nhặt lên mảnh ngọc cũ, và một đoạn ký ức không thuộc về kiếp này khẽ rung lên.",
+"You dream of a dusty box of keepsakes. Someone's hand lifts an old jade shard, and a memory not of this life faintly stirs.",
+"你梦见一只积尘的遗物匣。有人拾起旧玉片，一段不属于今生的记忆轻轻震颤。",
+0
+],
+[
+"Bên bến hồ trong mộng, Huyền Quy của bạn hóa thành người, ngồi đợi cạnh chồng cổ thư như đã đợi rất nhiều kiếp.",
+"At a dream lakeside pier, your Mystic Tortoise takes human form, waiting beside a stack of old scrolls as if it had waited for many lifetimes.",
+"梦中湖畔渡口，你的玄龟化作人形，守在一摞古书旁，仿佛已等了许多世。",
+0
+],
+[
+"Bên bờ sông luân hồi, có người đặt tay lên ngực hứa: \"Kiếp sau, ta vẫn sẽ tìm thấy ngươi.\" Bạn tỉnh dậy, lời hứa vẫn còn vang.",
+"On the bank of the river of rebirth, someone lays a hand on their heart and vows: \"Next life, I will still find you.\" You wake, the vow still echoing.",
+"轮回河畔，有人手抚心口许诺：“来世，我仍会找到你。”你醒来，誓言犹在耳边。",
+0
+],
+[
+"Tranh Ngự thú, lễ hội, Đại hôn, tiền kiếp (56 ảnh, chỉ xem)",
+"Beast, festival, wedding, past-life art (56 images, view only)",
+"御兽、节庆、大婚、前世画作（56张，仅供查看）",
+0
+]
+]
