@@ -1,7 +1,9 @@
 // RC75: sổ tranh mở rộng — mục pending không có URL, không đoán URL.
 const fs=require('fs');const s=fs.readFileSync(__dirname+'/base.js.part','utf8');
 const a=s.indexOf('  const VKT_ART_PLAN');const b=s.indexOf('  function vktSharedPortraitFile(');
-const F=new Function(s.slice(a,b)+';return {status:vktPlanArtStatus,url:vktPlanArtUrl,progress:vktPlanArtProgress,PLAN:VKT_ART_PLAN};')();
+// RC79: sổ tranh đọc URL từ CLOUDINARY_ART
+const c=s.indexOf('  const CLOUDINARY_ART = Object.freeze({');const e=s.indexOf('\n  });',c)+6;
+const F=new Function(s.slice(c,e)+s.slice(a,b)+';return {status:vktPlanArtStatus,url:vktPlanArtUrl,progress:vktPlanArtProgress,PLAN:VKT_ART_PLAN};')();
 const assert=require('assert/strict');
 const p=F.progress();
 assert.equal(p.total,112);assert.equal(p.ready,112,'RC77: đủ 112 ảnh trên cloud');

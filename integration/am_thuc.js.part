@@ -103,7 +103,7 @@
   }
   function ntRecentWedding(run) {
     const td = run?.modData?.van_kiep_tien_tai?.tienDuyenLeHoiV1, y = yearOf(run);
-    if (!td || typeof td !== 'object' || !td.wed) return [];
+    if (!td || typeof td !== 'object' || !td.wed || td.scope !== ntScopeKey(run)) return []; // RC79: không nhận lễ cưới của kiếp khác
     return Object.entries(td.wed).filter(([pid, w]) => w && Number.isFinite(Number(w.year)) && y - Number(w.year) <= 1 && y >= Number(w.year) && run.npc?.[pid]?.song !== false).map(([pid, w]) => [pid, Number(w.year)]);
   }
   // Lý do chưa mở tiệc (hiện TRƯỚC khi trừ món). '' = đủ điều kiện.
@@ -463,7 +463,7 @@
         // TD120 · NT: hé lộ khẩu vị, nhớ món đầu tiên, hồi ức khi mời lại đúng món ấy (sau ≥1 năm), đáp lễ sau 3 bữa.
         let extra='';
         if(!nt.known[npcId]){nt.known[npcId]=true;extra+=` Khẩu vị của ${n.ten}: ${NT_TASTE[taste]}.`;nt.scenes=[...nt.scenes,{k:'thu_vi',y:year}].slice(-4);}
-        if(match)extra+=' Món hợp ý (hiệu quả ×1,5 trong trần năm).';
+        if(match)extra+=' Món hợp ý, hiệu quả gấp rưỡi, không vượt trần.';
         nt.meals[npcId]=(nt.meals[npcId]||0)+1;
         const first=nt.first[npcId];
         if(!first)nt.first[npcId]={code:r.code,y:year};

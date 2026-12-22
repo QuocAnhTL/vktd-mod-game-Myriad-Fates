@@ -1,24 +1,24 @@
 {
   "schema": 1,
   "id": "van_kiep_tien_tai",
-  "version": "2.0.0-beta.2-rc.78",
+  "version": "2.0.0-beta.2-rc.79",
   "released": "2026-12-22",
   "min_game": "0.3.3",
-  "notes": "TD120: Động Phủ · Duyên mộng, Bệnh Kiều 16 chương; hồ sơ Dịch Ước, hậu truyện Tà Mạch, Đại Hôn mở rộng, khẩu vị & yến tiệc, nghị sự năm phe Khai Tông.",
+  "notes": "Sửa chữ dính ở Động Phủ · Duyên mộng; bổ sung bản dịch EN/ZH; sửa Hôn yến nhận nhầm lễ cưới kiếp trước.",
   "changelog": [
+    "Sửa bảng Động Phủ; bổ sung bản dịch EN/ZH; sửa Hôn yến.",
     "TD120: Động Phủ, Bệnh Kiều 16 chương, Duyên mộng; DU, TM, DH, NT, KT (60 cảnh chờ ảnh).",
     "Mộng Ảnh 6 loài Ngự thú; Lễ hội theo tháng, Đại hôn, Mộng Ảnh tiền kiếp; 56 ảnh.",
     "Sao lưu & khôi phục tài sản mod; chuộc người, tái ngộ; Bệnh Kiều; 56 ảnh.",
     "Hồ sơ người từng bị giữ; sổ tranh mở rộng (pending).",
-    "Tắt làm mờ nền trung tâm theo mặc định (máy yếu bị đơ khi mở).",
-    "Đồng Sinh Đan cùng giới; tranh Giam Giữ cho mọi người bị giữ."
+    "Tắt làm mờ nền trung tâm theo mặc định (máy yếu bị đơ khi mở)."
   ],
   "page": "https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates",
   "packages": {
     "install": {
       "url": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/tien_duyen_cai_dat.zip",
-      "size": 13982254,
-      "sha256": "7296db1fc75d8ac2c403d50043f9caf94fcbe84e8018cefd9d4dfcd00b8ab187"
+      "size": 13994079,
+      "sha256": "535d956d98c789a769643303e9673d1a8738f3769fd19b94b0b6d91d10197c75"
     }
   },
   "previous": []

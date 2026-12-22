@@ -1,0 +1,1400 @@
+[
+[
+"Mâm cơm gia đình quây quần bên bếp lửa, ánh đèn ấm. Ai cũng gắp cho người bên cạnh trước.",
+"The family gathers by the hearth in warm lamplight. Everyone serves the person beside them first.",
+"一家人围坐灶火旁，灯光温暖。人人都先给身边人夹菜。",
+0
+],
+[
+"Bàn tiệc cưới bày đôi chén hợp cẩn dưới rèm lụa đỏ son. Khách khứa nâng chén chúc phúc.",
+"Paired nuptial cups stand beneath vermilion silk. The guests raise a toast.",
+"朱红绸帘下摆着合卺双杯，宾客举杯祝福。",
+0
+],
+[
+"Yến tiệc ở sân chính điện, bàn dài nhiều tầng. Đệ tử lần đầu được ngồi chung mâm với trưởng lão.",
+"Long tables fill the main hall courtyard. For the first time disciples dine beside the elders.",
+"正殿庭中长桌层叠，弟子头一回与长老同席。",
+0
+],
+[
+"Đại hội trù nghệ: ba bếp đỏ lửa trước khán đài. Món của bạn được bưng lên giữa tiếng trống.",
+"The culinary contest: three stoves blaze before the stands. Your dish is served to the beat of drums.",
+"厨艺大会：三座灶火燃于看台前，你的菜在鼓声中端上。",
+0
+],
+[
+"Tửu Lâu đông khách, hơi nóng từ xửng hấp bay qua quầy gỗ. Hai món của bạn bán hết trước giờ ngọ.",
+"The tavern is packed and steam drifts over the counter. Your two dishes sell out before noon.",
+"酒楼宾客满座，蒸笼热气飘过木柜。你的两道菜未到正午便售罄。",
+0
+],
+[
+"Loại tiệc không hợp lệ.",
+"Invalid feast.",
+"宴席类型无效。",
+0
+],
+[
+" khỏi túi; đã hoàn lại các món.",
+" from the bag; the dishes were returned.",
+"；已退回各菜。",
+0
+],
+[
+" Kinh nghiệm bếp +10.",
+" Cooking experience +10.",
+"厨艺经验+10。",
+0
+],
+[
+" Món hợp ý, hiệu quả gấp rưỡi, không vượt trần.",
+" A dish to their taste (×1.5 effect within the yearly cap).",
+"合口味（效果×1.5，仍受年度上限）。",
+0
+],
+[
+" Món hợp ý, hiệu quả gấp rưỡi, không vượt trần",
+" A dish to their taste (×1.5 effect within the yearly cap)",
+"合口味（效果×1.5，仍受年度上限）",
+0
+],
+[
+"Ma Môn",
+"Demonic Sect",
+"魔门",
+0
+],
+[
+"Chính Đạo",
+"Righteous Path",
+"正道",
+0
+],
+[
+"Sẽ dùng: ",
+"Will use: ",
+"将使用：",
+0
+],
+[
+"Đã có: ",
+"Completed: ",
+"已有：",
+0
+],
+[
+"Kiểu ",
+"Style: ",
+"样式：",
+0
+],
+[
+"tân hôn năm ",
+"honeymoon in year ",
+"新婚于年份 ",
+0
+],
+[
+"Tranh chỉ hiện khi sự kiện tương ứng thật sự xảy ra (Giam Giữ, hậu truyện, Bệnh Kiều). Mục này để xem trước; nền động phủ dùng trong Động Phủ · Duyên mộng.",
+"Art appears only when its event really happens (Captivity, aftermath, Yandere). This section is a preview; residence backgrounds are used in Residence · Dreams.",
+"画作仅在对应事件真正发生时显示（囚禁、后传、病娇）。此处仅供预览；洞府背景用于“洞府 · 梦缘”。",
+0
+],
+[
+"Kiểu này cần cầu hôn và chuẩn bị lễ trước.",
+"This style requires a proposal and preparations first.",
+"此样式需先求婚并筹备婚礼。",
+0
+],
+[
+"Chỉ dành cho Đạo Lữ trưởng thành.",
+"Only for adult Dao Companions.",
+"仅限成年道侣。",
+0
+],
+[
+"Hai người đã thành hôn.",
+"You are already married.",
+"两人已成婚。",
+0
+],
+[
+"Người ấy đã nhận lời.",
+"They have already accepted.",
+"对方已应允。",
+0
+],
+[
+"Năm nay đã hỏi; sang năm hãy hỏi lại.",
+"You already asked this year; ask again next year.",
+"今年已问过；明年再问。",
+0
+],
+[
+"Cần cầu hôn và được nhận lời trước.",
+"Propose and be accepted first.",
+"需先求婚并得到应允。",
+0
+],
+[
+"Kiểu lễ không hợp lệ.",
+"Invalid ceremony style.",
+"婚礼样式无效。",
+0
+],
+[
+" Lễ sẽ theo kiểu ",
+" The ceremony style will be ",
+"婚礼样式为",
+0
+],
+[
+"Tân hôn chỉ trong ba năm đầu sau cưới, một lần.",
+"The honeymoon is available once, within three years of the wedding.",
+"新婚出游仅限婚后三年内，一次。",
+0
+],
+[
+"Mốc này chưa tới hoặc đã xem.",
+"This milestone has not arrived or was already viewed.",
+"此纪念尚未到来或已观看。",
+0
+],
+[
+"Bước không hợp lệ.",
+"Invalid step.",
+"步骤无效。",
+0
+],
+[
+"Mỗi năm chỉ một giấc Mộng Ảnh tiền kiếp.",
+"Only one past-life Dream Image per year.",
+"每年仅一次前世梦影。",
+0
+],
+[
+"ngân khố",
+"treasury",
+"国库",
+0
+],
+[
+"vật liệu",
+"materials",
+"材料",
+0
+],
+[
+"đệ tử",
+"disciples",
+"弟子",
+0
+],
+[
+"phòng thủ",
+"defense",
+"防守",
+0
+],
+[
+"danh vọng",
+"reputation",
+"声望",
+0
+],
+[
+"ổn định",
+"stability",
+"稳定",
+0
+],
+[
+"mở cõi",
+"expansion",
+"开拓",
+0
+],
+[
+"kinh tế",
+"economy",
+"经济",
+0
+],
+[
+"đào tạo",
+"training",
+"培养",
+0
+],
+[
+"tranh quyền",
+"power",
+"夺权",
+0
+],
+[
+"Trưởng lão đặt ấn tông chủ trước ghế chủ tọa trống: tông chủ vắng mặt đã lâu, ai sẽ chủ trì?",
+"An elder lays the Sect Master's seal before the empty seat: the Master has long been absent, so who will preside?",
+"长老将宗主印置于空座前：宗主久不在位，由谁主持？",
+0
+],
+[
+"Giữ ấn, tông chủ tự chủ trì",
+"Keep the seal and preside yourself",
+"收回印信，宗主亲自主持",
+0
+],
+[
+"Đại trưởng lão nhiếp chính tạm thời",
+"Let the Grand Elder act as regent",
+"由大长老暂时摄政",
+0
+],
+[
+"Hai đoàn sứ giả cùng đến mời một đệ tử trưởng thành xuất sắc của tông.",
+"Two envoys arrive to recruit the same outstanding adult disciple.",
+"两队使者同时来邀宗内一位出众的成年弟子。",
+0
+],
+[
+"Giữ đệ tử lại, tăng bổng lộc",
+"Keep the disciple and raise their stipend",
+"留下弟子，增加俸禄",
+0
+],
+[
+"Cho đi giao lưu một thời gian",
+"Allow an exchange for a while",
+"准其外出交流一段时间",
+0
+],
+[
+"Thương nhân đối chiếu giá dược liệu trước kho hàng sắp cạn. Mua gấp thì đắt, chờ thì thiếu.",
+"A merchant compares herb prices before a nearly empty store. Buying now is costly; waiting means shortage.",
+"商人在将空的库房前核对药价。急购则贵，等待则缺。",
+0
+],
+[
+"Mua gấp từ thương hội",
+"Buy urgently from the guild",
+"向商会急购",
+0
+],
+[
+"Thắt lưng buộc bụng",
+"Tighten the belt",
+"节衣缩食",
+0
+],
+[
+"Đại diện một gia tộc phụ thuộc đứng trước hội đồng, xin được tự lập.",
+"The envoy of a vassal family stands before the council and asks for independence.",
+"附属家族的代表立于议会前，请求自立。",
+0
+],
+[
+"Chấp thuận, giữ tình đồng minh",
+"Agree and remain allies",
+"准许，保持盟谊",
+0
+],
+[
+"Giữ lại, tăng phòng thủ chung",
+"Keep them and strengthen joint defense",
+"留下，加强共同防守",
+0
+],
+[
+"Đại trưởng lão chủ trì cuộc họp khi tông chủ bế quan, xin quyền xử lý việc thường ngày.",
+"With the Sect Master in seclusion, the Grand Elder chairs the meeting and asks to handle daily affairs.",
+"宗主闭关，大长老主持会议，请求处理日常事务之权。",
+0
+],
+[
+"Ủy quyền việc thường ngày",
+"Delegate daily affairs",
+"授权日常事务",
+0
+],
+[
+"Giữ quyền, việc lớn chờ tông chủ",
+"Keep authority; major affairs wait for you",
+"保留权力，大事待宗主定夺",
+0
+],
+[
+"Một tông môn láng giềng mang tín vật đến cầu đá, đề nghị kết minh.",
+"A neighboring sect brings a token to the stone bridge and proposes an alliance.",
+"邻近宗门携信物至石桥，提议结盟。",
+0
+],
+[
+"Kết minh, đáp lễ",
+"Form the alliance and return the gift",
+"结盟并回礼",
+0
+],
+[
+"Khéo từ chối, giữ thế độc lập",
+"Decline politely and stay independent",
+"婉拒，保持独立",
+0
+],
+[
+"Một đệ tử cũ trở về, nay là tông chủ một phái khác, xin vào bái kiến.",
+"A former disciple returns, now master of another sect, and asks for an audience.",
+"昔日弟子归来，如今已是他派宗主，请求拜见。",
+0
+],
+[
+"Mở yến tiếp đón",
+"Welcome them with a banquet",
+"设宴相迎",
+0
+],
+[
+"Tiếp theo lễ, giữ khoảng cách",
+"Receive them formally and keep your distance",
+"依礼接待，保持距离",
+0
+],
+[
+"Năm phe đặt thẻ biểu quyết quanh sa bàn lãnh địa: năm tới dồn sức vào đâu?",
+"The five factions lay voting tokens around the territory map: where should next year's effort go?",
+"五派在领地沙盘旁投下表决牌：来年着力何处？",
+0
+],
+[
+"Mở cõi (theo Khai Phái)",
+"Expand (Expansionists)",
+"开拓（开拓派）",
+0
+],
+[
+"Củng cố (theo Bảo Thủ)",
+"Consolidate (Conservatives)",
+"巩固（保守派）",
+0
+],
+[
+"Buôn bán (theo Thương Đạo)",
+"Trade (Merchants)",
+"经商（商道派）",
+0
+],
+[
+"Đào tạo (theo Truyền Thừa)",
+"Train (Lineage)",
+"培养（传承派）",
+0
+],
+[
+"Tập quyền (theo Ám Phái)",
+"Centralize (Shadow Faction)",
+"集权（暗派）",
+0
+],
+[
+"trưởng lão tự quyết",
+"decided by the elders",
+"长老自决",
+0
+],
+[
+"tông chủ quyết",
+"decided by the Sect Master",
+"宗主裁定",
+0
+],
+[
+"Chưa khai lập tông môn (Khai Tông).",
+"No sect founded yet (Sect Founding).",
+"尚未开宗（开宗立城）。",
+0
+],
+[
+"Bạn không còn quyền quản lý tông này; vụ việc tạm khóa.",
+"You no longer govern this sect; the matter is locked.",
+"你已无权管理此宗；事项暂锁。",
+0
+],
+[
+"Động phủ gốc không còn; tông tạm ngưng nội vụ.",
+"The original residence is gone; sect affairs are suspended.",
+"原洞府已不存；宗门内务暂停。",
+0
+],
+[
+"Vụ việc này đã được quyết hoặc đã hủy. Hãy mở lại bảng.",
+"This matter was already decided or cancelled. Reopen the panel.",
+"此事已裁定或取消。请重新打开面板。",
+0
+],
+[
+"Đã quá hạn; trưởng lão sẽ tự quyết ở nhịp năm tới.",
+"Past the deadline; the elders will decide next year.",
+"已过期限；长老将于明年自决。",
+0
+],
+[
+"Phương án không hợp lệ.",
+"Invalid option.",
+"方案无效。",
+0
+],
+[
+"tông chủ mất quyền quản lý",
+"the Sect Master lost authority",
+"宗主失去管理权",
+0
+],
+[
+"cơ nghiệp tạm ngưng (mất động phủ gốc)",
+"the Estate is suspended (original residence lost)",
+"基业暂停（原洞府已失）",
+0
+],
+[
+"Không còn quyền quản lý.",
+"You no longer have authority.",
+"已无管理权。",
+0
+],
+[
+"Không thể quyết.",
+"Cannot decide.",
+"无法裁定。",
+0
+],
+[
+"không phương án nào (khép lại, không tốn gì)",
+"none (closed at no cost)",
+"无方案（结案，无花费）",
+0
+],
+[
+". Bỏ lỡ thì trưởng lão tự quyết.",
+". If missed, the elders decide.",
+"。错过则由长老自决。",
+0
+],
+[
+"Khách khanh",
+"Guest elder",
+"客卿",
+0
+],
+[
+"Khách khanh xin thôi",
+"Guest elder resigns",
+"客卿请辞",
+0
+],
+[
+" không còn nữa; ghế khách khanh để trống.",
+" is gone; the guest elder's seat stands empty.",
+"已不在；客卿之位空悬。",
+0
+],
+[
+" xin thôi chức khách khanh vì không còn được trả công; thư từ vẫn giữ.",
+" resigns as guest elder because the pay stopped; you still exchange letters.",
+"因酬劳中断辞去客卿之职；书信仍往来。",
+0
+],
+[
+"Hồ sơ không còn, hoặc người này đã qua đời / chưa gặp lại được.",
+"The record is gone, or this person has died or cannot be met.",
+"档案已无，或此人已故／无法再见。",
+0
+],
+[
+"Sự kiện này chưa mở hoặc đã qua. Hãy mở lại bảng Tà Mạch.",
+"This event is not open or has passed. Reopen the Heterodox Lineage panel.",
+"此事件未开启或已过。请重新打开邪脉面板。",
+0
+],
+[
+"Lựa chọn không hợp lệ.",
+"Invalid choice.",
+"选择无效。",
+0
+],
+[
+"Cần có cơ nghiệp (thôn/tông của Khai Tông hoặc tông môn riêng) để mời khách khanh.",
+"You need an Estate (a Sect Founding village or sect, or your own sect) to hire a guest elder.",
+"聘请客卿需有基业（开宗立城的村或宗，或自己的宗门）。",
+0
+],
+[
+"Người này không còn hoặc chưa từng bị bạn giữ.",
+"This person is gone or was never held by you.",
+"此人已不在，或从未被你囚禁。",
+0
+],
+[
+"Người này đang bị giữ.",
+"This person is being held.",
+"此人正被囚禁。",
+0
+],
+[
+"Nhánh này chưa mở (mỗi người ba năm một lần gặp). Hãy mở lại bảng.",
+"This branch is not open (one meeting per person every three years). Reopen the panel.",
+"此分支未开启（每人三年一会）。请重新打开面板。",
+0
+],
+[
+" LT). Hãy mở lại bảng.",
+" SS). Reopen the panel.",
+"灵石）。请重新打开面板。",
+0
+],
+[
+" LT; thiếu tiền thì người ấy tự xin thôi.",
+" SS; if you cannot pay, they will resign.",
+"灵石；付不起则对方请辞。",
+0
+],
+[
+" Sau đó mỗi năm trả ",
+" Afterwards pay yearly ",
+"此后每年支付",
+0
+],
+[
+" Mỗi sự kiện chỉ xảy ra một lần.",
+" Each event happens only once.",
+"每个事件仅发生一次。",
+0
+],
+[
+": tốn ",
+": costs ",
+"：花费",
+0
+],
+[
+"Chi phí đã đổi (",
+"The cost has changed (",
+"费用已变（",
+0
+],
+[
+". Dùng lượt gặp ba năm một lần của người này.",
+". Uses this person's once-in-three-years meeting.",
+"。将占用此人三年一次的会面。",
+0
+],
+[
+" · trung thành lúc chia tay ",
+" · loyalty at parting ",
+" · 离别时忠诚 ",
+0
+],
+[
+" · hẹn đến trà quán trước hết năm ",
+" · teahouse visit due by the end of year ",
+" · 约定赴茶馆，期限至年份 ",
+0
+],
+[
+" · đã qua đời",
+" · deceased",
+" · 已故",
+0
+],
+[
+"Bạn hồi âm sẽ tới. Lịch hẹn được ghi lại: trong hai năm phải đến.",
+"You reply that you will come. The appointment is recorded: visit within two years.",
+"你回信说会去。约定已记下：两年内须到。",
+0
+],
+[
+"Hai người ngồi đến khi ấm trà nguội. Lời hẹn được giữ trọn.",
+"You sit until the teapot cools. The promise is kept in full.",
+"两人坐到茶凉。约定圆满兑现。",
+0
+],
+[
+"Bạn không hồi âm. Từ đó hai người không còn tin tức của nhau.",
+"You do not reply. From then on neither hears from the other.",
+"你没有回信。从此两人音讯断绝。",
+0
+],
+[
+"Hai bên ra giá công khai. Không ai chịu nhường, nhưng cũng không ai chơi xấu.",
+"Both sides bid openly. Neither yields, and neither plays dirty.",
+"双方公开竞价，互不相让，却也无人使诈。",
+0
+],
+[
+"Bạn chuyển tin lên quan thành. Đoàn buôn được tiếp ứng muộn, may không ai thiệt mạng.",
+"You pass the news to the magistrate. Help comes late, but luckily no one dies.",
+"你将消息报给城官。援手来迟，幸而无人丧命。",
+0
+],
+[
+"Bạn bồi thường theo lệ. Món nợ được ghi là đã trả.",
+"You pay the customary compensation. The debt is recorded as settled.",
+"你依例赔偿，此债记为已清。",
+0
+],
+[
+"Hai người giao thủ đến khi trời tối. Không ai tuyên bố thắng thua; điều cần nói đã nói bằng kiếm.",
+"You cross blades until dark. No one declares a winner; what needed saying was said with swords.",
+"两人交手至天黑，无人宣告胜负；该说的话已用剑说尽。",
+0
+],
+[
+"Bạn rẽ sang đường khác. Ân oán còn đó; ba năm sau có thể gặp lại.",
+"You take another road. The grudge remains; you may meet again in three years.",
+"你改走他路。恩怨仍在；三年后或会再遇。",
+0
+],
+[
+"Ân oán khép lại. Không ai nợ ai, cũng không ai buộc phải tha thứ hay gần gũi.",
+"The grudge is closed. No one owes anyone, and no one is forced to forgive or grow close.",
+"恩怨了结。互不相欠，也无人被迫原谅或亲近。",
+0
+],
+[
+"Hai người giữ trận đến sáng. Đây là hỗ trợ nhất thời, không phải Đạo Lữ.",
+"You hold the array until dawn. This is temporary help, not Dao Companionship.",
+"两人守阵至天明。这只是一时相助，并非道侣。",
+0
+],
+[
+"Bạn dúi vào tay {ten} một túi lộ phí. Người ấy cúi đầu thật sâu rồi mới bước qua cổng làng.",
+"You press upon {ten} a pouch of travel money. With a deep bow, they pass through the village gate.",
+"你塞给{ten}一袋盘缠。对方深深一礼，才走过村口。",
+1
+],
+[
+"Bạn dúi vào tay ",
+"You press upon ",
+"你塞给",
+0
+],
+[
+" một túi lộ phí. Người ấy cúi đầu thật sâu rồi mới bước qua cổng làng.",
+" a pouch of travel money. With a deep bow, they pass through the village gate.",
+"一袋盘缠。对方深深一礼，才走过村口。",
+0
+],
+[
+"Hai người chào nhau trước cổng làng. {ten} đi xa rồi vẫn ngoảnh lại vẫy tay.",
+"You say goodbye at the village gate. {ten} still turns to wave from far away.",
+"两人在村口道别。{ten}走远了仍回头挥手。",
+1
+],
+[
+"Hai người chào nhau trước cổng làng. ",
+"You say goodbye at the village gate. ",
+"两人在村口道别。",
+0
+],
+[
+" đi xa rồi vẫn ngoảnh lại vẫy tay.",
+" still turns to wave from far away.",
+"走远了仍回头挥手。",
+0
+],
+[
+"Bạn gửi một bức hoành phi mừng khai trương. {ten} treo nó ngay trên quầy.",
+"You send a plaque to celebrate the opening. {ten} hangs it right above the counter.",
+"你送去一块贺匾。{ten}把它挂在柜台正上方。",
+1
+],
+[
+"Bạn gửi một bức hoành phi mừng khai trương. ",
+"You send a plaque to celebrate the opening. ",
+"你送去一块贺匾。",
+0
+],
+[
+" treo nó ngay trên quầy.",
+" hangs it right above the counter.",
+"把它挂在柜台正上方。",
+0
+],
+[
+"{ten} nhận thẻ khách khanh. Công trả mỗi năm, thiếu tiền thì người ấy sẽ tự xin thôi.",
+"{ten} accepts the guest elder's token. Pay is yearly; if it stops, they will resign.",
+"{ten}接过客卿令牌。酬劳每年支付，若中断则自行请辞。",
+1
+],
+[
+" nhận thẻ khách khanh. Công trả mỗi năm, thiếu tiền thì người ấy sẽ tự xin thôi.",
+" accepts the guest elder's token. Pay is yearly; if it stops, they will resign.",
+"接过客卿令牌。酬劳每年支付，若中断则自行请辞。",
+0
+],
+[
+"Không có cơ nghiệp để mời, bạn hẹn {ten} giữ thư từ. Mỗi mùa lại có một lá thư đến.",
+"With no Estate to offer, you agree to write to {ten} regularly. A letter arrives every season.",
+"无基业可聘，你与{ten}约定书信往来。每季都有一封信到。",
+1
+],
+[
+"Không có cơ nghiệp để mời, bạn hẹn ",
+"With no Estate to offer, you agree to write to ",
+"无基业可聘，你与",
+0
+],
+[
+" giữ thư từ. Mỗi mùa lại có một lá thư đến.",
+" regularly. A letter arrives every season.",
+"约定书信往来。每季都有一封信到。",
+0
+],
+[
+"Bạn cảm tạ rồi từ chối. {ten} không giận, chỉ dặn có việc thì gửi thư.",
+"You thank them and decline. {ten} is not offended, only asking you to write if needed.",
+"你道谢后婉拒。{ten}并不生气，只说有事便来信。",
+1
+],
+[
+"Bạn cảm tạ rồi từ chối. ",
+"You thank them and decline. ",
+"你道谢后婉拒。",
+0
+],
+[
+" không giận, chỉ dặn có việc thì gửi thư.",
+" is not offended, only asking you to write if needed.",
+"并不生气，只说有事便来信。",
+0
+],
+[
+"Bạn gửi thư xin lỗi kèm chút quà. {ten} hồi âm đúng một chữ: \"Được.\"",
+"You send an apology with a small gift. {ten} answers with a single word: \"Fine.\"",
+"你寄去致歉信与薄礼。{ten}只回了一个字：“好。”",
+1
+],
+[
+"Bạn gửi thư xin lỗi kèm chút quà. ",
+"You send an apology with a small gift. ",
+"你寄去致歉信与薄礼。",
+0
+],
+[
+" hồi âm đúng một chữ: \"Được.\"",
+" answers with a single word: \"Fine.\"",
+"只回了一个字：“好。”",
+0
+],
+[
+"Bạn mời {ten} một chén. Người ấy uống cạn: \"Làm ăn là làm ăn, chuyện cũ là chuyện cũ.\"",
+"You offer {ten} a cup. They drain it: \"Business is business, and the past is the past.\"",
+"你敬{ten}一杯。对方一饮而尽：“生意归生意，旧事归旧事。”",
+1
+],
+[
+" một chén. Người ấy uống cạn: \"Làm ăn là làm ăn, chuyện cũ là chuyện cũ.\"",
+" a cup. They drain it: \"Business is business, and the past is the past.\"",
+"一杯。对方一饮而尽：“生意归生意，旧事归旧事。”",
+0
+],
+[
+"Bạn bỏ tiền thuê người, kịp kéo đoàn buôn ra khỏi đèo. {ten} gật đầu rồi lặng lẽ rời đi.",
+"You hire a rescue and bring the caravan out of the pass in time. {ten} nods and quietly leaves.",
+"你出钱雇人，及时把商队救出山口。{ten}点点头，悄然离去。",
+1
+],
+[
+"Bạn bỏ tiền thuê người, kịp kéo đoàn buôn ra khỏi đèo. ",
+"You hire a rescue and bring the caravan out of the pass in time. ",
+"你出钱雇人，及时把商队救出山口。",
+0
+],
+[
+" gật đầu rồi lặng lẽ rời đi.",
+" nods and quietly leaves.",
+"点点头，悄然离去。",
+0
+],
+[
+"Bạn kể đúng sự việc, không chối. Hội đồng ghi nhận; {ten} lần đầu nhìn bạn khác đi.",
+"You tell the truth and deny nothing. The council takes note; {ten} sees you differently for the first time.",
+"你如实陈述，毫不推诿。议会予以记录；{ten}第一次对你另眼相看。",
+1
+],
+[
+"Bạn kể đúng sự việc, không chối. Hội đồng ghi nhận; ",
+"You tell the truth and deny nothing. The council takes note; ",
+"你如实陈述，毫不推诿。议会予以记录；",
+0
+],
+[
+" lần đầu nhìn bạn khác đi.",
+" sees you differently for the first time.",
+"第一次对你另眼相看。",
+0
+],
+[
+"Bạn không nhận. Thế lực kia ghi thù, {ten} càng thêm oán.",
+"You refuse. That faction bears a grudge, and {ten} grows more bitter.",
+"你拒不承认。对方势力记下此仇，{ten}怨恨更深。",
+1
+],
+[
+"Bạn không nhận. Thế lực kia ghi thù, ",
+"You refuse. That faction bears a grudge, and ",
+"你拒不承认。对方势力记下此仇，",
+0
+],
+[
+" càng thêm oán.",
+" grows more bitter.",
+"怨恨更深。",
+0
+],
+[
+"Bạn gửi lễ, hẹn một buổi nghị sự. {ten} nhận lễ, chịu ngồi xuống nói chuyện.",
+"You send a gift and arrange a parley. {ten} accepts it and agrees to sit and talk.",
+"你送上礼物，约定议事。{ten}收下礼，愿意坐下来谈。",
+1
+],
+[
+"Bạn gửi lễ, hẹn một buổi nghị sự. ",
+"You send a gift and arrange a parley. ",
+"你送上礼物，约定议事。",
+0
+],
+[
+" nhận lễ, chịu ngồi xuống nói chuyện.",
+" accepts it and agrees to sit and talk.",
+"收下礼，愿意坐下来谈。",
+0
+],
+[
+"Bạn từ chối. {ten} gật đầu, tự đi một mình.",
+"You decline. {ten} nods and goes alone.",
+"你拒绝了。{ten}点点头，独自前去。",
+1
+],
+[
+"Bạn từ chối. ",
+"You decline. ",
+"你拒绝了。",
+0
+],
+[
+" gật đầu, tự đi một mình.",
+" nods and goes alone.",
+"点点头，独自前去。",
+0
+],
+[
+" ôm bọc hành lý đứng trước cổng làng. Lời hứa cho về thăm quê, hôm nay bạn đã giữ.",
+" stands at the village gate with a bundle. Today you kept your promise of a visit home.",
+"抱着行囊站在村口。许诺的回乡，今日你兑现了。",
+0
+],
+[
+" gửi thư: quán trà nhỏ năm xưa từng mơ nay đã mở, chén đầu tiên xin để dành cho bạn.",
+" writes: the little teahouse they once dreamed of is open, and the first cup is saved for you.",
+"来信：当年梦想的小茶馆已开张，第一盏茶留给你。",
+0
+],
+[
+" tự tay pha chén trà đầu tiên, đặt trước mặt bạn: \"Ta đã đợi ngày này.\"",
+" brews the first cup and sets it before you: \"I have waited for this day.\"",
+"亲手沏了第一盏茶，放到你面前：“我等这一天很久了。”",
+0
+],
+[
+" tìm đến: \"Ngày trước ngươi đối đãi tử tế. Nếu cần, ta nguyện làm khách khanh, có việc thì nhận công.\"",
+" comes to you: \"You treated me kindly. If you need me, I will serve as a guest elder, paid for the work.\"",
+"登门：“当年你待我宽厚。若有需要，我愿为客卿，有事领酬。”",
+0
+],
+[
+"Hạn hẹn đã qua mà bạn không đến trà quán. ",
+"The appointment passed and you never came. ",
+"约期已过你却未至茶馆。",
+0
+],
+[
+" gửi trả phong thư mời, vẫn còn niêm kín.",
+" returns the invitation, still sealed.",
+"退回了请帖，封口未拆。",
+0
+],
+[
+"Ở chợ phiên, bạn gặp lại ",
+"At the market fair you meet ",
+"集市上你再遇",
+0
+],
+[
+": nay là đại diện một thương hội đối thủ, chào bạn bằng nụ cười rất xã giao.",
+" again, now representing a rival guild, greeting you with a polite smile.",
+"：如今是对手商会的代表，客套地对你一笑。",
+0
+],
+[
+" đội mưa tìm đến báo tin: một đoàn buôn của thành đang gặp nạn ngoài đèo. Người ấy tự nguyện tới, không đòi gì.",
+" braves the rain to warn you: a city caravan is in trouble beyond the pass. They came of their own will, asking nothing.",
+"冒雨赶来报信：城里一支商队在山口外遇险。此人自愿前来，分文不取。",
+0
+],
+[
+" trình chứng vật trước hội đồng, đòi bạn giải thích chuyện giam giữ năm xưa.",
+"'s sect presents evidence to the council and demands you explain the old captivity.",
+"宗门的代表在议会前呈上证物，要你解释当年的囚禁。",
+0
+],
+[
+"Sứ giả Ma Môn đặt lệnh bài của ",
+"Under red lamplight a Demonic Sect envoy lays down ",
+"红灯下，魔门使者把",
+0
+],
+[
+" xuống bàn dưới ánh đèn đỏ: \"Người của bọn ta, ngươi trả lời thế nào?\"",
+"'s token: \"That was one of ours. What is your answer?\"",
+"的令牌放在桌上：“那是我们的人，你作何交代？”",
+0
+],
+[
+" hẹn bạn lên đỉnh tuyết phân định ân oán, kiếm vẫn còn trong vỏ.",
+" summons you to a snowy peak to settle the score, sword still sheathed.",
+"约你上雪峰了断恩怨，剑仍在鞘中。",
+0
+],
+[
+" áo đen chặn đường ở rừng phong, đặt chiến thư xuống phiến đá.",
+" blocks your path in the maple wood and lays a challenge letter on a stone.",
+"一身黑衣拦路于枫林，将战书放在石上。",
+0
+],
+[
+"Trước cổng chùa, ",
+"At the temple gate ",
+"寺门前，",
+0
+],
+[
+" trả lại tín vật cũ: \"Sổ nợ giữa hai ta, khép tại đây.\"",
+" returns the old token: \"The debts between us end here.\"",
+"归还旧信物：“你我之间的账，到此为止。”",
+0
+],
+[
+" đốt khế thư cũ trong đỉnh đồng rồi quay lưng rời điện, không ngoảnh lại.",
+" burns the old contract in a bronze cauldron and leaves the hall without looking back.",
+"在铜鼎中烧掉旧契书，转身离殿，不曾回头。",
+0
+],
+[
+"Mưa đá trút xuống thôn. ",
+"Hail pounds the village. ",
+"冰雹砸向村庄。",
+0
+],
+[
+" tìm đến: \"Trận pháp cần hai người giữ. Chỉ lần này, cùng làm.\"",
+" finds you: \"The array needs two to hold. Just this once, together.\"",
+"找来：“阵法需两人镇守。仅此一次，一起。”",
+0
+],
+[
+"Vết nứt ma khí mở dưới chân cổ tháp. ",
+"A rift of demonic qi opens beneath the old tower. ",
+"古塔下裂开魔气缝隙。",
+0
+],
+[
+" đứng cạnh bạn: \"Phong ấn xong rồi ai về nhà nấy.\"",
+" stands beside you: \"Seal it, then we go our separate ways.\"",
+"站在你身边：“封印完就各回各家。”",
+0
+],
+[
+"Trong đình ngắm trăng, bạn dâng tín vật cầu hôn. ",
+"In the moon-viewing pavilion you offer a betrothal token. ",
+"赏月亭中，你奉上求婚信物。",
+0
+],
+[
+" nhìn rất lâu rồi đưa tay nhận: \"Ta đồng ý.\"",
+" looks at it a long while, then takes it: \"Yes.\"",
+"看了许久，伸手接过：“我愿意。”",
+0
+],
+[
+" nắm tay bạn nhưng chưa nhận tín vật: \"Cho ta thêm thời gian.\" Sang năm có thể hỏi lại.",
+" holds your hand but does not take the token: \"Give me more time.\" You may ask again next year.",
+"握着你的手，却没接信物：“再给我些时间。”明年可再问。",
+0
+],
+[
+" chọn vải may hỉ phục bên cửa sổ, thước lụa vắt ngang bàn.",
+" choose wedding cloth by the window, silk draped across the table.",
+"在窗边挑选喜服布料，绸缎横搭桌上。",
+0
+],
+[
+"Sáng sớm sau lễ cưới, bạn và ",
+"The morning after the wedding, you and ",
+"婚后清晨，你与",
+0
+],
+[
+" dạo thuyền trên mặt hồ còn phủ sương.",
+" row across a mist-covered lake.",
+"泛舟于薄雾笼罩的湖面。",
+0
+],
+[
+"Mười năm sau ngày cưới, bạn và ",
+"Ten years after the wedding, you and ",
+"婚后十年，你与",
+0
+],
+[
+" cùng đào vò rượu chôn dưới gốc đào năm ấy.",
+" dig up the wine jar buried under the peach tree.",
+"一同挖出当年埋在桃树下的酒坛。",
+0
+],
+[
+"Nghìn năm trôi qua, sơn môn đã đổi thay. Tín vật năm xưa trong tay ",
+"A thousand years pass and the sect has changed. The old token in ",
+"千年过去，山门已变。",
+0
+],
+[
+" vẫn còn nguyên.",
+"'s hand remains intact.",
+"手中的旧信物依然完好。",
+0
+],
+[
+"Giữa biển hoa xuân, cánh hoa phủ kín lối đi. Bạn và ",
+"Amid a sea of spring flowers, petals cover the path. You and ",
+"春日花海中，花瓣铺满小径。你与",
+0
+],
+[
+" cử hành hôn lễ trước những người thân quen nhất.",
+" wed before your closest friends.",
+"在至亲好友面前成婚。",
+0
+],
+[
+"Trong am núi chỉ có một ngọn nến. Bạn và ",
+"A single candle in a mountain hermitage. You and ",
+"山庵中只有一盏烛火。你与",
+0
+],
+[
+" tự nguyện thành hôn, trời đất làm chứng là đủ.",
+" marry by your own choice, with heaven and earth as witness.",
+"自愿成婚，天地为证足矣。",
+0
+],
+[
+"{a} · Mãn ước năm {y} · trung thành lúc chia tay {n} · {x}",
+"{a} · Pact completed in year {y} · loyalty at parting {n} · {x}",
+"{a} · 约满于{y}年 · 离别时忠诚{n} · {x}",
+1
+],
+[
+"{a} · Mãn ước năm {y} · trung thành lúc chia tay {n}",
+"{a} · Pact completed in year {y} · loyalty at parting {n}",
+"{a} · 约满于{y}年 · 离别时忠诚{n}",
+1
+],
+[
+"{a} · Được giải ước sớm năm {y} · trung thành lúc chia tay {n} · {x}",
+"{a} · Released early in year {y} · loyalty at parting {n} · {x}",
+"{a} · 提前解约于{y}年 · 离别时忠诚{n} · {x}",
+1
+],
+[
+"{a} · Được giải ước sớm năm {y} · trung thành lúc chia tay {n}",
+"{a} · Released early in year {y} · loyalty at parting {n}",
+"{a} · 提前解约于{y}年 · 离别时忠诚{n}",
+1
+],
+[
+"{a} · Phản kháng bỏ đi năm {y} · trung thành lúc chia tay {n} · {x}",
+"{a} · Rebelled and left in year {y} · loyalty at parting {n} · {x}",
+"{a} · 反抗离去于{y}年 · 离别时忠诚{n} · {x}",
+1
+],
+[
+"{a} · Phản kháng bỏ đi năm {y} · trung thành lúc chia tay {n}",
+"{a} · Rebelled and left in year {y} · loyalty at parting {n}",
+"{a} · 反抗离去于{y}年 · 离别时忠诚{n}",
+1
+],
+[
+"Hội trù nghệ năm năm một lần (lần tới năm {y}).",
+"The culinary contest is held every five years (next in year {y}).",
+"厨艺大会五年一届（下届在{y}年）。",
+1
+],
+[
+"Cần {n} phần linh thiện trong túi.",
+"Requires {n} spirit dishes in your bag.",
+"背包中需有{n}份灵膳。",
+1
+],
+[
+"Cần {n} phần linh thiện trong túi, trong đó ít nhất 1 món phẩm {g}+.",
+"Requires {n} spirit dishes in your bag, at least 1 of grade {g}+.",
+"背包中需有{n}份灵膳，其中至少1道{g}品以上。",
+1
+],
+[
+"Khẩu vị: {t} (món hợp ý ×1,5 trong trần năm) · món đầu tiên: {m} (năm {y}) · đã mời {n} bữa",
+"Taste: {t} (favored dishes ×1.5 within the yearly cap) · first dish: {m} (year {y}) · {n} meals shared",
+"口味：{t}（合意菜×1.5，仍受年度上限） · 第一道菜：{m}（{y}年） · 已请{n}餐",
+1
+],
+[
+"Khẩu vị: {t} (món hợp ý ×1,5 trong trần năm) · đã mời {n} bữa",
+"Taste: {t} (favored dishes ×1.5 within the yearly cap) · {n} meals shared",
+"口味：{t}（合意菜×1.5，仍受年度上限） · 已请{n}餐",
+1
+],
+[
+"Khẩu vị: {t}",
+"Taste: {t}",
+"口味：{t}",
+1
+],
+[
+"{a} · đã cử hành Đại hôn ({s}) năm {y}.",
+"{a} · grand wedding held ({s}) in year {y}.",
+"{a} · 已于{y}年举行大婚（{s}）。",
+1
+],
+[
+"Có {n} mốc kỷ niệm đang chờ (bạn đã bế quan qua nhiều mốc).",
+"{n} anniversaries are waiting (you were in seclusion through several).",
+"有{n}个纪念待观看（你闭关期间错过多个）。",
+1
+],
+[
+"Xem kỷ niệm {n} năm",
+"View the {n}-year anniversary",
+"观看{n}年纪念",
+1
+],
+[
+"kỷ niệm {n} năm",
+"{n}-year anniversary",
+"{n}年纪念",
+1
+],
+[
+"Đại hôn · {a} · {s}",
+"Grand wedding · {a} · {s}",
+"大婚 · {a} · {s}",
+1
+],
+[
+"Cầu hôn · {a}",
+"Proposal · {a}",
+"求婚 · {a}",
+1
+],
+[
+"Chuẩn bị lễ · {a}",
+"Preparations · {a}",
+"筹备婚礼 · {a}",
+1
+],
+[
+"Tân hôn · {a}",
+"Honeymoon · {a}",
+"新婚 · {a}",
+1
+],
+[
+"Kỷ niệm {n} năm · {a}",
+"{n}-year anniversary · {a}",
+"{n}年纪念 · {a}",
+1
+],
+[
+"Thiếu {k} (cần {n}, có {m}).",
+"Not enough {k} (need {n}, have {m}).",
+"{k}不足（需{n}，有{m}）。",
+1
+],
+[
+"{e} · Thiếu {k} (cần {n}, có {m}).",
+"{e} · Not enough {k} (need {n}, have {m}).",
+"{e} · {k}不足（需{n}，有{m}）。",
+1
+],
+[
+"{e} · {k} không đủ để giảm {n}.",
+"{e} · {k} is too low to lose {n}.",
+"{e} · {k}不足以减少{n}。",
+1
+],
+[
+"{a} dùng {r}, hảo cảm {b} → {c} (năm nay {u}/{m}). {x}",
+"{a} enjoys {r}; favor {b} → {c} ({u}/{m} this year). {x}",
+"{a}享用{r}，好感{b} → {c}（今年{u}/{m}）。{x}",
+1
+],
+[
+"{k} không đủ để giảm {n}.",
+"{k} is too low to lose {n}.",
+"{k}不足以减少{n}。",
+1
+],
+[
+"Nghị sự · {c}: {h} \"{o}\".",
+"Council · {c}: {h} \"{o}\".",
+"议事 · {c}：{h}“{o}”。",
+1
+],
+[
+"Nghị sự · {c}: quá hạn, không phương án nào khả thi; vụ việc khép lại không tốn gì.",
+"Council · {c}: overdue with no viable option; closed at no cost.",
+"议事 · {c}：逾期且无可行方案；结案，无花费。",
+1
+],
+[
+"Nghị sự · {c}: chờ tông chủ quyết trước hết năm {y}.",
+"Council · {c}: awaiting the Sect Master's decision by the end of year {y}.",
+"议事 · {c}：待宗主于{y}年底前裁定。",
+1
+],
+[
+"Nghị sự · {c}: hủy vì {w}. Không tốn gì.",
+"Council · {c}: cancelled because {w}. No cost.",
+"议事 · {c}：因{w}取消。无花费。",
+1
+],
+[
+"Năm {y}: Nghị sự · {c}: {h} \"{o}\".",
+"Year {y}: Council · {c}: {h} \"{o}\".",
+"{y}年：议事 · {c}：{h}“{o}”。",
+1
+],
+[
+"Năm {y}: Nghị sự · {c}: chờ tông chủ quyết trước hết năm {z}.",
+"Year {y}: Council · {c}: awaiting the Sect Master's decision by the end of year {z}.",
+"{y}年：议事 · {c}：待宗主于{z}年底前裁定。",
+1
+],
+[
+"Năm {y}: Nghị sự · {c}: hủy vì {w}. Không tốn gì.",
+"Year {y}: Council · {c}: cancelled because {w}. No cost.",
+"{y}年：议事 · {c}：因{w}取消。无花费。",
+1
+],
+[
+"Năm {y} · {c}: {o} ({h})",
+"Year {y} · {c}: {o} ({h})",
+"{y}年 · {c}：{o}（{h}）",
+1
+],
+[
+"Chưa có vụ việc. Vụ mới mở mỗi {n} năm.",
+"No matters pending. A new one opens every {n} years.",
+"暂无事项。每{n}年开启新事项。",
+1
+],
+[
+"Chưa có vụ việc. Vụ mới mở mỗi {n} năm (sớm nhất năm {y}).",
+"No matters pending. A new one opens every {n} years (earliest year {y}).",
+"暂无事项。每{n}年开启新事项（最早{y}年）。",
+1
+],
+[
+"Hạn chót: hết năm {y}. Nếu bỏ lỡ, trưởng lão tự chọn: \"{o}\".",
+"Deadline: end of year {y}. If missed, the elders will choose: \"{o}\".",
+"期限：{y}年底。若错过，长老将选择：“{o}”。",
+1
+],
+[
+"Hạn chót: hết năm {y}. Nếu bỏ lỡ, trưởng lão tự chọn: {o}.",
+"Deadline: end of year {y}. If missed, the elders will choose: {o}.",
+"期限：{y}年底。若错过，长老将选择：{o}。",
+1
+],
+[
+"Nghị sự nội bộ Khai Tông có một vụ chờ quyết, hạn hết năm {y}. Bỏ lỡ thì trưởng lão tự quyết.",
+"The Sect Founding council has a matter awaiting you, due by the end of year {y}. If missed, the elders decide.",
+"开宗立城议事有一事待裁定，期限{y}年底。错过则由长老自决。",
+1
+],
+[
+"Tửu Lâu: {t} Dùng {d}. Thu {n} linh thạch.",
+"Tavern: {t} Used {d}. Earned {n} spirit stones.",
+"酒楼：{t}使用{d}。收入{n}灵石。",
+1
+],
+[
+"Gia yến: {t} Dùng {d}. {n} người nhà cùng dự.",
+"Family feast: {t} Used {d}. {n} family members attended.",
+"家宴：{t}使用{d}。{n}位家人同席。",
+1
+],
+[
+"Hôn yến: {t} Dùng {d}. Mừng lễ cưới với {a}.",
+"Wedding feast: {t} Used {d}. Celebrating the wedding with {a}.",
+"婚宴：{t}使用{d}。庆贺与{a}的婚礼。",
+1
+],
+[
+"Hội trù nghệ: {t} Dùng {d}. Kinh nghiệm bếp +10.",
+"Culinary contest: {t} Used {d}. Cooking experience +10.",
+"厨艺大会：{t}使用{d}。厨艺经验+10。",
+1
+],
+[
+"Tông yến: {t} Dùng {d}.",
+"Sect banquet: {t} Used {d}.",
+"宗宴：{t}使用{d}。",
+1
+],
+[
+" khựng lại: \"Món này… là món đầu tiên ngươi mời ta.\" Bát cơm quê năm nào hiện về trong ký ức.",
+" pauses: \"This… is the first dish you ever offered me.\" A bowl of village rice returns from memory.",
+"顿住：“这道菜……是你第一次请我吃的。”当年那碗乡野米饭浮现心头。",
+0
+],
+[
+" gửi hộp đáp lễ kèm một nhành hoa: ",
+" sends a return gift with a sprig of flowers: ",
+"回赠礼盒并附花一枝：",
+0
+],
+[
+" Hôm sau, ",
+" The next day, ",
+"次日，",
+0
+],
+[
+" Khẩu vị của ",
+" The taste of ",
+"口味——",
+0
+],
+[
+" người nhà cùng dự.",
+" family members attended.",
+"位家人同席。",
+0
+],
+[
+" Mừng lễ cưới với ",
+" Celebrating the wedding with ",
+"庆贺婚礼：",
+0
+]
+]
