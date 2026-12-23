@@ -1,0 +1,254 @@
+[
+ [
+  "Thôn → Tiên thành",
+  "Village → Immortal City",
+  "村落 → 仙城",
+  0
+ ],
+ [
+  "Tổng quan",
+  "Overview",
+  "总览",
+  0
+ ],
+ [
+  "Kiến thiết",
+  "Construction",
+  "营建",
+  0
+ ],
+ [
+  "Nhân sự",
+  "Personnel",
+  "人事",
+  0
+ ],
+ [
+  "Sản nghiệp",
+  "Holdings",
+  "产业",
+  0
+ ],
+ [
+  "Nghị sự",
+  "Council",
+  "议事",
+  0
+ ],
+ [
+  "Hộ dân xin định cư",
+  "Households Asking to Settle",
+  "民户请求定居",
+  0
+ ],
+ [
+  "Chức vụ nội bộ của hộ dân",
+  "Household internal posts",
+  "民户内部职务",
+  0
+ ],
+ [
+  "Mở sổ bổng lộc và chức vụ",
+  "Open the stipend and post ledger",
+  "打开俸禄与职务册",
+  0
+ ],
+ [
+  "Ủy nhiệm công vụ",
+  "Delegated Official Duty",
+  "委派公务",
+  0
+ ],
+ [
+  "Quản sự · NPC thật",
+  "Steward · Real NPC",
+  "管事 · 真实NPC",
+  0
+ ],
+ [
+  "Trưởng lão chuyên môn · NPC thật",
+  "Specialist elders · Real NPCs",
+  "专职长老 · 真实NPC",
+  0
+ ],
+ [
+  "Thương hội và chuyển vận",
+  "Merchant Guild and Transport",
+  "商会与运输",
+  0
+ ],
+ [
+  "Điền viên thư nhàn",
+  "Pastoral Leisure",
+  "田园闲趣",
+  0
+ ],
+ [
+  "Trang viên linh thú cảnh",
+  "Ornamental Spirit Beast Manor",
+  "观赏灵兽庄园",
+  0
+ ],
+ [
+  "Thăm dò tài nguyên",
+  "Resource survey",
+  "勘探资源",
+  0
+ ],
+ [
+  "Hội đồng nội vụ",
+  "Internal Affairs Council",
+  "内务会",
+  0
+ ],
+ [
+  "Đại hội khảo nghiệm tư chất",
+  "Aptitude Trial Tournament",
+  "资质考核大会",
+  0
+ ],
+ [
+  "Sổ đệ tử và chức vụ nội bộ",
+  "Disciple ledger and internal posts",
+  "弟子册与内部职务",
+  0
+ ],
+ [
+  "Mở sổ đệ tử, bổng lộc và chức vụ",
+  "Open the disciple, stipend and post ledger",
+  "打开弟子、俸禄与职务册",
+  0
+ ],
+ [
+  "Tới xử lý",
+  "Go handle it",
+  "前往处理",
+  0
+ ],
+ [
+  "Có vụ nghị sự chờ tông chủ quyết.",
+  "A council matter awaits the Sect Master's decision.",
+  "有议事待宗主裁决。",
+  0
+ ],
+ [
+  "Có biến cố chờ quyết sách.",
+  "An incident awaits your decision.",
+  "有变故待决策。",
+  0
+ ],
+ [
+  "Kỳ khảo nghiệm đệ tử đang mở.",
+  "A disciple trial is in progress.",
+  "弟子考核进行中。",
+  0
+ ],
+ [
+  "Có hộ dân xin định cư.",
+  "A household is asking to settle.",
+  "有民户请求定居。",
+  0
+ ],
+ [
+  "Công vụ đã xong, chờ nhận kết quả.",
+  "A duty is complete; its result is ready to collect.",
+  "公务已完成，待领取结果。",
+  0
+ ],
+ [
+  "Vụ điền viên đã sẵn sàng thu hoạch.",
+  "The garden is ready to harvest.",
+  "田园已可收获。",
+  0
+ ],
+ [
+  "Điểm tài nguyên vừa tìm thấy chờ quyết định.",
+  "A newly found resource site awaits your decision.",
+  "新发现的资源点待决定。",
+  0
+ ],
+ [
+  "Đã đủ điều kiện thăng cấp cơ nghiệp.",
+  "Your estate meets every requirement to level up.",
+  "基业已满足晋级条件。",
+  0
+ ],
+ [
+  "Mở nhanh:",
+  "Quick open:",
+  "快速打开：",
+  0
+ ],
+ [
+  "Ngoại giao · chinh phạt",
+  "Diplomacy · war",
+  "外交 · 征伐",
+  0
+ ],
+ [
+  "Mở quản lý Tông của game",
+  "Open the game's Sect management",
+  "打开游戏宗门管理",
+  0
+ ],
+ [
+  "Mở quản lý Nhà của game",
+  "Open the game's Clan management",
+  "打开游戏家族管理",
+  0
+ ],
+ [
+  "Mở Tông của game",
+  "Open the game's Sect panel",
+  "打开游戏宗门面板",
+  0
+ ],
+ [
+  "Mở Nhà của game",
+  "Open the game's Clan panel",
+  "打开游戏家族面板",
+  0
+ ],
+ [
+  "Tông Chủ",
+  "Sect Master",
+  "宗主",
+  0
+ ],
+ [
+  "Gia Chủ",
+  "Clan Head",
+  "家主",
+  0
+ ],
+ [
+  "Chức vụ, nghị sự, sản nghiệp và ngoại giao dùng bảng của game. Dưới đây chỉ còn phần game chưa có; kho và công trình của mod vẫn tách riêng. Việc cũ đang chạy vẫn hiện tới khi xong.",
+  "Posts, council, holdings and diplomacy use the game's own panel. Only what the game lacks is listed below; the mod's treasury and buildings stay separate. Older tasks still running remain visible until they finish.",
+  "职务、议事、产业与外交请使用游戏自带面板。下方仅保留游戏没有的部分；模组的库房与建筑仍独立。仍在进行的旧事项会显示到结束。",
+  0
+ ],
+ [
+  "Cảnh giới của bạn đã đủ để khai sơn lập tông thật bằng chức năng của game (có chiến tranh, chư hầu, nghị sự). Lập xong vẫn gắn được tiện ích của mod vào tông đó.",
+  "Your realm is high enough to found a real sect with the game's own feature (with wars, vassals and council). You can still attach the mod's extras to that sect afterwards.",
+  "你的境界已足以用游戏自带功能开山立宗（含战争、附庸、议事）。立宗后仍可将模组附加功能绑定到该宗门。",
+  0
+ ],
+ [
+  "Bạn đang là Tông chủ của một tông môn thật nên không cần lập thêm tông riêng của mod. Về sơn môn rồi bấm Kế thừa để dùng các tiện ích bổ sung.",
+  "You already lead a real sect, so there is no need to found a separate mod sect. Return to the mountain gate and press Inherit to use the extras.",
+  "你已是真实宗门的宗主，无需另立模组宗门。回到山门后点击继承即可使用附加功能。",
+  0
+ ],
+ [
+  "Lễ hội và giảng pháp",
+  "Festivals and lectures",
+  "节庆与讲法",
+  0
+ ],
+ [
+  "Thôn trấn, tông môn riêng và tiện ích thêm cho Tông/Nhà của game",
+  "Your own village and sect, plus extras for the game's Sect/Clan",
+  "自建村镇、宗门，以及游戏宗门／家族的附加功能",
+  0
+ ]
+]

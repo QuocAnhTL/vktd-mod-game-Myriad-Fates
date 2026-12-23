@@ -32,18 +32,10 @@ assert.match(build,/vkt22DeclaredItemIds=\[\.\.\.new Set\(\[\.\.\.vkt22DeclaredI
 assert.match(build,/mod\.addAction\('them_vat_pham',/,'inventory action exists');
 assert.match(build,/vktRegisteredItemHas\(catalog,id\)/,'cannot give absent IDs');
 assert.match(build,/core\.giveItem\(ctx, id, count\)/,'uses native inventory transaction');
-for(const api of ['diplomacyView','declarePreview','adminDeclareWar','adminWarSpoils','adminOpenBranch']){
- assert(build.includes('tt.game.'+api),`missing native war integration ${api}`);
-}
-// Only UI in RC38 uses native game state. It must not directly modify the actual faction tables.
+// RC82: chiến tranh, chư hầu, chi nhánh dùng thẳng bảng Ngoại giao của game; mod chỉ mở đúng thẻ và không đụng bảng thế lực.
 const js=fs.readFileSync(path.join(__dirname,'khai_tong.js.part'),'utf8');
-const i=js.indexOf('const showCampaignNative = (panel) => {');
-const j=js.indexOf("mod.ui.addPanel({",i);
-assert(i>0&&j>i);
-const ui=js.slice(i,j);
-assert(!/\.faction(?:Live|Seats)\s*(?:=|\[)/.test(ui));
-assert(ui.includes('adminDeclareWar(enemy.key,scope)'));
-assert(ui.includes('showCampaignNative'));
+assert(js.includes("['diplomacy', 'Ngoại giao · chinh phạt']"));
+assert(!/\.faction(?:Live|Seats)\s*(?:=[^=]|\[[^\]]*\]\s*=[^=])/.test(js));
 // Gói compat là ZIP riêng. Giải nén cạnh gói chính thành ../compat_am_thuc, hoặc đặt biến môi trường VKT_COMPAT_DIR.
 const compat=[process.env.VKT_COMPAT_DIR,path.resolve(root,'..','compat_am_thuc'),path.resolve(root,'..','compat')]
   .filter(Boolean).find(d=>fs.existsSync(path.join(d,'mod.yaml')));

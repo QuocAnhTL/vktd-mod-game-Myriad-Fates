@@ -1927,9 +1927,10 @@
       };
       const repainter = (el, paint) => {
         let queued = false;
-        const now = () => keepUiState(el, paint);
+        let drawn; // RC82: state đổi mà kiếp chơi không đổi (mở cửa sổ, đổi cài đặt…) thì khỏi vẽ lại
+        const now = () => { drawn = tt.state?.()?.run; keepUiState(el, paint); };
         const later = () => {
-          if (queued) return; queued = true;
+          if (queued || tt.state?.()?.run === drawn) return; queued = true;
           const go = () => { queued = false; if (el.isConnected) now(); };
           if (typeof requestAnimationFrame === 'function') requestAnimationFrame(go); else setTimeout(go, 16);
         };
@@ -1971,9 +1972,17 @@
       // HUD không có slot 'admin'; tuyệt đối không dò/chèn DOM vào cửa sổ game.
       // adminOpen là trường HUD hiện có trong tu-tien.d.ts, có thể đổi ở bản game sau:
       // kiểm tra cẩn thận và thông báo khi không còn được hỗ trợ.
+      // RC82: state của game là bất biến, nên cùng một `run` thì kết quả không đổi. Nhớ lại để khỏi dựng bảng quản trị
+      // nhiều lần trong một lượt vẽ (trước đây 5 lần mỗi lượt).
+      let viewRun = null, viewMemo = {};
       const nativeView = (kind) => {
-        try { return tt.game?.adminView?.(kind === 'sect' ? 'sect' : 'clan') || null; }
-        catch (_) { return null; }
+        const which = kind === 'sect' ? 'sect' : 'clan', run = tt.state?.()?.run;
+        if (!run) return null;
+        if (run !== viewRun) { viewRun = run; viewMemo = {}; }
+        if (!(which in viewMemo)) {
+          try { viewMemo[which] = tt.game?.adminView?.(which) || null; } catch (_) { viewMemo[which] = null; }
+        }
+        return viewMemo[which];
       };
       const openNative = (kind, tab) => {
         const which = kind === 'sect' ? 'sect' : 'clan';
@@ -1992,67 +2001,30 @@
           tt.ui.toast('Phiên bản game này chưa hỗ trợ mở nhanh bảng quản lý gốc từ mod. Hãy mở qua mục Tông/Nhà trong game.');
         }
       };
-      const nativeTreasury = (el, kind, run, view) => {
-        if (!view?.treasury || typeof tt.game.adminDeposit !== 'function') return;
-        const label = kind === 'sect' ? 'tông' : 'nhà';
-        const treasury = view.treasury;
-        const box = document.createElement('details');
-        box.append(elText('summary', 'Kho ' + label + ' của game · ' + format(treasury.stones) + ' LT', 'cursor:pointer;font-weight:650'));
-        box.append(elText('p', (view.name || label) + ' · ' + view.seat + ' · Thu chi ' + format(treasury.net) + ' LT/kỳ. Trong túi: ' + format(treasury.purse) + ' LT.'));
-        if (treasury.depositBlock) box.append(elText('p', treasury.depositBlock));
-        else {
-          const row = flex(), amount = document.createElement('input');
-          amount.type = 'number'; amount.min = '1'; amount.step = '1'; amount.max = String(treasury.purse);
-          amount.placeholder = 'Số linh thạch'; amount.setAttribute('aria-label', amount.placeholder);
-          amount.style.cssText = 'width:10em;max-width:100%';
-          const pay = async () => {
-            const stones = amount.valueAsNumber;
-            if (!Number.isSafeInteger(stones) || stones < 1 || stones > treasury.purse)
-              return tt.ui.toast('Hãy nhập số nguyên từ 1 đến số linh thạch trong túi.');
-            const yes = await tt.ui.confirm({title: 'Nộp vào kho ' + label + ' của game?',
-              text: 'Chuyển ' + format(stones) + ' LT từ túi riêng vào kho ' + view.name + '.', ok: 'Nộp kho'});
-            if (!yes) return;
-            const now = tt.state()?.run, fresh = nativeView(kind);
-            if (!now || now.seed !== run.seed || now.kiep !== run.kiep || now.nam !== run.nam ||
-                now.banDo !== run.banDo || now.viTri !== run.viTri || !fresh?.treasury ||
-                fresh.key !== view.key || fresh.role !== view.role || fresh.treasury.depositBlock ||
-                fresh.treasury.purse !== treasury.purse || !(fresh.treasury.purse >= stones))
-              return tt.ui.toast('Quyền, địa điểm, kiếp hoặc số dư đã thay đổi. Hãy mở lại kho.');
-            tt.game.adminDeposit(stones, kind !== 'sect');
-          };
-          row.append(amount, actionButton('Nộp linh thạch', () => pay().catch(err => tt.ui.toast(String(err?.message || err))), treasury.purse < 1));
-          box.append(row);
-        }
-        el.append(box);
-      };
+      // RC82: Kho, Nhân sự, Nghị sự, Ngoại giao (chiến tranh, chư hầu, chi nhánh), Công trình, Chính sách, Sản nghiệp
+      // đã có đủ trong bảng quản trị của game. Mod chỉ mở đúng thẻ, không dựng lại.
+      const NATIVE_TABS = [['council', 'Nghị sự'], ['treasury', 'Kho'], ['people', 'Nhân sự'], ['diplomacy', 'Ngoại giao · chinh phạt']];
       const nativeGateway = (el, kind, s, compact) => {
         const view = nativeView(kind);
         const label = kind === 'sect' ? 'Tông' : 'Nhà';
-        if (view) {
-          const row = flex();
-          row.append(elText('span', `🏯 ${view.name || s?.name || label}${view.tierName ? ' · ' + view.tierName : ''} · ${view.seat || 'Quản lý'}`, 'flex:1 1 220px;font-weight:650'));
-          row.append(actionButton(`Mở quản lý ${label} của game`, () => openNative(kind), false, true));
-          el.append(row);
-          const g = tt.game || {};
-          const nativeFeats = [
-            ['adminSendErrand', 'people', 'Sai người · tìm vật · hầu cận'],
-            ['adminRewardMerit', 'people', 'Sổ công · thưởng người có công'],
-            ['adminSendEnvoy', 'diplomacy', 'Đi sứ · kết minh · chư hầu'],
-            ['adminEndow', 'treasury', 'Truyền thừa · trấn phái'],
-          ].filter(([fn]) => typeof g[fn] === 'function');
-          if (!compact && nativeFeats.length) {
-            const row2 = flex();
-            row2.append(elText('small', 'Game đã có sẵn (mở đúng thẻ):', 'flex:1 1 100%;opacity:.8'));
-            for (const [, tab, text] of nativeFeats) row2.append(actionButton(text, () => openNative(kind, tab)));
-            el.append(row2);
-          }
-          if (!compact && view.treasury) {
-            el.append(elText('small', `Kho game: ${format(Number(view.treasury.stones) || 0)} LT · Thu chi: ${Number(view.treasury.net) >= 0 ? '+' : ''}${format(Number(view.treasury.net) || 0)} LT/kỳ${view.council?.open ? ' · ' + view.council.open + ' việc nghị sự' : ''}. Dữ liệu từ game gốc, không phải kho mod.`, 'opacity:.82;display:block;margin:5px 0'));
-          }
-          return true;
+        if (!view) {
+          if (s) el.append(elText('small', `Không có quyền quản lý ${label} gốc hiện tại. Dữ liệu cơ nghiệp mod vẫn được lưu; không tự chuyển quyền hay tiền.`, 'opacity:.8'));
+          return false;
         }
-        el.append(elText('small', `Không có quyền quản lý ${label} gốc hiện tại. Dữ liệu cơ nghiệp mod vẫn được lưu; không tự chuyển quyền hay tiền.`, 'opacity:.8'));
-        return false;
+        const row = flex();
+        const who = elText('span', '', 'flex:1 1 220px;font-weight:650;display:flex;flex-wrap:wrap;gap:3px 9px;align-items:baseline');
+        who.append(elText('span', '🏯 ' + (view.name || s?.name || label)));
+        for (const t of [view.tierName, view.seat]) if (t) who.append(elText('small', t, 'opacity:.8'));
+        row.append(who);
+        row.append(actionButton(`Mở quản lý ${label} của game`, () => openNative(kind), false, true));
+        el.append(row);
+        if (!compact && 'adminTab' in (tt.hud?.getState?.() || {})) {
+          const row2 = flex();
+          row2.append(elText('small', 'Mở nhanh:', 'opacity:.8'));
+          for (const [tab, text] of NATIVE_TABS) row2.append(actionButton(text, () => openNative(kind, tab)));
+          el.append(row2);
+        }
+        return true;
       };
       const hold = (run, kind) => run?.modData?.[ID]?.[kind] || null;
       const currentPlace = (run) => {
@@ -2061,39 +2033,11 @@
         const slot = map?.slot?.find((v) => v.id === run.viTri);
         return map?.diaDanh?.find((v) => v.id === slot?.dia_danh) || null;
       };
-      const renderDiagram = (el, kind, s) => {
-        const p = PATHS[kind];
-        heading(el, 'Sơ đồ kiến thiết · 0.8.0');
-        const note = elText('small', 'Sơ đồ minh họa các công trình thuộc lãnh địa mod, không can thiệp bản đồ địa danh game gốc.', 'opacity:.78');
-        el.append(note);
-        const details = document.createElement('details');
-        details.style.cssText = 'margin:7px 0 12px';
-        const summary = elText('summary', 'Mở sơ đồ công trình và khu sinh hoạt', 'cursor:pointer;font-weight:600;margin:6px 0');
-        details.append(summary);
-        const grid = document.createElement('div');
-        grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin:8px 0';
-        const card = (name, description) => {
-          const tile = document.createElement('div');
-          tile.style.cssText = 'border:1px solid var(--vien-hud,#a99);border-radius:7px;background:var(--giay,#eee);padding:9px;min-height:66px';
-          tile.append(elText('div', name, 'font-weight:650;margin-bottom:4px'));
-          tile.append(elText('small', description, 'opacity:.78'));
-          grid.append(tile);
-        };
-        card(kind === 'village' ? '🏡 Phủ thành chủ' : '⛩️ Nội phủ tông chủ', `${s.name} · ${p.levels[s.level] || 'Chưa rõ cấp'}`);
-        for (const def of p.buildings) {
-          const n = count(s, def.id);
-          card(`${n ? '🏛️' : '▫️'} ${def.name}`, n ? `Đã xây ${n} công trình` : 'Chưa xây');
-        }
-        card('🌾 Khu điền viên', s.gardenTask ? 'Đang triển khai: ' + (GARDENS[kind].find((v)=>v.id===s.gardenTask.id)?.name || 'Vụ cũ') : 'Chưa gieo trồng');
-        card('🐾 Khu linh thú cảnh', s.petCourt ? `${s.petCourt.name} · thân thiết ${number(s.petCourt.bond,0,10)}/10` : 'Chưa có linh thú cảnh');
-        details.append(grid);
-        el.append(details);
-      };
-      const renderManagement10 = (el, kind, s, run, disabled) => {
-        heading(el, 'Quản trị chuyên sâu · 0.10.0');
+      const renderManagement10 = (el, kind, s, run, disabled, dup = false) => {
+        heading(el, kind === 'sect' ? 'Sổ đệ tử và chức vụ nội bộ' : 'Chức vụ nội bộ của hộ dân');
         const panel = document.createElement('details');
         panel.style.cssText = 'margin:7px 0 12px';
-        panel.append(elText('summary', 'Mở sổ đệ tử, hộ dân, bổng lộc và chức vụ', 'cursor:pointer;font-weight:600;margin:6px 0'));
+        panel.append(elText('summary', kind === 'sect' ? 'Mở sổ đệ tử, bổng lộc và chức vụ' : 'Mở sổ bổng lộc và chức vụ', 'cursor:pointer;font-weight:600;margin:6px 0'));
         panel.append(elText('small', 'Chức vụ nội bộ của mod, không phải Tông Chủ/Lão Tổ, quan hệ sư đồ hay nhân sự gia tộc của game gốc. Bổng lộc chỉ trừ khi đủ tiền/vật tư và kho nhận thưởng còn chỗ.', 'opacity:.8'));
         const now = Math.floor(Number(run.nam) || 0);
         const b = manageBudget(kind, s, run);
@@ -2103,9 +2047,9 @@
         // Sổ 0.12 được bật chủ động; chỉ hiển thị dữ liệu nội bộ, không cấp quyền game gốc.
         const audit = s.governance12;
         const auditOn = audit?.enabled === true;
-        panel.append(elText('p', auditOn ? '📒 Sổ công vụ đang bật; ghi biến động RÒNG hằng năm của lãnh địa (không phải sao kê giao dịch game gốc).'
+        if (!dup || auditOn) panel.append(elText('p', auditOn ? '📒 Sổ công vụ đang bật; ghi biến động RÒNG hằng năm của lãnh địa (không phải sao kê giao dịch game gốc).'
           : '📒 Sổ công vụ đang tắt. Bật để bắt đầu ghi từ năm sau; save cũ không tự phát sinh dữ liệu.', 'opacity:.85;margin:7px 0'));
-        panel.append(actionButton(auditOn ? 'Tạm dừng sổ công vụ' : 'Bật sổ công vụ',
+        if (!dup || auditOn) panel.append(actionButton(auditOn ? 'Tạm dừng sổ công vụ' : 'Bật sổ công vụ',
           () => send(kind, 'toggleGovernance12', { enabled: !auditOn }), disabled));
         if (audit && Array.isArray(audit.records) && audit.records.length) {
           panel.append(elText('p', `Biến động ${Math.min(6,audit.records.length)} năm gần nhất (LT / Vật liệu / ${kind === 'sect' ? 'Linh khí' : 'Lương thực'}):`, 'font-weight:600;margin:7px 0'));
@@ -2138,7 +2082,7 @@
             const loyalty = number(d.loyalty == null ? 60 : d.loyalty, 0, 100);
             const wait = cooldownFor(now, d.lastReviewYear, 5);
             const row = flex();
-            row.append(elText('span', `${d.name} · ${MANAGEMENT_RANKS[rank]} · Công trạng ${merit}/5 · Tín nhiệm ${loyalty}/100${wait ? ` · thưởng/phạt sau ${wait} năm` : ''}`, 'flex:1 1 215px;min-width:180px'));
+            row.append(elText('span', `${d.name} · ${d.root} · ${d.grade} · ${MANAGEMENT_RANKS[rank]} · Công trạng ${merit}/5 · Tín nhiệm ${loyalty}/100${wait ? ` · thưởng/phạt sau ${wait} năm` : ''}`, 'flex:1 1 215px;min-width:180px'));
             row.append(actionButton('Ban thưởng (45 LT + 20 linh khí)', () => send(kind, 'rewardDisciple', { disciple: d.id }),
               disabled || wait > 0 || (merit === 5 && loyalty === 100) || !enoughResources(s, { treasury: 45, aura: 20 })));
             row.append(actionButton('Răn dạy', () => tt.ui.confirm({ title: 'Răn dạy đệ tử?', text: `Răn dạy ${d.name} khiến tín nhiệm -10 và công trạng -1 (tối thiểu 0), không can thiệp nhân vật game gốc.`, ok: 'Xác nhận' })
@@ -2151,6 +2095,7 @@
               && merit >= 3 && loyalty >= 70);
             if (rank !== 'chan') row.append(actionButton(rank === 'ngoai' ? 'Thăng Nội môn (70 LT + 30 linh khí)' : 'Thăng Chân truyền (190 LT + 95 linh khí)',
               () => send(kind, 'promoteDisciple', { disciple: d.id }), disabled || !promotionReady || !enoughResources(s, rankCost)));
+            row.append(actionButton('Lưu danh', () => send(kind, 'archiveDisciple', { disciple: d.id }), disabled));
             panel.append(row);
           }
         }
@@ -2159,6 +2104,7 @@
         for (const post of MANAGEMENT_POSTS[kind]) {
           const current = s.managementPosts?.[post.id];
           const active = postIsCurrent(current, now);
+          if (dup && !active) continue;
           const member = roster.find((person) => person?.id === current?.member);
           const row = flex();
           row.append(elText('span', `${post.name} · ${post.detail}${active ? ` · ${member?.name || 'Nhân sự không còn'} (hết năm ${current.until})` : ''}`, 'flex:1 1 210px;min-width:170px'));
@@ -2183,9 +2129,11 @@
           panel.append(row);
         }
         // 0.14: nhiệm vụ có thời hạn, chỉ sử dụng người trong sổ mod và các kho mod.
+        const nativeErrand = dup && typeof tt.game?.adminSendErrand === 'function';
+        if (nativeErrand && !s.mandate14) { el.append(panel); return; }
         const mandateBox = document.createElement('details');
         mandateBox.style.cssText = 'margin:9px 0;padding:7px;border:1px solid var(--vien-hud)';
-        mandateBox.append(elText('summary', 'Ủy nhiệm công vụ · 0.14.0', 'cursor:pointer;font-weight:600;padding:4px 0'));
+        mandateBox.append(elText('summary', 'Ủy nhiệm công vụ', 'cursor:pointer;font-weight:600;padding:4px 0'));
         mandateBox.append(elText('small', 'Mỗi cơ nghiệp chỉ giao một công vụ trong ba năm. Thưởng được nhận thủ công; không tự tạo NPC hoặc sửa bảng Nhân sự/Kho của game. Không giao cho người đang giữ chức.', 'opacity:.82'));
         const mandate = s.mandate14;
         if (mandate) {
@@ -2222,14 +2170,34 @@
         panel.append(mandateBox);
         el.append(panel);
       };
-      const renderKind = (el, kind, run, compact = false) => {
+      // RC82: 20 mục trong một trang dài được chia thành 5 thẻ, chỉ dựng thẻ đang xem.
+      const TABS = [['tong_quan', 'Tổng quan'], ['kien_thiet', 'Kiến thiết'], ['nhan_su', 'Nhân sự'], ['san_nghiep', 'Sản nghiệp'], ['nghi_su', 'Nghị sự']];
+      const tabOf = { village: 'tong_quan', sect: 'tong_quan' };
+      let focusNext = null;
+      window.vktKhaiTong = Object.freeze({ focus(kind, tab) {
+        if (!PATHS[kind] || !TABS.some(([id]) => id === tab)) return;
+        tabOf[kind] = tab; focusNext = kind;
+      } });
+      // Việc đang chờ người chơi, để không phải lục từng thẻ.
+      const waiting = (kind, s, run) => {
+        const out = [], y = Math.floor(Number(run?.nam) || 0);
+        if (s.pendingIncident) out.push(['nghi_su', 'Có biến cố chờ quyết sách.']);
+        if (kind === 'sect' && KT_BY_ID[ktCouncil(s).matter?.id]) out.push(['nghi_su', 'Có vụ nghị sự chờ tông chủ quyết.']);
+        if (s.trial) out.push(['nhan_su', 'Kỳ khảo nghiệm đệ tử đang mở.']);
+        if (s.migration?.household) out.push(['nhan_su', 'Có hộ dân xin định cư.']);
+        if (s.mandate14?.status === 'ready') out.push(['nhan_su', 'Công vụ đã xong, chờ nhận kết quả.']);
+        if (s.gardenTask?.status === 'ready') out.push(['san_nghiep', 'Vụ điền viên đã sẵn sàng thu hoạch.']);
+        if (s.prospect && y < Number(s.prospect.year) + 5) out.push(['san_nghiep', 'Điểm tài nguyên vừa tìm thấy chờ quyết định.']);
+        if (upgradeRequirements(kind, s) && !unmet(kind, s, run?.nhanVat?.canhGioi).length) out.push(['kien_thiet', 'Đã đủ điều kiện thăng cấp cơ nghiệp.']);
+        return out;
+      };
+      const renderKind = (el, kind, run, compact = false, repaint = null) => {
         const p = PATHS[kind];
         const s = hold(run, kind);
         const isHome = atHome(run, s);
         const disabled = !isHome || !run;
         heading(el, p.title);
         if (!run) { el.append(kit.empty('Bắt đầu một kiếp chơi để khai lập cơ nghiệp.')); return; }
-        if (!compact) nativeTreasury(el, kind, run, nativeView(kind));
         if (!s) {
           const place = currentPlace(run);
           const eligibleOld = !!place && (kind === 'village' ? place.loai === 'thon'
@@ -2277,6 +2245,12 @@
                   .catch((err) => mod.log('Không mở được xác nhận kế thừa:', err)), !!beta));
               el.append(nativeRow);
             }
+            if (kind === 'sect' && natives.length) {
+              el.append(elText('small', 'Bạn đang là Tông chủ của một tông môn thật nên không cần lập thêm tông riêng của mod. Về sơn môn rồi bấm Kế thừa để dùng các tiện ích bổ sung.', 'display:block;opacity:.85'));
+              return;
+            }
+            if (kind === 'sect' && Number(run.nhanVat?.canhGioi) >= Number(tt.core?.['balance/admin']?.FOUND_REALM ?? 4))
+              el.append(elText('small', 'Cảnh giới của bạn đã đủ để khai sơn lập tông thật bằng chức năng của game (có chiến tranh, chư hầu, nghị sự). Lập xong vẫn gắn được tiện ích của mod vào tông đó.', 'display:block;opacity:.85'));
             const row = flex();
             const input = document.createElement('input');
             input.placeholder = kind === 'village' ? 'Tên thôn mới' : 'Tên tông môn';
@@ -2327,17 +2301,13 @@
         if (inheritedHolding(s)) {
           // Người đã kế thừa tông/nhà dùng UI game làm màn chính; UI mod chỉ còn
           // phần mở rộng riêng. Không giấu/mất bất cứ dữ liệu nào trong save.
-          nativeGateway(el, kind, s, compact);
           if (compact) {
+            nativeGateway(el, kind, s, true);
             el.append(actionButton('Tiện ích riêng của mod', () => mod.ui.openPanel('lanh_dia')));
             return;
           }
-          const extra = document.createElement('details');
-          extra.style.cssText = 'margin:9px 0;padding:7px;border:1px solid var(--vien-hud);background:var(--nen-hud)';
-          extra.append(elText('summary', 'Mở tiện ích bổ sung Khai Tông Lập Thành', 'cursor:pointer;font-weight:650;padding:6px 0'));
-          extra.append(elText('small', 'Sổ đệ tử tiêu biểu, điền viên, thương đội và dữ liệu cũ của MOD nằm tại đây. Kho vật liệu/linh thạch, cấp công trình và bổng lộc mod vẫn độc lập; không cộng/trừ trực tiếp vào Kho game. Khi chưa mở mục này, thông tin quản trị gốc là nguồn chính.', 'opacity:.83;display:block;margin:5px 0'));
-          el.append(extra);
-          el = extra;
+          if (!nativeView(kind)) nativeGateway(el, kind, s);
+          else el.append(elText('small', 'Chức vụ, nghị sự, sản nghiệp và ngoại giao dùng bảng của game. Dưới đây chỉ còn phần game chưa có; kho và công trình của mod vẫn tách riêng. Việc cũ đang chạy vẫn hiện tới khi xong.', 'opacity:.83;display:block;margin:5px 0'));
         }
         if (missingCave) el.append(elText('p', 'Động phủ gốc đã mất: cơ nghiệp tạm ngưng sản xuất, không thể xây hay rút/gửi ngân khố. Tới một động phủ mình sở hữu để gắn lại.', 'color:var(--cam-do);margin:7px 0'));
         else if (!isHome) el.append(elText('div', 'Bạn đang ở xa căn cứ: chỉ xem được, muốn quản lý hãy trở về nơi khai lập.', 'color:var(--cam-do);margin:7px 0'));
@@ -2367,542 +2337,539 @@
           row.append(actionButton('Quản lý lãnh địa', () => mod.ui.openPanel('lanh_dia')));
           el.append(row); return;
         }
-        renderDiagram(el, kind, s);
-        heading(el, 'Ngân khố và chính sách');
-        const renameLine = flex();
-        const rename = document.createElement('input');
-        rename.placeholder = 'Đổi tên cơ nghiệp';
-        rename.maxLength = 32;
-        rename.style.cssText = 'flex:1;min-width:130px;max-width:240px;padding:6px;border:1px solid var(--vien-hud);background:var(--giay);color:var(--muc)';
-        renameLine.append(rename, actionButton('Đổi tên', () => send(kind, 'rename', { name: rename.value }), disabled));
-        el.append(renameLine);
-        const fund = flex();
-        let amountValue = 50;
-        const amount = kit.input({ type: 'number', value: 50, min: 1, max: 1000000, onChange: (v) => { amountValue = Number(v); } });
-        fund.append(amount, actionButton('Gửi', () => send(kind, 'donate', { amount: amountValue }), disabled),
-          actionButton('Rút', () => send(kind, 'withdraw', { amount: amountValue }), disabled));
-        el.append(fund);
-        const contribution = flex();
-        for (const [itemId, def] of Object.entries(DONATIONS)) {
-          if (def.kind && def.kind !== kind) continue;
-          const inBag = Number(run.nhanVat?.tuiDo?.[itemId] || 0);
-          if (!inBag) continue;
-          contribution.append(actionButton(`Nộp 1 ${def.name} (+${def.perItem} ${def.resource === 'food' ? 'lương thực' : 'vật liệu'})`,
-            () => send(kind, 'supply', { item: itemId, amount: 1 }), disabled));
+        // Thế lực thật của game đang quản cùng việc này: giấu phần trùng, chỉ giữ việc cũ còn đang chạy.
+        const dup = inheritedHolding(s) && !!nativeView(kind);
+        const jobs = waiting(kind, s, run);
+        let tab = tabOf[kind];
+        const nav = flex();
+        nav.setAttribute('role', 'tablist');
+        for (const [id, label] of TABS) {
+          const n = jobs.filter(([where]) => where === id).length;
+          const b = actionButton(label, () => { tabOf[kind] = id; repaint?.(); }, false, tab === id);
+          b.setAttribute?.('role', 'tab'); b.setAttribute?.('aria-selected', String(tab === id));
+          if (b.dataset) b.dataset.vktKtTab = id;
+          if (n) b.append(elText('span', ' ●' + n, 'color:var(--cam-do,#a33)'));
+          nav.append(b);
         }
-        if (contribution.children.length) {
-          el.append(elText('p', 'Đóng góp tài nguyên thật trong túi đồ:', 'opacity:.85;margin:5px 0'));
-          el.append(contribution);
-        }
-        const policies = flex();
-        for (const policy of p.policies) policies.append(actionButton(`${policy.label}${s.policy === policy.id ? ' ✓' : ''}`,
-          () => send(kind, 'policy', { policy: policy.id }), disabled || s.policy === policy.id));
-        el.append(policies);
-        heading(el, 'Nhân sự quản lý · API 0.3.0');
-        const npc = s.official?.id && run.npc?.[s.official.id];
-        const live = officialActive(run, s);
-        el.append(elText('p', live
-          ? `${npc.ten} đang quản lý đến năm ${format(s.official.until)}. Thưởng +15% thu nhập cơ bản mỗi năm.`
-          : s.official?.id ? 'Nhiệm kỳ đã kết thúc hoặc quản sự không còn hoạt động.'
-            : 'Chưa bổ nhiệm quản sự/chấp sự. Đây là NPC thật, có thể mất hoặc hết nhiệm kỳ theo luật game.',
-        'opacity:.85;margin:5px 0'));
-        const personnel = flex();
-        const managerName = document.createElement('input');
-        managerName.placeholder = 'Tên quản sự (có thể để trống)';
-        managerName.maxLength = 32;
-        managerName.style.cssText = 'flex:1;min-width:130px;max-width:240px;padding:6px;border:1px solid var(--vien-hud);background:var(--giay);color:var(--muc)';
-        const managerPicker = npcPicker(run);
-        personnel.append(managerName, managerPicker,
-          actionButton(`Bổ nhiệm (${kind === 'village' ? 140 : 280} LT; tái -30%)`, () => send(kind, 'appoint', { name: managerName.value, npcId: managerPicker.value || undefined }), disabled || live),
-          actionButton('Bãi nhiệm', () => send(kind, 'dismiss'), disabled || !s.official?.id));
-        el.append(personnel);
-        heading(el, 'Chức vụ chuyên môn · NPC thật');
-        el.append(elText('small', 'Mỗi chức vụ tối đa một NPC. Nhiệm kỳ 10 năm, có phí bổ nhiệm và bổng lộc hằng năm. Có thể tái bổ nhiệm NPC do mod tạo còn sống và không bận để tiết kiệm 30% phí, tránh vượt giới hạn 30 NPC.', 'opacity:.8'));
-        const rolePicker = npcPicker(run);
-        el.append(rolePicker);
-        for (const role of ROLES[kind]) {
-          const current = s.offices?.[role.id];
-          const hired = roleActive(run, current, Math.floor(run.nam));
-          const npcInfo = current?.id && run.npc?.[current.id];
+        el.append(nav);
+        if (tab === 'tong_quan') for (const [where, text] of jobs) {
           const row = flex();
-          row.append(elText('span', `${role.name}: ${hired ? (npcInfo?.ten || 'Đương nhiệm') + ' (đến năm ' + current.until + ')' : 'Chưa có người tại nhiệm'} · ${role.effect} · Bổng lộc ${role.wage} LT/năm`, 'flex:1 1 210px;min-width:160px'));
-          row.append(actionButton(`Bổ nhiệm (${role.fee} LT; tái -30%)`, () => send(kind, 'appointRole', { role: role.id, npcId: rolePicker.value || undefined }), disabled || hired),
-            actionButton('Bãi nhiệm', () => send(kind, 'dismissRole', { role: role.id }), disabled || !current?.id));
+          row.append(elText('span', text, 'flex:1 1 200px'), actionButton('Tới xử lý', () => { tabOf[kind] = where; repaint?.(); }));
           el.append(row);
         }
-        heading(el, 'Phân công nhân lực');
-        const chosenWork = s.workPlan || 'can_bang';
-        const cooldown = s.workPlanYear == null ? 0 : Math.max(0, 3 - (Math.floor(run.nam) - Number(s.workPlanYear)));
-        el.append(elText('small', `Đang áp dụng: ${TASKS[kind].find((v) => v.id === chosenWork)?.name || 'Cân bằng'}. ${cooldown ? 'Còn ' + cooldown + ' năm mới được đổi.' : 'Được đổi phân công.'} Tùy chọn này không thay đổi NPC hoặc chỉ số của game gốc.`, 'opacity:.8'));
-        for (const task of TASKS[kind]) {
-          const row = flex();
-          row.append(elText('span', `${task.name} — ${task.detail}`, 'flex:1 1 210px;min-width:160px'));
-          row.append(actionButton(chosenWork === task.id ? 'Đang áp dụng ✓' : 'Phân công',
-            () => send(kind, 'assignWork', { plan: task.id }), disabled || cooldown > 0 || chosenWork === task.id));
-          el.append(row);
-        }
-        heading(el, 'Hội đồng nội vụ · 0.9.0');
-        el.append(elText('small', 'Quyết sách 5 năm, họp phí 30 LT, trả bổng phí từng năm. Hoàn toàn là nội vụ của lãnh địa mod, không thay quan hệ NPC hoặc chức vị game gốc.', 'opacity:.78'));
-        const councilNow = Math.floor(Number(run.nam) || 0);
-        const councilDef = s.council && orderById(kind, s.council.id);
-        if (s.council) el.append(elText('p', `${councilDef?.name || 'Quyết sách chưa nhận diện'} · kết thúc năm ${s.council.until}.`, 'font-weight:600'));
-        const councilWait = cooldownFor(councilNow, s.lastCouncilEnd, 2);
-        for (const order of COUNCIL_ORDERS[kind]) {
-          const row = flex();
-          const gain = Object.entries(order.benefit).map(([key, n]) => `+${n} ${resLabel[key] || key}`).join(', ');
-          row.append(elText('span', `${order.name} · phí họp 30 LT + ${order.upkeep} LT/năm · ${gain}`, 'flex:1 1 220px;min-width:160px'));
-          row.append(actionButton('Ban hành', () => send(kind, 'startCouncil', { order: order.id }), disabled || !!s.council || councilWait > 0 || s.treasury < 30));
-          el.append(row);
-        }
-        heading(el, 'Thăm dò và tranh quyền tài nguyên · 0.9.0');
-        el.append(elText('small', 'Địa điểm giả lập thuộc sổ lãnh địa mod; không chiếm rừng núi, bí cảnh hay tài nguyên trên bản đồ game gốc. Mỗi cơ nghiệp tối đa 1 điểm đang khai thác.', 'opacity:.78'));
-        const resourceNow = Math.floor(Number(run.nam) || 0);
-        const resourceWait = surveyCooldown(s, resourceNow);
-        if (s.resourcePoint) {
-          const point = resourcePointStatus(kind, s);
-          const yieldText = point ? Object.entries(point.yield).map(([k, n])=>`+${n} ${resLabel[k] || k}/năm`).join(', ') : 'Không nhận diện được loại';
-          el.append(elText('p', `Đang khai thác: ${point?.name || s.resourcePoint.id} · còn ${s.resourcePoint.remaining} năm sản lượng · ${yieldText}`, 'font-weight:600'));
-        }
-        if (s.prospect) {
-          const point = pointById(kind, s.prospect.id);
-          if (point) {
-            const cost = Object.entries(point.cost).map(([key,n])=>`${n} ${resLabel[key] || key}`).join(' + ');
-            el.append(elText('p', `Đã tìm thấy ${point.name} · có thể khai thác trong ${point.duration} năm · chi phí ${cost}. Hết hạn năm ${s.prospect.year + 5}.`, 'font-weight:600'));
+        const secFund = () => {
+          heading(el, 'Ngân khố');
+          const renameLine = flex();
+          const rename = document.createElement('input');
+          rename.placeholder = 'Đổi tên cơ nghiệp';
+          rename.maxLength = 32;
+          rename.style.cssText = 'flex:1;min-width:130px;max-width:240px;padding:6px;border:1px solid var(--vien-hud);background:var(--giay);color:var(--muc)';
+          renameLine.append(rename, actionButton('Đổi tên', () => send(kind, 'rename', { name: rename.value }), disabled));
+          el.append(renameLine);
+          const fund = flex();
+          let amountValue = 50;
+          const amount = kit.input({ type: 'number', value: 50, min: 1, max: 1000000, onChange: (v) => { amountValue = Number(v); } });
+          fund.append(amount, actionButton('Gửi', () => send(kind, 'donate', { amount: amountValue }), disabled),
+            actionButton('Rút', () => send(kind, 'withdraw', { amount: amountValue }), disabled));
+          el.append(fund);
+          const contribution = flex();
+          for (const [itemId, def] of Object.entries(DONATIONS)) {
+            if (def.kind && def.kind !== kind) continue;
+            const inBag = Number(run.nhanVat?.tuiDo?.[itemId] || 0);
+            if (!inBag) continue;
+            contribution.append(actionButton(`Nộp 1 ${def.name} (+${def.perItem} ${def.resource === 'food' ? 'lương thực' : 'vật liệu'})`,
+              () => send(kind, 'supply', { item: itemId, amount: 1 }), disabled));
+          }
+          if (contribution.children.length) {
+            el.append(elText('p', 'Đóng góp tài nguyên thật trong túi đồ:', 'opacity:.85;margin:5px 0'));
+            el.append(contribution);
+          }
+        };
+        const secPolicy = () => {
+          heading(el, 'Định hướng');
+          const policies = flex();
+          for (const policy of p.policies) policies.append(actionButton(`${policy.label}${s.policy === policy.id ? ' ✓' : ''}`,
+            () => send(kind, 'policy', { policy: policy.id }), disabled || s.policy === policy.id));
+          el.append(policies);
+        };
+        const secOfficial = () => {
+          heading(el, 'Quản sự · NPC thật');
+          const npc = s.official?.id && run.npc?.[s.official.id];
+          const live = officialActive(run, s);
+          el.append(elText('p', live
+            ? `${npc.ten} đang quản lý đến năm ${format(s.official.until)}. Thưởng +15% thu nhập cơ bản mỗi năm.`
+            : s.official?.id ? 'Nhiệm kỳ đã kết thúc hoặc quản sự không còn hoạt động.'
+              : 'Chưa bổ nhiệm quản sự/chấp sự. Đây là NPC thật, có thể mất hoặc hết nhiệm kỳ theo luật game.',
+          'opacity:.85;margin:5px 0'));
+          if (dup) { el.append(actionButton('Bãi nhiệm', () => send(kind, 'dismiss'), disabled)); return; }
+          const personnel = flex();
+          const managerName = document.createElement('input');
+          managerName.placeholder = 'Tên quản sự (có thể để trống)';
+          managerName.maxLength = 32;
+          managerName.style.cssText = 'flex:1;min-width:130px;max-width:240px;padding:6px;border:1px solid var(--vien-hud);background:var(--giay);color:var(--muc)';
+          const managerPicker = npcPicker(run);
+          personnel.append(managerName, managerPicker,
+            actionButton(`Bổ nhiệm (${kind === 'village' ? 140 : 280} LT; tái -30%)`, () => send(kind, 'appoint', { name: managerName.value, npcId: managerPicker.value || undefined }), disabled || live),
+            actionButton('Bãi nhiệm', () => send(kind, 'dismiss'), disabled || !s.official?.id));
+          el.append(personnel);
+        };
+        const secRoles = () => {
+          heading(el, 'Trưởng lão chuyên môn · NPC thật');
+          el.append(elText('small', 'Mỗi chức vụ tối đa một NPC. Nhiệm kỳ 10 năm, có phí bổ nhiệm và bổng lộc hằng năm. Có thể tái bổ nhiệm NPC do mod tạo còn sống và không bận để tiết kiệm 30% phí, tránh vượt giới hạn 30 NPC.', 'opacity:.8'));
+          const rolePicker = dup ? null : npcPicker(run);
+          if (rolePicker) el.append(rolePicker);
+          for (const role of ROLES[kind]) {
+            const current = s.offices?.[role.id];
+            if (dup && !current?.id) continue;
+            const hired = roleActive(run, current, Math.floor(run.nam));
+            const npcInfo = current?.id && run.npc?.[current.id];
             const row = flex();
-            row.append(actionButton('Đàm phán (+40 LT, chắc chắn)', () => send(kind, 'claimPoint', { mode: 'negotiate' }), disabled || !enoughResources(s, { ...point.cost, treasury: point.cost.treasury + 40 }) || resourceNow >= s.prospect.year + 5));
-            row.append(actionButton('Tranh quyền (có rủi ro)', () => send(kind, 'claimPoint', { mode: 'contest' }), disabled || !enoughResources(s, point.cost) || resourceNow >= s.prospect.year + 5));
+            row.append(elText('span', `${role.name}: ${hired ? (npcInfo?.ten || 'Đương nhiệm') + ' (đến năm ' + current.until + ')' : 'Chưa có người tại nhiệm'} · ${role.effect} · Bổng lộc ${role.wage} LT/năm`, 'flex:1 1 210px;min-width:160px'));
+            if (!dup) row.append(actionButton(`Bổ nhiệm (${role.fee} LT; tái -30%)`, () => send(kind, 'appointRole', { role: role.id, npcId: rolePicker.value || undefined }), disabled || hired));
+            row.append(actionButton('Bãi nhiệm', () => send(kind, 'dismissRole', { role: role.id }), disabled || !current?.id));
             el.append(row);
-          } else el.append(elText('p', 'Đang có dữ liệu thăm dò chưa nhận diện: để nguyên save, không tự xóa.', 'opacity:.8'));
-        }
-        const eligiblePoints = RESOURCE_POINTS[kind].filter((point)=>s.level >= point.minLevel);
-        if (!s.prospect && !s.resourcePoint) {
-          el.append(actionButton(resourceWait ? `Đoàn thăm dò nghỉ ${resourceWait} năm` : 'Thăm dò (35 LT + 15 vật liệu)',
-            () => send(kind, 'surveyPoint'), disabled || resourceWait > 0 || eligiblePoints.length === 0 || s.treasury < 35 || s.materials < 15));
-          if (!eligiblePoints.length) el.append(elText('small', 'Mở khóa từ cấp cơ nghiệp thứ hai trở lên.', 'opacity:.8'));
-        }
-        renderManagement10(el, kind, s, run, disabled);
-        heading(el, kind === 'sect' ? 'Đại hội khảo nghiệm tư chất · 0.7.0' : 'Hộ dân xin định cư · 0.7.0');
-        if (kind === 'sect') {
-          const trial = s.trial;
-          const trialCd = cooldownFor(Math.floor(run.nam), s.lastTrialYear, 10);
-          el.append(elText('p', 'Ba vòng Trắc Linh – Vấn Tâm – Thí Luyện. 100 LT + 30 linh khí, cần Giảng Võ Đường. Tối đa 2 đệ tử tiêu biểu/kỳ, 10 năm mới mở lại. Đệ tử thuộc sổ mod, không tạo NPC thật.', 'opacity:.8;margin:7px 0'));
-          if (!trial) el.append(actionButton(trialCd ? `Khảo nghiệm còn ${trialCd} năm` : 'Mở kỳ khảo nghiệm',
-            () => send(kind, 'startTrial'), disabled || trialCd > 0 || count(s, 'giang_duong') < 1 || (s.disciples || []).length >= maxTrialRoster || !enoughResources(s, TRIAL_FEE)));
-          else {
-            el.append(elText('p', `Kỳ thi năm ${trial.started} · Vòng ${Math.min(3, trial.round)}/3 · Hết hạn sau ${Math.max(0, Number(trial.started)+5-Math.floor(run.nam))} năm.`, 'font-weight:600'));
-            for (const person of trial.candidates || []) {
-              const rank = trial.round >= 3 ? ` · ${trialTitle(person)} (điểm ${person.score})` : '';
-              const root = trial.round >= 1 ? ` · ${person.root}` : '';
-              const heart = trial.round >= 2 ? ` · Đạo tâm ${person.heart}` : '';
-              const grit = trial.round >= 3 ? ` · Nghị lực ${person.grit}` : '';
-              const accepted = (trial.accepted || []).includes(person.id);
+          }
+        };
+        const secWork = () => {
+          heading(el, 'Phân công nhân lực');
+          const chosenWork = s.workPlan || 'can_bang';
+          const cooldown = s.workPlanYear == null ? 0 : Math.max(0, 3 - (Math.floor(run.nam) - Number(s.workPlanYear)));
+          el.append(elText('small', `Đang áp dụng: ${TASKS[kind].find((v) => v.id === chosenWork)?.name || 'Cân bằng'}. ${cooldown ? 'Còn ' + cooldown + ' năm mới được đổi.' : 'Được đổi phân công.'} Tùy chọn này không thay đổi NPC hoặc chỉ số của game gốc.`, 'opacity:.8'));
+          for (const task of TASKS[kind]) {
+            const row = flex();
+            row.append(elText('span', `${task.name} — ${task.detail}`, 'flex:1 1 210px;min-width:160px'));
+            row.append(actionButton(chosenWork === task.id ? 'Đang áp dụng ✓' : 'Phân công',
+              () => send(kind, 'assignWork', { plan: task.id }), disabled || cooldown > 0 || chosenWork === task.id));
+            el.append(row);
+          }
+        };
+        const secCouncil = () => {
+          heading(el, 'Hội đồng nội vụ');
+          el.append(elText('small', 'Quyết sách 5 năm, họp phí 30 LT, trả bổng phí từng năm. Hoàn toàn là nội vụ của lãnh địa mod, không thay quan hệ NPC hoặc chức vị game gốc.', 'opacity:.78'));
+          const councilNow = Math.floor(Number(run.nam) || 0);
+          const councilDef = s.council && orderById(kind, s.council.id);
+          if (s.council) el.append(elText('p', `${councilDef?.name || 'Quyết sách chưa nhận diện'} · kết thúc năm ${s.council.until}.`, 'font-weight:600'));
+          if (dup) return;
+          const councilWait = cooldownFor(councilNow, s.lastCouncilEnd, 2);
+          for (const order of COUNCIL_ORDERS[kind]) {
+            const row = flex();
+            const gain = Object.entries(order.benefit).map(([key, n]) => `+${n} ${resLabel[key] || key}`).join(', ');
+            row.append(elText('span', `${order.name} · phí họp 30 LT + ${order.upkeep} LT/năm · ${gain}`, 'flex:1 1 220px;min-width:160px'));
+            row.append(actionButton('Ban hành', () => send(kind, 'startCouncil', { order: order.id }), disabled || !!s.council || councilWait > 0 || s.treasury < 30));
+            el.append(row);
+          }
+        };
+        const secSurvey = () => {
+          heading(el, 'Thăm dò tài nguyên');
+          el.append(elText('small', 'Địa điểm giả lập thuộc sổ lãnh địa mod; không chiếm rừng núi, bí cảnh hay tài nguyên trên bản đồ game gốc. Mỗi cơ nghiệp tối đa 1 điểm đang khai thác.', 'opacity:.78'));
+          const resourceNow = Math.floor(Number(run.nam) || 0);
+          const resourceWait = surveyCooldown(s, resourceNow);
+          if (s.resourcePoint) {
+            const point = resourcePointStatus(kind, s);
+            const yieldText = point ? Object.entries(point.yield).map(([k, n])=>`+${n} ${resLabel[k] || k}/năm`).join(', ') : 'Không nhận diện được loại';
+            el.append(elText('p', `Đang khai thác: ${point?.name || s.resourcePoint.id} · còn ${s.resourcePoint.remaining} năm sản lượng · ${yieldText}`, 'font-weight:600'));
+          }
+          if (s.prospect) {
+            const point = pointById(kind, s.prospect.id);
+            if (point) {
+              const cost = Object.entries(point.cost).map(([key,n])=>`${n} ${resLabel[key] || key}`).join(' + ');
+              el.append(elText('p', `Đã tìm thấy ${point.name} · có thể khai thác trong ${point.duration} năm · chi phí ${cost}. Hết hạn năm ${s.prospect.year + 5}.`, 'font-weight:600'));
               const row = flex();
-              row.append(elText('span', `${person.name}${root}${heart}${grit}${rank}${accepted ? ' · Đã thu nhận' : ''}`, 'flex:1 1 200px'));
-              if (trial.round >= 3) row.append(actionButton(accepted ? 'Đã nhận ✓' : 'Thu nhận',
-                () => send(kind, 'acceptDisciple', { candidate: person.id }),
-                disabled || accepted || (trial.accepted || []).length >= 2 || (s.disciples || []).length >= maxTrialRoster || Math.floor(run.nam) >= Number(trial.started) + 5));
+              row.append(actionButton('Đàm phán (+40 LT, chắc chắn)', () => send(kind, 'claimPoint', { mode: 'negotiate' }), disabled || !enoughResources(s, { ...point.cost, treasury: point.cost.treasury + 40 }) || resourceNow >= s.prospect.year + 5));
+              row.append(actionButton('Tranh quyền (có rủi ro)', () => send(kind, 'claimPoint', { mode: 'contest' }), disabled || !enoughResources(s, point.cost) || resourceNow >= s.prospect.year + 5));
               el.append(row);
-            }
-            const nextRound = TRIAL_ROUNDS[trial.round];
-            if (nextRound) el.append(actionButton(`Khảo nghiệm: ${nextRound.label}`,
-              () => send(kind, 'examineTrial', { round: nextRound.id }), disabled || Math.floor(run.nam) >= Number(trial.started) + 5));
-            el.append(actionButton('Kết thúc kỳ khảo nghiệm', () => send(kind, 'endTrial'), disabled));
+            } else el.append(elText('p', 'Đang có dữ liệu thăm dò chưa nhận diện: để nguyên save, không tự xóa.', 'opacity:.8'));
           }
-          if ((s.disciples || []).length) {
-            el.append(elText('small', `Sổ đệ tử tiêu biểu: ${s.disciples.length}/${maxTrialRoster} (không thay đổi NPC thật).`, 'opacity:.8'));
-            for (const d of s.disciples || []) {
-              const row = flex();
-              row.append(elText('span', `${d.name} · ${d.root} · ${d.grade} · Vào môn năm ${d.since}`, 'flex:1 1 210px'));
-              row.append(actionButton('Lưu danh', () => send(kind, 'archiveDisciple', { disciple: d.id }), disabled));
-              el.append(row);
-            }
+          if (dup) return;
+          const eligiblePoints = RESOURCE_POINTS[kind].filter((point)=>s.level >= point.minLevel);
+          if (!s.prospect && !s.resourcePoint) {
+            el.append(actionButton(resourceWait ? `Đoàn thăm dò nghỉ ${resourceWait} năm` : 'Thăm dò (35 LT + 15 vật liệu)',
+              () => send(kind, 'surveyPoint'), disabled || resourceWait > 0 || eligiblePoints.length === 0 || s.treasury < 35 || s.materials < 15));
+            if (!eligiblePoints.length) el.append(elText('small', 'Mở khóa từ cấp cơ nghiệp thứ hai trở lên.', 'opacity:.8'));
           }
-        } else {
-          const migrationCd = cooldownFor(Math.floor(run.nam), s.lastMigrationYear, 6);
-          el.append(elText('p', 'Chiêu dân 25 LT mỗi 6 năm; cần Khu dân cư. Hộ mới có nghề nghiệp và phải cấp lương thực, vật liệu khi tiếp nhận. Tối đa 8 hộ tiêu biểu hưởng nghề nghiệp nhỏ.', 'opacity:.8;margin:7px 0'));
-          if (!s.migration) el.append(actionButton(migrationCd ? `Còn ${migrationCd} năm mới chiêu dân` : 'Phát thông cáo chiêu dân',
-            () => send(kind, 'inviteHousehold'), disabled || migrationCd > 0 || count(s, 'dan_cu') < 1 || (s.households || []).length >= maxHouseholdRoster || s.treasury < 25));
-          else {
-            const family = s.migration.household;
-            const job = HOUSEHOLD_JOBS.find((v) => v.id === family.job);
-            el.append(elText('p', `${family.name} (${family.members} người) · ${job?.label || 'Chưa rõ nghề'} · ${job?.effect || ''}. Cấp nhà: ${family.members*8} lương thực + ${family.members*5} vật liệu. Còn ${Math.max(0, s.migration.started+4-Math.floor(run.nam))} năm.`, 'font-weight:600'));
-            el.append(actionButton('Nhận vào làng', () => send(kind, 'decideHousehold', { decision: 'accept' }),
-              disabled || s.food < family.members*8 || s.materials < family.members*5 || (s.households || []).length >= maxHouseholdRoster || Math.floor(run.nam) >= Number(s.migration.started) + 4));
-            el.append(actionButton('Từ chối', () => send(kind, 'decideHousehold', { decision: 'reject' }), disabled));
-          }
-          for (const household of s.households || []) {
-            const job = HOUSEHOLD_JOBS.find((v) => v.id === household.job);
-            const row = flex();
-            row.append(elText('span', `${household.name} · ${household.members} người · ${job?.label || 'Chưa rõ nghề'} (${job?.effect || ''})`, 'flex:1 1 210px'));
-            const jobChooser = document.createElement('select');
-            jobChooser.style.cssText = 'max-width:165px;padding:5px;border:1px solid var(--vien-hud);background:var(--giay);color:var(--muc)';
-            for (const def of HOUSEHOLD_JOBS) {
-              const option = document.createElement('option');
-              option.value = def.id; option.textContent = def.label;
-              if (def.id === household.job) option.selected = true;
-              jobChooser.append(option);
-            }
-            jobChooser.value = household.job;
-            const now = Math.floor(Number(run.nam) || 0);
-            const learning = now < Number(household.since || 0) + 3;
-            const cd = cooldownFor(now, household.lastJobChangeYear, 5);
-            row.append(jobChooser);
-            row.append(actionButton(learning ? 'Ổn định 3 năm' : cd ? `Đổi nghề sau ${cd} năm` : 'Đổi nghề (30 LT + 20 lương)',
-              () => send(kind, 'changeHouseholdJob', { household: household.id, job: jobChooser.value }),
-              disabled || learning || cd > 0 || !enoughResources(s, JOB_CHANGE_COST)));
-            row.append(actionButton('Lưu hộ tịch', () => send(kind, 'archiveHousehold', { household: household.id }), disabled));
-            el.append(row);
-          }
-        }
-        heading(el, 'Điền viên thư nhàn · 0.7.0');
-        el.append(elText('small', 'Vườn và ao riêng của mod: không thay linh điền, linh ngư hay linh thú trong kho động phủ gốc. Hoạt động tùy chọn, một vụ mỗi lần.', 'opacity:.8'));
-        const gardenCd = cooldownFor(Math.floor(run.nam), s.lastGardenYear, 2);
-        if (s.gardenTask) {
-          const task = s.gardenTask;
-          const activity = GARDENS[kind].find((v) => v.id === task.id);
-          if (activity) {
-            el.append(elText('p', `${activity.name} · ${task.status === 'ready' ? 'Đã sẵn sàng thu hoạch' : 'Đang chăm sóc ' + task.progress + '/' + activity.duration + ' năm'}.`, 'font-weight:600'));
-            if (task.status === 'ready') el.append(actionButton('Thu hoạch', () => send(kind, 'harvestGarden'), disabled));
-          } else el.append(elText('p', 'Vụ điền viên chưa được nhận diện; giữ nguyên dữ liệu để tránh thất thoát.', 'color:var(--cam-do)'));
-        } else if (gardenCd) el.append(elText('p', `Cần ${gardenCd} năm nghỉ giữa các vụ.`, 'opacity:.8'));
-        for (const activity of GARDENS[kind]) {
-          const row = flex();
-          const costs = Object.entries(activity.cost).map(([key,n]) => `${n} ${resLabel[key] || key}`).join(' + ');
-          const reward = Object.entries(activity.reward).map(([key,n]) => `+${n} ${resLabel[key] || key}`).join(', ');
-          row.append(elText('span', `${activity.name}: ${activity.duration} năm · ${costs} → ${reward}`, 'flex:1 1 230px'));
-          row.append(actionButton('Bắt đầu', () => send(kind, 'startGarden', { activity: activity.id }),
-            disabled || !!s.gardenTask || gardenCd > 0 || !enoughResources(s, activity.cost)));
-          el.append(row);
-        }
-        heading(el, 'Trang viên linh thú cảnh · 0.8.0');
-        el.append(elText('small', 'Linh thú cảnh chỉ tồn tại trong sổ lãnh địa, không phải thú thật có thể chiến đấu, bắt giữ hay ngự thú trong game gốc. Mỗi cơ nghiệp nuôi tối đa một con.', 'opacity:.8'));
-        if (s.petCourt) {
-          const court = s.petCourt;
-          const species = PETS[kind].find((v) => v.id === court.species);
-          const age = Math.floor(Number(run.nam) || 0) - Number(court.since);
-          const careCd = cooldownFor(Math.floor(Number(run.nam) || 0), court.lastCareYear, 3);
-          el.append(elText('p', `${court.name} · ${species?.name || 'Loài chưa nhận diện'} · Mức thân thiết ${number(court.bond,0,10)}/10.`, 'font-weight:600;margin:7px 0'));
-          if (species) el.append(actionButton(careCd ? `Chăm sóc sau ${careCd} năm` : 'Chăm sóc linh thú cảnh',
-            () => send(kind, 'carePet'), disabled || age < 1 || careCd > 0 || number(court.bond,0,10) >= 10 || !enoughResources(s, PET_CARE_COST[kind])));
-        } else {
-          const petName = document.createElement('input');
-          petName.placeholder = 'Tên linh thú cảnh (không bắt buộc)';
-          petName.maxLength = 32;
-          petName.style.cssText = 'display:block;min-width:180px;max-width:300px;padding:6px;margin:7px 0;border:1px solid var(--vien-hud);background:var(--giay);color:var(--muc)';
-          el.append(petName);
-          for (const species of PETS[kind]) {
-            const costs = Object.entries(species.cost).map(([key,amount]) => `${amount} ${resLabel[key] || key}`).join(' + ');
-            const row = flex();
-            row.append(elText('span', `${species.name}: ${species.note} · Cần cấp ${species.minLevel + 1} · ${costs}`, 'flex:1 1 240px'));
-            row.append(actionButton('Đón về trang viên', () => send(kind, 'adoptPet', { species: species.id, name: petName.value }),
-              disabled || Number(s.level) < species.minLevel || !enoughResources(s, species.cost)));
-            el.append(row);
-          }
-        }
-        heading(el, 'Dự án phát triển 5 năm');
-        const ongoing = s.project && PROJECTS[kind].find((p) => p.id === s.project.id);
-        const projectCooldown = s.lastProjectYear == null ? 0 : Math.max(0, 3 - (Math.floor(run.nam) - Number(s.lastProjectYear)));
-        if (ongoing) el.append(elText('p', `${ongoing.name}: ${format(s.project.progress || 0)}/${ongoing.duration} năm sản xuất tại căn cứ. Khi hoàn thành sẽ nhận hiệu quả vào kho lãnh địa.`, 'opacity:.85'));
-        else if (s.project) el.append(elText('p', 'Save chứa dự án chưa được phiên bản này nhận diện. Giữ dữ liệu gốc, không tự xử lý.', 'color:var(--cam-do)'));
-        else if (projectCooldown) el.append(elText('p', `Cần thêm ${projectCooldown} năm mới có thể bắt đầu dự án khác.`, 'opacity:.85'));
-        for (const project of PROJECTS[kind]) {
-          const row = flex();
-          const costs = Object.entries(project.cost).map(([key, n]) => `${format(n)} ${resLabel[key] || key}`).join(' + ');
-          const bonuses = Object.entries(project.reward).map(([key, n]) => `${resLabel[key] || key} +${format(n)}`).join(', ');
-          row.append(elText('span', `${project.name}: ${costs} · hoàn thành sau ${project.duration} năm · ${bonuses}`, 'flex:1 1 210px;min-width:160px'));
-          row.append(actionButton('Khởi công', () => send(kind, 'startProject', { project: project.id }), disabled || !!s.project || !!projectCooldown || Object.entries(project.cost).some(([key, n]) => Number(s[key] || 0) < n)));
-          el.append(row);
-        }
-        heading(el, 'Thương hội và chuyển vận (0.6.0)');
-        el.append(elText('p', 'Thương đội riêng của mod; không tác động Bảo khố, cống hiến tông môn hay quyền Tông Chủ/Lão Tổ của game. Lợi nhuận và sự cố chỉ tính khi chuyến hàng hoàn tất.', 'opacity:.82;margin:7px 0'));
-        const nowTrade = Math.floor(Number(run.nam) || 0);
-        const cooldownTrade = tradeCooldown(s, nowTrade);
-        if (s.caravan) {
-          const c = s.caravan;
-          const route = TRADE_ROUTES[kind].find((v) => v.id === c.route);
-          const pkg = SUPPLY_PACKAGES.find((v) => v.id === c.package);
-          const tripName = c.type === 'market' ? route?.name : `Chuyển ${pkg?.name || 'hàng'} đến ${c.target === 'sect' ? 'tông môn' : 'thành'}`;
-          const status = c.status === 'moving'
-            ? `Đang vận chuyển ${format(c.progress || 0)}/${format(c.duration)} năm sản xuất tại căn cứ.`
-            : c.status === 'payout' ? 'Đã về, đang chờ kho đích/nguồn còn chỗ hoặc căn cứ đích được khôi phục.'
-              : 'Đã tới thời hạn, chờ kết toán ở lần trôi năm kế tiếp.';
-          el.append(elText('p', `${tripName || 'Thương đội cũ'} · ${status}`, 'font-weight:600;margin:7px 0'));
-        } else if (cooldownTrade) {
-          el.append(elText('p', `Thương đội nghỉ ngơi: còn ${cooldownTrade} năm mới được xuất phát.`, 'opacity:.8'));
-        }
-        for (const route of TRADE_ROUTES[kind]) {
-          const row = flex();
-          const cost = Object.entries(route.cost).map(([key, n]) => `${n} ${resLabel[key] || key}`).join(', ');
-          const gain = Object.entries(route.reward).map(([key, n]) => `+${n} ${resLabel[key] || key}`).join(', ');
-          row.append(elText('span', `${route.name} (mở ở cấp ${route.level + 1}): ${route.duration} năm · hàng ${cost} · thành công ${gain}, rủi ro cơ bản ${Math.round(route.risk * 100)}%.`, 'flex:1 1 220px;min-width:160px'));
-          const blocked = disabled || !!s.caravan || cooldownTrade > 0 || s.level < route.level;
-          row.append(actionButton('Xuất phát', () => send(kind, 'dispatchTrade', { route: route.id, escorted: false }),
-            blocked || !enoughResources(s, route.cost)));
-          const guardedCost = { ...route.cost, treasury: route.cost.treasury + escortFee(route, false) };
-          row.append(actionButton(`Hộ tống (+${escortFee(route, false)} LT)`, () => send(kind, 'dispatchTrade', { route: route.id, escorted: true }),
-            blocked || !enoughResources(s, guardedCost)));
-          el.append(row);
-        }
-        const otherKind = kind === 'village' ? 'sect' : 'village';
-        const otherHolding = hold(run, otherKind);
-        const otherReady = !!otherHolding && otherHolding.map === s.map && (!caveHolding(otherHolding) || ownCave(run, otherHolding.slot));
-        el.append(elText('p', otherReady
-          ? `Liên kết với ${otherHolding.name}: chuyển hàng mất 2 năm, phí 12 LT, rủi ro cơ bản 10% (mất nửa hàng nếu gặp nạn).`
-          : 'Chuyển hàng giữa hai cơ nghiệp yêu cầu cả thôn/thành và tông môn cùng bản đồ, căn cứ nhận còn hợp lệ.', 'opacity:.85;margin:7px 0'));
-        for (const pkg of SUPPLY_PACKAGES) {
-          const row = flex();
-          row.append(elText('span', pkg.name, 'min-width:130px;flex:1 1 120px'));
-          const unguarded = { treasury: 12 + (pkg.resource === 'treasury' ? pkg.amount : 0),
-            ...(pkg.resource === 'materials' ? { materials: pkg.amount } : {}) };
-          row.append(actionButton('Chuyển hàng', () => send(kind, 'dispatchSupply', { package: pkg.id, escorted: false }),
-            disabled || !otherReady || !!s.caravan || cooldownTrade > 0 || !enoughResources(s, unguarded) || !canCreditDelta(otherHolding || {}, { [pkg.resource]: pkg.amount })));
-          row.append(actionButton('Hộ tống (+20 LT)', () => send(kind, 'dispatchSupply', { package: pkg.id, escorted: true }),
-            disabled || !otherReady || !!s.caravan || cooldownTrade > 0 || !enoughResources(s, { ...unguarded, treasury: unguarded.treasury + 20 }) || !canCreditDelta(otherHolding || {}, { [pkg.resource]: pkg.amount })));
-          el.append(row);
-        }
-        heading(el, 'Biến cố quản trị');
-        el.append(elText('p', s.incidentsEnabled === true
-          ? 'Biến cố quản trị đang BẬT: sau ít nhất 8 năm có thể xuất hiện tình huống cần quyết sách. Có thể tắt khi không có biến cố chờ xử lý.'
-          : 'Biến cố quản trị đang TẮT. Save 0.3.1 không bị phát sinh biến cố ngoài ý muốn khi cập nhật.', 'opacity:.8;margin:7px 0'));
-        el.append(actionButton(s.incidentsEnabled === true ? 'Tắt biến cố' : 'Bật biến cố',
-          () => send(kind, 'setIncidents', { enabled: s.incidentsEnabled !== true }),
-          disabled || !!s.pendingIncident));
-        el.append(elText('p', s.variedIncidents === true
-          ? 'Biến cố mở rộng đang BẬT: có 3 tình huống cho nhánh này, tổng xác suất vẫn là 5,5% mỗi năm đủ điều kiện.'
-          : 'Biến cố mở rộng đang TẮT: save cũ giữ đúng loại biến cố 0.4.0, chỉ đổi khi bạn cho phép.', 'opacity:.8;margin:7px 0'));
-        el.append(actionButton(s.variedIncidents === true ? 'Giữ biến cố gốc 0.4' : 'Bật biến cố đa dạng',
-          () => send(kind, 'setEventVariety', { enabled: s.variedIncidents !== true }),
-          disabled || !!s.pendingIncident));
-        const activeIncident = incidentById(kind, s.pendingIncident?.id);
-        if (activeIncident) {
-          const incident = activeIncident;
-          const yearsLeft = Math.max(0, Number(s.pendingIncident.year) + 5 - Math.floor(run.nam));
-          heading(el, 'Biến cố cần xử lý');
-          el.append(elText('p', `${incident.title}: ${incident.summary} · Còn ${yearsLeft} năm.`, 'color:var(--cam-do);margin:7px 0'));
-          const row = flex();
-          for (const option of incident.options)
-            row.append(actionButton(option.name, () => send(kind, 'resolveIncident', { choice: option.id }), disabled || yearsLeft <= 0));
-          el.append(row);
-        } else if (s.pendingIncident) {
-          el.append(elText('p', 'Đang có biến cố chưa được phiên bản này hỗ trợ. Để giữ an toàn save, mod sẽ không tự xóa.', 'color:var(--cam-do)'));
-        }
-        heading(el, 'Xây dựng công trình');
-        for (const def of p.buildings) {
-          const built = count(s, def.id);
-          const max = 1 + Math.floor(s.level / 2);
-          const price = constructionPrice(def, built);
-          const row = flex();
-          const description = elText('span', `${def.name} (${built}/${max}) · ${price.stone} linh thạch + ${price.material} vật liệu · ${def.desc}`, 'flex:1 1 210px;min-width:160px');
-          const locked = s.level < (def.minLevel || 0);
-          row.append(description, actionButton(locked ? `Mở ở cấp ${def.minLevel + 1}` : 'Xây',
-            () => send(kind, 'build', { building: def.id }), disabled || locked || built >= max || s.treasury < price.stone || s.materials < price.material));
-          el.append(row);
-        }
-        heading(el, 'Thăng cấp cơ nghiệp');
-        const next = upgradeRequirements(kind, s);
-        if (!next) el.append(elText('p', 'Đã đạt cấp tối đa của phiên bản này.'));
-        else {
-          el.append(elText('div', `Mục tiêu: ${p.levels[s.level + 1]}`, 'font-weight:700;margin:5px 0'));
-          const missing = unmet(kind, s, run.nhanVat?.canhGioi);
-          el.append(elText('p', missing.length ? `Còn thiếu: ${missing.join(' · ')}` : `Đã đạt toàn bộ điều kiện. Khi thăng cấp tiêu ${format(next.treasury)} linh thạch ngân khố và ${format(next.materials)} vật liệu.`, 'opacity:.85;margin:7px 0'));
-          el.append(actionButton('Thăng cấp', () => send(kind, 'upgrade'), disabled || missing.length > 0, true));
-        }
-        const ceremony = flex();
-        const wait = Math.max(0, s.lastCeremony + 5 - Math.floor(run.nam));
-        ceremony.append(actionButton(kind === 'village' ? 'Mở hội mùa màng (40 linh thạch + 40 lương)' : 'Mở luận đạo (100 linh thạch + 30 linh khí)',
-          () => send(kind, 'ceremony'), disabled || wait > 0), wait ? elText('small', `Còn ${wait} năm mới mở lại`) : elText('small', 'Mỗi 5 năm/lần'));
-        el.append(ceremony);
-        {
-          // RC52: giảng pháp (tông môn, 10 năm) / sum họp (gia tộc, 3 năm).
-          const cycle = kind === 'sect' ? 10 : 3;
-          const lastG = Number.isFinite(Number(s.lastGather52)) ? Math.floor(Number(s.lastGather52)) : -9999;
-          const waitG = Math.max(0, lastG + cycle - Math.floor(run.nam));
-          const roster = kind === 'sect' ? (s.disciples || []) : (s.households || []);
-          const gather = flex();
-          gather.append(actionButton(kind === 'sect' ? 'Giảng pháp cho đệ tử (20 linh khí)' : 'Sum họp gia tộc (20 lương)',
-            () => send(kind, 'gather52'), disabled || waitG > 0 || !roster.length),
-            elText('small', !roster.length ? (kind === 'sect' ? 'Chưa có đệ tử tiêu biểu' : 'Chưa có hộ gia đình')
-              : waitG ? `Còn ${waitG} năm mới mở lại` : (kind === 'sect' ? 'Mỗi 10 năm/lần · đệ tử tín nhiệm +8, người tín nhiệm ≥80 thêm 1 công trạng' : 'Mỗi 3 năm/lần · mỗi hộ +1 phục vụ, lòng dân +5')));
-          el.append(gather);
-        }
-        {
-          // RC57: Bảo khố & nhiệm vụ tìm đồ.
-          heading(el, 'Bảo khố · nhiệm vụ tìm đồ');
-          const nativeErrandUi = inheritedHolding(s) && typeof tt.game?.adminSendErrand === 'function';
-          if (nativeErrandUi) {
-            el.append(elText('small', 'Tông/nhà gốc của game đã có "Sai người · Sai đi tìm vật", nên Bảo khố của mod ngừng tự tìm đồ cho cơ nghiệp này. Đồ đã có vẫn rút / tặng được bên dưới.', 'display:block;color:var(--cam-do);margin:4px 0'));
-            el.append(actionButton('Mở Sai người của game', () => openNative(kind, 'people')));
-          }
-          const v = vaultOf(s);
-          const helpers = vaultHelpers(kind, s);
-          if (!nativeErrandUi) el.append(elText('small', (kind === 'sect' ? 'Đệ tử tín nhiệm ≥60' : 'Người nhà') + ' mỗi năm có thể mang vật phẩm thường về kho (tối đa 2 món/năm, phẩm ≤ ' + Math.min(6, number(s.level, 1, 9) + 1) + '). Đang có ' + helpers + ' người đi tìm. Kho riêng của mod, không trộn với kho gốc của game.', 'display:block;opacity:.8;line-height:1.5'));
-          const q = flex();
-          const pick = document.createElement('select');
-          pick.style.cssText = 'padding:6px;border:1px solid var(--vien-hud);background:var(--giay);color:var(--muc);max-width:100%';
-          for (const [code, g] of Object.entries(VAULT_GROUPS)) { const o = document.createElement('option'); o.value = code; o.textContent = g.label; if (code === v.quest) o.selected = true; pick.append(o); }
-          q.append(elText('span', 'Ưu tiên tìm:'), pick, actionButton('Giao nhiệm vụ', () => send(kind, 'vaultQuest57', { quest: pick.value }), disabled || pick.value === v.quest));
-          pick.addEventListener('change', () => { q.lastChild.disabled = disabled || pick.value === v.quest; });
-          if (!nativeErrandUi) el.append(q);
-          if (v.last) el.append(elText('small', v.last, 'display:block;opacity:.75'));
-          const entries = Object.entries(v.items).filter(([, n]) => n > 0)
-            .map(([id, n]) => ({ id, n, def: tt.content?.items?.get?.(id) }))
-            .sort((a, b) => (Number(b.def?.pham_cap) || 0) - (Number(a.def?.pham_cap) || 0) || String(a.def?.ten || a.id).localeCompare(String(b.def?.ten || b.id), 'vi'));
-          if (!entries.length) el.append(elText('small', 'Bảo khố đang trống.', 'display:block;opacity:.75'));
-          else {
-            const list = document.createElement('div');
-            list.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:6px;margin:6px 0';
-            const disciples = kind === 'sect' ? (s.disciples || []).filter(d => d && number(d.gift57, -1, 1e6) !== Math.floor(run.nam)) : [];
-            for (const x of entries.slice(0, 60)) {
-              const card = document.createElement('div');
-              card.style.cssText = 'border:1px solid var(--vien-hud);border-radius:7px;padding:6px 8px;display:flex;flex-direction:column;gap:4px;min-width:0';
-              card.append(elText('strong', String(x.def?.ten || x.id) + ' ×' + x.n, 'overflow-wrap:anywhere'), elText('small', 'phẩm ' + (Number(x.def?.pham_cap) || 1), 'opacity:.75'));
-              const row = flex(); row.style.margin = '0';
-              row.append(actionButton('Rút 1', () => send(kind, 'vaultTake57', { item: x.id, qty: 1 }), disabled));
-              if (x.n > 1) row.append(actionButton('Rút hết', () => send(kind, 'vaultTake57', { item: x.id, qty: x.n }), disabled));
-              if (disciples.length) {
-                const who = document.createElement('select');
-                who.style.cssText = 'padding:4px;max-width:140px;border:1px solid var(--vien-hud);background:var(--giay);color:var(--muc)';
-                for (const d of disciples.slice(0, 40)) { const o = document.createElement('option'); o.value = String(d.id); o.textContent = String(d.name || d.id).slice(0, 30); who.append(o); }
-                row.append(who, actionButton('Thưởng', () => send(kind, 'vaultGift57', { item: x.id, disciple: who.value }), disabled));
+        };
+        const secMgmt = () => {
+          renderManagement10(el, kind, s, run, disabled, dup);
+        };
+        const secTrial = () => {
+          heading(el, kind === 'sect' ? 'Đại hội khảo nghiệm tư chất' : 'Hộ dân xin định cư');
+          if (kind === 'sect') {
+            const trial = s.trial;
+            const trialCd = cooldownFor(Math.floor(run.nam), s.lastTrialYear, 10);
+            el.append(elText('p', 'Ba vòng Trắc Linh – Vấn Tâm – Thí Luyện. 100 LT + 30 linh khí, cần Giảng Võ Đường. Tối đa 2 đệ tử tiêu biểu/kỳ, 10 năm mới mở lại. Đệ tử thuộc sổ mod, không tạo NPC thật.', 'opacity:.8;margin:7px 0'));
+            if (!trial) el.append(actionButton(trialCd ? `Khảo nghiệm còn ${trialCd} năm` : 'Mở kỳ khảo nghiệm',
+              () => send(kind, 'startTrial'), disabled || trialCd > 0 || count(s, 'giang_duong') < 1 || (s.disciples || []).length >= maxTrialRoster || !enoughResources(s, TRIAL_FEE)));
+            else {
+              el.append(elText('p', `Kỳ thi năm ${trial.started} · Vòng ${Math.min(3, trial.round)}/3 · Hết hạn sau ${Math.max(0, Number(trial.started)+5-Math.floor(run.nam))} năm.`, 'font-weight:600'));
+              for (const person of trial.candidates || []) {
+                const rank = trial.round >= 3 ? ` · ${trialTitle(person)} (điểm ${person.score})` : '';
+                const root = trial.round >= 1 ? ` · ${person.root}` : '';
+                const heart = trial.round >= 2 ? ` · Đạo tâm ${person.heart}` : '';
+                const grit = trial.round >= 3 ? ` · Nghị lực ${person.grit}` : '';
+                const accepted = (trial.accepted || []).includes(person.id);
+                const row = flex();
+                row.append(elText('span', `${person.name}${root}${heart}${grit}${rank}${accepted ? ' · Đã thu nhận' : ''}`, 'flex:1 1 200px'));
+                if (trial.round >= 3) row.append(actionButton(accepted ? 'Đã nhận ✓' : 'Thu nhận',
+                  () => send(kind, 'acceptDisciple', { candidate: person.id }),
+                  disabled || accepted || (trial.accepted || []).length >= 2 || (s.disciples || []).length >= maxTrialRoster || Math.floor(run.nam) >= Number(trial.started) + 5));
+                el.append(row);
               }
-              card.append(row);
-              list.append(card);
+              const nextRound = TRIAL_ROUNDS[trial.round];
+              if (nextRound) el.append(actionButton(`Khảo nghiệm: ${nextRound.label}`,
+                () => send(kind, 'examineTrial', { round: nextRound.id }), disabled || Math.floor(run.nam) >= Number(trial.started) + 5));
+              el.append(actionButton('Kết thúc kỳ khảo nghiệm', () => send(kind, 'endTrial'), disabled));
             }
-            el.append(list);
-            if (entries.length > 60) el.append(elText('small', 'Còn ' + (entries.length - 60) + ' loại khác (hiện 60 loại phẩm cao nhất).', 'display:block;opacity:.75'));
-          }
-        }
-        // TD120 · KT: nghị sự nội bộ (5 phe, 8 vụ việc). Hiện cái giá, hạn chót và lựa chọn của trưởng lão nếu bỏ lỡ.
-        if (kind === 'sect') {
-          const council = ktCouncil(s), y = Math.floor(Number(run.nam) || 0);
-          heading(el, 'Nghị sự nội bộ · năm phe');
-          const box = document.createElement('div'); box.dataset.vktKt = 'council'; box.style.cssText = 'display:grid;gap:6px;margin-bottom:8px';
-          box.append(elText('div', Object.entries(KT_FACTIONS).map(([k, n]) => `${n} (${KT_FACTION_GOAL[k]}) ${council.support[k]}`).join(' · '), 'font-size:.9em;opacity:.85'));
-          const c = council.matter && KT_BY_ID[council.matter.id];
-          if (!c) box.append(elText('small', `Chưa có vụ việc. Vụ mới mở mỗi ${KT_GAP} năm${council.last > -99999 ? ' (sớm nhất năm ' + (council.last + KT_GAP) + ')' : ''}.`, 'opacity:.8'));
-          else {
-            const src = window.vktTienDuyenPortraits?.art?.(ktFile(c));
-            if (src) { const im = document.createElement('img'); im.loading = 'lazy'; im.alt = ''; im.src = src; im.onerror = () => im.remove(); im.style.cssText = 'width:100%;max-width:480px;aspect-ratio:16/9;object-fit:contain;border-radius:8px'; box.append(im); }
-            box.dataset.vktKtMatter = c.id;
-            box.append(elText('strong', c.name), elText('div', c.text, 'font-size:.92em'));
-            const auto = ktAutoOption(s, c, council);
-            box.append(elText('small', `Hạn chót: hết năm ${council.matter.deadline}. Nếu bỏ lỡ, trưởng lão tự chọn: ${auto ? '"' + auto.t + '"' : 'không phương án nào (khép lại, không tốn gì)'}.`, 'opacity:.85'));
-            const blocked = inheritedHolding(s) && !nativeAtHome({ run }, tt, 'sect', s);
-            for (const o of c.options) {
-              const why = blocked ? 'Không còn quyền quản lý.' : ktOptionReason(s, o);
-              const eff = [...Object.entries(o.cost || {}).map(([k, v]) => `${KT_STAT[k]} −${v}`), ...Object.entries(o.stats || {}).map(([k, v]) => `${KT_STAT[k]} ${v > 0 ? '+' : ''}${v}`),
-                ...Object.entries(o.support || {}).map(([k, v]) => `${KT_FACTIONS[k]} ${v > 0 ? '+' : ''}${v}`)].join(', ');
-              const row = flex();
-              const ob = actionButton(o.t, () => {
-                try { const r = tt.game.modAction(ID, 'kt120_nghi_su', { id: c.id, choice: o.id }); if (r && typeof r.catch === 'function') r.catch(err => tt.ui.toast(err?.message || 'Không thể quyết.')); }
-                catch (err) { tt.ui.toast(err?.message || 'Không thể quyết.'); }
-              }, !!why);
-              if (why && ob && 'disabled' in ob) ob.disabled = true;
-              row.append(ob, elText('small', eff + (why ? ' · ' + why : ''), 'opacity:.85'));
-              box.append(row);
-            }
-          }
-          for (const hrow of council.history.slice(-3).reverse()) {
-            const cc = KT_BY_ID[hrow.id], oo = cc.options.find(x => x.id === hrow.o);
-            box.append(elText('small', `Năm ${hrow.y} · ${cc.name}: ${oo ? oo.t : hrow.o} (${hrow.how === 'auto' ? 'trưởng lão tự quyết' : 'tông chủ quyết'})`, 'opacity:.75'));
-          }
-          el.append(box);
-        }
-        heading(el, 'Biên niên sự nghiệp');
-        for (const entry of [...(s.history || [])].slice(-7).reverse())
-          el.append(elText('div', `Năm ${entry.year}: ${entry.text}`, 'font-size:.92em;opacity:.85;border-bottom:1px solid var(--vien-trong);padding:4px 0'));
-      };
-      // RC38: chiến tranh thật thông qua Game admin API. Không viết factionLive,
-      // factionSeats, kho hoặc save bằng DOM. Chỉ Tông chủ/Gia chủ gốc có quyền.
-      const showCampaignNative = (panel) => {
-        const section=document.createElement('details');
-        section.style.cssText='margin:8px 0;padding:7px;border:1px solid var(--vien-hud);border-radius:8px;';
-        const summary=elText('summary','⚔ Chinh phạt · chiếm đất · chư hầu · chi nhánh',
-          'font-weight:700;cursor:pointer;padding:6px 0');
-        section.append(summary);
-        section.append(elText('small',
-          'Chiến tranh, chiến lợi phẩm, sáp nhập đất và chi nhánh dùng hệ thống THẬT của game. Cần làm Tông chủ/Gia chủ và ở nơi được phép nghị sự. Lãnh địa tự lập chỉ trong mod chưa thể giao chiến với thế lực gốc.',
-          'display:block;opacity:.85;margin-bottom:8px'));
-        let found=false;
-        for(const [scope,label] of [[false,'Tông môn'],[true,'Gia tộc']]){
-          let d;
-          try { d=typeof tt.game?.diplomacyView==='function'?tt.game.diplomacyView(scope):null; }
-          catch(error){mod.log('RC38 ngoại giao không khả dụng:',String(error));}
-          if(!d || typeof d!=='object' || !d.key)continue;
-          found=true;
-          const title=elText('strong',`${label} · Ngoại giao thế lực gốc`,'display:block;margin:8px 0');
-          section.append(title);
-          if(d.war){
-            section.append(elText('div',`Đang chiến với ${d.war.foeName || d.war.foe} · thế trận ${d.war.score ?? 0} · còn ${d.war.yearsLeft ?? '?'} năm. Mở quản lý gốc để xử lý các trận đánh / việc nghị sự.`, 'font-size:12px;margin:5px 0'));
-            const prizes=Array.isArray(d.war?.spoils?.options)?d.war.spoils.options:[];
-            if(prizes.length){
-              section.append(elText('small','Đã thắng chiến dịch — chọn chiến lợi phẩm thật (game xác nhận quyền và giới hạn).','display:block;opacity:.8'));
-              for(const prize of prizes){
-                if(!['vassal','cede','destroy'].includes(prize?.id))continue;
-                section.append(actionButton(prize.text || prize.id,()=>{
-                  tt.ui.confirm({title:'Nhận chiến lợi phẩm?',text:`${prize.text || prize.id}. Game gốc sẽ thay thế lực / sản nghiệp theo kết quả này.`,ok:'Xác nhận'}).then(yes=>{
-                    if(!yes)return;
-                    try {tt.game.adminWarSpoils(prize.id);}catch(e){tt.ui.toast(e?.message || 'Game chưa chấp nhận chiến lợi phẩm.');}
-                  }).catch(e=>mod.log('RC38 spoils confirm',String(e)));
-                }));
-              }
-            }
+            el.append(elText('small', `Sổ đệ tử tiêu biểu: ${(s.disciples || []).length}/${maxTrialRoster} (không thay đổi NPC thật).`, 'display:block;opacity:.8'));
           } else {
-            const near=Array.isArray(d.nearby)?d.nearby.slice(0,20):[];
-            if(!near.length)section.append(elText('small','Chưa có thế lực lân cận hợp lệ để tuyên chiến.','display:block;opacity:.8'));
-            for(const enemy of near){
-              if(!enemy?.key || !enemy?.name)continue;
-              const row=flex();
-              row.append(elText('span',`${enemy.name} · ${enemy.tierName || enemy.tier || 'Thế lực'} · ${enemy.powerText || ''}${enemy.reason?' · '+enemy.reason:''}`,
-                'flex:1 1 180px;min-width:150px;font-size:12px'));
-              const go=actionButton('Tuyên chiến',()=>{
-                let preview;
-                try {preview=tt.game.declarePreview?.(enemy.key,scope);}catch(e){tt.ui.toast(e?.message||'Không xem được chiến dịch.');return;}
-                if(!preview || preview.block){tt.ui.toast(preview?.block||'Thế lực này chưa thể tuyên chiến.');return;}
-                const text=`Địch: ${preview.name}. Phí ${preview.cost} linh thạch; quân phí ${preview.upkeep}/năm; tối đa ${preview.years} năm. ${preview.pretextName || 'Không có cớ'}${preview.noPretext?' (không cớ sẽ bị phạt uy danh)':''}. Chiến dịch có thể gây tổn thất thật, có thể mất đất/người. Tiếp tục?`;
-                tt.ui.confirm({title:'Khởi chiến dịch thật?',text,ok:'Tuyên chiến'}).then(yes=>{
-                  if(!yes)return;
-                  try{tt.game.adminDeclareWar(enemy.key,scope);}catch(e){tt.ui.toast(e?.message||'Tuyên chiến bị từ chối.');}
-                }).catch(e=>mod.log('RC38 declaration confirm',String(e)));
-              },enemy.canDeclare!==true);
-              row.append(go);section.append(row);
+            const migrationCd = cooldownFor(Math.floor(run.nam), s.lastMigrationYear, 6);
+            el.append(elText('p', 'Chiêu dân 25 LT mỗi 6 năm; cần Khu dân cư. Hộ mới có nghề nghiệp và phải cấp lương thực, vật liệu khi tiếp nhận. Tối đa 8 hộ tiêu biểu hưởng nghề nghiệp nhỏ.', 'opacity:.8;margin:7px 0'));
+            if (!s.migration) el.append(actionButton(migrationCd ? `Còn ${migrationCd} năm mới chiêu dân` : 'Phát thông cáo chiêu dân',
+              () => send(kind, 'inviteHousehold'), disabled || migrationCd > 0 || count(s, 'dan_cu') < 1 || (s.households || []).length >= maxHouseholdRoster || s.treasury < 25));
+            else {
+              const family = s.migration.household;
+              const job = HOUSEHOLD_JOBS.find((v) => v.id === family.job);
+              el.append(elText('p', `${family.name} (${family.members} người) · ${job?.label || 'Chưa rõ nghề'} · ${job?.effect || ''}. Cấp nhà: ${family.members*8} lương thực + ${family.members*5} vật liệu. Còn ${Math.max(0, s.migration.started+4-Math.floor(run.nam))} năm.`, 'font-weight:600'));
+              el.append(actionButton('Nhận vào làng', () => send(kind, 'decideHousehold', { decision: 'accept' }),
+                disabled || s.food < family.members*8 || s.materials < family.members*5 || (s.households || []).length >= maxHouseholdRoster || Math.floor(run.nam) >= Number(s.migration.started) + 4));
+              el.append(actionButton('Từ chối', () => send(kind, 'decideHousehold', { decision: 'reject' }), disabled));
+            }
+            for (const household of s.households || []) {
+              const job = HOUSEHOLD_JOBS.find((v) => v.id === household.job);
+              const row = flex();
+              row.append(elText('span', `${household.name} · ${household.members} người · ${job?.label || 'Chưa rõ nghề'} (${job?.effect || ''})`, 'flex:1 1 210px'));
+              const jobChooser = document.createElement('select');
+              jobChooser.style.cssText = 'max-width:165px;padding:5px;border:1px solid var(--vien-hud);background:var(--giay);color:var(--muc)';
+              for (const def of HOUSEHOLD_JOBS) {
+                const option = document.createElement('option');
+                option.value = def.id; option.textContent = def.label;
+                if (def.id === household.job) option.selected = true;
+                jobChooser.append(option);
+              }
+              jobChooser.value = household.job;
+              const now = Math.floor(Number(run.nam) || 0);
+              const learning = now < Number(household.since || 0) + 3;
+              const cd = cooldownFor(now, household.lastJobChangeYear, 5);
+              row.append(jobChooser);
+              row.append(actionButton(learning ? 'Ổn định 3 năm' : cd ? `Đổi nghề sau ${cd} năm` : 'Đổi nghề (30 LT + 20 lương)',
+                () => send(kind, 'changeHouseholdJob', { household: household.id, job: jobChooser.value }),
+                disabled || learning || cd > 0 || !enoughResources(s, JOB_CHANGE_COST)));
+              row.append(actionButton('Lưu hộ tịch', () => send(kind, 'archiveHousehold', { household: household.id }), disabled));
+              el.append(row);
             }
           }
-          const nav=flex();
-          nav.append(actionButton(`Mở quản lý ${label} gốc`,()=>openNative(scope?'village':'sect')));
-          if(scope){
-            nav.append(actionButton('Mở chi nhánh tại thành đang đứng',()=>{
-              tt.ui.confirm({title:'Mở chi nhánh gia tộc?',text:'Dùng chi phí và điều kiện chi nhánh thật của game. Chỉ có hiệu lực nếu Gia chủ đang ở địa điểm hợp lệ.',ok:'Tiếp tục'}).then(yes=>{
-                if(!yes)return;
-                try {tt.game.adminOpenBranch();} catch(e){tt.ui.toast(e?.message||'Không thể mở chi nhánh.');}
-              }).catch(e=>mod.log('RC38 branch confirm',String(e)));
-            }));
+        };
+        const secGarden = () => {
+          heading(el, 'Điền viên thư nhàn');
+          el.append(elText('small', 'Vườn và ao riêng của mod: không thay linh điền, linh ngư hay linh thú trong kho động phủ gốc. Hoạt động tùy chọn, một vụ mỗi lần.', 'opacity:.8'));
+          const gardenCd = cooldownFor(Math.floor(run.nam), s.lastGardenYear, 2);
+          if (s.gardenTask) {
+            const task = s.gardenTask;
+            const activity = GARDENS[kind].find((v) => v.id === task.id);
+            if (activity) {
+              el.append(elText('p', `${activity.name} · ${task.status === 'ready' ? 'Đã sẵn sàng thu hoạch' : 'Đang chăm sóc ' + task.progress + '/' + activity.duration + ' năm'}.`, 'font-weight:600'));
+              if (task.status === 'ready') el.append(actionButton('Thu hoạch', () => send(kind, 'harvestGarden'), disabled));
+            } else el.append(elText('p', 'Vụ điền viên chưa được nhận diện; giữ nguyên dữ liệu để tránh thất thoát.', 'color:var(--cam-do)'));
+          } else if (gardenCd) el.append(elText('p', `Cần ${gardenCd} năm nghỉ giữa các vụ.`, 'opacity:.8'));
+          for (const activity of GARDENS[kind]) {
+            const row = flex();
+            const costs = Object.entries(activity.cost).map(([key,n]) => `${n} ${resLabel[key] || key}`).join(' + ');
+            const reward = Object.entries(activity.reward).map(([key,n]) => `+${n} ${resLabel[key] || key}`).join(', ');
+            row.append(elText('span', `${activity.name}: ${activity.duration} năm · ${costs} → ${reward}`, 'flex:1 1 230px'));
+            row.append(actionButton('Bắt đầu', () => send(kind, 'startGarden', { activity: activity.id }),
+              disabled || !!s.gardenTask || gardenCd > 0 || !enoughResources(s, activity.cost)));
+            el.append(row);
           }
-          section.append(nav);
-        }
-        if(!found)section.append(elText('p','Chưa làm Tông chủ/Gia chủ theo game gốc. Có thể khai lập thế lực gốc trong mục Quản lý Tông/Nhà; Khai Tông của mod vẫn giữ toàn bộ tài nguyên riêng.','font-size:12px;opacity:.85'));
-        panel.append(section);
+        };
+        const secPet = () => {
+          heading(el, 'Trang viên linh thú cảnh');
+          el.append(elText('small', 'Linh thú cảnh chỉ tồn tại trong sổ lãnh địa, không phải thú thật có thể chiến đấu, bắt giữ hay ngự thú trong game gốc. Mỗi cơ nghiệp nuôi tối đa một con.', 'opacity:.8'));
+          if (s.petCourt) {
+            const court = s.petCourt;
+            const species = PETS[kind].find((v) => v.id === court.species);
+            const age = Math.floor(Number(run.nam) || 0) - Number(court.since);
+            const careCd = cooldownFor(Math.floor(Number(run.nam) || 0), court.lastCareYear, 3);
+            el.append(elText('p', `${court.name} · ${species?.name || 'Loài chưa nhận diện'} · Mức thân thiết ${number(court.bond,0,10)}/10.`, 'font-weight:600;margin:7px 0'));
+            if (species) el.append(actionButton(careCd ? `Chăm sóc sau ${careCd} năm` : 'Chăm sóc linh thú cảnh',
+              () => send(kind, 'carePet'), disabled || age < 1 || careCd > 0 || number(court.bond,0,10) >= 10 || !enoughResources(s, PET_CARE_COST[kind])));
+          } else {
+            const petName = document.createElement('input');
+            petName.placeholder = 'Tên linh thú cảnh (không bắt buộc)';
+            petName.maxLength = 32;
+            petName.style.cssText = 'display:block;min-width:180px;max-width:300px;padding:6px;margin:7px 0;border:1px solid var(--vien-hud);background:var(--giay);color:var(--muc)';
+            el.append(petName);
+            for (const species of PETS[kind]) {
+              const costs = Object.entries(species.cost).map(([key,amount]) => `${amount} ${resLabel[key] || key}`).join(' + ');
+              const row = flex();
+              row.append(elText('span', `${species.name}: ${species.note} · Cần cấp ${species.minLevel + 1} · ${costs}`, 'flex:1 1 240px'));
+              row.append(actionButton('Đón về trang viên', () => send(kind, 'adoptPet', { species: species.id, name: petName.value }),
+                disabled || Number(s.level) < species.minLevel || !enoughResources(s, species.cost)));
+              el.append(row);
+            }
+          }
+        };
+        const secProject = () => {
+          heading(el, 'Dự án phát triển 5 năm');
+          const ongoing = s.project && PROJECTS[kind].find((p) => p.id === s.project.id);
+          const projectCooldown = s.lastProjectYear == null ? 0 : Math.max(0, 3 - (Math.floor(run.nam) - Number(s.lastProjectYear)));
+          if (ongoing) el.append(elText('p', `${ongoing.name}: ${format(s.project.progress || 0)}/${ongoing.duration} năm sản xuất tại căn cứ. Khi hoàn thành sẽ nhận hiệu quả vào kho lãnh địa.`, 'opacity:.85'));
+          else if (s.project) el.append(elText('p', 'Save chứa dự án chưa được phiên bản này nhận diện. Giữ dữ liệu gốc, không tự xử lý.', 'color:var(--cam-do)'));
+          else if (projectCooldown) el.append(elText('p', `Cần thêm ${projectCooldown} năm mới có thể bắt đầu dự án khác.`, 'opacity:.85'));
+          if (dup) return;
+          for (const project of PROJECTS[kind]) {
+            const row = flex();
+            const costs = Object.entries(project.cost).map(([key, n]) => `${format(n)} ${resLabel[key] || key}`).join(' + ');
+            const bonuses = Object.entries(project.reward).map(([key, n]) => `${resLabel[key] || key} +${format(n)}`).join(', ');
+            row.append(elText('span', `${project.name}: ${costs} · hoàn thành sau ${project.duration} năm · ${bonuses}`, 'flex:1 1 210px;min-width:160px'));
+            row.append(actionButton('Khởi công', () => send(kind, 'startProject', { project: project.id }), disabled || !!s.project || !!projectCooldown || Object.entries(project.cost).some(([key, n]) => Number(s[key] || 0) < n)));
+            el.append(row);
+          }
+        };
+        const secTrade = () => {
+          heading(el, 'Thương hội và chuyển vận');
+          el.append(elText('p', 'Thương đội riêng của mod; không tác động Bảo khố, cống hiến tông môn hay quyền Tông Chủ/Lão Tổ của game. Lợi nhuận và sự cố chỉ tính khi chuyến hàng hoàn tất.', 'opacity:.82;margin:7px 0'));
+          const nowTrade = Math.floor(Number(run.nam) || 0);
+          const cooldownTrade = tradeCooldown(s, nowTrade);
+          if (s.caravan) {
+            const c = s.caravan;
+            const route = TRADE_ROUTES[kind].find((v) => v.id === c.route);
+            const pkg = SUPPLY_PACKAGES.find((v) => v.id === c.package);
+            const tripName = c.type === 'market' ? route?.name : `Chuyển ${pkg?.name || 'hàng'} đến ${c.target === 'sect' ? 'tông môn' : 'thành'}`;
+            const status = c.status === 'moving'
+              ? `Đang vận chuyển ${format(c.progress || 0)}/${format(c.duration)} năm sản xuất tại căn cứ.`
+              : c.status === 'payout' ? 'Đã về, đang chờ kho đích/nguồn còn chỗ hoặc căn cứ đích được khôi phục.'
+                : 'Đã tới thời hạn, chờ kết toán ở lần trôi năm kế tiếp.';
+            el.append(elText('p', `${tripName || 'Thương đội cũ'} · ${status}`, 'font-weight:600;margin:7px 0'));
+          } else if (cooldownTrade) {
+            el.append(elText('p', `Thương đội nghỉ ngơi: còn ${cooldownTrade} năm mới được xuất phát.`, 'opacity:.8'));
+          }
+          for (const route of TRADE_ROUTES[kind]) {
+            const row = flex();
+            const cost = Object.entries(route.cost).map(([key, n]) => `${n} ${resLabel[key] || key}`).join(', ');
+            const gain = Object.entries(route.reward).map(([key, n]) => `+${n} ${resLabel[key] || key}`).join(', ');
+            row.append(elText('span', `${route.name} (mở ở cấp ${route.level + 1}): ${route.duration} năm · hàng ${cost} · thành công ${gain}, rủi ro cơ bản ${Math.round(route.risk * 100)}%.`, 'flex:1 1 220px;min-width:160px'));
+            const blocked = disabled || !!s.caravan || cooldownTrade > 0 || s.level < route.level;
+            row.append(actionButton('Xuất phát', () => send(kind, 'dispatchTrade', { route: route.id, escorted: false }),
+              blocked || !enoughResources(s, route.cost)));
+            const guardedCost = { ...route.cost, treasury: route.cost.treasury + escortFee(route, false) };
+            row.append(actionButton(`Hộ tống (+${escortFee(route, false)} LT)`, () => send(kind, 'dispatchTrade', { route: route.id, escorted: true }),
+              blocked || !enoughResources(s, guardedCost)));
+            el.append(row);
+          }
+          const otherKind = kind === 'village' ? 'sect' : 'village';
+          const otherHolding = hold(run, otherKind);
+          const otherReady = !!otherHolding && otherHolding.map === s.map && (!caveHolding(otherHolding) || ownCave(run, otherHolding.slot));
+          el.append(elText('p', otherReady
+            ? `Liên kết với ${otherHolding.name}: chuyển hàng mất 2 năm, phí 12 LT, rủi ro cơ bản 10% (mất nửa hàng nếu gặp nạn).`
+            : 'Chuyển hàng giữa hai cơ nghiệp yêu cầu cả thôn/thành và tông môn cùng bản đồ, căn cứ nhận còn hợp lệ.', 'opacity:.85;margin:7px 0'));
+          for (const pkg of SUPPLY_PACKAGES) {
+            const row = flex();
+            row.append(elText('span', pkg.name, 'min-width:130px;flex:1 1 120px'));
+            const unguarded = { treasury: 12 + (pkg.resource === 'treasury' ? pkg.amount : 0),
+              ...(pkg.resource === 'materials' ? { materials: pkg.amount } : {}) };
+            row.append(actionButton('Chuyển hàng', () => send(kind, 'dispatchSupply', { package: pkg.id, escorted: false }),
+              disabled || !otherReady || !!s.caravan || cooldownTrade > 0 || !enoughResources(s, unguarded) || !canCreditDelta(otherHolding || {}, { [pkg.resource]: pkg.amount })));
+            row.append(actionButton('Hộ tống (+20 LT)', () => send(kind, 'dispatchSupply', { package: pkg.id, escorted: true }),
+              disabled || !otherReady || !!s.caravan || cooldownTrade > 0 || !enoughResources(s, { ...unguarded, treasury: unguarded.treasury + 20 }) || !canCreditDelta(otherHolding || {}, { [pkg.resource]: pkg.amount })));
+            el.append(row);
+          }
+        };
+        const secIncident = () => {
+          heading(el, 'Biến cố quản trị');
+          el.append(elText('p', s.incidentsEnabled === true
+            ? 'Biến cố quản trị đang BẬT: sau ít nhất 8 năm có thể xuất hiện tình huống cần quyết sách. Có thể tắt khi không có biến cố chờ xử lý.'
+            : 'Biến cố quản trị đang TẮT. Save 0.3.1 không bị phát sinh biến cố ngoài ý muốn khi cập nhật.', 'opacity:.8;margin:7px 0'));
+          el.append(actionButton(s.incidentsEnabled === true ? 'Tắt biến cố' : 'Bật biến cố',
+            () => send(kind, 'setIncidents', { enabled: s.incidentsEnabled !== true }),
+            disabled || !!s.pendingIncident));
+          el.append(elText('p', s.variedIncidents === true
+            ? 'Biến cố mở rộng đang BẬT: có 3 tình huống cho nhánh này, tổng xác suất vẫn là 5,5% mỗi năm đủ điều kiện.'
+            : 'Biến cố mở rộng đang TẮT: save cũ giữ đúng loại biến cố 0.4.0, chỉ đổi khi bạn cho phép.', 'opacity:.8;margin:7px 0'));
+          el.append(actionButton(s.variedIncidents === true ? 'Giữ biến cố gốc 0.4' : 'Bật biến cố đa dạng',
+            () => send(kind, 'setEventVariety', { enabled: s.variedIncidents !== true }),
+            disabled || !!s.pendingIncident));
+          const activeIncident = incidentById(kind, s.pendingIncident?.id);
+          if (activeIncident) {
+            const incident = activeIncident;
+            const yearsLeft = Math.max(0, Number(s.pendingIncident.year) + 5 - Math.floor(run.nam));
+            heading(el, 'Biến cố cần xử lý');
+            el.append(elText('p', `${incident.title}: ${incident.summary} · Còn ${yearsLeft} năm.`, 'color:var(--cam-do);margin:7px 0'));
+            const row = flex();
+            for (const option of incident.options)
+              row.append(actionButton(option.name, () => send(kind, 'resolveIncident', { choice: option.id }), disabled || yearsLeft <= 0));
+            el.append(row);
+          } else if (s.pendingIncident) {
+            el.append(elText('p', 'Đang có biến cố chưa được phiên bản này hỗ trợ. Để giữ an toàn save, mod sẽ không tự xóa.', 'color:var(--cam-do)'));
+          }
+        };
+        const secBuild = () => {
+          heading(el, 'Xây dựng công trình');
+          for (const def of p.buildings) {
+            const built = count(s, def.id);
+            const max = 1 + Math.floor(s.level / 2);
+            const price = constructionPrice(def, built);
+            const row = flex();
+            const description = elText('span', `${def.name} (${built}/${max}) · ${price.stone} linh thạch + ${price.material} vật liệu · ${def.desc}`, 'flex:1 1 210px;min-width:160px');
+            const locked = s.level < (def.minLevel || 0);
+            row.append(description, actionButton(locked ? `Mở ở cấp ${def.minLevel + 1}` : 'Xây',
+              () => send(kind, 'build', { building: def.id }), disabled || locked || built >= max || s.treasury < price.stone || s.materials < price.material));
+            el.append(row);
+          }
+        };
+        const secUpgrade = () => {
+          heading(el, 'Thăng cấp cơ nghiệp');
+          const next = upgradeRequirements(kind, s);
+          if (!next) el.append(elText('p', 'Đã đạt cấp tối đa của phiên bản này.'));
+          else {
+            el.append(elText('div', `Mục tiêu: ${p.levels[s.level + 1]}`, 'font-weight:700;margin:5px 0'));
+            const missing = unmet(kind, s, run.nhanVat?.canhGioi);
+            el.append(elText('p', missing.length ? `Còn thiếu: ${missing.join(' · ')}` : `Đã đạt toàn bộ điều kiện. Khi thăng cấp tiêu ${format(next.treasury)} linh thạch ngân khố và ${format(next.materials)} vật liệu.`, 'opacity:.85;margin:7px 0'));
+            el.append(actionButton('Thăng cấp', () => send(kind, 'upgrade'), disabled || missing.length > 0, true));
+          }
+        };
+        const secFestival = () => {
+          heading(el, 'Lễ hội và giảng pháp');
+          const ceremony = flex();
+          const wait = Math.max(0, s.lastCeremony + 5 - Math.floor(run.nam));
+          ceremony.append(actionButton(kind === 'village' ? 'Mở hội mùa màng (40 linh thạch + 40 lương)' : 'Mở luận đạo (100 linh thạch + 30 linh khí)',
+            () => send(kind, 'ceremony'), disabled || wait > 0), wait ? elText('small', `Còn ${wait} năm mới mở lại`) : elText('small', 'Mỗi 5 năm/lần'));
+          el.append(ceremony);
+          {
+            // RC52: giảng pháp (tông môn, 10 năm) / sum họp (gia tộc, 3 năm).
+            const cycle = kind === 'sect' ? 10 : 3;
+            const lastG = Number.isFinite(Number(s.lastGather52)) ? Math.floor(Number(s.lastGather52)) : -9999;
+            const waitG = Math.max(0, lastG + cycle - Math.floor(run.nam));
+            const roster = kind === 'sect' ? (s.disciples || []) : (s.households || []);
+            const gather = flex();
+            gather.append(actionButton(kind === 'sect' ? 'Giảng pháp cho đệ tử (20 linh khí)' : 'Sum họp gia tộc (20 lương)',
+              () => send(kind, 'gather52'), disabled || waitG > 0 || !roster.length),
+              elText('small', !roster.length ? (kind === 'sect' ? 'Chưa có đệ tử tiêu biểu' : 'Chưa có hộ gia đình')
+                : waitG ? `Còn ${waitG} năm mới mở lại` : (kind === 'sect' ? 'Mỗi 10 năm/lần · đệ tử tín nhiệm +8, người tín nhiệm ≥80 thêm 1 công trạng' : 'Mỗi 3 năm/lần · mỗi hộ +1 phục vụ, lòng dân +5')));
+            el.append(gather);
+          }
+        };
+        const secVault = () => {
+          {
+            // RC57: Bảo khố & nhiệm vụ tìm đồ.
+            heading(el, 'Bảo khố · nhiệm vụ tìm đồ');
+            const nativeErrandUi = inheritedHolding(s) && typeof tt.game?.adminSendErrand === 'function';
+            if (nativeErrandUi) {
+              el.append(elText('small', 'Tông/nhà gốc của game đã có "Sai người · Sai đi tìm vật", nên Bảo khố của mod ngừng tự tìm đồ cho cơ nghiệp này. Đồ đã có vẫn rút / tặng được bên dưới.', 'display:block;color:var(--cam-do);margin:4px 0'));
+              el.append(actionButton('Mở Sai người của game', () => openNative(kind, 'people')));
+            }
+            const v = vaultOf(s);
+            const helpers = vaultHelpers(kind, s);
+            if (!nativeErrandUi) el.append(elText('small', (kind === 'sect' ? 'Đệ tử tín nhiệm ≥60' : 'Người nhà') + ' mỗi năm có thể mang vật phẩm thường về kho (tối đa 2 món/năm, phẩm ≤ ' + Math.min(6, number(s.level, 1, 9) + 1) + '). Đang có ' + helpers + ' người đi tìm. Kho riêng của mod, không trộn với kho gốc của game.', 'display:block;opacity:.8;line-height:1.5'));
+            const q = flex();
+            const pick = document.createElement('select');
+            pick.style.cssText = 'padding:6px;border:1px solid var(--vien-hud);background:var(--giay);color:var(--muc);max-width:100%';
+            for (const [code, g] of Object.entries(VAULT_GROUPS)) { const o = document.createElement('option'); o.value = code; o.textContent = g.label; if (code === v.quest) o.selected = true; pick.append(o); }
+            q.append(elText('span', 'Ưu tiên tìm:'), pick, actionButton('Giao nhiệm vụ', () => send(kind, 'vaultQuest57', { quest: pick.value }), disabled || pick.value === v.quest));
+            pick.addEventListener('change', () => { q.lastChild.disabled = disabled || pick.value === v.quest; });
+            if (!nativeErrandUi) el.append(q);
+            if (v.last) el.append(elText('small', v.last, 'display:block;opacity:.75'));
+            const entries = Object.entries(v.items).filter(([, n]) => n > 0)
+              .map(([id, n]) => ({ id, n, def: tt.content?.items?.get?.(id) }))
+              .sort((a, b) => (Number(b.def?.pham_cap) || 0) - (Number(a.def?.pham_cap) || 0) || String(a.def?.ten || a.id).localeCompare(String(b.def?.ten || b.id), 'vi'));
+            if (!entries.length) el.append(elText('small', 'Bảo khố đang trống.', 'display:block;opacity:.75'));
+            else {
+              const list = document.createElement('div');
+              list.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:6px;margin:6px 0';
+              const disciples = kind === 'sect' ? (s.disciples || []).filter(d => d && number(d.gift57, -1, 1e6) !== Math.floor(run.nam)) : [];
+              for (const x of entries.slice(0, 60)) {
+                const card = document.createElement('div');
+                card.style.cssText = 'border:1px solid var(--vien-hud);border-radius:7px;padding:6px 8px;display:flex;flex-direction:column;gap:4px;min-width:0';
+                card.append(elText('strong', String(x.def?.ten || x.id) + ' ×' + x.n, 'overflow-wrap:anywhere'), elText('small', 'phẩm ' + (Number(x.def?.pham_cap) || 1), 'opacity:.75'));
+                const row = flex(); row.style.margin = '0';
+                row.append(actionButton('Rút 1', () => send(kind, 'vaultTake57', { item: x.id, qty: 1 }), disabled));
+                if (x.n > 1) row.append(actionButton('Rút hết', () => send(kind, 'vaultTake57', { item: x.id, qty: x.n }), disabled));
+                if (disciples.length) {
+                  const who = document.createElement('select');
+                  who.style.cssText = 'padding:4px;max-width:140px;border:1px solid var(--vien-hud);background:var(--giay);color:var(--muc)';
+                  for (const d of disciples.slice(0, 40)) { const o = document.createElement('option'); o.value = String(d.id); o.textContent = String(d.name || d.id).slice(0, 30); who.append(o); }
+                  row.append(who, actionButton('Thưởng', () => send(kind, 'vaultGift57', { item: x.id, disciple: who.value }), disabled));
+                }
+                card.append(row);
+                list.append(card);
+              }
+              el.append(list);
+              if (entries.length > 60) el.append(elText('small', 'Còn ' + (entries.length - 60) + ' loại khác (hiện 60 loại phẩm cao nhất).', 'display:block;opacity:.75'));
+            }
+          }
+        };
+        const secKt = () => {
+          // TD120 · KT: nghị sự nội bộ (5 phe, 8 vụ việc). Hiện cái giá, hạn chót và lựa chọn của trưởng lão nếu bỏ lỡ.
+          if (kind === 'sect') {
+            const council = ktCouncil(s), y = Math.floor(Number(run.nam) || 0);
+            heading(el, 'Nghị sự nội bộ · năm phe');
+            const box = document.createElement('div'); box.dataset.vktKt = 'council'; box.style.cssText = 'display:grid;gap:6px;margin-bottom:8px';
+            box.append(elText('div', Object.entries(KT_FACTIONS).map(([k, n]) => `${n} (${KT_FACTION_GOAL[k]}) ${council.support[k]}`).join(' · '), 'font-size:.9em;opacity:.85'));
+            const c = council.matter && KT_BY_ID[council.matter.id];
+            if (!c) box.append(elText('small', `Chưa có vụ việc. Vụ mới mở mỗi ${KT_GAP} năm${council.last > -99999 ? ' (sớm nhất năm ' + (council.last + KT_GAP) + ')' : ''}.`, 'opacity:.8'));
+            else {
+              const src = window.vktTienDuyenPortraits?.art?.(ktFile(c));
+              if (src) { const im = document.createElement('img'); im.loading = 'lazy'; im.alt = ''; im.src = src; im.onerror = () => im.remove(); im.style.cssText = 'width:100%;max-width:480px;aspect-ratio:16/9;object-fit:contain;border-radius:8px'; box.append(im); }
+              box.dataset.vktKtMatter = c.id;
+              box.append(elText('strong', c.name), elText('div', c.text, 'font-size:.92em'));
+              const auto = ktAutoOption(s, c, council);
+              box.append(elText('small', `Hạn chót: hết năm ${council.matter.deadline}. Nếu bỏ lỡ, trưởng lão tự chọn: ${auto ? '"' + auto.t + '"' : 'không phương án nào (khép lại, không tốn gì)'}.`, 'opacity:.85'));
+              const blocked = inheritedHolding(s) && !nativeAtHome({ run }, tt, 'sect', s);
+              for (const o of c.options) {
+                const why = blocked ? 'Không còn quyền quản lý.' : ktOptionReason(s, o);
+                const eff = [...Object.entries(o.cost || {}).map(([k, v]) => `${KT_STAT[k]} −${v}`), ...Object.entries(o.stats || {}).map(([k, v]) => `${KT_STAT[k]} ${v > 0 ? '+' : ''}${v}`),
+                  ...Object.entries(o.support || {}).map(([k, v]) => `${KT_FACTIONS[k]} ${v > 0 ? '+' : ''}${v}`)].join(', ');
+                const row = flex();
+                const ob = actionButton(o.t, () => {
+                  try { const r = tt.game.modAction(ID, 'kt120_nghi_su', { id: c.id, choice: o.id }); if (r && typeof r.catch === 'function') r.catch(err => tt.ui.toast(err?.message || 'Không thể quyết.')); }
+                  catch (err) { tt.ui.toast(err?.message || 'Không thể quyết.'); }
+                }, !!why);
+                if (why && ob && 'disabled' in ob) ob.disabled = true;
+                row.append(ob, elText('small', eff + (why ? ' · ' + why : ''), 'opacity:.85'));
+                box.append(row);
+              }
+            }
+            for (const hrow of council.history.slice(-3).reverse()) {
+              const cc = KT_BY_ID[hrow.id], oo = cc.options.find(x => x.id === hrow.o);
+              box.append(elText('small', `Năm ${hrow.y} · ${cc.name}: ${oo ? oo.t : hrow.o} (${hrow.how === 'auto' ? 'trưởng lão tự quyết' : 'tông chủ quyết'})`, 'opacity:.75'));
+            }
+            el.append(box);
+          }
+        };
+        const secHistory = () => {
+          heading(el, 'Biên niên sự nghiệp');
+          for (const entry of [...(s.history || [])].slice(-7).reverse())
+            el.append(elText('div', `Năm ${entry.year}: ${entry.text}`, 'font-size:.92em;opacity:.85;border-bottom:1px solid var(--vien-trong);padding:4px 0'));
+        };
+        const running = {
+          official: !!s.official?.id, roles: ROLES[kind].some((x) => s.offices?.[x.id]?.id), work: !!s.workPlan && s.workPlan !== 'can_bang',
+          council: !!s.council, survey: !!(s.resourcePoint || s.prospect), project: !!s.project, incident: !!s.pendingIncident || s.incidentsEnabled === true,
+        };
+        const own = (name, build) => { if (!dup || running[name]) build(); };
+        if (tab === 'kien_thiet') { secBuild(); secUpgrade(); own('project', secProject); }
+        else if (tab === 'nhan_su') { secTrial(); secMgmt(); own('official', secOfficial); own('roles', secRoles); own('work', secWork); }
+        else if (tab === 'san_nghiep') { secVault(); secTrade(); secGarden(); secPet(); own('survey', secSurvey); }
+        else if (tab === 'nghi_su') { secKt(); own('council', secCouncil); own('incident', secIncident); }
+        else { secFund(); secPolicy(); secFestival(); secHistory(); }
       };
       mod.ui.addPanel({
         id: 'lanh_dia', title: 'Khai Tông · Lập Thành', fab: false,
         mount(el) {
-          let selected = 'village';
+          const have = tt.state()?.run?.modData?.[ID];
+          let selected = have?.sect && !have?.village || !have?.village && nativeView('sect') ? 'sect' : 'village'; // RC82: mở đúng nhánh đang có
+          if (focusNext) { selected = focusNext; focusNext = null; }
           const paint = () => {
             const run = tt.state().run;
             el.replaceChildren();
-            el.append(elText('p', 'Quản lý Tông/Nhà có sẵn: ưu tiên dùng cửa sổ quản trị game gốc. Khai Tông Lập Thành chỉ bổ sung hệ thống riêng như khảo nghiệm, điền viên, sổ đệ tử và các cơ nghiệp cũ. Nếu chưa có thế lực, vẫn có thể khai lập từ động phủ.', 'opacity:.82'));
-            if (run && (nativeView('sect') || nativeView('village'))) {
-              const nativeNav = flex();
-              if (nativeView('sect')) nativeNav.append(actionButton('🏯 Mở quản lý Tông gốc', () => openNative('sect'), false, true));
-              if (nativeView('village')) nativeNav.append(actionButton('🏘️ Mở quản lý Nhà gốc', () => openNative('village'), false, true));
-              el.append(nativeNav);
-            }
-            showCampaignNative(el);
+            if (run) for (const kind of ['sect', 'village']) if (nativeView(kind)) nativeGateway(el, kind, null);
             const nav = flex();
-            nav.append(actionButton(`Thôn → Tiên thành ${selected === 'village' ? '✓' : ''}`, () => { selected = 'village'; keepUiState(el, paint); }),
-              actionButton(`Tông → Thánh địa ${selected === 'sect' ? '✓' : ''}`, () => { selected = 'sect'; keepUiState(el, paint); }));
+            for (const [kind, text] of [['village', 'Thôn → Tiên thành'], ['sect', 'Tông → Thánh địa']]) {
+              const b = actionButton(text, () => { selected = kind; keepUiState(el, paint); }, false, selected === kind);
+              b.setAttribute?.('aria-pressed', String(selected === kind));
+              const holding = hold(run, kind), n = holding && selected !== kind ? waiting(kind, holding, run).length : 0;
+              if (n) b.append(elText('span', ' ●' + n, 'color:var(--cam-do,#a33)'));
+              nav.append(b);
+            }
             el.append(nav);
-            renderKind(el, selected, run);
+            renderKind(el, selected, run, false, () => keepUiState(el, paint));
           };
           const rp = repainter(el, paint);
           rp.now();
@@ -2939,13 +2906,10 @@
             const run = tt.state().run;
             const village = hold(run, 'village'), sect = hold(run, 'sect');
             el.replaceChildren();
-            // 0.13: Khi nhân vật có quyền quản lý Tông/Nhà thật, ưu tiên một lối vào
-            // giao diện gốc thay vì thêm một bảng ngân khố/chức vụ thứ hai ở dock.
             const sectNative = nativeView('sect'), clanNative = nativeView('village');
             if (sectNative || clanNative) {
-              el.append(elText('small', 'Quản trị Kho, Nhân sự, Chính sách, Ngoại giao tại bảng game; tiện ích của mod nằm riêng.'));
-              if (sectNative) el.append(actionButton('Mở Tông game', () => openNative('sect')));
-              if (clanNative) el.append(actionButton('Mở Nhà game', () => openNative('village')));
+              if (sectNative) el.append(actionButton('Mở Tông của game', () => openNative('sect')));
+              if (clanNative) el.append(actionButton('Mở Nhà của game', () => openNative('village')));
               el.append(actionButton('Tiện ích Khai Tông', () => mod.ui.openPanel('lanh_dia')));
               return;
             }

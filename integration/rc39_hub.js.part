@@ -44,7 +44,7 @@ function installVkt39Hub(tt, mod, panelDefs = new Map()) {
       {id:'recipes',name:'Tàng Phương Các',icon:'❖',desc:'Đổi đan phương, bí phương của mod bằng linh thạch; xem nơi kiếm đan phương',panel:'tang_phuong_rc50'},
     ]},
     {group:'THẾ LỰC & TÀ ĐẠO',items:[
-      {id:'territory',name:'Khai Tông · Lãnh địa',icon:'⌂',desc:'Gia tộc, thành trấn, tông môn và chiến tranh',panel:'lanh_dia',option:'khai_tong'},
+      {id:'territory',name:'Khai Tông · Lãnh địa',icon:'⌂',desc:'Thôn trấn, tông môn riêng và tiện ích thêm cho Tông/Nhà của game',panel:'lanh_dia',option:'khai_tong'},
       {id:'shops',name:'Thương Phường',icon:'▤',desc:'Đan Phòng, Khí Phòng, Phù Phòng và Tửu Lâu',panel:'thuong_phuong_rc37',option:'khai_tong'},
       {id:'council',name:'Điện Nghị Sự',icon:'⚖',desc:'Việc nghị sự đang chờ, hạn chót và trưởng lão sẽ tự quyết gì nếu bạn bỏ lỡ',panel:'dien_nghi_su_rc46'},
       {id:'dark',name:'Tà Mạch',icon:'⚚',desc:'Nghi thức, đạo pháp và cơ chế tà đạo',panel:'ta_mach',option:'ta_mach'},

@@ -1,24 +1,24 @@
 {
   "schema": 1,
   "id": "van_kiep_tien_tai",
-  "version": "2.0.0-beta.2-rc.81",
+  "version": "2.0.0-beta.2-rc.82",
   "released": "2026-12-23",
   "min_game": "0.3.3",
-  "notes": "Sửa chân dung Chiếm Hữu và Ẩn Nhẫn bị đổi chỗ trong bảng Bệnh Kiều.",
+  "notes": "Khai Tông gọn lại: bỏ phần game đã có, chia 5 thẻ, vẽ nhanh hơn. Dữ liệu cũ giữ nguyên.",
   "changelog": [
+    "Khai Tông: bỏ phần trùng với game, chia 5 thẻ, nhẹ hơn; dữ liệu cũ giữ nguyên.",
     "Sửa chân dung Bệnh Kiều (Chiếm Hữu / Ẩn Nhẫn) bị đổi chỗ.",
     "Lỗi nhỏ không còn làm game tắt cả mod; sửa song tu, đồng bộ tu vi linh thú; bớt ghi save thừa.",
     "Sửa bảng Động Phủ; bổ sung bản dịch EN/ZH; sửa Hôn yến.",
     "TD120: Động Phủ, Bệnh Kiều 16 chương, Duyên mộng; DU, TM, DH, NT, KT (60 cảnh chờ ảnh).",
-    "Mộng Ảnh 6 loài Ngự thú; Lễ hội theo tháng, Đại hôn, Mộng Ảnh tiền kiếp; 56 ảnh.",
-    "Sao lưu & khôi phục tài sản mod; chuộc người, tái ngộ; Bệnh Kiều; 56 ảnh."
+    "Mộng Ảnh 6 loài Ngự thú; Lễ hội theo tháng, Đại hôn, Mộng Ảnh tiền kiếp; 56 ảnh."
   ],
   "page": "https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates",
   "packages": {
     "install": {
       "url": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/tien_duyen_cai_dat.zip",
-      "size": 13997584,
-      "sha256": "32874f1f539cef5d6c55e4bc04f1cd97acce44ebb5a16ab53f88d91f7b0c838e"
+      "size": 13997891,
+      "sha256": "54e90881f016d1620032064074ab28f4bf9e84105ab578470a212af7cc02f65e"
     }
   },
   "previous": []

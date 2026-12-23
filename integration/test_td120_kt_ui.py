@@ -11,6 +11,7 @@ with sync_playwright() as p:
         if 'lanh_dia' not in page.evaluate("[...panels.keys()]"): print('SKIP: mock không có lanh_dia'); break
         page.evaluate("()=>{const el=document.createElement('div');el.id='kt';document.body.append(el);panels.get('lanh_dia').mount(el);}")
         page.locator('#kt').get_by_role('button',name='Tông → Thánh địa').click();page.wait_for_timeout(300)
+        page.locator('#kt [data-vkt-kt-tab="nghi_su"]').click();page.wait_for_timeout(100)
         box=page.locator('#kt [data-vkt-kt="council"]');assert box.count()==1
         t=box.inner_text();assert 'Bảo Thủ (ổn định) 60' in t and 'Kho hàng sắp cạn' in t and 'Hạn chót: hết năm 205' in t and 'trưởng lão tự chọn: "Thắt lưng buộc bụng"' in t, t
         assert 'Thiếu ngân khố (cần 60, có 20)' in t, t

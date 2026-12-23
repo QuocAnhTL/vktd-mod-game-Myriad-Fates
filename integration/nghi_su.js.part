@@ -143,7 +143,7 @@ function vktCouncilMount(el, tt, mod) {
       if (km && typeof km.id === 'string' && mod?.options?.khai_tong !== false) {
         const b = make('div', 'box'); b.dataset.vktKtNotice = km.id;
         p(b, 'Nghị sự nội bộ Khai Tông có một vụ chờ quyết, hạn hết năm ' + km.deadline + '. Bỏ lỡ thì trưởng lão tự quyết.', 'warn');
-        const go = make('button', '', 'Mở bảng Khai Tông'); go.addEventListener('click', () => { try { mod.ui?.openPanel?.('lanh_dia'); } catch (_) {} }); b.append(go);
+        const go = make('button', '', 'Mở bảng Khai Tông'); go.addEventListener('click', () => { try { window.vktKhaiTong?.focus?.('sect', 'nghi_su'); mod.ui?.openPanel?.('lanh_dia'); } catch (_) {} }); b.append(go);
         root.append(b);
       }
     } catch (_) {}
