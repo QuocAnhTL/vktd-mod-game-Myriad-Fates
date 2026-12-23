@@ -124,8 +124,9 @@
     if (!ntPickDishes(run.nhanVat?.tuiDo, kind)) return `Cần ${f.dishes} phần linh thiện trong túi` + (f.minLevel ? `, trong đó ít nhất 1 món phẩm ${f.minLevel}+` : '') + '.';
     return '';
   }
+  let playerErrorOf = () => null; // gán khi boot: lỗi báo người chơi, không phải lỗi làm game tắt mod
   function requireKnown(ctx, code) {
-    if (!ctx.content?.items?.has?.(id(code))) throw new Error(`Chưa nạp vật phẩm ${id(code)}. Kiểm tra Nhật ký Mods.`);
+    if (!ctx.content?.items?.has?.(id(code))) throw new (playerErrorOf() || Error)(`Chưa nạp vật phẩm ${id(code)}. Kiểm tra Nhật ký Mods.`);
   }
   function requireReady(ctx, fail) {
     if (!ctx.run?.nhanVat) fail('Chưa vào một kiếp tu tiên.');
@@ -320,6 +321,7 @@
         });}catch(e){mod.log('Chưa gắn được chú thích vật phẩm:',String(e?.message||e));}
       }
       const coreBag=tt.core?.['character/tui_do'];
+      playerErrorOf=()=>tt.core?.['kernel/context']?.LoiNguoiChoi||null;
       const fail=text=>{const Type=tt.core?.['kernel/context']?.LoiNguoiChoi; if(Type)throw new Type(text);throw new Error(text);};
       const requireBag=()=>{
         if(typeof coreBag?.nhanVaoTui!=='function'||typeof coreBag?.layKhoiTui!=='function')

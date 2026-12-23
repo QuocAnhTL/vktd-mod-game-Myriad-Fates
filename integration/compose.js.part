@@ -20,7 +20,15 @@
       const value = tt.game[key];
       return typeof value === 'function' ? value.bind(tt.game) : value;
     }});
-    return new Proxy({}, {get: (_, key) => key === 'game' ? game : key==='ui' && readyUi ? readyUi : tt[key]});
+    // RC80: listener ném lỗi thì game TẮT mọi móc của mod tới lần tải lại. Chặn tại đây: ghi sổ lỗi, các phần khác vẫn chạy.
+    const listener = (key) => (typeof tt[key] !== 'function' ? tt[key] : (...args) => {
+      const i = args.length - 1, fn = args[i];
+      if (typeof fn === 'function') args[i] = function (...x) {
+        try { return fn.apply(this, x); } catch (e) { vktNotice.error(key === 'on' ? 'event:' + args[0] : 'subscribe', e, tt); return undefined; }
+      };
+      return tt[key](...args);
+    });
+    return new Proxy({}, {get: (_, key) => key === 'game' ? game : key==='ui' && readyUi ? readyUi : key === 'on' || key === 'subscribe' ? listener(key) : tt[key]});
   }
   function childHandle(tt, parent, owner) {
     let tickIndex = 0;
@@ -101,10 +109,29 @@
       return val.bind(ui);
     }});
   }
-  // RC56: ghi lỗi thật (không phải lỗi người chơi) của hành động/nhịp thời gian vào sổ lỗi rồi ném lại như cũ.
+  // RC56: ghi lỗi thật (không phải lỗi người chơi) vào sổ lỗi.
+  // RC80: theo tài liệu API, lỗi thường ở hành động / hiệu ứng / nhịp thời gian / modifier làm game TẮT CẢ MOD tới lần tải lại
+  // (và save nạp lúc mod tắt sẽ bị dọn đồ của mod). Vì vậy không để lỗi thường lọt ra ngoài:
+  // - hành động, hiệu ứng: đổi thành LoiNguoiChoi → game vẫn hoàn tác thao tác đó và báo người chơi, mod chạy tiếp;
+  // - nhịp thời gian: bỏ qua phần bị lỗi, không làm hỏng lượt bế quan / di chuyển; báo một lần;
+  // - modifier giữ nguyên giá trị của game; điều kiện coi như không thỏa.
   function guardMod(tt, mod) {
+    const playerError = () => tt?.core?.['kernel/context']?.LoiNguoiChoi || tt?.core?.index?.LoiNguoiChoi;
     const wrap = (where, fn) => function (...args) {
-      try { return fn.apply(this, args); } catch (e) { vktNotice.error(where, e, tt); throw e; }
+      try { return fn.apply(this, args); } catch (e) {
+        vktNotice.error(where, e, tt);
+        const Player = playerError();
+        if (typeof Player !== 'function' || e instanceof Player) throw e;
+        throw new Player('Tiên Duyên gặp lỗi ở thao tác này nên đã hoàn tác: ' + String(e?.message || e).slice(0, 160) + ' Mod vẫn chạy; vào Trung tâm Tiên Duyên để sao chép báo lỗi.');
+      }
+    };
+    const told = new Set();
+    const soft = (where, fn, fallback) => function (...args) {
+      try { return fn.apply(this, args); } catch (e) {
+        vktNotice.error(where, e, tt);
+        if (!told.has(where)) { told.add(where); vktNotice.warn('Tiên Duyên bỏ qua một phần bị lỗi (' + where + '). Vào Trung tâm Tiên Duyên để sao chép báo lỗi.'); }
+        return typeof fallback === 'function' ? fallback(...args) : undefined;
+      }
     };
     // RC61: target PHẢI là {} rỗng. Đối tượng mod thật của game có thuộc tính chỉ-đọc, không cấu hình được (vd. log);
     // Proxy trực tiếp trên nó mà trả hàm đã bind là vi phạm bất biến Proxy → lỗi khởi động trên game thật (RC56–RC60).
@@ -112,7 +139,9 @@
     return new Proxy({}, { has(_, key) { return key in target; }, get(_, key) {
       const v = target[key];
       if (key === 'addAction' && typeof v === 'function') return (name, fn) => v.call(target, name, wrap('action:' + name, fn));
-      if (key === 'addTickHook' && typeof v === 'function') return (fn) => v.call(target, wrap('tick', fn));
+      if (key === 'addTickHook' && typeof v === 'function') return (fn) => v.call(target, soft('tick', fn));
+      if (key === 'modify' && typeof v === 'function') return (point, fn, ...rest) => v.call(target, point, soft('modify:' + point, fn, input => input?.value), ...rest);
+      if (key === 'addCondition' && typeof v === 'function') return (name, fn, opts) => v.call(target, name, soft('condition:' + name, fn, () => false), opts);
       if (key === 'addEffect' && typeof v === 'function') return (name, fn, opts) => v.call(target, name, wrap('effect:' + name, fn), opts);
       return typeof v === 'function' ? v.bind(target) : v;
     } });
@@ -125,8 +154,14 @@
     const ui=phase==='ready'?vkt40UiAdapter(mod.ui,defs):null;
     const parent=ui?new Proxy({}, {get(_,key){if(key==='ui')return ui;const v=mod[key];return typeof v==='function'?v.bind(mod):v;}}):mod;
     const routed = routeGame(tt, enabled, phase==='ready'?vkt40UiAdapter(tt.ui):null);
-    base[phase](routed, parent);
-    for (const {entry} of enabled) entry[phase](routed, childHandle(routed, parent, entry.id));
+    // RC80: ở pha ready, một phần khởi động lỗi không được kéo sập các phần còn lại (trung tâm vẫn mở để sao chép báo lỗi).
+    const failed = [];
+    const step = (name, fn) => {
+      if (phase !== 'ready') return fn();
+      try { return fn(); } catch (e) { failed.push(name); vktNotice.error('ready:' + name, e, tt); try { mod.log('[Tiên Duyên] Lỗi khởi động ' + name + ':', String(e?.stack || e)); } catch (_) {} return undefined; }
+    };
+    step('Tiên Tài', () => base[phase](routed, parent));
+    for (const {entry, label} of enabled) step(label, () => entry[phase](routed, childHandle(routed, parent, entry.id)));
     // Keep static food effects and added realms declared even when their optional UI
     // is disabled: otherwise existing item ids/realm save data become invalid.
     if (phase==='boot') for (const child of children) {
@@ -136,9 +171,9 @@
     // Chỉ khai báo cảnh giới cho save cũ (không giao diện), luôn chạy ở pha boot.
     if (phase==='boot') phiThang.boot(routed,childHandle(routed,mod,phiThang.id));
     // RC50: Tàng Phương Các luôn bật (nguồn đan phương ổn định).
-    vktTangPhuong[phase](routed,childHandle(routed,parent,vktTangPhuong.id));
-    if (enabled.some(c=>c.option==='ta_mach')) rc37Dark[phase](routed,childHandle(routed,parent,'vkt_ta_mach'));
-    if (enabled.some(c=>c.option==='khai_tong')) rc37Shops[phase](routed,childHandle(routed,parent,'van_kiep_khai_tong_lap_thanh'));
+    step('Tàng Phương Các', () => vktTangPhuong[phase](routed,childHandle(routed,parent,vktTangPhuong.id)));
+    if (enabled.some(c=>c.option==='ta_mach')) step('Đoạt Xá & Huyết Tế', () => rc37Dark[phase](routed,childHandle(routed,parent,'vkt_ta_mach')));
+    if (enabled.some(c=>c.option==='khai_tong')) step('Thương Phường', () => rc37Shops[phase](routed,childHandle(routed,parent,'van_kiep_khai_tong_lap_thanh')));
     if (phase === 'boot') parent.addTickHook(ctx => vktCouncil.tick(ctx));
     if (phase !== 'ready') return;
     vktCouncil.setToast(text => mod.ui?.toast?.(text));
@@ -158,9 +193,10 @@
       id: 'ban_dich_rc48', title: 'Bản dịch', fab: false,
       mount(el) { vktI18n.mountPanel(el, tt); }
     });
-    vktUpdateAutoCheck(tt, mod);
-    vktI18n.start();
+    step('Cập nhật', () => vktUpdateAutoCheck(tt, mod));
+    step('Bản dịch', () => vktI18n.start());
     installVkt39Hub(tt, mod, defs);
+    if (failed.length) try { mod.ui?.toast?.('Tiên Duyên: ' + failed.join(', ') + ' không khởi động được. Vào Trung tâm Tiên Duyên để sao chép báo lỗi.'); } catch (_) {}
   }
   window.tuTienMods ??= [];
   window.tuTienMods.push({...base, boot(tt, mod) {start('boot', tt, mod);},

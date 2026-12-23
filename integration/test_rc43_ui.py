@@ -59,7 +59,7 @@ with sync_playwright() as p:
     assert page.evaluate("calls.filter(c=>c[0]==='gift').length")==1
     assert page.evaluate("JSON.stringify(state.run)")==before
     assert host.get_by_role('button',name='Dịch ước',exact=True).count()==0
-    page.evaluate("state.run.modData.vkt_ta_mach.path='ta';refresh()")
+    page.evaluate("state.run=structuredClone(state.run);state.run.modData.vkt_ta_mach.path='ta';refresh()")
     assert host.get_by_role('button',name='Trò chuyện').count()==0
     host.get_by_role('button',name='Dịch ước',exact=True).click()
     assert page.evaluate("calls.filter(c=>c[0]==='action').at(-1)[3].npcId")=='extra'
@@ -73,9 +73,9 @@ with sync_playwright() as p:
     assert host.get_by_text('sect3 · Chân truyền').count()==0
     assert host.get_by_text('sect4 · Chân truyền').count()==0
     assert host.locator('option[value=lost],option[value=clan]').count()==0
-    page.evaluate("state.run.factionSeats={};refresh()")
+    page.evaluate("state.run=structuredClone(state.run);state.run.factionSeats={};refresh()")
     assert host.get_by_text('Chưa tìm thấy NPC thật',exact=False).is_visible()
-    page.evaluate("state.run.kiep=2;refresh()")
+    page.evaluate("state.run=structuredClone(state.run);state.run.kiep=2;refresh()")
     assert host.get_by_role('button',name='Tông Môn Kiêu Tử').is_visible()
     assert not errors,errors
     b.close()

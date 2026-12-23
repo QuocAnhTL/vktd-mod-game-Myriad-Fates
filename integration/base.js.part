@@ -8,6 +8,11 @@
   // RC7: game builds may throw, return false, or return {ok:false}.
   // An undefined return is historically permitted by older game actions;
   // don't turn it into failure without a documented API contract.
+  // RC80: tìm hàm lõi theo đúng nơi game khai (surface.txt / tu-tien.d.ts), lần lượt từng module; thiếu thì trả null, không đoán.
+  function vktCoreFn(core, name, ...modules) {
+    for (const m of modules) { let mod = null; try { mod = core?.[m]; } catch (_) { mod = null; } if (typeof mod?.[name] === 'function') return mod[name].bind(mod); }
+    return null;
+  }
   function vktActionAccepted(result) {
     return result!==false && !(result && typeof result==='object' && result.ok===false);
   }
@@ -2263,6 +2268,18 @@
       if (p && typeof p.id === 'string' && !have.has(p.id) && typeof p.template === 'string' && contentHas('enemy', p.template)) out.pets.push(p);
     return out;
   }
+  // RC80: kiểm tra chỉ-đọc trước khi gọi modAction. Mỗi giao dịch của game chép và ghi lại cả save, nên nhặt đồ thường không được kích sao lưu.
+  function vktAssetBackupNeeded(run, data, boot, contentHas) {
+    const snap = vktAssetSnapshot(run); if (!snap) return false;
+    const old = data?.modAssetsV1;
+    if (boot && !vktAssetEmpty(vktAssetMissing(run, old, contentHas))) return true;
+    if (!old || old.scope !== snap.scope) return !!(old || Object.keys(snap.items).length || Object.keys(snap.mastery).length || snap.pets.length);
+    return JSON.stringify({...old, year:0}) !== JSON.stringify({...snap, year:0});
+  }
+  const vktContentHas = (tt) => (kind, id) => {
+    const map = kind === 'item' ? tt.content?.items : tt.content?.enemies;
+    try { return typeof map?.has === 'function' ? map.has(id) : !!map?.get?.(id); } catch (_) { return false; }
+  };
   const vktAssetEmpty = (m) => !Object.keys(m.items).length && !Object.keys(m.mastery).length && !m.pets.length;
   // RC72 · Khôi phục dữ liệu linh thú "mồ côi".
   // Khi mod lỗi/thiếu lúc nạp save (vd. game vừa cập nhật), game dọn mọi linh thú có khuôn của mod (enemy.van_kiep_tien_tai_*)
@@ -6486,6 +6503,7 @@
       const scope = petCompanionScope(run);
       if (scope !== lastScope) { pendingBoot = true; lastScope = scope; }
       const boot = pendingBoot;
+      if (!vktAssetBackupNeeded(run, run.modData?.[MOD_ID], boot, vktContentHas(tt))) { pendingBoot = false; return; }
       try {
         Promise.resolve(tt.game?.modAction?.(MOD_ID, 'sao_luu_tai_san_rc76', {boot}))
           .then(() => { if (boot) pendingBoot = false; })
@@ -6500,6 +6518,9 @@
       const run = tt.state?.()?.run; if (!run?.nhanVat) return;
       if (run.active || run.tran) { bkTimer = setTimeout(bkCheck, 2500); return; }
       const sig = relationSig(run); if (sig === relSig) return;
+      // RC80: chỉ mở giao dịch khi thật sự có người vừa lên mốc quan hệ mới (chưa có trong sổ đã xét).
+      const seen = bkScopeData(run, run.modData?.[MOD_ID]).seen;
+      if (!Object.entries(run.npc || {}).some(([id, n]) => { const st = n && n.song !== false ? bkStageOf(n) : null; return st && seen[id] !== st && seen[id] !== 'dao_lu'; })) { relSig = sig; return; }
       try { Promise.resolve(tt.game?.modAction?.(MOD_ID, 'benh_kieu_kiem_tra_rc76', {})).then(() => { relSig = sig; }).catch(error => mod.log?.('[Tiên Duyên] Bệnh Kiều:', String(error))); }
       catch (error) { mod.log?.('[Tiên Duyên] Bệnh Kiều:', String(error)); }
     };
@@ -7145,9 +7166,13 @@
       remove.disabled=busy||!src;upload.disabled=busy||!entry;
       result.textContent=!entry?'Vào kiếp để chọn nhân vật.':src?'Đã có ảnh riêng cho '+entry.name+'.':'Chưa có ảnh riêng cho '+entry.name+'.';
     }
+    let listSig='';
     function list(){
       const keep=select.value;rows=vkt36ArtItems(tt.state?.()?.run);
-      select.replaceChildren();
+      // RC80: danh sách không đổi thì giữ nguyên, tránh dựng lại hàng trăm dòng và đóng mất ô chọn đang mở mỗi khi game trôi thời gian.
+      const sig=rows.map(r=>r.kind+':'+r.id+'|'+r.label+'|'+r.name).join('\n');
+      if(sig===listSig&&select.options.length===rows.length){paint();return;}
+      listSig=sig;select.replaceChildren();
       for(const entry of rows){const opt=document.createElement('option');opt.value=entry.kind+':'+entry.id;opt.textContent=entry.label+' · '+entry.name+' · '+entry.id.slice(-8);select.append(opt);}
       if(rows.some(r=>r.kind+':'+r.id===keep))select.value=keep;
       paint();
@@ -7626,7 +7651,7 @@
   const VKT_HOUSEHOLD_TITLES_LIMIT = 6;
   function vktHouseholdMainConsort(run, core) {
     const spouses=Object.entries(run?.npc||{}).filter(([,n])=>n&&n.song!==false&&n.danhPhan==='dao_lu');
-    const official=core?.['character/family']?.mainConsort;
+    const official=vktCoreFn(core,'mainConsort','character/npc_place','index','character/family');
     if(typeof official==='function'){
       try{
         const found=official({run});
@@ -8153,8 +8178,10 @@
     let changed = false;
     const r = () => Math.max(0,Math.min(0.999999,Number(random()) || 0));
     const stat = (key, label, delta=1) => {
-      if (typeof characterCore?.changeStat !== 'function') { messages.push(`${label} chưa có API thay đổi`); return; }
-      const result = characterCore.changeStat(ctx,key,delta,`song_tu_${species}`);
+      // RC80: changeStat nằm ở character/stats, không phải character/character.
+      const changeStat = vktCoreFn(frameworkRuntime?.core,'changeStat','character/stats','index','character/character') || (typeof characterCore?.changeStat === 'function' ? characterCore.changeStat.bind(characterCore) : null);
+      if (!changeStat) { messages.push(`${label} chưa có API thay đổi`); return; }
+      const result = changeStat(ctx,key,delta,`song_tu_${species}`);
       if (!Number.isFinite(Number(result)) || Number(result) === 0) return;
       changed = true;
       messages.push(`${label} ${Number(result) > 0 ? '+' : ''}${Number(result)}`);
@@ -8357,7 +8384,7 @@
         npcRealm<0 || npcRealm>20 || npcStage<0 || npcStage>3 || petExp<0 || npcExp<0)
       return {ok:false,reason:'Dữ liệu tu vi hoặc cảnh giới chưa hợp lệ; đã dừng an toàn.'};
     const petThresholdFn=core?.['familiar/growth']?.stageThreshold;
-    const npcThresholdFn=core?.['balance/cultivation']?.tuViCan;
+    const npcThresholdFn=vktCoreFn(core,'tuViCan','kernel/realms','index','balance/cultivation');
     if (typeof petThresholdFn!=='function' || typeof npcThresholdFn!=='function')
       return {ok:false,reason:'Thiếu API ngưỡng tu vi của Linh thú hoặc NPC; không đoán số liệu.'};
     let petLimit, npcLimit;
@@ -8561,9 +8588,8 @@
       const familiarAwakenCore = tt.core?.['familiar/awaken'];
       const familiarGrowth = tt.core?.['familiar/growth'];
       const familiarFactory = tt.core?.['familiar/familiar'] || tt.core?.['familiar/index'];
-      // Documented export: isTransformed belongs to familiar/growth (not familiar/pet).
-      nativeFamiliarIsTransformed = typeof familiarGrowth?.isTransformed === 'function'
-        ? familiarGrowth.isTransformed.bind(familiarGrowth) : null;
+      // RC80: game khai isTransformed ở familiar/pet (và familiar/index); bản cũ của mod tìm ở familiar/growth nên không bao giờ thấy.
+      nativeFamiliarIsTransformed = vktCoreFn(tt.core,'isTransformed','familiar/pet','familiar/index','index','familiar/growth');
       const characterCore = tt.core?.['character/character'];
       const dongPhuCore = tt.core?.['progress/dong_phu'];
       const startupApiSummary = ['taoNpc', 'createDevNpc', 'gapNpc', 'openVisit', 'openGiftBox', 'recruitCompanion']
@@ -10554,7 +10580,7 @@
       mod.addAction('td120_event',(ctx,args,h)=>td120Run(tt,ctx,args,h));
       mod.addAction('benh_kieu_tuong_tac_rc76',(ctx,args,h)=>{
         const run=ctx?.run;if(!run?.nhanVat)userError(tt,'Chưa vào kiếp.');
-        const data=readModData(h),bk=bkScopeData(run,data),id=String(args?.npcId||''),r=bk.npcs[id],n=run.npc?.[id];
+        const data=readModData(h),bk=bkScopeData(run,data),id=String(args?.npcId||''),r=Object.prototype.hasOwnProperty.call(bk.npcs,id)?bk.npcs[id]:null,n=run.npc?.[id];
         if(!r||r.ended)userError(tt,'Người này không còn trong danh sách Bệnh Kiều.');
         if(!n||n.song===false)userError(tt,'Người này không còn trên đời.');
         const y=Math.floor(Number(run.nam)||0),act=String(args?.act||''),v=BK_VARIANTS[r.variant];
@@ -12821,17 +12847,21 @@
 
       // Theo dõi ngoài panel để vẫn hiện thông báo khi người chơi kết Đạo Lữ qua sự kiện gốc.
       const readState = getState;
-      let lastBonds = new Map(Object.entries(readState()?.run?.npc || {}).map(([id, npc]) => [id, npc?.danhPhan]));
+      // RC80: chỉ báo khi danh phận đổi TRONG CÙNG save và kiếp. Trước đây nạp save xong bị báo lại mọi Đạo Lữ cũ, kể cả người đã mất.
+      const bondsOf = (run) => new Map(Object.entries(run?.npc || {}).map(([id, npc]) => [id, npc?.danhPhan]));
+      const bondScope = (run) => run?.nhanVat ? petCompanionScope(run) : '';
+      let lastBonds = bondsOf(readState()?.run), lastBondScope = bondScope(readState()?.run);
       if (typeof tt.subscribe === 'function') {
         tt.subscribe((state) => {
           try {
-            const npcs = state?.run?.npc || {};
+            const npcs = state?.run?.npc || {}, scope = bondScope(state?.run);
+            if (scope !== lastBondScope) { lastBondScope = scope; lastBonds = bondsOf(state?.run); return; }
             for (const [id, npc] of Object.entries(npcs)) {
-              if (npc?.danhPhan === 'dao_lu' && lastBonds.get(id) !== 'dao_lu') {
+              if (npc?.danhPhan === 'dao_lu' && npc.song !== false && lastBonds.get(id) !== 'dao_lu') {
                 mod.ui?.toast?.(`✧ Kết thành Đạo Lữ: ${npc.ten || 'NPC'} · Danh phận đã được xác lập.`);
               }
             }
-            lastBonds = new Map(Object.entries(npcs).map(([id, npc]) => [id, npc?.danhPhan]));
+            lastBonds = bondsOf(state?.run);
           } catch (err) { mod.log('[VKT 1.9.28] Theo dõi NPC:', String(err)); }
         });
       } else {

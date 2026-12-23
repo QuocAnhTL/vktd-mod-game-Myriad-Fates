@@ -21,6 +21,7 @@ const vktNotice = (() => {
       queue.push({ text: String(text).slice(0, 350), before: tt?.state?.()?.run });
       if (!scheduled) { scheduled = true; setTimeout(() => flush(tt), 0); }
     },
+    warn(text) { try { ui?.(String(text).slice(0, 300)); } catch (_) { /* toast lỗi: bỏ qua */ } },
     _queue: queue,
     // RC56: sổ lỗi thật của mod (không gồm lỗi người chơi như "thiếu linh thạch"), để người chơi sao chép gửi tác giả.
     version: '__VKT_VERSION__',

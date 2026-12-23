@@ -1946,10 +1946,12 @@
         history.append(node('strong', `Năm ${entry.year} · ${entry.title}`, 'font-size:12px;display:block;margin:8px 0 1px'));
         history.append(small(entry.text));
       }
-      el.append(small('Chưa hỗ trợ: ấn phong giam giữ, truy sát chiến đấu tự động.'));
+      el.append(small('Chưa hỗ trợ: truy sát chiến đấu tự động.'));
     }
     mod.ui.addPanel({ id: 'ta_mach', title: 'Tà Mạch', fab: false, mount(el) {
-      const repaint = () => draw(el);
+      // RC80: state của game bất biến; kiếp không đổi thì không dựng lại bảng (giữ ô chọn đang mở).
+      let last;
+      const repaint = () => { const run = tt.state?.()?.run; if (last !== undefined && run === last && run) return; last = run; draw(el); };
       repaint();
       return tt.subscribe(repaint);
     } });
