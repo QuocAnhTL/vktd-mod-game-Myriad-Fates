@@ -57,7 +57,7 @@ Bộ cài: `dist/tien_duyen_cai_dat.zip` (chỉ `mod.yaml`, `main.js`, `content/
 - Chỉ có tông (sect) mới có nghị sự; thôn/thành chưa có.
 
 ## Ảnh
-60 cảnh của Claude chưa có ảnh hay URL. Code đã gọi đúng tên file, và ảnh sẽ tự hiện khi tên được đăng ký. Danh sách và chỗ hiện: `docs/phat_trien/TD120_60_ANH_CHUA_CO_URL.md`. Nếu ảnh nằm trong một thư mục Cloudinary mới, phải nới thêm `VKT_ART_URL_OK`.
+60 cảnh của Claude chưa có ảnh hay URL. Code đã gọi đúng tên file, và ảnh sẽ tự hiện khi tên được đăng ký. Danh sách và chỗ hiện: `docs/phat_trien/TD120_ANH_CHUA_CO_URL.md`. Nếu ảnh nằm trong một thư mục Cloudinary mới, phải nới thêm `VKT_ART_URL_OK`.
 
 ## Kiểm thử (đều là giả lập, KHÔNG phải game thật)
 - Mới:

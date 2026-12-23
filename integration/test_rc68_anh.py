@@ -38,7 +38,7 @@ with sync_playwright() as p:
         sizes=page.evaluate("[...document.querySelectorAll('#art [data-vkt-shared] img')].map(i=>[i.alt,i.naturalWidth,i.naturalHeight])")
         assert all(s[1]==576 and s[2]==768 for s in sizes), sizes
         labels=[s[0] for s in sizes]
-        assert 'Tà Mạch · Thánh nữ chính đạo · thân mật cao' in labels and 'Tà Mạch · Thánh tử tà đạo · áp giải / thân mật thấp' in labels and 'Tà Mạch · Thánh nữ tà đạo · thù hận cực cao' in labels and 'Tà Mạch · Thánh tử chính đạo · mới bắt về / tra khảo' in labels and 'Thánh nữ · Chính đạo' in labels and 'Thánh tử · Tà đạo' in labels and 'Bệnh Kiều · Tự hủy · nam' in labels, labels
+        assert 'Tà Mạch · Thánh nữ chính đạo · thân mật cao' in labels and 'Tà Mạch · Thánh tử tà đạo · áp giải / thân mật thấp' in labels and 'Tà Mạch · Thánh nữ tà đạo · thù hận cực cao' in labels and 'Tà Mạch · Thánh tử chính đạo · mới bắt về / tra khảo' in labels and 'Thánh nữ · Chính đạo' in labels and 'Thánh tử · Tà đạo' in labels and 'Bệnh Kiều · Điên Cuồng · nam' in labels, labels
         # RC71: tranh sự kiện/nền chỉ xem, chỉ tải khi mở
         figs=page.locator('#art [data-vkt-ta-mach-preview]'); assert figs.count()==100, figs.count()  # RC76: +56
         assert page.evaluate("[...document.querySelectorAll('#art [data-vkt-ta-mach-preview] img')].every(i=>!i.getAttribute('src'))")
