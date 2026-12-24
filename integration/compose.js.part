@@ -7,13 +7,32 @@
   const isOn = (child, mod) => mod.options?.[child.option] !== false;
   // Both upstream UIs dispatch using the historical owner. Only route messages
   // originating inside this package. Global game and other mods keep their API.
+  // RC83: game đã tắt mod (vì lỗi lọt lưới) thì mọi nút chỉ hiện "đang tạm tắt vì lỗi" mà không nói phải làm gì.
+  // Phát hiện, ghi sổ lỗi kèm phiên bản và chỉ cách bật lại. Chỉ báo khi trước đó đã thấy mod chạy.
+  const vktAlive = {
+    seen: false, off: false,
+    check(tt) {
+      try {
+        const at = ['character/mod_job', 'index'].map(m => tt?.core?.[m]).find(m => typeof m?.isModActive === 'function');
+        const alive = at?.isModActive(ROOT_ID);
+        if (alive === true) { this.seen = true; this.off = false; return; }
+        if (alive !== false || !this.seen || this.off) return;
+        this.off = true;
+        vktNotice.error('game-tat-mod', Error('Game đã tạm tắt mọi móc của Tiên Duyên'), tt);
+        vktNotice.warn('Game vừa tạm tắt Tiên Duyên vì lỗi. Vào Trung tâm Tiên Duyên bấm Sao chép báo lỗi, rồi tải lại trang để bật lại mod.');
+      } catch (_) { /* chỉ để báo, không được gây lỗi */ }
+    }
+  };
+  if (typeof window !== 'undefined') window.vktAlive = vktAlive;
   function routeGame(tt, enabled, readyUi) {
     // Native story/receipt dialogs are painted by the game, below our fixed overlay.
     // Close only for these explicit user actions, before dispatch; never replay the action.
     const nativeDialogActions = new Set(['npc_song_tu','linh_thu_song_tu','tuc_can_song_tu_2014','khung_duyen_song_tu_2018']);
     const dispatch = (owner, name, args) => {
       if(readyUi && owner===ROOT_ID && nativeDialogActions.has(name) && typeof window!=='undefined' && window.vktTienDuyenHub?.active()) window.vktTienDuyenHub.close();
-      return tt.game.modAction(enabled.some(c => c.entry.id === owner) ? ROOT_ID : owner, name, args);
+      const done = tt.game.modAction(enabled.some(c => c.entry.id === owner) ? ROOT_ID : owner, name, args);
+      if (typeof done?.then === 'function') done.then(() => vktAlive.check(tt), () => vktAlive.check(tt)); else vktAlive.check(tt);
+      return done;
     };
     const game = new Proxy({}, {get(_, key) {
       if (key === 'modAction') return dispatch;
@@ -125,6 +144,27 @@
         throw new Player('Tiên Duyên gặp lỗi ở thao tác này nên đã hoàn tác: ' + String(e?.message || e).slice(0, 160) + ' Mod vẫn chạy; vào Trung tâm Tiên Duyên để sao chép báo lỗi.');
       }
     };
+    // RC83: modifier TRẢ sai (NaN, âm, ngoài khoảng, sai kiểu) cũng bị game tính là lỗi và tắt cả mod, dù không ném gì.
+    const RANGE = { breakthroughChance: [0, 1], damage: [0, Infinity], encounterWeight: [0, Infinity] };
+    const guardCap = () => Number(tt?.core?.['balance/combat']?.HO_THE_MAX) || 0.6;
+    const checked = (point, was, out) => {
+      if (out === undefined || out === was) return out;
+      const bad = (why) => { vktNotice.error('modify:' + point, Error('Bỏ giá trị không hợp lệ (' + why + ')'), tt); return was; };
+      if (typeof was === 'number') {
+        const [lo, hi] = RANGE[point] || [-Infinity, Infinity];
+        return typeof out === 'number' && Number.isFinite(out) && out >= lo && out <= hi ? out : bad(String(out));
+      }
+      if (Array.isArray(was)) return Array.isArray(out) && (!was.every(x => typeof x === 'string') || out.every(x => typeof x === 'string')) ? out : bad('không phải mảng chữ');
+      if (was && typeof was === 'object') {
+        if (!out || typeof out !== 'object') return bad('không phải bảng số');
+        for (const k of Object.keys(out)) {
+          if (typeof was[k] !== 'number') continue;
+          const v = out[k];
+          if (typeof v !== 'number' || !Number.isFinite(v) || v < 0 || (k === 'maxHp' && v < 1) || (k === 'guard' && v > Math.max(was[k], guardCap()))) return bad(k + ' = ' + v);
+        }
+      }
+      return out;
+    };
     const told = new Set();
     const soft = (where, fn, fallback) => function (...args) {
       try { return fn.apply(this, args); } catch (e) {
@@ -140,7 +180,7 @@
       const v = target[key];
       if (key === 'addAction' && typeof v === 'function') return (name, fn) => v.call(target, name, wrap('action:' + name, fn));
       if (key === 'addTickHook' && typeof v === 'function') return (fn) => v.call(target, soft('tick', fn));
-      if (key === 'modify' && typeof v === 'function') return (point, fn, ...rest) => v.call(target, point, soft('modify:' + point, fn, input => input?.value), ...rest);
+      if (key === 'modify' && typeof v === 'function') return (point, fn, ...rest) => v.call(target, point, soft('modify:' + point, input => checked(point, input?.value, fn(input)), input => input?.value), ...rest);
       if (key === 'addCondition' && typeof v === 'function') return (name, fn, opts) => v.call(target, name, soft('condition:' + name, fn, () => false), opts);
       if (key === 'addEffect' && typeof v === 'function') return (name, fn, opts) => v.call(target, name, wrap('effect:' + name, fn), opts);
       return typeof v === 'function' ? v.bind(target) : v;
@@ -196,6 +236,8 @@
     step('Cập nhật', () => vktUpdateAutoCheck(tt, mod));
     step('Bản dịch', () => vktI18n.start());
     installVkt39Hub(tt, mod, defs);
+    vktAlive.check(tt);
+    try { let run; tt.subscribe?.(() => { const now = tt.state?.()?.run; if (now === run) return; run = now; vktAlive.check(tt); }); } catch (_) { /* thiếu subscribe: vẫn kiểm sau mỗi hành động */ }
     if (failed.length) try { mod.ui?.toast?.('Tiên Duyên: ' + failed.join(', ') + ' không khởi động được. Vào Trung tâm Tiên Duyên để sao chép báo lỗi.'); } catch (_) {}
   }
   window.tuTienMods ??= [];

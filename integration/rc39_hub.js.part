@@ -347,6 +347,10 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
     if(todo.length){content.append(element('h3','section-title','Việc cần làm'));for(const [t,l,f] of todo){const cn=element('div','callout attention',t+' ');cn.append(btn(l,f));content.append(cn);}}
     // RC56: chỉ hiện khi mod thật sự ghi nhận lỗi; có nút sao chép để gửi tác giả.
     const errs=window.vktNotice?.errors||[];
+    if(window.vktAlive?.off){
+      const cn=element('div','callout attention','Game đang tạm tắt Tiên Duyên vì lỗi nên mọi nút của mod không có tác dụng. Bấm Sao chép báo lỗi bên dưới, rồi tải lại trang để bật lại. ');
+      cn.append(btn('Tải lại trang',()=>location.reload()));content.append(cn);
+    }
     if(errs.length){
       const cn=element('div','callout attention','Tiên Duyên ghi nhận '+errs.length+' lỗi gần đây. Sao chép rồi gửi tác giả để sửa. ');
       cn.append(btn('Sao chép báo lỗi',async()=>{const text=window.vktNotice.report(tt);let ok=false;

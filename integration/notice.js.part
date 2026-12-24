@@ -41,7 +41,7 @@ const vktNotice = (() => {
     },
     clearErrors() { this.errors.splice(0); try { localStorage.removeItem(ERR_KEY); } catch (_) {} },
     report(tt) {
-      const lines = ['Vạn Kiếp · Tiên Duyên ' + this.version + ' · game ' + (tt?.gameVersion || '?') + ' · ' + new Date().toISOString()];
+      const lines = ['Vạn Kiếp · Tiên Duyên ' + this.version + ' · game ' + (tt?.gameVersion || '?') + (typeof window !== 'undefined' && window.vktAlive?.off ? ' · MOD ĐANG BỊ GAME TẮT' : '') + ' · ' + new Date().toISOString()];
       for (const x of this.errors) lines.push(new Date(x.t).toISOString() + ' [' + x.where + ']' + (x.n > 1 ? ' ×' + x.n : '') + ' ' + x.msg + (x.stack ? '\n   ' + x.stack : ''));
       return lines.join('\n');
     }

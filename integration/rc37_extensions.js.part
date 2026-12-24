@@ -92,10 +92,17 @@ const rc37Dark = {
       if(ally || !/(?:^|[._])tam_ma(?:$|[._])/.test(String(enemy||'')))return value;
       const d=h.data()||{};
       const factor=1+Math.min(0.4,Math.max(0,Number(d.taO37)||0)*0.008+(Number(d.doatXaRc37?.penalty)||0)*0.8);
-      if(!value||typeof value!=='object')return value;
+      // RC83: chưa phạm tà công thì giữ nguyên số của game.
+      if(!value||typeof value!=='object'||!(factor>1))return value;
       const out={...value};
-      for(const k of ['maxHp','spellPower','bodyPower','guard','speed']) {
-        if(Number.isFinite(Number(value[k])))out[k]=Math.max(0,Math.round(Number(value[k])*factor));
+      for(const k of ['maxHp','spellPower','bodyPower','speed']) {
+        if(Number.isFinite(value[k]))out[k]=Math.max(0,value[k]*factor);
+      }
+      out.maxHp=Math.max(1,Math.round(out.maxHp));
+      // Hộ thể là TỈ LỆ 0…<0,6 (HO_THE_MAX), không phải số nguyên. RC56–RC82 làm tròn thành 0 hoặc 1: số 1 vượt trần nên game tắt cả mod.
+      if(Number.isFinite(value.guard)){
+        const cap=Number(tt.core?.['balance/combat']?.HO_THE_MAX)||0.6;
+        out.guard=Math.max(value.guard,Math.min(cap*0.97,value.guard*factor));
       }
       return out;
     });
