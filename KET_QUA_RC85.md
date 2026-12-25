@@ -27,6 +27,6 @@ Người mang Bệnh Kiều có **chấp niệm từ 50** đôi khi lén đặt 
 - **Cửu Chuyển Bảo Thai Liên** trước đây cho cơ hội 20% ra thể chất tự chế; nay nâng linh căn của con tối đa hai bậc, tới Thiên Linh Căn, dùng được cho mọi thai kỳ.
 
 ## 3. Kiểm thử
-- **Trong game thật** (0.3.5e, Chrome máy tính, save thử tách riêng): bùa xuất hiện khi qua năm; bấm Giả vờ trúng bùa rồi Nhận lời, chỉ số đổi đúng bảng, danh phận giữ nguyên; bốn lựa chọn còn lại cũng đúng; con mới sinh với Cửu Vĩ Thiên Hồ được chính game ghi "Bán yêu · huyết mạch Hồ tộc (chưa tỉnh)", tới 18 tuổi thì tự tỉnh; con cũ giữ Thiên Hồ Linh Thể. Không có lỗi.
+- **Trong game thật** (0.3.5e, Chrome máy tính, save thử tách riêng): bùa xuất hiện khi qua năm; bấm Giả vờ trúng bùa rồi Nhận lời, chỉ số đổi đúng bảng, danh phận giữ nguyên; bốn lựa chọn còn lại cũng đúng; con mới sinh với Cửu Vĩ Thiên Hồ được chính game ghi "Bán yêu · huyết mạch Hồ tộc (chưa tỉnh)", từ 16 tuổi thì tự tỉnh; con cũ giữ Thiên Hồ Linh Thể. Không có lỗi.
 - **Giả lập:** toàn bộ bộ kiểm cũ và bộ mới `test_rc85_tinh_phu_ban_yeu.cjs`; 5 lượt nâng cấp RC84 → RC85 không mất dữ liệu.
 - **Chưa thử trong game thật:** Bảo Thai Liên, con bán yêu từ Đồng Sinh Đan, nâng cấp từ RC84, bản Anh / Trung, điện thoại thật, chạy cùng nhiều mod khác.
