@@ -557,6 +557,33 @@
     }
     return '';
   }
+  // RC87 · Linh thú Hóa Hình là YÊU TỘC thật của game: npc.race là trường chính thức, mọi luật (nhãn tộc, thọ, Cầu tự, danh vọng, con bán yêu) do game tự áp.
+  // NPC tạo mới thì nhận tộc ngay (tùy chọn linh_thu_yeu_toc). NPC đã có sẵn KHÔNG tự đổi, vì Cầu tự giảm một nửa: người chơi bấm nút trên thẻ Nhân Mạch, đổi lại được.
+  const vktTribeName = (content, toc) => String(mapGet(content?.tocYeu, 'toc.' + toc)?.ten || toc).slice(0, 40);
+  function vktPetRaceInfo(tt, run, npcId) {
+    const n = run?.npc?.[npcId], content = tt.content;
+    if (!n || n.song === false || !isLivingWorldRun(run) || (n.byMod !== MOD_ID && !String(n.goc || '').startsWith('npc.van_kiep_tien_tai_'))) return null;
+    const pet = linkedFamiliarForNpc(run, npcId);
+    if (!pet || petNpcOtherOwners(run, run.modData?.[MOD_ID] || {}, npcId, pet.id).length) return null;
+    const toc = vktPetTribe(content, pet.template);
+    if (!toc || (n.race && n.race !== toc)) return null;
+    const on = n.race === toc; let block = '', cold = false;
+    if (on) {
+      if (n.factionRank || String(n.theLuc || '').startsWith('tribe:')) block = td120Text('Người ấy đang giữ chức trong tộc.', 'They hold a post in the tribe.', '那人在族中任职。');
+      else try {
+        const life = tt.core?.['character/npc_items']?.npcLifespan?.({...n, race: undefined});
+        if (Number.isFinite(life) && Number(run.nam) - Number(n.namSinh) >= life - 1) block = td120Text('Người ấy đã sống quá thọ của người thường.', 'They have outlived a human lifespan.', '那人已活过凡人之寿。');
+      } catch (_) { /* thiếu API thọ: để game quyết định */ }
+    } else try { cold = !!tt.core?.['character/cross_mate']?.tribeDisfavors?.({run, content}, toc); } catch (_) { /* thiếu API: không cảnh báo */ }
+    return {toc, ten: vktTribeName(content, toc), on, block, cold};
+  }
+  // Gọi ngay sau khi tạo hiện thân mới. Tộc đang ghét người chơi thì để là người, nếu không sẽ không kết giao được.
+  function vktBornTribe(tt, mod, ctx, npc, template) {
+    if (mod.options?.linh_thu_yeu_toc === false || !isLivingWorldRun(ctx?.run) || !npc || npc.race) return;
+    const toc = vktPetTribe(ctx.content, template); if (!toc) return;
+    try { if (tt.core?.['character/cross_mate']?.tribeDisfavors?.(ctx, toc)) return; } catch (_) { /* thiếu API: coi như bình thường */ }
+    npc.race = toc;
+  }
   // Chỉ gọi cho trẻ vừa sinh. Đã có huyết mạch thì thôi; thể chất đặc biệt nhận từ cha mẹ thì giữ, chỉ thêm huyết mạch.
   function vktGiveBlood(tt, ctx, child, toc) {
     if (!child || !toc || child.bloodline) return false;
@@ -8720,8 +8747,8 @@
         let last='';
         const render=()=>{
           const run=read();
-          const rows=petNpcCardInfo(run,npcId);
-          const fingerprint=JSON.stringify(rows);
+          const rows=petNpcCardInfo(run,npcId),race=rows.length?vktPetRaceInfo(tt,run,npcId):null;
+          const fingerprint=JSON.stringify([rows,race]);
           if(fingerprint===last)return;
           last=fingerprint;
           el.replaceChildren();
@@ -8747,6 +8774,20 @@
           btn.style.cssText='padding:5px 8px;cursor:pointer;margin-top:4px';
           btn.addEventListener('click',()=>mod.ui?.openPanel?.('bang_tien_tai','familiar'));
           el.append(btn);
+          if(!race)return;
+          const doi=document.createElement('button');doi.type='button';doi.dataset.vktToc=race.on?'bo':'nhan';
+          doi.textContent=race.on?td120Text('Trở lại làm người','Become human again','变回人族'):td120Text(`Nhận ${race.ten}`,`Join the ${race.ten}`,`归入${race.ten}`);
+          doi.style.cssText='padding:5px 8px;cursor:pointer;margin:4px 0 0 6px';doi.disabled=!!race.block;if(race.block)doi.title=race.block;
+          const seed=run.seed,kiep=run.kiep,ten=String(run.npc[npcId].ten||'').slice(0,48);
+          const loi=race.on?td120Text(`${ten} thôi làm người ${race.ten}, trở lại là người. Con sinh sau này vẫn mang huyết mạch của tộc.`,
+              `${ten} leaves the ${race.ten} and counts as human again. Children born later still carry the bloodline.`,`${ten}脱离${race.ten}，重新算作人族。日后所生子女仍有该族血脉。`)
+            :td120Text(`${ten} sẽ là người ${race.ten} thật của game: thọ cao hơn khoảng một nửa, con chắc chắn là bán yêu, cưới sau khi đổi thì thêm danh vọng với tộc. Mặt trái: đánh trận bằng yêu thân, không dùng pháp khí bạn tặng; Cầu tự thường giảm một nửa (Đồng Sinh Đan không đổi); cưới khi tông môn của bạn đang thù tộc này có thể bị ghi tội thông yêu.${race.cold?' Lưu ý: tộc này đang lạnh nhạt với bạn, người ấy có thể không chịu thân hơn.':''} Sau này đổi lại được.`,
+              `${ten} will be a true member of the ${race.ten}: about half again the lifespan, children are always half-demons, and marrying after the change earns reputation with the tribe. The downsides: they fight in demon form without the artifacts you gave them, normal conception chance is halved (the Shared Life Pill is unaffected), and marrying while your sect is at war with this tribe may be recorded as colluding with demons.${race.cold?' Note: this tribe is cold toward you, so they may refuse to grow closer.':''} You can change back later.`,
+              `${ten}将成为游戏中真正的${race.ten}：寿元约增一半，子女必为半妖，若在改变后结为道侣还会得到该族声望。代价：战斗时使用妖身，不使用你赠送的法器；普通求嗣几率减半（同生丹不受影响）；若你的宗门与该族为敌，结为道侣可能被记为通妖。${race.cold?'注意：该族对你冷淡，那人可能不愿更进一步。':''}日后可以改回。`);
+          doi.addEventListener('click',()=>{Promise.resolve(mod.ui?.confirm?.({title:doi.textContent+' · '+ten,text:loi,ok:td120Text('Xác nhận','Confirm','确认')}))
+            .then(yes=>{if(yes)return tt.game?.modAction?.(MOD_ID,'linh_thu_yeu_toc_rc87',{npcId,on:!race.on,seed,kiep});}).catch(e=>mod.ui?.toast?.(String(e?.message||e).slice(0,200)));});
+          el.append(doi);
+          if(race.block){const why=document.createElement('div');why.textContent=race.block;why.style.cssText='font-size:11px;opacity:.8;margin:2px 0';el.append(why);}
         };
         render();
         return typeof api.subscribe==='function'?api.subscribe(render):undefined;
@@ -9435,7 +9476,7 @@
             const created=h.createNpc({realm,subRealm:stage,gender,place,name,template:expectedNpcDef});
             if(typeof created!=='string' || !ctx.run?.npc?.[created])
               userError(tt,'API mod tạo NPC không trả về hồ sơ hợp lệ; chưa thay đổi liên kết.');
-            npcId=created;
+            npcId=created;vktBornTribe(tt,mod,ctx,ctx.run.npc[created],familiar.template);
           }else if (typeof gameApi.taoNpc === 'function' && def && typeof gameApi.gapNpc === 'function') {
             try {
               const created = gameApi.taoNpc(ctx, def, enemy, {
@@ -11929,6 +11970,9 @@
         }
         // Kiếp 0.3.0: giữ Quen biết, game tự xử lý Kết giao → Tỏ lòng → Đạo Lữ.
         contextCore?.baoNguoiChoi?.(ctx, `${npc.ten || 'Linh thú hóa hình'} đã có hồ sơ riêng trong Nhân Mạch.`);
+        const race = npc.race ? vktPetRaceInfo(tt, ctx.run, npcId) : null;
+        if (race?.on) contextCore?.baoNguoiChoi?.(ctx, td120Text(`${npc.ten} là người ${race.ten}: thọ cao hơn, đánh trận bằng yêu thân, không dùng pháp khí. Muốn đổi thì bấm nút trên thẻ Nhân Mạch.`,
+          `${npc.ten} belongs to the ${race.ten}: longer life, and fights in demon form without artifacts. Use the button on their Bond Web card to change this.`, `${npc.ten}是${race.ten}：寿元更长，战斗时使用妖身，不使用法器。可用人脉名帖上的按钮更改。`));
         return 'khong_tick';
       });
 
@@ -12386,6 +12430,7 @@
         const npc=run.npc?.[npcId];
         if(typeof npcId!=='string'||!npc||before.has(npcId)||npc.song===false)
           userError(tt,'API không xác nhận được NPC mới; thao tác bị hủy.');
+        vktBornTribe(tt,mod,ctx,npc,pet.template);
         // Giữ vault cũ NGUYÊN VẸN để người chơi có thể đối chiếu hảo cảm,
         // không sao chép thẳng quan hệ hoặc danh phận sang NPC mới.
         if(npc.byMod===MOD_ID && npc.pinned!==true && typeof gameApi.toggleNpcPin==='function'){
@@ -12420,6 +12465,19 @@
           familiarDaoLuIds:daoIds,
           ...(snap?{petNpcSnapshots:{...(data.petNpcSnapshots||{}),[id]:snap}}:{})}));
         contextCore?.baoNguoiChoi?.(ctx,`${name} có hồ sơ hiện thân mới; hồ sơ cũ chỉ lưu lịch sử. Quan hệ bắt đầu Quen biết; hãy dùng luật Kết giao/Tỏ lòng của game.`);
+        return 'khong_tick';
+      });
+
+      mod.addAction('linh_thu_yeu_toc_rc87',(ctx,args)=>{
+        const run=ctx?.run,npcId=String(args?.npcId||'');
+        if(!run?.nhanVat||args?.seed!==run.seed||args?.kiep!==run.kiep||!Object.prototype.hasOwnProperty.call(run.npc||{},npcId))
+          userError(tt,td120Text('Save đã đổi, hãy mở lại thẻ người này.','The save has changed. Reopen this card.','存档已变更，请重新打开此人名帖。'));
+        const info=vktPetRaceInfo(tt,run,npcId),n=run.npc[npcId];
+        if(!info)userError(tt,td120Text('Chỉ đổi được hiện thân của linh thú Hóa Hình có tộc.','Only the human form of a spirit beast with a tribe can change.','只有有族属的化形灵兽才能更改。'));
+        if((args.on===true)===info.on)return 'khong_tick';
+        if(info.on){if(info.block)userError(tt,info.block);delete n.race;}else n.race=info.toc;
+        vktNotice.minor(tt,ctx,info.on?td120Text(`${n.ten} trở lại là người.`,`${n.ten} is human again.`,`${n.ten}变回人族。`)
+          :td120Text(`${n.ten} nay là người ${info.ten}.`,`${n.ten} now belongs to the ${info.ten}.`,`${n.ten}如今是${info.ten}。`));
         return 'khong_tick';
       });
 

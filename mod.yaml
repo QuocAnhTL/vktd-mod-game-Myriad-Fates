@@ -1,6 +1,6 @@
 id: van_kiep_tien_tai
 name: Vạn Kiếp · Tiên Duyên
-version: 2.0.0-beta.2-rc.86
+version: 2.0.0-beta.2-rc.87
 api_version: 1
 author: Tứ Nghệ Đạo Quân & ChatGPT
 description: |
@@ -20,6 +20,7 @@ options:
   - {key: am_thong_bao, label: Thông báo nấu ăn, type: bool, default: true}
   - {key: hao_year_cap, label: "Mời linh thiện: hảo cảm tối đa mỗi người mỗi năm", type: choice, default: "15", choices: [{value: "10", label: "10 (chậm)"}, {value: "15", label: "15 (vừa)"}, {value: "25", label: "25 (nhanh)"}, {value: "0", label: "Không giới hạn"}]}
   - {key: hien_than_khong_ban, label: Hiện thân linh thú luôn rảnh, hint: "Hiện thân linh thú không bế quan hay gặp nạn ngẫu nhiên, để Kết giao và đồng hành được.", type: bool, default: true}
+  - {key: linh_thu_yeu_toc, label: "Linh thú Hóa Hình là yêu tộc thật", hint: "Linh thú đưa vào Nhân Mạch từ nay là người của tộc mình (Hồ tộc, Giao tộc…): đánh trận bằng yêu thân, không dùng pháp khí, Cầu tự thường giảm một nửa. Người đã có sẵn thì đổi bằng nút trên thẻ Nhân Mạch.", type: bool, default: true}
   - {key: benh_kieu_bua, label: "Bệnh Kiều: Tình Phù và đòi cưới", hint: "Người mang Bệnh Kiều có chấp niệm cao đôi khi lén đặt bùa rồi tới đòi cưới. Chỉ là chuyện vui, bạn luôn tự chọn cách đáp.", type: bool, default: true}
   - {key: chong_ket_nap, label: Không coi tải lại trang là lỗi mod, hint: "Tải lại hoặc đóng trang lúc game đang nạp thì lần sau game sẽ chạy không có mod và dọn đồ của mod khỏi save. Bật mục này để mod báo cho game biết đó không phải lỗi. Mod treo thật thì chế độ an toàn của game vẫn chạy.", type: bool, default: true}
   - {key: thong_bao_nho, label: Kết quả nhỏ hiện thông báo nhanh, hint: "Tắt để dùng khung Tiếp tục của game.", type: bool, default: true}

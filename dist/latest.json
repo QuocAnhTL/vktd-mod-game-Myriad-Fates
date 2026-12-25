@@ -1,24 +1,24 @@
 {
   "schema": 1,
   "id": "van_kiep_tien_tai",
-  "version": "2.0.0-beta.2-rc.86",
+  "version": "2.0.0-beta.2-rc.87",
   "released": "2026-12-25",
   "min_game": "0.3.3",
-  "notes": "32 tranh mới cho Động Phủ và Bệnh Kiều (Ôn Nhu, Chiếm Hữu). Đọc chương ngay trong thẻ Bệnh Kiều.",
+  "notes": "Linh thú Hóa Hình thành yêu tộc thật của game (Hồ tộc, Giao tộc…).",
   "changelog": [
+    "Linh thú Hóa Hình đưa vào Nhân Mạch nay là yêu tộc thật của game: thọ cao hơn, con chắc chắn là bán yêu; đánh trận bằng yêu thân, không dùng pháp khí, Cầu tự thường giảm một nửa. Tắt được trong Cấu hình → Mods.",
+    "Người có sẵn chỉ đổi khi bạn bấm nút trên thẻ Nhân Mạch, và đổi lại được.",
     "32 tranh mới: tám phòng Động Phủ cùng Đạo Lữ, bốn chương Bệnh Kiều Ôn Nhu và bốn chương Chiếm Hữu, đủ nam và nữ.",
     "Đọc chương ngay trong thẻ Bệnh Kiều; nút khóa ghi rõ lý do.",
     "Bệnh Kiều: người có chấp niệm cao đôi khi lén đặt Tình Phù rồi tới đòi cưới. Bạn tự chọn cách đáp; tắt được trong Cấu hình → Mods.",
-    "Con sinh với Đạo Lữ linh thú mang huyết mạch của tộc ấy (Hồ, Lang, Giao…), thay cho thể chất tự chế. Con cháu cũ giữ nguyên.",
-    "Cửu Chuyển Bảo Thai Liên nay nâng linh căn của con tối đa hai bậc, tới Thiên Linh Căn.",
-    "Sửa lỗi mod bị game gỡ khỏi save khi trang tải lại hoặc đóng giữa lúc nạp; mất đồ thì mod chỉ cách lấy lại."
+    "Con sinh với Đạo Lữ linh thú mang huyết mạch của tộc ấy (Hồ, Lang, Giao…), thay cho thể chất tự chế. Con cháu cũ giữ nguyên."
   ],
   "page": "https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates",
   "packages": {
     "install": {
       "url": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/tien_duyen_cai_dat.zip",
-      "size": 19946058,
-      "sha256": "5ea8af483afe5ceefed66f9984a9b1723ce3e24360c7df8a8a713f89175d112f"
+      "size": 19949277,
+      "sha256": "68b3e1fe19c1e3e74100a39a650e57a6ef9d02e963bafbee82dcdc771cb3c1a0"
     }
   },
   "previous": []
