@@ -179,7 +179,7 @@
       npc_dao_lu: npc('id'), npc_song_tu: npc('id'), khung_duyen_song_tu_2018: none, linh_thu_dao_lu: none, linh_thu_song_tu: none,
       linh_thu_yeu_cau_than_mat: none, dao_lu_yeu_cau_tuong_tac: npc('id'), tuc_can_day_dao_lu_2014: npc('id'), tuc_can_song_tu_2014: npc('id'),
       npc_tang_dong_sinh_an: npc('id'), dong_sinh_cau_tu_2016: npc('id'), linh_thu_dong_sinh_an: none, gia_that_xep_thiep_that_2014: npc('id'),
-      benh_kieu_tuong_tac_rc76: npc('npcId'), td120_event: args => args?.kind === 'dream' ? undefined : args?.id,
+      benh_kieu_tuong_tac_rc76: npc('npcId'), benh_kieu_bua_rc85: npc('npcId'), td120_event: args => args?.kind === 'dream' ? undefined : args?.id,
       le_hoi_rc77: npc('npcId'), dai_hon_rc77: npc('npcId'), dai_hon_td120: npc('npcId'), tien_kiep_rc77: npc('link'),
       mong_anh_tri_giac_rc77: none, ly_long_tri_giac_rc51: none, ngu_thu_chuong_4_20: none, ngu_thu_chuong_5_20: none,
       vkt_ta_mach_duyen_su_mon: npc('npcId'), vkt_ta_mach_giam_giu: npc('npcId')

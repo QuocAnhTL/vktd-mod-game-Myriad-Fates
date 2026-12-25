@@ -1,6 +1,6 @@
 # Đọc đầu tiên · Vạn Kiếp · Tiên Duyên (mod `van_kiep_tien_tai`)
 
-Bản hiện tại: **RC84** (25/12/2026, game 0.3.5e), xem `KET_QUA_RC84.md`. **Trước khi sửa mã, đọc `docs/phat_trien/GAME_THAT_LUU_Y.md`**: những chỗ game thật khác khung giả lập. Phần dưới viết từ RC50, giữ lại cho quy tắc làm việc và lịch sử.
+Bản hiện tại: **RC85** (25/12/2026, game 0.3.5e), xem `KET_QUA_RC85.md`. **Trước khi sửa mã, đọc `docs/phat_trien/GAME_THAT_LUU_Y.md`**: những chỗ game thật khác khung giả lập. Phần dưới viết từ RC50, giữ lại cho quy tắc làm việc và lịch sử.
 
 ## 1. Trạng thái
 - Mã: **RC50** (`mod.yaml` = `2.0.0-beta.2-rc.50`). RC50: bảng Tàng Phương Các (đổi đan phương bằng linh thạch), nút Ngự Linh thu gọn trên điện thoại và tự ẩn khi hộp thoại game che; xem `KET_QUA_RC50.md`. Mã nguồn có trên GitHub `QuocAnhTL/vktd-mod-game-Myriad-Fates`. RC49 so với RC48: gỡ Phi Thăng (giữ khai báo 3 cảnh giới không giao diện cho save cũ), thêm Ban linh thiện (Tà Mạch) và tab Tặng NPC (Bếp Linh), hub nhớ mục đang xem, bộ dịch nhanh hơn; xem `KET_QUA_RC49.md`. So với RC47: **thêm lớp dịch English / 简体中文** (không đổi ID, save, logic game).

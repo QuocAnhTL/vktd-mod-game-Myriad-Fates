@@ -1,25 +1,24 @@
 {
   "schema": 1,
   "id": "van_kiep_tien_tai",
-  "version": "2.0.0-beta.2-rc.84",
+  "version": "2.0.0-beta.2-rc.85",
   "released": "2026-12-25",
   "min_game": "0.3.3",
-  "notes": "Sửa lỗi \"mod bị reset\" khi tải lại trang hoặc game cập nhật. Nhiều tính năng trước đây không chạy trong game thật nay đã chạy. Nên cập nhật.",
+  "notes": "Bệnh Kiều có Tình Phù và đòi cưới. Con của Đạo Lữ linh thú là bán yêu thật của game.",
   "changelog": [
+    "Bệnh Kiều: người có chấp niệm cao đôi khi lén đặt Tình Phù rồi tới đòi cưới. Bạn tự chọn cách đáp; tắt được trong Cấu hình → Mods.",
+    "Con sinh với Đạo Lữ linh thú mang huyết mạch của tộc ấy (Hồ, Lang, Giao…), thay cho thể chất tự chế. Con cháu cũ giữ nguyên.",
+    "Cửu Chuyển Bảo Thai Liên nay nâng linh căn của con tối đa hai bậc, tới Thiên Linh Căn.",
     "Sửa lỗi mod bị game gỡ khỏi save khi trang tải lại hoặc đóng giữa lúc nạp; mất đồ thì mod chỉ cách lấy lại.",
     "Tâm pháp cộng hưởng Đạo Lữ, việc tính theo năm, thể chất hậu duệ, học nhanh bí phương nay chạy đúng trong game thật.",
-    "Sửa lỗi trận Tâm Ma có thể làm game tắt cả mod; báo rõ cách bật lại nếu mod bị tắt.",
-    "Khai Tông: bỏ phần trùng với game, chia 5 thẻ, nhẹ hơn; dữ liệu cũ giữ nguyên.",
-    "Sửa chân dung Bệnh Kiều (Chiếm Hữu / Ẩn Nhẫn) bị đổi chỗ.",
-    "Lỗi nhỏ không còn làm game tắt cả mod; sửa song tu, đồng bộ tu vi linh thú; bớt ghi save thừa.",
-    "Sửa bảng Động Phủ; bổ sung bản dịch EN/ZH; sửa Hôn yến."
+    "Sửa lỗi trận Tâm Ma có thể làm game tắt cả mod; báo rõ cách bật lại nếu mod bị tắt."
   ],
   "page": "https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates",
   "packages": {
     "install": {
       "url": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/tien_duyen_cai_dat.zip",
-      "size": 14053965,
-      "sha256": "c0177a5a206fd73368fb35ddf7db0044dc222a948eab7dfdc8a2d0dbff7584d9"
+      "size": 14061998,
+      "sha256": "6e207388b0cb6181b8309364f2f00d10a3fbb899ab451a85c874aacc521e1b7b"
     }
   },
   "previous": []

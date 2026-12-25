@@ -5,7 +5,7 @@ const box={window:{},console,setTimeout,clearTimeout};
 vm.runInNewContext(js,box);
 const mod=box.window.tuTienMods.find(x=>x.id==='van_kiep_tien_tai'), actions={},ticks=[];
 const env={core:{'familiar/pet':{currentMonth:y=>Math.floor(y*12)}},on(){},state(){},game:{}};
-const hook=new Proxy({options:{ta_mach:false,khai_tong:false,am_thuc:false},addAction:(k,v)=>{actions[k]=v},addTickHook:v=>ticks.push(v)},{get:(t,k)=>t[k]||(()=>{})});
+const hook=new Proxy({options:{ta_mach:false,khai_tong:false,am_thuc:false,benh_kieu_bua:false /* RC85: đo riêng nhịp chấp niệm, Tình Phù có kiểm thử riêng */},addAction:(k,v)=>{actions[k]=v},addTickHook:v=>ticks.push(v)},{get:(t,k)=>t[k]||(()=>{})});
 mod.boot(env,hook);
 let d={},run,ctx;
 const h={data:()=>d,setData:x=>{d=JSON.parse(JSON.stringify(x));run.modData[mod.id]=d},random:()=>0};

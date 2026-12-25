@@ -13,6 +13,7 @@ Những chỗ khung giả lập từng làm sai nên mod "đạt test" mà vào 
 | Mã vật phẩm | Đồ chế tạo, mua ở tiệm có đuôi hạng (`item.x~low`, `~top`…). Đếm / trừ bằng `vktBag`. Đồ giả là `item.do_gia~of_…`, không tính là đồ thật. |
 | `statFactor` | Là lượng cộng / trừ một chỉ số gốc, không phải hệ số nhân. Nhân chỉ số trong trận thì dùng `playerSheet`. |
 | Thể chất | Phải nằm trong `content/the_chat/*.yaml` mới được nạp. |
+| Bán yêu | Trường `bloodline` của NPC là mã tộc (`ho`, `lang`…), danh sách ở `tt.content.tocYeu` (`toc.<mã>`), thú có `toc` trong khuôn. Game dựng huyết mạch chỉ từ `bloodline`; thể chất `the_chat.huyet_<mã>` đi kèm nhưng không bắt buộc. RC85: `vktPetTribe`, `vktGiveBlood`. |
 | Hóa Hình | Cờ `transformed`, bật khi độ kiếp lên Nguyên Anh. |
 | Chuyện tình cảm | Game đòi cả hai từ 18 tuổi; mỗi kiếp bắt đầu lúc 12 tuổi. Mod chốt ở `vktAdultOnly` (compose). |
 | Tên người ở bản EN/ZH | Người có sẵn: `tt.content.npc.get(id).ten`. Người sinh trong kiếp: `core['character/person_name'].personName(n)`. Dùng `vktI18n.nameOf()`. |

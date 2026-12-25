@@ -451,7 +451,7 @@
       materials:Object.freeze([['item.thanh_tam_thao',2],['item.bang_phach_lien',1],['item.xich_tinh_qua',1]])}),
     Object.freeze({code:'bao_thai', name:'Cửu Chuyển Bảo Thai Liên', item:'item.van_kiep_tien_tai_cuu_chuyen_bao_thai_lien',
       scroll:'item.van_kiep_tien_tai_dp_cuu_chuyen_bao_thai_lien', recipe:'dp.van_kiep_tien_tai_cuu_chuyen_bao_thai_lien',
-      grade:6, realm:4, price:23000, fee:4800, weight:0.025, cap:null,
+      grade:6, realm:4, price:23000, fee:4800, weight:0.025, cap:'thien',
       materials:Object.freeze([['item.huyet_linh_chi',3],['item.bang_phach_lien',2],['item.yeu_dan_3',1]])})
   ]);
   function vktThaiCareDef(code) { return VKT_THAI_CARE.find(entry=>entry.code===code)||null; }
@@ -481,15 +481,6 @@
         && npc.parents.length===2 && npc.parents.includes('player') && npc.parents.includes(row.partner)
         && Number.isFinite(Number(npc.namSinh)) && Math.abs(Number(npc.namSinh)-due)<=1;
     });
-  }
-  function vktThaiCarePetLink(run,data,partner) {
-    const matched=[];
-    for(const pet of (run?.nhanVat?.familiars||[])) {
-      if(pet?.kind!=='linh_thu'||!isPetHumanForm(pet,data,run))continue;
-      const link=resolveSharedPetLink(run,data,pet.id);
-      if(!link.conflict&&link.npcId===partner)matched.push({petId:pet.id,petTemplate:pet.template});
-    }
-    return matched.length===1?matched[0]:null;
   }
   function requireLegacyFamily(tt, run) {
     if (isLivingWorldRun(run)) userError(tt, 'Kiếp này sinh con và thai kỳ do mục Gia đình của game quản lý. Đồng Sinh Ấn của Tiên Duyên tạm khóa để không tạo con trùng; vật phẩm chưa bị tiêu.');
@@ -554,16 +545,51 @@
   function vktHauDueContent() {
     return HAU_DUE_BODIES.map(({id,ten,mo_ta,dac_tinh})=>({id,ten,mo_ta,ti_le:0,khuon:HAU_DUE_KHUON,dac_tinh:{...dac_tinh}}));
   }
-  function vktHauDueForNewborn(ctx,run,data,row,h,chance=0.25) {
-    // No retroactive grants: RC3 pregnancies lack a conception-time template.
-    if(!row?.petId || typeof row?.petTemplate!=='string')return null;
-    const pet=(run.nhanVat?.familiars||[]).find(f=>f?.id===row.petId);
-    if(!pet || pet.kind!=='linh_thu' || pet.template!==row.petTemplate || !isPetHumanForm(pet,data,run))return null;
-    const link=resolveSharedPetLink(run,data,row.petId);
-    if(link.conflict || link.npcId!==row.partner)return null;
-    const body=HAU_DUE_BY_TEMPLATE.get(row.petTemplate)||petLineage(row.petTemplate).map(t=>HAU_DUE_BY_TEMPLATE.get(t)).find(Boolean); // cả dạng đã tiến hóa
-    if(!body || !ctx.content?.theChat?.has?.(body.id))return null;
-    return h.random()<chance ? body.id : null;
+  // RC85: con của Đạo Lữ linh thú là BÁN YÊU thật của game (bloodline + thể chất huyết mạch của tộc), theo đúng luật "cha hoặc mẹ là người tộc
+  // thì con chắc chắn mang huyết mạch". Bảy thể chất tự chế ở trên không cấp mới nữa, chỉ giữ định nghĩa cho con cháu đã có trong save.
+  // Loài game chưa ghi tộc thì khai ở đây; loài không thuộc tộc nào (mèo, ngưu, hươu, nha…) thì con là người thường.
+  const BLOOD_EXTRA = Object.freeze({bach_linh_ho:'ho',thanh_ngoc_linh_xa:'xa',huyen_quy:'quy',huyen_quy_au_tu:'quy',ly_long:'giao',ly_long_au_tu:'giao',
+    cam_ly:'ngu_nhan',cam_ly_au_ngu:'ngu_nhan',tu_dien_hau:'vien',tu_dien_au_hau:'vien',thuc_thiet_thu:'hung',thuc_thiet_au_thu:'hung',da_anh_kieu:'ung'});
+  function vktPetTribe(content, template) {
+    for (const t of [template, ...petLineage(template)]) {
+      const toc = mapGet(content?.enemies, t)?.toc || BLOOD_EXTRA[String(t || '').replace(/^enemy\./, '')];
+      if (typeof toc === 'string' && mapGet(content?.tocYeu, 'toc.' + toc)) return toc;
+    }
+    return '';
+  }
+  // Chỉ gọi cho trẻ vừa sinh. Đã có huyết mạch thì thôi; thể chất đặc biệt nhận từ cha mẹ thì giữ, chỉ thêm huyết mạch.
+  function vktGiveBlood(tt, ctx, child, toc) {
+    if (!child || !toc || child.bloodline) return false;
+    child.bloodline = toc;
+    if (!child.constitution || /pham_the$/.test(child.constitution)) {
+      let body; try { body = tt.core?.['character/half_blood']?.bloodConstitutionOf?.(ctx.content, toc)?.id; } catch (_) { /* thiếu API: vẫn có huyết mạch */ }
+      if (body && ctx.content?.theChat?.has?.(body)) child.constitution = body;
+      const temper = tt.core?.['character/family_inherit']?.temperFromRoot;
+      if (typeof temper === 'function' && child.spiritRoot) child.phamChat = temper(child.spiritRoot, child.constitution);
+    }
+    const ten = String(child.ten || 'Đứa trẻ').slice(0, 40), toc_ = String(mapGet(ctx.content?.tocYeu, 'toc.' + toc)?.ten || toc);
+    tt.core?.['kernel/context']?.baoNguoiChoi?.(ctx, td120Text(`${ten} là bán yêu, mang huyết mạch ${toc_}. Huyết mạch thức tỉnh khi trưởng thành.`,
+      `${ten} is half-demon and carries the bloodline of the ${toc_}. It awakens at adulthood.`, `${ten}是半妖，身负${toc_}血脉，成年后觉醒。`));
+    return true;
+  }
+  // Mỗi năm: con sinh bằng Cầu tự thường của game với Đạo Lữ linh thú cũng được nhận huyết mạch. Không đụng con đã sinh trước khi có RC85.
+  function vktBloodTick(tt, ctx, h) {
+    const run = ctx?.run; if (!isLivingWorldRun(run) || !run?.nhanVat) return;
+    const data = readModData(h), scope = beast20Scope(run), tribes = new Map();
+    for (const [id, n] of Object.entries(run.npc || {})) if (n?.danhPhan === 'dao_lu') {
+      const pet = linkedFamiliarForNpc(run, id), toc = pet && isPetHumanForm(pet, data, run) ? vktPetTribe(ctx.content, pet.template) : '';
+      if (toc) tribes.set(id, toc);
+    }
+    if (!tribes.size) return;
+    const year = vktYear(run.nam);
+    if (data.bloodV1?.scope !== scope) { h.setData({...data, bloodV1: {scope, since: year}}); return; }
+    for (const id of run.family?.members || []) {
+      const kid = run.npc?.[id];
+      if (kid?.generation !== 1 || kid.bloodline || kid.song === false || !(Number(kid.namSinh) >= data.bloodV1.since)) continue;
+      if (!Array.isArray(kid.parents) || !kid.parents.includes('player') || vktHauDueBaseBodyId(kid.constitution)) continue;
+      const other = kid.parents.find(x => tribes.has(x));
+      if (other) vktGiveBlood(tt, ctx, kid, tribes.get(other));
+    }
   }
   // Alpha.16: Đồng Sinh mới KHÔNG dựng NPC con. Cầu tự ghi đúng
   // run.family.pending của game 0.3.0; core/character/family.birthsDue sinh NPC sau đó.
@@ -2110,6 +2136,52 @@
     kiem_soat:['{ten} vội gấp lá thư lại khi thấy bạn, cười như chưa có gì.','{ten} vẫn mỉm cười, nhưng nỗi buồn giấu không kín sau đôi mắt.','Bạn xoa đầu {ten}. Người ấy cúi mặt, lần đầu để nước mắt rơi.'],
     tu_huy:['Ánh mắt {ten} chập chờn ma khí, gọi tên bạn như sợ bạn biến mất.','{ten} một mình trong điện tối, giằng xé giữa yêu và hận chính mình.','Bạn ngồi cùng {ten} vận công trấn tâm ma. Lần đầu, người ấy ngủ yên.']
   });
+  // RC85 · Tình Phù: người mang Bệnh Kiều có chấp niệm cao lén đặt bùa, rồi mặc hỉ phục tới đòi cưới. Bùa không điều khiển được nhân vật và không đổi
+  // chỉ số nào của game: người chơi luôn tự chọn, bỏ mặc thì năm sau tự hết. Nhận lời chỉ là hôn ước trong mod; thành Đạo Lữ thật vẫn qua bước của game.
+  const BK_BUA_CHANCE = Object.freeze({si_tinh:0.06,kiem_soat:0.10,ghen_tuong:0.16,tu_huy:0.18});
+  const BK_BUA_MIN = 50, BK_BUA_REST = 6, BK_BUA_TALK = 40;
+  const BK_BUA_TEXT = Object.freeze({
+    si_tinh:{bua:['{ten} lén khâu một lá Tình Phù vào vạt áo bạn, đường kim còn vụng về.','{ten} has secretly sewn a love talisman into the hem of your robe, the stitches still clumsy.','{ten}偷偷把一张情符缝进你的衣摆，针脚还很笨拙。'],
+      cuoi:['{ten} mặc hỉ phục tới gõ cửa, tay ôm hai chén rượu: "Ngươi… có chịu cưới ta không?"','{ten} knocks at your door in wedding red, holding two cups of wine: "Would you... marry me?"','{ten}穿着喜服来敲门，怀里抱着两盏酒：“你……肯不肯与我成亲？”']},
+    ghen_tuong:{bua:['Lúc bạn nhập định, {ten} buộc vào cổ tay bạn một sợi chỉ đỏ ngấm chu sa.','While you were deep in meditation, {ten} tied a cinnabar-soaked red thread around your wrist.','你入定时，{ten}在你腕上系了一根浸过朱砂的红线。'],
+      cuoi:['Kiệu hoa dừng ngay trước cửa. {ten} vén rèm: "Hôm nay ngươi không cưới, ta không về."','A bridal sedan stops at your door. {ten} lifts the curtain: "I am not leaving until you marry me."','花轿停在你门前。{ten}掀开轿帘：“今日你不娶，我便不走。”']},
+    kiem_soat:{bua:['Dưới bồ đoàn có một lá Tình Phù gấp tư. Nét chữ rất giống của {ten}.','Beneath your cushion lies a love talisman folded in four. The handwriting looks a lot like that of {ten}.','蒲团下压着一张折成四叠的情符，字迹很像{ten}。'],
+      cuoi:['{ten} trải sẵn hôn thư, chỉ còn trống đúng chỗ tên bạn. Người ấy cười, tay lại run.','{ten} has the marriage contract ready, only your name still missing. The smile is steady; the hands are not.','{ten}铺好婚书，只差你的名字。那人笑着，手却在抖。']},
+    tu_huy:{bua:['{ten} đốt Tình Phù trong lò hương, khói đỏ quẩn quanh phòng bế quan của bạn.','{ten} burned a love talisman in the censer, and red smoke curls around your seclusion room.','{ten}在香炉里焚了情符，红烟萦绕着你的闭关静室。'],
+      cuoi:['Bạn vừa thu công thì {ten} xông vào, khăn hỉ còn vắt trên vai: "Cưới. Ngay bây giờ."','You have barely finished cultivating when {ten} bursts in, a wedding veil over one shoulder: "Marry me. Right now."','你刚收功，{ten}就闯了进来，喜帕还搭在肩上：“成亲。就现在。”']}
+  });
+  const BK_BUA_AGAIN = Object.freeze(['{ten} bày lại hỉ đường, nhất định đòi cưới bạn thêm lần nữa: "Lần trước chưa tính."','{ten} has set up the wedding hall again and insists on marrying you once more: "Last time did not count."','{ten}重新布置喜堂，非要再与你成一次亲：“上回不算。”']);
+  // d = [tin cậy, chấp niệm]
+  const BK_BUA_ACTS = Object.freeze({
+    noi_thang:{stage:'bua',d:[6,-12],label:['Nói thẳng','Talk it out','直说'],
+      text:['Bạn gỡ lá bùa, đặt lên bàn rồi hỏi thẳng. {ten} đỏ mặt xin lỗi, hứa lần sau sẽ nói bằng lời.','You lay the talisman on the table and ask outright. {ten} blushes, apologizes, and promises to use words next time.','你把情符放到桌上，直接问起。{ten}红着脸道歉，答应下次用嘴说。']},
+    pha:{stage:'bua',d:[-4,4],label:['Đốt bùa','Burn the talisman','烧掉情符'],
+      text:['Bạn vận công đốt lá bùa. {ten} nhìn tro bay, không nói gì.','You burn the talisman with a pulse of qi. {ten} watches the ash drift away and says nothing.','你运功焚符。{ten}望着纸灰飘散，一言不发。']},
+    vo:{stage:'bua',d:[4,6],label:['Giả vờ trúng bùa','Pretend it worked','假装中招'],
+      text:['Bạn giả vờ mơ màng. {ten} mừng rỡ chạy đi, một lát sau quay lại với bộ hỉ phục.','You act dazed. {ten} runs off overjoyed and soon returns with wedding clothes.','你装作神思恍惚。{ten}欢天喜地跑开，不一会儿抱着喜服回来了。']},
+    nhan:{stage:'cuoi',d:[10,-15],label:['Nhận lời','Say yes','答应'],
+      text:['Hai người uống cạn chén rượu, trao nhau hôn ước. {ten} ôm hôn thư cười suốt cả buổi.','You empty the cups and exchange a promise of marriage. {ten} hugs the contract and smiles all day.','两人饮尽杯中酒，许下婚约。{ten}抱着婚书笑了一整天。']},
+    tu_choi:{stage:'cuoi',d:[-2,-8],label:['Từ chối nhẹ nhàng','Decline gently','婉拒'],
+      text:['Bạn nói rõ lòng mình. {ten} im lặng gấp hỉ phục lại, rồi khẽ gật đầu.','You say plainly how you feel. {ten} folds the wedding robe in silence, then nods.','你说清了自己的心意。{ten}默默叠好喜服，轻轻点了头。']},
+    tron:{stage:'cuoi',d:[-2,8],label:['Nhảy cửa sổ trốn','Escape through the window','跳窗逃跑'],
+      text:['Bạn nhảy qua cửa sổ. Sau lưng, {ten} ôm khăn hỉ đuổi theo ba dặm đường.','You leap out of the window. {ten} chases you for three li, veil in hand.','你翻窗而逃。{ten}抱着喜帕，在后面追了三里地。']}
+  });
+  const bkFill = (row, n) => String(td120Text(...row)).replace(/\{ten\}/g, () => String(n?.ten || 'Người ấy').slice(0, 48));
+  const bkBuaLine = (r, n) => bkFill(r.bua.stage === 'cuoi' && n?.danhPhan === 'dao_lu' ? BK_BUA_AGAIN : BK_BUA_TEXT[r.variant][r.bua.stage], n);
+  // Trả câu báo nếu năm nay có chuyện mới. passed = số năm vừa trọn vẹn trôi qua (bế quan dài thì dễ gặp hơn, nhưng mỗi lần chỉ một chuyện).
+  function bkBuaTick(run, bk, id, r, y, passed, rand) {
+    const n = run.npc[id];
+    if (r.bua) {
+      if (r.bua.year >= y) return '';
+      if (r.bua.stage === 'bua') { r.bua = {stage:'cuoi', year:y}; return bkBuaLine(r, n); }
+      r.bua = null; r.buaYear = y; return ''; // không phạt: có thể bạn đang bế quan, không kịp đáp
+    }
+    if (passed <= 0 || r.ended || r.obsession < BK_BUA_MIN || y - r.buaYear < BK_BUA_REST * (r.hen ? 2 : 1) || !bkStageOf(n)) return '';
+    if (!td120Adult(run, n) || Object.values(bk.npcs).some(x => x.bua && !x.ended)) return '';
+    if (rand() >= 1 - Math.pow(1 - BK_BUA_CHANCE[r.variant], Math.min(10, passed))) return '';
+    r.bua = {stage:'bua', year:y}; r.buaYear = y; if (r.lastScene?.act !== 'ap_luc' || r.lastScene.year !== y) r.lastScene = {n:BK_VARIANTS[r.variant].pressure, year:y, act:'bua'};
+    return bkBuaLine(r, n);
+  }
   const BK_BOUNDARY = 'Bạn nói rõ giới hạn của mình. {ten} im lặng rất lâu rồi gật đầu, dù ánh mắt chưa cam lòng.';
   function bkScopeData(run, data) {
     const raw = data?.benhKieuV1;
@@ -2125,7 +2197,9 @@
         lastScene:r.lastScene && Number.isFinite(Number(r.lastScene.n)) ? {n:n(r.lastScene.n,1,3), year:n(r.lastScene.year,-99999,99999), act:String(r.lastScene.act || '').slice(0,16)} : null,
         chapter:n(r.chapter,0,4),chapterYear:n(r.chapterYear??-99999,-99999,99999),
         countedUntil:Number.isSafeInteger(r.countedUntil)?Math.min(td120Year(run)-1,r.countedUntil):undefined,
-        maxYears:n(r.maxYears,0,9), ended:['','chia_ly','qua_doi'].includes(r.ended) ? r.ended : ''};
+        maxYears:n(r.maxYears,0,9), ended:['','chia_ly','qua_doi'].includes(r.ended) ? r.ended : '',
+        bua:r.bua && ['bua','cuoi'].includes(r.bua.stage) && Number.isFinite(Number(r.bua.year)) ? {stage:r.bua.stage, year:n(r.bua.year,-99999,99999)} : null,
+        buaYear:n(r.buaYear ?? -99999,-99999,99999), hen:n(r.hen,0,99999)};
     }
     return {scope:fresh.scope, seen, npcs};
   }
@@ -6923,16 +6997,21 @@
     el.replaceChildren();
     const root = document.createElement('section'); root.style.cssText = 'display:grid;gap:10px;max-width:680px;font:14px/1.45 system-ui,sans-serif;color:var(--muc,#432e25)';
     const p = (text, css = '') => { const x = document.createElement('p'); x.style.cssText = 'margin:0;' + css; x.textContent = text; return x; };
-    root.append(p('Bệnh Kiều xuất hiện ngẫu nhiên: 10% khi kết giao bằng hữu/tri kỷ, thêm một lần 20% khi kết Đạo Lữ; người từng bị bạn giam giữ (Tà Mạch) thì gấp đôi. Tin cậy và chấp niệm là chỉ số riêng của mod; hảo cảm, danh phận, tính cách game không đổi.', 'font-size:12.5px;opacity:.85'));
+    root.append(p('Bệnh Kiều xuất hiện ngẫu nhiên: 10% khi kết giao bằng hữu/tri kỷ, thêm một lần 20% khi kết Đạo Lữ; người từng bị bạn giam giữ (Tà Mạch) thì gấp đôi. Tin cậy và chấp niệm là chỉ số riêng của mod; hảo cảm, danh phận, tính cách game không đổi.', 'font-size:12.5px;opacity:.85'),
+      p('Chấp niệm từ 50 trở lên, đôi khi người ấy lén đặt Tình Phù rồi mặc hỉ phục tới đòi cưới. Cách đáp là tùy bạn. Tắt được trong Cấu hình → Mods.', 'font-size:12.5px;opacity:.85'));
     const list = document.createElement('div'); list.style.cssText = 'display:grid;gap:10px';
     const status = document.createElement('p'); status.setAttribute('role', 'status'); status.style.cssText = 'margin:0;min-height:1.4em';
     root.append(list, status); el.append(root);
     let busy = false;
     const img = (src, ratio, w) => { const i = document.createElement('img'); i.loading = 'lazy'; i.alt = ''; i.src = src; i.onerror = () => i.remove();
       i.style.cssText = `display:block;width:${w};aspect-ratio:${ratio};object-fit:${ratio === '16/9' ? 'contain' : 'cover'};border-radius:6px;background:rgba(160,140,110,.15)`; return i; };
-    async function call(npcId, act) {
-      if (busy) return; busy = true; paint();
-      try { const r = tt.game?.modAction?.(MOD_ID, 'benh_kieu_tuong_tac_rc76', {npcId, act}); if (r && typeof r.then === 'function') await r; status.textContent = ''; }
+    let last = null; // câu kể kết quả của lựa chọn Tình Phù vừa rồi, chỉ hiện khi dữ liệu đã đổi thật
+    const buaOf = id => { const run = tt.state?.()?.run; return JSON.stringify(run?.nhanVat ? bkScopeData(run, run.modData?.[MOD_ID] || {}).npcs[id]?.bua || null : null); };
+    async function call(npcId, act, action = 'benh_kieu_tuong_tac_rc76') {
+      if (busy) return; busy = true; last = null; paint();
+      const before = buaOf(npcId);
+      try { const r = tt.game?.modAction?.(MOD_ID, action, {npcId, act}); if (r && typeof r.then === 'function') await r; status.textContent = '';
+        if (action === 'benh_kieu_bua_rc85' && buaOf(npcId) !== before) last = {id:npcId, act}; }
       catch (e) { status.textContent = 'Không thực hiện được: ' + String(e?.message || e).slice(0, 160); }
       finally { busy = false; paint(); }
     }
@@ -6958,7 +7037,25 @@
         const nm = document.createElement('strong'); nm.textContent = n.ten || id; info.append(nm);
         info.append(p(`Bệnh Kiều · ${v.name}${r.fromTaMach ? ' · từng bị bạn giam giữ' : ''} · từ năm ${r.since}`));
         info.append(p(`Tin cậy ${r.trust}/100 · Chấp niệm ${r.obsession}/100${r.obsession <= 15 && r.trust >= 70 ? ' · đã an nhiên' : r.obsession >= 90 ? ' · đang bị chấp niệm giày vò' : ''}`, 'opacity:.85'));
+        if (r.hen) info.append(p(td120Text(`Có hôn ước với bạn từ năm ${r.hen}`, `Promised to you since year ${r.hen}`, `自${r.hen}年起与你有婚约`), 'opacity:.85'));
         head.append(info); card.append(head);
+        if (last?.id === id) { const x = p(bkFill(BK_BUA_ACTS[last.act].text, n), 'font-style:italic'); x.dataset.vktBuaKe = last.act; card.append(x); }
+        if (r.bua) {
+          const box = document.createElement('div'); box.dataset.vktBua = r.bua.stage;
+          box.style.cssText = 'display:grid;gap:7px;padding:9px 10px;border-left:3px solid #a3392b;border-radius:4px;background:#f9e3d8';
+          const title = document.createElement('strong'); title.textContent = r.bua.stage === 'bua' ? td120Text('Tình Phù', 'Love talisman', '情符') : td120Text('Đòi cưới', 'A wedding, right now', '逼婚');
+          const row = document.createElement('div'); row.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px';
+          for (const [key, a] of Object.entries(BK_BUA_ACTS)) if (a.stage === r.bua.stage) {
+            const x = document.createElement('button'), low = key === 'noi_thang' && r.trust < BK_BUA_TALK; x.type = 'button'; x.dataset.vktBuaAct = key;
+            x.textContent = td120Text(...a.label) + (low ? td120Text(' (cần tin cậy 40)', ' (needs trust 40)', '（需信赖40）') : '');
+            const sign = v => (v > 0 ? '+' : '') + v;
+            x.title = td120Text(`Tin cậy ${sign(a.d[0])} · Chấp niệm ${sign(a.d[1])}`, `Trust ${sign(a.d[0])} · Obsession ${sign(a.d[1])}`, `信赖${sign(a.d[0])} · 执念${sign(a.d[1])}`);
+            x.disabled = busy || low; x.addEventListener('click', () => call(id, key, 'benh_kieu_bua_rc85')); row.append(x);
+          }
+          box.append(title, p(bkBuaLine(r, n)), row, p(r.bua.stage === 'bua' ? td120Text('Bùa không điều khiển được bạn. Nếu bỏ mặc, sang năm người ấy sẽ tới đòi cưới.', 'The talisman cannot control you. If you ignore it, they will come asking for a wedding next year.', '情符无法操控你。若置之不理，那人明年会上门逼婚。')
+            : td120Text('Bạn không bị ép. Nếu bỏ mặc, sang năm người ấy tự thôi.', 'You are not being forced. If you ignore it, they give up next year.', '没有人能强迫你。若置之不理，那人明年便会作罢。'), 'font-size:12px;opacity:.8'));
+          card.append(box);
+        }
         const left = r.careYear === y ? Math.max(0, 2 - r.careCount) : 2;
         const line = document.createElement('div'); line.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px';
         const b = (label, act, enabled = true) => { const x = document.createElement('button'); x.type = 'button'; x.textContent = label; x.disabled = busy || !enabled || left <= 0; x.addEventListener('click', () => call(id, act)); line.append(x); };
@@ -8947,7 +9044,7 @@
           pham_cap:c.grade,canh_gioi:c.realm,he:['moc','thuy'],gia:c.price,
           tag:['vkt_duong_thai_'+c.code],
           mo_ta:c.code==='bao_thai'
-            ?'Dưỡng thai: thêm một cơ hội 20% di truyền thể chất Tiên Duyên từ Linh thú Hóa Hình đủ điều kiện, chỉ khi con sinh thật và chưa có thể chất/huyết mạch. Không dùng trực tiếp trong Túi.'
+            ?'Dưỡng thai: nâng tối đa hai bậc linh căn thường khi NPC con thật ra đời, tới Thiên Linh Căn. Không đổi phẩm linh căn đặc biệt. Chỉ dùng tại Gia thất.'
             :'Dưỡng thai: nâng một bậc linh căn thường khi NPC con thật ra đời; không vượt '+(c.cap==='song'?'Song Linh Căn':'Thiên Linh Căn')+'. Không đổi phẩm linh căn đặc biệt. Chỉ dùng tại Gia thất.'
         })),
         'items/van_kiep_tien_tai_duong_thai_scrolls.yaml': VKT_THAI_CARE.map(c=>({
@@ -9752,17 +9849,9 @@
         if(!partner||!run.npc?.[partner]||!Number.isFinite(due)||due<Number(run.nam))userError(tt,'Thai kỳ thiếu đối tượng/năm sinh hợp lệ.');
         if(run.family.members.length>512)userError(tt,'Gia đình quá lớn để chốt chính xác hồ sơ con trước khi sinh.');
         if(Math.max(0,Number(run.nhanVat.tuiDo?.[def.item])||0)<1)userError(tt,'Trong túi chưa có '+def.name+'. Chưa tiêu vật phẩm.');
-        const link=vktThaiCarePetLink(run,data,partner);
-        if(kind==='bao_thai'){
-          const native=data.dongSinhNativeV2;
-          const receipt=Array.isArray(native?.pending)&&native.scope===beast20Scope(run)
-            ?native.pending.find(row=>row.result==='waiting'&&row.partner===partner&&Number(row.due)===due):null;
-          if(!link || !receipt || receipt.petId!==link.petId || receipt.petTemplate!==link.petTemplate)
-            userError(tt,'Bảo Thai Liên chỉ dùng với thai Đồng Sinh có Linh thú Hóa Hình và biên nhận đúng huyết thống.');
-        }
         const record={scope:beast20Scope(run),status:'waiting',kind,item:def.item,partner,due,
           conceivedBefore:Number(run.nam),memberIds:run.family.members.slice(),
-          petId:kind==='bao_thai'?link.petId:null,petTemplate:kind==='bao_thai'?link.petTemplate:null};
+          petId:null,petTemplate:null};
         h.setData({...data,thaiCareV1:record});
         vktNotice.minor(tt,ctx,'Đã đăng ký '+def.name+'. Chưa trừ vật phẩm; chỉ trừ khi đúng NPC con sinh thật và có hiệu ứng hợp lệ.');
         return 'khong_tick';
@@ -9794,20 +9883,15 @@
           h.setData({...data,thaiCareV1:{...row,status:'not_loaded'}});return 'khong_tick';
         }
         // Validate *all* prerequisites before consuming the item. No double charge.
-        let improvedRoot=null,improvedBody=null,newTemper=null;
-        if(row.kind==='thai_nguyen'||row.kind==='ngu_hanh'){
+        let improvedRoot=null,newTemper=null;
+        if(def.cap){
           improvedRoot=vktThaiCareRootUpgrade(child.spiritRoot,def.cap);
+          if(row.kind==='bao_thai')improvedRoot=vktThaiCareRootUpgrade(improvedRoot,def.cap)||improvedRoot;
           const temper=tt.core?.['character/family_inherit']?.temperFromRoot;
           if(improvedRoot&&typeof temper==='function')newTemper=temper(improvedRoot,child.constitution);
           if(typeof newTemper!=='string'||!newTemper)improvedRoot=null;
-        }else if(row.kind==='bao_thai' && !child.constitution && !child.bloodline && row.petId && row.petTemplate){
-          const birthReceipt=data.dongSinhNativeV2;
-          const matched=Array.isArray(birthReceipt?.pending) && birthReceipt.scope===row.scope
-            && birthReceipt.pending.some(x=>x.partner===row.partner&&Number(x.due)===Number(row.due)
-              && x.petId===row.petId&&x.petTemplate===row.petTemplate);
-          if(matched)improvedBody=vktHauDueForNewborn(ctx,run,data,row,h,0.20);
         }
-        if(!improvedRoot&&!improvedBody){
+        if(!improvedRoot){
           h.setData({...data,thaiCareV1:{...row,status:'no_effect',childId}});
           contextCore?.baoNguoiChoi?.(ctx,'Đã sinh con, nhưng dưỡng thai không có hiệu ứng hợp lệ. Vật phẩm vẫn nguyên.');
           return 'khong_tick';
@@ -9818,13 +9902,9 @@
           return 'khong_tick';
         }
         const before=child.spiritRoot?.pham;
-        if(improvedRoot){child.spiritRoot=improvedRoot;child.phamChat=newTemper;}
-        if(improvedBody){child.constitution=improvedBody;
-          const temper=tt.core?.['character/family_inherit']?.temperFromRoot;
-          if(typeof temper==='function'&&child.spiritRoot)child.phamChat=temper(child.spiritRoot,child.constitution);
-        }
+        child.spiritRoot=improvedRoot;child.phamChat=newTemper;
         h.setData({...data,thaiCareV1:{...row,status:'applied',childId,usedAt:Number(run.nam),
-          rootBefore:before||null,rootAfter:child.spiritRoot?.pham||null,body:improvedBody||null}});
+          rootBefore:before||null,rootAfter:child.spiritRoot?.pham||null,body:null}});
         contextCore?.baoNguoiChoi?.(ctx,'Dưỡng Thai thành công với '+(child.ten||'hậu duệ')+': đã dùng 1 '+def.name+'.');
         return 'khong_tick';
       });
@@ -9907,11 +9987,10 @@
           const child=run.npc[match],oldRoot=child.spiritRoot?.pham;
           dongSinhBoostNewborn(ctx,child,row.partner);
           // Read the exact pet at conception and verify native parent ID again at birth.
-          // Never overwrite native constitution/bloodline or touch unrelated children.
-          const specialBody=(!child.constitution && !child.bloodline)
-            ?vktHauDueForNewborn(ctx,run,data,row,h):null;
-          if(specialBody)child.constitution=specialBody;
-          // Original parental inheritance still works when a special body was not inherited.
+          const bloodPet=row.petId&&typeof row.petTemplate==='string'?linkedFamiliarForNpc(run,row.partner):null;
+          const blood=bloodPet?.id===row.petId&&isPetHumanForm(bloodPet,data,run)?vktPetTribe(ctx.content,row.petTemplate):'';
+          if(blood)vktGiveBlood(tt,ctx,child,blood);
+          // Original parental inheritance still works when no bloodline was inherited.
           if(!child.constitution && !child.bloodline && h.random()<0.5){
             const sources=[run.nhanVat?.theChat,run.npc?.[row.partner]?.constitution]
               .filter(x=>typeof x==='string' && x!=='pham_the' && x!=='phàm thể' && ctx.content?.theChat?.has?.(x));
@@ -9921,7 +10000,7 @@
           if(typeof temper==='function' && child.spiritRoot)
             child.phamChat=temper(child.spiritRoot,child.constitution);
           changed=true;
-          return {...row,result:'done',childId:match,rootBefore:oldRoot,rootAfter:child.spiritRoot?.pham,...(specialBody?{hauDueBody:specialBody}:{})};
+          return {...row,result:'done',childId:match,rootBefore:oldRoot,rootAfter:child.spiritRoot?.pham,...(blood?{blood}:{})};
         });
         if(changed)h.setData({...data,dongSinhNativeV2:{...state,pending:next.slice(-6)}});
         return 'khong_tick';
@@ -10722,6 +10801,25 @@
         return 'khong_tick';
       });
       mod.addAction('td120_event',(ctx,args,h)=>td120Run(tt,ctx,args,h));
+      mod.addAction('benh_kieu_bua_rc85',(ctx,args,h)=>{
+        const run=ctx?.run;if(!run?.nhanVat)userError(tt,'Chưa vào kiếp.');
+        const data=readModData(h),bk=bkScopeData(run,data),id=String(args?.npcId||''),r=Object.prototype.hasOwnProperty.call(bk.npcs,id)?bk.npcs[id]:null,n=run.npc?.[id];
+        if(!r||r.ended)userError(tt,'Người này không còn trong danh sách Bệnh Kiều.');
+        if(!n||n.song===false)userError(tt,'Người này không còn trên đời.');
+        const act=Object.prototype.hasOwnProperty.call(BK_BUA_ACTS,String(args?.act))?BK_BUA_ACTS[args.act]:null,y=vktYear(run.nam);
+        if(!act||!r.bua||r.bua.stage!==act.stage)userError(tt,'Chuyện này đã qua. Hãy mở lại bảng.');
+        if(args.act==='noi_thang'&&r.trust<BK_BUA_TALK)userError(tt,'Cần tin cậy từ 40 để nói thẳng.');
+        const lim=v=>Math.max(0,Math.min(100,v));
+        r.trust=lim(r.trust+act.d[0]);r.obsession=lim(r.obsession+act.d[1]);r.maxYears=0;r.buaYear=y;
+        if(r.careYear!==y){r.careYear=y;r.careCount=0;} // đã gặp nhau trong năm nên chấp niệm không tự tăng; không tính vào hai lần gặp riêng
+        r.bua=args.act==='vo'?{stage:'cuoi',year:y}:null;
+        const v=BK_VARIANTS[r.variant],scene={noi_thang:v.soothe,nhan:v.together[0]}[args.act];
+        r.lastScene=scene?{n:scene,year:y,act:'bua'}:args.act==='vo'?r.lastScene:null;
+        if(args.act==='nhan')r.hen=y;
+        h.setData({...data,benhKieuV1:bk});
+        contextCore?.baoNguoiChoi?.(ctx,bkFill(act.text,n)+(args.act==='nhan'&&n.danhPhan!=='dao_lu'?td120Text(' Muốn thành Đạo Lữ thật, dùng bước kết duyên của game ở trang Nhân Mạch.',' To become real Dao Companions, use the bonding step of the game on the Bond Web page.',' 若要真正结为道侣，请在人脉页面使用游戏的结缘步骤。'):''));
+        return 'khong_tick';
+      });
       mod.addAction('benh_kieu_tuong_tac_rc76',(ctx,args,h)=>{
         const run=ctx?.run;if(!run?.nhanVat)userError(tt,'Chưa vào kiếp.');
         const data=readModData(h),bk=bkScopeData(run,data),id=String(args?.npcId||''),r=Object.prototype.hasOwnProperty.call(bk.npcs,id)?bk.npcs[id]:null,n=run.npc?.[id];
@@ -10852,15 +10950,22 @@
             if(r.ended)continue;
             const n=run.npc?.[id];
             if(!n||n.song===false){r.ended='qua_doi';changed=true;continue;}
-            const calm=r.obsession<90;
-            if(!td120Tick(r,y,years))continue;
-            changed=true;
+            const calm=r.obsession<90,counted=r.countedUntil;
+            const bua=()=>{
+              if(r.ended||mod.options?.benh_kieu_bua===false||!vktPlayerAdult(run))return;
+              const was=r.bua,line=bkBuaTick(run,bk,id,r,y,Number.isSafeInteger(counted)?Math.max(0,y-1-counted):1,()=>h.random());
+              if(r.bua!==was)changed=true;
+              if(line)contextCore?.baoNguoiChoi?.(ctx,line+td120Text(' (Bệnh Kiều · Tình Phù: chọn cách đáp ở trang Bệnh Kiều)',' (Yandere · Love talisman: choose your answer on the Yandere page)','（病娇·情符：请在病娇页面选择回应）'));
+            };
+            if(!td120Tick(r,y,years)){bua();continue;}
+            changed=true;bua();
             if(calm&&r.obsession>=90&&!r.ended)contextCore?.baoNguoiChoi?.(ctx,String(n.ten||'Người ấy').slice(0,40)+td120Text(' đang bất an vì lâu không gặp bạn. Hãy gặp riêng ở trang Bệnh Kiều, nếu không người ấy sẽ bỏ đi. (Bệnh Kiều · áp lực)',' is restless after so long without you. Meet in private on the Yandere page, or they will leave.',' 因久未相见而不安。请到病娇页面私下相见，否则那人会离开。'));
             if(r.ended==='chia_ly')contextCore?.baoNguoiChoi?.(ctx,String(n.ten||'Người ấy').slice(0,40)+td120Text(' đã để lại thư từ biệt. (Bệnh Kiều · chia ly)',' left a farewell letter.',' 留下了诀别信。'));
           }
           if(changed)h.setData({...data,benhKieuV1:bk});
         }catch(error){mod.log?.('[Tiên Duyên] Bệnh Kiều tick:',String(error));}
       });
+      mod.addTickHook((ctx,_years,h)=>{try{vktBloodTick(tt,ctx,h);}catch(error){mod.log?.('[Tiên Duyên] Huyết mạch bán yêu:',String(error));}});
       // RC76 · Sao lưu / khôi phục tài sản của mod.
       const contentHasOf = (ctx) => (kind, id) => {
         const map = kind === 'item' ? (ctx?.content?.items || tt.content?.items) : (ctx?.content?.enemies || tt.content?.enemies);
@@ -13794,7 +13899,7 @@
                     <select class="vkt-field" id="vkt-thai-care-kind">
                       <option value="thai_nguyen">Thai Nguyên Linh Lộ · tới Song Linh Căn</option>
                       <option value="ngu_hanh">Ngũ Hành Dưỡng Mạch Đan · tới Thiên Linh Căn</option>
-                      <option value="bao_thai">Cửu Chuyển Bảo Thai Liên · duyên Thần Thể</option>
+                      <option value="bao_thai">Cửu Chuyển Bảo Thai Liên · nâng hai bậc, tới Thiên Linh Căn</option>
                     </select>
                     <div class="vkt-btns">
                       <button type="button" class="vkt-btn good" id="vkt-thai-care-apply">Đăng ký dưỡng thai</button>
@@ -15123,7 +15228,7 @@
                 :'Duyên Ký Hậu Duệ dùng NPC Gia đình Thế giới sống.';
             }
             if(genealogyBtn)genealogyBtn.disabled=!living;
-            if(awakeningBtn)awakeningBtn.disabled=!living;
+            if(awakeningBtn){awakeningBtn.disabled=!living;awakeningBtn.hidden=!(state?.run?.family?.members||[]).some(id=>vktHauDueBaseBodyId(state.run.npc?.[id]?.constitution));}
             const loaded = [FERTILITY_PILL_ID, GENDER_PILL_ID].filter((id) => tt.content?.items?.has?.(id)).length;
             const learnedRecipes = ['dp.van_kiep_tien_tai_nhan_yeu_dong_sinh', 'dp.van_kiep_tien_tai_am_duong_chuyen_linh']
               .filter((id) => tt.content?.donPhuong?.has?.(id)).length;
@@ -15167,7 +15272,7 @@
             if (living) {
               const legacyCount = Array.isArray(family.children) ? family.children.length : 0;
               const legacyFlag = family.expecting ? ' · 1 thai kỳ cũ lưu trong Tiên Duyên' : '';
-              familyContentStatusEl.textContent = 'Đồng Sinh Đan · NPC ×2 tỷ lệ Cầu tự (tối đa 95%), Linh thú Hóa Hình 75%.';
+              familyContentStatusEl.textContent = 'Đồng Sinh Đan · NPC ×2 tỷ lệ Cầu tự (tối đa 95%), Linh thú Hóa Hình 75%. Con sinh với Đạo Lữ linh thú là bán yêu, mang huyết mạch của tộc ấy (Hồ, Lang, Giao…); loài không thuộc tộc nào thì con là người thường.';
               familyStatusEl.textContent = `Gia đình · ${native.members.length} người · ${native.pending.length} thai kỳ${legacyCount?` · ${legacyCount} hồ sơ cũ`:''}.`;
               familyCountEl.textContent = `Gia đình trong game · ${native.members.length} người`;
               familyChildrenEl.replaceChildren();
@@ -15331,10 +15436,10 @@
                 const details=[`Cha mẹ: ${child.parents.join(' & ')}`,
                   `Tuổi: ${child.age===null?'Chưa rõ':child.age} · ${child.stage} · ${child.gender}`,
                   `Thể chất: ${child.bodyName}`,
-                  `Huyết mạch game ghi: ${child.bloodline||'Chưa ghi nhận'}`];
+                  `Huyết mạch: ${child.bloodline?String(mapGet(tt.content?.tocYeu,'toc.'+child.bloodline)?.ten||child.bloodline)+' (bán yêu)':'người thường'}`];
                 if(child.fromDongSinh)details.push(`Đồng Sinh Đan: có biên nhận sinh thật${child.petLine?' · Nguồn Linh thú: '+child.petLine:''}`);
                 if(child.inherited)details.push('Đã xác nhận di truyền thể chất Tiên Duyên ở lần sinh này');
-                details.push(`Khảo sát trưởng thành: ${child.awakeningNote||'Chưa đủ thông tin'}`);
+                if(child.baseBody)details.push(`Khảo sát trưởng thành: ${child.awakeningNote||'Chưa đủ thông tin'}`); // chỉ con cháu cũ còn mang thể chất tự chế
                 details.push(child.awakened?'Thức tỉnh: đã thực hiện một lần; không tự cộng lại.':'Nghi thức: chỉ xét được khi đủ biên nhận, tuổi và nguyên liệu.');
                 const memoir=vktDescendantDuyenKy(child);
                 const memoirFold=document.createElement('details');
