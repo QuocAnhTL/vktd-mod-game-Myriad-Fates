@@ -1,0 +1,125 @@
+# RC84 · Bậc Thức Tỉnh của bảy thể chất huyết duệ (nghi thức trong Gia thất). ti_le: 0 = không bao giờ ra ngẫu nhiên.
+- id: the_chat.van_kiep_tien_tai_hau_due_thien_ho_thuc_tinh
+  ten: "Thiên Hồ Linh Thể · Thức Tỉnh"
+  mo_ta: "Hậu duệ Hồ tộc: thần thức tinh tế, tâm trí vững trước mê hoặc. Trải qua nghi thức trưởng thành, huyết duệ thức tỉnh thêm một tầng linh tính."
+  ti_le: 0
+  khuon: |
+    . . f 4 e 4 5 . .
+    . d 3 2 2 2 3 3 .
+    5 3 2 1 1 1 2 3 5
+    4 2 1 0 0 0 1 c 4
+    4 2 1 0 D 0 1 2 4
+    4 2 1 0 0 0 1 2 4
+    5 3 2 1 b 1 2 3 5
+    . 3 3 2 2 2 3 3 .
+    . . 5 4 e 4 5 . .
+  dac_tinh:
+    khang_hieu_ung: 0.11
+    uy_luc_he:
+      am: 0.09
+- id: the_chat.van_kiep_tien_tai_hau_due_nguyet_lang_thuc_tinh
+  ten: "Nguyệt Lang Chi Thể · Thức Tỉnh"
+  mo_ta: "Hậu duệ Ngân Nguyệt Lang: thân pháp và sức chịu đựng bền bỉ. Trải qua nghi thức trưởng thành, huyết duệ thức tỉnh thêm một tầng linh tính."
+  ti_le: 0
+  khuon: |
+    . . f 4 e 4 5 . .
+    . d 3 2 2 2 3 3 .
+    5 3 2 1 1 1 2 3 5
+    4 2 1 0 0 0 1 c 4
+    4 2 1 0 D 0 1 2 4
+    4 2 1 0 0 0 1 2 4
+    5 3 2 1 b 1 2 3 5
+    . 3 3 2 2 2 3 3 .
+    . . 5 4 e 4 5 . .
+  dac_tinh:
+    khi_huyet: 0.09
+    khang_hieu_ung: 0.08
+- id: the_chat.van_kiep_tien_tai_hau_due_linh_xa_thuc_tinh
+  ten: "Bích Xà Linh Thể · Thức Tỉnh"
+  mo_ta: "Hậu duệ Linh Xà: thân thể dẻo dai, có sức chống độc. Trải qua nghi thức trưởng thành, huyết duệ thức tỉnh thêm một tầng linh tính."
+  ti_le: 0
+  khuon: |
+    . . f 4 e 4 5 . .
+    . d 3 2 2 2 3 3 .
+    5 3 2 1 1 1 2 3 5
+    4 2 1 0 0 0 1 c 4
+    4 2 1 0 D 0 1 2 4
+    4 2 1 0 0 0 1 2 4
+    5 3 2 1 b 1 2 3 5
+    . 3 3 2 2 2 3 3 .
+    . . 5 4 e 4 5 . .
+  dac_tinh:
+    khang_doc: 0.13
+    khi_huyet: 0.07
+- id: the_chat.van_kiep_tien_tai_hau_due_huyen_quy_thuc_tinh
+  ten: "Huyền Quy Chân Thể · Thức Tỉnh"
+  mo_ta: "Hậu duệ Huyền Quy: pháp thể bền chắc, linh khí thủy hệ lưu chuyển. Trải qua nghi thức trưởng thành, huyết duệ thức tỉnh thêm một tầng linh tính."
+  ti_le: 0
+  khuon: |
+    . . f 4 e 4 5 . .
+    . d 3 2 2 2 3 3 .
+    5 3 2 1 1 1 2 3 5
+    4 2 1 0 0 0 1 c 4
+    4 2 1 0 D 0 1 2 4
+    4 2 1 0 0 0 1 2 4
+    5 3 2 1 b 1 2 3 5
+    . 3 3 2 2 2 3 3 .
+    . . 5 4 e 4 5 . .
+  dac_tinh:
+    ho_the: 0.09
+    uy_luc_he:
+      thuy: 0.08
+- id: the_chat.van_kiep_tien_tai_hau_due_long_huyet_thuc_tinh
+  ten: "Long Huyết Linh Thể · Thức Tỉnh"
+  mo_ta: "Hậu duệ Ly Long/Giao Long: khí huyết và khả năng điều ngự thủy tức. Trải qua nghi thức trưởng thành, huyết duệ thức tỉnh thêm một tầng linh tính."
+  ti_le: 0
+  khuon: |
+    . . f 4 e 4 5 . .
+    . d 3 2 2 2 3 3 .
+    5 3 2 1 1 1 2 3 5
+    4 2 1 0 0 0 1 c 4
+    4 2 1 0 D 0 1 2 4
+    4 2 1 0 0 0 1 2 4
+    5 3 2 1 b 1 2 3 5
+    . 3 3 2 2 2 3 3 .
+    . . 5 4 e 4 5 . .
+  dac_tinh:
+    khi_huyet: 0.11
+    uy_luc_he:
+      thuy: 0.09
+- id: the_chat.van_kiep_tien_tai_hau_due_hoa_lan_thuc_tinh
+  ten: "Kỳ Lân Hỏa Thể · Thức Tỉnh"
+  mo_ta: "Hậu duệ Hỏa Lân: hỏa tức hừng hực, vững vàng khi giao chiến. Trải qua nghi thức trưởng thành, huyết duệ thức tỉnh thêm một tầng linh tính."
+  ti_le: 0
+  khuon: |
+    . . f 4 e 4 5 . .
+    . d 3 2 2 2 3 3 .
+    5 3 2 1 1 1 2 3 5
+    4 2 1 0 0 0 1 c 4
+    4 2 1 0 D 0 1 2 4
+    4 2 1 0 0 0 1 2 4
+    5 3 2 1 b 1 2 3 5
+    . 3 3 2 2 2 3 3 .
+    . . 5 4 e 4 5 . .
+  dac_tinh:
+    khi_huyet: 0.09
+    uy_luc_he:
+      hoa: 0.09
+- id: the_chat.van_kiep_tien_tai_hau_due_phuong_vu_thuc_tinh
+  ten: "Phượng Vũ Linh Thể · Thức Tỉnh"
+  mo_ta: "Hậu duệ Hỏa Loan/Thanh Loan: linh khí nhẹ, hỏa tức ôn hòa. Trải qua nghi thức trưởng thành, huyết duệ thức tỉnh thêm một tầng linh tính."
+  ti_le: 0
+  khuon: |
+    . . f 4 e 4 5 . .
+    . d 3 2 2 2 3 3 .
+    5 3 2 1 1 1 2 3 5
+    4 2 1 0 0 0 1 c 4
+    4 2 1 0 D 0 1 2 4
+    4 2 1 0 0 0 1 2 4
+    5 3 2 1 b 1 2 3 5
+    . 3 3 2 2 2 3 3 .
+    . . 5 4 e 4 5 . .
+  dac_tinh:
+    khang_hoa: 0.11
+    uy_luc_he:
+      hoa: 0.08

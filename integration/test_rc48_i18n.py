@@ -105,7 +105,7 @@ with sync_playwright() as p:
     res = page.evaluate('''()=>{const calls=[];const m={log(){},addUiStrings:(l,o)=>calls.push(['ui',l,Object.keys(o).length]),addTranslation:(l,o)=>{const f=Object.keys(o);let n=0;for(const k of f)for(const id in o[k])n+=Object.keys(o[k][id]).length;calls.push(['tr',l,f.length,n,f[0]]);}};
       window.vktI18n.registerBoot(m);return calls;}''')
     print('registerBoot:', res)
-    assert [c[0] for c in res] == ['ui', 'tr', 'ui', 'tr'] and res[1][3] == 392, res
+    assert [c[0] for c in res] == ['ui', 'tr', 'ui', 'tr'] and res[1][3] == 420, res
     # 5) hàm tx: mẫu có biến, mảnh, tên người
     out = page.evaluate('''()=>["Xem thử tranh · Tần Hàn · Ôm","Đạo Lữ","  Đạo Lữ  ","Một câu tuyệt đối không có trong từ điển ăn nhập","Tần Hàn"].map(s=>window.vktI18n.tx(s))''')
     print('tx:', out)

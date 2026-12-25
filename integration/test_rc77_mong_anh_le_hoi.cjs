@@ -11,7 +11,7 @@ const jeq=(a,b,m)=>assert.equal(JSON.stringify(a),JSON.stringify(b),m);
 const pets=[{id:'p1',kind:'thu',template:'enemy.liet_khong_au_ung',name:'Ưng'},{id:'p2',kind:'thu',template:'enemy.huyen_quy',name:'Quy'},
   {id:'p3',kind:'thu',template:'enemy.ly_long_au_tu',name:'Long'},{id:'p4',kind:'thu',template:'enemy.bach_linh_ho',name:'Hồ'},
   {id:'p5',kind:'thu',template:'enemy.bich_lan_xa',name:'Xà'}];
-const run={seed:'S',kiep:1,nam:100+6/12,nhanVat:{familiars:pets},
+const run={seed:'S',kiep:1,nam:100+6/12,nhanVat:{tuoi:30,familiars:pets},
   npc:{d:{ten:'Dao',song:true,gioiTinh:'nam',danhPhan:'dao_lu',namSinh:60},e:{ten:'Em',song:true,gioiTinh:'nu',danhPhan:'tri_ky',namSinh:70},
     x:{ten:'Mất',song:false,gioiTinh:'nu',danhPhan:'dao_lu',namSinh:50}},modData:{[root]:{}}};
 const h=()=>({data:()=>run.modData[root],setData:d=>run.modData[root]=d,random:()=>0.5});

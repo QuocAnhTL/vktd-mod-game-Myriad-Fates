@@ -23,7 +23,7 @@
   - vkt_tam_giao_dan
   mo_ta: 'Dành riêng cho linh thú: mỗi viên tăng 20 thân thiết, tối đa 100. Cho ăn bằng Ngự Linh → 🐾 Tiên Tài →
     Dưỡng · Tâm Giao Đan (hoặc bảng Tiên Duyên); không uống trực tiếp hay cho ăn ở tab Dưỡng gốc. Đạt 85 thân thiết
-    có thể dùng Hóa Hình Đan từ Tam giai, hoặc Hóa Hình thường từ Ngũ giai.'
+    có thể dùng Hóa Hình Đan từ Tam giai, hoặc độ kiếp Hóa Hình của game khi lên Nguyên Anh.'
 - id: item.van_kiep_tien_tai_hoa_hinh_dan
   ten: Hóa Hình Đan
   loai: dan_duoc
@@ -37,8 +37,8 @@
     loai:
     - linh_thu
     exp: 100
-  mo_ta: Đan dược dành cho linh thú. Cho ăn trong mục Dưỡng khi linh thú đạt Tam giai và thân thiết 85/100 để kích
-    hoạt trạng thái Hóa Hình sớm do mod quản lý.
+  mo_ta: Đan dược dành cho linh thú trưởng thành (không dùng cho ấu thú). Cho ăn trong mục Dưỡng khi linh thú đạt Tam giai
+    và thân thiết 85/100 để kích hoạt trạng thái Hóa Hình sớm do mod quản lý.
 - id: item.van_kiep_tien_tai_dp_tam_giao_dan
   ten: Tâm Giao Đan phương
   loai: don_phuong

@@ -128,3 +128,16 @@ Code đã gọi đúng các tên file dưới đây qua `window.vktTienDuyenPort
 | LH10 | `td120_lh_tiep_duyen_nu.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng (Duyên mộng) | Hai người tự nguyện thắp lại đèn bên bến cũ. |
 | LH11 | `td120_lh_buong_bo_nam.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng (Duyên mộng) | Thả chiếc đèn theo dòng nước, mỉm cười chào nhau rồi rẽ lối. |
 | LH12 | `td120_lh_buong_bo_nu.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng (Duyên mộng) | Thả chiếc đèn theo dòng nước, mỉm cười chào nhau rồi rẽ lối. |
+
+## Kim Mao Thử: 6 ảnh khai tên nhưng chưa có trên Cloudinary (đo 24/12/2026: 404)
+
+Nút Ôm / Gối đùi của Kim Mao Thử đang khóa; xoa đầu, sờ đuôi vẫn chạy bằng lời kể. Có ảnh thì tải lên cùng thư mục với ảnh Kim Mao Thử khác, rồi xóa tên ảnh khỏi `PET_ART_PENDING` trong `integration/base.js.part`.
+
+| Tên tệp | Cảnh |
+|---|---|
+| `kim_mao_thu_thu_xoa_dau.webp` | Dạng thú, được xoa đầu |
+| `kim_mao_thu_thu_so_duoi.webp` | Dạng thú, được vuốt đuôi |
+| `kim_mao_thu_nu_hug.webp` | Hóa Hình nữ, ôm |
+| `kim_mao_thu_nam_hug.webp` | Hóa Hình nam, ôm |
+| `kim_mao_thu_nu_lap.webp` | Hóa Hình nữ, gối đùi |
+| `kim_mao_thu_nam_lap.webp` | Hóa Hình nam, gối đùi |

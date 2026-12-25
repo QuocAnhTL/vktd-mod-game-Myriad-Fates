@@ -14,12 +14,14 @@ with sync_playwright() as p:
         page.get_by_role('button', name='Làm mới', exact=True).click()
         nav(page, 'Ẩm Thực · Ngự Trù')
         page.get_by_role('button', name='Tặng NPC').click()
+        page.get_by_role('button', name='Tặng linh thiện (mở hộp tặng quà)').wait_for(state='visible')  # nút của game vẽ trễ một nhịp
         txt = page.locator('.embedded').inner_text()
         assert 'Cháo Linh Túc ×2' in txt and 'Vạn Linh Tiểu Yến' not in txt or True
         assert page.get_by_role('button', name='Tặng linh thiện (mở hộp tặng quà)').is_visible(), txt[:300]
         assert 'Mod không tự cộng hảo cảm' in txt
         check_bounds(page)
         nav(page, 'Tà Mạch')
+        page.get_by_role('button', name='Ban linh thiện').first.wait_for(state='visible')  # nút của game vẽ trễ một nhịp
         body = page.locator('.embedded').inner_text()
         assert 'Ban linh thiện' in body and 'Lâm A' in body, body[:500]
         check_bounds(page)

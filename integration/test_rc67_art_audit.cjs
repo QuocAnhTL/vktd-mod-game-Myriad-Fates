@@ -1,7 +1,7 @@
 const fs=require('fs');const s=fs.readFileSync(require('path').join(__dirname,'base.js.part'),'utf8');
 const grabFn=(name)=>{const i=s.indexOf('function '+name+'(');if(i<0)throw name;let d=0,j=s.indexOf('{',i);for(let k=j;k<s.length;k++){if(s[k]==='{')d++;else if(s[k]==='}'&&--d===0)return s.slice(i,k+1);}};
 const grabConst=(name)=>{const i=s.indexOf('const '+name+' = ');if(i<0)throw name;let d=0,j=s.indexOf('(',i);let k=j;for(;k<s.length;k++){if(s[k]==='(')d++;else if(s[k]===')'&&--d===0)break;}return s.slice(i,k+2);};
-const code=[grabConst('PET_AFFECTION_APPROVED'),grabConst('DA_ANH_KIEU_SCENES'),'const petAddonByKey=new Map();const TU_HUNG_NAMES={};const TU_HUNG_ID="x";function tuHungPortraitUrl(){return null}function customPetScene(){return null}',
+const code=[grabConst('PET_AFFECTION_APPROVED'),grabConst('DA_ANH_KIEU_SCENES'),grabConst('PET_ART_PENDING'),'const petAddonByKey=new Map();const TU_HUNG_NAMES={};const TU_HUNG_ID="x";function tuHungPortraitUrl(){return null}function customPetScene(){return null}',
  grabFn('affectionArt'),grabFn('petSceneArtFile'),grabFn('petPortraitArtFile'),'return {petSceneArtFile,petPortraitArtFile};'].join('\n');
 const f=new Function(code)();
 const i=s.indexOf('CLOUDINARY_ART');const art=new Set([...s.slice(i,s.indexOf('});',i)).matchAll(/'([a-z0-9_]+\.webp)':/g)].map(m=>m[1]));

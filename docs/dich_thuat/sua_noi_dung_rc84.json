@@ -1,0 +1,298 @@
+[
+ [
+  "mods/van_kiep_tien_tai/the_chat/van_kiep_tien_tai_hau_due.yaml",
+  "the_chat.van_kiep_tien_tai_hau_due_thien_ho",
+  "ten",
+  "Thiên Hồ Linh Thể",
+  "Celestial Fox Spirit Body",
+  "天狐灵体"
+ ],
+ [
+  "mods/van_kiep_tien_tai/the_chat/van_kiep_tien_tai_hau_due.yaml",
+  "the_chat.van_kiep_tien_tai_hau_due_thien_ho",
+  "mo_ta",
+  "Hậu duệ Hồ tộc: thần thức tinh tế, tâm trí vững trước mê hoặc.",
+  "Fox Clan descendant: refined Divine Sense and a mind steady against bewitchment.",
+  "狐族后裔：神识敏锐，心神不为魅惑所动。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/the_chat/van_kiep_tien_tai_hau_due.yaml",
+  "the_chat.van_kiep_tien_tai_hau_due_nguyet_lang",
+  "ten",
+  "Nguyệt Lang Chi Thể",
+  "Moon Wolf Body",
+  "月狼之体"
+ ],
+ [
+  "mods/van_kiep_tien_tai/the_chat/van_kiep_tien_tai_hau_due.yaml",
+  "the_chat.van_kiep_tien_tai_hau_due_nguyet_lang",
+  "mo_ta",
+  "Hậu duệ Ngân Nguyệt Lang: thân pháp và sức chịu đựng bền bỉ.",
+  "Silver Moon Wolf descendant: lasting Agility and endurance.",
+  "银月狼后裔：身法与耐力持久。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/the_chat/van_kiep_tien_tai_hau_due.yaml",
+  "the_chat.van_kiep_tien_tai_hau_due_linh_xa",
+  "ten",
+  "Bích Xà Linh Thể",
+  "Jade Serpent Spirit Body",
+  "碧蛇灵体"
+ ],
+ [
+  "mods/van_kiep_tien_tai/the_chat/van_kiep_tien_tai_hau_due.yaml",
+  "the_chat.van_kiep_tien_tai_hau_due_linh_xa",
+  "mo_ta",
+  "Hậu duệ Linh Xà: thân thể dẻo dai, có sức chống độc.",
+  "Spirit Serpent descendant: a supple body with resistance to poison.",
+  "灵蛇后裔：身躯柔韧，具有抗毒之力。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/the_chat/van_kiep_tien_tai_hau_due.yaml",
+  "the_chat.van_kiep_tien_tai_hau_due_huyen_quy",
+  "ten",
+  "Huyền Quy Chân Thể",
+  "Mystic Tortoise True Body",
+  "玄龟真体"
+ ],
+ [
+  "mods/van_kiep_tien_tai/the_chat/van_kiep_tien_tai_hau_due.yaml",
+  "the_chat.van_kiep_tien_tai_hau_due_huyen_quy",
+  "mo_ta",
+  "Hậu duệ Huyền Quy: pháp thể bền chắc, linh khí thủy hệ lưu chuyển.",
+  "Mystic Tortoise descendant: a sturdy magic body with water-element spiritual qi flowing through it.",
+  "玄龟后裔：法体坚固，水系灵气流转其中。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/the_chat/van_kiep_tien_tai_hau_due.yaml",
+  "the_chat.van_kiep_tien_tai_hau_due_long_huyet",
+  "ten",
+  "Long Huyết Linh Thể",
+  "Dragon Blood Spirit Body",
+  "龙血灵体"
+ ],
+ [
+  "mods/van_kiep_tien_tai/the_chat/van_kiep_tien_tai_hau_due.yaml",
+  "the_chat.van_kiep_tien_tai_hau_due_long_huyet",
+  "mo_ta",
+  "Hậu duệ Ly Long/Giao Long: khí huyết và khả năng điều ngự thủy tức.",
+  "Chi Dragon/Jiao Dragon descendant: vitality and the ability to command water breath.",
+  "螭龙／蛟龙后裔：气血旺盛，能够驾驭水息。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/the_chat/van_kiep_tien_tai_hau_due.yaml",
+  "the_chat.van_kiep_tien_tai_hau_due_hoa_lan",
+  "ten",
+  "Kỳ Lân Hỏa Thể",
+  "Qilin Fire Body",
+  "麒麟火体"
+ ],
+ [
+  "mods/van_kiep_tien_tai/the_chat/van_kiep_tien_tai_hau_due.yaml",
+  "the_chat.van_kiep_tien_tai_hau_due_hoa_lan",
+  "mo_ta",
+  "Hậu duệ Hỏa Lân: hỏa tức hừng hực, vững vàng khi giao chiến.",
+  "Fire Qilin descendant: blazing fire breath and steadiness in battle.",
+  "火麟后裔：火息炽盛，临战沉稳。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/the_chat/van_kiep_tien_tai_hau_due.yaml",
+  "the_chat.van_kiep_tien_tai_hau_due_phuong_vu",
+  "ten",
+  "Phượng Vũ Linh Thể",
+  "Phoenix Plume Spirit Body",
+  "凤羽灵体"
+ ],
+ [
+  "mods/van_kiep_tien_tai/the_chat/van_kiep_tien_tai_hau_due.yaml",
+  "the_chat.van_kiep_tien_tai_hau_due_phuong_vu",
+  "mo_ta",
+  "Hậu duệ Hỏa Loan/Thanh Loan: linh khí nhẹ, hỏa tức ôn hòa.",
+  "Fire Luan/Azure Luan descendant: light spiritual qi and gentle fire breath.",
+  "火鸾／青鸾后裔：灵气轻盈，火息温和。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/the_chat/van_kiep_tien_tai_thuc_tinh.yaml",
+  "the_chat.van_kiep_tien_tai_hau_due_thien_ho_thuc_tinh",
+  "ten",
+  "Thiên Hồ Linh Thể · Thức Tỉnh",
+  "Celestial Fox Spirit Body · Awakened",
+  "天狐灵体·觉醒"
+ ],
+ [
+  "mods/van_kiep_tien_tai/the_chat/van_kiep_tien_tai_thuc_tinh.yaml",
+  "the_chat.van_kiep_tien_tai_hau_due_thien_ho_thuc_tinh",
+  "mo_ta",
+  "Hậu duệ Hồ tộc: thần thức tinh tế, tâm trí vững trước mê hoặc. Trải qua nghi thức trưởng thành, huyết duệ thức tỉnh thêm một tầng linh tính.",
+  "Fox Clan descendant: refined Divine Sense and a mind steady against bewitchment. Through a coming-of-age rite, the bloodline awakens another layer of spirit nature.",
+  "狐族后裔：神识敏锐，心神不为魅惑所动。通过成年仪式，血脉又觉醒了一层灵性。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/the_chat/van_kiep_tien_tai_thuc_tinh.yaml",
+  "the_chat.van_kiep_tien_tai_hau_due_nguyet_lang_thuc_tinh",
+  "ten",
+  "Nguyệt Lang Chi Thể · Thức Tỉnh",
+  "Moon Wolf Body · Awakened",
+  "月狼之体·觉醒"
+ ],
+ [
+  "mods/van_kiep_tien_tai/the_chat/van_kiep_tien_tai_thuc_tinh.yaml",
+  "the_chat.van_kiep_tien_tai_hau_due_nguyet_lang_thuc_tinh",
+  "mo_ta",
+  "Hậu duệ Ngân Nguyệt Lang: thân pháp và sức chịu đựng bền bỉ. Trải qua nghi thức trưởng thành, huyết duệ thức tỉnh thêm một tầng linh tính.",
+  "Silver Moon Wolf descendant: lasting Agility and endurance. Through a coming-of-age rite, the bloodline awakens another layer of spirit nature.",
+  "银月狼后裔：身法与耐力持久。通过成年仪式，血脉又觉醒了一层灵性。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/the_chat/van_kiep_tien_tai_thuc_tinh.yaml",
+  "the_chat.van_kiep_tien_tai_hau_due_linh_xa_thuc_tinh",
+  "ten",
+  "Bích Xà Linh Thể · Thức Tỉnh",
+  "Jade Serpent Spirit Body · Awakened",
+  "碧蛇灵体·觉醒"
+ ],
+ [
+  "mods/van_kiep_tien_tai/the_chat/van_kiep_tien_tai_thuc_tinh.yaml",
+  "the_chat.van_kiep_tien_tai_hau_due_linh_xa_thuc_tinh",
+  "mo_ta",
+  "Hậu duệ Linh Xà: thân thể dẻo dai, có sức chống độc. Trải qua nghi thức trưởng thành, huyết duệ thức tỉnh thêm một tầng linh tính.",
+  "Spirit Serpent descendant: a supple body with resistance to poison. Through a coming-of-age rite, the bloodline awakens another layer of spirit nature.",
+  "灵蛇后裔：身躯柔韧，具有抗毒之力。通过成年仪式，血脉又觉醒了一层灵性。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/the_chat/van_kiep_tien_tai_thuc_tinh.yaml",
+  "the_chat.van_kiep_tien_tai_hau_due_huyen_quy_thuc_tinh",
+  "ten",
+  "Huyền Quy Chân Thể · Thức Tỉnh",
+  "Mystic Tortoise True Body · Awakened",
+  "玄龟真体·觉醒"
+ ],
+ [
+  "mods/van_kiep_tien_tai/the_chat/van_kiep_tien_tai_thuc_tinh.yaml",
+  "the_chat.van_kiep_tien_tai_hau_due_huyen_quy_thuc_tinh",
+  "mo_ta",
+  "Hậu duệ Huyền Quy: pháp thể bền chắc, linh khí thủy hệ lưu chuyển. Trải qua nghi thức trưởng thành, huyết duệ thức tỉnh thêm một tầng linh tính.",
+  "Mystic Tortoise descendant: a sturdy magic body with water-element spiritual qi flowing through it. Through a coming-of-age rite, the bloodline awakens another layer of spirit nature.",
+  "玄龟后裔：法体坚固，水系灵气流转其中。通过成年仪式，血脉又觉醒了一层灵性。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/the_chat/van_kiep_tien_tai_thuc_tinh.yaml",
+  "the_chat.van_kiep_tien_tai_hau_due_long_huyet_thuc_tinh",
+  "ten",
+  "Long Huyết Linh Thể · Thức Tỉnh",
+  "Dragon Blood Spirit Body · Awakened",
+  "龙血灵体·觉醒"
+ ],
+ [
+  "mods/van_kiep_tien_tai/the_chat/van_kiep_tien_tai_thuc_tinh.yaml",
+  "the_chat.van_kiep_tien_tai_hau_due_long_huyet_thuc_tinh",
+  "mo_ta",
+  "Hậu duệ Ly Long/Giao Long: khí huyết và khả năng điều ngự thủy tức. Trải qua nghi thức trưởng thành, huyết duệ thức tỉnh thêm một tầng linh tính.",
+  "Chi Dragon/Jiao Dragon descendant: vitality and the ability to command water breath. Through a coming-of-age rite, the bloodline awakens another layer of spirit nature.",
+  "螭龙／蛟龙后裔：气血旺盛，能够驾驭水息。通过成年仪式，血脉又觉醒了一层灵性。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/the_chat/van_kiep_tien_tai_thuc_tinh.yaml",
+  "the_chat.van_kiep_tien_tai_hau_due_hoa_lan_thuc_tinh",
+  "ten",
+  "Kỳ Lân Hỏa Thể · Thức Tỉnh",
+  "Qilin Fire Body · Awakened",
+  "麒麟火体·觉醒"
+ ],
+ [
+  "mods/van_kiep_tien_tai/the_chat/van_kiep_tien_tai_thuc_tinh.yaml",
+  "the_chat.van_kiep_tien_tai_hau_due_hoa_lan_thuc_tinh",
+  "mo_ta",
+  "Hậu duệ Hỏa Lân: hỏa tức hừng hực, vững vàng khi giao chiến. Trải qua nghi thức trưởng thành, huyết duệ thức tỉnh thêm một tầng linh tính.",
+  "Fire Qilin descendant: blazing fire breath and steadiness in battle. Through a coming-of-age rite, the bloodline awakens another layer of spirit nature.",
+  "火麟后裔：火息炽盛，临战沉稳。通过成年仪式，血脉又觉醒了一层灵性。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/the_chat/van_kiep_tien_tai_thuc_tinh.yaml",
+  "the_chat.van_kiep_tien_tai_hau_due_phuong_vu_thuc_tinh",
+  "ten",
+  "Phượng Vũ Linh Thể · Thức Tỉnh",
+  "Phoenix Plume Spirit Body · Awakened",
+  "凤羽灵体·觉醒"
+ ],
+ [
+  "mods/van_kiep_tien_tai/the_chat/van_kiep_tien_tai_thuc_tinh.yaml",
+  "the_chat.van_kiep_tien_tai_hau_due_phuong_vu_thuc_tinh",
+  "mo_ta",
+  "Hậu duệ Hỏa Loan/Thanh Loan: linh khí nhẹ, hỏa tức ôn hòa. Trải qua nghi thức trưởng thành, huyết duệ thức tỉnh thêm một tầng linh tính.",
+  "Fire Luan/Azure Luan descendant: light spiritual qi and gentle fire breath. Through a coming-of-age rite, the bloodline awakens another layer of spirit nature.",
+  "火鸾／青鸾后裔：灵气轻盈，火息温和。通过成年仪式，血脉又觉醒了一层灵性。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/items/van_kiep_tien_tai_hoa_hinh.yaml",
+  "item.van_kiep_tien_tai_tam_giao_dan",
+  "mo_ta",
+  "Dành riêng cho linh thú: mỗi viên tăng 20 thân thiết, tối đa 100. Cho ăn bằng Ngự Linh → 🐾 Tiên Tài → Dưỡng · Tâm Giao Đan (hoặc bảng Tiên Duyên); không uống trực tiếp hay cho ăn ở tab Dưỡng gốc. Đạt 85 thân thiết có thể dùng Hóa Hình Đan từ Tam giai, hoặc độ kiếp Hóa Hình của game khi lên Nguyên Anh.",
+  "For spirit beasts only: each pill adds 20 Closeness, up to 100. Feed it via Familiars → 🐾 Immortal Wealth → Nurture · Heartbond Pill (or the Immortal Affinity panel); it cannot be drunk directly or fed in the base Nurture tab. At 85 Closeness, a beast can use the Shapeshifting Pill from Rank 3, or pass the game's Shapeshifting tribulation at Nascent Soul.",
+  "仅供灵兽使用：每枚增加20点亲密度，上限100。请通过御灵→🐾仙财→养育·心交丹（或仙缘面板）喂食；不可直接服用，也不能在原版养育页签中喂食。亲密度达到85后，灵兽可从三阶起使用化形丹，或在晋升元婴时渡过游戏的化形之劫。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/items/van_kiep_tien_tai_hoa_hinh.yaml",
+  "item.van_kiep_tien_tai_hoa_hinh_dan",
+  "mo_ta",
+  "Đan dược dành cho linh thú trưởng thành (không dùng cho ấu thú). Cho ăn trong mục Dưỡng khi linh thú đạt Tam giai và thân thiết 85/100 để kích hoạt trạng thái Hóa Hình sớm do mod quản lý.",
+  "A pill for adult spirit beasts (not for juveniles). Feed it in the Nurture section once a spirit beast reaches Rank 3 and 85/100 Closeness to trigger the early Shapeshifting state managed by the mod.",
+  "供成年灵兽使用的丹药（幼兽不可用）。灵兽达到三阶且亲密度为85/100时，在养育栏中喂食，可触发由模组管理的提前化形状态。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/recipes/luyen_dan.yaml",
+  "dp.van_kiep_tien_tai_hoa_hinh_dan",
+  "mo_ta",
+  "Dùng Hóa Hình Thảo làm chủ dược, Tam Giai Yêu Đan làm lõi, Hồ Bì làm vật dẫn yêu khí vào linh đài. Đan thành giúp linh thú đủ thân thiết hóa hình sớm, không phải chờ độ kiếp lên Nguyên Anh.",
+  "Use the Shapeshifting Herb as the main ingredient, a Rank-3 Demon Core as the core, and the Fox Pelt as the vessel to carry demonic qi into the spirit platform. Once refined, the pill lets a spirit beast with enough Closeness shapeshift early, without waiting for the Nascent Soul tribulation.",
+  "以化形草为主药，三阶妖丹为核心，狐皮为载体，将妖气引入灵台。丹成之后，亲密度足够的灵兽可提前化形，无需等到元婴之劫。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/items/van_kiep_tien_tai_cong_huong.yaml",
+  "item.van_kiep_tien_tai_han_thuy_lien_tam",
+  "mo_ta",
+  "Băng–Thủy tâm pháp, có cơ hội nhận từ chiến lợi phẩm tu sĩ. Khi đặt trên Kinh Mạch và Đạo Lữ thật sự đồng hành: khí huyết tối đa, thân pháp, thần thức trong trận ×1,4; sát thương ×1,4; đột phá cộng 25 điểm phần trăm (tối đa 95%).",
+  "Ice–Water Mind Art, which may drop from the spoils of defeated cultivators. When placed on the Meridians with a Dao Companion travelling beside you: combat max HP, Agility and Divine Sense ×1.4; damage ×1.4; breakthrough chance +25 percentage points (max 95%).",
+  "冰水心法，击败修士后的战利品中有机会获得。置于经脉上且有道侣真正同行时：战斗中气血上限、身法、神识×1.4；伤害×1.4；突破几率增加25个百分点（上限95%）。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/items/van_kiep_tien_tai_cong_huong.yaml",
+  "item.van_kiep_tien_tai_am_duong_luong_nghi",
+  "mo_ta",
+  "Âm–Dương cộng tu tâm pháp hiếm, có cơ hội nhận từ chiến lợi phẩm tu sĩ cảnh giới cao. Dùng Âm và Hỏa thể hiện hai cực âm dương. Khi đặt trên Kinh Mạch và Đạo Lữ thật sự đồng hành: khí huyết tối đa, thân pháp, thần thức trong trận ×1,35; sát thương ×1,35; đột phá cộng 30 điểm phần trăm (tối đa 95%).",
+  "A rare Yin–Yang joint-cultivation Mind Art, which may drop from the spoils of high-realm cultivators. It uses Yin and Fire to represent the two poles of yin and yang. When placed on the Meridians with a Dao Companion travelling beside you: combat max HP, Agility and Divine Sense ×1.35; damage ×1.35; breakthrough chance +30 percentage points (max 95%).",
+  "罕见的阴阳共修心法，击败高境界修士后的战利品中有机会获得。以阴与火体现阴阳两极。置于经脉上且有道侣真正同行时：战斗中气血上限、身法、神识×1.35；伤害×1.35；突破几率增加30个百分点（上限95%）。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/items/thanh_viem_dong_tam.yaml",
+  "item.van_kiep_tien_tai_thanh_viem_dong_tam",
+  "mo_ta",
+  "Tâm pháp Thần phẩm hệ Hỏa–Mộc, có thể tìm được khi đánh bại tu sĩ cảnh giới phù hợp. Lấy Mộc sinh Hỏa, lấy hai mạch đồng điều làm căn cơ. Khi đặt trên kinh mạch và có Đạo Lữ đang Đồng Hành: khí huyết tối đa, thân pháp, thần thức trong trận ×1,5; sát thương ×1,65; đột phá cộng 50 điểm phần trăm (tối đa 95%).",
+  "Divine Grade Fire–Wood Mind Art, which can be found by defeating cultivators of a suitable realm. It takes Wood nourishing Fire as its foundation, with two meridians in the same rhythm as its root. When placed on the meridians with a Dao Companion travelling beside you: combat max HP, Agility and Divine Sense ×1.5; damage ×1.65; breakthrough chance +50 percentage points (max 95%).",
+  "神品火木系心法，击败相应境界的修士时可获得。以木生火为根基，以两脉同调为本。置于经脉上且有道侣同行时：战斗中气血上限、身法、神识×1.5；伤害×1.65；突破几率增加50个百分点（上限95%）。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/items/van_kiep_tien_tai_van_linh.yaml",
+  "item.van_kiep_tien_tai_bach_linh_dong_tam_boi",
+  "mo_ta",
+  "Pháp khí hộ thân, có thể phối hợp với Bách Linh Dưỡng Mạch Quyết để tăng nhẹ khí huyết tối đa trong trận. Không tăng chỉ số nếu chỉ cất trong túi.",
+  "A protective artifact that can pair with the Hundred Spirits Meridian-Nurturing Art to slightly raise combat max HP. It grants no stats if it is merely kept in your bag.",
+  "护身法器，可与百灵养脉诀搭配，略微提升战斗中的气血上限。仅放在背包中不会提供任何属性。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/items/van_kiep_tien_tai_van_linh.yaml",
+  "item.van_kiep_tien_tai_huyen_vu_ho_menh_giap",
+  "mo_ta",
+  "Pháp bảo trọng thủ, hộ thể và khí huyết. Khi kết hợp Huyền Quy Hậu Thổ Kinh, tăng nhẹ khí huyết tối đa trong trận.",
+  "A heavy-defense artifact that provides body protection and vitality. When combined with the Mystic Tortoise Thick-Earth Sutra, it slightly raises combat max HP.",
+  "重防法宝，提供护体与气血。与玄龟后土经搭配时，略微提升战斗中的气血上限。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/items/van_kiep_tien_tai_van_linh.yaml",
+  "item.van_kiep_tien_tai_song_sinh_truong_menh_dang",
+  "mo_ta",
+  "Bảo vật hộ mệnh của Đạo Lữ, bị động có hiệu lực khi luyện hóa. Chỉ khi có NPC Đạo Lữ thực sự đồng hành mới cộng hưởng thêm 4% khí huyết tối đa trong trận; không tác động NPC, không tăng Song Tu.",
+  "A Dao Companion's life-guarding treasure whose passive takes effect once refined. Only when a Dao Companion NPC is genuinely travelling beside you does it add an extra 4% combat max HP; it does not affect NPCs and does not boost Dual Cultivation.",
+  "道侣的护命至宝，炼化后被动生效。仅当有道侣NPC真正与你同行时，才会额外增加4%的战斗气血上限；对NPC无效，也不提升双修。"
+ ]
+]

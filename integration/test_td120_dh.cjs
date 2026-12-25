@@ -7,7 +7,7 @@ const root='van_kiep_tien_tai',said=[];
 const core={'kernel/context':{LoiNguoiChoi:Error,baoNguoiChoi:(c,m)=>said.push(m)},'familiar/pet':{currentMonth:(nam)=>Math.floor(nam*12)}};
 const mod=new Proxy({options:{am_thuc:false},addAction(n,f){actions.set(n,f)},addTickHook(f){ticks.push(f)}},{get:(t,k)=>k in t?t[k]:(()=>{})});
 window.tuTienMods[0].boot({game:{},core,content:{npc:new Map(),items:new Map(),enemies:new Map()}},mod);
-const run={seed:'S',kiep:1,nam:100.2,nhanVat:{familiars:[]},
+const run={seed:'S',kiep:1,nam:100.2,nhanVat:{tuoi:30,familiars:[]},
   npc:{a:{ten:'An',song:true,gioiTinh:'nu',danhPhan:'dao_lu',namSinh:60,haoCam:80},b:{ten:'Bình',song:true,gioiTinh:'nam',danhPhan:'dao_lu',namSinh:60,haoCam:20},
        c:{ten:'Cũ',song:true,gioiTinh:'nu',danhPhan:'dao_lu',namSinh:50},t:{ten:'Tri',song:true,gioiTinh:'nam',danhPhan:'tri_ky',namSinh:60,haoCam:90}},modData:{[root]:{}}};
 const h=()=>({data:()=>run.modData[root],setData:d=>run.modData[root]=JSON.parse(JSON.stringify(d)),random:()=>0.5});

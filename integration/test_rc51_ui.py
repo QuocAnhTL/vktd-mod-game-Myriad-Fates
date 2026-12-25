@@ -29,8 +29,9 @@ with sync_playwright() as p:
         acts = [c for c in calls if c[0]=='action']
         assert acts[-1][2]=='ly_long_tri_giac_rc51' and acts[-1][3]['kind']=='om', acts
         assert ['modal','Ly Long · Ôm'] in calls, calls
-        img = page.locator('img[alt="Ly Long · Ôm"]')
-        assert img.count()==0 or 'ly_long_nu_hug.webp' in img.get_attribute('src')
+        # Ảnh ngoài mạng có thể lỗi và tự gỡ bất cứ lúc nào, nên đọc một lượt trong trang.
+        srcs = page.evaluate("[...document.querySelectorAll('img')].filter(x=>x.alt==='Ly Long · Ôm').map(x=>x.getAttribute('src')||'')")
+        assert all('ly_long_nu_hug.webp' in s for s in srcs), srcs
         # chọn Sói: ẩn phần Tri giác
         box.locator('select').select_option('S1'); page.wait_for_timeout(100)
         assert not tg.is_visible()

@@ -1,0 +1,23 @@
+# Lưu ý đo trên game thật (0.3.5 – 0.3.5e, 24–25/12/2026)
+
+Những chỗ khung giả lập từng làm sai nên mod "đạt test" mà vào game không chạy. Ai sửa mã (người hay AI) đọc trước.
+
+| Chủ đề | Thực tế trong game |
+|---|---|
+| Gọi hành động | `tt.game.modAction(...)` chạy đồng bộ và **luôn trả `undefined`**, kể cả khi bị từ chối (game tự hiện hộp thoại). Muốn biết có thành công không thì so state trước / sau. |
+| Nút `kit.button` | Trả `<span>` bọc `<button>`, và vẽ trễ một nhịp. Gán `.disabled` lên kết quả không khóa được gì; truyền `disabled` lúc tạo. |
+| Năm | `run.nam` có phần lẻ (1013,02). Dùng `vktYear()` khi so "mỗi năm một lần". |
+| Nhịp thời gian | `addTickHook` chỉ chạy khi lịch qua năm chia hết cho 5. Nhịp mỗi năm của mod nằm ở `vktBeat` (compose). |
+| Người đồng hành | `run.companions = [{npc, den}]`. `run.dongHanh` không còn. Dùng `vktCompanions(run)`. |
+| Danh phận | Mã thật: `dao_lu`, `concubine`, `con`, `chau`, `father`, `mother`, `elder_sibling`, `younger_sibling`, `mentor`, `hiem_khich`, `ke_thu`, `tu_thu`… Dùng `vktBond`, `vktNames.bond()`. |
+| Mã vật phẩm | Đồ chế tạo, mua ở tiệm có đuôi hạng (`item.x~low`, `~top`…). Đếm / trừ bằng `vktBag`. Đồ giả là `item.do_gia~of_…`, không tính là đồ thật. |
+| `statFactor` | Là lượng cộng / trừ một chỉ số gốc, không phải hệ số nhân. Nhân chỉ số trong trận thì dùng `playerSheet`. |
+| Thể chất | Phải nằm trong `content/the_chat/*.yaml` mới được nạp. |
+| Hóa Hình | Cờ `transformed`, bật khi độ kiếp lên Nguyên Anh. |
+| Chuyện tình cảm | Game đòi cả hai từ 18 tuổi; mỗi kiếp bắt đầu lúc 12 tuổi. Mod chốt ở `vktAdultOnly` (compose). |
+| Tên người ở bản EN/ZH | Người có sẵn: `tt.content.npc.get(id).ten`. Người sinh trong kiếp: `core['character/person_name'].personName(n)`. Dùng `vktI18n.nameOf()`. |
+| Bảng mod | Hộp thoại của game phủ lên bảng mod. Mở từ thẻ NPC / màn Nhân vật thì qua `vktTienDuyenHub.showPanel()`. |
+| Cờ nạp mod | `localStorage['tu-tien:mods.booting']` có từ trước khi nạp mod tới lúc vào xong (~2 giây). Còn cờ thì lần sau game chạy không có mod. Xem `vktBootGuard` (notice). |
+| Trận đấu | `combatEnd` phát `{result, enemies}` lúc sự kiện vẫn đang mở; `enemies` chứa id NPC nếu đánh người thật. |
+
+Khung giả lập `integration/khung_gia_lap.cjs` đã sửa theo bảng này. Thấy game khác khung thì sửa khung trước, rồi mới sửa mod.

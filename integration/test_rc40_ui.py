@@ -9,7 +9,7 @@ fixture=r'''()=>{
  window.logs=[];window.panels=new Map();window.listeners=new Set();window.calls=[];window.prefWrites=[];
  const storage=new Map();Object.defineProperty(window,'localStorage',{configurable:true,value:{getItem:k=>storage.get(k)??null,setItem(k,v){prefWrites.push(k);storage.set(k,v)},removeItem:k=>storage.delete(k)}});
  const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
- const kit=new Proxy({button(o){const b=el('button',o.text);b.onclick=o.onClick;return b;},section(o){return el('h3',o.title)},modal(o){calls.push(['modal',o.title]);let e=el('div');document.body.append(e);o.mount?.(e);return {close(){e.remove()}};}},{get(t,k){return t[k]||((o={})=>el('div',o.text||o.title));}});
+ const kit=new Proxy({button(o){const b=el('button',o.text),x=el('span');x.className='mod-kit mod-kit-button';b.disabled=!!o.disabled;b.onclick=o.onClick;setTimeout(()=>x.append(b),0);return x;/* game thật: vỏ <span>, nút vẽ trễ một nhịp */},section(o){return el('h3',o.title)},row(o){const d=el('div'),a=el('span',o.label),b=el('b',o.value);d.className='mod-kit mod-kit-row';a.className='hud-phu';setTimeout(()=>d.append(a,b),0);return d;},modal(o){calls.push(['modal',o.title]);let e=el('div');document.body.append(e);o.mount?.(e);return {close(){e.remove()}};}},{get(t,k){return t[k]||((o={})=>el('div',o.text||o.title));}});
  const ui={kit,toast(t){calls.push(['toast',t]);},confirm(){return Promise.resolve(true)},gamePanel(){calls.push(['native'])}};
  window.state={run:null};window.tt={on(){return()=>{}},state:()=>state,subscribe(f){listeners.add(f);return()=>listeners.delete(f)},ui,core:{'kernel/realms':{tenCanhGioi:()=> 'Hóa Thần Hậu kỳ'}},content:{items:new Map(),enemies:new Map(),npc:new Map()},game:{modAction(...args){calls.push(['action',...args]);return {ok:true}}},hud:{getState:()=>({}),subscribe(){return()=>{}}},mods:[]};
  window.mod={options:{},ui:{...ui,addPanel(d){panels.set(d.id,d)},addSlot(){},addDock(){return {setValue(){}}},openPanel(id){calls.push(['panel',id])}},log(...x){logs.push(x.map(String).join(' '))}};
@@ -83,7 +83,7 @@ with sync_playwright() as p:
 window.testAdapter=vkt40UiAdapter({confirm(){return new Promise(resolve=>window.resolveConfirm=resolve);},kit:{modal(){window.modalOpened=true;return {};}}});''')
     page.evaluate('window.testConfirm=testAdapter.confirm({title:"test"}) && true');assert not page.locator('.window').is_visible()
     page.evaluate('resolveConfirm(true)');page.wait_for_function('vktTienDuyenHub.active()');assert page.locator('.window').is_visible()
-    page.evaluate('testAdapter.kit.modal({})');assert page.evaluate('window.modalOpened');assert not page.locator('.window').is_visible()
+    page.evaluate('testAdapter.kit.modal({})');assert page.evaluate('window.modalOpened')  # RC84: trung tâm chỉ lùi khi game thật sự mở hộp thoại (test_rc84_ui.py)
     assert not errs,errs
     mobile,merrs=setup(browser,390,844);mobile.get_by_role('button',name='Mở Trung tâm Tiên Duyên',exact=True).click();check_bounds(mobile)
     mobile.screenshot(path=str(r.parent/'RC40_giao_dien_mobile.png'))

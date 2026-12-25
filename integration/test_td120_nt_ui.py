@@ -13,7 +13,7 @@ with sync_playwright() as p:
         page.evaluate("()=>{const el=document.createElement('div');el.id='bep';document.body.append(el);panels.get('bep_linh').mount(el);}")
         page.locator('#bep').get_by_role('button',name='Yến tiệc').click();page.wait_for_timeout(150)
         kinds=page.evaluate("[...document.querySelectorAll('#bep [data-vkt-nt]')].map(x=>x.dataset.vktNt)");assert kinds==['gia','hon','tong','dau_bep','tuu_lau'],kinds
-        gia=page.locator('#bep [data-vkt-nt="gia"]');assert 'Sẽ dùng: Cháo Linh Túc, Cháo Linh Túc, Cháo Linh Túc' in gia.inner_text(), gia.inner_text()
+        gia=page.locator('#bep [data-vkt-nt="gia"]');assert 'Sẽ dùng: Cháo Linh Túc ×3.' in gia.inner_text(), gia.inner_text()
         assert 'Cần đã lập tông' in page.locator('#bep [data-vkt-nt="tong"]').inner_text()
         assert page.locator('#bep [data-vkt-nt="tuu_lau"] button').is_disabled()
         page.locator('#bep').get_by_role('button',name='Tặng NPC').click();page.wait_for_timeout(150)

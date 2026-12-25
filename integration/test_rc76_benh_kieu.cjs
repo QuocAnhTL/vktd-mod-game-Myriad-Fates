@@ -8,7 +8,7 @@ const core={'kernel/context':{LoiNguoiChoi:Error,baoNguoiChoi:(c,m)=>said.push(m
 const mod={options:{},ui:{},log(){},patchContent(){},addEffect(){},addCondition(){},setBalance(){},addAction(n,f){actions.set(n,f)},addTickHook(f){ticks.push(f)},modify(){}};
 window.tuTienMods[0].boot({game:{},core,content:{npc:new Map(),items:new Map(),enemies:new Map()}},mod);
 const mk=(x)=>({ten:'NPC',song:true,gioiTinh:'nu',namSinh:20,danhPhan:'quen_biet',...x});
-const run={seed:'S',kiep:1,nam:100,nhanVat:{familiars:[]},npc:{a:mk({ten:'A',danhPhan:'bang_huu'}),b:mk({ten:'B',danhPhan:'bang_huu',gioiTinh:'nam'}),
+const run={seed:'S',kiep:1,nam:100,nhanVat:{tuoi:30,familiars:[]},npc:{a:mk({ten:'A',danhPhan:'bang_huu'}),b:mk({ten:'B',danhPhan:'bang_huu',gioiTinh:'nam'}),
   c:mk({ten:'C',danhPhan:'tri_ky'}),kid:mk({ten:'Nhỏ',danhPhan:'bang_huu',namSinh:95}),q:mk({ten:'Q'})},
   modData:{[root]:{},vkt_ta_mach:{captiveHistory:{b:{outcome:'chuoc'}}}}};
 let seq=[];const rnd=()=>seq.length?seq.shift():0.99;

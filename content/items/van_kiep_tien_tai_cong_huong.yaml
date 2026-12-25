@@ -20,7 +20,8 @@
     dot_pha: 0.06
   gia: 185000
   mo_ta: 'Băng–Thủy tâm pháp, có cơ hội nhận từ chiến lợi phẩm tu sĩ. Khi đặt trên Kinh Mạch và Đạo Lữ thật sự đồng
-    hành: chỉ số ×1,4, sát thương ×1,4 và cộng 25 điểm phần trăm xác suất đột phá (tối đa 95%).'
+    hành: khí huyết tối đa, thân pháp, thần thức trong trận ×1,4; sát thương ×1,4; đột phá cộng 25 điểm phần
+    trăm (tối đa 95%).'
 - id: item.van_kiep_tien_tai_am_duong_luong_nghi
   ten: Âm Dương Lưỡng Nghi Kinh
   loai: cong_phap
@@ -43,5 +44,5 @@
       dao_tam: 3
   gia: 230000
   mo_ta: 'Âm–Dương cộng tu tâm pháp hiếm, có cơ hội nhận từ chiến lợi phẩm tu sĩ cảnh giới cao. Dùng Âm và Hỏa thể
-    hiện hai cực âm dương. Khi đặt trên Kinh Mạch và Đạo Lữ thật sự đồng hành: chỉ số ×1,35, sát thương ×1,35 và
-    cộng 30 điểm phần trăm xác suất đột phá (tối đa 95%).'
+    hiện hai cực âm dương. Khi đặt trên Kinh Mạch và Đạo Lữ thật sự đồng hành: khí huyết tối đa, thân pháp, thần
+    thức trong trận ×1,35; sát thương ×1,35; đột phá cộng 30 điểm phần trăm (tối đa 95%).'

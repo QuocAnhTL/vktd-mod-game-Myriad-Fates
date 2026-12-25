@@ -35,7 +35,7 @@ assert.throws(()=>act('vkt_ta_mach_bat_giu',A('nho')),/trưởng thành/);
 act('vkt_ta_mach_bat_giu',A('foe'));
 let c=D().captives.foe;
 assert.equal(c.stage,'ap_giai');assert.equal(c.faction,'chanh');assert.equal(c.core,true);assert.equal(c.gender,'nu');assert.equal(c.hatred,60);
-jeq(run.npc.foe.modJob,{mod:'van_kiep_tien_tai',label:'Giam giữ Tà Mạch',until:71});
+jeq(run.npc.foe.modJob,{mod:'van_kiep_tien_tai',label:'Giam giữ Tà Mạch',until:76});
 assert.equal(D().captureChances.foe,undefined,'dùng hết cơ hội');assert.equal(D().heat,6);
 // Dịch ước không nhận người đang bị giữ
 assert.throws(()=>act('vkt_ta_mach_ky_uoc',A('foe')),/kẻ thù|đang có việc/);
@@ -45,7 +45,7 @@ assert.throws(()=>act('vkt_ta_mach_giam_giu',A('foe',{act:'chua_thuong'})),/áp 
 R=0.95;act('vkt_ta_mach_bat_giu',A('tu'));assert.equal(D().captives.tu,undefined);assert.match(lastJ().title,/bất thành/);
 R=0.2;
 // sang năm: áp giải → mới bắt về, gia hạn giữ người, chưa đào thoát (R=0.2 ≥ 0.165)
-tickYear();c=D().captives.foe;assert.equal(c.stage,'moi_bat');assert.equal(run.npc.foe.modJob.until,72);
+tickYear();c=D().captives.foe;assert.equal(c.stage,'moi_bat');assert.equal(run.npc.foe.modJob.until,77);
 // tra khảo: +linh thạch, thù hận tăng, chuyển sang giam
 const gold=run.nhanVat.linhThach;act('vkt_ta_mach_giam_giu',A('foe',{act:'tra_khao'}));c=D().captives.foe;
 assert(run.nhanVat.linhThach>gold);assert.equal(c.stage,'giam');assert.equal(c.hatred,60-2+12);

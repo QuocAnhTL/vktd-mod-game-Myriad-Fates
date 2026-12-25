@@ -24,15 +24,52 @@
     }
   };
   if (typeof window !== 'undefined') window.vktAlive = vktAlive;
+  // RC84: game chỉ gọi addTickHook khi lịch bước qua năm chia hết cho 5 (kernel/time.NHIP_GOC = 5, đo trên game 0.3.5), còn cả mod
+  // viết theo "mỗi năm": vụ nghị sự hạn 2 năm bị trưởng lão quyết trước khi kịp thấy, lời nhắc nghị sự gần như không bao giờ hiện,
+  // Bệnh Kiều bỏ đi không báo trước… Mod tự gõ nhịp khi sang năm mới. Mọi móc đều nhớ năm đã xử lần cuối nên gõ thêm không cộng đôi.
+  const vktBeat = {
+    hooks: [], key: '', year: NaN, timer: 0,
+    run(ctx, args, h) {
+      const run = ctx?.run;
+      if (run?.nhanVat && args?.seed === run.seed && args?.kiep === run.kiep) for (const fn of vktBeat.hooks) fn(ctx, 1, h);
+      return 'khong_tick';
+    },
+    start(tt) {
+      const now = () => { try { return tt.state?.()?.run; } catch (_) { return undefined; } };
+      const seen = run => run.seed + ':' + run.kiep === vktBeat.key && vktYear(run.nam) === vktBeat.year;
+      const look = () => {
+        vktBeat.timer = 0;
+        const run = now();
+        if (!run?.nhanVat || !Number.isFinite(vktYear(run.nam)) || vktAlive.off || seen(run)) return;
+        // Đang giữa sự kiện, trận đánh, hết kiếp hoặc game còn chạy dở quãng thời gian dài: đợi lần đổi trạng thái sau.
+        if (run.active || run.tran || run.over || run.ketThuc || tt.game?.stepping) return;
+        vktBeat.key = run.seed + ':' + run.kiep; vktBeat.year = vktYear(run.nam);
+        try { tt.game.modAction(ROOT_ID, 'vkt_nhip_nam', { seed: run.seed, kiep: run.kiep }); }
+        catch (e) { vktNotice.error('nhip-nam', e, tt); }
+      };
+      const ask = () => { const run = now(); if (run?.nhanVat && !vktBeat.timer && !seen(run)) vktBeat.timer = setTimeout(look, 250); };
+      try { tt.subscribe?.(ask); } catch (_) { /* thiếu subscribe: vẫn còn nhịp 5 năm của game */ }
+      ask();
+    }
+  };
+  // RC84: trên game thật, modAction LUÔN trả undefined: hành động bị từ chối (LoiNguoiChoi) chỉ hiện hộp thoại của game,
+  // không ném lỗi và không trả false. Vì vậy trước đây mọi nút đều báo "Đã…" dù game vừa từ chối.
+  // Mỗi lần gọi có một phiếu; chính hành động đánh dấu phiếu khi chạy xong, nơi gọi nhận false nếu bị từ chối.
+  const vktCalls = [];
   function routeGame(tt, enabled, readyUi) {
     // Native story/receipt dialogs are painted by the game, below our fixed overlay.
     // Close only for these explicit user actions, before dispatch; never replay the action.
     const nativeDialogActions = new Set(['npc_song_tu','linh_thu_song_tu','tuc_can_song_tu_2014','khung_duyen_song_tu_2018']);
     const dispatch = (owner, name, args) => {
       if(readyUi && owner===ROOT_ID && nativeDialogActions.has(name) && typeof window!=='undefined' && window.vktTienDuyenHub?.active()) window.vktTienDuyenHub.close();
-      const done = tt.game.modAction(enabled.some(c => c.entry.id === owner) ? ROOT_ID : owner, name, args);
-      if (typeof done?.then === 'function') done.then(() => vktAlive.check(tt), () => vktAlive.check(tt)); else vktAlive.check(tt);
-      return done;
+      const to = enabled.some(c => c.entry.id === owner) ? ROOT_ID : owner;
+      const call = { called: false, ok: false };
+      let done;
+      vktCalls.push(call);
+      try { done = tt.game.modAction(to, name, args); } finally { vktCalls.splice(vktCalls.lastIndexOf(call), 1); }
+      if (typeof done?.then === 'function') { done.then(() => vktAlive.check(tt), () => vktAlive.check(tt)); return done; }
+      vktAlive.check(tt);
+      return to === ROOT_ID && done === undefined && !call.ok ? false : done;
     };
     const game = new Proxy({}, {get(_, key) {
       if (key === 'modAction') return dispatch;
@@ -54,7 +91,7 @@
     // Game chỉ coi cờ giữ việc là hiệu lực khi mod ghi trong đó đang chạy (isModActive); mod con không phải mod thật.
     // Tà Mạch ghi cờ bằng ID gói mẹ (kèm nhãn riêng); cờ cũ mang ID mod con vẫn được gỡ.
     const jobOwner = owner === 'vkt_ta_mach' ? ROOT_ID : owner;
-    const jobLabel = 'Dịch ước Tà Mạch';
+    const jobLabels = ['Dịch ước Tà Mạch', 'Giam giữ Tà Mạch']; // RC84: thiếu nhãn Giam giữ nên thả người rồi game vẫn thấy người ấy đang bận
     function hooks(ctx, hookName) {
       const npc = tt.core?.['character/mod_npc'];
       return {
@@ -71,7 +108,7 @@
         releaseNpc: npc?.releaseNpc && (id => {
           if (jobOwner !== owner) {
             const job = ctx.run.npc?.[id]?.modJob;
-            if (job && job.mod === jobOwner && job.label === jobLabel) npc.releaseNpc(ctx, jobOwner, id);
+            if (job && job.mod === jobOwner && jobLabels.includes(job.label)) npc.releaseNpc(ctx, jobOwner, id);
           }
           npc.releaseNpc(ctx, owner, id);
         })
@@ -112,14 +149,14 @@
     const hub=()=>typeof window!=='undefined'?window.vktTienDuyenHub:null;
     const kit=ui.kit && new Proxy({}, {get(_,key){
       const val=ui.kit[key];if(typeof val!=='function')return val;
-      if(key==='modal')return (...args)=>{if(hub()?.active())hub().close();return val.apply(ui.kit,args);};
+      // RC84: không đóng trung tâm khi mở cửa sổ con nữa; trung tâm tự lùi ra và hiện lại khi cửa sổ con khép (rc39_hub).
       return val.bind(ui.kit);
     }});
     return new Proxy({}, {get(_,key){
       if(key==='kit')return kit;
       const val=ui[key];if(typeof val!=='function')return val;
       if(key==='addPanel'&&defs)return decl=>{const result=val.call(ui,decl);if(decl?.id&&typeof decl.mount==='function')defs.set(decl.id,decl);return result;};
-      if(key==='openPanel')return (id,...args)=>{if(hub()?.navigatePanel(id))return; if(hub()?.active())hub().close();return val.call(ui,id,...args);};
+      if(key==='openPanel')return (id,page)=>{if(hub()?.navigatePanel(id,page)||hub()?.showPanel?.(id,page))return; if(hub()?.active())hub().close();return val.call(ui,id);};
       if(key==='gamePanel')return (...args)=>{if(hub()?.active())hub().close();return val.apply(ui,args);};
       if(key==='confirm')return (...args)=>{
         const restore=hub()?.active()?hub().suspend():()=>{};
@@ -134,6 +171,41 @@
   // - hành động, hiệu ứng: đổi thành LoiNguoiChoi → game vẫn hoàn tác thao tác đó và báo người chơi, mod chạy tiếp;
   // - nhịp thời gian: bỏ qua phần bị lỗi, không làm hỏng lượt bế quan / di chuyển; báo một lần;
   // - modifier giữ nguyên giá trị của game; điều kiện coi như không thỏa.
+  // RC84: chốt tuổi duy nhất cho mọi hành động tình cảm / thân mật. Game 0.3.5 (24/12) đòi CẢ HAI từ 18 tuổi; mỗi kiếp bắt đầu lúc 12 tuổi.
+  // Giao diện đã ẩn trước, nhưng hành động vẫn tự kiểm ở đây để không nút hay mod phụ nào lách được.
+  const vktAdultOnly = (() => {
+    const npc = key => args => args?.[key], none = () => undefined;
+    const list = {
+      npc_dao_lu: npc('id'), npc_song_tu: npc('id'), khung_duyen_song_tu_2018: none, linh_thu_dao_lu: none, linh_thu_song_tu: none,
+      linh_thu_yeu_cau_than_mat: none, dao_lu_yeu_cau_tuong_tac: npc('id'), tuc_can_day_dao_lu_2014: npc('id'), tuc_can_song_tu_2014: npc('id'),
+      npc_tang_dong_sinh_an: npc('id'), dong_sinh_cau_tu_2016: npc('id'), linh_thu_dong_sinh_an: none, gia_that_xep_thiep_that_2014: npc('id'),
+      benh_kieu_tuong_tac_rc76: npc('npcId'), td120_event: args => args?.kind === 'dream' ? undefined : args?.id,
+      le_hoi_rc77: npc('npcId'), dai_hon_rc77: npc('npcId'), dai_hon_td120: npc('npcId'), tien_kiep_rc77: npc('link'),
+      mong_anh_tri_giac_rc77: none, ly_long_tri_giac_rc51: none, ngu_thu_chuong_4_20: none, ngu_thu_chuong_5_20: none,
+      vkt_ta_mach_duyen_su_mon: npc('npcId'), vkt_ta_mach_giam_giu: npc('npcId')
+    };
+    // Bỏ qua các bước không tình cảm của cùng một hành động (rời đi, trả tự do, chăm vết thương…).
+    const plain = (name, args) => (name === 'td120_event' && args?.kind === 'leave')
+      || (name === 'vkt_ta_mach_giam_giu' && !['xoa_dau', 'om', 'goi_dui'].includes(args?.act));
+    const reason = (name, ctx, args) => {
+      if (!Object.prototype.hasOwnProperty.call(list, name) || plain(name, args)) return '';
+      const run = ctx?.run;
+      if (!run?.nhanVat) return '';
+      const age = Number(run.nhanVat.tuoi);
+      if (!Number.isFinite(age) || age < 18) return 'Chỉ mở khi nhân vật đủ 18 tuổi (theo luật của game).';
+      const id = list[name](args), n = typeof id === 'string' && id ? run.npc?.[id] : null;
+      if (n && !(Number(run.nam) - Number(n.namSinh) >= 18)) return 'Người này chưa đủ 18 tuổi hoặc chưa rõ tuổi (theo luật của game).';
+      return '';
+    };
+    return {
+      reason,
+      guard: (name, fn, playerError) => !Object.prototype.hasOwnProperty.call(list, name) ? fn : function (ctx, args, ...rest) {
+        const why = reason(name, ctx, args);
+        if (why) { const Player = playerError(); throw typeof Player === 'function' ? new Player(why) : new Error(why); }
+        return fn.call(this, ctx, args, ...rest);
+      }
+    };
+  })();
   function guardMod(tt, mod) {
     const playerError = () => tt?.core?.['kernel/context']?.LoiNguoiChoi || tt?.core?.index?.LoiNguoiChoi;
     const wrap = (where, fn) => function (...args) {
@@ -178,8 +250,17 @@
     const target = mod;
     return new Proxy({}, { has(_, key) { return key in target; }, get(_, key) {
       const v = target[key];
-      if (key === 'addAction' && typeof v === 'function') return (name, fn) => v.call(target, name, wrap('action:' + name, fn));
-      if (key === 'addTickHook' && typeof v === 'function') return (fn) => v.call(target, soft('tick', fn));
+      if (key === 'addAction' && typeof v === 'function') return (name, fn) => {
+        const run = wrap('action:' + name, vktAdultOnly.guard(name, fn, playerError));
+        return v.call(target, name, function (...args) {
+          const call = vktCalls[vktCalls.length - 1];
+          if (call) call.called = true;
+          const out = run.apply(this, args);
+          if (call) call.ok = true;
+          return out;
+        });
+      };
+      if (key === 'addTickHook' && typeof v === 'function') return (fn) => { const safe = soft('tick', fn); vktBeat.hooks.push(safe); return v.call(target, safe); };
       if (key === 'modify' && typeof v === 'function') return (point, fn, ...rest) => v.call(target, point, soft('modify:' + point, input => checked(point, input?.value, fn(input)), input => input?.value), ...rest);
       if (key === 'addCondition' && typeof v === 'function') return (name, fn, opts) => v.call(target, name, soft('condition:' + name, fn, () => false), opts);
       if (key === 'addEffect' && typeof v === 'function') return (name, fn, opts) => v.call(target, name, wrap('effect:' + name, fn), opts);
@@ -187,7 +268,8 @@
     } });
   }
   function start(phase, tt, mod) {
-    if (phase === 'boot') mod = guardMod(tt, mod);
+    if (phase === 'boot') { vktBeat.hooks.length = 0; vktBootGuard.use(mod.options?.chong_ket_nap); mod = guardMod(tt, mod); }
+    else if (phase === 'ready') vktBootGuard.done();
     if (phase === 'boot') vktI18n.registerBoot(mod);
     const enabled = children.filter(child => isOn(child, mod));
     const defs=new Map();
@@ -201,6 +283,11 @@
       try { return fn(); } catch (e) { failed.push(name); vktNotice.error('ready:' + name, e, tt); try { mod.log('[Tiên Duyên] Lỗi khởi động ' + name + ':', String(e?.stack || e)); } catch (_) {} return undefined; }
     };
     step('Tiên Tài', () => base[phase](routed, parent));
+    // RC84: thẻ "Mod" ở màn Nhân vật trước đây chỉ có một nút Bếp Linh; thêm lối vào trung tâm, đăng ký trước mod phụ để đứng đầu.
+    if (phase === 'ready') step('Thẻ Nhân vật', () => mod.ui?.addSlot?.('characterTab', { id: 'tien_duyen_trung_tam', title: 'Tiên Duyên', mount(el) {
+      const note = document.createElement('p'); note.textContent = 'Đạo Lữ, linh thú, gia thất, Khai Tông, Tà Mạch và Ngự Trù trong một bảng.'; note.style.margin = '6px 0 12px';
+      el.append(tt.ui.kit.button({ text: 'Mở Trung tâm Tiên Duyên', kind: 'chinh', onClick: () => window.vktTienDuyenHub?.open?.() }), note);
+    } }));
     for (const {entry, label} of enabled) step(label, () => entry[phase](routed, childHandle(routed, parent, entry.id)));
     // Keep static food effects and added realms declared even when their optional UI
     // is disabled: otherwise existing item ids/realm save data become invalid.
@@ -215,11 +302,12 @@
     if (enabled.some(c=>c.option==='ta_mach')) step('Đoạt Xá & Huyết Tế', () => rc37Dark[phase](routed,childHandle(routed,parent,'vkt_ta_mach')));
     if (enabled.some(c=>c.option==='khai_tong')) step('Thương Phường', () => rc37Shops[phase](routed,childHandle(routed,parent,'van_kiep_khai_tong_lap_thanh')));
     if (phase === 'boot') parent.addTickHook(ctx => vktCouncil.tick(ctx));
+    if (phase === 'boot') parent.addAction('vkt_nhip_nam', vktBeat.run);
     if (phase !== 'ready') return;
     vktCouncil.setToast(text => mod.ui?.toast?.(text));
     parent.ui.addPanel({
       id: 'dien_nghi_su_rc46', title: 'Điện Nghị Sự', fab: false,
-      mount(el) { return vktCouncilMount(el, tt, mod); }
+      mount(el) { return vktCouncilMount(el, tt, parent); } // RC84: qua adapter, để "Mở bảng Khai Tông" chuyển trang ngay trong trung tâm
     });
     parent.ui.addPanel({
       id: 'mod_phu', title: 'Bật/tắt mod phụ', fab: false,
@@ -234,9 +322,10 @@
       mount(el) { vktI18n.mountPanel(el, tt); }
     });
     step('Cập nhật', () => vktUpdateAutoCheck(tt, mod));
-    step('Bản dịch', () => vktI18n.start());
+    step('Bản dịch', () => { vktI18n.start(); vktI18n.usePeople(tt); });
     installVkt39Hub(tt, mod, defs);
     vktAlive.check(tt);
+    vktBeat.start(tt);
     try { let run; tt.subscribe?.(() => { const now = tt.state?.()?.run; if (now === run) return; run = now; vktAlive.check(tt); }); } catch (_) { /* thiếu subscribe: vẫn kiểm sau mỗi hành động */ }
     if (failed.length) try { mod.ui?.toast?.('Tiên Duyên: ' + failed.join(', ') + ' không khởi động được. Vào Trung tâm Tiên Duyên để sao chép báo lỗi.'); } catch (_) {}
   }

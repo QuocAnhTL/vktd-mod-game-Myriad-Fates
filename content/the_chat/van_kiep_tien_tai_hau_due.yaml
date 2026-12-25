@@ -1,0 +1,125 @@
+# RC84 · Bảy thể chất huyết duệ của con Linh thú Hóa Hình (Đồng Sinh Đan). ti_le: 0 = không bao giờ ra ngẫu nhiên khi chuyển sinh.
+- id: the_chat.van_kiep_tien_tai_hau_due_thien_ho
+  ten: "Thiên Hồ Linh Thể"
+  mo_ta: "Hậu duệ Hồ tộc: thần thức tinh tế, tâm trí vững trước mê hoặc."
+  ti_le: 0
+  khuon: |
+    . . f 4 e 4 5 . .
+    . d 3 2 2 2 3 3 .
+    5 3 2 1 1 1 2 3 5
+    4 2 1 0 0 0 1 c 4
+    4 2 1 0 D 0 1 2 4
+    4 2 1 0 0 0 1 2 4
+    5 3 2 1 b 1 2 3 5
+    . 3 3 2 2 2 3 3 .
+    . . 5 4 e 4 5 . .
+  dac_tinh:
+    khang_hieu_ung: 0.08
+    uy_luc_he:
+      am: 0.06
+- id: the_chat.van_kiep_tien_tai_hau_due_nguyet_lang
+  ten: "Nguyệt Lang Chi Thể"
+  mo_ta: "Hậu duệ Ngân Nguyệt Lang: thân pháp và sức chịu đựng bền bỉ."
+  ti_le: 0
+  khuon: |
+    . . f 4 e 4 5 . .
+    . d 3 2 2 2 3 3 .
+    5 3 2 1 1 1 2 3 5
+    4 2 1 0 0 0 1 c 4
+    4 2 1 0 D 0 1 2 4
+    4 2 1 0 0 0 1 2 4
+    5 3 2 1 b 1 2 3 5
+    . 3 3 2 2 2 3 3 .
+    . . 5 4 e 4 5 . .
+  dac_tinh:
+    khi_huyet: 0.06
+    khang_hieu_ung: 0.05
+- id: the_chat.van_kiep_tien_tai_hau_due_linh_xa
+  ten: "Bích Xà Linh Thể"
+  mo_ta: "Hậu duệ Linh Xà: thân thể dẻo dai, có sức chống độc."
+  ti_le: 0
+  khuon: |
+    . . f 4 e 4 5 . .
+    . d 3 2 2 2 3 3 .
+    5 3 2 1 1 1 2 3 5
+    4 2 1 0 0 0 1 c 4
+    4 2 1 0 D 0 1 2 4
+    4 2 1 0 0 0 1 2 4
+    5 3 2 1 b 1 2 3 5
+    . 3 3 2 2 2 3 3 .
+    . . 5 4 e 4 5 . .
+  dac_tinh:
+    khang_doc: 0.1
+    khi_huyet: 0.04
+- id: the_chat.van_kiep_tien_tai_hau_due_huyen_quy
+  ten: "Huyền Quy Chân Thể"
+  mo_ta: "Hậu duệ Huyền Quy: pháp thể bền chắc, linh khí thủy hệ lưu chuyển."
+  ti_le: 0
+  khuon: |
+    . . f 4 e 4 5 . .
+    . d 3 2 2 2 3 3 .
+    5 3 2 1 1 1 2 3 5
+    4 2 1 0 0 0 1 c 4
+    4 2 1 0 D 0 1 2 4
+    4 2 1 0 0 0 1 2 4
+    5 3 2 1 b 1 2 3 5
+    . 3 3 2 2 2 3 3 .
+    . . 5 4 e 4 5 . .
+  dac_tinh:
+    ho_the: 0.06
+    uy_luc_he:
+      thuy: 0.05
+- id: the_chat.van_kiep_tien_tai_hau_due_long_huyet
+  ten: "Long Huyết Linh Thể"
+  mo_ta: "Hậu duệ Ly Long/Giao Long: khí huyết và khả năng điều ngự thủy tức."
+  ti_le: 0
+  khuon: |
+    . . f 4 e 4 5 . .
+    . d 3 2 2 2 3 3 .
+    5 3 2 1 1 1 2 3 5
+    4 2 1 0 0 0 1 c 4
+    4 2 1 0 D 0 1 2 4
+    4 2 1 0 0 0 1 2 4
+    5 3 2 1 b 1 2 3 5
+    . 3 3 2 2 2 3 3 .
+    . . 5 4 e 4 5 . .
+  dac_tinh:
+    khi_huyet: 0.08
+    uy_luc_he:
+      thuy: 0.06
+- id: the_chat.van_kiep_tien_tai_hau_due_hoa_lan
+  ten: "Kỳ Lân Hỏa Thể"
+  mo_ta: "Hậu duệ Hỏa Lân: hỏa tức hừng hực, vững vàng khi giao chiến."
+  ti_le: 0
+  khuon: |
+    . . f 4 e 4 5 . .
+    . d 3 2 2 2 3 3 .
+    5 3 2 1 1 1 2 3 5
+    4 2 1 0 0 0 1 c 4
+    4 2 1 0 D 0 1 2 4
+    4 2 1 0 0 0 1 2 4
+    5 3 2 1 b 1 2 3 5
+    . 3 3 2 2 2 3 3 .
+    . . 5 4 e 4 5 . .
+  dac_tinh:
+    khi_huyet: 0.06
+    uy_luc_he:
+      hoa: 0.06
+- id: the_chat.van_kiep_tien_tai_hau_due_phuong_vu
+  ten: "Phượng Vũ Linh Thể"
+  mo_ta: "Hậu duệ Hỏa Loan/Thanh Loan: linh khí nhẹ, hỏa tức ôn hòa."
+  ti_le: 0
+  khuon: |
+    . . f 4 e 4 5 . .
+    . d 3 2 2 2 3 3 .
+    5 3 2 1 1 1 2 3 5
+    4 2 1 0 0 0 1 c 4
+    4 2 1 0 D 0 1 2 4
+    4 2 1 0 0 0 1 2 4
+    5 3 2 1 b 1 2 3 5
+    . 3 3 2 2 2 3 3 .
+    . . 5 4 e 4 5 . .
+  dac_tinh:
+    khang_hoa: 0.08
+    uy_luc_he:
+      hoa: 0.05

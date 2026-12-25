@@ -20,7 +20,7 @@ const vktTangPhuong = (() => {
   const BY_ID = Object.freeze(Object.fromEntries(SCROLLS.map(s => [s.id, s])));
   const MULT = 2;          // giá = gia × 2 (đắt hơn bán lại, rẻ hơn đấu giá may rủi)
   const DISCOUNT = 0.75;   // có phòng phù hợp ở Thương Phường: −25%
-  const REALMS = ['Phàm Nhân','Luyện Khí','Trúc Cơ','Kim Đan','Nguyên Anh','Hóa Thần'];
+  const REALMS = ['Phàm Nhân','Luyện Khí','Trúc Cơ','Kết Đan','Nguyên Anh','Hóa Thần'];
   const int = v => Number.isFinite(Number(v)) ? Math.max(0, Math.floor(Number(v))) : 0;
   const yearOf = run => int(run?.nam);
 

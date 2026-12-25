@@ -37,7 +37,7 @@ const vktCouncil = (() => {
     } catch {}
   };
 
-  // Nhịp năm: nhắc tối đa một lần cho mỗi (kỳ, thế lực) và mỗi việc gấp. Không ghi vào save.
+  // Nhịp năm: nhắc tối đa một lần cho mỗi (kỳ, thế lực) và mỗi việc gấp. Không ghi vào save. RC84: nhắc từ 3 năm trước hạn, vì một lần bế quan hay đi xa dễ nhảy qua đúng năm cuối.
   const tick = ctx => {
     try {
       const run = ctx?.run; if (!run || !toast) return;
@@ -45,15 +45,15 @@ const vktCouncil = (() => {
       const seen = loadSeen(); let changed = false; const lines = [];
       for (const p of pendingFromRun(run)) {
         const label = KIND_LABEL[p.kind] || 'Thế lực';
-        const closing = Number.isFinite(p.next) && p.open > 0 && p.next - nam <= 1;
+        const closing = Number.isFinite(p.next) && p.open > 0 && p.next - nam <= 3;
         const termKey = seed + '|' + p.key + '|kỳ' + p.next;
         if (closing && !seen[termKey]) {
           seen[termKey] = 1; changed = true;
-          lines.push(label + ' còn ' + p.open + ' việc nghị sự chưa xử, kỳ đóng năm ' + p.next + '. Việc bỏ lỡ sẽ do trưởng lão tự quyết.');
+          lines.push(label + ' còn ' + p.open + ' việc nghị sự chưa xử, kỳ đóng năm ' + Math.floor(p.next) + '. Việc bỏ lỡ sẽ do trưởng lão tự quyết.');
         }
         for (const m of p.urgent) {
           const uk = seed + '|' + p.key + '|' + m.id + '|' + m.urgent.deadline;
-          if (!seen[uk]) { seen[uk] = 1; changed = true; lines.push(label + ' có việc gấp, hạn năm ' + m.urgent.deadline + '. Quá hạn sẽ tự xử.'); }
+          if (!seen[uk]) { seen[uk] = 1; changed = true; lines.push(label + ' có việc gấp, hạn năm ' + Math.floor(m.urgent.deadline) + '. Quá hạn sẽ tự xử.'); }
         }
       }
       if (changed) saveSeen(seen);
@@ -96,7 +96,7 @@ const vktCouncil = (() => {
   };
 
   const alertText = a => a.kind === 'crisis' ? 'Khủng hoảng: ' + (a.stats.join(', ') || 'chỉ số chạm đáy')
-    : a.kind === 'plot' ? 'Có người hợp mưu' + (a.leader ? ' (cầm đầu: ' + a.leader + ')' : '') + (a.deadline ? ', hạn năm ' + a.deadline : '')
+    : a.kind === 'plot' ? 'Có người hợp mưu' + (a.leader ? ' (cầm đầu: ' + a.leader + ')' : '') + (a.deadline ? ', hạn năm ' + Math.floor(a.deadline) : '')
     : a.kind === 'regent' ? 'Đang có nhiếp chính' : 'Chuỗi vắng mặt kéo dài';
 
   // Tra lời mời: lý do do chính game báo (block), mod không tự suy diễn.
@@ -156,14 +156,14 @@ function vktCouncilMount(el, tt, mod) {
       if (s.role !== 'head') p(box, 'Bạn là Lão Tổ: chỉ xem, việc do Tông Chủ đương nhiệm xử.', 'muted');
       if (s.lock) p(box, 'Đang khóa việc: ' + s.lock, 'warn');
       for (const a of s.alerts) p(box, '⚠ ' + vktCouncil.alertText(a), 'warn');
-      const left = Number.isFinite(Number(s.next)) ? Number(s.next) - s.year : NaN;
-      p(box, Number.isFinite(left) ? 'Kỳ nghị sự đóng vào năm ' + s.next + (left >= 0 ? ' (còn ' + left + ' năm).' : '.') : 'Chưa rõ năm đóng kỳ.');
+      const left = Number.isFinite(Number(s.next)) ? Math.ceil(Number(s.next) - s.year) : NaN; // RC84: năm của game có phần lẻ (trước đây hiện "còn 19.980000000000018 năm")
+      p(box, Number.isFinite(left) ? 'Kỳ nghị sự đóng vào năm ' + Math.floor(Number(s.next)) + (left >= 0 ? ' (còn ' + left + ' năm).' : '.') : 'Chưa rõ năm đóng kỳ.');
       const open = s.matters.filter(m => !m.decided), done = s.matters.filter(m => m.decided);
       box.append(make('h5', '', 'Đang chờ bạn xử (' + open.length + ')'));
       if (!open.length) p(box, 'Không có việc nào đang chờ.', 'ok');
       for (const m of open) {
         const row = make('div', 'matter'); const title = make('strong', '', m.name); row.append(title);
-        if (m.urgent) title.append(make('span', 'tag', 'Việc gấp · hạn năm ' + m.urgent.deadline));
+        if (m.urgent) title.append(make('span', 'tag', 'Việc gấp · hạn năm ' + Math.floor(m.urgent.deadline)));
         if (m.pending) title.append(make('span', 'tag', 'Chờ sự kiện hoàn tất'));
         if (m.desc) p(row, m.desc, 'muted');
         if (m.block) p(row, 'Chưa xử được: ' + m.block, 'warn');

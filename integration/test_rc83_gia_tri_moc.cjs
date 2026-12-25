@@ -22,6 +22,7 @@ function hooks(run){const e=make(run),got=[];e.mod.modify=(p,f)=>got.push([p,f])
     const inputs={
       damage:[0,1,1e6].flatMap(value=>['ta','x'].map(ma=>({attacker:{ma},target:{ma:'x'},skill:{elements:['hoa']},value}))),
       breakthroughChance:[0,0.02,0.5,1].map(value=>({realm:4,value})),statFactor:[-5,0,30].flatMap(value=>['can_cot','than_thuc'].map(stat=>({stat,source:'combat',value}))),
+      playerSheet:[0,0.05,0.3,0.55].map(g=>({value:{...sheet(g),healFactor:1}})).concat([{value:{maxHp:1,spellPower:0,spiritPerTurn:0,spiritMax:0,guard:0,speed:0,sense:0}}]),
       itemTooltip:['item.x','item.van_kiep_tien_tai_am_thuc_linh_tuc_me',undefined].map(item=>({item,value:['dòng gốc']})),
       enemySheet:[0,0.05,0.3,0.49,0.5,0.55,0.59,0.6].flatMap(g=>['enemy.tam_ma','enemy.tam_ma_boss','enemy.soi'].flatMap(enemy=>[false,true].map(ally=>({enemy,ally,rank:'boss',difficulty:'normal',value:sheet(g)})))),
     };

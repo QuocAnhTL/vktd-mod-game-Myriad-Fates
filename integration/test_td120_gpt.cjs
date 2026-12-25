@@ -9,7 +9,7 @@ const hook=new Proxy({options:{ta_mach:false,khai_tong:false,am_thuc:false},addA
 mod.boot(env,hook);
 let d={},run,ctx;
 const h={data:()=>d,setData:x=>{d=JSON.parse(JSON.stringify(x));run.modData[mod.id]=d},random:()=>0};
-const reset=()=>{run={seed:'t',kiep:2,nam:100,nhanVat:{},viTri:'x',noiChon:{x:{dongPhu:{}}},npc:{a:{namSinh:60,song:true,danhPhan:'dao_lu',ten:'A',gioiTinh:'nu'},b:{namSinh:70,song:true,danhPhan:'dao_lu',ten:'B',gioiTinh:'nam'}},modData:{}};ctx={run};h.setData({keep:7})};
+const reset=()=>{run={seed:'t',kiep:2,nam:100,nhanVat:{tuoi:30},viTri:'x',noiChon:{x:{dongPhu:{}}},npc:{a:{namSinh:60,song:true,danhPhan:'dao_lu',ten:'A',gioiTinh:'nu'},b:{namSinh:70,song:true,danhPhan:'dao_lu',ten:'B',gioiTinh:'nam'}},modData:{}};ctx={run};h.setData({keep:7})};
 const act=(key,args)=>actions[key](ctx,args,h);
 const go=(kind,opts={})=>act('td120_event',{scope:'t|2',year:run.nam,slot:'x',kind,...opts});
 const festival=(npcId,choice)=>act('le_hoi_rc77',{npcId,choice,fest:'nguyen_tieu'});
@@ -42,7 +42,11 @@ act('benh_kieu_tuong_tac_rc76',{act:'o_ben',npcId:'a'});assert.throws(()=>go('ch
 for(const n of [1,2,3,5,10,15,1000]){
  reset();setupBK('ghen_tuong',{obsession:50});tick(n);const x=npc();
  reset();setupBK('ghen_tuong',{obsession:50});for(let j=0;j<n&&!npc().ended;j++)tick(1);
- for(const key of ['obsession','maxYears','ended'])assert.equal(npc()[key],x[key]);
+ assert.equal(npc().obsession,x.obsession);
+ // RC84: nhảy dài (bế quan, nhịp 5 năm của game) không được bỏ đi khi chưa từng cảnh báo; còn đủ hai năm để gặp lại
+ assert(!x.ended,'nhảy '+n+' năm: bỏ đi không báo trước');assert.equal(x.maxYears,0);
+ if(n>=15){assert.equal(npc().ended,'chia_ly');assert.equal(x.lastScene.act,'ap_luc');
+  reset();setupBK('ghen_tuong',{obsession:50});tick(n);tick(1);assert(!npc().ended);tick(1);assert.equal(npc().ended,'chia_ly');}
 }
 reset();setupBK('ghen_tuong',{obsession:95});tick(1);assert.equal(npc().maxYears,1);tick(0);assert.equal(npc().maxYears,1);tick(1);assert.equal(npc().ended,'chia_ly');
 console.log('OK BK · 16 chapters, thresholds, meetings, yearly vs long jumps, legacy save');

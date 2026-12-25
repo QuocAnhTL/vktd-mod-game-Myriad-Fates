@@ -121,7 +121,7 @@
       }
       apply.disabled = !dirty || !writable;
       note.textContent = !writable ? 'Hãy đổi lựa chọn trong Cấu hình Mods của game.' :
-        dirty ? 'Áp dụng để lưu lựa chọn và tải lại game.' : 'Bạn có thể đổi cả hai lựa chọn trước khi tải lại.';
+        dirty ? 'Áp dụng để lưu lựa chọn và tải lại game.' : 'Bạn có thể đổi nhiều lựa chọn rồi áp dụng một lần.';
     }
     paint();
   }

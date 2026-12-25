@@ -15,7 +15,7 @@ def serve(route):
         if f.exists(): return route.fulfill(status=200,body=f.read_bytes(),headers={'content-type':'image/webp'})
         return route.fulfill(status=200,body=P34 if any(k in f.name for k in ('than_mat_','bat_coc','thu_han')) else P169,headers={'content-type':'image/png'})
     return route.fulfill(status=200,body='<html><head><meta charset="utf-8"></head><body style="background:#e3ddcb"></body></html>',headers={'content-type':'text/html'})
-RUN='''()=>{state.run={seed:'s',kiep:1,nam:80,nhanVat:{ten:'A',canhGioi:3,linhThach:900,tuiDo:{},kinhMach:{manh:[],mastery:{}},familiars:[]},
+RUN='''()=>{state.run={seed:'s',kiep:1,nam:80,nhanVat:{ten:'A',tuoi:60,canhGioi:3,linhThach:900,tuiDo:{},kinhMach:{manh:[],mastery:{}},familiars:[]},
   npc:{bk:{ten:'Tô Ôn',song:true,gioiTinh:'nu',namSinh:20,danhPhan:'bang_huu'},
        cap:{ten:'Lục Chân',song:true,gioiTinh:'nu',namSinh:20,danhPhan:'ke_thu',canhGioi:4,factionRank:'core_disciple',theLuc:'slot.x',modJob:{mod:'van_kiep_tien_tai',label:'Giam giữ Tà Mạch',until:81}},
        old:{ten:'Mặc Ảnh',song:true,gioiTinh:'nam',namSinh:20,danhPhan:'quen_biet'}},

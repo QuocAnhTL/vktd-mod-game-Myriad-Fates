@@ -11,7 +11,9 @@ function installVkt39Hub(tt, mod, panelDefs = new Map()) {
   document.getElementById(HOST_ID)?.remove();
   const host = document.createElement('div');
   host.id = HOST_ID;
-  host.style.cssText = 'position:fixed;inset:0;z-index:2147483000;display:block;pointer-events:none';
+  // RC84: 150 = trên toàn bộ HUD (#hud là một lớp riêng ở mức 0) nhưng DƯỚI ô chọn xổ xuống của game (.ui-popup, mức 200).
+  // Trước đây để 2147483000 nên danh sách của kit.select mở ra phía sau trung tâm, không chọn được.
+  host.style.cssText = 'position:fixed;inset:0;z-index:150;display:block;pointer-events:none';
   const root = host.attachShadow({mode:'open'});
   document.body.append(host);
   window.vktI18n?.observe?.(root);
@@ -77,7 +79,11 @@ function installVkt39Hub(tt, mod, panelDefs = new Map()) {
   // RC49: nhớ mục đang xem lần trước (chỉ khi mục đó còn tồn tại và đang bật).
   if(prefs.last&&items.some(x=>x.id===prefs.last))current=prefs.last;
   const history=[];
-  const disposePanel=()=>{const fn=cleanup;cleanup=null;try{fn?.();}catch(err){mod.log?.('[RC41] Dọn bảng:',String(err));}};
+  // RC84: danh sách của kit.select mở ra ở body, ngoài trung tâm. Đóng trung tâm hay đổi trang khi nó đang mở thì nó mắc lại trên màn hình,
+  // chọn vào cũng không còn tác dụng. Game tự khép nó khi có mousedown bên ngoài.
+  const listOpen=()=>!!document.querySelector('body > .ui-popup');
+  const closeList=()=>{if(listOpen())document.body.dispatchEvent(new MouseEvent('mousedown',{bubbles:true}));};
+  const disposePanel=()=>{closeList();const fn=cleanup;cleanup=null;try{fn?.();}catch(err){mod.log?.('[RC41] Dọn bảng:',String(err));}};
   const css = element('style');
   css.textContent = `
 :host{all:initial;font-family:system-ui,'Segoe UI',sans-serif;color:var(--td-ink);font-size:14px}
@@ -86,8 +92,8 @@ function installVkt39Hub(tt, mod, panelDefs = new Map()) {
 .window.docked{top:0;left:auto;right:0;transform:none;border-radius:0;border-width:0 0 0 1px;box-shadow:-10px 0 40px #1115}
 .window{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(1050px,calc(100vw - 30px));height:min(780px,calc(100dvh - 30px));background:var(--td-bg);border:1px solid var(--td-line);border-radius:13px;box-shadow:0 28px 90px #1119;display:flex;flex-direction:column;overflow:hidden;pointer-events:auto}
 .top{display:flex;align-items:center;gap:12px;padding:15px 20px;background:var(--td-card);border-bottom:1px solid var(--td-line)}
-.emblem{width:42px;height:42px;display:grid;place-items:center;color:#f7e8c6;background:var(--td-accent);border-radius:10px;font:25px Georgia,serif}
-.brand{flex:1;min-width:0}.brand strong{display:block;font:600 20px Georgia,serif;letter-spacing:.2px}.brand small{display:block;margin-top:3px;color:var(--td-muted);font-size:11px}
+.emblem{width:42px;height:42px;display:grid;place-items:center;color:#f7e8c6;background:var(--td-accent);border-radius:10px;font:25px var(--ui-font,'Noto Serif'),'Noto Serif','Times New Roman',serif}
+.brand{flex:1;min-width:0}.brand strong{display:block;font:600 20px var(--ui-font,'Noto Serif'),'Noto Serif','Times New Roman',serif;letter-spacing:.2px}.brand small{display:block;margin-top:3px;color:var(--td-muted);font-size:11px}
 .btn-icon{border:1px solid var(--td-line);border-radius:7px;background:var(--td-card);color:var(--td-ink);padding:8px 12px;min-width:38px;min-height:38px}.btn-icon:hover{background:var(--td-hover)}
 .workspace{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:0;min-width:0;flex:1;overflow:hidden}
 .sidebar{min-width:0;max-width:100%;background:var(--td-side);border-right:1px solid var(--td-line);padding:17px 11px;display:flex;flex-direction:column;min-height:0;gap:12px}
@@ -99,17 +105,17 @@ function installVkt39Hub(tt, mod, panelDefs = new Map()) {
 .nav-icon{font-size:18px;min-width:22px;text-align:center}.nav-label{flex:1}.nav-off{font-size:10px;color:#aa7163}
 .side-foot{font-size:11px;color:var(--td-muted);border-top:1px solid var(--td-line);padding:12px 9px 0;line-height:1.6}
 .content{overflow:auto;min-height:0;min-width:0;padding:25px 30px 30px;scrollbar-width:thin;overscroll-behavior:contain}
-.eyebrow{font-size:10px;letter-spacing:1.4px;font-weight:700;color:var(--td-muted);margin-bottom:7px}.heading{font:600 25px Georgia,serif;color:var(--td-ink);margin:0 0 7px}
+.eyebrow{font-size:10px;letter-spacing:1.4px;font-weight:700;color:var(--td-muted);margin-bottom:7px}.heading{font:600 25px var(--ui-font,'Noto Serif'),'Noto Serif','Times New Roman',serif;color:var(--td-ink);margin:0 0 7px}
 .description{font-size:13px;color:var(--td-muted);margin:0 0 24px;line-height:1.6}
 .hero{border:1px solid var(--td-line);border-radius:11px;padding:20px 23px;background:linear-gradient(120deg,var(--td-hero1),var(--td-hero2));margin:0 0 16px}
-.hero-name{font:600 27px Georgia,serif;margin:7px 0 3px}.hero-sub{font-size:12px;color:var(--td-muted)}
+.hero-name{font:600 27px var(--ui-font,'Noto Serif'),'Noto Serif','Times New Roman',serif;margin:7px 0 3px}.hero-sub{font-size:12px;color:var(--td-muted)}
 .grid3,.grid2{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));margin:15px 0 22px}.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .fact,.shortcut{background:var(--td-card);border:1px solid var(--td-line);border-radius:9px;padding:14px;min-width:0}
 .fact small{color:var(--td-muted);font-size:11px;display:block}.fact strong{display:block;margin-top:6px;font-size:15px;overflow-wrap:anywhere}
 .shortcut{text-align:left;display:flex;align-items:flex-start;gap:10px;min-height:90px;color:var(--td-ink)}
 .shortcut:hover{border-color:#a77853;background:var(--td-hover)}.shortcut:disabled{opacity:.6;cursor:not-allowed}
 .shortcut .glyph{font-size:23px;color:var(--td-accent-text);line-height:1}.shortcut strong{display:block;font-size:13px;margin-bottom:5px}.shortcut small{display:block;font-size:11px;line-height:1.5;color:var(--td-muted)}
-.section-title{font:600 17px Georgia,serif;margin:15px 0;color:var(--td-ink)}
+.section-title{font:600 17px var(--ui-font,'Noto Serif'),'Noto Serif','Times New Roman',serif;margin:15px 0;color:var(--td-ink)}
 .callout{padding:13px 16px;border:1px solid var(--td-line);background:var(--td-side);border-radius:9px;color:var(--td-ink);font-size:12px;line-height:1.7}
 .large-action{display:inline-flex;gap:8px;align-items:center;padding:12px 18px;border:1px solid var(--td-accent);border-radius:8px;background:var(--td-accent);color:#fff6e9;font-weight:700;margin:6px 0 17px}
 .large-action:disabled{background:#c5b6a6;border-color:#bdaea1;cursor:not-allowed}
@@ -138,7 +144,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
 .donate-note{font-size:11px}
 .donate-qr{display:block;width:min(100%,250px);height:auto;margin:8px auto 2px;border-radius:8px;background:#fff}
 .launcher{position:fixed;bottom:min(150px,calc(100vh - 60px));right:16px;pointer-events:auto;display:grid;place-items:center;width:50px;height:50px;min-width:50px;border-radius:14px;background:#123f36;border:1px solid #d6b791;box-shadow:0 3px 16px #0003;cursor:grab;touch-action:none;user-select:none;padding:3px}
-.launcher img{width:100%;height:100%;object-fit:contain;display:block}.launcher.dragging{cursor:grabbing}.embedded{min-width:0;max-width:100%;overflow-wrap:anywhere;line-height:1.55}.embedded .vkt-panel,.embedded .td-mod-menu{max-height:none!important;overflow:visible!important}.embedded [data-vkt39-hub-shortcut],.embedded [data-vkt-utilities],.embedded [data-vkt-rc36-art]{display:none!important}.embedded button,.embedded select,.embedded input{font:inherit}.embedded button{max-width:100%;white-space:normal;color:var(--td-ink);background:var(--td-card);border:1px solid var(--td-line);border-radius:6px;padding:7px 10px}.embedded button:disabled{opacity:.6;cursor:default}.embedded .vkt-btn.primary,.embedded .td-apply{color:#fff;background:var(--td-accent)}.embedded img{max-width:100%}.embedded .nut-phu,.embedded .nut-nho,.embedded .nut-chinh{padding:7px 10px;border:1px solid var(--td-line);border-radius:6px;background:var(--td-card);color:var(--td-ink);cursor:pointer}.embedded .nut-chinh{background:var(--td-accent);color:white}.embedded .vkt-panel{display:grid;grid-template-columns:minmax(0,1fr)}.embedded .vkt-panel .vkt-ui-toolbar{position:static}.embedded .vkt-panel>.vkt-card{min-width:0}.panel-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.panel-actions .large-action{font-size:12px;padding:8px 12px;margin:0;background:var(--td-card);color:var(--td-accent-text);border-color:var(--td-line)}
+.launcher img{width:100%;height:100%;object-fit:contain;display:block}.launcher.dragging{cursor:grabbing}.embedded{min-width:0;max-width:100%;overflow-wrap:anywhere;line-height:1.55;max-height:none!important;overflow:visible!important}.embedded .vkt-panel,.embedded .td-mod-menu{max-height:none!important;overflow:visible!important}.embedded [data-vkt39-hub-shortcut],.embedded [data-vkt-utilities],.embedded [data-vkt-rc36-art]{display:none!important}.embedded button,.embedded select,.embedded input{font:inherit}.embedded button{max-width:100%;white-space:normal;color:var(--td-ink);background:var(--td-card);border:1px solid var(--td-line);border-radius:6px;padding:7px 10px}.embedded button:disabled{opacity:.6;cursor:default}.embedded .vkt-btn.primary,.embedded .td-apply{color:#fff;background:var(--td-accent)}.embedded img{max-width:100%}.embedded .nut-phu,.embedded .nut-nho,.embedded .nut-chinh{padding:7px 10px;border:1px solid var(--td-line);border-radius:6px;background:var(--td-card);color:var(--td-ink);cursor:pointer}.embedded .nut-chinh{background:var(--td-accent);color:white}.embedded .vkt-panel{display:grid;grid-template-columns:minmax(0,1fr)}.embedded .vkt-panel .vkt-ui-toolbar{position:static}.embedded .vkt-panel>.vkt-card{min-width:0}.panel-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.panel-actions .large-action{font-size:12px;padding:8px 12px;margin:0;background:var(--td-card);color:var(--td-accent-text);border-color:var(--td-line)}
+/* RC84 · CSS của game không vào được shadow DOM của bảng này: tự định kiểu các khối kit, nếu không nhãn dính liền số ("Ngân khố0 linh thạch"). */
+.embedded .mod-kit-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:4px 0;border-bottom:1px dashed var(--td-line)}.embedded .mod-kit-row>.hud-phu{color:var(--td-muted);font-size:13px}.embedded .mod-kit-row>b{text-align:right}
+.embedded .mod-kit-section{margin:18px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--td-line);font-weight:700;font-size:15px;color:var(--td-accent-text)}.embedded .mod-kit-empty{padding:8px 0;color:var(--td-muted)}
+.window:focus{outline:none}
 @container(max-width:670px){.tools{width:100%}.top{gap:6px}.settings{padding:9px}.footer{gap:6px}.btn-icon{min-height:32px;min-width:32px}.window .description{margin-bottom:12px;overflow-wrap:anywhere}.content{width:100%}.search{min-width:0}.brand{overflow:hidden}}
 /* RC53 · làm mới giao diện: phân cấp rõ, ô lối tắt, điều hướng điện thoại dạng chip, vùng chạm ≥40px */
 .window{border-radius:16px;box-shadow:0 24px 70px #0007,0 0 0 1px #ffffff12 inset}
@@ -259,10 +269,34 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
   }
   function change(patch){prefs={...prefs,...patch};applyPrefs();persist();visibility();}
   function dockActive(){return !!prefs.dock&&innerWidth>=1000;}
-  function visibility(){win.hidden=!opened||suspended>0;backdrop.hidden=win.hidden||dockActive();launcher.hidden=!prefs.fab||opened;}
+  // RC84: hộp thoại của game (kết quả, lời từ chối, xác nhận, bảng gốc) nằm trong #hud nên luôn ở DƯỚI trung tâm:
+  // bấm nút trong trung tâm mà không thấy gì, trong khi game đang đợi "Tiếp tục". Trung tâm tự lùi ra khi game mở hộp thoại,
+  // đóng xong thì hiện lại đúng chỗ cũ. Mọi hộp thoại của game là con trực tiếp của #hud nên chỉ cần theo dõi một tầng. Game mở sự kiện hoặc trận đánh thì trung tâm đóng hẳn.
+  const nativeHud=document.getElementById('hud');
+  let yielding=false,yieldFrame=0,yieldBase=new Set(),lastFocus=null;
+  root.addEventListener('focusin',e=>{lastFocus=e.target;});
+  const nativeDialogs=()=>nativeHud?Array.from(nativeHud.querySelectorAll('[role=dialog],[role=alertdialog]')).filter(x=>x.getClientRects().length):[];
+  const inScene=()=>{const run=state().run;return !!(run?.active||run?.tran);};
+  const checkYield=()=>{
+    yieldFrame=0;if(!opened)return;
+    if(inScene()&&!sceneAtOpen){closeHub();return;}
+    const now=nativeDialogs().some(x=>!yieldBase.has(x));
+    if(now===yielding)return;
+    yielding=now;visibility();
+    // Trả con trỏ về đúng nút vừa bấm; nút đã được vẽ lại thì đặt vào khung, không nhảy lên ô tìm.
+    if(!yielding)try{if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});else focusStart(true);}catch{}
+  };
+  // Đang lùi sau một hộp thoại mà người chơi bấm nút của mod ngay trong hộp ấy: hiện lên lại, coi hộp đang mở là nền.
+  const comeForward=()=>{if(!yielding)return;yieldBase=new Set(nativeDialogs());yielding=false;visibility();};
+  const askYield=()=>{if(opened&&!yieldFrame)yieldFrame=(typeof requestAnimationFrame==='function'?requestAnimationFrame:setTimeout)(checkYield);};
+  const nativeWatch=nativeHud&&typeof MutationObserver==='function'?new MutationObserver(askYield):null;
+  let sceneAtOpen=false;
+  const watchNative=()=>{yielding=false;yieldBase=new Set(nativeDialogs());sceneAtOpen=inScene();try{nativeWatch?.observe(nativeHud,{childList:true});}catch{}};
+  const unwatchNative=()=>{yielding=false;yieldBase=new Set();try{nativeWatch?.disconnect();}catch{}};
+  function visibility(){win.hidden=!opened||suspended>0||yielding;backdrop.hidden=win.hidden||dockActive();launcher.hidden=!prefs.fab||opened;}
   applyPrefs();visibility();const onResize=()=>{applyPrefs();visibility();};window.addEventListener('resize',onResize);
   const hubWheel=e=>{
-    if(!opened||suspended||e.ctrlKey||e.metaKey)return;
+    if(!opened||suspended||yielding||e.ctrlKey||e.metaKey)return;
     const path=e.composedPath();if(!path.includes(win))return;
     const axis=e.shiftKey || Math.abs(e.deltaX)>Math.abs(e.deltaY) ? 'x':'y';
     const raw=axis==='x'?(e.deltaX||e.deltaY):e.deltaY;if(!raw)return;
@@ -287,7 +321,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
   };
   const closeHub = () => {
     if (!opened) return;
-    opened=false;suspended=0;session++;disposePanel();content.replaceChildren();visibility();
+    opened=false;suspended=0;session++;unwatchNative();disposePanel();content.replaceChildren();visibility();
     try{previousFocus?.focus?.();}catch{}
   };
   const openPanel = (item) => {
@@ -296,7 +330,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
     closeHub();
     try {mod.ui.openPanel(item.panel);}catch(err){mod.ui.toast?.('Không mở được bảng: '+String(err?.message||err).slice(0,120));}
   };
-  function navigate(id,record=true){if(!items.some(x=>x.id===id))return;if(record&&current!==id){history.push(current);if(history.length>60)history.shift();}current=id;prefs.last=id;persist();content.scrollTop=0;paint();}
+  function navigate(id,record=true){if(!items.some(x=>x.id===id))return;if(record&&current!==id){history.push(current);if(history.length>60)history.shift();}current=id;prefs.last=id;persist();content.scrollTop=0;paint();revealNav();}
+  // RC84: mở lại đúng trang cũ hoặc bấm lối tắt ở Tổng quan thì mục đang mở phải nằm trong tầm nhìn của thanh bên.
+  const revealNav=()=>{try{nav.querySelector('[aria-current=page]')?.scrollIntoView?.({block:'nearest',inline:'nearest'});}catch{}};
+  // Màn hình cảm ứng: đặt con trỏ vào ô tìm sẽ bật bàn phím che nửa màn hình, nên chỉ đặt vào khung.
+  const focusStart=frame=>{frame=frame||window.matchMedia?.('(pointer:coarse)')?.matches;if(frame)win.tabIndex=-1;(frame?win:search).focus({preventScroll:true});};
   const buildNav = () => {
     nav.replaceChildren();let found=0;
     for(const section of sections){
@@ -330,7 +368,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
     const hero=element('section','hero');
     const who=element('div','hero-who');
     who.append(element('div','eyebrow','HÀNH TRÌNH CỦA BẠN'),element('div','hero-name',n.ten||'Chưa vào kiếp'),
-      element('div','hero-sub',n.canhGioi!=null?`Cảnh giới: ${realmName} · Năm ${run.nam??'—'} · Kiếp ${run.kiep??'—'}`:'Vào kiếp để hiển thị thông tin nhân vật'));
+      element('div','hero-sub',n.canhGioi!=null?`Cảnh giới: ${realmName} · Năm ${Number.isFinite(vktYear(run.nam))?vktYear(run.nam):'—'} · Kiếp ${run.kiep??'—'}`:'Vào kiếp để hiển thị thông tin nhân vật'));
     hero.append(who);
     const facts=element('div','facts');
     const fam=Array.isArray(n.familiars)?n.familiars:[];
@@ -389,8 +427,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
   };
   const paint=()=>{disposePanel();buildNav();content.replaceChildren();const item=items.find(x=>x.id===current)||items[0];if(item.id==='home')home();else detail(item);placeDonate();};
   const openHub=()=>{
-    if(opened)return;previousFocus=document.activeElement;opened=true;session++;visibility();
-    current=current||'home';paint();search.focus();
+    if(opened)return;previousFocus=document.activeElement;opened=true;session++;watchNative();visibility();
+    current=current||'home';paint();revealNav();focusStart();
   };
   search.addEventListener('input',()=>{query=search.value;buildNav();});
   search.addEventListener('keydown',e=>{
@@ -400,7 +438,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
     }
   });
   reload.addEventListener('click',()=>paint());close.addEventListener('click',closeHub);backdrop.addEventListener('click',closeHub);
-  root.addEventListener('keydown',e=>{if(!opened||suspended)return;if(e.key==='Escape'){e.preventDefault();e.stopPropagation();if(!settings.hidden){settings.hidden=true;appearance.setAttribute('aria-expanded','false');appearance.focus();}else closeHub();}
+  root.addEventListener('keydown',e=>{if(!opened||suspended||yielding)return;if(e.key==='Escape'){e.preventDefault();e.stopPropagation();if(listOpen())closeList();else if(!settings.hidden){settings.hidden=true;appearance.setAttribute('aria-expanded','false');appearance.focus();}else closeHub();}
     if(e.key==='Tab'){
       const focusable=Array.from(root.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled])')).filter(x=>x.getClientRects().length);
       if(!focusable.length)return;
@@ -409,13 +447,16 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
       if(!e.shiftKey&&root.activeElement===z){e.preventDefault();a.focus();}
     }
   });
-  const hotkey=e=>{if(e.altKey&&e.shiftKey&&!e.ctrlKey&&!e.metaKey&&e.code==='KeyT'&&!e.repeat){e.preventDefault();if(opened){if(!suspended)closeHub();}else openHub();}};
+  const hotkey=e=>{if(e.altKey&&e.shiftKey&&!e.ctrlKey&&!e.metaKey&&e.code==='KeyT'&&!e.repeat){e.preventDefault();if(opened){if(!suspended&&!yielding)closeHub();}else openHub();}};
   document.addEventListener('keydown',hotkey);
   window.vktTienDuyenHub=Object.freeze({owner:'van_kiep_tien_tai',open:openHub,close:closeHub,
     active:()=>opened&&!suspended,
-    navigatePanel(id){if(!opened||suspended)return false;const item=items.find(x=>x.panel===id);if(!item)return false;navigate(item.id);return true;},
+    // RC84: gọi từ nút nằm trong hộp thoại của game (thẻ NPC, màn Nhân vật…). Bảng mod của game mở ra nằm DƯỚI hộp ấy, bị phủ mờ và không
+    // bấm được, nên mở đúng trang trong trung tâm. Không có hộp nào đang mở thì trả false để nơi gọi dùng bảng của game như cũ.
+    showPanel(id,page){const item=items.find(x=>x.id===page)||items.find(x=>x.panel===id);if(!item||suspended||!nativeDialogs().length)return false;if(!opened)openHub();comeForward();navigate(item.id);return true;},
+    navigatePanel(id,page){if(!opened||suspended)return false;const item=items.find(x=>x.id===page)||items.find(x=>x.panel===id);if(!item)return false;comeForward();navigate(item.id);return true;},
     suspend(){if(!opened)return ()=>{};const ticket=session;suspended++;visibility();let done=false;return ()=>{if(done)return;done=true;if(ticket!==session)return;suspended=Math.max(0,suspended-1);visibility();};},
-    destroy(){closeHub();document.removeEventListener('keydown',hotkey);window.removeEventListener('resize',onResize);window.removeEventListener('wheel',hubWheel,true);host.remove();}
+    destroy(){closeHub();unwatchNative();document.removeEventListener('keydown',hotkey);window.removeEventListener('resize',onResize);window.removeEventListener('wheel',hubWheel,true);host.remove();}
   });
   mod.log?.('[Tiên Duyên] RC41: trung tâm, bảng nhúng và thiết lập giao diện riêng.');
 }

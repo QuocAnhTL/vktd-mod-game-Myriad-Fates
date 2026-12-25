@@ -8,19 +8,19 @@
 [
 "Tiên Duyên gặp lỗi ở thao tác này nên đã hoàn tác: {m} Mod vẫn chạy; vào Trung tâm Tiên Duyên để sao chép báo lỗi.",
 "Tiên Duyên hit an error here, so the action was undone: {m} The mod is still running; open the Tiên Duyên hub to copy the error report.",
-"仙缘在此操作中出错，已撤销：{m} 模组仍在运行；请到仙缘中心复制错误报告。",
+"仙缘在此操作中出错，已撤销：{m} 模组仍在运行；请到仙缘中枢复制错误报告。",
 1
 ],
 [
 "Tiên Duyên bỏ qua một phần bị lỗi ({w}). Vào Trung tâm Tiên Duyên để sao chép báo lỗi.",
 "Tiên Duyên skipped a part that failed ({w}). Open the Tiên Duyên hub to copy the error report.",
-"仙缘跳过了出错的部分（{w}）。请到仙缘中心复制错误报告。",
+"仙缘跳过了出错的部分（{w}）。请到仙缘中枢复制错误报告。",
 1
 ],
 [
 "Tiên Duyên: {w} không khởi động được. Vào Trung tâm Tiên Duyên để sao chép báo lỗi.",
-"Tiên Duyên: {w} failed to start. Open the Tiên Duyên hub to copy the error report.",
-"仙缘：{w}启动失败。请到仙缘中心复制错误报告。",
+"Immortal Affinity: {w} failed to start. Open the Immortal Affinity Hub to copy the error report.",
+"仙缘：{w}启动失败。请到仙缘中枢复制错误报告。",
 1
 ]
 ]

@@ -176,8 +176,8 @@
     ho_the: 0.025
     khi_huyet: 0.02
   gia: 1350
-  mo_ta: Pháp khí hộ thân, có thể phối hợp với Bách Linh Dưỡng Mạch Quyết để tăng nhẹ Căn Cốt. Không tăng chỉ số
-    nếu chỉ cất trong túi.
+  mo_ta: Pháp khí hộ thân, có thể phối hợp với Bách Linh Dưỡng Mạch Quyết để tăng nhẹ khí huyết tối đa trong trận.
+    Không tăng chỉ số nếu chỉ cất trong túi.
 - id: item.van_kiep_tien_tai_cuu_vi_huyen_nguyet_kinh
   ten: Cửu Vĩ Huyễn Nguyệt Kính
   loai: phap_khi
@@ -227,7 +227,8 @@
     chi_so:
       can_cot: 2
   gia: 55000
-  mo_ta: Pháp bảo trọng thủ, hộ thể và khí huyết. Khi kết hợp Huyền Quy Hậu Thổ Kinh, nhận cộng hưởng Căn Cốt nhỏ.
+  mo_ta: Pháp bảo trọng thủ, hộ thể và khí huyết. Khi kết hợp Huyền Quy Hậu Thổ Kinh, tăng nhẹ khí huyết tối đa trong
+    trận.
 - id: item.van_kiep_tien_tai_long_uyen_trieu_chau
   ten: Long Uyên Triều Châu
   loai: phap_khi
@@ -303,5 +304,5 @@
     khi_huyet: 0.05
     khang_tam_ma: 0.04
   gia: 56000
-  mo_ta: Bảo vật hộ mệnh của Đạo Lữ, bị động có hiệu lực khi luyện hóa. Chỉ khi có NPC Đạo Lữ thực sự đồng hành
-    mới cộng hưởng thêm 4% Căn Cốt người chơi; không tác động NPC, không tăng Song Tu.
+  mo_ta: Bảo vật hộ mệnh của Đạo Lữ, bị động có hiệu lực khi luyện hóa. Chỉ khi có NPC Đạo Lữ thực sự đồng hành mới
+    cộng hưởng thêm 4% khí huyết tối đa trong trận; không tác động NPC, không tăng Song Tu.

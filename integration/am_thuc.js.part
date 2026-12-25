@@ -10,7 +10,7 @@
   const BY_INGREDIENT = Object.fromEntries(INGREDIENTS.map(x => [x.code, x]));
   const BY_RECIPE = Object.fromEntries(RECIPES.map(x => [x.code, x]));
   const LEVEL_XP = [0, 0, 12, 40, 85, 150];
-  const REALMS = ['Phàm Nhân', 'Luyện Khí', 'Trúc Cơ', 'Kim Đan', 'Nguyên Anh', 'Hóa Thần'];
+  const REALMS = ['Phàm Nhân', 'Luyện Khí', 'Trúc Cơ', 'Kết Đan', 'Nguyên Anh', 'Hóa Thần'];
   const MODES = {
     de: {forage: 8, buy: 24, cook: 18, bonus: 0.09},
     can_bang: {forage: 6, buy: 18, cook: 12, bonus: 0},
@@ -52,7 +52,6 @@
   const NT_TASTE = {ngot:'Ngọt', dam:'Đậm vị', thanh:'Thanh đạm'};
   const NT_DISH_TASTE = {chao_linh_tuc:'thanh', canh_thanh_tam:'thanh', nam_nuong_suong:'dam', com_nam_huong:'dam', ngu_hoa_tra:'ngot', ngan_lan_chung:'thanh',
     yeu_nhuc_ham:'dam', bach_hoa_banh:'ngot', duoc_huong_duong:'thanh', bang_lien_canh:'thanh', thien_huong_tiem:'dam', van_linh_yen:'ngot'};
-  const NT_FAMILY = ['dao_lu','phu_the','phu_quan','the_tu','nhi_tu'];
   const NT_GIFT_AFTER = 3; // đáp lễ sau 3 bữa mời thành công với cùng một người
   // Khẩu vị ổn định theo (save, kiếp, NPC): không đổi khi mở lại, không lưu trước khi hé lộ.
   function ntTaste(run, npcId) {
@@ -89,8 +88,10 @@
     tuu_lau: {name:'Tửu Lâu', dishes:2, text:'Tửu Lâu đông khách, hơi nóng từ xửng hấp bay qua quầy gỗ. Hai món của bạn bán hết trước giờ ngọ.'}
   };
   // Chọn món tự động: món phẩm thấp trước (giữ món quý), riêng yêu cầu món phẩm cao thì lấy 1 món đạt chuẩn.
+  // RC84: gộp món trùng ("Cháo Linh Túc ×3") thay vì lặp tên ba lần.
+  const dishList=list=>{const m=new Map();for(const r of list)m.set(r.name,(m.get(r.name)||0)+1);return [...m].map(([n,k])=>k>1?`${n} ×${k}`:n).join(', ');};
   function ntPickDishes(bag, kind) {
-    const f = NT_FEASTS[kind], have = RECIPES.map(r => [r, int(bag?.[id(r.code)])]).filter(([, n]) => n > 0);
+    const f = NT_FEASTS[kind], have = RECIPES.map(r => [r, vktBag.count(bag, id(r.code))]).filter(([, n]) => n > 0);
     const pool = [];
     for (const [r, n] of have.sort((a, b) => giftGrade(a[0]) - giftGrade(b[0]))) for (let i = 0; i < Math.min(n, f.dishes); i++) pool.push(r);
     if (f.minLevel) {
@@ -112,7 +113,7 @@
     const y = yearOf(run), nt = ntData(run, d), est = ntEstate(run);
     if (kind === 'gia') {
       if (nt.gia >= y) return 'Năm nay đã mở gia yến.';
-      if (!Object.values(run.npc || {}).some(n => n && n.song !== false && NT_FAMILY.includes(n.danhPhan))) return 'Cần ít nhất một Đạo Lữ hoặc người nhà còn sống.';
+      if (!Object.values(run.npc || {}).some(n => n && n.song !== false && vktBond.family(n))) return 'Cần ít nhất một Đạo Lữ hoặc người nhà còn sống.';
     }
     if (kind === 'hon') {
       const w = ntRecentWedding(run).filter(([pid, wy]) => nt.hon[pid] !== wy);
@@ -138,8 +139,10 @@
   function drawMessage(tt, mod, text) {
     if (mod.options.thong_bao !== false && typeof tt.ui?.toast === 'function') tt.ui.toast(text);
   }
-  function makeButton(tt, title, onClick, prominent = false) {
-    return tt.ui.kit.button({text: title, kind: prominent ? 'chinh' : 'nho', onClick});
+  // RC84: kit.button của game trả một <span> bọc nút, nên gán .disabled lên kết quả KHÔNG khóa được gì (Nấu, Thu hái, Mua, Mở tiệc
+  // trước đây luôn bấm được dù đã hết lượt). Phải báo khóa ngay lúc tạo.
+  function makeButton(tt, title, onClick, prominent = false, disabled = false) {
+    return tt.ui.kit.button({text: title, kind: prominent ? 'chinh' : 'nho', disabled: !!disabled, onClick});
   }
   function e(tag, text, css) {
     const node = document.createElement(tag);
@@ -214,14 +217,14 @@
           box.append(e('p',detail,'font-size:12px;opacity:.85;margin:6px 0'));
           const footer=e('div',null,'display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap');
           footer.append(e('small',`Đã có ${owned} phần · No +${r.full}/phần`));
-          const button=makeButton(tt,locked?'Chưa mở khóa':missing.length?'Thiếu nguyên liệu':'Nấu '+amount+' mẻ',()=>notify('cook',{recipe:r.code,count:amount}),!locked&&!missing.length);
-          button.disabled=locked || missing.length>0 || d.cookCount+amount>conf.cook;
+          const button=makeButton(tt,locked?'Chưa mở khóa':missing.length?'Thiếu nguyên liệu':'Nấu '+amount+' mẻ',()=>notify('cook',{recipe:r.code,count:amount}),!locked&&!missing.length,locked || missing.length>0 || d.cookCount+amount>conf.cook);
+
           footer.append(button);box.append(footer);el.append(box);
         }
       } else if (tab === 'hai') {
         el.append(e('p','Tìm nguyên liệu quanh nơi đang đứng. Mỗi lần thu được 1–3 nguyên liệu ngẫu nhiên, loại quý cần cảnh giới cao. Giới hạn làm mới khi qua năm mới.'));
-        const b=makeButton(tt,`Thu hái (${Math.max(0,conf.forage-d.forageCount)} lượt còn)`,()=>notify('forage',{}),true);
-        b.disabled=d.forageCount >= conf.forage;el.append(b);
+        const b=makeButton(tt,`Thu hái (${Math.max(0,conf.forage-d.forageCount)} lượt còn)`,()=>notify('forage',{}),true,d.forageCount >= conf.forage);
+        el.append(b);
         el.append(e('p','Gợi ý: Phàm Nhân có thể gom gạo, rau, nước và nấm. Luyện Khí bắt đầu gặp cá, thịt yêu và mật; cảnh giới cao gặp linh thực hiếm.','font-size:12px;opacity:.8'));
       } else if(tab === 'qua') {
         el.append(e('p','Linh thiện là quà tặng hợp lệ: bấm Tặng để mở hộp tặng quà gốc của game, chọn món trong Túi đồ. Hảo cảm do game tính theo phẩm cấp món, sở thích của người nhận và trần mỗi năm; kẻ thù không nhận quà. Mod không tự cộng hảo cảm.'));
@@ -245,7 +248,13 @@
             const cap=Math.max(0,Math.min(40,Math.floor(Number(mod.options?.hao_year_cap??15))));
             el.append(e('p',`Mời dùng món: ${cap>0?`cộng ngay 3 + 2×phẩm hảo cảm (tối đa ${cap} mỗi người mỗi năm)`:'cộng ngay 3 + 2×phẩm hảo cảm'}, cộng thêm vào phần quà của game. Giúp nhanh tới mức kết Đạo Lữ.`,'font-size:12px;opacity:.85;margin-top:10px'));
             const row=e('div',null,'display:flex;flex-wrap:wrap;gap:6px');
-            for(const r of dishes.slice().sort((a,b)=>giftGrade(b)-giftGrade(a)))row.append(makeButton(tt,`Mời dùng ${r.name} (+${3+2*giftGrade(r)})`,()=>notify('moi_linh_thien_rc58',{npcId:giftTarget,dish:r.code})));
+            // RC84: nói rõ vì sao chưa mời được và khóa nút, cùng điều kiện với hành động.
+            const who=run.npc?.[giftTarget],hy=run.modData?.[MOD_ID]?.haoYear58?.[giftTarget],used=hy&&int(hy.y)===yearOf(run)?int(hy.n):0;
+            const why=!who?'':['hiem_khich','ke_thu','tu_thu'].includes(who.danhPhan)?'Người này đang thù ghét bạn, không nhận lời mời.'
+              :!(Number(run.nam)-Number(who.namSinh)>=18)?'Chỉ mời người đã trưởng thành.':(Number(who.haoCam)||0)>=100?`${who.ten} đã ở mức hảo cảm cao nhất.`
+              :cap>0&&used>=cap?`Bếp Linh · năm nay đã mời đủ (${used}/${cap} hảo cảm).`:'';
+            if(why)el.append(e('p',why,'font-size:12px;color:#8a3b2e;margin:4px 0'));
+            for(const r of dishes.slice().sort((a,b)=>giftGrade(b)-giftGrade(a)))row.append(makeButton(tt,`Mời dùng ${r.name} (+${3+2*giftGrade(r)})`,()=>notify('moi_linh_thien_rc58',{npcId:giftTarget,dish:r.code}),false,!!why));
             el.append(row);
           }
         }
@@ -259,8 +268,8 @@
           const box=container();box.dataset.vktNt=k;
           const why=ntFeastReason(run,d,k,lvl),picks=why?null:ntPickDishes(bag,k);
           box.append(e('strong',f.name),e('p',f.text,'font-size:12px;opacity:.85;margin:4px 0'));
-          box.append(e('small',why||('Sẽ dùng: '+picks.map(r=>r.name).join(', ')+'.'),why?'color:#8a3b2e':''));
-          const b=makeButton(tt,'Mở '+f.name,()=>notify('nt120_yen',{kind:k}),!why);b.disabled=!!why;box.append(e('div',null,'margin-top:6px'),b);
+          box.append(e('small',why||('Sẽ dùng: '+dishList(picks)+'.'),why?'color:#8a3b2e':''));
+          const b=makeButton(tt,'Mở '+f.name,()=>notify('nt120_yen',{kind:k}),!why,!!why);box.append(e('div',null,'margin-top:6px'),b);
           el.append(box);
         }
       } else if(tab === 'mua') {
@@ -274,8 +283,7 @@
           line(box,ing.name,`${ing.price} linh thạch/phần`);
           const wrap=e('div',null,'display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap');
           wrap.append(e('small',`Sẵn có: ${have(ing.code)} · Mua ${amount} phần: ${ing.price*amount} linh thạch`));
-          const b=makeButton(tt,'Mua',()=>notify('buy',{ingredient:ing.code,count:amount}));
-          b.disabled=d.buyCount+amount>conf.buy || int(nv.linhThach)<ing.price*amount;
+          const b=makeButton(tt,'Mua',()=>notify('buy',{ingredient:ing.code,count:amount}),false,d.buyCount+amount>conf.buy || int(nv.linhThach)<ing.price*amount);
           wrap.append(b);box.append(wrap);el.append(box);
         }
       } else {
@@ -310,7 +318,7 @@
         try{mod.modify('itemTooltip',({item,value})=>{
           const lines=Array.isArray(value)?value:[];
           if(typeof item!=='string'||!item.startsWith(PFX))return lines;
-          const code=item.slice(PFX.length);
+          const code=vktBag.base(item).slice(PFX.length);
           if(BY_INGREDIENT[code]){
             const uses=USES[code]||[];
             if(!uses.length)return lines;
@@ -428,7 +436,7 @@
         const npcId=String(args?.npcId||''),n=ctx.run.npc?.[npcId];
         if(!n||n.song===false||n.chuaGap===true)fail('Không tìm thấy NPC còn sống này.');
         const bag=ctx.run.nhanVat.tuiDo||{};
-        if(!RECIPES.some(r=>int(bag[id(r.code)])>0))fail('Túi chưa có linh thiện để tặng.');
+        if(!RECIPES.some(r=>vktBag.count(bag,id(r.code))>0))fail('Túi chưa có linh thiện để tặng.');
         open.openGiftBox(ctx,npcId);
         return 'khong_tick';
       });
@@ -442,12 +450,12 @@
         const npcId=String(args?.npcId||''),n=ctx.run.npc?.[npcId];
         if(!n||n.song===false||n.chuaGap===true)fail('Không tìm thấy NPC còn sống này.');
         if(['hiem_khich','ke_thu','tu_thu'].includes(n.danhPhan))fail('Người này đang thù ghét bạn, không nhận lời mời.');
-        if(Number(ctx.run.nam)-Number(n.namSinh)<16)fail('Chỉ mời người đã trưởng thành.');
+        if(!(Number(ctx.run.nam)-Number(n.namSinh)>=18))fail('Chỉ mời người đã trưởng thành.');
         const r=BY_RECIPE[String(args?.dish||'')];
         if(!r)fail('Món linh thiện không hợp lệ.');
         const bag=tt.core?.['character/tui_do'];
         if(typeof bag?.layKhoiTui!=='function')fail('API túi đồ không tương thích; vui lòng cập nhật game.');
-        if(int(ctx.run.nhanVat.tuiDo?.[id(r.code)])<1)fail('Túi không có '+r.name+'.');
+        if(vktBag.count(ctx.run.nhanVat.tuiDo,id(r.code))<1)fail('Túi không có '+r.name+'.');
         const cap=Math.max(0,Math.min(40,Math.floor(Number(mod.options?.hao_year_cap??15))));
         const year=yearOf(ctx.run),d=readData(h.data(),year);
         const hy={};for(const [k,v] of Object.entries(d.haoYear58||{}))if(v&&int(v.y)===year)hy[k]=v;
@@ -458,7 +466,7 @@
         const before=Math.round(Number(n.haoCam)||0);
         if(give<=0)fail(`Năm nay ${n.ten} đã nhận đủ ${cap} hảo cảm từ linh thiện. Chờ sang năm.`);
         if(before>=100)fail(`${n.ten} đã ở mức hảo cảm cao nhất.`);
-        const taken=bag.layKhoiTui(ctx,id(r.code),1,true);
+        const taken=vktBag.take(bag,ctx,id(r.code),1);
         if(taken!==1)fail('Không lấy được món khỏi túi.');
         const after=Math.max(-100,Math.min(100,before+give));
         api.setAffinity(ctx,npcId,after);
@@ -487,7 +495,7 @@
         const why=ntFeastReason(ctx.run,d,kind,lvl);if(why)fail(why);
         const picks=ntPickDishes(ctx.run.nhanVat.tuiDo,kind),taken=[];
         for(const r of picks){
-          const got=coreBag.layKhoiTui(ctx,id(r.code),1,true);
+          const got=vktBag.take(coreBag,ctx,id(r.code),1);
           if(got!==1){for(const t of taken)coreBag.nhanVaoTui(ctx,id(t.code),1);fail('Không lấy được '+r.name+' khỏi túi; đã hoàn lại các món.');}
           taken.push(r);
         }
@@ -501,13 +509,13 @@
           if(give<=0||before>=100)return 0;
           const after=Math.min(100,before+give);api.setAffinity(ctx,pid,after);hy[pid]={y:year,n:used+(after-before)};return after-before;
         };
-        if(kind==='gia'){nt.gia=year;let k=0;for(const [pid,n] of Object.entries(ctx.run.npc||{}))if(n&&n.song!==false&&NT_FAMILY.includes(n.danhPhan)&&k<6){k++;warm(pid,2);}extra=` ${k} người nhà cùng dự.`;}
+        if(kind==='gia'){nt.gia=year;let k=0;for(const [pid,n] of Object.entries(ctx.run.npc||{}))if(n&&n.song!==false&&vktBond.family(n)&&k<6){k++;warm(pid,2);}extra=` ${k} người nhà cùng dự.`;}
         if(kind==='hon'){const [pid,wy]=ntRecentWedding(ctx.run).find(([p,w])=>nt.hon[p]!==w);nt.hon[pid]=wy;warm(pid,3);extra=` Mừng lễ cưới với ${ctx.run.npc[pid].ten}.`;}
         if(kind==='tong')nt.tong=year;
         if(kind==='dau_bep'){nt.contest=year;patch.xp=d.xp+10;extra=' Kinh nghiệm bếp +10.';}
         if(kind==='tuu_lau'){nt.tavern=year;const income=taken.reduce((s,r)=>s+15*giftGrade(r),0);ctx.run.nhanVat.linhThach=int(ctx.run.nhanVat.linhThach)+income;extra=` Thu ${income} linh thạch.`;}
         nt.scenes=[...nt.scenes,{k:{gia:'gia_yen',hon:'hon_yen',tong:'tong_yen',dau_bep:'dau_bep',tuu_lau:'tuu_lau'}[kind],y:year}].slice(-4);
-        const text=`${f.name}: ${f.text} Dùng ${taken.map(r=>r.name).join(', ')}.${extra}`;
+        const text=`${f.name}: ${f.text} Dùng ${dishList(taken)}.${extra}`;
         update(h,ctx,{...patch,nt120:nt,haoYear58:{...hy},lastText:text.slice(0,180)});
         addMessage(tt,ctx,text);
         return 'khong_tick';
@@ -532,12 +540,13 @@
       }});
       // RC58: nút "Mời dùng linh thiện" ngay trên thẻ NPC của game (mọi NPC quen biết, trưởng thành, không thù ghét).
       mod.ui.addSlot('npcCard',{id:'vkt_am_thuc_moi_mon',title:'Bếp Linh',mount(el,host,npcId){
-        const draw=()=>{
+        const draw=()=>{fill();vktSlotShow(el,el.childNodes.length>0);};
+        const fill=()=>{
           el.replaceChildren();
           const run=host.state()?.run,n=run?.npc?.[npcId];
           if(!run?.nhanVat||!n||n.song===false||n.chuaGap===true)return;
-          if(['hiem_khich','ke_thu','tu_thu'].includes(n.danhPhan)||Number(run.nam)-Number(n.namSinh)<16)return;
-          const owned=RECIPES.filter(r=>int(run.nhanVat.tuiDo?.[id(r.code)])>0).sort((a,b)=>giftGrade(b)-giftGrade(a));
+          if(['hiem_khich','ke_thu','tu_thu'].includes(n.danhPhan)||!(Number(run.nam)-Number(n.namSinh)>=18))return;
+          const owned=RECIPES.filter(r=>vktBag.count(run.nhanVat.tuiDo,id(r.code))>0).sort((a,b)=>giftGrade(b)-giftGrade(a));
           if(!owned.length)return;
           const ntd=ntData(run,run.modData?.[MOD_ID]),known=ntd.known[npcId],taste=known?ntTaste(run,npcId):'';
           const r=(known&&owned.find(x=>NT_DISH_TASTE[x.code]===taste))||owned[0];
@@ -559,7 +568,7 @@
         const prefix='item.van_kiep_tien_tai_am_thuc_';
         const raw=event?.id;
         if(typeof raw!=='string'||!raw.startsWith(prefix))return;
-        const code=raw.slice(prefix.length);
+        const code=vktBag.base(raw).slice(prefix.length);
         if(BY_RECIPE[code]) {
           try {tt.game.modAction(MOD_ID,'remember_taste',{recipe:code});}
           catch(error){mod.log('Không lưu được nhật ký nếm thử:',String(error));}

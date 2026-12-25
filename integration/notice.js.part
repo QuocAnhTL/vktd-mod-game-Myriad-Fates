@@ -48,3 +48,100 @@ const vktNotice = (() => {
   };
 })();
 if (typeof window !== 'undefined') window.vktNotice = vktNotice;
+// RC84: trước khi nạp mod, game đặt cờ 'tu-tien:mods.booting' và chỉ gỡ khi đã vào xong. Tải lại trang, đóng tab hay bị điện thoại dọn
+// đúng lúc đang nạp thì cờ còn nguyên: lần mở sau game tưởng mod gây treo, chạy KHÔNG có mod, báo "Thiếu mod" rồi dọn đồ của mod khỏi save.
+// Đó là nguyên nhân thật của lỗi "mod bị reset" (đo trên game 0.3.5d; nút "Đã bật lại mod, tải lại" của game không gỡ cờ nên cứ quay lại hộp ấy).
+// Trang đóng bình thường thì không phải lỗi mod: gỡ đúng cờ của lượt nạp này. Mod treo hay sập thật thì trình duyệt không phát pagehide nên cờ
+// vẫn còn; và sau 3 lượt liền không vào được thì để yên, cho chế độ an toàn của game làm việc. Tắt được ở tùy chọn chong_ket_nap.
+const vktBootGuard = (() => {
+  const FLAG = 'tu-tien:mods.booting', CUT = 'mod:van_kiep_tien_tai:boot-cut', MAX = 3;
+  const get = k => { try { return localStorage.getItem(k); } catch (_) { return null; } };
+  const mine = get(FLAG); // trình duyệt chặn bộ nhớ thì ngay `typeof localStorage` cũng ném lỗi, nên chỉ đọc qua get()
+  let on = true, ready = false, acted = false;
+  const cut = () => {
+    if (!on || acted || mine === null || get(FLAG) !== mine) return; // cờ đã gỡ, hoặc là của tab khác
+    acted = true;
+    try {
+      if (!ready) {
+        const n = Math.max(0, Math.floor(Number(get(CUT)) || 0)) + 1;
+        if (n > MAX) return;
+        localStorage.setItem(CUT, String(n));
+      }
+      localStorage.removeItem(FLAG);
+    } catch (_) { /* bộ nhớ trình duyệt bị chặn */ }
+  };
+  if (mine !== null && typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+    window.addEventListener('pagehide', cut);
+    if (typeof document !== 'undefined') document.addEventListener?.('visibilitychange', () => { if (document.visibilityState === 'hidden') cut(); });
+  }
+  return {
+    use(value) { on = value !== false; },
+    done() { ready = true; if (get(CUT) !== null) try { localStorage.removeItem(CUT); } catch (_) { /* bộ nhớ trình duyệt bị chặn */ } }
+  };
+})();
+// RC84: năm của game có phần lẻ (đi đường vài ngày là thành 1013,02). Luật "mỗi năm một lần", hồi chiêu, năm sinh đều tính theo năm tròn.
+// Trước đây nhiều chỗ đòi run.nam là số nguyên nên gần như lúc nào cũng từ chối: chương truyện linh thú, Trà Hội, Hóa Oán, Đoạt Xá, Gia Phả…
+const vktYear = (v) => { const n = Math.floor(Number(v ?? NaN)); return Number.isSafeInteger(n) && n >= 0 ? n : NaN; };
+// RC84: ô của mod trong thẻ NPC / địa điểm gồm nhãn (.mod-nhan-mod) + phần mount. Không có gì để hiện thì ẩn cả nhãn, đừng để tiêu đề trống.
+const vktSlotShow = (el, on) => {
+  el.hidden = !on;
+  const box = el.parentElement;
+  if (box && box.firstElementChild !== el && /(^|\s)mod-nhan-mod(\s|$)/.test(String(box.firstElementChild?.className || ''))) box.style.display = on ? '' : 'none';
+};
+// RC84: tên cảnh giới, danh phận lấy từ chính game để không hiện mã (bang_huu, mother, CG 4) và không lệch tên (game gọi Kết Đan).
+// RC84: mã danh phận THẬT của game (content/validate/constants.DANH_PHAN, đo ở 0.3.5). Các bản trước tự đặt mã "phu_the", "nhi_tu", "do_de"…
+// nên cha mẹ, con cái, anh chị em, đồ đệ không hề được nhận ra: lập được dịch ước với mẹ ruột, còn Gia yến thì báo "chưa có người nhà".
+const vktBond = Object.freeze({
+  SPOUSE: Object.freeze(['dao_lu', 'concubine']),
+  KIN: Object.freeze(['con', 'chau', 'father', 'mother', 'elder_sibling', 'younger_sibling', 'mentor']),
+  FOE: Object.freeze(['hiem_khich', 'ke_thu', 'tu_thu']),
+  family: n => !!n && (vktBond.SPOUSE.includes(n.danhPhan) || vktBond.KIN.includes(n.danhPhan)),
+  kin: n => !!n && vktBond.KIN.includes(n.danhPhan)
+});
+// RC84: game 0.3.5 giữ người đồng hành ở run.companions = [{npc, den}] (đi được nhiều người); run.dongHanh = {npc} là cách cũ và không còn nữa.
+// Mod vẫn đọc chỗ cũ nên ba tâm pháp cộng hưởng Đạo Lữ và Song Sinh Trường Mệnh Đăng không bao giờ có hiệu lực trong game thật.
+function vktCompanions(run) {
+  const out = [];
+  if (Array.isArray(run?.companions)) for (const c of run.companions) {
+    const id = typeof c === 'string' ? c : c?.npc;
+    if (typeof id === 'string' && !(Number.isFinite(c?.den) && Number(c.den) < Number(run.nam))) out.push(id);
+  }
+  if (typeof run?.dongHanh?.npc === 'string') out.push(run.dongHanh.npc);
+  return [...new Set(out)];
+}
+const vktNames = {
+  realm(tt, value) {
+    const i = Math.max(0, Math.floor(Number(value) || 0));
+    return tt?.core?.['kernel/realms']?.CANH_GIOI?.[i]?.ten
+      || ['Phàm Nhân', 'Luyện Khí', 'Trúc Cơ', 'Kết Đan', 'Nguyên Anh', 'Hóa Thần', 'Luyện Hư', 'Hợp Thể', 'Đại Thừa'][i] || 'Cảnh giới ' + i;
+  },
+  bond(tt, id) {
+    const key = String(id || 'quen_biet');
+    return tt?.core?.['character/npc']?.TEN_DANH_PHAN?.[key]
+      || { quen_biet: 'Quen biết', bang_huu: 'Bằng hữu', tri_ky: 'Tri kỷ', ket_nghia: 'Huynh đệ kết nghĩa', dao_lu: 'Đạo lữ', concubine: 'Thiếp', su_phu: 'Sư phụ',
+        de_tu: 'Đồ đệ', doi_thu: 'Đối thủ', hiem_khich: 'Hiềm khích', ke_thu: 'Kẻ thù', tu_thu: 'Tử thù', phan_boi: 'Kẻ phản bội', father: 'Cha', mother: 'Mẹ', con: 'Con',
+        chau: 'Cháu', elder_sibling: 'Anh chị', younger_sibling: 'Em', mentor: 'Người nuôi dạy' }[key] || 'Người quen';
+  }
+};
+// RC84: từ 23/12 đồ chế tạo và đồ mua ở tiệm mang mã hạng ở cuối id (item.x~low, ~top, ~m1a2b…). So id nguyên văn thì
+// pháp bảo Vạn Linh tự luyện không cộng hưởng, món ăn hạng Hạ / Thượng "không có trong túi". Mọi chỗ đếm / trừ / so id đi qua đây.
+const vktBag = {
+  base(id) { const s = String(id ?? ''), i = s.indexOf('~'); return i < 0 ? s : s.slice(0, i); },
+  // Số món `id` trong túi, gộp mọi hạng.
+  count(bag, id) {
+    if (!bag || typeof bag !== 'object') return 0;
+    let n = 0;
+    for (const k in bag) if (k === id || (k.length > id.length && k[id.length] === '~' && k.startsWith(id))) n += Math.max(0, Math.floor(Number(bag[k]) || 0));
+    return n;
+  },
+  // Lấy n món bằng hàm gốc layKhoiTui: hạng Hạ trước, rồi Trung, Thượng. Trả số đã lấy; thiếu thì nơi gọi ném lỗi để game hoàn tác.
+  take(core, ctx, id, n = 1) {
+    const bag = ctx?.run?.nhanVat?.tuiDo;
+    if (!bag || typeof core?.layKhoiTui !== 'function') return 0;
+    const rank = (k) => k === id ? 1 : /~l/.test(k) ? 0 : 2;
+    const ids = Object.keys(bag).filter(k => vktBag.base(k) === id && Number(bag[k]) > 0).sort((a, b) => rank(a) - rank(b));
+    let got = 0;
+    for (const k of ids) { if (got >= n) break; got += Number(core.layKhoiTui(ctx, k, Math.min(n - got, Math.floor(Number(bag[k]))), true)) || 0; }
+    return got;
+  }
+};

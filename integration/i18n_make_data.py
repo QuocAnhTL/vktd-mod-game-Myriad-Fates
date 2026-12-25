@@ -32,6 +32,7 @@ for fix in sorted(kit.glob('sua_noi_dung_rc*.json')):  # [tep, id, truong, vi, e
     idx = {(r[1], r[2]): i for i, r in enumerate(c)}
     for row in json.loads(fix.read_text(encoding='utf-8')):
         i = idx.get((row[1], row[2]))
-        if i is not None: c[i] = row
+        if i is None: c.append(row)  # nội dung mới thêm sau khi bộ dịch chốt (RC84: thể chất hậu duệ)
+        else: c[i] = row
 (root / 'i18n_data.json').write_text(json.dumps({'u': u, 'c': c}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 print('ui', len(u), 'content', len(c))

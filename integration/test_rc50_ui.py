@@ -51,7 +51,7 @@ with sync_playwright() as p:
         nav(page, 'Tàng Phương Các')
         body = page.locator('.embedded').inner_text()
         assert 'Tâm Giao Đan phương' in body and '4.200 linh thạch' in body, body[:600]
-        assert 'Cần Kim Đan' in body, body[:600]
+        assert 'Cần Kết Đan' in body, body[:600]
         assert 'Đánh bại tu sĩ' in page.locator('.embedded').inner_html()
         page.locator('.embedded').get_by_role('button', name='Đổi', exact=True).first.click()
         acts = [c for c in page.evaluate('calls') if c[0] == 'action']

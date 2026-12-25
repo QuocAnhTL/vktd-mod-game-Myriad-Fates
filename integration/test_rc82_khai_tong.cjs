@@ -16,7 +16,7 @@ function world(bound,edit){
   Object.assign(e.tt.game,{adminView:w=>{n.admin++;return w==='sect'&&e.state.run?.admin?{key:'tong.x',kind:'sect',role:'head',name:'Thanh Vân Tông',tierName:'Tông môn',seat:'Tông Chủ',council:{open:0},treasury:{stones:5000,net:20,purse:1000}}:undefined;},diplomacyView(){n.dip++;},adminSendErrand(){}});
   const el=e.w.document.createElement('div');e.w.document.body.append(el);e.panels.get('lanh_dia').mount(el);
   const btn=t=>[...el.querySelectorAll('button')].find(b=>b.textContent.replace(/ ●\d+$/,'')===t);
-  const tab=t=>{el.querySelector(`[data-vkt-kt-tab="${t}"]`).click();return [...el.querySelectorAll('h3')].map(h=>h.textContent);};
+  const tab=t=>{{const x=el.querySelector(`[data-vkt-kt-tab="${t}"]`);(x.querySelector('button')||x).click();}return [...el.querySelectorAll('h3')].map(h=>h.textContent);};
   const all=()=>{const H=new Set(),B=new Set();for(const t of TAB){for(const h of tab(t))H.add(h);for(const b of el.querySelectorAll('button'))B.add(b.textContent.replace(/ ●\d+$/,''));}return {H,B};};
   return {e,el,btn,tab,all,n,hud:()=>hud};
 }

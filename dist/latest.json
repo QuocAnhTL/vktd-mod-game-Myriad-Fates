@@ -1,24 +1,25 @@
 {
   "schema": 1,
   "id": "van_kiep_tien_tai",
-  "version": "2.0.0-beta.2-rc.83",
-  "released": "2026-12-24",
+  "version": "2.0.0-beta.2-rc.84",
+  "released": "2026-12-25",
   "min_game": "0.3.3",
-  "notes": "Sửa lỗi trận Tâm Ma có thể làm game tắt cả mod. Nên cập nhật.",
+  "notes": "Sửa lỗi \"mod bị reset\" khi tải lại trang hoặc game cập nhật. Nhiều tính năng trước đây không chạy trong game thật nay đã chạy. Nên cập nhật.",
   "changelog": [
+    "Sửa lỗi mod bị game gỡ khỏi save khi trang tải lại hoặc đóng giữa lúc nạp; mất đồ thì mod chỉ cách lấy lại.",
+    "Tâm pháp cộng hưởng Đạo Lữ, việc tính theo năm, thể chất hậu duệ, học nhanh bí phương nay chạy đúng trong game thật.",
     "Sửa lỗi trận Tâm Ma có thể làm game tắt cả mod; báo rõ cách bật lại nếu mod bị tắt.",
     "Khai Tông: bỏ phần trùng với game, chia 5 thẻ, nhẹ hơn; dữ liệu cũ giữ nguyên.",
     "Sửa chân dung Bệnh Kiều (Chiếm Hữu / Ẩn Nhẫn) bị đổi chỗ.",
     "Lỗi nhỏ không còn làm game tắt cả mod; sửa song tu, đồng bộ tu vi linh thú; bớt ghi save thừa.",
-    "Sửa bảng Động Phủ; bổ sung bản dịch EN/ZH; sửa Hôn yến.",
-    "TD120: Động Phủ, Bệnh Kiều 16 chương, Duyên mộng; DU, TM, DH, NT, KT (60 cảnh chờ ảnh)."
+    "Sửa bảng Động Phủ; bổ sung bản dịch EN/ZH; sửa Hôn yến."
   ],
   "page": "https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates",
   "packages": {
     "install": {
       "url": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/tien_duyen_cai_dat.zip",
-      "size": 13999537,
-      "sha256": "479f234ef82c4bceb15f103587fdd13dd3cf84daca825dd1e4ebcbba6c1a7012"
+      "size": 14053965,
+      "sha256": "c0177a5a206fd73368fb35ddf7db0044dc222a948eab7dfdc8a2d0dbff7584d9"
     }
   },
   "previous": []

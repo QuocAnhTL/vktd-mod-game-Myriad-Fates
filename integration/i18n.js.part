@@ -8,6 +8,8 @@ const vktI18n = (() => {
   const DATA_JSON = __VKT_I18N_DATA__;
   const OVR_KEY = 'vkt-tien-duyen:i18n-override:v1';
   const DIACRITIC = /[À-ɏḀ-ỿ]/;
+  const DIACRITIC_ALL = /[À-ɏḀ-ỿ]/g;
+  const NAM = / · nam(?= · |$)/;
   const VAR = /\{([A-Za-z_$][\w$]*)\}/g;
   const SKIP = '[data-vkt-skip],textarea,script,style,[contenteditable="true"]';
   const ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
@@ -109,7 +111,8 @@ const vktI18n = (() => {
     if (parts.length < 3) return null;
     let lit = 0, src = '^';
     for (let i = 0; i < parts.length; i++) {
-      if (i % 2 === 0) { lit += parts[i].length; src += escRe(parts[i]); } else src += '([\\s\\S]*?)';
+      if (i % 2 === 0) { lit += parts[i].length; src += escRe(parts[i]); }
+      else src += /^\/\d/.test(parts[i + 1] || '') ? '([^\\s/]*?)' : '([\\s\\S]*?)'; // "{x}/100": x là một con số, không nuốt chữ đứng trước
     }
     if (lit < 2) return null;
     const names = parts.filter((_, i) => i % 2 === 1);
@@ -172,14 +175,62 @@ const vktI18n = (() => {
     }
     return out.sort((a, b) => b[0].length - a[0].length);
   }
+  // RC84: game đổi tên người theo ngôn ngữ đang chọn (Tào Liên → Cao Lian / 曹莲); mod phải gọi cùng một tên, nếu không người chơi EN/ZH
+  // không biết bảng của mod đang nói về ai. Người có sẵn trong nội dung game lấy tên đã dịch ở content, người sinh trong kiếp qua personName.
+  let people = null, nameKey = '', nameDirty = true, nameAll = new Map(), nameIdx = new Map();
+  function usePeople(tt) {
+    const f = tt?.core?.['character/person_name']?.personName;
+    if (lang === 'vi' || typeof f !== 'function') return;
+    people = {
+      run: () => { try { return tt.state?.()?.run; } catch (_) { return null; } },
+      of(id, n) {
+        try { const own = id ? tt.content?.npc?.get?.(id)?.ten : ''; return String((own && own !== n.ten ? own : f({ten: n.ten, gioiTinh: n.gioiTinh})) || n.ten); } catch (_) { return n.ten; }
+      }
+    };
+    nameDirty = true;
+    try { tt.subscribe?.(() => { nameDirty = true; }); } catch (_) { people = null; }
+  }
+  function readNames() {
+    nameDirty = false;
+    const run = people.run(); if (!run?.nhanVat) return;
+    const list = Object.entries(run.npc || {}).filter(([, n]) => typeof n?.ten === 'string' && n.ten);
+    let key = run.seed + ':' + run.kiep + ':' + run.nhanVat.ten; for (const [, n] of list) key += '|' + n.ten;
+    if (key === nameKey) return;
+    nameKey = key; nameAll = new Map(); nameIdx = new Map();
+    const add = (vi, to) => {
+      if (!vi || !to || to === vi || nameAll.has(vi)) return;
+      nameAll.set(vi, to);
+      const w = firstWord(vi); if (!w || !vi.includes(' ')) return; // tên một chữ chỉ đổi khi đứng riêng
+      if (!nameIdx.has(w)) nameIdx.set(w, []);
+      nameIdx.get(w).push({vi, to, re: null});
+    };
+    if (typeof run.nhanVat.ten === 'string') add(run.nhanVat.ten, people.of('', run.nhanVat));
+    for (const [id, n] of list) add(n.ten, people.of(id, n));
+    for (const row of nameIdx.values()) row.sort((a, b) => b.vi.length - a.vi.length);
+  }
+  function named(text) {
+    if (!people) return text;
+    if (nameDirty) readNames();
+    if (!nameAll.size) return text;
+    const whole = nameAll.get(text); if (whole) return whole;
+    let out = text;
+    if (nameIdx.size) for (const w of new Set(text.split(SPLIT))) for (const x of nameIdx.get(w) || []) if (out.includes(x.vi)) {
+      // Không đụng khi tên chỉ là một phần của tên dài hơn ("Bạch Hồng" trong "Bạch Hồng Kiếm").
+      x.re ??= new RegExp('(?<![\\p{L}\\p{N}])' + escRe(x.vi) + '(?![\\p{L}\\p{N}]| \\p{Lu})', 'gu');
+      out = out.replace(x.re, () => x.to);
+    }
+    return out;
+  }
+  const nameOf = (id, n) => people && typeof n?.ten === 'string' ? people.of(id, n) : String(n?.ten || '');
   function tx(text, depth = 0) {
     if (lang === 'vi' || typeof text !== 'string' || !text) return text;
     if (!maps) buildMaps();
     const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(text);
-    const core = m[2];
+    let core = m[2];
     if (!core) return text;
     const hit = exact.get(core);
     if (hit !== undefined) return m[1] + hit + m[3];
+    if (depth === 0 && people) { const t = named(core); if (t !== core) { core = t; text = m[1] + core + m[3]; } }
     if (!DIACRITIC.test(core) || neg.has(core)) return text;
     if (depth < 3) for (const t of templates) {
       if (!core.includes(t.anchor)) continue;
@@ -192,6 +243,18 @@ const vktI18n = (() => {
     let out = text, changed = false;
     for (const [vi, tr] of fragCandidates(core)) if (out.includes(vi)) { out = out.split(vi).join(tr); changed = true; }
     if (changed && shortRe && DIACRITIC.test(out)) out = out.replace(shortRe, w => shortMap.get(w) ?? w);
+    // RC84: câu ghép bằng " · " (nhãn tranh, dòng trạng thái): thử dịch từng đoạn, lấy cách nào còn ít chữ tiếng Việt hơn,
+    // rồi vá nốt các đoạn mà cách ghép mảnh còn bỏ sót. " · nam" không có dấu nên phải xét riêng.
+    if (depth < 3 && core.includes(' · ') && (!changed || DIACRITIC.test(out) || NAM.test(out))) {
+      const segs = core.split(' · ');
+      if (segs.length <= 16) {
+        const done = segs.map(s => tx(s, depth + 1)), joined = done.join(' · '), left = s => (s.match(DIACRITIC_ALL) || []).length;
+        if (joined !== core && left(joined) < left(out)) { out = m[1] + joined + m[3]; changed = true; }
+        const known = new Map(segs.map((s, i) => [s, done[i]]));
+        const mixed = out.split(/( · |·)/).map(s => { const k = s.trim(), t = known.get(k); return t !== undefined && t !== k ? s.replace(k, () => t) : s; }).join('');
+        if (mixed !== out) { out = mixed; changed = true; }
+      }
+    }
     if (!changed) { if (neg.size > 6000) neg.clear(); neg.add(core); }
     return out;
   }
@@ -407,7 +470,7 @@ const vktI18n = (() => {
     draw();
   }
 
-  return {lang: () => (lang === 'vi' ? detectLang() : lang), active: () => lang !== 'vi', tx, start, observe, registerBoot, mountPanel, T,
+  return {lang: () => (lang === 'vi' ? detectLang() : lang), active: () => lang !== 'vi', tx, start, usePeople, nameOf, observe, registerBoot, mountPanel, T,
     exportOverrides: () => readOvr(), _rows: rows};
 })();
 if (typeof window !== 'undefined') window.vktI18n = vktI18n;

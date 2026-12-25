@@ -20,8 +20,8 @@ entry.boot(tt,mod);
 const doi=actions.get('tang_phuong_doi_rc50');assert(doi,'thiếu action tang_phuong_doi_rc50');
 const ctx={run,content:tt.content,rngFor(){return {next(){return .3}}}};
 const A=(item,price,x={})=>({item:P+item,price,seed:'s',kiep:1,year:run.nam,...x});
-// cảnh giới chưa đủ (Hóa Hình cần Kim Đan = 3)
-assert.throws(()=>doi(ctx,A('hoa_hinh_dan',8400)),/Kim Đan/);
+// cảnh giới chưa đủ (Hóa Hình cần Kết Đan = 3)
+assert.throws(()=>doi(ctx,A('hoa_hinh_dan',8400)),/Kết Đan/);
 // giá sai -> từ chối, không trừ tiền
 assert.throws(()=>doi(ctx,A('tam_giao_dan',1)),/Giá/);
 assert.equal(run.nhanVat.linhThach,20000);

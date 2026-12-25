@@ -9,7 +9,7 @@ const entry=globals.window.tuTienMods[0];
 const actions=new Map();
 const own={id:'thu-1',kind:'thu',template:'enemy.ly_long',name:'Ly Long',realm:3};
 const other={id:'thu-2',kind:'thu',template:'enemy.soi',name:'Sói',realm:3};
-const run={seed:77,kiep:9,nam:100,nhanVat:{familiars:[own,other]},modData:{van_kiep_tien_tai:{}},npc:{}};
+const run={seed:77,kiep:9,nam:100,nhanVat:{tuoi:30,familiars:[own,other]},modData:{van_kiep_tien_tai:{}},npc:{}};
 const context={run,content:{enemies:new Map()},rngFor(){return {next:()=>0.33}}};
 const tt={core:{index:{LoiNguoiChoi:Error},'familiar/pet':{currentMonth:y=>y*12}},content:{enemies:new Map(),items:new Map()},state:()=>({run}),game:{}};
 const mod={options:{ta_mach:false,khai_tong:false},ui:{toast(){}},log(){},addAction(k,f){actions.set(k,f)},addTickHook(){},modify(){},patchContent(){},addEffect(){},addCondition(){},setBalance(){}};
