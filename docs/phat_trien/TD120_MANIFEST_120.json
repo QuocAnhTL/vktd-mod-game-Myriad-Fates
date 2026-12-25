@@ -6,15 +6,27 @@
     "file": "td120_dp_tam_dien_nam.webp",
     "role": "NPC nam",
     "scene": "Chăm sóc người vừa tỉnh sau cơn sốt, thay khăn lạnh bên đầu giường.",
-    "status": "planned",
+    "status": "integrated_rc86",
     "url": null,
     "code_owner": "ChatGPT",
-    "art_owner": "Gemini hoặc GPT vẽ ảnh",
+    "art_owner": "GPT vẽ ảnh",
     "references": [
       "mau/dong_phu_tam_dien_dem.webp"
     ],
-    "identity": "Đạo lữ chung sống · tóc đen buộc nửa, quan bạc lá trúc, mắt nâu, áo lam tro. Thiết kế riêng cho tuyến này, dùng kết quả đã duyệt làm mẫu cho các cảnh sau. Giữ kiến trúc theo nền mẫu. Thêm nhân vật và vẽ hành động mới.",
-    "composition": "Ưu tiên thời điểm và góc nhìn trong mô tả, ánh sáng khuếch tán."
+    "identity": "Đạo lữ nam trưởng thành, tóc đen buộc nửa, quan lá trúc bạc tua mảnh, mày kiếm, mắt nâu và áo lam tro thêu trúc, cổ mở nhẹ.",
+    "composition": "Ưu tiên thời điểm và góc nhìn trong mô tả, ánh sáng khuếch tán.",
+    "identity_reference": "lo_01/td120_dp_tam_dien_nam.webp",
+    "revision": 2,
+    "notes": "Cúi xuống thay khăn cho người vừa tỉnh. Mẫu nam V2.",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 539392,
+    "sha256": "8b0bdb1ff24628ed00f8538324996b065279b069df077b5a9fb2927ddffaf7a0",
+    "packaged": {
+      "path": "ui/td120_dp_tam_dien_nam.webp",
+      "width": 1440,
+      "height": 810
+    }
   },
   {
     "id": "DP02",
@@ -23,15 +35,27 @@
     "file": "td120_dp_tam_dien_nu.webp",
     "role": "NPC nữ",
     "scene": "Chăm sóc người vừa tỉnh sau cơn sốt, thay khăn lạnh bên đầu giường.",
-    "status": "planned",
+    "status": "integrated_rc86",
     "url": null,
     "code_owner": "ChatGPT",
-    "art_owner": "Gemini hoặc GPT vẽ ảnh",
+    "art_owner": "GPT vẽ ảnh",
     "references": [
       "mau/dong_phu_tam_dien_dem.webp"
     ],
-    "identity": "Đạo lữ chung sống · tóc đen búi thấp, trâm ngọc lá trúc, mắt nâu, áo lam ngà. Thiết kế riêng cho tuyến này, dùng kết quả đã duyệt làm mẫu cho các cảnh sau. Giữ kiến trúc theo nền mẫu. Thêm nhân vật và vẽ hành động mới.",
-    "composition": "Ưu tiên thời điểm và góc nhìn trong mô tả, ánh sáng khuếch tán."
+    "identity": "Đạo lữ nữ trưởng thành, tóc đen búi lơi kết hoa trắng, trâm ngọc lá trúc, mắt nâu, nốt ruồi nhỏ dưới mắt, khuyên giọt nước, váy lam ngà trễ vai và áo khoác lụa mỏng.",
+    "composition": "Ưu tiên thời điểm và góc nhìn trong mô tả, ánh sáng khuếch tán.",
+    "identity_reference": "lo_01/td120_dp_tam_dien_nu.webp",
+    "revision": 2,
+    "notes": "Ghé bên gối, nhẹ nhàng nhấc khăn. Mẫu nữ V2.",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 546530,
+    "sha256": "c426ad0e88fa3f40a53bf71c7f917b7e51cbb783ba19704b0734f0687f5973e6",
+    "packaged": {
+      "path": "ui/td120_dp_tam_dien_nu.webp",
+      "width": 1440,
+      "height": 810
+    }
   },
   {
     "id": "DP03",
@@ -40,15 +64,27 @@
     "file": "td120_dp_linh_hoa_vien_nam.webp",
     "role": "NPC nam",
     "scene": "Cùng buộc dải lụa lên cây đào đã trồng vào ngày dọn về.",
-    "status": "planned",
+    "status": "integrated_rc86",
     "url": null,
     "code_owner": "ChatGPT",
-    "art_owner": "Gemini hoặc GPT vẽ ảnh",
+    "art_owner": "GPT vẽ ảnh",
     "references": [
       "mau/dong_phu_linh_hoa_vien_ngay.webp"
     ],
-    "identity": "Đạo lữ chung sống · tóc đen buộc nửa, quan bạc lá trúc, mắt nâu, áo lam tro. Dùng nhân vật từ DP01 nếu đã có. Giữ kiến trúc theo nền mẫu. Thêm nhân vật và vẽ hành động mới.",
-    "composition": "Bố cục lệch phải, cành cây tạo chiều sâu."
+    "identity": "Đạo lữ nam trưởng thành, tóc đen buộc nửa, quan lá trúc bạc tua mảnh, mày kiếm, mắt nâu và áo lam tro thêu trúc, cổ mở nhẹ.",
+    "composition": "Bố cục lệch phải, cành cây tạo chiều sâu.",
+    "identity_reference": "lo_01/td120_dp_tam_dien_nam.webp",
+    "revision": 2,
+    "notes": "Giữ dải lụa trên cành đào bên cầu đá.",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 631790,
+    "sha256": "0cc7e0f9fa499b5bec050413e6e83f29f16b61de15e0b2635b0d6c80cb5a3292",
+    "packaged": {
+      "path": "ui/td120_dp_linh_hoa_vien_nam.webp",
+      "width": 1440,
+      "height": 810
+    }
   },
   {
     "id": "DP04",
@@ -57,15 +93,27 @@
     "file": "td120_dp_linh_hoa_vien_nu.webp",
     "role": "NPC nữ",
     "scene": "Cùng buộc dải lụa lên cây đào đã trồng vào ngày dọn về.",
-    "status": "planned",
+    "status": "integrated_rc86",
     "url": null,
     "code_owner": "ChatGPT",
-    "art_owner": "Gemini hoặc GPT vẽ ảnh",
+    "art_owner": "GPT vẽ ảnh",
     "references": [
       "mau/dong_phu_linh_hoa_vien_ngay.webp"
     ],
-    "identity": "Đạo lữ chung sống · tóc đen búi thấp, trâm ngọc lá trúc, mắt nâu, áo lam ngà. Dùng nhân vật từ DP02 nếu đã có. Giữ kiến trúc theo nền mẫu. Thêm nhân vật và vẽ hành động mới.",
-    "composition": "Trung cảnh ngang tầm mắt, nền mở về bên phải."
+    "identity": "Đạo lữ nữ trưởng thành, tóc đen búi lơi kết hoa trắng, trâm ngọc lá trúc, mắt nâu, nốt ruồi nhỏ dưới mắt, khuyên giọt nước, váy lam ngà trễ vai và áo khoác lụa mỏng.",
+    "composition": "Trung cảnh ngang tầm mắt, nền mở về bên phải.",
+    "identity_reference": "lo_01/td120_dp_tam_dien_nu.webp",
+    "revision": 3,
+    "notes": "Sửa dáng cánh tay và cách hai người giữ hai đầu lụa trên cành đào. Thay bản DP04 của V2.",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 683102,
+    "sha256": "1dec9784071a2cc189fbbc3dd278d3459ee869eb915e7d4136490c0b7c2c281d",
+    "packaged": {
+      "path": "ui/td120_dp_linh_hoa_vien_nu.webp",
+      "width": 1440,
+      "height": 810
+    }
   },
   {
     "id": "DP05",
@@ -74,15 +122,27 @@
     "file": "td120_dp_linh_tuyen_nam.webp",
     "role": "NPC nam",
     "scene": "Ngồi trên bờ suối, cùng nghe tiếng nước sau một lần chữa thương.",
-    "status": "planned",
+    "status": "integrated_rc86",
     "url": null,
     "code_owner": "ChatGPT",
-    "art_owner": "Gemini hoặc GPT vẽ ảnh",
+    "art_owner": "GPT vẽ ảnh",
     "references": [
       "mau/dong_phu_linh_tuyen_ngay.webp"
     ],
-    "identity": "Đạo lữ chung sống · tóc đen buộc nửa, quan bạc lá trúc, mắt nâu, áo lam tro. Dùng nhân vật từ DP01 nếu đã có. Giữ kiến trúc theo nền mẫu. Thêm nhân vật và vẽ hành động mới.",
-    "composition": "Góc máy cao nhẹ, đường chéo từ tay đến đạo cụ."
+    "identity": "Đạo lữ nam trưởng thành, tóc đen buộc nửa, quan lá trúc bạc tua mảnh, mày kiếm, mắt nâu và áo lam tro thêu trúc, cổ mở nhẹ.",
+    "composition": "Góc máy cao nhẹ, đường chéo từ tay đến đạo cụ.",
+    "identity_reference": "lo_01/td120_dp_tam_dien_nam.webp",
+    "revision": 2,
+    "notes": "Ngồi bên suối, chén trà đặt trên đá.",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 602902,
+    "sha256": "47d2ba42867430d39959399d49bcb3b19868e5064069704aa960f2eb4ea4db3d",
+    "packaged": {
+      "path": "ui/td120_dp_linh_tuyen_nam.webp",
+      "width": 1440,
+      "height": 810
+    }
   },
   {
     "id": "DP06",
@@ -91,15 +151,27 @@
     "file": "td120_dp_linh_tuyen_nu.webp",
     "role": "NPC nữ",
     "scene": "Ngồi trên bờ suối, cùng nghe tiếng nước sau một lần chữa thương.",
-    "status": "planned",
+    "status": "integrated_rc86",
     "url": null,
     "code_owner": "ChatGPT",
-    "art_owner": "Gemini hoặc GPT vẽ ảnh",
+    "art_owner": "GPT vẽ ảnh",
     "references": [
       "mau/dong_phu_linh_tuyen_ngay.webp"
     ],
-    "identity": "Đạo lữ chung sống · tóc đen búi thấp, trâm ngọc lá trúc, mắt nâu, áo lam ngà. Dùng nhân vật từ DP02 nếu đã có. Giữ kiến trúc theo nền mẫu. Thêm nhân vật và vẽ hành động mới.",
-    "composition": "Đặt nhân vật lệch trái, khoảng trống nhìn ra xa."
+    "identity": "Đạo lữ nữ trưởng thành, tóc đen búi lơi kết hoa trắng, trâm ngọc lá trúc, mắt nâu, nốt ruồi nhỏ dưới mắt, khuyên giọt nước, váy lam ngà trễ vai và áo khoác lụa mỏng.",
+    "composition": "Đặt nhân vật lệch trái, khoảng trống nhìn ra xa.",
+    "identity_reference": "lo_01/td120_dp_tam_dien_nu.webp",
+    "revision": 2,
+    "notes": "Ngoảnh lại nhìn người thương sau khi chữa thương.",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 591554,
+    "sha256": "11c5aa551d777d80413fb76506f980a91d34eacca68253d17018117a52d9da78",
+    "packaged": {
+      "path": "ui/td120_dp_linh_tuyen_nu.webp",
+      "width": 1440,
+      "height": 810
+    }
   },
   {
     "id": "DP07",
@@ -108,15 +180,27 @@
     "file": "td120_dp_vong_nguyet_dai_nam.webp",
     "role": "NPC nam",
     "scene": "Treo chuông gió ở đình, hẹn gặp lại khi trăng tròn.",
-    "status": "planned",
+    "status": "integrated_rc86",
     "url": null,
     "code_owner": "ChatGPT",
-    "art_owner": "Gemini hoặc GPT vẽ ảnh",
+    "art_owner": "GPT vẽ ảnh",
     "references": [
       "mau/dong_phu_vong_nguyet_dai_dem.webp"
     ],
-    "identity": "Đạo lữ chung sống · tóc đen buộc nửa, quan bạc lá trúc, mắt nâu, áo lam tro. Dùng nhân vật từ DP01 nếu đã có. Giữ kiến trúc theo nền mẫu. Thêm nhân vật và vẽ hành động mới.",
-    "composition": "Ưu tiên thời điểm và góc nhìn trong mô tả, ánh sáng khuếch tán."
+    "identity": "Đạo lữ nam trưởng thành, tóc đen buộc nửa, quan lá trúc bạc tua mảnh, mày kiếm, mắt nâu và áo lam tro thêu trúc, cổ mở nhẹ.",
+    "composition": "Ưu tiên thời điểm và góc nhìn trong mô tả, ánh sáng khuếch tán.",
+    "identity_reference": "lo_01/td120_dp_tam_dien_nam.webp",
+    "revision": 2,
+    "notes": "Khẽ chạm chuông gió dưới trăng.",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 580802,
+    "sha256": "499337cd836515f60d793e224916dd732350b45bf07dedad3390fc3c319d125a",
+    "packaged": {
+      "path": "ui/td120_dp_vong_nguyet_dai_nam.webp",
+      "width": 1440,
+      "height": 810
+    }
   },
   {
     "id": "DP08",
@@ -125,15 +209,27 @@
     "file": "td120_dp_vong_nguyet_dai_nu.webp",
     "role": "NPC nữ",
     "scene": "Treo chuông gió ở đình, hẹn gặp lại khi trăng tròn.",
-    "status": "planned",
+    "status": "integrated_rc86",
     "url": null,
     "code_owner": "ChatGPT",
-    "art_owner": "Gemini hoặc GPT vẽ ảnh",
+    "art_owner": "GPT vẽ ảnh",
     "references": [
       "mau/dong_phu_vong_nguyet_dai_dem.webp"
     ],
-    "identity": "Đạo lữ chung sống · tóc đen búi thấp, trâm ngọc lá trúc, mắt nâu, áo lam ngà. Dùng nhân vật từ DP02 nếu đã có. Giữ kiến trúc theo nền mẫu. Thêm nhân vật và vẽ hành động mới.",
-    "composition": "Ưu tiên thời điểm và góc nhìn trong mô tả, ánh sáng khuếch tán."
+    "identity": "Đạo lữ nữ trưởng thành, tóc đen búi lơi kết hoa trắng, trâm ngọc lá trúc, mắt nâu, nốt ruồi nhỏ dưới mắt, khuyên giọt nước, váy lam ngà trễ vai và áo khoác lụa mỏng.",
+    "composition": "Ưu tiên thời điểm và góc nhìn trong mô tả, ánh sáng khuếch tán.",
+    "identity_reference": "lo_01/td120_dp_tam_dien_nu.webp",
+    "revision": 2,
+    "notes": "Buông tay khỏi dây chuông, ngoảnh nhìn người thương.",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 530422,
+    "sha256": "88924a618bfa4c6f88e93496d68d4cc4a6e2724ea448515b36cd3750ba1c0d78",
+    "packaged": {
+      "path": "ui/td120_dp_vong_nguyet_dai_nu.webp",
+      "width": 1440,
+      "height": 810
+    }
   },
   {
     "id": "DP09",
@@ -142,15 +238,27 @@
     "file": "td120_dp_thu_phong_nam.webp",
     "role": "NPC nam",
     "scene": "Mở hộp thư đã tích lại trong những năm người chơi bế quan.",
-    "status": "planned",
+    "status": "integrated_rc86",
     "url": null,
     "code_owner": "ChatGPT",
-    "art_owner": "Gemini hoặc GPT vẽ ảnh",
+    "art_owner": "GPT vẽ ảnh",
     "references": [
       "mau/dong_phu_thu_phong_dem.webp"
     ],
-    "identity": "Đạo lữ chung sống · tóc đen buộc nửa, quan bạc lá trúc, mắt nâu, áo lam tro. Dùng nhân vật từ DP01 nếu đã có. Giữ kiến trúc theo nền mẫu. Thêm nhân vật và vẽ hành động mới.",
-    "composition": "Ưu tiên thời điểm và góc nhìn trong mô tả, ánh sáng khuếch tán."
+    "identity": "Đạo lữ nam trưởng thành, tóc đen buộc nửa, quan lá trúc bạc tua mảnh, mày kiếm, mắt nâu và áo lam tro thêu trúc, cổ mở nhẹ.",
+    "composition": "Ưu tiên thời điểm và góc nhìn trong mô tả, ánh sáng khuếch tán.",
+    "identity_reference": "lo_01/td120_dp_tam_dien_nam.webp",
+    "revision": 1,
+    "notes": "Bên cửa sổ dưới trăng, mở hộp thư cũ và nhấc lên một phong thư.",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 675344,
+    "sha256": "a5d13d6137d7f76bff012118797dd7c83ee027b572d773b4f8e03027c5a07cc3",
+    "packaged": {
+      "path": "ui/td120_dp_thu_phong_nam.webp",
+      "width": 1440,
+      "height": 810
+    }
   },
   {
     "id": "DP10",
@@ -159,15 +267,27 @@
     "file": "td120_dp_thu_phong_nu.webp",
     "role": "NPC nữ",
     "scene": "Mở hộp thư đã tích lại trong những năm người chơi bế quan.",
-    "status": "planned",
+    "status": "integrated_rc86",
     "url": null,
     "code_owner": "ChatGPT",
-    "art_owner": "Gemini hoặc GPT vẽ ảnh",
+    "art_owner": "GPT vẽ ảnh",
     "references": [
       "mau/dong_phu_thu_phong_dem.webp"
     ],
-    "identity": "Đạo lữ chung sống · tóc đen búi thấp, trâm ngọc lá trúc, mắt nâu, áo lam ngà. Dùng nhân vật từ DP02 nếu đã có. Giữ kiến trúc theo nền mẫu. Thêm nhân vật và vẽ hành động mới.",
-    "composition": "Ưu tiên thời điểm và góc nhìn trong mô tả, ánh sáng khuếch tán."
+    "identity": "Đạo lữ nữ trưởng thành, tóc đen búi lơi kết hoa trắng, trâm ngọc lá trúc, mắt nâu, nốt ruồi nhỏ dưới mắt, khuyên giọt nước, váy lam ngà trễ vai và áo khoác lụa mỏng.",
+    "composition": "Ưu tiên thời điểm và góc nhìn trong mô tả, ánh sáng khuếch tán.",
+    "identity_reference": "lo_01/td120_dp_tam_dien_nu.webp",
+    "revision": 1,
+    "notes": "Nâng phong thư buộc dây lam lên ngực, bên hộp thư đã mở.",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 661040,
+    "sha256": "6697bed84fe0994738a5744ae24920c33f7ffd984fe3f17cb91a0f1c8d67ed90",
+    "packaged": {
+      "path": "ui/td120_dp_thu_phong_nu.webp",
+      "width": 1440,
+      "height": 810
+    }
   },
   {
     "id": "DP11",
@@ -176,15 +296,27 @@
     "file": "td120_dp_linh_thu_vien_nam.webp",
     "role": "NPC nam",
     "scene": "Cùng giải cứu linh thú nhỏ bị mắc chuông vào bụi trúc.",
-    "status": "planned",
+    "status": "integrated_rc86",
     "url": null,
     "code_owner": "ChatGPT",
-    "art_owner": "Gemini hoặc GPT vẽ ảnh",
+    "art_owner": "GPT vẽ ảnh",
     "references": [
       "mau/dong_phu_linh_thu_vien_ngay.webp"
     ],
-    "identity": "Đạo lữ chung sống · tóc đen buộc nửa, quan bạc lá trúc, mắt nâu, áo lam tro. Dùng nhân vật từ DP01 nếu đã có. Giữ kiến trúc theo nền mẫu. Thêm nhân vật và vẽ hành động mới.",
-    "composition": "Bố cục lệch phải, cành cây tạo chiều sâu."
+    "identity": "Đạo lữ nam trưởng thành, tóc đen buộc nửa, quan lá trúc bạc tua mảnh, mày kiếm, mắt nâu và áo lam tro thêu trúc, cổ mở nhẹ.",
+    "composition": "Bố cục lệch phải, cành cây tạo chiều sâu.",
+    "identity_reference": "lo_01/td120_dp_tam_dien_nam.webp",
+    "revision": 1,
+    "notes": "Gỡ dây chuông mắc trên nhánh trúc cho hồ ly nhỏ.",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 712622,
+    "sha256": "fcfb6a43260459692429b680a5aedf3982f21d0e9f04a95f7a226ab94e6ab522",
+    "packaged": {
+      "path": "ui/td120_dp_linh_thu_vien_nam.webp",
+      "width": 1440,
+      "height": 810
+    }
   },
   {
     "id": "DP12",
@@ -193,15 +325,27 @@
     "file": "td120_dp_linh_thu_vien_nu.webp",
     "role": "NPC nữ",
     "scene": "Cùng giải cứu linh thú nhỏ bị mắc chuông vào bụi trúc.",
-    "status": "planned",
+    "status": "integrated_rc86",
     "url": null,
     "code_owner": "ChatGPT",
-    "art_owner": "Gemini hoặc GPT vẽ ảnh",
+    "art_owner": "GPT vẽ ảnh",
     "references": [
       "mau/dong_phu_linh_thu_vien_ngay.webp"
     ],
-    "identity": "Đạo lữ chung sống · tóc đen búi thấp, trâm ngọc lá trúc, mắt nâu, áo lam ngà. Dùng nhân vật từ DP02 nếu đã có. Giữ kiến trúc theo nền mẫu. Thêm nhân vật và vẽ hành động mới.",
-    "composition": "Trung cảnh ngang tầm mắt, nền mở về bên phải."
+    "identity": "Đạo lữ nữ trưởng thành, tóc đen búi lơi kết hoa trắng, trâm ngọc lá trúc, mắt nâu, nốt ruồi nhỏ dưới mắt, khuyên giọt nước, váy lam ngà trễ vai và áo khoác lụa mỏng.",
+    "composition": "Trung cảnh ngang tầm mắt, nền mở về bên phải.",
+    "identity_reference": "lo_01/td120_dp_tam_dien_nu.webp",
+    "revision": 1,
+    "notes": "Ôm hồ ly vừa cứu, nâng chiếc chuông vừa gỡ khỏi cành trúc.",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 795436,
+    "sha256": "f289ad1cae8e98cbe3e8f4640c2791e24fb2c77784d0957073e61400ee157405",
+    "packaged": {
+      "path": "ui/td120_dp_linh_thu_vien_nu.webp",
+      "width": 1440,
+      "height": 810
+    }
   },
   {
     "id": "DP13",
@@ -210,15 +354,27 @@
     "file": "td120_dp_thien_phong_nam.webp",
     "role": "NPC nam",
     "scene": "Cùng gói bánh, bột vương nhẹ trên má người bên cạnh.",
-    "status": "planned",
+    "status": "integrated_rc86",
     "url": null,
     "code_owner": "ChatGPT",
-    "art_owner": "Gemini hoặc GPT vẽ ảnh",
+    "art_owner": "GPT vẽ ảnh",
     "references": [
       "mau/dong_phu_thien_phong_ngay.webp"
     ],
-    "identity": "Đạo lữ chung sống · tóc đen buộc nửa, quan bạc lá trúc, mắt nâu, áo lam tro. Dùng nhân vật từ DP01 nếu đã có. Giữ kiến trúc theo nền mẫu. Thêm nhân vật và vẽ hành động mới.",
-    "composition": "Góc máy cao nhẹ, đường chéo từ tay đến đạo cụ."
+    "identity": "Đạo lữ nam trưởng thành, tóc đen buộc nửa, quan lá trúc bạc tua mảnh, mày kiếm, mắt nâu và áo lam tro thêu trúc, cổ mở nhẹ.",
+    "composition": "Góc máy cao nhẹ, đường chéo từ tay đến đạo cụ.",
+    "identity_reference": "lo_01/td120_dp_tam_dien_nam.webp",
+    "revision": 1,
+    "notes": "Vừa gói bánh vừa mỉm cười, trên má còn vương bột.",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 711262,
+    "sha256": "661d3264f9b3dc97d4da51d39b26fcf8264a12de212aeeaad4faeab50138d8c2",
+    "packaged": {
+      "path": "ui/td120_dp_thien_phong_nam.webp",
+      "width": 1440,
+      "height": 810
+    }
   },
   {
     "id": "DP14",
@@ -227,15 +383,27 @@
     "file": "td120_dp_thien_phong_nu.webp",
     "role": "NPC nữ",
     "scene": "Cùng gói bánh, bột vương nhẹ trên má người bên cạnh.",
-    "status": "planned",
+    "status": "integrated_rc86",
     "url": null,
     "code_owner": "ChatGPT",
-    "art_owner": "Gemini hoặc GPT vẽ ảnh",
+    "art_owner": "GPT vẽ ảnh",
     "references": [
       "mau/dong_phu_thien_phong_ngay.webp"
     ],
-    "identity": "Đạo lữ chung sống · tóc đen búi thấp, trâm ngọc lá trúc, mắt nâu, áo lam ngà. Dùng nhân vật từ DP02 nếu đã có. Giữ kiến trúc theo nền mẫu. Thêm nhân vật và vẽ hành động mới.",
-    "composition": "Đặt nhân vật lệch trái, khoảng trống nhìn ra xa."
+    "identity": "Đạo lữ nữ trưởng thành, tóc đen búi lơi kết hoa trắng, trâm ngọc lá trúc, mắt nâu, nốt ruồi nhỏ dưới mắt, khuyên giọt nước, váy lam ngà trễ vai và áo khoác lụa mỏng.",
+    "composition": "Đặt nhân vật lệch trái, khoảng trống nhìn ra xa.",
+    "identity_reference": "lo_01/td120_dp_tam_dien_nu.webp",
+    "revision": 1,
+    "notes": "Đưa chiếc bánh vừa gói cho người thương, má vương bột trắng.",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 691446,
+    "sha256": "e426d6a1d085d7262e025c1d6ec57a094f772532f89d309646622c36a082803c",
+    "packaged": {
+      "path": "ui/td120_dp_thien_phong_nu.webp",
+      "width": 1440,
+      "height": 810
+    }
   },
   {
     "id": "DP15",
@@ -244,15 +412,27 @@
     "file": "td120_dp_mat_that_nam.webp",
     "role": "NPC nam",
     "scene": "Chờ trước cửa đá với hai chén trà khi người chơi xuất quan.",
-    "status": "planned",
+    "status": "integrated_rc86",
     "url": null,
     "code_owner": "ChatGPT",
-    "art_owner": "Gemini hoặc GPT vẽ ảnh",
+    "art_owner": "GPT vẽ ảnh",
     "references": [
       "mau/dong_phu_mat_that_ngay.webp"
     ],
-    "identity": "Đạo lữ chung sống · tóc đen buộc nửa, quan bạc lá trúc, mắt nâu, áo lam tro. Dùng nhân vật từ DP01 nếu đã có. Giữ kiến trúc theo nền mẫu. Thêm nhân vật và vẽ hành động mới.",
-    "composition": "Góc nhìn ngang qua tiền cảnh mờ, ánh sáng viền tóc."
+    "identity": "Đạo lữ nam trưởng thành, tóc đen buộc nửa, quan lá trúc bạc tua mảnh, mày kiếm, mắt nâu và áo lam tro thêu trúc, cổ mở nhẹ.",
+    "composition": "Góc nhìn ngang qua tiền cảnh mờ, ánh sáng viền tóc.",
+    "identity_reference": "lo_01/td120_dp_tam_dien_nam.webp",
+    "revision": 1,
+    "notes": "Đợi ở cửa đá, mang hai chén trà nóng đón người xuất quan.",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 542664,
+    "sha256": "e15b1c54e8a896724d5104e47bdb919ebdefcb0bf9e82298b0145c304ffe3df7",
+    "packaged": {
+      "path": "ui/td120_dp_mat_that_nam.webp",
+      "width": 1440,
+      "height": 810
+    }
   },
   {
     "id": "DP16",
@@ -261,15 +441,27 @@
     "file": "td120_dp_mat_that_nu.webp",
     "role": "NPC nữ",
     "scene": "Chờ trước cửa đá với hai chén trà khi người chơi xuất quan.",
-    "status": "planned",
+    "status": "integrated_rc86",
     "url": null,
     "code_owner": "ChatGPT",
-    "art_owner": "Gemini hoặc GPT vẽ ảnh",
+    "art_owner": "GPT vẽ ảnh",
     "references": [
       "mau/dong_phu_mat_that_ngay.webp"
     ],
-    "identity": "Đạo lữ chung sống · tóc đen búi thấp, trâm ngọc lá trúc, mắt nâu, áo lam ngà. Dùng nhân vật từ DP02 nếu đã có. Giữ kiến trúc theo nền mẫu. Thêm nhân vật và vẽ hành động mới.",
-    "composition": "Lùi máy để thấy trọn hành động và khung cảnh."
+    "identity": "Đạo lữ nữ trưởng thành, tóc đen búi lơi kết hoa trắng, trâm ngọc lá trúc, mắt nâu, nốt ruồi nhỏ dưới mắt, khuyên giọt nước, váy lam ngà trễ vai và áo khoác lụa mỏng.",
+    "composition": "Lùi máy để thấy trọn hành động và khung cảnh.",
+    "identity_reference": "lo_01/td120_dp_tam_dien_nu.webp",
+    "revision": 1,
+    "notes": "Mỉm cười bên cửa tròn của mật thất, nâng khay trà hai chén.",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 660138,
+    "sha256": "b9155f32c5212f2e404f6be91443e3cdfbb59d68b3dc41154b5aa0f86b00bc31",
+    "packaged": {
+      "path": "ui/td120_dp_mat_that_nu.webp",
+      "width": 1440,
+      "height": 810
+    }
   },
   {
     "id": "BK01",
@@ -278,15 +470,27 @@
     "file": "td120_bk_on_nhu_den_khuya_nam.webp",
     "role": "NPC nam",
     "scene": "Thay bấc đèn lần cuối trước khi trời sáng, ánh mắt mỏi mệt.",
-    "status": "planned",
+    "status": "integrated_rc86",
     "url": null,
     "code_owner": "ChatGPT",
-    "art_owner": "Gemini hoặc GPT vẽ ảnh",
+    "art_owner": "GPT vẽ ảnh",
     "references": [
       "mau/bk_on_nhu_nam.webp"
     ],
-    "identity": "Ôn Nhu · tóc đen dài, lụa trắng xám, tơ hồng, nam buộc lụa đỏ, nữ trâm hoa đỏ. Khóa mặt theo chân dung. Riêng cảnh hàn ngọc được phép nối vết nứt bằng vàng.",
-    "composition": "Ưu tiên thời điểm và góc nhìn trong mô tả, ánh sáng khuếch tán."
+    "identity": "Ôn Nhu nam trưởng thành, mắt nâu, tóc đen dài buộc cao bằng lụa đỏ, áo trắng viền xám thêu hoa, tơ hồng trên tay.",
+    "composition": "Ưu tiên thời điểm và góc nhìn trong mô tả, ánh sáng khuếch tán.",
+    "identity_reference": "mau/bk_on_nhu_nam.webp",
+    "revision": 1,
+    "notes": "Chàng dùng nhíp thay bấc đèn, ngoài khung cửa trời đã hửng sáng.",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 584248,
+    "sha256": "135f15da02fe8f131312d5036842109fe6c477dd1d3be902eb195b05a68fdbe3",
+    "packaged": {
+      "path": "ui/td120_bk_on_nhu_den_khuya_nam.webp",
+      "width": 1440,
+      "height": 810
+    }
   },
   {
     "id": "BK02",
@@ -295,15 +499,27 @@
     "file": "td120_bk_on_nhu_den_khuya_nu.webp",
     "role": "NPC nữ",
     "scene": "Thay bấc đèn lần cuối trước khi trời sáng, ánh mắt mỏi mệt.",
-    "status": "planned",
+    "status": "integrated_rc86",
     "url": null,
     "code_owner": "ChatGPT",
-    "art_owner": "Gemini hoặc GPT vẽ ảnh",
+    "art_owner": "GPT vẽ ảnh",
     "references": [
       "mau/bk_on_nhu_nu.webp"
     ],
-    "identity": "Ôn Nhu · tóc đen dài, lụa trắng xám, tơ hồng, nam buộc lụa đỏ, nữ trâm hoa đỏ. Khóa mặt theo chân dung. Riêng cảnh hàn ngọc được phép nối vết nứt bằng vàng.",
-    "composition": "Ưu tiên thời điểm và góc nhìn trong mô tả, ánh sáng khuếch tán."
+    "identity": "Ôn Nhu nữ trưởng thành, mắt nâu, tóc đen búi lơi, trâm mai đỏ, khuyên hoa bạc, lụa trắng xám thêu hoa, tơ hồng trên tay.",
+    "composition": "Ưu tiên thời điểm và góc nhìn trong mô tả, ánh sáng khuếch tán.",
+    "identity_reference": "mau/bk_on_nhu_nu.webp",
+    "revision": 1,
+    "notes": "Nàng tựa má, mắt mỏi mệt, khẽ chỉnh bấc đèn hình hoa sen.",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 612880,
+    "sha256": "32089265a63c2924c89841f433be6ca4216b0ae7269e200ff20ef7f348fd2ab2",
+    "packaged": {
+      "path": "ui/td120_bk_on_nhu_den_khuya_nu.webp",
+      "width": 1440,
+      "height": 810
+    }
   },
   {
     "id": "BK03",
@@ -312,15 +528,27 @@
     "file": "td120_bk_on_nhu_tra_cu_nam.webp",
     "role": "NPC nam",
     "scene": "Nhìn vệt trà khô trong chén cũ khi nghe tin người về trễ.",
-    "status": "planned",
+    "status": "integrated_rc86",
     "url": null,
     "code_owner": "ChatGPT",
-    "art_owner": "Gemini hoặc GPT vẽ ảnh",
+    "art_owner": "GPT vẽ ảnh",
     "references": [
       "mau/bk_on_nhu_nam.webp"
     ],
-    "identity": "Ôn Nhu · tóc đen dài, lụa trắng xám, tơ hồng, nam buộc lụa đỏ, nữ trâm hoa đỏ. Khóa mặt theo chân dung. Riêng cảnh hàn ngọc được phép nối vết nứt bằng vàng.",
-    "composition": "Bố cục lệch phải, cành cây tạo chiều sâu."
+    "identity": "Ôn Nhu nam trưởng thành, mắt nâu, tóc đen dài buộc cao bằng lụa đỏ, áo trắng viền xám thêu hoa, tơ hồng trên tay.",
+    "composition": "Bố cục lệch phải, cành cây tạo chiều sâu.",
+    "identity_reference": "mau/bk_on_nhu_nam.webp",
+    "revision": 1,
+    "notes": "Chàng nhìn vệt trà khô trong chén, tay còn đặt trên phong thư báo về muộn.",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 672820,
+    "sha256": "31e949db0e7dd3e4eec782ce2da3ee706c255d1996c1e21c62957b95b89a37e3",
+    "packaged": {
+      "path": "ui/td120_bk_on_nhu_tra_cu_nam.webp",
+      "width": 1440,
+      "height": 810
+    }
   },
   {
     "id": "BK04",
@@ -329,15 +557,27 @@
     "file": "td120_bk_on_nhu_tra_cu_nu.webp",
     "role": "NPC nữ",
     "scene": "Nhìn vệt trà khô trong chén cũ khi nghe tin người về trễ.",
-    "status": "planned",
+    "status": "integrated_rc86",
     "url": null,
     "code_owner": "ChatGPT",
-    "art_owner": "Gemini hoặc GPT vẽ ảnh",
+    "art_owner": "GPT vẽ ảnh",
     "references": [
       "mau/bk_on_nhu_nu.webp"
     ],
-    "identity": "Ôn Nhu · tóc đen dài, lụa trắng xám, tơ hồng, nam buộc lụa đỏ, nữ trâm hoa đỏ. Khóa mặt theo chân dung. Riêng cảnh hàn ngọc được phép nối vết nứt bằng vàng.",
-    "composition": "Trung cảnh ngang tầm mắt, nền mở về bên phải."
+    "identity": "Ôn Nhu nữ trưởng thành, mắt nâu, tóc đen búi lơi, trâm mai đỏ, khuyên hoa bạc, lụa trắng xám thêu hoa, tơ hồng trên tay.",
+    "composition": "Trung cảnh ngang tầm mắt, nền mở về bên phải.",
+    "identity_reference": "mau/bk_on_nhu_nu.webp",
+    "revision": 1,
+    "notes": "Nàng lặng lẽ lau chén trà đã cạn bên lá thư trên bàn.",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 704192,
+    "sha256": "8037fddd989041dc02e751fde83be0acdd8636fa5eb6d6884428b3ff3609b69a",
+    "packaged": {
+      "path": "ui/td120_bk_on_nhu_tra_cu_nu.webp",
+      "width": 1440,
+      "height": 810
+    }
   },
   {
     "id": "BK05",
@@ -346,15 +586,27 @@
     "file": "td120_bk_on_nhu_loi_hen_nam.webp",
     "role": "NPC nam",
     "scene": "Cùng chọn một ngày gặp lại, đặt dây đỏ lên cành mai.",
-    "status": "planned",
+    "status": "integrated_rc86",
     "url": null,
     "code_owner": "ChatGPT",
-    "art_owner": "Gemini hoặc GPT vẽ ảnh",
+    "art_owner": "GPT vẽ ảnh",
     "references": [
       "mau/bk_on_nhu_nam.webp"
     ],
-    "identity": "Ôn Nhu · tóc đen dài, lụa trắng xám, tơ hồng, nam buộc lụa đỏ, nữ trâm hoa đỏ. Khóa mặt theo chân dung. Riêng cảnh hàn ngọc được phép nối vết nứt bằng vàng.",
-    "composition": "Góc máy cao nhẹ, đường chéo từ tay đến đạo cụ."
+    "identity": "Ôn Nhu nam trưởng thành, mắt nâu, tóc đen dài buộc cao bằng lụa đỏ, áo trắng viền xám thêu hoa, tơ hồng trên tay.",
+    "composition": "Góc máy cao nhẹ, đường chéo từ tay đến đạo cụ.",
+    "identity_reference": "mau/bk_on_nhu_nam.webp",
+    "revision": 2,
+    "notes": "Chàng giữ đầu chỉ đỏ vừa buộc lên cành mai, mỉm cười với người cùng hẹn.",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 456316,
+    "sha256": "88893d6e020f08b7ac52145db357ea11e98cdb4793e298b47fab3ce2339586ef",
+    "packaged": {
+      "path": "ui/td120_bk_on_nhu_loi_hen_nam.webp",
+      "width": 1440,
+      "height": 810
+    }
   },
   {
     "id": "BK06",
@@ -363,15 +615,27 @@
     "file": "td120_bk_on_nhu_loi_hen_nu.webp",
     "role": "NPC nữ",
     "scene": "Cùng chọn một ngày gặp lại, đặt dây đỏ lên cành mai.",
-    "status": "planned",
+    "status": "integrated_rc86",
     "url": null,
     "code_owner": "ChatGPT",
-    "art_owner": "Gemini hoặc GPT vẽ ảnh",
+    "art_owner": "GPT vẽ ảnh",
     "references": [
       "mau/bk_on_nhu_nu.webp"
     ],
-    "identity": "Ôn Nhu · tóc đen dài, lụa trắng xám, tơ hồng, nam buộc lụa đỏ, nữ trâm hoa đỏ. Khóa mặt theo chân dung. Riêng cảnh hàn ngọc được phép nối vết nứt bằng vàng.",
-    "composition": "Đặt nhân vật lệch trái, khoảng trống nhìn ra xa."
+    "identity": "Ôn Nhu nữ trưởng thành, mắt nâu, tóc đen búi lơi, trâm mai đỏ, khuyên hoa bạc, lụa trắng xám thêu hoa, tơ hồng trên tay.",
+    "composition": "Đặt nhân vật lệch trái, khoảng trống nhìn ra xa.",
+    "identity_reference": "mau/bk_on_nhu_nu.webp",
+    "revision": 1,
+    "notes": "Nàng buộc tơ hồng lên cành mai trắng, ngoảnh về phía người thương.",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 652856,
+    "sha256": "0fb284dd5dfb12dcc7f939ed8b41219777884cf959c88acb86b0c35dc1f67fdf",
+    "packaged": {
+      "path": "ui/td120_bk_on_nhu_loi_hen_nu.webp",
+      "width": 1440,
+      "height": 810
+    }
   },
   {
     "id": "BK07",
@@ -380,15 +644,27 @@
     "file": "td120_bk_on_nhu_an_nhien_nam.webp",
     "role": "NPC nam",
     "scene": "Tự tắt đèn đi nghỉ khi đã yên lòng, nụ cười thanh thản.",
-    "status": "planned",
+    "status": "integrated_rc86",
     "url": null,
     "code_owner": "ChatGPT",
-    "art_owner": "Gemini hoặc GPT vẽ ảnh",
+    "art_owner": "GPT vẽ ảnh",
     "references": [
       "mau/bk_on_nhu_nam.webp"
     ],
-    "identity": "Ôn Nhu · tóc đen dài, lụa trắng xám, tơ hồng, nam buộc lụa đỏ, nữ trâm hoa đỏ. Khóa mặt theo chân dung. Riêng cảnh hàn ngọc được phép nối vết nứt bằng vàng.",
-    "composition": "Ưu tiên thời điểm và góc nhìn trong mô tả, ánh sáng khuếch tán."
+    "identity": "Ôn Nhu nam trưởng thành, mắt nâu, tóc đen dài buộc cao bằng lụa đỏ, áo trắng viền xám thêu hoa, tơ hồng trên tay.",
+    "composition": "Ưu tiên thời điểm và góc nhìn trong mô tả, ánh sáng khuếch tán.",
+    "identity_reference": "mau/bk_on_nhu_nam.webp",
+    "revision": 1,
+    "notes": "Chàng nhấc chụp đồng khỏi bấc đèn vừa tắt, mỉm cười an lòng.",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 607800,
+    "sha256": "127a9e46f5342a27c2619def8611596580e4a554ed331f7c4c46575acfc27bc5",
+    "packaged": {
+      "path": "ui/td120_bk_on_nhu_an_nhien_nam.webp",
+      "width": 1440,
+      "height": 810
+    }
   },
   {
     "id": "BK08",
@@ -397,15 +673,27 @@
     "file": "td120_bk_on_nhu_an_nhien_nu.webp",
     "role": "NPC nữ",
     "scene": "Tự tắt đèn đi nghỉ khi đã yên lòng, nụ cười thanh thản.",
-    "status": "planned",
+    "status": "integrated_rc86",
     "url": null,
     "code_owner": "ChatGPT",
-    "art_owner": "Gemini hoặc GPT vẽ ảnh",
+    "art_owner": "GPT vẽ ảnh",
     "references": [
       "mau/bk_on_nhu_nu.webp"
     ],
-    "identity": "Ôn Nhu · tóc đen dài, lụa trắng xám, tơ hồng, nam buộc lụa đỏ, nữ trâm hoa đỏ. Khóa mặt theo chân dung. Riêng cảnh hàn ngọc được phép nối vết nứt bằng vàng.",
-    "composition": "Ưu tiên thời điểm và góc nhìn trong mô tả, ánh sáng khuếch tán."
+    "identity": "Ôn Nhu nữ trưởng thành, mắt nâu, tóc đen búi lơi, trâm mai đỏ, khuyên hoa bạc, lụa trắng xám thêu hoa, tơ hồng trên tay.",
+    "composition": "Ưu tiên thời điểm và góc nhìn trong mô tả, ánh sáng khuếch tán.",
+    "identity_reference": "mau/bk_on_nhu_nu.webp",
+    "revision": 1,
+    "notes": "Nàng khép mắt, tay đặt lên ngực, làn khói cuối trên đèn tan dần dưới trăng.",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 545190,
+    "sha256": "55d058d8b975ad2ea6a6772629cce5fa13ad9396957818ca872ba81fbae519da",
+    "packaged": {
+      "path": "ui/td120_bk_on_nhu_an_nhien_nu.webp",
+      "width": 1440,
+      "height": 810
+    }
   },
   {
     "id": "BK09",
@@ -414,15 +702,27 @@
     "file": "td120_bk_chiem_huu_tin_vat_nam.webp",
     "role": "NPC nam",
     "scene": "Nhặt lại tín vật bị thất lạc dưới chân cầu đá.",
-    "status": "planned",
+    "status": "integrated_rc86",
     "url": null,
     "code_owner": "ChatGPT",
-    "art_owner": "Gemini hoặc GPT vẽ ảnh",
+    "art_owner": "GPT vẽ ảnh",
     "references": [
       "mau/bk_chiem_huu_nam.png"
     ],
-    "identity": "Chiếm Hữu · tóc đen búi cao, hắc y thêu vàng, trâm hoa kim sắc, lồng vàng. Khóa mặt theo chân dung. Riêng cảnh hàn ngọc được phép nối vết nứt bằng vàng.",
-    "composition": "Trung cảnh chéo từ bên trái, sáng sớm dịu."
+    "identity": "Chiếm Hữu nam trưởng thành, mắt nâu, tóc đen búi cao, trâm hoa ngà lá vàng, khuyên thả, hắc y cổ chéo viền hoa kim sắc.",
+    "composition": "Trung cảnh chéo từ bên trái, sáng sớm dịu.",
+    "identity_reference": "mau/bk_chiem_huu_nam.png",
+    "revision": 1,
+    "notes": "Dưới chân cầu đá, chàng nhấc tín vật hoa mai lên, nước còn nhỏ từ tua đen.",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 713428,
+    "sha256": "281c07ea76bc9d484e829ce6b39742cef8b1235df194fc83d4f603ec2bf9ebdf",
+    "packaged": {
+      "path": "ui/td120_bk_chiem_huu_tin_vat_nam.webp",
+      "width": 1440,
+      "height": 810
+    }
   },
   {
     "id": "BK10",
@@ -431,15 +731,27 @@
     "file": "td120_bk_chiem_huu_tin_vat_nu.webp",
     "role": "NPC nữ",
     "scene": "Nhặt lại tín vật bị thất lạc dưới chân cầu đá.",
-    "status": "planned",
+    "status": "integrated_rc86",
     "url": null,
     "code_owner": "ChatGPT",
-    "art_owner": "Gemini hoặc GPT vẽ ảnh",
+    "art_owner": "GPT vẽ ảnh",
     "references": [
       "mau/bk_chiem_huu_nu.webp"
     ],
-    "identity": "Chiếm Hữu · tóc đen búi cao, hắc y thêu vàng, trâm hoa kim sắc, lồng vàng. Khóa mặt theo chân dung. Riêng cảnh hàn ngọc được phép nối vết nứt bằng vàng.",
-    "composition": "Góc nhìn qua lớp rèm tiền cảnh, nắng xiên."
+    "identity": "Chiếm Hữu nữ trưởng thành, mắt nâu, tóc đen búi lơi, trâm hoa vàng rủ hai bên, khuyên hoa, váy đen thêu vàng phủ lụa xám mỏng.",
+    "composition": "Góc nhìn qua lớp rèm tiền cảnh, nắng xiên.",
+    "identity_reference": "mau/bk_chiem_huu_nu.webp",
+    "revision": 1,
+    "notes": "Nàng nâng tín vật vừa tìm lại trong lòng bàn tay bên bậc đá ven suối.",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 688824,
+    "sha256": "8df4f90c4d8c0476a787c27f3fa7151c62dad3bf8eaa98a0832acf37f7cb0a3a",
+    "packaged": {
+      "path": "ui/td120_bk_chiem_huu_tin_vat_nu.webp",
+      "width": 1440,
+      "height": 810
+    }
   },
   {
     "id": "BK11",
@@ -448,15 +760,27 @@
     "file": "td120_bk_chiem_huu_mot_ngay_nam.webp",
     "role": "NPC nam",
     "scene": "Mời người chơi dành một buổi chèo thuyền riêng trên hồ.",
-    "status": "planned",
+    "status": "integrated_rc86",
     "url": null,
     "code_owner": "ChatGPT",
-    "art_owner": "Gemini hoặc GPT vẽ ảnh",
+    "art_owner": "GPT vẽ ảnh",
     "references": [
       "mau/bk_chiem_huu_nam.png"
     ],
-    "identity": "Chiếm Hữu · tóc đen búi cao, hắc y thêu vàng, trâm hoa kim sắc, lồng vàng. Khóa mặt theo chân dung. Riêng cảnh hàn ngọc được phép nối vết nứt bằng vàng.",
-    "composition": "Bố cục lệch phải, cành cây tạo chiều sâu."
+    "identity": "Chiếm Hữu nam trưởng thành, mắt nâu, tóc đen búi cao, trâm hoa ngà lá vàng, khuyên thả, hắc y cổ chéo viền hoa kim sắc.",
+    "composition": "Bố cục lệch phải, cành cây tạo chiều sâu.",
+    "identity_reference": "mau/bk_chiem_huu_nam.png",
+    "revision": 1,
+    "notes": "Chàng chìa tay đón người thương lên thuyền giữa hồ sen.",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 725954,
+    "sha256": "bb67c86dba74a0c5492195bdac954783d54216abc78ca54eb73babd2f177b051",
+    "packaged": {
+      "path": "ui/td120_bk_chiem_huu_mot_ngay_nam.webp",
+      "width": 1440,
+      "height": 810
+    }
   },
   {
     "id": "BK12",
@@ -465,15 +789,27 @@
     "file": "td120_bk_chiem_huu_mot_ngay_nu.webp",
     "role": "NPC nữ",
     "scene": "Mời người chơi dành một buổi chèo thuyền riêng trên hồ.",
-    "status": "planned",
+    "status": "integrated_rc86",
     "url": null,
     "code_owner": "ChatGPT",
-    "art_owner": "Gemini hoặc GPT vẽ ảnh",
+    "art_owner": "GPT vẽ ảnh",
     "references": [
       "mau/bk_chiem_huu_nu.webp"
     ],
-    "identity": "Chiếm Hữu · tóc đen búi cao, hắc y thêu vàng, trâm hoa kim sắc, lồng vàng. Khóa mặt theo chân dung. Riêng cảnh hàn ngọc được phép nối vết nứt bằng vàng.",
-    "composition": "Trung cảnh ngang tầm mắt, nền mở về bên phải."
+    "identity": "Chiếm Hữu nữ trưởng thành, mắt nâu, tóc đen búi lơi, trâm hoa vàng rủ hai bên, khuyên hoa, váy đen thêu vàng phủ lụa xám mỏng.",
+    "composition": "Trung cảnh ngang tầm mắt, nền mở về bên phải.",
+    "identity_reference": "mau/bk_chiem_huu_nu.webp",
+    "revision": 1,
+    "notes": "Nàng ngoảnh lại mỉm cười, đưa tay mời người thương ngồi bên mình dưới mui thuyền.",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 707812,
+    "sha256": "80219d0f049c52064f5c5d7d70e3fbbbadae002100c67e5a6a08a9ae3abb7051",
+    "packaged": {
+      "path": "ui/td120_bk_chiem_huu_mot_ngay_nu.webp",
+      "width": 1440,
+      "height": 810
+    }
   },
   {
     "id": "BK13",
@@ -482,15 +818,27 @@
     "file": "td120_bk_chiem_huu_ranh_gioi_nam.webp",
     "role": "NPC nam",
     "scene": "Đặt chìa khóa lồng chim xuống bàn, lắng nghe người chơi.",
-    "status": "planned",
+    "status": "integrated_rc86",
     "url": null,
     "code_owner": "ChatGPT",
-    "art_owner": "Gemini hoặc GPT vẽ ảnh",
+    "art_owner": "GPT vẽ ảnh",
     "references": [
       "mau/bk_chiem_huu_nam.png"
     ],
-    "identity": "Chiếm Hữu · tóc đen búi cao, hắc y thêu vàng, trâm hoa kim sắc, lồng vàng. Khóa mặt theo chân dung. Riêng cảnh hàn ngọc được phép nối vết nứt bằng vàng.",
-    "composition": "Góc máy cao nhẹ, đường chéo từ tay đến đạo cụ."
+    "identity": "Chiếm Hữu nam trưởng thành, mắt nâu, tóc đen búi cao, trâm hoa ngà lá vàng, khuyên thả, hắc y cổ chéo viền hoa kim sắc.",
+    "composition": "Góc máy cao nhẹ, đường chéo từ tay đến đạo cụ.",
+    "identity_reference": "mau/bk_chiem_huu_nam.png",
+    "revision": 1,
+    "notes": "Chàng đặt chìa khóa lồng chim lên bàn và lắng nghe người đối diện giữa tiếng mưa.",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 613626,
+    "sha256": "91df982fbd0553af379302f019a54242254dcae58c6873265fe8ad33141a39c2",
+    "packaged": {
+      "path": "ui/td120_bk_chiem_huu_ranh_gioi_nam.webp",
+      "width": 1440,
+      "height": 810
+    }
   },
   {
     "id": "BK14",
@@ -499,15 +847,27 @@
     "file": "td120_bk_chiem_huu_ranh_gioi_nu.webp",
     "role": "NPC nữ",
     "scene": "Đặt chìa khóa lồng chim xuống bàn, lắng nghe người chơi.",
-    "status": "planned",
+    "status": "integrated_rc86",
     "url": null,
     "code_owner": "ChatGPT",
-    "art_owner": "Gemini hoặc GPT vẽ ảnh",
+    "art_owner": "GPT vẽ ảnh",
     "references": [
       "mau/bk_chiem_huu_nu.webp"
     ],
-    "identity": "Chiếm Hữu · tóc đen búi cao, hắc y thêu vàng, trâm hoa kim sắc, lồng vàng. Khóa mặt theo chân dung. Riêng cảnh hàn ngọc được phép nối vết nứt bằng vàng.",
-    "composition": "Đặt nhân vật lệch trái, khoảng trống nhìn ra xa."
+    "identity": "Chiếm Hữu nữ trưởng thành, mắt nâu, tóc đen búi lơi, trâm hoa vàng rủ hai bên, khuyên hoa, váy đen thêu vàng phủ lụa xám mỏng.",
+    "composition": "Đặt nhân vật lệch trái, khoảng trống nhìn ra xa.",
+    "identity_reference": "mau/bk_chiem_huu_nu.webp",
+    "revision": 1,
+    "notes": "Nàng rời tay khỏi chìa khóa, chăm chú nghe người thương nói bên hiên lúc hoàng hôn.",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 669350,
+    "sha256": "34fcbfb7b0a5874312bc279049469789ed1f78a793de8ac3ad0e7af6e92907ff",
+    "packaged": {
+      "path": "ui/td120_bk_chiem_huu_ranh_gioi_nu.webp",
+      "width": 1440,
+      "height": 810
+    }
   },
   {
     "id": "BK15",
@@ -516,15 +876,27 @@
     "file": "td120_bk_chiem_huu_mo_long_nam.webp",
     "role": "NPC nam",
     "scene": "Thả chim bay lên trời, cửa lồng vàng mở trong nắng.",
-    "status": "planned",
+    "status": "integrated_rc86",
     "url": null,
     "code_owner": "ChatGPT",
-    "art_owner": "Gemini hoặc GPT vẽ ảnh",
+    "art_owner": "GPT vẽ ảnh",
     "references": [
       "mau/bk_chiem_huu_nam.png"
     ],
-    "identity": "Chiếm Hữu · tóc đen búi cao, hắc y thêu vàng, trâm hoa kim sắc, lồng vàng. Khóa mặt theo chân dung. Riêng cảnh hàn ngọc được phép nối vết nứt bằng vàng.",
-    "composition": "Góc nhìn ngang qua tiền cảnh mờ, ánh sáng viền tóc."
+    "identity": "Chiếm Hữu nam trưởng thành, mắt nâu, tóc đen búi cao, trâm hoa ngà lá vàng, khuyên thả, hắc y cổ chéo viền hoa kim sắc.",
+    "composition": "Góc nhìn ngang qua tiền cảnh mờ, ánh sáng viền tóc.",
+    "identity_reference": "mau/bk_chiem_huu_nam.png",
+    "revision": 1,
+    "notes": "Chàng mỉm cười nhìn theo cánh chim trắng vừa bay khỏi lồng vàng trong nắng.",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 696948,
+    "sha256": "2adab548edd562d0c7c6030b3d47b50c415e44b05a66de25617d6f94aa6268c8",
+    "packaged": {
+      "path": "ui/td120_bk_chiem_huu_mo_long_nam.webp",
+      "width": 1440,
+      "height": 810
+    }
   },
   {
     "id": "BK16",
@@ -533,15 +905,27 @@
     "file": "td120_bk_chiem_huu_mo_long_nu.webp",
     "role": "NPC nữ",
     "scene": "Thả chim bay lên trời, cửa lồng vàng mở trong nắng.",
-    "status": "planned",
+    "status": "integrated_rc86",
     "url": null,
     "code_owner": "ChatGPT",
-    "art_owner": "Gemini hoặc GPT vẽ ảnh",
+    "art_owner": "GPT vẽ ảnh",
     "references": [
       "mau/bk_chiem_huu_nu.webp"
     ],
-    "identity": "Chiếm Hữu · tóc đen búi cao, hắc y thêu vàng, trâm hoa kim sắc, lồng vàng. Khóa mặt theo chân dung. Riêng cảnh hàn ngọc được phép nối vết nứt bằng vàng.",
-    "composition": "Lùi máy để thấy trọn hành động và khung cảnh."
+    "identity": "Chiếm Hữu nữ trưởng thành, mắt nâu, tóc đen búi lơi, trâm hoa vàng rủ hai bên, khuyên hoa, váy đen thêu vàng phủ lụa xám mỏng.",
+    "composition": "Lùi máy để thấy trọn hành động và khung cảnh.",
+    "identity_reference": "mau/bk_chiem_huu_nu.webp",
+    "revision": 1,
+    "notes": "Nàng mở lồng bên lan can đá, dõi theo cánh chim trắng bay về phía núi.",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 705546,
+    "sha256": "546b8deb20d57239b5c8b98599fbd8f39a341a46cced69f015d65d5fe2127ce6",
+    "packaged": {
+      "path": "ui/td120_bk_chiem_huu_mo_long_nu.webp",
+      "width": 1440,
+      "height": 810
+    }
   },
   {
     "id": "BK17",

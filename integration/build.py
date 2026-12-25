@@ -18,6 +18,9 @@ for name, variable, marker in [
     if name=='base':
         source = source.replace('  capture({', "  readCustomNpcPortrait = id => vkt36ImageOf('npc', id);\n  capture({", 1)
         source=source.replace('2.0.0-beta.2-rc.30',VERSION)
+        # Tranh TD120 đặt trong ui/ thì tự được đăng ký: thêm lô mới chỉ cần chép tệp vào ui/ rồi dựng lại.
+        assert source.count('__VKT_TD120_LOCAL__')==1
+        source=source.replace('__VKT_TD120_LOCAL__', json.dumps(sorted(p.name for p in (root.parent/'ui').glob('td120_*.webp'))))
         anchor = '          // The HUD may clip a mod panel.'
         assert source.count(anchor) == 1, 'Tiên Tài panel mount changed'
         source = source.replace(anchor, '          installModuleShortcut(el, mod.ui, mod.options);\n          vkt36InstallArtShortcut(el, mod.ui);\n          installVkt39HubShortcut(el);\n' + anchor)

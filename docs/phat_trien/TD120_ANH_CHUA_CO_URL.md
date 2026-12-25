@@ -1,10 +1,13 @@
-# TD120 · 120 cảnh: tên ảnh chưa có URL
+# TD120 · 88/120 cảnh còn chờ ảnh
+
+> RC86: DP01–DP16 và BK01–BK16 đã có tranh, nằm trong `ui/` của gói cài.
 
 > Sửa ở RC81: bản trước chỉ liệt kê 60 cảnh của Claude. 60 cảnh của ChatGPT (DP, BK, LH) cũng chưa có URL. Prompt vẽ và thứ tự ưu tiên: Claude Doc "Bộ prompt GPT vẽ tranh Tiên Duyên".
 
-Code đã gọi đúng các tên file dưới đây qua `window.vktTienDuyenPortraits.art(file)`. Ảnh chỉ hiện khi tên được thêm vào bảng `CLOUDINARY_ART` (file `integration/base.js.part`); thiếu ảnh thì lời kể vẫn chạy bình thường.
+Code đã gọi đúng các tên file dưới đây. Thiếu ảnh thì lời kể vẫn chạy bình thường. Có ảnh thì chọn một trong hai cách:
 
-**Khi có URL:** thêm từng dòng `'tên.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/vNNN/<thư_mục>/tên.webp'` vào `CLOUDINARY_ART`. Nếu ảnh nằm trong thư mục mới (khác `tien_duyen_mo_rong_112/`), phải nới thêm tên thư mục đó trong biểu thức `VKT_ART_URL_OK`, nếu không ảnh sẽ bị bỏ qua.
+1. **Kèm trong gói (đang dùng):** thu về 1440 × 810 WebP, chất lượng 80 (khoảng 170 KB mỗi ảnh), chép vào `ui/` đúng tên, chạy `python3 integration/build.py`. Bản dựng tự đăng ký mọi tệp `ui/td120_*.webp`. Rồi xóa dòng tương ứng ở bảng dưới.
+2. **Qua Cloudinary:** thêm dòng `'tên.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/vNNN/<thư_mục>/tên.webp'` vào `CLOUDINARY_ART` (file `integration/base.js.part`). Thư mục mới (khác `tien_duyen_mo_rong_112/`) thì nới thêm tên thư mục trong biểu thức `VKT_ART_URL_OK`. Khi đó xóa tệp trong `ui/` cho nhẹ gói.
 
 | Mã | Tên tệp | Hiện ở đâu | Kịch bản |
 |---|---|---|---|
@@ -68,38 +71,6 @@ Code đã gọi đúng các tên file dưới đây qua `window.vktTienDuyenPort
 | KT06 | `td120_kt_lien_minh.webp` | Khai Tông → Tông → Nghị sự nội bộ | Hai đoàn tông môn trao tín vật liên minh trên cầu đá. |
 | KT07 | `td120_kt_co_do.webp` | Khai Tông → Tông → Nghị sự nội bộ | Đệ tử cũ trở về với tư cách tông chủ một phái khác. |
 | KT08 | `td120_kt_quyet_nghi.webp` | Khai Tông → Tông → Nghị sự nội bộ | Năm phe đặt thẻ biểu quyết quanh sa bàn lãnh địa. |
-| DP01 | `td120_dp_tam_dien_nam.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng | Chăm sóc người vừa tỉnh sau cơn sốt, thay khăn lạnh bên đầu giường. |
-| DP02 | `td120_dp_tam_dien_nu.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng | Chăm sóc người vừa tỉnh sau cơn sốt, thay khăn lạnh bên đầu giường. |
-| DP03 | `td120_dp_linh_hoa_vien_nam.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng | Cùng buộc dải lụa lên cây đào đã trồng vào ngày dọn về. |
-| DP04 | `td120_dp_linh_hoa_vien_nu.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng | Cùng buộc dải lụa lên cây đào đã trồng vào ngày dọn về. |
-| DP05 | `td120_dp_linh_tuyen_nam.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng | Ngồi trên bờ suối, cùng nghe tiếng nước sau một lần chữa thương. |
-| DP06 | `td120_dp_linh_tuyen_nu.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng | Ngồi trên bờ suối, cùng nghe tiếng nước sau một lần chữa thương. |
-| DP07 | `td120_dp_vong_nguyet_dai_nam.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng | Treo chuông gió ở đình, hẹn gặp lại khi trăng tròn. |
-| DP08 | `td120_dp_vong_nguyet_dai_nu.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng | Treo chuông gió ở đình, hẹn gặp lại khi trăng tròn. |
-| DP09 | `td120_dp_thu_phong_nam.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng | Mở hộp thư đã tích lại trong những năm người chơi bế quan. |
-| DP10 | `td120_dp_thu_phong_nu.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng | Mở hộp thư đã tích lại trong những năm người chơi bế quan. |
-| DP11 | `td120_dp_linh_thu_vien_nam.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng | Cùng giải cứu linh thú nhỏ bị mắc chuông vào bụi trúc. |
-| DP12 | `td120_dp_linh_thu_vien_nu.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng | Cùng giải cứu linh thú nhỏ bị mắc chuông vào bụi trúc. |
-| DP13 | `td120_dp_thien_phong_nam.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng | Cùng gói bánh, bột vương nhẹ trên má người bên cạnh. |
-| DP14 | `td120_dp_thien_phong_nu.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng | Cùng gói bánh, bột vương nhẹ trên má người bên cạnh. |
-| DP15 | `td120_dp_mat_that_nam.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng | Chờ trước cửa đá với hai chén trà khi người chơi xuất quan. |
-| DP16 | `td120_dp_mat_that_nu.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng | Chờ trước cửa đá với hai chén trà khi người chơi xuất quan. |
-| BK01 | `td120_bk_on_nhu_den_khuya_nam.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng (chương Bệnh Kiều) | Thay bấc đèn lần cuối trước khi trời sáng, ánh mắt mỏi mệt. |
-| BK02 | `td120_bk_on_nhu_den_khuya_nu.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng (chương Bệnh Kiều) | Thay bấc đèn lần cuối trước khi trời sáng, ánh mắt mỏi mệt. |
-| BK03 | `td120_bk_on_nhu_tra_cu_nam.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng (chương Bệnh Kiều) | Nhìn vệt trà khô trong chén cũ khi nghe tin người về trễ. |
-| BK04 | `td120_bk_on_nhu_tra_cu_nu.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng (chương Bệnh Kiều) | Nhìn vệt trà khô trong chén cũ khi nghe tin người về trễ. |
-| BK05 | `td120_bk_on_nhu_loi_hen_nam.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng (chương Bệnh Kiều) | Cùng chọn một ngày gặp lại, đặt dây đỏ lên cành mai. |
-| BK06 | `td120_bk_on_nhu_loi_hen_nu.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng (chương Bệnh Kiều) | Cùng chọn một ngày gặp lại, đặt dây đỏ lên cành mai. |
-| BK07 | `td120_bk_on_nhu_an_nhien_nam.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng (chương Bệnh Kiều) | Tự tắt đèn đi nghỉ khi đã yên lòng, nụ cười thanh thản. |
-| BK08 | `td120_bk_on_nhu_an_nhien_nu.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng (chương Bệnh Kiều) | Tự tắt đèn đi nghỉ khi đã yên lòng, nụ cười thanh thản. |
-| BK09 | `td120_bk_chiem_huu_tin_vat_nam.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng (chương Bệnh Kiều) | Nhặt lại tín vật bị thất lạc dưới chân cầu đá. |
-| BK10 | `td120_bk_chiem_huu_tin_vat_nu.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng (chương Bệnh Kiều) | Nhặt lại tín vật bị thất lạc dưới chân cầu đá. |
-| BK11 | `td120_bk_chiem_huu_mot_ngay_nam.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng (chương Bệnh Kiều) | Mời người chơi dành một buổi chèo thuyền riêng trên hồ. |
-| BK12 | `td120_bk_chiem_huu_mot_ngay_nu.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng (chương Bệnh Kiều) | Mời người chơi dành một buổi chèo thuyền riêng trên hồ. |
-| BK13 | `td120_bk_chiem_huu_ranh_gioi_nam.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng (chương Bệnh Kiều) | Đặt chìa khóa lồng chim xuống bàn, lắng nghe người chơi. |
-| BK14 | `td120_bk_chiem_huu_ranh_gioi_nu.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng (chương Bệnh Kiều) | Đặt chìa khóa lồng chim xuống bàn, lắng nghe người chơi. |
-| BK15 | `td120_bk_chiem_huu_mo_long_nam.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng (chương Bệnh Kiều) | Thả chim bay lên trời, cửa lồng vàng mở trong nắng. |
-| BK16 | `td120_bk_chiem_huu_mo_long_nu.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng (chương Bệnh Kiều) | Thả chim bay lên trời, cửa lồng vàng mở trong nắng. |
 | BK17 | `td120_bk_an_nhan_chua_gui_nam.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng (chương Bệnh Kiều) | Giấu phong thư chưa gửi dưới đáy hộp quạt. |
 | BK18 | `td120_bk_an_nhan_chua_gui_nu.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng (chương Bệnh Kiều) | Giấu phong thư chưa gửi dưới đáy hộp quạt. |
 | BK19 | `td120_bk_an_nhan_mua_tim_nam.webp` | Trung tâm Tiên Duyên → Động Phủ · Duyên mộng (chương Bệnh Kiều) | Đứng trú mưa dưới giàn tử đằng, quạt khép che khóe mắt. |

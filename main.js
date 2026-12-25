@@ -27,7 +27,7 @@ const vktNotice = (() => {
     warn(text) { try { ui?.(String(text).slice(0, 300)); } catch (_) { /* toast lỗi: bỏ qua */ } },
     _queue: queue,
     // RC56: sổ lỗi thật của mod (không gồm lỗi người chơi như "thiếu linh thạch"), để người chơi sao chép gửi tác giả.
-    version: '2.0.0-beta.2-rc.85',
+    version: '2.0.0-beta.2-rc.86',
     errors: (() => { try { const x = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); return Array.isArray(x) ? x.slice(-20) : []; } catch (_) { return []; } })(),
     error(where, e, tt) {
       try {
@@ -150,13 +150,13 @@ const vktBag = {
 };
 let base;
 (function(capture){
-/* Vạn Kiếp · Tiên Duyên · 2.0.0-beta.2-rc.85 · tương thích NPC Đợt 3, bằng chứng quà cùng kiếp & bảo vệ save
+/* Vạn Kiếp · Tiên Duyên · 2.0.0-beta.2-rc.86 · tương thích NPC Đợt 3, bằng chứng quà cùng kiếp & bảo vệ save
  * Mod chuyên Linh thú · Hóa Hình · Đạo Lữ cho Vạn Kiếp Tu Tiên.
  * Mọi thay đổi save đi qua modAction để game tự giao dịch và lưu trạng thái.
  */
 (function () {
   const MOD_ID = 'van_kiep_tien_tai';
-  const MOD_VERSION = '2.0.0-beta.2-rc.85';
+  const MOD_VERSION = '2.0.0-beta.2-rc.86';
   // RC7: game builds may throw, return false, or return {ok:false}.
   // An undefined return is historically permitted by older game actions;
   // don't turn it into failure without a documented API contract.
@@ -6906,8 +6906,11 @@ let base;
     try { tt.subscribe?.(() => { const run = tt.state?.()?.run; if (run?.nhanVat && petCompanionScope(run) !== lastScope) schedule(800); }); } catch (_) {}
     schedule(2500);
   }
-  // RC76 · tranh hậu truyện / Bệnh Kiều / động phủ: chỉ trả URL khi ảnh đã có trong CLOUDINARY_ART (không đoán).
-  const vktArtIfKnown = (file) => file && Object.prototype.hasOwnProperty.call(CLOUDINARY_ART, file) ? artSource(file) : null;
+  // RC76 · tranh hậu truyện / Bệnh Kiều / động phủ: chỉ trả URL khi ảnh đã có trong CLOUDINARY_ART hoặc nằm sẵn trong gói (không đoán).
+  // RC86: tranh TD120 đi kèm gói; build.py điền danh sách theo tệp thật trong ui/. Có tên trong CLOUDINARY_ART thì ưu tiên Cloudinary.
+  const TD120_LOCAL = new Set(["td120_bk_chiem_huu_mo_long_nam.webp", "td120_bk_chiem_huu_mo_long_nu.webp", "td120_bk_chiem_huu_mot_ngay_nam.webp", "td120_bk_chiem_huu_mot_ngay_nu.webp", "td120_bk_chiem_huu_ranh_gioi_nam.webp", "td120_bk_chiem_huu_ranh_gioi_nu.webp", "td120_bk_chiem_huu_tin_vat_nam.webp", "td120_bk_chiem_huu_tin_vat_nu.webp", "td120_bk_on_nhu_an_nhien_nam.webp", "td120_bk_on_nhu_an_nhien_nu.webp", "td120_bk_on_nhu_den_khuya_nam.webp", "td120_bk_on_nhu_den_khuya_nu.webp", "td120_bk_on_nhu_loi_hen_nam.webp", "td120_bk_on_nhu_loi_hen_nu.webp", "td120_bk_on_nhu_tra_cu_nam.webp", "td120_bk_on_nhu_tra_cu_nu.webp", "td120_dp_linh_hoa_vien_nam.webp", "td120_dp_linh_hoa_vien_nu.webp", "td120_dp_linh_thu_vien_nam.webp", "td120_dp_linh_thu_vien_nu.webp", "td120_dp_linh_tuyen_nam.webp", "td120_dp_linh_tuyen_nu.webp", "td120_dp_mat_that_nam.webp", "td120_dp_mat_that_nu.webp", "td120_dp_tam_dien_nam.webp", "td120_dp_tam_dien_nu.webp", "td120_dp_thien_phong_nam.webp", "td120_dp_thien_phong_nu.webp", "td120_dp_thu_phong_nam.webp", "td120_dp_thu_phong_nu.webp", "td120_dp_vong_nguyet_dai_nam.webp", "td120_dp_vong_nguyet_dai_nu.webp"]);
+  const vktArtIfKnown = (file) => !file ? null : Object.prototype.hasOwnProperty.call(CLOUDINARY_ART, file) ? artSource(file)
+    : TD120_LOCAL.has(file) ? `/mods/${MOD_ID}/ui/${file}` : null;
   function vktHauTruyenUrl(faction, gender, scene) {
     if (!['chanh','ta'].includes(faction) || !['nam','nu'].includes(gender) || !['tu_do','tai_ngo','hoa_giai','ho_dao'].includes(scene)) return null;
     return vktArtIfKnown(`thanh_${gender === 'nu' ? 'nu' : 'tu'}_${faction === 'chanh' ? 'chanh_dao' : 'ma_mon'}_hau_truyen_${scene}.webp`);
@@ -7171,10 +7174,10 @@ let base;
       i.style.cssText = `display:block;width:${w};aspect-ratio:${ratio};object-fit:${ratio === '16/9' ? 'contain' : 'cover'};border-radius:6px;background:rgba(160,140,110,.15)`; return i; };
     let last = null; // câu kể kết quả của lựa chọn Tình Phù vừa rồi, chỉ hiện khi dữ liệu đã đổi thật
     const buaOf = id => { const run = tt.state?.()?.run; return JSON.stringify(run?.nhanVat ? bkScopeData(run, run.modData?.[MOD_ID] || {}).npcs[id]?.bua || null : null); };
-    async function call(npcId, act, action = 'benh_kieu_tuong_tac_rc76') {
+    async function call(npcId, act, action = 'benh_kieu_tuong_tac_rc76', args = {npcId, act}) {
       if (busy) return; busy = true; last = null; paint();
       const before = buaOf(npcId);
-      try { const r = tt.game?.modAction?.(MOD_ID, action, {npcId, act}); if (r && typeof r.then === 'function') await r; status.textContent = '';
+      try { const r = tt.game?.modAction?.(MOD_ID, action, args); if (r && typeof r.then === 'function') await r; status.textContent = '';
         if (action === 'benh_kieu_bua_rc85' && buaOf(npcId) !== before) last = {id:npcId, act}; }
       catch (e) { status.textContent = 'Không thực hiện được: ' + String(e?.message || e).slice(0, 160); }
       finally { busy = false; paint(); }
@@ -7192,7 +7195,11 @@ let base;
         const card = document.createElement('div'); card.dataset.vktBenhKieu = id;
         card.style.cssText = 'display:grid;gap:6px;padding:8px;border:1px solid #bfae94;border-radius:8px;background:#f5ecda';
         const scene = r.lastScene && r.lastScene.year >= y - 1 ? vktArtIfKnown(bkSceneFile(r.variant, g, r.lastScene.n)) : null;
-        if (scene) card.append(img(scene, '16/9', '100%'));
+        // RC86: vừa đọc xong một chương thì hiện tranh và lời kể của chương ấy ngay trong thẻ.
+        const k = ['si_tinh','ghen_tuong','kiem_soat','tu_huy'].indexOf(r.variant), read = !r.lastScene && r.chapter > 0 && r.chapterYear >= y - 1 ? 8 + 4 * k + r.chapter - 1 : -1;
+        const chapterArt = read >= 0 ? vktArtIfKnown(td120File(read, g)) : null;
+        if (scene || chapterArt) card.append(img(scene || chapterArt, '16/9', '100%'));
+        if (read >= 0) { const x = p(td120Story(read), 'font-style:italic'); x.dataset.vktChuong = r.chapter; card.append(x); }
         const head = document.createElement('div'); head.style.cssText = 'display:flex;gap:8px;align-items:flex-start';
         let portrait = null; try { portrait = vkt36ImageOf('npc', id) || null; } catch (_) {}
         portrait = portrait || vktSharedPortraitUrl('benh_kieu', v.face || r.variant, g);
@@ -7224,6 +7231,14 @@ let base;
         const line = document.createElement('div'); line.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px';
         const b = (label, act, enabled = true) => { const x = document.createElement('button'); x.type = 'button'; x.textContent = label; x.disabled = busy || !enabled || left <= 0; x.addEventListener('click', () => call(id, act)); line.append(x); };
         b('Ở bên', 'o_ben'); b('Xoa dịu', 'xoa_diu', r.trust >= 50); b('Đặt ranh giới', 'ranh_gioi');
+        const step = r.chapter || 0, next = td120BK(r, y), need = [0,40,50,70][step];
+        const why = step >= 4 ? td120Text('Đã đọc trọn bốn chương', 'All four chapters read', '四章已读完') : next !== null ? '' : r.chapterYear >= y ? td120Text('chờ năm sau', 'next year', '明年再来')
+          : left <= 0 ? td120Text('hết lượt gặp', 'no meetings left', '次数用尽') : r.trust < need ? td120Text(`cần tin cậy ${need}`, `needs trust ${need}`, `需信赖${need}`) : td120Text('cần chấp niệm ≤ 15', 'needs obsession ≤ 15', '需执念≤15');
+        const story = document.createElement('button'); story.type = 'button'; story.dataset.vktDocChuong = step + 1;
+        story.textContent = step >= 4 ? why : td120Text(`Chương ${step + 1}/4`, `Chapter ${step + 1}/4`, `第${step + 1}/4章`) + (why ? ` (${why})` : '');
+        story.disabled = busy || next === null;
+        story.addEventListener('click', () => call(id, 'chapter', 'td120_event', {kind:'chapter', id, i:next, scope:petCompanionScope(run), year:td120Year(run), slot:td120Cave(run)}));
+        line.append(story);
         card.append(line, p(`Còn ${left}/2 lần gặp riêng năm nay. Xoa dịu cần tin cậy ≥ 50. Lâu không gặp thì chấp niệm tăng; chấp niệm 100 suốt hai năm thì người ấy rời xa.`, 'font-size:12px;opacity:.8'));
         list.append(card);
       }
@@ -22012,7 +22027,7 @@ const rc37Shops = {
  * Phương pháp học từ Hỗ Trợ Tân Thủ (ký + băm); mã tự viết.
  */
 const VKT_UPDATE_CONFIG = {"manifestUrl": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/latest.json", "pageUrl": "https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates", "publicKey": null, "allowedHosts": []};
-const VKT_UPDATE_VERSION = '2.0.0-beta.2-rc.85';
+const VKT_UPDATE_VERSION = '2.0.0-beta.2-rc.86';
 const vktUpdateCore = (() => {
   const MOD_ID = 'van_kiep_tien_tai';
   const MAX_MANIFEST_CHARS = 200000;
@@ -22954,7 +22969,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
   win.setAttribute('role','dialog');win.setAttribute('aria-modal','true');win.setAttribute('aria-label','Vạn Kiếp · Tiên Duyên');
   const header=element('header','top');
   const emblem=element('div','emblem');const emblemImg=element('img');emblemImg.src=VKT_HUB_EMBLEM;emblemImg.alt='';emblem.append(emblemImg);header.append(emblem);
-  const brand=element('div','brand');brand.append(element('strong','', 'Vạn Kiếp · Tiên Duyên'),element('small','',(window.vktI18n?.T?.hubSub || 'Trung tâm Tiên Duyên · Giao diện RC85')));header.append(brand);
+  const brand=element('div','brand');brand.append(element('strong','', 'Vạn Kiếp · Tiên Duyên'),element('small','',(window.vktI18n?.T?.hubSub || 'Trung tâm Tiên Duyên · Giao diện RC86')));header.append(brand);
   const reload=element('button','btn-icon','↻');reload.type='button';reload.title='Làm mới thông tin';reload.setAttribute('aria-label','Làm mới');
   const close=element('button','btn-icon','✕');close.type='button';close.title='Đóng';close.setAttribute('aria-label','Đóng');const tools=element('div','tools');header.append(tools);
   const tool=(glyph,label,fn)=>{const b=element('button','btn-icon',glyph);b.type='button';b.title=label;b.setAttribute('aria-label',label);b.onclick=fn;return b;};
@@ -22996,7 +23011,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
   side.append(search,nav,sideFoot);
   const content=element('main','content');content.id='vkt-td-content';
   workspace.append(side,content);
-  const footer=element('footer','footer');footer.append(element('span','',(window.vktI18n?.T?.hubFoot || 'RC85 · Trung tâm Tiên Duyên')),element('span','','Alt + Shift + T · Esc'));
+  const footer=element('footer','footer');footer.append(element('span','',(window.vktI18n?.T?.hubFoot || 'RC86 · Trung tâm Tiên Duyên')),element('span','','Alt + Shift + T · Esc'));
   win.append(header,settings,workspace,footer);
   const launcher=element('button','launcher');const launcherImg=element('img');launcherImg.src=VKT_HUB_EMBLEM;launcherImg.alt='';launcher.append(launcherImg);launcher.type='button';launcher.title='Mở Trung tâm Tiên Duyên';launcher.setAttribute('aria-label','Mở Trung tâm Tiên Duyên');let drag=null, suppressClick=false;
   launcher.onclick=e=>{if(suppressClick && e.detail!==0){suppressClick=false;return;}suppressClick=false;opened?closeHub():openHub();};
@@ -23253,8 +23268,8 @@ const vktI18n = (() => {
     nav: S('Bản dịch · Translation', 'Translations', '翻译'),
     navDesc: S('Chỉnh, nhập hoặc xuất bản dịch riêng cho English và 简体中文', 'Edit, import or export your own English and Simplified Chinese translations', '编辑、导入或导出你自己的英文与简体中文翻译'),
     title: S('Bản dịch', 'Translations', '翻译'),
-    hubSub: S('Trung tâm Tiên Duyên · Giao diện RC85', 'Immortal Affinity Hub · RC85 interface', '仙缘中枢 · RC85 界面'),
-    hubFoot: S('RC85 · Trung tâm Tiên Duyên', 'RC85 · Immortal Affinity Hub', 'RC85 · 仙缘中枢'),
+    hubSub: S('Trung tâm Tiên Duyên · Giao diện RC86', 'Immortal Affinity Hub · RC86 interface', '仙缘中枢 · RC86 界面'),
+    hubFoot: S('RC86 · Trung tâm Tiên Duyên', 'RC86 · Immortal Affinity Hub', 'RC86 · 仙缘中枢'),
     intro: S('Chữ trong mod đổi theo ngôn ngữ bạn chọn ở Cài đặt → Chung → Ngôn ngữ của game (game tự tải lại trang). Chỗ nào chưa có bản dịch sẽ giữ tiếng Việt.', 'Mod text follows the language chosen in the game under Settings → General → Language (the game reloads itself). Anything without a translation stays in Vietnamese.', '模组文字会跟随游戏「设置 → 通用 → 语言」中选择的语言（游戏会自动重新加载）。没有翻译的地方保持越南语。'),
     cur: S('Ngôn ngữ game đang chọn:', 'Game language currently selected:', '游戏当前语言：'),
     viNote: S('Đang là tiếng Việt: bản dịch chưa chạy. Bạn vẫn có thể soạn bản dịch riêng bên dưới.', 'Vietnamese is active, so translations are not running. You can still prepare your own translations below.', '当前为越南语，翻译未生效。你仍可在下方准备自己的翻译。'),

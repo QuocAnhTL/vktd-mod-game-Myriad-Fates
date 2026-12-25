@@ -26,5 +26,5 @@ for(const [variant,[name,face,scene]] of Object.entries(want))for(const g of ['n
 // danh sách ảnh chưa có URL phải khớp mã: mọi tên td120 trong manifest chưa nằm trong CLOUDINARY_ART
 const man=JSON.parse(fs.readFileSync(path.join(__dirname,'../docs/phat_trien/TD120_MANIFEST_120.json'),'utf8'));
 const src=fs.readFileSync(path.join(__dirname,'../main.js'),'utf8'),doc=fs.readFileSync(path.join(__dirname,'../docs/phat_trien/TD120_ANH_CHUA_CO_URL.md'),'utf8');
-for(const r of man){const has=src.includes(`'${r.file}':'https://`);assert.equal(doc.includes('`'+r.file+'`'),!has,r.file+(has?' đã có URL, hãy bỏ khỏi danh sách':' thiếu trong danh sách'));}
+for(const r of man){const has=src.includes(`'${r.file}':'https://`)||fs.existsSync(path.join(__dirname,'../ui',r.file));assert.equal(doc.includes('`'+r.file+'`'),!has,r.file+(has?' đã có ảnh, hãy bỏ khỏi danh sách':' thiếu trong danh sách'));}
 console.log('PASS RC81 chân dung Bệnh Kiều đúng người / danh sách ảnh chờ URL khớp mã');process.exit(0);

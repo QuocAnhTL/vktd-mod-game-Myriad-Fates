@@ -6742,8 +6742,11 @@
     try { tt.subscribe?.(() => { const run = tt.state?.()?.run; if (run?.nhanVat && petCompanionScope(run) !== lastScope) schedule(800); }); } catch (_) {}
     schedule(2500);
   }
-  // RC76 · tranh hậu truyện / Bệnh Kiều / động phủ: chỉ trả URL khi ảnh đã có trong CLOUDINARY_ART (không đoán).
-  const vktArtIfKnown = (file) => file && Object.prototype.hasOwnProperty.call(CLOUDINARY_ART, file) ? artSource(file) : null;
+  // RC76 · tranh hậu truyện / Bệnh Kiều / động phủ: chỉ trả URL khi ảnh đã có trong CLOUDINARY_ART hoặc nằm sẵn trong gói (không đoán).
+  // RC86: tranh TD120 đi kèm gói; build.py điền danh sách theo tệp thật trong ui/. Có tên trong CLOUDINARY_ART thì ưu tiên Cloudinary.
+  const TD120_LOCAL = new Set(__VKT_TD120_LOCAL__);
+  const vktArtIfKnown = (file) => !file ? null : Object.prototype.hasOwnProperty.call(CLOUDINARY_ART, file) ? artSource(file)
+    : TD120_LOCAL.has(file) ? `/mods/${MOD_ID}/ui/${file}` : null;
   function vktHauTruyenUrl(faction, gender, scene) {
     if (!['chanh','ta'].includes(faction) || !['nam','nu'].includes(gender) || !['tu_do','tai_ngo','hoa_giai','ho_dao'].includes(scene)) return null;
     return vktArtIfKnown(`thanh_${gender === 'nu' ? 'nu' : 'tu'}_${faction === 'chanh' ? 'chanh_dao' : 'ma_mon'}_hau_truyen_${scene}.webp`);
@@ -7007,10 +7010,10 @@
       i.style.cssText = `display:block;width:${w};aspect-ratio:${ratio};object-fit:${ratio === '16/9' ? 'contain' : 'cover'};border-radius:6px;background:rgba(160,140,110,.15)`; return i; };
     let last = null; // câu kể kết quả của lựa chọn Tình Phù vừa rồi, chỉ hiện khi dữ liệu đã đổi thật
     const buaOf = id => { const run = tt.state?.()?.run; return JSON.stringify(run?.nhanVat ? bkScopeData(run, run.modData?.[MOD_ID] || {}).npcs[id]?.bua || null : null); };
-    async function call(npcId, act, action = 'benh_kieu_tuong_tac_rc76') {
+    async function call(npcId, act, action = 'benh_kieu_tuong_tac_rc76', args = {npcId, act}) {
       if (busy) return; busy = true; last = null; paint();
       const before = buaOf(npcId);
-      try { const r = tt.game?.modAction?.(MOD_ID, action, {npcId, act}); if (r && typeof r.then === 'function') await r; status.textContent = '';
+      try { const r = tt.game?.modAction?.(MOD_ID, action, args); if (r && typeof r.then === 'function') await r; status.textContent = '';
         if (action === 'benh_kieu_bua_rc85' && buaOf(npcId) !== before) last = {id:npcId, act}; }
       catch (e) { status.textContent = 'Không thực hiện được: ' + String(e?.message || e).slice(0, 160); }
       finally { busy = false; paint(); }
@@ -7028,7 +7031,11 @@
         const card = document.createElement('div'); card.dataset.vktBenhKieu = id;
         card.style.cssText = 'display:grid;gap:6px;padding:8px;border:1px solid #bfae94;border-radius:8px;background:#f5ecda';
         const scene = r.lastScene && r.lastScene.year >= y - 1 ? vktArtIfKnown(bkSceneFile(r.variant, g, r.lastScene.n)) : null;
-        if (scene) card.append(img(scene, '16/9', '100%'));
+        // RC86: vừa đọc xong một chương thì hiện tranh và lời kể của chương ấy ngay trong thẻ.
+        const k = ['si_tinh','ghen_tuong','kiem_soat','tu_huy'].indexOf(r.variant), read = !r.lastScene && r.chapter > 0 && r.chapterYear >= y - 1 ? 8 + 4 * k + r.chapter - 1 : -1;
+        const chapterArt = read >= 0 ? vktArtIfKnown(td120File(read, g)) : null;
+        if (scene || chapterArt) card.append(img(scene || chapterArt, '16/9', '100%'));
+        if (read >= 0) { const x = p(td120Story(read), 'font-style:italic'); x.dataset.vktChuong = r.chapter; card.append(x); }
         const head = document.createElement('div'); head.style.cssText = 'display:flex;gap:8px;align-items:flex-start';
         let portrait = null; try { portrait = vkt36ImageOf('npc', id) || null; } catch (_) {}
         portrait = portrait || vktSharedPortraitUrl('benh_kieu', v.face || r.variant, g);
@@ -7060,6 +7067,14 @@
         const line = document.createElement('div'); line.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px';
         const b = (label, act, enabled = true) => { const x = document.createElement('button'); x.type = 'button'; x.textContent = label; x.disabled = busy || !enabled || left <= 0; x.addEventListener('click', () => call(id, act)); line.append(x); };
         b('Ở bên', 'o_ben'); b('Xoa dịu', 'xoa_diu', r.trust >= 50); b('Đặt ranh giới', 'ranh_gioi');
+        const step = r.chapter || 0, next = td120BK(r, y), need = [0,40,50,70][step];
+        const why = step >= 4 ? td120Text('Đã đọc trọn bốn chương', 'All four chapters read', '四章已读完') : next !== null ? '' : r.chapterYear >= y ? td120Text('chờ năm sau', 'next year', '明年再来')
+          : left <= 0 ? td120Text('hết lượt gặp', 'no meetings left', '次数用尽') : r.trust < need ? td120Text(`cần tin cậy ${need}`, `needs trust ${need}`, `需信赖${need}`) : td120Text('cần chấp niệm ≤ 15', 'needs obsession ≤ 15', '需执念≤15');
+        const story = document.createElement('button'); story.type = 'button'; story.dataset.vktDocChuong = step + 1;
+        story.textContent = step >= 4 ? why : td120Text(`Chương ${step + 1}/4`, `Chapter ${step + 1}/4`, `第${step + 1}/4章`) + (why ? ` (${why})` : '');
+        story.disabled = busy || next === null;
+        story.addEventListener('click', () => call(id, 'chapter', 'td120_event', {kind:'chapter', id, i:next, scope:petCompanionScope(run), year:td120Year(run), slot:td120Cave(run)}));
+        line.append(story);
         card.append(line, p(`Còn ${left}/2 lần gặp riêng năm nay. Xoa dịu cần tin cậy ≥ 50. Lâu không gặp thì chấp niệm tăng; chấp niệm 100 suốt hai năm thì người ấy rời xa.`, 'font-size:12px;opacity:.8'));
         list.append(card);
       }

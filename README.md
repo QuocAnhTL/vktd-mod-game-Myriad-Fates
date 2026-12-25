@@ -1,17 +1,22 @@
 # Vạn Kiếp · Tiên Duyên — mod cho Vạn Kiếp Tu Tiên / Myriad Fates
 
-Mod ID: `van_kiep_tien_tai` · Phiên bản: `2.0.0-beta.2-rc.85`
+Mod ID: `van_kiep_tien_tai` · Phiên bản: `2.0.0-beta.2-rc.86`
 
 ## Cài đặt
 ### 👉 [BẤM VÀO ĐÂY ĐỂ TẢI MOD (file ZIP)](https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/raw/main/dist/tien_duyen_cai_dat.zip)
 
-1. Bấm link trên, máy tải về `tien_duyen_cai_dat.zip` (bản mới nhất, hiện là RC85 cho game 0.3.5e).
+1. Bấm link trên, máy tải về `tien_duyen_cai_dat.zip` (bản mới nhất, hiện là RC86 cho game 0.3.5e).
 2. Trong game: **Mods → Cài mod →** chọn file ZIP vừa tải (**không giải nén**).
 3. Tải lại trang game.
 
+**Hoặc cài bằng link:** Mods → Cài mod → dán link dưới đây vào ô "Dán link", bấm **Cài**, rồi **Tải lại**.
+```
+https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/tien_duyen_cai_dat.zip
+```
+
 Không cần bấm nút **Code / Download ZIP** của GitHub (đó là mã nguồn, không phải file cài). Mã SHA256 ở `dist/SHA256.txt`.
 
-> Bản thử nghiệm: RC85 đã chạy thử trong game thật trên Chrome máy tính; **chưa thử trên điện thoại thật và chưa thử cùng nhiều mod khác**.
+> Bản thử nghiệm: RC86 đã chạy thử trong game thật trên Chrome máy tính; **chưa thử trên điện thoại thật và chưa thử cùng nhiều mod khác**.
 
 ## Game báo "Thiếu mod", hoặc đồ của mod biến mất?
 Thường do trang bị tải lại hoặc đóng đúng lúc game đang nạp. Mọi thứ lấy lại được, nên làm ngay:
@@ -25,7 +30,13 @@ Thường do trang bị tải lại hoặc đóng đúng lúc game đang nạp. 
 ## Ngôn ngữ
 Tiếng Việt (gốc), English, 简体中文 — tự theo ngôn ngữ của game. Có bảng **Bản dịch · Translation** trong menu mod để tự sửa câu dịch.
 
-## Có gì mới ở RC85
+## Có gì mới ở RC86
+- **32 tranh mới:** tám phòng Động Phủ cùng Đạo Lữ, bốn chương Bệnh Kiều Ôn Nhu và bốn chương Chiếm Hữu, đủ nam và nữ.
+- **Đọc chương ngay trong thẻ Bệnh Kiều**, nút khóa ghi rõ lý do.
+
+Chi tiết: [`KET_QUA_RC86.md`](KET_QUA_RC86.md).
+
+### RC85
 - **Bệnh Kiều: Tình Phù và đòi cưới.** Người có chấp niệm cao đôi khi lén đặt bùa rồi mặc hỉ phục tới đòi cưới; bạn luôn tự chọn cách đáp, tắt được.
 - **Con của Đạo Lữ linh thú là bán yêu thật của game** (Hồ, Lang, Giao…), thay cho thể chất tự chế. Con cháu cũ giữ nguyên.
 - **Cửu Chuyển Bảo Thai Liên** nay nâng linh căn của con tối đa hai bậc.
