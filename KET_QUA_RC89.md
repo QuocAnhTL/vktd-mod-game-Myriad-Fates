@@ -3,7 +3,7 @@
 Làm theo điều khoản game cập nhật 25/12/2026 (bản 0.3.5g), áp dụng cho cả mod.
 
 ## 1. Nhãn 18+ và ghi chú tranh AI
-Có ở README, trang tải, phần mô tả trong **Cấu hình → Mods** và cuối trang **Tổng quan** của mod, đủ ba ngôn ngữ.
+Có ở README và trang tải (tiếng Việt, tiếng Anh), phần mô tả trong **Cấu hình → Mods** và cuối trang **Tổng quan** của mod (tiếng Việt, tiếng Anh, tiếng Trung).
 
 ## 2. Chế độ kín đáo
 Bật ở **Cấu hình → Mods → Vạn Kiếp · Tiên Duyên → Chế độ kín đáo**, rồi tải lại trang. **Mặc định tắt.**
