@@ -35,7 +35,8 @@ with sync_playwright() as p:
         page.evaluate("()=>{const el=document.createElement('div');el.id='tm';document.body.append(el);window.off1=panels.get('ta_mach').mount(el);}")
         card=page.locator('#tm [data-vkt-captive="foe"]');assert card.count()==1
         txt=card.inner_text();assert 'Đang giam' in txt and 'Người ấy với bạn 75/100' in txt and 'Thù hận 10/100' in txt, txt
-        for t_ in ('Tra khảo','Chữa thương · 60 LT','Đút ăn · 30 LT','Xoa đầu','Ôm','Trả tự do'): assert card.get_by_role('button',name=t_,exact=True).count()==1,t_
+        for t_ in ('Tra khảo','Chữa thương · 60 LT','Đút ăn · 30 LT','Xoa đầu','Trả tự do'): assert card.get_by_role('button',name=t_,exact=True).count()==1,t_
+        for t_ in ('Ôm','Gối đùi'): assert card.get_by_role('button',name=t_,exact=True).count()==0,t_ # RC89: còn là tù nhân thì không có
         assert card.get_by_role('button',name='Gối đùi',exact=True).count()==0,'gối đùi cần thân mật 80'
         page.wait_for_timeout(700)
         srcs=page.evaluate("[...document.querySelectorAll('#tm img')].map(i=>i.src.split('/').pop())")
@@ -46,8 +47,8 @@ with sync_playwright() as p:
         assert 'ta_mach_than_mat_thap_chanh_dao_nu.webp' in bsrc and 'ta_mach_nen_phong_giam_cao_cap.webp' in bsrc, bsrc
         assert page.locator('#tm').get_by_role('button',name='Bắt giữ',exact=True).count()==0
         assert page.locator('#tm').get_by_text('tối đa 2 người',exact=False).count()>=1
-        card.get_by_role('button',name='Ôm',exact=True).click();page.wait_for_timeout(200)
-        acts=[c for c in page.evaluate('calls') if c[0]=='action'];assert acts[-1][3]['act']=='om',acts[-1]
+        card.get_by_role('button',name='Xoa đầu',exact=True).click();page.wait_for_timeout(200)
+        acts=[c for c in page.evaluate('calls') if c[0]=='action'];assert acts[-1][3]['act']=='xoa_dau',acts[-1]
         bb=page.locator('#tm').bounding_box();assert bb['x']+bb['width']<=w+1
         page.screenshot(path=f'/home/claude/work_tmp/rc72_tm_{w}.png',full_page=True)
         page.evaluate('window.off1&&window.off1()')

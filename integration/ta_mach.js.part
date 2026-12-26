@@ -545,7 +545,8 @@
   // ───────── RC72 · Giam Giữ (bắt sau trận thắng) ─────────
   // Chỉ bắt được NPC vừa bị người chơi đánh bại (sự kiện combatEnd của game), giữ bằng reserveNpc như Dịch Ước.
   // Không đổi hảo cảm/danh phận/giới tính game. Hai chiều thân mật + thù hận là chỉ số RIÊNG của mod.
-  // Tương tác thân mật (xoa đầu, ôm, gối đùi) chỉ xảy ra khi người bị giữ TỰ NGUYỆN; giam giữ không bao giờ tự thành tình cảm.
+  // Xoa đầu chỉ xảy ra khi người bị giữ TỰ NGUYỆN. RC89: ôm, gối đùi chỉ khi người ấy đã hết là tù nhân mà vẫn ở lại (stage o_lai).
+  // Giam giữ không bao giờ tự thành tình cảm.
   const CAPTIVE_LABEL = 'Giam giữ Tà Mạch';
   const MAX_CAPTIVES = 2;
   const CAP_LOW = 30, CAP_HIGH = 70, HATRED_EXTREME = 85;
@@ -563,8 +564,8 @@
   });
   const CAPTIVE_INTIMATE = Object.freeze({
     xoa_dau: { name: 'Xoa đầu', need: 55, text: '{ten} khẽ nghiêng đầu theo tay bạn, ánh mắt dịu đi.' },
-    om: { name: 'Ôm', need: 70, text: '{ten} chủ động dựa vào lòng bạn, lặng yên rất lâu.' },
-    goi_dui: { name: 'Gối đùi', need: 80, text: '{ten} gối đầu lên đùi bạn, thiếp đi trong yên bình.' }
+    om: { name: 'Ôm', need: 70, free: true, text: '{ten} chủ động dựa vào lòng bạn, lặng yên rất lâu.' },
+    goi_dui: { name: 'Gối đùi', need: 80, free: true, text: '{ten} gối đầu lên đùi bạn, thiếp đi trong yên bình.' }
   });
   const CAPTIVE_EVENT_KINDS = ['chua_thuong', 'dut_an', 'xoa_dau', 'om', 'goi_dui', 'dao_thoat', 'phan_kich', 'tra_tu_do', 'tu_nguyen_o_lai', 'chuoc'];
   const fill = (text, n) => String(text).replace(/\{ten\}/g, String(n?.ten || 'Người ấy').slice(0, 48));
@@ -579,7 +580,7 @@
       out[id] = {
         since: safeInt(c.since, 0), stage: ['ap_giai', 'moi_bat', 'giam', 'o_lai'].includes(c.stage) ? c.stage : 'giam',
         stageYear: safeInt(c.stageYear, safeInt(c.since, 0)),
-        place: Object.prototype.hasOwnProperty.call(CAPTIVE_PLACES, c.place) ? c.place : 'dia_lao',
+        place: c.stage === 'o_lai' ? 'biet_vien' : Object.prototype.hasOwnProperty.call(CAPTIVE_PLACES, c.place) ? c.place : 'dia_lao', // RC89: hết là tù nhân thì không ở ngục
         toCaptor: clamp(c.toCaptor, 0, 100), toCaptive: clamp(c.toCaptive, 0, 100), hatred: clamp(c.hatred, 0, 100),
         faction: c.faction === 'chanh' || c.faction === 'ta' ? c.faction : null, core: c.core === true,
         artFaction: c.artFaction === 'chanh' || c.artFaction === 'ta' ? c.artFaction : null,
@@ -851,7 +852,7 @@
   // Thân mật chỉ khi người bị giữ tự nguyện: ít thù hận và đủ thân mật với bạn.
   function captiveWilling(c, kind) {
     const rule = CAPTIVE_INTIMATE[kind];
-    return !!rule && c.stage !== 'ap_giai' && c.hatred <= CAP_LOW && c.toCaptor >= rule.need;
+    return !!rule && c.stage !== 'ap_giai' && (!rule.free || c.stage === 'o_lai') && c.hatred <= CAP_LOW && c.toCaptor >= rule.need;
   }
   function captiveEvent(d, run, id, n, c, kind) {
     const ev = { npcId: id, name: String(n?.ten || '').slice(0, 48), kind, year: yearOf(run), faction: c.faction || c.artFaction || null, gender: c.gender };
@@ -906,7 +907,7 @@
       }
       c.stageYear = now;
       if (c.stage === 'giam' && c.toCaptor >= CAP_HIGH && c.toCaptive >= CAP_HIGH && c.hatred <= CAP_LOW - 10) {
-        c.stage = 'o_lai'; c.lastEvent = { kind: 'tu_nguyen_o_lai', year: now };
+        c.stage = 'o_lai'; c.place = 'biet_vien'; c.lastEvent = { kind: 'tu_nguyen_o_lai', year: now };
         d = captiveEvent(d, run, id, n, c, 'tu_nguyen_o_lai');
         d = journal(d, run, 'Tự nguyện ở lại · ' + String(n.ten).slice(0, 40),
           String(n.ten).slice(0, 48) + ' nói rằng dù cửa có mở, người ấy cũng muốn ở lại. Từ nay không còn là tù nhân, có thể rời đi bất cứ lúc nào bạn cho phép.');
@@ -1041,6 +1042,7 @@
         return 'khong_tick';
       }
       if (act === 'doi_cho') {
+        if (c.stage === 'o_lai') userError(tt, 'Người tự nguyện ở lại không còn là tù nhân.');
         const place = String(args.place || ''), info = CAPTIVE_PLACES[place];
         if (!info || place === c.place) userError(tt, 'Nơi giữ không hợp lệ.');
         if (c.lastMove === y) userError(tt, 'Mỗi năm chỉ đổi nơi giữ một lần.');
@@ -1064,6 +1066,7 @@
       }
       const care = CAPTIVE_CARE[act], soft = CAPTIVE_INTIMATE[act];
       if (!care && !soft) userError(tt, 'Hành động không hợp lệ.');
+      if (soft?.free && c0.stage !== 'o_lai') userError(tt, 'Ôm và gối đùi chỉ mở khi người ấy không còn là tù nhân mà vẫn tự nguyện ở lại.');
       if (c.careYear !== y) { c.careYear = y; c.careCount = 0; }
       if (c.careCount >= 2) userError(tt, 'Mỗi năm chỉ chăm sóc, gần gũi mỗi người hai lần.');
       c.careCount += 1;
@@ -1793,7 +1796,7 @@
         const dc = withCaptives(d);
         const held = Object.entries(dc.captives);
         const box = section(el, `Giam Giữ (${held.length}/${MAX_CAPTIVES})`);
-        box.append(small('Chỉ bắt được người vừa bị bạn đánh bại trong trận (năm nay hoặc năm trước). Giam giữ không phải tình cảm: xoa đầu, ôm, gối đùi chỉ xảy ra khi người ấy TỰ NGUYỆN (ít thù hận, đủ thân mật). Hai chiều thân mật và thù hận là chỉ số riêng của mod; hảo cảm, danh phận game không đổi.'));
+        box.append(small('Chỉ bắt được người vừa bị bạn đánh bại trong trận (năm nay hoặc năm trước). Giam giữ không phải tình cảm: xoa đầu chỉ khi người ấy TỰ NGUYỆN; ôm, gối đùi chỉ khi người ấy đã được tự do mà vẫn ở lại. Hai chiều thân mật và thù hận là chỉ số riêng của mod; hảo cảm, danh phận game không đổi.'));
         const P = window.vktTienDuyenPortraits, tm = P?.taMach;
         const img = (src, ratio, w) => {
           const i = node('img', undefined, `display:block;width:${w};aspect-ratio:${ratio};object-fit:${ratio === '16/9' ? 'contain' : 'cover'};border-radius:6px;background:rgba(160,140,110,.15)`);
@@ -1818,7 +1821,7 @@
           card.dataset.vktCaptive = id;
           const base = { faction: c.faction || c.artFaction || 'chanh', gender: c.gender || (n?.gioiTinh === 'nam' || n?.gioiTinh === 'nu' ? n.gioiTinh : null) };
           const ev = c.lastEvent && c.lastEvent.year === y ? tm?.pick?.({ ...base, event: c.lastEvent.kind, willing: true }) : null;
-          const banner = ev?.file ? tm.url({ ...base, event: c.lastEvent.kind, willing: true }) : tm?.background?.(c.place)?.url;
+          const banner = (ev?.file && tm.url({ ...base, event: c.lastEvent.kind, willing: true })) || tm?.background?.(c.place)?.url;
           if (banner) card.append(img(banner, '16/9', '100%'));
           const head = node('div', undefined, 'display:flex;gap:8px;align-items:flex-start');
           const scene = c.stage === 'ap_giai' ? 'ap_giai' : c.stage === 'moi_bat' ? 'moi_bat' : c.lastTraKhao === y ? 'tra_khao' : null;
@@ -1850,7 +1853,9 @@
               }
             }
             card.append(acts);
-            card.append(small(`Chăm sóc, gần gũi còn ${careLeft}/2 lượt năm nay. ` + Object.values(CAPTIVE_INTIMATE).map(v => `${v.name}: cần thân mật ≥ ${v.need}`).join(' · ') + `, thù hận ≤ ${CAP_LOW}.`));
+            const soft = Object.values(CAPTIVE_INTIMATE).filter(v => !v.free || c.stage === 'o_lai');
+            card.append(small(`Chăm sóc, gần gũi còn ${careLeft}/2 lượt năm nay. ` + soft.map(v => `${v.name}: cần thân mật ≥ ${v.need}`).join(' · ') + `, thù hận ≤ ${CAP_LOW}.`));
+            if (c.stage !== 'o_lai') card.append(small('Ôm và gối đùi chỉ mở khi người ấy hết là tù nhân: cả hai bên thân mật từ 70, thù hận không quá 20, sang năm người ấy có thể tự nguyện ở lại.'));
           }
           if (c.stage !== 'o_lai') {
             const offer = ransomOffer(run, n), who = offer.payer === 'tong_mon' ? 'Tông môn' : 'Gia tộc';
@@ -1864,12 +1869,14 @@
           }
           const move = row();
           const options = Object.entries(CAPTIVE_PLACES).filter(([k, v]) => k !== c.place && c.toCaptor >= v.needs);
-          if (options.length && c.lastMove !== y) {
+          if (c.stage !== 'o_lai' && options.length && c.lastMove !== y) {
             let pick = options[0][0];
             move.append(kit.select({ options: options.map(([k, v]) => ({ value: k, label: v.name + (v.cost ? ' · ' + v.cost + ' LT' : '') })), value: pick, onChange: v => { pick = v; } }));
             move.append(button('Chuyển nơi giữ', () => callAction('vkt_ta_mach_giam_giu', { npcId: id, act: 'doi_cho', place: pick })));
           }
-          move.append(button('Trả tự do', () => callAction('vkt_ta_mach_giam_giu', { npcId: id, act: 'tra_tu_do' },
+          if (c.stage === 'o_lai') move.append(button('Tiễn người ấy đi', () => callAction('vkt_ta_mach_giam_giu', { npcId: id, act: 'tra_tu_do' },
+            'Tiễn ' + (n?.ten || 'người này') + ' lên đường? Truy xét giảm 4. Không đổi hảo cảm hay danh phận game.')));
+          else move.append(button('Trả tự do', () => callAction('vkt_ta_mach_giam_giu', { npcId: id, act: 'tra_tu_do' },
             'Thả ' + (n?.ten || 'người này') + ' đi? Truy xét giảm 4. Không đổi hảo cảm hay danh phận game.')));
           card.append(move);
           box.append(card);

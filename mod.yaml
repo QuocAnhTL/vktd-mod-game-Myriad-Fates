@@ -1,15 +1,17 @@
 id: van_kiep_tien_tai
 name: Vạn Kiếp · Tiên Duyên
-version: 2.0.0-beta.2-rc.88
+version: 2.0.0-beta.2-rc.89
 api_version: 1
 author: Tứ Nghệ Đạo Quân & ChatGPT
 description: |
   Linh thú, Ngự thú, Đạo Lữ, Gia thất, Long Đàm và Họa Quyển.
   Gồm Tà Mạch, Khai Tông và Ngự Trù (dữ liệu tách namespace). Mở Bật/tắt mod phụ để chọn và áp dụng.
+  18+ · Dành cho người từ 18 tuổi. Tranh trong mod do AI tạo.
 script: main.js
 # Gói tương thích vkt_am_thuc chỉ giữ item cũ, không chạy JS riêng.
 conflicts: [vkt_ta_mach, van_kiep_khai_tong_lap_thanh, van_kiep_phi_thang]
 options:
+  - {key: kin_dao, label: Chế độ kín đáo, hint: "Che tranh hở, tranh ôm, gối đùi và tranh tù binh. Lời kể và tính năng giữ nguyên. Tải lại trang để áp dụng.", type: bool, default: false}
   - {key: ta_mach, label: Tà Mạch, type: bool, default: true}
   - {key: khai_tong, label: Khai Tông Lập Thành, type: bool, default: true}
   - {key: native_familiar_portrait, label: Ảnh Hóa Hình trong cửa sổ Ngự Linh gốc, hint: "Thay ảnh linh thú bằng ảnh Hóa Hình trong cửa sổ Ngự Linh của game. Có thể xung đột với mod ảnh khác.", type: bool, default: false}

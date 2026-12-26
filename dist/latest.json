@@ -1,24 +1,24 @@
 {
   "schema": 1,
   "id": "van_kiep_tien_tai",
-  "version": "2.0.0-beta.2-rc.88",
+  "version": "2.0.0-beta.2-rc.89",
   "released": "2026-12-26",
   "min_game": "0.3.3",
-  "notes": "Sửa nút \"Tạo hiện thân NPC mới\" báo \"present\"; bản tiếng Anh gọi Nhân Mạch là Connections.",
+  "notes": "Nhãn 18+, Chế độ kín đáo che tranh hở và tranh tù binh, giới hạn cảnh thân mật ở Tà Mạch.",
   "changelog": [
+    "Chế độ kín đáo (Cấu hình → Mods, mặc định tắt): che tranh hở, tranh ôm, gối đùi và tranh tù binh; lời kể và tính năng giữ nguyên.",
+    "Nhãn 18+ và ghi chú tranh do AI tạo ở trang tải và trong mod.",
+    "Tà Mạch: ôm, gối đùi chỉ mở khi người ấy đã hết là tù nhân mà vẫn tự nguyện ở lại.",
     "Nút \"Tạo hiện thân NPC mới\" không còn báo mã \"present\": linh thú đã có NPC thì mở thẳng thẻ người ấy, chưa có thì đưa vào Nhân Mạch, trường hợp khác nói rõ lý do.",
     "Bản tiếng Anh gọi Nhân Mạch là \"Connections\" cho khớp tên bảng trong game.",
-    "Linh thú Hóa Hình đưa vào Nhân Mạch nay là yêu tộc thật của game: thọ cao hơn, con chắc chắn là bán yêu; đánh trận bằng yêu thân, không dùng pháp khí, Cầu tự thường giảm một nửa. Tắt được trong Cấu hình → Mods.",
-    "Người có sẵn chỉ đổi khi bạn bấm nút trên thẻ Nhân Mạch, và đổi lại được.",
-    "32 tranh mới: tám phòng Động Phủ cùng Đạo Lữ, bốn chương Bệnh Kiều Ôn Nhu và bốn chương Chiếm Hữu, đủ nam và nữ.",
-    "Đọc chương ngay trong thẻ Bệnh Kiều; nút khóa ghi rõ lý do."
+    "Linh thú Hóa Hình đưa vào Nhân Mạch nay là yêu tộc thật của game: thọ cao hơn, con chắc chắn là bán yêu; đánh trận bằng yêu thân, không dùng pháp khí, Cầu tự thường giảm một nửa. Tắt được trong Cấu hình → Mods."
   ],
   "page": "https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates",
   "packages": {
     "install": {
       "url": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/tien_duyen_cai_dat.zip",
-      "size": 19952003,
-      "sha256": "a2549ba6bfee22ba2fda25636a5ee330aae755934cdfeaec32084626a5502397"
+      "size": 19974067,
+      "sha256": "599328743fc12ce0844388c6957e21473b8bf087f6adc1dcb1d1eae33c61c0f5"
     }
   },
   "previous": []

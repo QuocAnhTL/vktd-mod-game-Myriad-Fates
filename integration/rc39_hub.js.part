@@ -400,6 +400,10 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
     content.append(element('h3','section-title','Mở nhanh'));
     const quick=element('div','tiles');for(const id of ['core','relations','familiar','recipes','kitchen','council'])quick.append(shortcut(items.find(x=>x.id===id)));content.append(quick);
     content.append(element('p','tip','Gợi ý: gõ vào ô tìm kiếm để tới nhanh Tà Mạch, Đoạt Xá, Thương Phường, Ảnh riêng… Mod con đang bật: '+['ta_mach','khai_tong','am_thuc'].filter(childOn).length+' / 3.'));
+    // RC89: nhãn tuổi, ghi chú tranh AI và trạng thái Chế độ kín đáo.
+    const age=element('p','tip','18+ · Dành cho người từ 18 tuổi: có chuyện tình cảm và chuyện giam giữ hư cấu. Tranh trong mod do AI tạo.');age.dataset.vktAge='18';content.append(age,
+      element('p','tip',window.vktTienDuyenPortraits?.discreet?'Chế độ kín đáo đang bật: tranh hở, tranh ôm, gối đùi và tranh tù binh được che. Tắt ở Cấu hình → Mods.'
+        :'Muốn che tranh hở, tranh ôm, gối đùi và tranh tù binh: bật Chế độ kín đáo ở Cấu hình → Mods, rồi tải lại trang.'));
   };
   const detail=(item)=>{
     const section=sections.find(s=>s.items.includes(item));

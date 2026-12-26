@@ -54,14 +54,18 @@ assert.throws(()=>act('vkt_ta_mach_giam_giu',A('foe',{act:'tra_khao'})),/một l
 act('vkt_ta_mach_giam_giu',A('foe',{act:'xoa_dau'}));assert.match(lastJ().title,/bị từ chối/);assert.equal(D().captives.foe.lastEvent,null);
 act('vkt_ta_mach_giam_giu',A('foe',{act:'chua_thuong'}));c=D().captives.foe;jeq(c.lastEvent,{kind:'chua_thuong',year:71});
 assert.throws(()=>act('vkt_ta_mach_giam_giu',A('foe',{act:'dut_an'})),/hai lần/);
-// chỉ số cao, thù hận thấp → tự nguyện ôm
-run.nam=72;Object.assign(D().captives.foe,{toCaptor:75,toCaptive:72,hatred:10,stageYear:72});
-act('vkt_ta_mach_giam_giu',A('foe',{act:'om'}));jeq(D().captives.foe.lastEvent,{kind:'om',year:72});
+// chỉ số cao, thù hận thấp: xoa đầu được, nhưng còn là tù nhân thì không ôm / gối đùi (RC89), và không mất lượt
+run.nam=72;Object.assign(D().captives.foe,{toCaptor:85,toCaptive:72,hatred:10,stageYear:72});
+for(const k of ['om','goi_dui']){const truoc=JSON.stringify(D());assert.throws(()=>act('vkt_ta_mach_giam_giu',A('foe',{act:k})),/không còn là tù nhân/);assert.equal(JSON.stringify(D()),truoc);}
+act('vkt_ta_mach_giam_giu',A('foe',{act:'xoa_dau'}));jeq(D().captives.foe.lastEvent,{kind:'xoa_dau',year:72});
 assert.throws(()=>act('vkt_ta_mach_giam_giu',A('foe',{act:'doi_cho',place:'nhai'})),/không hợp lệ/);
 act('vkt_ta_mach_giam_giu',A('foe',{act:'doi_cho',place:'biet_vien'}));assert.equal(D().captives.foe.place,'biet_vien');
 // sang năm: đủ thân mật hai chiều, ít thù hận → tự nguyện ở lại
 tickYear();c=D().captives.foe;assert.equal(c.stage,'o_lai');jeq(c.lastEvent,{kind:'tu_nguyen_o_lai',year:73});
 assert.equal(D().captiveEvents.slice(-1)[0].kind,'tu_nguyen_o_lai');
+assert.throws(()=>act('vkt_ta_mach_giam_giu',A('foe',{act:'doi_cho',place:'dia_lao'})),/không còn là tù nhân/,'đã tự do thì không đưa lại vào ngục');
+// đã tự do mà vẫn ở lại → ôm, gối đùi được
+for(const k of ['om','goi_dui']){act('vkt_ta_mach_giam_giu',A('foe',{act:k}));jeq(D().captives.foe.lastEvent,{kind:k,year:73});}
 assert.throws(()=>act('vkt_ta_mach_giam_giu',A('foe',{act:'tra_khao'})),/không còn là tù nhân/);
 // trả tự do
 act('vkt_ta_mach_giam_giu',A('foe',{act:'tra_tu_do'}));assert.equal(D().captives.foe,undefined);assert.equal(run.npc.foe.modJob,undefined);

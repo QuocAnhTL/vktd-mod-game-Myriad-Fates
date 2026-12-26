@@ -1108,10 +1108,27 @@
     'tien_kiep_loi_hua_luan_hoi_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918338/tien_duyen_mo_rong_112/tien_kiep_loi_hua_luan_hoi_nam.webp',
     'tien_kiep_loi_hua_luan_hoi_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1797918332/tien_duyen_mo_rong_112/tien_kiep_loi_hua_luan_hoi_nu.webp',
   });
+  // RC89 · Chế độ kín đáo (tùy chọn kin_dao, đọc một lần lúc khởi động): thay tranh hở, tranh ôm / gối đùi và tranh tù binh bằng tranh rèm lụa.
+  // Danh sách soạn bằng mắt từ toàn bộ tranh có ngày 26/12/2026. Tranh nữ mới của Bệnh Kiều / TD120 mặc định bị che; tranh loài mới phải tự thêm vào đây.
+  const VKT_DISCREET = {on:false};
+  const VKT_COVER_RULES = Object.freeze([
+    /^ta_mach_(?!nen_)/, // mọi cảnh có người bị giữ; nền phòng thì không che
+    /_(?:hug|lap|om|goi_dui)\.webp$/, /^duyen_ky_(?:goi_dui|song_tu)/, /^ly_long_t(?:06|07|08|11)_/, /^benh_kieu_(?:chiem_huu|on_nhu)_(?:nam|nu)_02\.webp$/,
+    /^benh_kieu_.*_nu(?:_\d+)?\.webp$/, /^td120_.*_nu\.webp$/,
+    /^(?:bach_van_ho|bich_lan_mang|cam_ly|hoa_nha|huyen_duc_buc|huyen_quy|kim_mao_thu|liet_khong_ung|ly_long|ly_long_v2|ngan_nguyet_lang|ngoc_tho|phan_son_ho|tam_bao_dieu|thanh_dieu|thanh_nguu|tu_dien_hau|xich_diem_cau)_hoa_hinh_nu(?:_|\.)/,
+    /^ly_long_v2_nu_/, /^thien_ho_hoa_hinh_(?:chan_dung|so_duoi|so_tai|xoa_dau)\.webp$/, /^thanh_ngoc_linh_xa_hoa_hinh_(?:nam_so_duoi|so_duoi|xoa_dau)\.webp$/,
+    /^bach_trach_hoa_hinh_(?:so_duoi|so_tai|xoa_dau)\.webp$/, /^da_anh_kieu_hoa_hinh_nu_(?:so_canh|xoa_dau)\.webp$/, /^(?:ngan_giac_loc|thuc_thiet_thu)_hoa_hinh_nu_/,
+    /^ngan_nguyet_lang_hoa_hinh_nam_so_duoi\.webp$/, /^xich_diem_cau_hoa_hinh_nam_vuot_duoi\.webp$/,
+    /^ta_dao_nu\.webp$/, /^thanh_nu_ma_mon_hau_truyen_/, /^tien_kiep_(?:di_vat_tinh_thuc|linh_thu_doi_chu)_nu\.webp$/, /^le_hoi_hoa_dang_xuan_nu\.webp$/
+  ]);
+  const VKT_COVER_TALL = /_hoa_hinh_(?:nam|nu)\.webp$|_chan_dung\.webp$|^ta_dao_nu\.webp$|^benh_kieu_[a-z_]+_(?:nam|nu)\.webp$|^ta_mach_(?:than_mat|bat_coc|thu_han)/;
+  const vktCovered = (file) => VKT_DISCREET.on && typeof file === 'string' && VKT_COVER_RULES.some((r) => r.test(file));
+  const vktCoverUrl = (file) => `/mods/${MOD_ID}/ui/kin_dao_${VKT_COVER_TALL.test(file) ? 'doc' : 'ngang'}.webp`;
   // 1.9.57: route 212 art files via public Cloudinary IDs; retain 5 local item icons.
   function artSource(filename) {
     if (typeof filename !== 'string' || !filename) return null;
     if (filename.startsWith('/mods/')) return filename;
+    if (vktCovered(filename)) return vktCoverUrl(filename);
     const cloud = CLOUDINARY_ART[filename];
     if (cloud) return cloud;
     return FOX_ART_BASE ? FOX_ART_BASE + filename : null;
@@ -1306,6 +1323,7 @@
       try {
         const initialRun = typeof tt.state === 'function' ? tt.state()?.run : null;
         for (const {key,filename} of nativePortraitOverrides(initialRun,tt.content)) {
+          if (vktCovered(filename)) continue; // RC89: để nguyên chân dung gốc của game
           tt.assets.set('portrait',key,artSource(filename));
         }
         for (const [id, filename] of Object.entries(ITEM_ART)) tt.assets.set('item',id,artSource(filename));
@@ -5824,7 +5842,7 @@
 
   function petGalleryEntries() {
     // Chỉ lấy URL đã khai báo trong mod. Không đoán file ảnh chưa có, không hiển thị item/icon.
-    return Object.keys(CLOUDINARY_ART).filter(name => !PET_ART_PENDING[name]).sort().map((filename) => {
+    return Object.keys(CLOUDINARY_ART).filter(name => !PET_ART_PENDING[name] && !vktCovered(name)).sort().map((filename) => {
       const species=PET_GALLERY_KEYS.find((key) => filename.startsWith(key+'_'));
       if (!species) return null;
       const stem=filename.slice(species.length+1).replace(/\.webp$/i,'');
@@ -6625,7 +6643,7 @@
     if (typeof url === 'string' && VKT_ART_URL_OK.test(url) && url.endsWith('/' + file)) return 'ready';
     return Object.values(VKT_ART_PLAN).some(g => g.files.includes(file)) ? 'pending' : 'unknown';
   }
-  function vktPlanArtUrl(file) { return vktPlanArtStatus(file) === 'ready' ? VKT_ART_READY[file] : null; }
+  function vktPlanArtUrl(file) { return vktPlanArtStatus(file) === 'ready' ? (vktCovered(file) ? vktCoverUrl(file) : VKT_ART_READY[file]) : null; }
   function vktPlanArtProgress() {
     const groups = Object.entries(VKT_ART_PLAN).map(([id, g]) => ({id, name:g.name, total:g.total, named:g.files.length,
       ready:g.files.filter(f => vktPlanArtStatus(f) === 'ready').length}));
@@ -6699,14 +6717,14 @@
   }
   function vktTaMachSceneUrl(s) {
     const r = vktTaMachScene(s);
-    return r.file ? artSource(r.file) : null;
+    return r.file && !vktCovered(r.file) ? artSource(r.file) : null; // RC89: kín đáo thì bảng Giam Giữ chỉ còn nền phòng
   }
   function vktTaMachBackground(place) {
     const file = VKT_TA_MACH_BACKGROUNDS[place] || null;
     return file ? {file, url:artSource(file), aspect:'16:9'} : null;
   }
   try {
-    window.vktTienDuyenPortraits = Object.freeze({schema:'vkt-portraits/1', groups:VKT_SHARED_PORTRAITS, file:vktSharedPortraitFile, url:vktSharedPortraitUrl,
+    window.vktTienDuyenPortraits = Object.freeze({schema:'vkt-portraits/1', get discreet(){return VKT_DISCREET.on;}, groups:VKT_SHARED_PORTRAITS, file:vktSharedPortraitFile, url:vktSharedPortraitUrl,
       customNpc:(id)=>{try{return vkt36ImageOf('npc',String(id))||null;}catch(_){return null;}},
       art:(file)=>typeof file==='string'&&/^[a-z0-9_]+\.webp$/.test(file)?vktArtIfKnown(file):null, // TD120: chỉ trả URL đã đăng ký
       hauTruyen:vktHauTruyenUrl, dongPhu:vktDongPhuUrl, benhKieuScene:(variant,gender,n)=>vktArtIfKnown(bkSceneFile(variant,gender,n)),
@@ -6805,7 +6823,7 @@
   // RC86: tranh TD120 đi kèm gói; build.py điền danh sách theo tệp thật trong ui/. Có tên trong CLOUDINARY_ART thì ưu tiên Cloudinary.
   const TD120_LOCAL = new Set(__VKT_TD120_LOCAL__);
   const vktArtIfKnown = (file) => !file ? null : Object.prototype.hasOwnProperty.call(CLOUDINARY_ART, file) ? artSource(file)
-    : TD120_LOCAL.has(file) ? `/mods/${MOD_ID}/ui/${file}` : null;
+    : TD120_LOCAL.has(file) ? (vktCovered(file) ? vktCoverUrl(file) : `/mods/${MOD_ID}/ui/${file}`) : null;
   function vktHauTruyenUrl(faction, gender, scene) {
     if (!['chanh','ta'].includes(faction) || !['nam','nu'].includes(gender) || !['tu_do','tai_ngo','hoa_giai','ho_dao'].includes(scene)) return null;
     return vktArtIfKnown(`thanh_${gender === 'nu' ? 'nu' : 'tu'}_${faction === 'chanh' ? 'chanh_dao' : 'ma_mon'}_hau_truyen_${scene}.webp`);
@@ -7409,6 +7427,7 @@
       const file=byG[gender]?.[kind];if(!file)continue;
       sharedEntries.push([file,'Tà Mạch · '+(gender==='nam'?'Thánh tử':'Thánh nữ')+' '+VKT_SHARED_LABELS[faction].toLowerCase()+' · '+VKT_TA_MACH_KIND_LABELS[kind]]);
     }
+    for(let i=sharedEntries.length-1;i>=0;i--)if(vktCovered(sharedEntries[i][0]))sharedEntries.splice(i,1); // RC89: không gán tranh đang bị che làm ảnh riêng
     sharedSum.textContent+=' ('+sharedEntries.length+' ảnh)';
     for(const [file,label] of sharedEntries){
       const b=document.createElement('button');b.type='button';b.dataset.vktShared=file;b.title=label;
@@ -7447,6 +7466,7 @@
     for(const [room,label] of Object.entries(VKT_DONG_PHU_ROOMS))for(const time of ['ngay','dem']){
       const file=`dong_phu_${room}_${time}.webp`;if(Object.prototype.hasOwnProperty.call(CLOUDINARY_ART,file))evItems.push([file,'Động phủ · '+label+' · '+(time==='ngay'?'ngày':'đêm')]);
     }
+    for(let i=evItems.length-1;i>=0;i--)if(vktCovered(evItems[i][0]))evItems.splice(i,1);
     evSum.textContent='Tranh sự kiện, hậu truyện, Bệnh Kiều, động phủ ('+evItems.length+' ảnh, chỉ xem)';evBox.append(evSum);
     const evNote=document.createElement('p');evNote.style.cssText='margin:6px 0;font-size:12.5px;opacity:.85';
     evNote.textContent='Tranh chỉ hiện khi sự kiện tương ứng thật sự xảy ra (Giam Giữ, hậu truyện, Bệnh Kiều). Mục này để xem trước; nền động phủ dùng trong Động Phủ · Duyên mộng.';
@@ -7468,7 +7488,7 @@
     for(const [k,f] of Object.entries(TD_FESTIVALS))for(const g of ['nu','nam'])moItems.push([tdFestFile(k,g),'Lễ hội · '+f.name+' · '+(g==='nam'?'nam':'nữ'),'16/9']);
     for(const st of Object.keys(TD_WEDDING_TEXT))for(const g of ['nu','nam'])moItems.push([tdWeddingFile(st,g),'Đại hôn · '+TD_STYLE_NAME[st]+' · '+(g==='nam'?'nam':'nữ'),'16/9']);
     for(const [k,t] of Object.entries(TD_PAST))for(const g of ['nu','nam'])moItems.push([tdPastFile(k,g),'Tiền kiếp · '+t.name+' · '+(g==='nam'?'nam':'nữ'),'16/9']);
-    const moList=moItems.filter(([f])=>f&&Object.prototype.hasOwnProperty.call(CLOUDINARY_ART,f));
+    const moList=moItems.filter(([f])=>f&&!vktCovered(f)&&Object.prototype.hasOwnProperty.call(CLOUDINARY_ART,f));
     moSum.textContent='Tranh Ngự thú, lễ hội, Đại hôn, tiền kiếp ('+moList.length+' ảnh, chỉ xem)';moBox.append(moSum);
     const moNote=document.createElement('p');moNote.style.cssText='margin:6px 0;font-size:12.5px;opacity:.85';
     moNote.textContent='Ngự thú: dùng trong mục Mộng Ảnh khi chọn đúng loài ở bảng Ngự thú. Lễ hội/Đại hôn/tiền kiếp: bảng "Lễ hội · Đại hôn · Tiền kiếp".';
@@ -7541,7 +7561,7 @@
     if (species?.startsWith('tu_hung_')) return tuHungPortraitUrl(species, gender, transformed, familiar);
     const filename = transformed ? petPortraitArtFile(species, gender)
       : (species ? petSceneArtFile({ species, kind: 'head', transformed: false, gender }) : null);
-    if (PET_ART_PENDING[filename]) return null;
+    if (PET_ART_PENDING[filename] || vktCovered(filename)) return null; // RC89: chân dung bị che thì dùng hình gốc của game
     return artSource(filename);
   }
 
@@ -8833,6 +8853,7 @@
     id: MOD_ID,
 
     boot(tt, mod) {
+      VKT_DISCREET.on = mod.options?.kin_dao === true;
       const core = tt.core?.['index'] || {};
       if (!tt.core || typeof tt.core !== 'object') {
         mod.log('[VKT 1.9.28] Không tìm thấy bảng API core; các thao tác phụ thuộc lõi sẽ tự báo lỗi, mod vẫn thử nạp giao diện.');
@@ -13091,6 +13112,7 @@
           const registered = nativePortraitOverrides(initialRun, tt.content);
           const registeredKeys = new Set();
           for (const { key, filename } of registered) {
+            if (vktCovered(filename)) { registeredKeys.add(key); continue; } // RC89: để nguyên chân dung gốc của game
             tt.assets.set('portrait', key, FOX_ART_INLINE[filename] || artSource(filename));
             registeredKeys.add(key);
           }
@@ -13107,6 +13129,7 @@
             if (tt.content?.enemies?.has?.(`enemy.${template}`)) {
               const gender = [...genderSet][0];
               const asset = petPortraitArtFile('thien_ho', gender);
+              if (vktCovered(asset)) continue;
               tt.assets.set('portrait', key, FOX_ART_INLINE[asset] || artSource(asset));
               registeredKeys.add(key);
             }
@@ -14475,7 +14498,7 @@
                     const filename = imageUrl.split('/').pop();
                     const fallback = FOX_ART_INLINE[filename];
                     if (fallback) { img.src = fallback; return; }
-                    if (species === 'thien_ho') { img.src = FOX_PORTRAIT_INLINE; return; }
+                    if (species === 'thien_ho' && !VKT_DISCREET.on) { img.src = FOX_PORTRAIT_INLINE; return; }
                     // Never show a fox instead of another creature when local art fails to load.
                     picture.style.display = 'none';
                   };
@@ -14697,7 +14720,7 @@
                     const filename = portraitUrl.split('/').pop();
                     const fallback = FOX_ART_INLINE[filename];
                     if (fallback) { pic.src = fallback; return; }
-                    if (species === 'thien_ho') { pic.src = FOX_PORTRAIT_INLINE; return; }
+                    if (species === 'thien_ho' && !VKT_DISCREET.on) { pic.src = FOX_PORTRAIT_INLINE; return; }
                     portrait.style.display = 'none';
                   };
                   pic.src = portraitUrl;
