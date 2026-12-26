@@ -1730,12 +1730,19 @@
           'Mở tiệc nhỏ cho người phục dịch: ' + GATHER_PRICE + ' linh thạch mỗi người, trung thành mỗi người +5, truy xét +1. Mỗi ' + GATHER_YEARS + ' năm một lần.')));
         contracts.append(g);
       }
+      // RC90: tranh kèm sự kiện đang chờ. Chế độ kín đáo thì bỏ hẳn, không treo tranh rèm ở đây.
+      const sceneShot = (src) => {
+        if (!src || /\/kin_dao_/.test(src)) return null;
+        const i = node('img', undefined, 'display:block;width:100%;max-width:360px;aspect-ratio:16/9;object-fit:contain;border-radius:6px;margin:4px 0 6px;background:rgba(160,140,110,.15)');
+        i.loading = 'lazy'; i.alt = ''; i.dataset.vktCanh = '1'; i.src = src; i.onerror = () => i.remove(); return i;
+      };
       // TD120 · DU · Hồ sơ Dịch Ước cũ: sự kiện sau mãn ước, theo lời hứa và trung thành lúc chia tay.
       {
         const P = window.vktTienDuyenPortraits, yNow = yearOf(run);
         const profiles = Object.entries(duClean(d.duProfiles)).filter(([, p]) => p.outcome !== 'dang_uoc');
         if (profiles.length) {
           contracts.append(node('div', 'Hồ sơ Dịch Ước cũ', 'font-weight:700;margin-top:8px'));
+          let duShots = 0; // RC90: tranh hiện ngay lúc sự kiện đang chờ chọn, tối đa ba tranh cho bảng khỏi dài
           const outName = { man_han: 'Mãn ước', giai_uoc: 'Được giải ước sớm', bo_di: 'Phản kháng bỏ đi' };
           const contactName = { thu_tu: 'giữ thư từ', khach_khanh: 'khách khanh', cat_dut: 'đã cắt liên lạc' };
           for (const [pid, p] of profiles.slice(0, 8)) {
@@ -1746,6 +1753,7 @@
               const ev = DU_EVENTS[key], evBox = node('div', undefined, 'margin:2px 0 8px 10px;padding:6px 8px;border-left:3px solid rgba(120,140,90,.6);font-size:12px');
               evBox.dataset.vktDu = key;
               evBox.append(node('div', ev.name + ' · ' + fill(ev.text, n), 'margin-bottom:4px'));
+              if (duShots < 3) { const shot = sceneShot(P?.art?.(duFile(key, p.gender || n?.gioiTinh))); if (shot) { duShots++; evBox.append(shot); } }
               const opts = row();
               for (const c of ev.choices) {
                 if (c.estate && !hasEstate(run)) continue;
@@ -1798,6 +1806,7 @@
         const box = section(el, `Giam Giữ (${held.length}/${MAX_CAPTIVES})`);
         box.append(small('Chỉ bắt được người vừa bị bạn đánh bại trong trận (năm nay hoặc năm trước). Giam giữ không phải tình cảm: xoa đầu chỉ khi người ấy TỰ NGUYỆN; ôm, gối đùi chỉ khi người ấy đã được tự do mà vẫn ở lại. Hai chiều thân mật và thù hận là chỉ số riêng của mod; hảo cảm, danh phận game không đổi.'));
         const P = window.vktTienDuyenPortraits, tm = P?.taMach;
+        let tmShots = 0; // RC90: tranh nhánh hậu truyện hiện ngay lúc đang chờ chọn, tối đa ba tranh
         const img = (src, ratio, w) => {
           const i = node('img', undefined, `display:block;width:${w};aspect-ratio:${ratio};object-fit:${ratio === '16/9' ? 'contain' : 'cover'};border-radius:6px;background:rgba(160,140,110,.15)`);
           i.loading = 'lazy'; i.alt = ''; i.src = src; i.onerror = () => i.remove(); return i;
@@ -1899,6 +1908,7 @@
               const b = TM_BRANCHES[br], tb = node('div', undefined, 'margin:2px 0 8px 10px;padding:6px 8px;border-left:3px solid rgba(150,90,90,.6);font-size:12px');
               tb.dataset.vktTm = br;
               tb.append(node('div', b.name + ' · ' + fill(b.text[r.faction === 'ta' ? 'ta' : 'chanh'], nn), 'margin-bottom:4px'));
+              if (tmShots < 3) { const shot = sceneShot(P?.art?.(tmFile(br, r.faction, r.gender || nn?.gioiTinh))); if (shot) { tmShots++; tb.append(shot); } }
               const opts = row();
               for (const c of b.choices) {
                 const cost = c.cost === 'ransom' ? tmRansomShare(run, nn) : c.cost;

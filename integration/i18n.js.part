@@ -10,8 +10,9 @@ const vktI18n = (() => {
   const DIACRITIC = /[À-ɏḀ-ỿ]/;
   const DIACRITIC_ALL = /[À-ɏḀ-ỿ]/g;
   const NAM = / · nam(?= · |$)/;
+  const NOT_LETTER = /[^\p{L}]+/u;
   const VAR = /\{([A-Za-z_$][\w$]*)\}/g;
-  const SKIP = '[data-vkt-skip],textarea,script,style,[contenteditable="true"]';
+  const SKIP = '[data-vkt-skip],textarea,script,style,[contenteditable="true"],.nhat-ky-muc'; // RC90: .nhat-ky-muc = nhật ký cập nhật của game (tác giả viết tiếng Việt)
   const ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
   const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const EXTRA = [['Động Phủ · Duyên mộng','Residence · Dreams','洞府 · 梦缘',0],['Chung sống, truyện Bệnh Kiều và giấc mộng nhiều chương','Shared home, devotion stories and dreams','同住、执念故事与梦境',0]];
@@ -254,6 +255,12 @@ const vktI18n = (() => {
         const mixed = out.split(/( · |·)/).map(s => { const k = s.trim(), t = known.get(k); return t !== undefined && t !== k ? s.replace(k, () => t) : s; }).join('');
         if (mixed !== out) { out = mixed; changed = true; }
       }
+    }
+    // RC90: ghép mảnh xong mà quá nửa câu vẫn là tiếng Việt thì đây không phải câu của mod (thông báo, ghi chú của game hay người chơi): trả nguyên văn,
+    // thay vì để lại câu lai kiểu "Bản đồ zero still has báo lỗi". Câu ngắn hoặc có vài cái tên thì vẫn dịch như cũ.
+    if (changed && depth === 0) {
+      const words = out.split(NOT_LETTER).filter(Boolean), viet = words.filter(w => DIACRITIC.test(w)).length;
+      if (viet >= 8 && viet * 2 > words.length) { changed = false; out = text; }
     }
     if (!changed) { if (neg.size > 6000) neg.clear(); neg.add(core); }
     return out;

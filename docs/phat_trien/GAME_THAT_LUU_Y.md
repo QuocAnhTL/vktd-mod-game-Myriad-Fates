@@ -1,4 +1,4 @@
-# Lưu ý đo trên game thật (0.3.5 – 0.3.5h, 24–26/12/2026)
+# Lưu ý đo trên game thật (0.3.5 – 0.3.5i, 24–26/12/2026)
 
 Những chỗ khung giả lập từng làm sai nên mod "đạt test" mà vào game không chạy. Ai sửa mã (người hay AI) đọc trước.
 
@@ -19,6 +19,7 @@ Những chỗ khung giả lập từng làm sai nên mod "đạt test" mà vào 
 | Hóa Hình | Cờ `transformed`, bật khi độ kiếp lên Nguyên Anh. |
 | Chuyện tình cảm | Game đòi cả hai từ 18 tuổi; mỗi kiếp bắt đầu lúc 12 tuổi. Mod chốt ở `vktAdultOnly` (compose). |
 | Tên người ở bản EN/ZH | Người có sẵn: `tt.content.npc.get(id).ten`. Người sinh trong kiếp: `core['character/person_name'].personName(n)`. Dùng `vktI18n.nameOf()`. |
+| Chữ tiếng Việt của game ở bản EN/ZH | Nhật ký cập nhật (`section.nhat-ky-muc`) và thông báo có lúc chưa được game dịch, còn nguyên tiếng Việt. Bộ dịch của mod không được đụng vào: `SKIP` trong `i18n.js.part`, và `tx()` trả nguyên văn khi câu ghép xong còn từ 8 chữ có dấu trở lên và quá nửa là tiếng Việt (RC90, `test_rc90_dich_khong_lai.cjs`). |
 | Tên bảng ở bản EN | Nhân Mạch là **Connections** (thẻ Web / Family Tree…), Ngự Linh là **Familiars**. Mở thẻ một người: `tt.hud.setState({focusNpc: id})` rồi mở bảng `nhanMach` nếu chưa mở (`vktOpenNpcCard`, RC88). |
 | Điều khoản của game (cập nhật 25/12/2026, bản 0.3.5g) | Áp dụng cả cho mod: không tuyên truyền chính trị ngoài đời, không thù ghét, không khiêu dâm và mọi nội dung tình dục có người dưới 18, không cổ vũ cờ bạc / ma túy / lừa đảo, không làm điều luật cấm. Mod vi phạm bị gỡ khỏi cộng đồng. Đọc lại trước khi thêm tranh hoặc cảnh mới. Tranh mới nào hở, ôm / gối đùi hoặc có người bị giữ thì thêm vào `VKT_COVER_RULES` (Chế độ kín đáo, RC89) và chạy `test_rc89_kin_dao.cjs`. |
 | Tùy chọn mod | Chế độ kín đáo đọc `mod.options.kin_dao` một lần lúc boot, nên đổi xong phải tải lại trang (đã ghi trong lời nhắc của tùy chọn). |

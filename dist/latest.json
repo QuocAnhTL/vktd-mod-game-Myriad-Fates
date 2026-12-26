@@ -1,24 +1,24 @@
 {
   "schema": 1,
   "id": "van_kiep_tien_tai",
-  "version": "2.0.0-beta.2-rc.89",
+  "version": "2.0.0-beta.2-rc.90",
   "released": "2026-12-26",
   "min_game": "0.3.3",
-  "notes": "Nhãn 18+, Chế độ kín đáo che tranh hở và tranh tù binh, giới hạn cảnh thân mật ở Tà Mạch.",
+  "notes": "Đủ 120 tranh cảnh (88 tranh mới), tranh hiện đúng lúc sự kiện đang chờ, sửa lỗi mod dịch nửa chừng nhật ký cập nhật của game.",
   "changelog": [
+    "Thêm 88 tranh: Bệnh Kiều Ẩn Nhẫn và Điên Cuồng, Duyên mộng, Dịch Ước, hậu truyện Tà Mạch, Đại hôn, Ngự Trù, Khai Tông. Tranh tải từ mạng, gói vẫn khoảng 20 MB.",
+    "Dịch Ước và hậu truyện Tà Mạch hiện tranh ngay khi đang chờ bạn chọn; tranh tặng món nằm ở thẻ Tặng NPC.",
+    "Bản tiếng Anh, tiếng Trung: mod không còn dịch nửa chừng nhật ký cập nhật của game.",
     "Chế độ kín đáo (Cấu hình → Mods, mặc định tắt): che tranh hở, tranh ôm, gối đùi và tranh tù binh; lời kể và tính năng giữ nguyên.",
     "Nhãn 18+ và ghi chú tranh do AI tạo ở trang tải và trong mod.",
-    "Tà Mạch: ôm, gối đùi chỉ mở khi người ấy đã hết là tù nhân mà vẫn tự nguyện ở lại.",
-    "Nút \"Tạo hiện thân NPC mới\" không còn báo mã \"present\": linh thú đã có NPC thì mở thẳng thẻ người ấy, chưa có thì đưa vào Nhân Mạch, trường hợp khác nói rõ lý do.",
-    "Bản tiếng Anh gọi Nhân Mạch là \"Connections\" cho khớp tên bảng trong game.",
-    "Linh thú Hóa Hình đưa vào Nhân Mạch nay là yêu tộc thật của game: thọ cao hơn, con chắc chắn là bán yêu; đánh trận bằng yêu thân, không dùng pháp khí, Cầu tự thường giảm một nửa. Tắt được trong Cấu hình → Mods."
+    "Tà Mạch: ôm, gối đùi chỉ mở khi người ấy đã hết là tù nhân mà vẫn tự nguyện ở lại."
   ],
   "page": "https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates",
   "packages": {
     "install": {
       "url": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/tien_duyen_cai_dat.zip",
-      "size": 19974067,
-      "sha256": "599328743fc12ce0844388c6957e21473b8bf087f6adc1dcb1d1eae33c61c0f5"
+      "size": 19975963,
+      "sha256": "5257293683e28b80fde12dae16f2fae3ef808bd7969951b9321e682d72812513"
     }
   },
   "previous": []

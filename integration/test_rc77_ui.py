@@ -72,13 +72,13 @@ with sync_playwright() as p:
         imgs=[i[0] for i in page.evaluate("[...document.querySelectorAll('#lh img')].map(i=>[i.dataset.vktLeHoiArt,i.naturalWidth])")]
         assert 'le_hoi_that_tich_nu.webp' in imgs and 'dai_hon_ma_mon_nu.webp' in imgs, imgs
         page.screenshot(path=f'/home/claude/work_tmp/rc77_le_hoi_{w}.png',full_page=True)
-        # Ảnh riêng: mục xem trước 56 ảnh
+        # Ảnh riêng: mục xem trước 60 ảnh
         page.evaluate("()=>{const el=document.createElement('div');el.id='art';document.body.append(el);panels.get('anh_rieng_rc36').mount(el);}")
-        mo=page.locator('#art [data-vkt-mo-rong]');assert '(56 ảnh, chỉ xem)' in mo.inner_text(), mo.inner_text()
-        assert page.locator('#art [data-vkt-mo-rong-preview]').count()==56
+        mo=page.locator('#art [data-vkt-mo-rong]');assert '(60 ảnh, chỉ xem)' in mo.inner_text(), mo.inner_text()
+        assert page.locator('#art [data-vkt-mo-rong-preview]').count()==60
         assert page.locator('#art [data-vkt-ta-mach-preview]').count()==100, 'mục cũ giữ nguyên'
         mo.locator('summary').click();page.wait_for_timeout(300)
-        for i in range(56): page.locator('#art [data-vkt-mo-rong-preview]').nth(i).scroll_into_view_if_needed()
+        for i in range(60): page.locator('#art [data-vkt-mo-rong-preview]').nth(i).scroll_into_view_if_needed()
         page.wait_for_timeout(500)
         bad=page.evaluate("[...document.querySelectorAll('#art [data-vkt-mo-rong-preview] img')].filter(i=>!i.naturalWidth).map(i=>i.alt)")
         assert not bad, bad
@@ -86,4 +86,4 @@ with sync_playwright() as p:
         page.close()
     browser.close()
 assert all(n.endswith('.webp') for n in seen)
-print('PASS RC77 UI (mock): Mộng Ảnh Ngự thú, Lễ hội, Đại hôn, Tiền kiếp, xem trước 56 ảnh')
+print('PASS RC77 UI (mock): Mộng Ảnh Ngự thú, Lễ hội, Đại hôn, Tiền kiếp, xem trước 60 ảnh')

@@ -10,7 +10,7 @@ const VN=/[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹ
     const r=[...el.querySelectorAll('#vkt-pet-results button')].find(b=>/Lin/.test(b.textContent));assert(r,'thiếu linh thú trong danh sách: '+el.querySelector('#vkt-pet-results').textContent.slice(0,200));r.click();await wait(60);
     return el.querySelector('[data-pet-action="new-identity"]');};
   { // đúng ca người chơi báo: NPC vẫn còn
-    const e=dung(),b=await mo(e),truoc=JSON.stringify(e.state.run);assert(b,'thiếu nút');assert.match(b.textContent,/Mở thẻ NPC trong Nhân Mạch/);b.click();await wait(40);
+    const e=dung(),b=await mo(e);await wait(3200);/* đợi khởi động nền của mod ghi xong (≤ 2,5 s) rồi mới chụp save */const truoc=JSON.stringify(e.state.run);assert(b,'thiếu nút');assert.match(b.textContent,/Mở thẻ NPC trong Nhân Mạch/);b.click();await wait(40);
     assert.match(e.toast.at(-1),/đã có người trong Nhân Mạch rồi/);assert.equal(e.ui.focusNpc,e.id);assert.equal(e.ui.panels.nhanMach,true);assert.equal(JSON.stringify(e.state.run),truoc,'không sửa save');
     b.click();await wait(40);assert.equal(e.ui.panels.nhanMach,true,'bấm lần nữa không được đóng bảng');
   }

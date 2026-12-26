@@ -75,6 +75,7 @@
       scenes: (Array.isArray(raw.scenes) ? raw.scenes : []).filter(s => s && typeof s.k === 'string' && num(s.y)).slice(-4)
     };
   }
+  const NT_SCENE_NAME = {thu_vi:'Biết khẩu vị',mon_cu:'Món đầu tiên năm nào',dap_le:'Hộp đáp lễ',gia_yen:'Gia yến',hon_yen:'Hôn yến',tong_yen:'Tông yến',dau_bep:'Hội trù nghệ',tuu_lau:'Tửu Lâu'};
   const ntFile = k => ['thu_vi','mon_cu','dap_le','gia_yen','hon_yen','tong_yen','dau_bep','tuu_lau'].includes(k) ? `td120_nt_${k}.webp` : null;
   function ntEstate(run) {
     const kt = run?.modData?.van_kiep_khai_tong_lap_thanh;
@@ -161,6 +162,14 @@
     let amount = 1;
     let filter = 'tat_ca';
     let giftTarget = '';
+    // RC90: cảnh Ngự Trù gần nhất của đúng tab, có chú thích tên và năm.
+    const ntShot = (nt, kinds) => {
+      const last = nt.scenes.filter(s => kinds.includes(s.k)).at(-1), src = last ? window.vktTienDuyenPortraits?.art?.(ntFile(last.k)) : null;
+      if (!src) return;
+      const fig = e('figure', null, 'margin:0 0 8px;max-width:520px'), im = e('img', null, 'display:block;width:100%;aspect-ratio:16/9;object-fit:contain;border-radius:8px;background:rgba(160,140,110,.15)');
+      fig.dataset.vktNtCanh = last.k; im.loading = 'lazy'; im.alt = ''; im.src = src; im.onerror = () => fig.remove();
+      fig.append(im, e('figcaption', `${NT_SCENE_NAME[last.k]} · năm ${int(last.y)}`, 'font-size:12px;opacity:.85;margin-top:3px')); el.append(fig);
+    };
     const notify = (action, args) => {
       try {
         const result = tt.game.modAction(MOD_ID, action, args);
@@ -228,6 +237,7 @@
         el.append(e('p','Gợi ý: Phàm Nhân có thể gom gạo, rau, nước và nấm. Luyện Khí bắt đầu gặp cá, thịt yêu và mật; cảnh giới cao gặp linh thực hiếm.','font-size:12px;opacity:.8'));
       } else if(tab === 'qua') {
         el.append(e('p','Linh thiện là quà tặng hợp lệ: bấm Tặng để mở hộp tặng quà gốc của game, chọn món trong Túi đồ. Hảo cảm do game tính theo phẩm cấp món, sở thích của người nhận và trần mỗi năm; kẻ thù không nhận quà. Mod không tự cộng hảo cảm.'));
+        ntShot(ntData(run,d),['thu_vi','mon_cu','dap_le']); // RC90: trước đây ba tranh này lạc sang tab Yến tiệc
         const dishes=RECIPES.filter(r=>have(r.code)>0);
         if(!dishes.length){el.append(e('p','Túi chưa có linh thiện. Nấu ở tab Bếp linh trước.','opacity:.8'));}
         else{
@@ -262,8 +272,7 @@
         // TD120 · NT: yến tiệc, hội trù nghệ, Tửu Lâu. Hiện lý do thiếu điều kiện trước khi trừ món.
         el.append(e('p','Tiệc dùng linh thiện có sẵn trong túi (món phẩm thấp dùng trước để giữ món quý). Thiếu điều kiện thì nút khóa và ghi rõ lý do; không trừ món nào.','font-size:12px;opacity:.85'));
         const ntd=ntData(run,d);
-        const last=ntd.scenes.at(-1),src=last?window.vktTienDuyenPortraits?.art?.(ntFile(last.k)):null;
-        if(src){const im=e('img',null,'display:block;width:100%;max-width:520px;aspect-ratio:16/9;object-fit:contain;border-radius:8px;margin-bottom:8px;background:rgba(160,140,110,.15)');im.loading='lazy';im.alt='';im.src=src;im.onerror=()=>im.remove();el.append(im);}
+        ntShot(ntd,['gia_yen','hon_yen','tong_yen','dau_bep','tuu_lau']);
         for(const [k,f] of Object.entries(NT_FEASTS)){
           const box=container();box.dataset.vktNt=k;
           const why=ntFeastReason(run,d,k,lvl),picks=why?null:ntPickDishes(bag,k);

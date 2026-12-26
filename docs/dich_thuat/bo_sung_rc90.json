@@ -1,0 +1,10 @@
+[
+ ["Biết khẩu vị · năm {y}", "Learning their taste · year {y}", "得知口味 · 第{y}年", 1],
+ ["Món đầu tiên năm nào · năm {y}", "The first dish, years ago · year {y}", "当年的第一道菜 · 第{y}年", 1],
+ ["Hộp đáp lễ · năm {y}", "A return gift · year {y}", "回礼食盒 · 第{y}年", 1],
+ ["Gia yến · năm {y}", "Family feast · year {y}", "家宴 · 第{y}年", 1],
+ ["Hôn yến · năm {y}", "Wedding feast · year {y}", "婚宴 · 第{y}年", 1],
+ ["Tông yến · năm {y}", "Sect banquet · year {y}", "宗宴 · 第{y}年", 1],
+ ["Hội trù nghệ · năm {y}", "Culinary contest · year {y}", "厨艺大会 · 第{y}年", 1],
+ ["Tửu Lâu · năm {y}", "Tavern · year {y}", "酒楼 · 第{y}年", 1]
+]
