@@ -4673,6 +4673,37 @@
     return { mode: 'external', npcId };
   }
 
+  // RC88 · Nút "Tạo hiện thân NPC mới" chỉ có nghĩa khi NPC cũ đã mất hẳn. Trước đây các trường hợp khác báo bằng mã nội bộ ("present"…), người chơi
+  // không hiểu phải làm gì. Nay nhãn nút đổi theo việc làm được: NPC còn đó thì mở thẻ, chưa có NPC thì đưa vào Nhân Mạch, còn lại nói rõ lý do.
+  function vktIncarnationGuide(run, data, pet) {
+    const {mode, npcId} = petNpcRepairState(run, data, pet), ten = pet ? vktPetName(pet) : '';
+    const base = td120Text('Tạo hiện thân NPC mới (API chính thức, ID mới)', 'Create a new NPC incarnation (official API, new ID)', '创建新的NPC化身（官方API，新ID）');
+    const g = (label, text) => ({mode, npcId, label, text});
+    if (mode === 'minimal') return g(base, '');
+    if (mode === 'present') return g(td120Text('👁 Mở thẻ NPC trong Nhân Mạch', '👁 Open NPC card in Connections', '👁 在人脉中打开NPC名帖'),
+      td120Text(`${ten} đã có người trong Nhân Mạch rồi, không cần tạo mới. Mình mở thẻ người ấy cho bạn.`, `${ten} already has an NPC in Connections, so there is nothing to create. Opening their card.`, `${ten}在人脉中已有NPC，无需新建。正在打开其名帖。`));
+    if (mode === 'unlinked') return g(td120Text('Đưa vào Nhân Mạch', 'Add to Connections', '加入人脉'), '');
+    const T = {
+      snapshot: ['NPC cũ còn bản sao. Hãy dùng nút "Phục hồi bản sao NPC".', 'The old NPC still has a backup. Use the "Restore NPC backup" button.', '旧NPC仍有备份，请使用“恢复NPC备份”按钮。'],
+      dead: [`Hiện thân của ${ten} đã qua đời. Mod không hồi sinh người đã mất.`, `The NPC of ${ten} has died. The mod does not revive the dead.`, `${ten}的化身已故去，模组不会复活逝者。`],
+      duplicate: ['Hai linh thú đang nối với cùng một NPC. Bấm "Chẩn đoán NPC" để xem, chưa có gì bị sửa.', 'Two spirit beasts are linked to the same NPC. Press "NPC Diagnosis" to see details; nothing was changed.', '两只灵兽链接到同一NPC。请点“NPC诊断”查看，存档未改动。'],
+      conflict: ['Một mod khác cũng nối linh thú này với NPC khác. Hãy tắt bớt một mod rồi thử lại, chưa có gì bị sửa.', 'Another mod links this spirit beast to a different NPC. Turn one of them off and try again; nothing was changed.', '另一模组将此灵兽链接到不同NPC。请关闭其中一个再试，存档未改动。'],
+      external: ['NPC cũ không do Tiên Duyên tạo, nên mod không tạo người thay thế.', 'The old NPC was not created by Immortal Affinity, so the mod will not make a replacement.', '旧NPC并非由仙缘创建，因此不会新建替代者。'],
+      'no-save': ['Hãy vào một kiếp và chọn linh thú trước.', 'Enter a life and choose a spirit beast first.', '请先进入一世并选择灵兽。']
+    };
+    return g(base, td120Text(...(T[mode] || T['no-save'])));
+  }
+  // Mở đúng thẻ người ấy ở bảng Nhân mạch của game. tt.hud không phải API cam kết: lỗi thì chỉ còn lời nhắn.
+  function vktOpenNpcCard(tt, npcId) {
+    try {
+      const hud = tt.hud, s = hud?.getState?.(); if (!s || !npcId) return false;
+      window.vktTienDuyenHub?.close?.();
+      hud.setState({focusNpc: npcId});
+      if (s.panels?.nhanMach !== true) s.togglePanel?.('nhanMach');
+      return hud.getState().panels?.nhanMach === true;
+    } catch (_) { return false; }
+  }
+
   // Tìm NPC đã tồn tại: tuyệt đối không tạo bản sao hoặc nhận nhầm NPC khác.
   // Chỉ dùng khi người chơi CHỦ ĐỘNG chọn khôi phục và xác nhận.
   function findRecoverablePetNpc(run, data, familiar) {
@@ -4889,8 +4920,9 @@
     const name=vktPetName(pet), petTemplate=pet.template, seed=run.seed, incarnation=run.kiep;
     if(action==='new-identity'){
       if(typeof mod.ui?.confirm!=='function')return mod.ui?.toast?.('Thiếu hộp xác nhận; không tạo NPC.');
-      const repair=petNpcRepairState(run,data,pet);
-      if(repair.mode!=='minimal')return mod.ui?.toast?.('Không đủ điều kiện tạo hiện thân mới ('+repair.mode+'); không sửa save.');
+      const guide=vktIncarnationGuide(run,data,pet);
+      if(guide.mode==='unlinked')return requestPetUiAction(tt,mod,getState,petId,'link',onSuccess);
+      if(guide.mode!=='minimal'){mod.ui?.toast?.(guide.text);if(guide.mode==='present')vktOpenNpcCard(tt,guide.npcId);return;}
       return Promise.resolve(mod.ui.confirm({title:'Hồ sơ hiện thân NPC mới',
         text:'Chỉ dùng khi NPC cũ đã mất và bạn có SAVE DỰ PHÒNG. API sẽ tạo một NPC MỚI với ID khác; Đạo Lữ, hảo cảm, tuổi và ký ức NPC cũ không tự chuyển sang. Bạn có muốn tiếp tục?',ok:'Đã sao lưu · Tiếp tục'}))
         .then(yes=>yes ? mod.ui.confirm({title:'Xác nhận lần cuối · ID mới',
@@ -10873,7 +10905,7 @@
         r.lastScene=scene?{n:scene,year:y,act:'bua'}:args.act==='vo'?r.lastScene:null;
         if(args.act==='nhan')r.hen=y;
         h.setData({...data,benhKieuV1:bk});
-        contextCore?.baoNguoiChoi?.(ctx,bkFill(act.text,n)+(args.act==='nhan'&&n.danhPhan!=='dao_lu'?td120Text(' Muốn thành Đạo Lữ thật, dùng bước kết duyên của game ở trang Nhân Mạch.',' To become real Dao Companions, use the bonding step of the game on the Bond Web page.',' 若要真正结为道侣，请在人脉页面使用游戏的结缘步骤。'):''));
+        contextCore?.baoNguoiChoi?.(ctx,bkFill(act.text,n)+(args.act==='nhan'&&n.danhPhan!=='dao_lu'?td120Text(' Muốn thành Đạo Lữ thật, dùng bước kết duyên của game ở trang Nhân Mạch.',' To become real Dao Companions, use the bonding step of the game on the Connections page.',' 若要真正结为道侣，请在人脉页面使用游戏的结缘步骤。'):''));
         return 'khong_tick';
       });
       mod.addAction('benh_kieu_tuong_tac_rc76',(ctx,args,h)=>{
@@ -11972,7 +12004,7 @@
         contextCore?.baoNguoiChoi?.(ctx, `${npc.ten || 'Linh thú hóa hình'} đã có hồ sơ riêng trong Nhân Mạch.`);
         const race = npc.race ? vktPetRaceInfo(tt, ctx.run, npcId) : null;
         if (race?.on) contextCore?.baoNguoiChoi?.(ctx, td120Text(`${npc.ten} là người ${race.ten}: thọ cao hơn, đánh trận bằng yêu thân, không dùng pháp khí. Muốn đổi thì bấm nút trên thẻ Nhân Mạch.`,
-          `${npc.ten} belongs to the ${race.ten}: longer life, and fights in demon form without artifacts. Use the button on their Bond Web card to change this.`, `${npc.ten}是${race.ten}：寿元更长，战斗时使用妖身，不使用法器。可用人脉名帖上的按钮更改。`));
+          `${npc.ten} belongs to the ${race.ten}: longer life, and fights in demon form without artifacts. Use the button on their Connections card to change this.`, `${npc.ten}是${race.ten}：寿元更长，战斗时使用妖身，不使用法器。可用人脉名帖上的按钮更改。`));
         return 'khong_tick';
       });
 
@@ -14644,6 +14676,8 @@
               : `Đối chiếu lưu duyên: ${affinityEvidence.reason}`;
             const restoreBtn=$('#vkt-pet-restore-affinity');
             if(restoreBtn){restoreBtn.disabled=!affinityEvidence.ok;restoreBtn.title=affinityEvidence.ok?'Phải xác nhận và sao lưu save trước.':affinityEvidence.reason;}
+            const newNpcBtn=el.querySelector('[data-pet-action="new-identity"]'),newNpcLabel=vktIncarnationGuide(run,data,familiar).label;
+            if(newNpcBtn&&newNpcBtn.textContent!==newNpcLabel)newNpcBtn.textContent=newNpcLabel;
             const pinBtn=$('#vkt-pet-pin-linked');
             if(pinBtn){pinBtn.disabled=!linkedNpc||linkedNpc.song===false||linkedNpc.pinned===true||
               !(linkedNpc.byMod===MOD_ID||String(linkedNpc.goc||'').startsWith('npc.van_kiep_tien_tai_'));

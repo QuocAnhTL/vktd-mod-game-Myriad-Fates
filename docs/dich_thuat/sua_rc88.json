@@ -1,0 +1,536 @@
+[
+[
+"Cần xác minh người chơi từ 18 tuổi để tạo quan hệ trong Nhân Mạch.",
+"Player age verification (18+) is required to create relationships in Connections.",
+"需要验证玩家已满18岁，才能在人脉中建立关系。",
+0
+],
+[
+"Chưa liên kết NPC. Hãy dùng Đưa vào Nhân Mạch trước.",
+"No NPC linked yet. Use Add to Connections first.",
+"尚未链接NPC。请先使用“加入人脉”。",
+0
+],
+[
+"NPC đã mất khỏi Nhân Mạch. Hãy dùng Sửa Nhân Mạch trước.",
+"The NPC is missing from Connections. Use Repair Connections first.",
+"NPC已从人脉中消失。请先使用“修复人脉”。",
+0
+],
+[
+"Hai Linh thú đang dùng cùng NPC ID. Xem Kiểm tra ổn định; chưa sửa Nhân Mạch.",
+"Two spirit beasts are using the same NPC ID. See Stability Check; Connections was not repaired.",
+"两只灵兽使用了同一个NPC ID。请查看稳定性检查；未修复人脉。",
+0
+],
+[
+"🔧 Kiểm tra / Sửa Nhân Mạch",
+"🛟 Check / Repair Connections",
+"🛟 检查／修复人脉",
+0
+],
+[
+"Khôi phục Nhân Mạch",
+"Restore Connections",
+"恢复人脉",
+0
+],
+[
+"Quan hệ · Nhân Mạch & Đạo Lữ",
+"Relationships · Connections & Dao Companion",
+"关系·人脉与道侣",
+0
+],
+[
+"Đưa vào Nhân Mạch",
+"Add to Connections",
+"加入人脉",
+0
+],
+[
+"NPC còn trong Nhân Mạch",
+"NPC is still in Connections",
+"NPC仍在人脉中",
+0
+],
+[
+"Nhân Mạch",
+"Connections",
+"人脉",
+0
+],
+[
+"Tin từ Nhân Mạch: {v1} và {v2} đã {v3}. Đời người vẫn có những ngả rẽ riêng.",
+"News from Connections: {v1} and {v2} have {v3}. Life still has its separate turns.",
+"人脉消息：{v1}与{v2}已{v3}。人生自有各自的岔路。",
+1
+],
+[
+"Duyên phận hiện tại do Nhân Mạch game xác định.",
+"The current bond is determined by the game's Connections.",
+"当前缘分由游戏的人脉决定。",
+0
+],
+[
+"Tin Nhân Mạch",
+"Connections News",
+"人脉消息",
+0
+],
+[
+"Lời từ biệt chân thành cũng là cách gìn giữ tình nghĩa đã có trong Nhân Mạch.",
+"A sincere farewell is also a way to preserve the bond already in Connections.",
+"一句真诚的告别，也是维系人脉中既有情谊的方式。",
+0
+],
+[
+"Kiếp cũ: dùng giao tiếp của kiếp đang chơi. Không áp dụng quy trình Nhân Mạch 0.3.0.",
+"Past life: use the communication of the life being played. The 0.3.0 Connections procedure does not apply.",
+"旧世：使用当前所玩一世的交流方式。不适用0.3.0的人脉流程。",
+0
+],
+[
+"Hãy chọn một NPC có thật trong Nhân Mạch.",
+"Choose an actual NPC in Connections.",
+"请选择人脉中真实存在的NPC。",
+0
+],
+[
+"Chưa chọn NPC có hồ sơ Nhân Mạch thật.",
+"No NPC with a real Connections profile chosen.",
+"尚未选择具有真实人脉档案的NPC。",
+0
+],
+[
+"{v1} đã có hồ sơ riêng trong Nhân Mạch.",
+"{v1} already has their own profile in Connections.",
+"{v1}在人脉中已有自己的档案。",
+1
+],
+[
+"Hãy đưa linh thú vào Nhân Mạch trước, hoặc hồ sơ NPC không còn sống.",
+"Add the spirit beast to Connections first, or the NPC profile is no longer alive.",
+"请先将灵兽加入人脉，或该NPC档案已不在世。",
+0
+],
+[
+"Game chưa cho đồng hành ({v1}). Hãy xem trạng thái trong Nhân Mạch.",
+"The game does not allow accompanying yet ({v1}). See the status in Connections.",
+"游戏暂不允许同行（{v1}）。请查看人脉中的状态。",
+1
+],
+[
+"Hãy đưa linh thú vào Nhân Mạch trước.",
+"Add the spirit beast to Connections first.",
+"请先将灵兽加入人脉。",
+0
+],
+[
+"Chỉ chọn Linh thú Đạo Lữ có NPC còn sống và danh phận Đạo Lữ đã xác nhận trong Nhân Mạch.",
+"Only choose a Dao Companion Spirit Beast whose NPC is alive and whose Dao Companion status is confirmed in Connections.",
+"只能选择其NPC在世、且道侣名分已在人脉中确认的道侣灵兽。",
+0
+],
+[
+"Tâm Khế được giữ từ đầu kiếp; Nhân Mạch chỉ mở khi người chơi từ 18 tuổi.",
+"The Soul Pact is kept from the start of the life; Connections only opens when the player is 18 or older.",
+"心契自本世起始保留；人脉仅在玩家年满18岁时开启。",
+0
+],
+[
+"Không có NPC còn sống để đưa vào Nhân Mạch.",
+"No living NPC to add to Connections.",
+"没有可加入人脉的在世NPC。",
+0
+],
+[
+"Đã xác nhận {template} là Đạo Lữ tại Nhân Mạch của kiếp này.",
+"Confirmed {template} as a Dao Companion in this life's Connections.",
+"已在本世人脉中确认{template}为道侣。",
+1
+],
+[
+"Linh thú chưa từng liên kết NPC; dùng nút Đưa vào Nhân Mạch bình thường.",
+"The spirit beast has never linked an NPC; use the normal Add to Connections button.",
+"该灵兽从未链接过NPC；请使用常规的“加入人脉”按钮。",
+0
+],
+[
+"Tâm Khế qua kiếp: hãy đợi 18 tuổi rồi Liên kết Nhân Mạch.",
+"Soul Pact across lives: wait until 18, then Link to Connections.",
+"跨世心契：请等到18岁，再链接人脉。",
+0
+],
+[
+"{template} đã kết Đạo Lữ; hồ sơ NPC đã được đưa vào Nhân Mạch.",
+"{template} has become a Dao Companion; the NPC profile was added to Connections.",
+"{template}已结为道侣；NPC档案已加入人脉。",
+1
+],
+[
+"[Tiên Duyên Alpha.13] Không ghi được chuyện Nhân Mạch:",
+"[Immortal Affinity Alpha.13] Could not record the Connections story:",
+"[仙缘 Alpha.13] 无法记录人脉故事：",
+0
+],
+[
+"🤝 Nhân Mạch",
+"🤝 Connections",
+"🤝 人脉",
+0
+],
+[
+"Chưa có chuyện Nhân Mạch được ghi.",
+"No Connections stories recorded yet.",
+"尚无记录的人脉故事。",
+0
+],
+[
+"♡ Liên kết Nhân Mạch (18+)",
+"♡ Link to Connections (18+)",
+"♡ 链接人脉（18+）",
+0
+],
+[
+"Nhân Mạch · Quản lý Đạo Lữ / NPC",
+"Connections · Manage Dao Companions / NPCs",
+"人脉·管理道侣／NPC",
+0
+],
+[
+"Tương tác và quan hệ theo luật Nhân Mạch của game.",
+"Interactions and relationships follow the game's Connections rules.",
+"互动与关系遵循游戏的人脉规则。",
+0
+],
+[
+"Chọn một người trong Nhân Mạch để xem Duyên Ký.",
+"Choose someone in Connections to view the Affinity Journal.",
+"选择人脉中的一人以查看缘记。",
+0
+],
+[
+"Mở Nhân Mạch để kết duyên",
+"Open Connections to bond",
+"打开人脉以结缘",
+0
+],
+[
+"Kiếp mới: dùng nút Cầu tự Đồng Sinh Đan ở Nhân Mạch. Kiếp cũ: giữ Đồng Sinh Ấn từ trước.",
+"New lives: use the Shared Life Pill Seek an Heir button in Connections. Past lives: keep the earlier Shared Life Seal.",
+"新的一世：请使用人脉中的同生丹“求嗣”按钮。旧世：保留此前的同生印。",
+0
+],
+[
+"Nhân Mạch: {linkedNpcId}{v1}{v2}",
+"Connections: {linkedNpcId}{v1}{v2}",
+"人脉：{linkedNpcId}{v1}{v2}",
+1
+],
+[
+"♡ Ước Tâm Khế · đã liên kết Nhân Mạch, chờ game xác nhận Đạo Lữ",
+"♡ Soul Pact vow · linked to Connections, waiting for the game to confirm the Dao Companion",
+"♡ 心契之愿·已链接人脉，等待游戏确认道侣",
+0
+],
+[
+"♡ Ước Tâm Khế · chờ liên kết Nhân Mạch (18+)",
+"♡ Soul Pact vow · waiting to link to Connections (18+)",
+"♡ 心契之愿·等待链接人脉（18+）",
+0
+],
+[
+"Lỗi đã biết: Nhân Mạch mất NPC/hảo cảm, Ngự Linh treo; CHƯA nghiệm thu trên game thật.",
+"Known issues: Connections losing NPCs/Favor, Familiars hanging; NOT yet accepted in the real game.",
+"已知问题：人脉丢失NPC／好感、御灵卡住；尚未在真实游戏中验收。",
+0
+],
+[
+"Chưa có Đạo Lữ thật nào trong Nhân Mạch game.",
+"No real Dao Companions in the game's Connections yet.",
+"游戏人脉中尚无真实的道侣。",
+0
+],
+[
+". Hãy dùng Nhân Mạch game để Kết giao/Tỏ lòng; danh phận sau đó mới hiển thị ở đây.",
+". Use the game's Connections to Bond/Confess; the status will only then show here.",
+"。请使用游戏的人脉进行结交／表明心意；之后名分才会显示在此处。",
+0
+],
+[
+"Mở Gia đình trong Nhân Mạch",
+"Open Family in Connections",
+"在人脉中打开家人",
+0
+],
+[
+"Hãy mở Nhân Mạch gốc để tìm và kết duyên với NPC.",
+"Open the base Connections to find and bond with the NPC.",
+"请打开原版人脉以寻找NPC并与之结缘。",
+0
+],
+[
+"Đã gửi giao dịch thức tỉnh. Kiểm tra thể chất trong Gia Phả/Nhân Mạch.",
+"The awakening transaction was sent. Check the physique in the Family Tree/Connections.",
+"觉醒事务已提交。请在家谱／人脉中查看体质。",
+0
+],
+[
+"Mở Nhân Mạch của game để xem Gia đình 0.0.3.",
+"Open the game's Connections to view the 0.0.3 Family.",
+"请打开游戏的人脉以查看0.0.3家人。",
+0
+],
+[
+"Đã gửi lệnh Trà Hội; chưa xác nhận biên nhận, hãy kiểm tra Nhân Mạch.",
+"The Tea Gathering command was sent; the record is not confirmed, so check Connections.",
+"茶会指令已发送；尚未确认记录，请查看人脉。",
+0
+],
+[
+"Liên kết Tâm Khế vào Nhân Mạch?",
+"Link the Soul Pact to Connections?",
+"将心契链接到人脉？",
+0
+],
+[
+"Đã liên kết Linh thú Tâm Khế với Nhân Mạch.",
+"Linked the Soul Pact Spirit Beast to Connections.",
+"已将心契灵兽链接到人脉。",
+0
+],
+[
+"Đến Nhân Mạch · Hóa Oán",
+"Go to Connections · Resolve Grudge",
+"前往人脉·化怨",
+0
+],
+[
+"Mở Nhân Mạch game",
+"Open the game's Connections",
+"打开游戏人脉",
+0
+],
+[
+"Đạo Lữ & Nhân Mạch",
+"Dao Companions & Connections",
+"道侣与人脉",
+0
+],
+[
+"Thế giới sống: bản sao NPC chỉ để tra cứu, không thể chép trở lại Nhân Mạch. Dùng Chẩn đoán NPC hoặc tạo hiện thân MỚI nếu đủ điều kiện.",
+"Living World: an NPC backup is for reference only and cannot be copied back into Connections. Use NPC Diagnosis, or create a NEW incarnation if eligible.",
+"活世界：NPC备份仅供查阅，无法复制回人脉。请使用NPC诊断，或在符合条件时创建新的化身。",
+0
+],
+[
+"Tin từ Nhân Mạch: {v1} đã tiến lên đại cảnh giới {realm}. Giữa muôn ngả đường tu, cố nhân lại đi thêm một đoạn.",
+"News from Connections: {v1} has advanced to the {realm} major realm. Amid the myriad paths of cultivation, an old acquaintance has gone a little further.",
+"人脉传来消息：{v1}已晋升至{realm}大境界。在万千修行之路中，故人又向前走了一程。",
+1
+],
+[
+"Tin từ Nhân Mạch: {v1} đã qua đời. Một cái tên quen thuộc nay chỉ còn trong những trang ký ức.",
+"News from Connections: {v1} has passed away. A familiar name now lives only in the pages of memory.",
+"人脉传来消息：{v1}已经去世。一个熟悉的名字，如今只留在记忆的篇页之中。",
+1
+],
+[
+"Tin từ Nhân Mạch: {v1} thắng trận giao đấu với {v2}{v3}. Sóng gió ngoài tiên lộ chưa từng ngừng.",
+"News from Connections: {v1} won a duel against {v2}{v3}. The storms beyond the immortal path have never ceased.",
+"人脉传来消息：{v1}在与{v2}的比斗中获胜{v3}。仙路之外的风浪从未停息。",
+1
+],
+[
+"Hai người đã mang danh Đạo Lữ trong Nhân Mạch. Hãy trân trọng những ngày còn có thể cùng tu hành.",
+"The two of you already bear the title of Dao Companions in Connections. Cherish the days you can still cultivate together.",
+"你们二人在人脉中已有道侣之名。请珍惜还能一同修行的日子。",
+0
+],
+[
+"Người chơi uống từ túi để đổi giới tính bản thân. Muốn NPC đổi giới tính, dùng nút ở Nhân Mạch. Muốn linh thú đổi giới tính, chọn linh thú trong Ngự Linh → menu Tiên Duyên → Dưỡng · Chuyển Linh Đan. Tứ Hung cần Sơn Hải bản tương thích. Không thay tuổi, cảnh giới hoặc quan hệ.",
+"The player drinks it from the bag to change their own gender. To change an NPC's gender, use the button in Connections. To change a spirit beast's gender, select the beast in Familiars → Immortal Affinity menu → Nurture · Transference Pill. The Four Calamities require a compatible Shanhai version. Age, realm, and relationships are not changed.",
+"玩家从背包中服用，可改变自身性别。若要改变NPC的性别，请使用人脉中的按钮。若要改变灵兽的性别，请在御灵中选择该灵兽→仙缘菜单→养育·转灵丹。四凶需要兼容的山海版本。不改变年龄、境界或关系。",
+0
+],
+[
+"Chưa nạp khuôn NPC {expectedNpcDef}. Hãy mở Nhật ký mod và kiểm tra validator trước khi đưa linh thú vào Nhân Mạch.",
+"NPC template {expectedNpcDef} is not loaded. Open the Mod log and check the validator before bringing the spirit beast into Connections.",
+"尚未加载NPC模板{expectedNpcDef}。请先打开模组日志并检查校验器，再将灵兽加入人脉。",
+1
+],
+[
+"Nhân Yêu Đồng Sinh Đan không còn uống trực tiếp. Hãy dùng qua Ngự Linh → Dưỡng cho linh thú, hoặc bấm nút Tặng Đồng Sinh Đan ở mục Nhân Mạch / Đạo Lữ.",
+"The Human–Demon Shared Life Pill can no longer be drunk directly. Use it through Familiars → Nurture for a spirit beast, or press the Give Shared Life Pill button in Connections / Dao Companion section.",
+"人妖同生丹不再能直接服用。请通过御灵→养育用于灵兽，或点击人脉／道侣栏中的“赠送同生丹”按钮。",
+0
+],
+[
+"Âm Dương Chuyển Linh Đan: {v1} đã đổi giới tính thành {v2}. Chân dung Nhân Mạch dùng lại luật gốc (tuổi, cảnh giới, Định Nhan); nếu chưa đổi ngay hãy đóng và mở lại Nhân Mạch.",
+"Yin–Yang Spirit-Transference Pill: {v1} has changed gender to {v2}. The Connections portrait reuses the base rules (age, realm, Appearance Lock); if it does not update right away, close and reopen Connections.",
+"阴阳转灵丹：{v1}已转为{v2}。人脉头像沿用原版规则（年龄、境界、定颜）；若没有立即更新，请关闭后重新打开人脉。",
+1
+],
+[
+"{template} đã chuyển thành {v1}. Giữ nguyên thân thiết, Hóa Hình, NPC, Đạo Lữ và Gia Phả. Đóng/mở lại Ngự Linh/Nhân Mạch để cập nhật ảnh.",
+"{template} has changed to {v1}. Closeness, Shapeshifting, NPC, Dao Companion, and Family Tree are all unchanged. Close and reopen Familiars/Connections to refresh the image.",
+"{template}已转为{v1}。亲密度、化形、NPC、道侣与家谱均保持不变。请关闭并重新打开御灵／人脉以刷新图片。",
+1
+],
+[
+"Đã đưa hồ sơ NPC {ten} ({npcId}) từ bản sao năm {savedYear} trở lại Nhân Mạch. Đóng/mở lại bảng để kiểm tra.",
+"Restored NPC record {ten} ({npcId}) from the year-{savedYear} backup to Connections. Close and reopen the panel to check.",
+"已将NPC档案{ten}（{npcId}）从第{savedYear}年的备份恢复到人脉。请关闭并重新打开面板进行检查。",
+1
+],
+[
+"Đã cấp cứu NPC {name} ở ID cũ {staleId}. Tuổi được đặt lại 20; lịch sử và ký ức cũ không được khôi phục. Đóng/mở Nhân Mạch để kiểm tra.",
+"Rescued NPC {name} under the old ID {staleId}. Age was reset to 20; the old history and memories were not restored. Close and reopen Connections to check.",
+"已在旧ID {staleId}下抢救NPC {name}。年龄已重置为20岁；旧的历史与记忆未能恢复。请关闭并重新打开人脉进行检查。",
+1
+],
+[
+"Đã đưa {template} vào Nhân Mạch. Tâm Khế vẫn được giữ; hãy Kết giao và Tỏ lòng theo quy trình game trước khi xác nhận danh phận Đạo Lữ.",
+"{template} was brought into Connections. The Soul Pact is still kept; Bond and Confess through the game's process before confirming Dao Companion status.",
+"{template}已加入人脉。心契仍被保留；请先按游戏流程结交并表明心意，再确认道侣名分。",
+1
+],
+[
+"Mỗi kiếp mang tối đa 1 Linh thú; về Nhất giai. Liên kết Nhân Mạch từ 18 tuổi, tiến giai miễn nguyên liệu khi đủ điều kiện.",
+"Each life carries at most 1 Spirit Beast; it returns to Rank 1. Connections linking from age 18; rank-ups are free of materials when conditions are met.",
+"每一世最多携带1只灵兽；其会回到一阶。年满18岁后可与人脉关联；满足条件时升阶无需材料。",
+0
+],
+[
+"Chuyển Linh Đan đã có ở Nhân Mạch; đổi giới tính không xóa hận thù. Thắng trận chưa đủ chứng minh NPC bị bắt sống.",
+"The Transference Pill is already in Connections; changing gender does not erase grudges. Winning a battle is not enough to prove an NPC was captured alive.",
+"转灵丹已在人脉中提供；转换性别不会消除仇恨。战斗获胜并不足以证明NPC已被活捉。",
+0
+],
+[
+"Kiếp cũ: thai kỳ một năm và con nằm trong Gia Phả riêng (12/kiếp). Kiếp 0.0.3: con cháu là NPC thật do game gốc quản lý qua Nhân Mạch; Tiên Duyên không sinh thêm NPC trùng.",
+"Old lives: pregnancy lasts one year and the child is in a separate Family Tree (12 per life). Life 0.0.3: descendants are real NPCs managed by the base game through Connections; Immortal Affinity does not create duplicate NPCs.",
+"旧世：孕期为一年，孩子记入单独的家谱（每世12个）。0.0.3世：后代是由原版游戏通过人脉管理的真实NPC；仙缘不会额外生成重复的NPC。",
+0
+],
+[
+"Chọn một người đã gặp trong Nhân Mạch để xem Duyên Ký. Không đọc chuyện của người chưa gặp.",
+"Choose someone you have met in Connections to view the Affinity Journal. It does not read the story of anyone you have not met.",
+"请在人脉中选择一位你见过的人来查看缘记。不会读取你未曾见过之人的故事。",
+0
+],
+[
+"Không thấy ứng viên hảo cảm ≥80 trong phần hồ sơ quét. Việc kết duyên vẫn thực hiện tại Nhân Mạch game.",
+"No candidates with Favor ≥80 were found in the scanned records. Forming a bond is still done in the base game's Connections.",
+"在已扫描的档案中未发现好感≥80的候选人。结缘仍须在原版游戏的人脉中进行。",
+0
+],
+[
+"Thay thể chất thật của NPC con sang phiên bản thức tỉnh, dùng 2 Huyết Linh Chi và 1 Tam Giai Yêu Đan. Chỉ làm trên save đã sao lưu; không ảnh hưởng Đạo Lữ hoặc Nhân Mạch.",
+"Replaces the child NPC's real physique with the awakened version, using 2 Blood Spirit Lingzhi and 1 Rank-3 Demon Core. Only do this on a backed-up save; it does not affect the Dao Companion or Connections.",
+"将孩子NPC的真实体质替换为觉醒版本，消耗2株血灵芝和1枚三阶妖丹。仅在已备份的存档上进行；不影响道侣或人脉。",
+0
+],
+[
+"Đang hiển thị tối đa {displayed} hồ sơ, quét tối đa {GENEALOGY_SCAN_LIMIT} người. Xem toàn bộ trong Nhân Mạch game.",
+"Showing up to {displayed} records, scanning up to {GENEALOGY_SCAN_LIMIT} people. View everyone in the base game's Connections.",
+"最多显示{displayed}份档案，最多扫描{GENEALOGY_SCAN_LIMIT}人。请在原版游戏的人脉中查看全部。",
+1
+],
+[
+"Chỉ từ 18 tuổi. Kiếp 0.3.0: tạo NPC thật trong Nhân Mạch, không tự gán danh phận Đạo Lữ; hãy Kết giao và Tỏ lòng theo game. ",
+"Age 18 or older only. Life 0.3.0: creates a real NPC in Connections and does not assign Dao Companion status on its own; use the game to Bond and Confess. ",
+"仅限年满18岁。0.3.0世：在人脉中创建真实NPC，不会自行赋予道侣名分；请通过游戏结交并表明心意。",
+0
+],
+[
+"Âm Dương Chuyển Linh Đan từ Tiên Duyên: đang có {quantity} viên. Thay đổi NPC thông qua nút của mod mẹ tại Nhân Mạch; Tà Mạch không tiêu đan hay tự chuyển giới tính. Hóa Oán và kết duyên cũng do Tiên Duyên / game quyết định.",
+"Yin–Yang Spirit-Transference Pill from Immortal Affinity: you have {quantity}. Changing an NPC goes through the parent mod's button in Connections; the Heterodox Lineage neither consumes the pill nor changes gender on its own. Grudge Resolution and forming bonds are also decided by Immortal Affinity / the game.",
+"来自仙缘的阴阳转灵丹：你拥有{quantity}枚。更改NPC须通过母模组在人脉中的按钮；邪脉既不消耗丹药，也不会自行转换性别。化怨与结缘同样由仙缘／游戏决定。",
+1
+],
+[
+"API đưa NPC vào Nhân Mạch không khả dụng.",
+"The API for adding an NPC to Connections is unavailable.",
+"将NPC加入人脉的API不可用。",
+0
+],
+[
+"[VKT 1.9.31] Bảo vệ Nhân Mạch đã khôi phục đúng ID:",
+"[VKT 1.9.31] Connections protection restored the exact ID:",
+"[VKT 1.9.31] 人脉保护已恢复准确的ID：",
+0
+],
+[
+"Không tìm được API mời đồng hành 0.0.3; hãy mời trực tiếp trong Nhân Mạch.",
+"Could not find the 0.0.3 API for inviting a companion; please invite them directly in Connections.",
+"未找到0.0.3用于邀请同伴的API；请直接在人脉中邀请。",
+0
+],
+[
+"Game thiếu API ghim người. Hãy ghim từ thẻ Nhân Mạch gốc.",
+"The game lacks a pin-person API. Please pin from the base Connections card.",
+"游戏缺少置顶人物的API。请在原版人脉卡片上置顶。",
+0
+],
+[
+"[VKT RC14] Mở Nhân Mạch:",
+"[VKT RC14] Opening Connections:",
+"[VKT RC14] 正在打开人脉：",
+0
+],
+[
+"[VKT alpha.11] Không mở được Nhân Mạch:",
+"[VKT alpha.11] Could not open Connections:",
+"[VKT alpha.11] 无法打开人脉：",
+0
+],
+[
+"Mở Nhân Mạch của game để xem Gia đình.",
+"Open the game's Connections to view Family.",
+"请打开游戏的人脉查看家人。",
+0
+],
+[
+"Bản game này không cho mod mời đồng hành; hãy mời trực tiếp trong Nhân Mạch.",
+"This version of the game does not let mods invite companions; please invite them directly in Connections.",
+"此版本游戏不允许模组邀请同伴；请直接在人脉中邀请。",
+0
+],
+[
+"Chỉ từ 18 tuổi. Tạo NPC thật trong Nhân Mạch, không tự gán danh phận Đạo Lữ; hãy Kết giao và Tỏ lòng theo game. ",
+"Age 18 or older only. Creates a real NPC in Connections and does not assign Dao Companion status on its own; use the game to Bond and Confess. ",
+"仅限年满18岁。在人脉中创建真实NPC，不会自行赋予道侣名分；请通过游戏结交并表明心意。",
+0
+],
+[
+"Con cháu là NPC thật do game quản lý trong Nhân Mạch; Tiên Duyên không sinh thêm NPC trùng. Riêng kiếp cũ (Thế giới tĩnh): thai kỳ một năm, con nằm trong Gia Phả riêng (tối đa 12 mỗi kiếp).",
+"Descendants are real NPCs that the game manages in Connections; Immortal Affinity does not create duplicate NPCs. Old lives (Static World) only: pregnancy lasts one year and children go into a separate Family Tree (up to 12 per life).",
+"后代是由游戏在人脉中管理的真实NPC；仙缘不会额外生成重复的NPC。仅旧世（静态世界）：孕期一年，孩子记入单独的家谱（每世最多12个）。",
+0
+],
+[
+"Chọn một Đạo Lữ ở mục Nhân Mạch trước.",
+"Choose a Dao Companion in the Connections section first.",
+"请先在人脉一栏选择一位道侣。",
+0
+],
+[
+"Đã đưa hồ sơ NPC {ten} từ bản sao năm {savedYear} trở lại Nhân Mạch. Đóng/mở lại bảng để kiểm tra.",
+"Restored NPC record {ten} from the year-{savedYear} backup to Connections. Close and reopen the panel to check.",
+"已将NPC档案{ten}从第{savedYear}年的备份恢复到人脉。请关闭并重新打开面板进行检查。",
+1
+],
+[
+"Chân dung linh thú liên kết Nhân Mạch",
+"Portrait of the beast linked to Connections",
+"与人脉关联的灵兽肖像",
+0
+],
+[
+"Linh thú đưa vào Nhân Mạch từ nay là người của tộc mình (Hồ tộc, Giao tộc…): đánh trận bằng yêu thân, không dùng pháp khí, Cầu tự thường giảm một nửa. Người đã có sẵn thì đổi bằng nút trên thẻ Nhân Mạch.",
+"Spirit beasts added to Connections from now on belong to their own tribe (Fox, Flood Dragon...): they fight in demon form without artifacts, and normal conception chance is halved. Change existing ones with the button on their Connections card.",
+"今后加入人脉的灵兽归属本族（狐族、蛟族……）：战斗时使用妖身，不使用法器，普通求嗣几率减半。已有的人可用人脉名帖上的按钮更改。",
+0
+]
+]

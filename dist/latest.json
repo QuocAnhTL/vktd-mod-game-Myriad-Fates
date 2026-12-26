@@ -1,24 +1,24 @@
 {
   "schema": 1,
   "id": "van_kiep_tien_tai",
-  "version": "2.0.0-beta.2-rc.87",
-  "released": "2026-12-25",
+  "version": "2.0.0-beta.2-rc.88",
+  "released": "2026-12-26",
   "min_game": "0.3.3",
-  "notes": "Linh thú Hóa Hình thành yêu tộc thật của game (Hồ tộc, Giao tộc…).",
+  "notes": "Sửa nút \"Tạo hiện thân NPC mới\" báo \"present\"; bản tiếng Anh gọi Nhân Mạch là Connections.",
   "changelog": [
+    "Nút \"Tạo hiện thân NPC mới\" không còn báo mã \"present\": linh thú đã có NPC thì mở thẳng thẻ người ấy, chưa có thì đưa vào Nhân Mạch, trường hợp khác nói rõ lý do.",
+    "Bản tiếng Anh gọi Nhân Mạch là \"Connections\" cho khớp tên bảng trong game.",
     "Linh thú Hóa Hình đưa vào Nhân Mạch nay là yêu tộc thật của game: thọ cao hơn, con chắc chắn là bán yêu; đánh trận bằng yêu thân, không dùng pháp khí, Cầu tự thường giảm một nửa. Tắt được trong Cấu hình → Mods.",
     "Người có sẵn chỉ đổi khi bạn bấm nút trên thẻ Nhân Mạch, và đổi lại được.",
     "32 tranh mới: tám phòng Động Phủ cùng Đạo Lữ, bốn chương Bệnh Kiều Ôn Nhu và bốn chương Chiếm Hữu, đủ nam và nữ.",
-    "Đọc chương ngay trong thẻ Bệnh Kiều; nút khóa ghi rõ lý do.",
-    "Bệnh Kiều: người có chấp niệm cao đôi khi lén đặt Tình Phù rồi tới đòi cưới. Bạn tự chọn cách đáp; tắt được trong Cấu hình → Mods.",
-    "Con sinh với Đạo Lữ linh thú mang huyết mạch của tộc ấy (Hồ, Lang, Giao…), thay cho thể chất tự chế. Con cháu cũ giữ nguyên."
+    "Đọc chương ngay trong thẻ Bệnh Kiều; nút khóa ghi rõ lý do."
   ],
   "page": "https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates",
   "packages": {
     "install": {
       "url": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/tien_duyen_cai_dat.zip",
-      "size": 19949277,
-      "sha256": "68b3e1fe19c1e3e74100a39a650e57a6ef9d02e963bafbee82dcdc771cb3c1a0"
+      "size": 19952003,
+      "sha256": "a2549ba6bfee22ba2fda25636a5ee330aae755934cdfeaec32084626a5502397"
     }
   },
   "previous": []

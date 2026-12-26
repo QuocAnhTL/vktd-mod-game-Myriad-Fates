@@ -12,7 +12,7 @@ Dùng làm chuẩn cho mọi bản dịch của Tiên Duyên. Bản cũ `thuat_n
 | Tri Giác | Perception | 知觉 |  |
 | Tâm Giao | Heartbond | 心交 | Tâm Giao Đan = Heartbond Pill |
 | Tâm Khế | Soul Pact | 心契 |  |
-| Nhân Mạch | Bond Web | 人脉 |  |
+| Nhân Mạch | Connections | 人脉 |  |
 | Gia Phả | Family Tree | 家谱 |  |
 | Gia thất | Household | 家室 |  |
 | Thế giới sống | Living World | 活世界 |  |
