@@ -8,7 +8,7 @@ Có ở README và trang tải (tiếng Việt, tiếng Anh), phần mô tả tr
 ## 2. Chế độ kín đáo
 Bật ở **Cấu hình → Mods → Vạn Kiếp · Tiên Duyên → Chế độ kín đáo**, rồi tải lại trang. **Mặc định tắt.**
 
-- **Che 252 tranh** bằng tranh rèm lụa: tranh hở vai, lưng, ngực; tranh ôm, gối đùi, ngủ cạnh; mọi tranh người bị giữ ở Tà Mạch.
+- **Che hơn 250 tranh** bằng tranh rèm lụa: tranh hở vai, lưng, ngực; tranh ôm, gối đùi, ngủ cạnh; mọi tranh người bị giữ ở Tà Mạch.
 - **Vẫn hiện:** dạng thú, phong cảnh, động phủ, vật phẩm và các tranh kín.
 - Lời kể, nút bấm và phần thưởng giữ nguyên. Bảng Giam Giữ chỉ còn tranh phòng.
 - Chân dung linh thú bị che thì cửa sổ gốc của game dùng lại hình gốc.
