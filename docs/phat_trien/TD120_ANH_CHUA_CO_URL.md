@@ -18,3 +18,15 @@ Nút Ôm / Gối đùi của Kim Mao Thử đang khóa; xoa đầu, sờ đuôi 
 | `kim_mao_thu_nam_hug.webp` | Hóa Hình nam, ôm |
 | `kim_mao_thu_nu_lap.webp` | Hóa Hình nữ, gối đùi |
 | `kim_mao_thu_nam_lap.webp` | Hóa Hình nam, gối đùi |
+
+## Ba tranh sẽ vẽ lại (chủ mod chốt 27/12/2026)
+
+Tranh cũ hở nhiều, tạm giữ tới khi có tranh mới. Giữ nguyên tên tệp và khổ ảnh; nhân vật giống tranh "xoa đầu" cùng loài, nhìn rõ là người lớn, y phục kín đáo.
+
+| Tên tệp | Cảnh |
+|---|---|
+| `tam_bao_dieu_hoa_hinh_nu_vuot_duoi.webp` | Tam Bảo Điêu, Hóa Hình nữ, được vuốt đuôi |
+| `ngoc_tho_hoa_hinh_nu_so_duoi.webp` | Ngọc Thố, Hóa Hình nữ, được sờ đuôi |
+| `xich_diem_cau_hoa_hinh_nu_vuot_duoi.webp` | Xích Diễm Cẩu, Hóa Hình nữ, được vuốt đuôi |
+
+Địa chỉ cũ trong `CLOUDINARY_ART` không có số phiên bản, nên tải đè xong phải đổi sang địa chỉ có `vNNN`, nếu không người chơi còn thấy tranh cũ một thời gian.
