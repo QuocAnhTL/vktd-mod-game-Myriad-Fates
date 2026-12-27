@@ -11,10 +11,10 @@ Nguồn: Hải Quân, Discord `@Modder`, 25/12/2026: "Sắp tới có thể game
 | Phần | Số lượng | Nếu đổi tên mà mod chưa theo |
 |---|---|---|
 | Content YAML | 23 tệp, 66 khóa, 1.141 dòng | **Nguy hiểm nhất:** mục nào game không đọc được thì bị bỏ, và vật phẩm ấy bị gỡ khỏi save |
-| Ô trong save (`run.nhanVat`, `danhPhan`, `haoCam`…) | 33 tên hay dùng nhất: khoảng 1.970 chỗ | Bảng trống, nút báo "Chưa vào kiếp"; ghi nhầm ô cũ thì save lệch dần |
+| Ô trong save (`run.nhanVat`, `danhPhan`, `haoCam`…) | Chỉ riêng 30 tên hay dùng nhất: gần 2.000 chỗ | Bảng trống, nút báo "Chưa vào kiếp"; ghi nhầm ô cũ thì save lệch dần |
 | Hàm lõi (`core[...]`) | 39 mô-đun | Tính năng liên quan tự khóa hoặc báo thiếu API |
 
 ## Việc cần làm
-1. **Làm trước được:** đổi 23 tệp YAML sang khóa tiếng Anh kèm `content_keys: en`. Cần tệp mod mẫu 0.3.5k (có `keys.md`). Xong bước này thì phần nguy hiểm nhất không còn phụ thuộc tên cũ.
+1. **Làm trước được:** đổi 23 tệp YAML sang khóa tiếng Anh kèm `content_keys: en`. Content khai báo trong `main.js` (`patchContent`, `vkt22QueueContent`) cũng phải đổi cùng lúc. Cần tệp mod mẫu 0.3.5k (có `keys.md`). Xong bước này thì phần nguy hiểm nhất không còn phụ thuộc tên cũ.
 2. **Khi có danh sách tên mới:** thêm một lớp đọc tên cũ / tên mới ở một chỗ, chạy được cả hai đời game, rồi thử nâng save.
 3. Hỏi Hải Quân: có giữ tên cũ song song một thời gian không, `content_keys: vi` có được hỗ trợ không, id vật phẩm của mod (`item.van_kiep_tien_tai_…`) có bị đổi không.
