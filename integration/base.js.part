@@ -13010,7 +13010,7 @@
           if(all===1 && body===1 && sense===1)return value;
           const out={...value};
           const scale=(key,factor)=>{const n=Number(value[key]);if(factor!==1 && Number.isFinite(n) && n>0)out[key]=n*factor;};
-          scale('maxHp',body);out.maxHp=Math.max(1,Math.round(out.maxHp));
+          scale('maxHp',body);if(out.maxHp!==value.maxHp)out.maxHp=Math.max(1,Math.round(out.maxHp));
           scale('speed',all);scale('sense',sense);
           return out;
         } catch (_) { return value; }

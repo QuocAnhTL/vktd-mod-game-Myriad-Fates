@@ -18,7 +18,8 @@
         if (alive === true) { this.seen = true; this.off = false; return; }
         if (alive !== false || !this.seen || this.off) return;
         this.off = true;
-        vktNotice.error('game-tat-mod', Error('Game đã tạm tắt mọi móc của Tiên Duyên'), tt);
+        const why = vktNotice.gameWhy; // RC91: nguyên văn lý do game ghi, để báo lỗi không còn trống
+        vktNotice.error('game-tat-mod', Error('Game đã tạm tắt mọi móc của Tiên Duyên' + (why ? ' · ' + why : '')), tt);
         vktNotice.warn('Game vừa tạm tắt Tiên Duyên vì lỗi. Vào Trung tâm Tiên Duyên bấm Sao chép báo lỗi, rồi tải lại trang để bật lại mod.');
       } catch (_) { /* chỉ để báo, không được gây lỗi */ }
     }
@@ -48,7 +49,7 @@
         catch (e) { vktNotice.error('nhip-nam', e, tt); }
       };
       const ask = () => { const run = now(); if (run?.nhanVat && !vktBeat.timer && !seen(run)) vktBeat.timer = setTimeout(look, 250); };
-      try { tt.subscribe?.(ask); } catch (_) { /* thiếu subscribe: vẫn còn nhịp 5 năm của game */ }
+      try { vktSafeListener(tt, 'subscribe', tt)?.(ask); } catch (_) { /* thiếu subscribe: vẫn còn nhịp 5 năm của game */ }
       ask();
     }
   };
@@ -56,6 +57,16 @@
   // không ném lỗi và không trả false. Vì vậy trước đây mọi nút đều báo "Đã…" dù game vừa từ chối.
   // Mỗi lần gọi có một phiếu; chính hành động đánh dấu phiếu khi chạy xong, nơi gọi nhận false nếu bị từ chối.
   const vktCalls = [];
+  // RC91: hàm nghe `subscribe` / `on` ném lỗi thì game tắt cả mod. Mọi nơi nghe đều phải qua đây, kể cả `host` game đưa cho ô trên thẻ NPC / nơi chốn.
+  const vktSafeListener = (api, key, tt) => (typeof api?.[key] !== 'function' ? api?.[key] : (...args) => {
+    const i = args.length - 1, fn = args[i];
+    if (typeof fn === 'function') args[i] = function (...x) {
+      try { return fn.apply(this, x); } catch (e) { vktNotice.error(key === 'on' ? 'event:' + args[0] : 'subscribe', e, tt); return undefined; }
+    };
+    return api[key](...args);
+  });
+  const vktSafeApi = (api, tt) => (!api || typeof api !== 'object' ? api
+    : new Proxy({}, { has: (_, key) => key in api, get: (_, key) => { if (key === 'on' || key === 'subscribe') return vktSafeListener(api, key, tt); const v = api[key]; return typeof v === 'function' ? v.bind(api) : v; } }));
   function routeGame(tt, enabled, readyUi) {
     // Native story/receipt dialogs are painted by the game, below our fixed overlay.
     // Close only for these explicit user actions, before dispatch; never replay the action.
@@ -77,13 +88,7 @@
       return typeof value === 'function' ? value.bind(tt.game) : value;
     }});
     // RC80: listener ném lỗi thì game TẮT mọi móc của mod tới lần tải lại. Chặn tại đây: ghi sổ lỗi, các phần khác vẫn chạy.
-    const listener = (key) => (typeof tt[key] !== 'function' ? tt[key] : (...args) => {
-      const i = args.length - 1, fn = args[i];
-      if (typeof fn === 'function') args[i] = function (...x) {
-        try { return fn.apply(this, x); } catch (e) { vktNotice.error(key === 'on' ? 'event:' + args[0] : 'subscribe', e, tt); return undefined; }
-      };
-      return tt[key](...args);
-    });
+    const listener = key => vktSafeListener(tt, key, tt);
     return new Proxy({}, {get: (_, key) => key === 'game' ? game : key==='ui' && readyUi ? readyUi : key === 'on' || key === 'subscribe' ? listener(key) : tt[key]});
   }
   function childHandle(tt, parent, owner) {
@@ -144,7 +149,7 @@
   }
   // UI adapter: keep the actual game registry and native panels. Only this package
   // gets the wrapper; never patch game globals or another mod's UI methods.
-  function vkt40UiAdapter(ui, defs) {
+  function vkt40UiAdapter(ui, defs, tt) {
     if(!ui)return ui;
     const hub=()=>typeof window!=='undefined'?window.vktTienDuyenHub:null;
     const kit=ui.kit && new Proxy({}, {get(_,key){
@@ -155,7 +160,10 @@
     return new Proxy({}, {get(_,key){
       if(key==='kit')return kit;
       const val=ui[key];if(typeof val!=='function')return val;
-      if(key==='addPanel'&&defs)return decl=>{const result=val.call(ui,decl);if(decl?.id&&typeof decl.mount==='function')defs.set(decl.id,decl);return result;};
+      const safe=decl=>decl&&typeof decl.mount==='function'?{...decl,mount:(el,host,...rest)=>decl.mount(el,vktSafeApi(host,tt),...rest)}:decl;
+      if(key==='addSlot')return (slot,decl)=>val.call(ui,slot,safe(decl));
+      if(key==='addDock')return decl=>val.call(ui,safe(decl));
+      if(key==='addPanel'&&defs)return decl=>{const result=val.call(ui,safe(decl));if(decl?.id&&typeof decl.mount==='function')defs.set(decl.id,decl);return result;};
       if(key==='openPanel')return (id,page)=>{if(hub()?.navigatePanel(id,page)||hub()?.showPanel?.(id,page))return; if(hub()?.active())hub().close();return val.call(ui,id);};
       if(key==='gamePanel')return (...args)=>{if(hub()?.active())hub().close();return val.apply(ui,args);};
       if(key==='confirm')return (...args)=>{
@@ -219,9 +227,22 @@
     // RC83: modifier TRẢ sai (NaN, âm, ngoài khoảng, sai kiểu) cũng bị game tính là lỗi và tắt cả mod, dù không ném gì.
     const RANGE = { breakthroughChance: [0, 1], damage: [0, Infinity], encounterWeight: [0, Infinity] };
     const guardCap = () => Number(tt?.core?.['balance/combat']?.HO_THE_MAX) || 0.6;
+    // RC91: luật thật của game (đo trên 0.3.5k): giá trị trả về LUÔN bị kiểm, kể cả khi mod trả lại nguyên vẹn số game đưa vào.
+    // Số gốc đã hỏng sẵn (khí huyết, thân pháp âm… do game hay mod khác) mà trả lại đúng số ấy thì Tiên Duyên bị tính lỗi và bị tắt cả mod,
+    // sổ lỗi thì trống vì mod không ném gì ("playerSheet.maxHp phải là số hữu hạn ≥ 0, nhận -78"). Móc kiểu số cũng không nhận undefined.
+    // Vì vậy: bảng số chỉ trả những ô mod thật sự đổi (thiếu ô nào game giữ ô ấy, {} = không đổi); số thì luôn trả số hợp lệ; danh sách chữ thì trả danh sách.
+    const keep = (point, was) => {
+      if (typeof was === 'number') {
+        const [lo, hi] = RANGE[point] || [-Infinity, Infinity];
+        if (Number.isFinite(was) && was >= lo && was <= hi) return was;
+        return was > hi ? hi : was === Infinity ? Number.MAX_SAFE_INTEGER : 0; // số gốc hỏng (NaN, âm, vô cực): số hợp lệ gần nhất
+      }
+      if (Array.isArray(was)) return was;
+      return was && typeof was === 'object' ? {} : was;
+    };
     const checked = (point, was, out) => {
-      if (out === undefined || out === was) return out;
-      const bad = (why) => { vktNotice.error('modify:' + point, Error('Bỏ giá trị không hợp lệ (' + why + ')'), tt); return was; };
+      if (out === undefined || Object.is(out, was)) return keep(point, was);
+      const bad = (why) => { vktNotice.error('modify:' + point, Error('Bỏ giá trị không hợp lệ (' + why + ')'), tt); return keep(point, was); };
       if (typeof was === 'number') {
         const [lo, hi] = RANGE[point] || [-Infinity, Infinity];
         return typeof out === 'number' && Number.isFinite(out) && out >= lo && out <= hi ? out : bad(String(out));
@@ -229,13 +250,21 @@
       if (Array.isArray(was)) return Array.isArray(out) && (!was.every(x => typeof x === 'string') || out.every(x => typeof x === 'string')) ? out : bad('không phải mảng chữ');
       if (was && typeof was === 'object') {
         if (!out || typeof out !== 'object') return bad('không phải bảng số');
+        const part = {};
         for (const k of Object.keys(out)) {
-          if (typeof was[k] !== 'number') continue;
           const v = out[k];
-          if (typeof v !== 'number' || !Number.isFinite(v) || v < 0 || (k === 'maxHp' && v < 1) || (k === 'guard' && v > Math.max(was[k], guardCap()))) return bad(k + ' = ' + v);
+          if (Object.is(v, was[k])) continue;
+          if (typeof was[k] === 'number' && (typeof v !== 'number' || !Number.isFinite(v) || v < 0 || (k === 'maxHp' && v < 1) || (k === 'guard' && v > guardCap()))) return bad(k + ' = ' + v);
+          part[k] = v;
         }
+        return part;
       }
       return out;
+    };
+    const askSheet = (point, was) => {
+      if (!was || typeof was !== 'object' || Array.isArray(was)) return;
+      const broken = Object.keys(was).filter(k => typeof was[k] === 'number' && !(Number.isFinite(was[k]) && was[k] >= 0));
+      if (broken.length) vktNotice.note('modify:' + point, 'chỉ số gốc game đưa vào đã hỏng sẵn (không do Tiên Duyên): ' + broken.map(k => k + ' = ' + was[k]).join(', '));
     };
     const told = new Set();
     const soft = (where, fn, fallback) => function (...args) {
@@ -244,6 +273,21 @@
         if (!told.has(where)) { told.add(where); vktNotice.warn('Tiên Duyên bỏ qua một phần bị lỗi (' + where + '). Vào Trung tâm Tiên Duyên để sao chép báo lỗi.'); }
         return typeof fallback === 'function' ? fallback(...args) : undefined;
       }
+    };
+    // RC91: hàm thay bằng mod.patch mà tự ném lỗi thì game tắt cả mod ngay (đo trên 0.3.5k), và giao diện game gọi hàm này liên tục.
+    // Lỗi của chính mod: ghi sổ rồi dùng hàm gốc. Lỗi của hàm gốc (hay của mod khác bên dưới): để nguyên, game không tính cho mod.
+    const guardPatch = (where, make) => orig => {
+      const NONE = {}; let fault = NONE;
+      const fn = make(function (...a) { try { return orig.apply(this, a); } catch (e) { fault = e; throw e; } });
+      if (typeof fn !== 'function') return fn;
+      return function (...a) {
+        fault = NONE;
+        try { return fn.apply(this, a); } catch (e) {
+          if (e === fault) throw e;
+          vktNotice.error(where, e, tt);
+          return orig.apply(this, a);
+        }
+      };
     };
     // RC61: target PHẢI là {} rỗng. Đối tượng mod thật của game có thuộc tính chỉ-đọc, không cấu hình được (vd. log);
     // Proxy trực tiếp trên nó mà trả hàm đã bind là vi phạm bất biến Proxy → lỗi khởi động trên game thật (RC56–RC60).
@@ -261,7 +305,8 @@
         });
       };
       if (key === 'addTickHook' && typeof v === 'function') return (fn) => { const safe = soft('tick', fn); vktBeat.hooks.push(safe); return v.call(target, safe); };
-      if (key === 'modify' && typeof v === 'function') return (point, fn, ...rest) => v.call(target, point, soft('modify:' + point, input => checked(point, input?.value, fn(input)), input => input?.value), ...rest);
+      if (key === 'modify' && typeof v === 'function') return (point, fn, ...rest) => v.call(target, point, soft('modify:' + point, input => { askSheet(point, input?.value); return checked(point, input?.value, fn(input)); }, input => keep(point, input?.value)), ...rest);
+      if (key === 'patch' && typeof v === 'function') return (path, name, make) => v.call(target, path, name, guardPatch('patch:' + name, make));
       if (key === 'addCondition' && typeof v === 'function') return (name, fn, opts) => v.call(target, name, soft('condition:' + name, fn, () => false), opts);
       if (key === 'addEffect' && typeof v === 'function') return (name, fn, opts) => v.call(target, name, wrap('effect:' + name, fn), opts);
       return typeof v === 'function' ? v.bind(target) : v;
@@ -273,9 +318,9 @@
     if (phase === 'boot') vktI18n.registerBoot(mod);
     const enabled = children.filter(child => isOn(child, mod));
     const defs=new Map();
-    const ui=phase==='ready'?vkt40UiAdapter(mod.ui,defs):null;
+    const ui=phase==='ready'?vkt40UiAdapter(mod.ui,defs,tt):null;
     const parent=ui?new Proxy({}, {get(_,key){if(key==='ui')return ui;const v=mod[key];return typeof v==='function'?v.bind(mod):v;}}):mod;
-    const routed = routeGame(tt, enabled, phase==='ready'?vkt40UiAdapter(tt.ui):null);
+    const routed = routeGame(tt, enabled, phase==='ready'?vkt40UiAdapter(tt.ui,null,tt):null);
     // RC80: ở pha ready, một phần khởi động lỗi không được kéo sập các phần còn lại (trung tâm vẫn mở để sao chép báo lỗi).
     const failed = [];
     const step = (name, fn) => {

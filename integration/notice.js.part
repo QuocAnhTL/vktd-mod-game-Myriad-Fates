@@ -25,6 +25,23 @@ const vktNotice = (() => {
     _queue: queue,
     // RC56: sổ lỗi thật của mod (không gồm lỗi người chơi như "thiếu linh thạch"), để người chơi sao chép gửi tác giả.
     version: '__VKT_VERSION__',
+    // RC91: game ghi lý do tắt mod ra console theo mẫu "[mod <id>] lỗi ở <chỗ>: <lỗi>" (đo trên 0.3.5k). Chỉ đọc dòng của Tiên Duyên rồi trả nguyên cho console.
+    gameWhy: '',
+    watch(c) {
+      const old = c?.error;
+      if (typeof old !== 'function' || old.vktWatch) return;
+      const self = this, own = function (...a) {
+        try {
+          if (typeof a[0] === 'string' && a[0].startsWith('[mod van_kiep_tien_tai]')) self.gameWhy = a.map(x => String(x?.message || x)).join(' ').replace('[mod van_kiep_tien_tai]', '').trim().split('\n')[0].slice(0, 220);
+        } catch (_) { /* chỉ để ghi lý do */ }
+        return old.apply(this, a);
+      };
+      own.vktWatch = true;
+      try { c.error = own; } catch (_) { /* console bị khóa: thôi */ }
+    },
+    // Điều đáng biết khi sửa lỗi nhưng không phải lỗi của mod: chỉ nằm trong báo lỗi sao chép, không báo người chơi.
+    notes: new Map(),
+    note(where, text) { if (this.notes.size < 12 && !this.notes.has(where)) this.notes.set(where, String(text).slice(0, 240)); },
     errors: (() => { try { const x = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); return Array.isArray(x) ? x.slice(-20) : []; } catch (_) { return []; } })(),
     error(where, e, tt) {
       try {
@@ -33,8 +50,9 @@ const vktNotice = (() => {
         const msg = String(e?.message || e).slice(0, 300);
         const stack = String(e?.stack || '').split('\n').slice(1, 4).map(x => x.trim().slice(0, 160)).join(' | ');
         const last = this.errors[this.errors.length - 1];
-        if (last && last.where === where && last.msg === msg) { last.n = (last.n || 1) + 1; last.t = Date.now(); }
-        else this.errors.push({ t: Date.now(), where: String(where).slice(0, 80), msg, stack, n: 1 });
+        // RC91: kèm phiên bản lúc xảy ra; khác phiên bản thì là dòng mới, để vết lỗi của bản cũ không bị hiểu nhầm là của bản đang chạy.
+        if (last && last.where === where && last.msg === msg && last.v === this.version) { last.n = (last.n || 1) + 1; last.t = Date.now(); last.stack = stack; }
+        else this.errors.push({ t: Date.now(), where: String(where).slice(0, 80), msg, stack, n: 1, v: this.version });
         if (this.errors.length > 20) this.errors.splice(0, this.errors.length - 20);
         try { localStorage.setItem(ERR_KEY, JSON.stringify(this.errors)); } catch (_) { /* bộ nhớ trình duyệt bị chặn */ }
       } catch (_) { /* không để sổ lỗi gây lỗi */ }
@@ -42,12 +60,15 @@ const vktNotice = (() => {
     clearErrors() { this.errors.splice(0); try { localStorage.removeItem(ERR_KEY); } catch (_) {} },
     report(tt) {
       const lines = ['Vạn Kiếp · Tiên Duyên ' + this.version + ' · game ' + (tt?.gameVersion || '?') + (typeof window !== 'undefined' && window.vktAlive?.off ? ' · MOD ĐANG BỊ GAME TẮT' : '') + ' · ' + new Date().toISOString()];
-      for (const x of this.errors) lines.push(new Date(x.t).toISOString() + ' [' + x.where + ']' + (x.n > 1 ? ' ×' + x.n : '') + ' ' + x.msg + (x.stack ? '\n   ' + x.stack : ''));
+      try { const m = (Array.isArray(tt?.mods) ? tt.mods : []).map(x => String(x?.id || '') + (x?.version ? ' ' + x.version : '')).filter(Boolean).slice(0, 40); if (m.length > 1) lines.push('Mod đang bật: ' + m.join(', ')); } catch (_) { /* thiếu danh sách mod */ }
+      for (const [where, text] of this.notes) lines.push('Ghi chú [' + where + '] ' + text);
+      for (const x of this.errors) lines.push(new Date(x.t).toISOString() + (x.v && x.v !== this.version ? ' (bản ' + x.v + ')' : '') + ' [' + x.where + ']' + (x.n > 1 ? ' ×' + x.n : '') + ' ' + x.msg + (x.stack ? '\n   ' + x.stack : ''));
       return lines.join('\n');
     }
   };
 })();
 if (typeof window !== 'undefined') window.vktNotice = vktNotice;
+try { vktNotice.watch(console); } catch (_) { /* không có console */ }
 // RC84: trước khi nạp mod, game đặt cờ 'tu-tien:mods.booting' và chỉ gỡ khi đã vào xong. Tải lại trang, đóng tab hay bị điện thoại dọn
 // đúng lúc đang nạp thì cờ còn nguyên: lần mở sau game tưởng mod gây treo, chạy KHÔNG có mod, báo "Thiếu mod" rồi dọn đồ của mod khỏi save.
 // Đó là nguyên nhân thật của lỗi "mod bị reset" (đo trên game 0.3.5d; nút "Đã bật lại mod, tải lại" của game không gỡ cờ nên cứ quay lại hộp ấy).

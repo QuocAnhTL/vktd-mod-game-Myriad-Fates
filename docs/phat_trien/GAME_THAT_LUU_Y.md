@@ -1,4 +1,4 @@
-# Lưu ý đo trên game thật (0.3.5 – 0.3.5i, 24–26/12/2026)
+# Lưu ý đo trên game thật (0.3.5 – 0.3.5k, 24–27/12/2026)
 
 Những chỗ khung giả lập từng làm sai nên mod "đạt test" mà vào game không chạy. Ai sửa mã (người hay AI) đọc trước.
 
@@ -25,6 +25,10 @@ Những chỗ khung giả lập từng làm sai nên mod "đạt test" mà vào 
 | Tùy chọn mod | Chế độ kín đáo đọc `mod.options.kin_dao` một lần lúc boot, nên đổi xong phải tải lại trang (đã ghi trong lời nhắc của tùy chọn). |
 | Bảng mod | Hộp thoại của game phủ lên bảng mod. Mở từ thẻ NPC / màn Nhân vật thì qua `vktTienDuyenHub.showPanel()`. |
 | Cờ nạp mod | `localStorage['tu-tien:mods.booting']` có từ trước khi nạp mod tới lúc vào xong (~2 giây). Còn cờ thì lần sau game chạy không có mod. Xem `vktBootGuard` (notice). |
+| Game tắt cả mod khi nào (đo trên 0.3.5k) | **Có:** `modify` trả giá trị sai, **kể cả trả lại nguyên vẹn số gốc đã hỏng**; hàm `mod.patch` của mod tự ném lỗi; hàm nghe `subscribe` / `on` ném lỗi (kể cả `host.subscribe` game đưa cho ô trên thẻ). **Không:** bảng, nút `kit.button`, ô `npcCard` ném lỗi (chỉ hiện "Mod lỗi"); hàm gốc dưới `mod.patch` ném lỗi; ghi `modData` quá 256 KB (thao tác bị hoàn tác); mod khác nghe thẳng `game.store` rồi ném lỗi. |
+| Giá trị trả cho `modify` | Móc kiểu số phải trả số hữu hạn trong khoảng, `undefined` cũng bị tính lỗi. Bảng chỉ số (`playerSheet`, `enemySheet`) thiếu ô nào game giữ ô ấy, nên chỉ trả ô đã đổi, không đổi thì `{}`. Lớp chặn ở `guardMod` lo việc này (RC91, `test_rc91_tat_mod.cjs`). |
+| Lý do game tắt mod | Cấu hình → Mods → bấm tên mod → Nhật ký mod, dòng đỏ "Lỗi ở …". Console: `[mod <id>] lỗi ở <chỗ>: …`; mod tự chép vào báo lỗi từ RC91. |
+| Tài liệu API đúng phiên bản | Mods → Mod Tools → Tải mod mẫu (`/mod/template.zip`): `docs/api/*.md`, `keys.md`, `surface.txt`, `tu-tien.d.ts`. |
 | Trận đấu | `combatEnd` phát `{result, enemies}` lúc sự kiện vẫn đang mở; `enemies` chứa id NPC nếu đánh người thật. |
 
 Khung giả lập `integration/khung_gia_lap.cjs` đã sửa theo bảng này. Thấy game khác khung thì sửa khung trước, rồi mới sửa mod.

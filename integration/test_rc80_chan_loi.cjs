@@ -25,7 +25,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     const got={modify:[],cond:[]};const e=make(null);
     e.mod.modify=(p,f)=>got.modify.push([p,f]);e.mod.addCondition=(n,f)=>got.cond.push([n,f]);e.entry.boot(e.tt,e.mod);
     assert(got.modify.length>=5&&got.cond.length>=1);
-    for(const [p,f] of got.modify){const v={giu:1};let out;assert.doesNotThrow(()=>{out=f({value:v,get item(){throw new TypeError('x')},get npc(){throw new TypeError('x')},get run(){throw new TypeError('x')}},{data(){throw new TypeError('x')}})},p);assert(out===undefined||out===v,p);}
+    for(const [p,f] of got.modify){const v={giu:1};let out;assert.doesNotThrow(()=>{out=f({value:v,get item(){throw new TypeError('x')},get npc(){throw new TypeError('x')},get run(){throw new TypeError('x')}},{data(){throw new TypeError('x')}})},p);assert(out===undefined||out===v||JSON.stringify({...v,...out})===JSON.stringify(v),p);} // RC91: {} = không đổi ô nào
     for(const [n,f] of got.cond)assert.equal(!!f(undefined,undefined),false,n);
   }
   // 3) nạp save có sẵn Đạo Lữ: không báo; kết Đạo Lữ thật: báo đúng một lần

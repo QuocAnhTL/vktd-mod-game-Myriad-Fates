@@ -4,12 +4,12 @@
 >
 > *18+ · For players aged 18 and over: contains romance and fictional captivity. The art in this mod is AI-generated. To cover revealing and captive art: Settings → Mods → Discreet mode, then reload.*
 
-Mod ID: `van_kiep_tien_tai` · Phiên bản: `2.0.0-beta.2-rc.90`
+Mod ID: `van_kiep_tien_tai` · Phiên bản: `2.0.0-beta.2-rc.91`
 
 ## Cài đặt
 ### 👉 [BẤM VÀO ĐÂY ĐỂ TẢI MOD (file ZIP)](https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/raw/main/dist/tien_duyen_cai_dat.zip)
 
-1. Bấm link trên, máy tải về `tien_duyen_cai_dat.zip` (bản mới nhất, hiện là RC90 cho game 0.3.5i).
+1. Bấm link trên, máy tải về `tien_duyen_cai_dat.zip` (bản mới nhất, hiện là RC91 cho game 0.3.5k).
 2. Trong game: **Mods → Cài mod →** chọn file ZIP vừa tải (**không giải nén**).
 3. Tải lại trang game.
 
@@ -20,7 +20,7 @@ https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist
 
 Không cần bấm nút **Code / Download ZIP** của GitHub (đó là mã nguồn, không phải file cài). Mã SHA256 ở `dist/SHA256.txt`.
 
-> Bản thử nghiệm: RC90 đã chạy thử trong game thật trên Chrome máy tính; **chưa thử trên điện thoại thật và chưa thử cùng nhiều mod khác**.
+> Bản thử nghiệm: RC91 đã chạy thử trong game thật trên Chrome máy tính; **chưa thử trên điện thoại thật và chưa thử cùng nhiều mod khác**.
 
 ## Game báo "Thiếu mod", hoặc đồ của mod biến mất?
 Thường do trang bị tải lại hoặc đóng đúng lúc game đang nạp. Mọi thứ lấy lại được, nên làm ngay:
@@ -34,7 +34,13 @@ Thường do trang bị tải lại hoặc đóng đúng lúc game đang nạp. 
 ## Ngôn ngữ
 Tiếng Việt (gốc), English, 简体中文 — tự theo ngôn ngữ của game. Có bảng **Bản dịch · Translation** trong menu mod để tự sửa câu dịch.
 
-## Có gì mới ở RC90
+## Có gì mới ở RC91
+- **Sửa lỗi "Mod Vạn Kiếp · Tiên Duyên đang tạm tắt vì lỗi"** hiện ở mọi nút: chỉ cần một chỉ số của nhân vật bị âm (do game hay mod khác) là game tắt nhầm Tiên Duyên.
+- **Báo lỗi nói rõ hơn:** kèm lý do game ghi, chỉ số đang hỏng và danh sách mod đang bật.
+
+Chi tiết: [`KET_QUA_RC91.md`](KET_QUA_RC91.md).
+
+### RC90
 - **Đủ 120 tranh cảnh:** thêm 88 tranh cho Bệnh Kiều (Ẩn Nhẫn, Điên Cuồng), Duyên mộng, Dịch Ước, hậu truyện Tà Mạch, Đại hôn, Ngự Trù và Khai Tông. Tranh tải từ mạng nên gói vẫn khoảng 20 MB.
 - **Tranh hiện đúng lúc:** Dịch Ước và hậu truyện Tà Mạch có tranh ngay khi đang chờ bạn chọn; tranh tặng món nằm ở thẻ Tặng NPC.
 - **Bản tiếng Anh, tiếng Trung:** mod không còn dịch nửa chừng nhật ký cập nhật của game.

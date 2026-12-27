@@ -12,6 +12,8 @@ function gameAccepts(point,was,out){
   if(/Sheet$/.test(point))return ['maxHp','spellPower','bodyPower','spiritPerTurn','spiritMax','guard','speed','sense'].every(k=>out[k]===undefined||Number.isFinite(out[k])&&out[k]>=0)&&out.maxHp>=1&&out.guard<=Math.max(CAP,was.guard);
   throw Error('điểm móc mới chưa có luật kiểm: '+point);
 }
+// RC91: undefined = giữ nguyên; bảng số thiếu ô nào thì game giữ số cũ của ô ấy.
+const merge=(was,out)=>out===undefined?was:was&&typeof was==='object'&&!Array.isArray(was)?{...was,...out}:out;
 function hooks(run){const e=make(run),got=[];e.mod.modify=(p,f)=>got.push([p,f]);e.entry.boot(e.tt,e.mod);e.got=got;return e;}
 (async()=>{
   const sheet=g=>({maxHp:1000,spellPower:80.4,bodyPower:30,spiritPerTurn:3,spiritMax:9,guard:g,speed:12.5,sense:5});
@@ -26,11 +28,11 @@ function hooks(run){const e=make(run),got=[];e.mod.modify=(p,f)=>got.push([p,f])
       itemTooltip:['item.x','item.van_kiep_tien_tai_am_thuc_linh_tuc_me',undefined].map(item=>({item,value:['dòng gốc']})),
       enemySheet:[0,0.05,0.3,0.49,0.5,0.55,0.59,0.6].flatMap(g=>['enemy.tam_ma','enemy.tam_ma_boss','enemy.soi'].flatMap(enemy=>[false,true].map(ally=>({enemy,ally,rank:'boss',difficulty:'normal',value:sheet(g)})))),
     };
-    for(const [p,fn] of e.got){assert(inputs[p],'thiếu đầu vào thử cho '+p);for(const x of inputs[p]){const out=fn(x);assert(gameAccepts(p,x.value,out===undefined?x.value:out),`${name} · ${p} · ${JSON.stringify(x).slice(0,160)} → ${JSON.stringify(out)}`);n++;}}
+    for(const [p,fn] of e.got){assert(inputs[p],'thiếu đầu vào thử cho '+p);for(const x of inputs[p]){const out=merge(x.value,fn(x));assert(gameAccepts(p,x.value,out),`${name} · ${p} · ${JSON.stringify(x).slice(0,160)} → ${JSON.stringify(out)}`);n++;}}
     assert.equal(e.w.vktNotice.errors.length,0,name+': '+JSON.stringify(e.w.vktNotice.errors[0]));
   }
   { // hộ thể Tâm Ma giữ nguyên khi chưa phạm tà công, tăng nhẹ và không vượt trần khi đã phạm
-    const f=run=>hooks(run).got.find(x=>x[0]==='enemySheet')[1];
+    const f=run=>{const g=hooks(run).got.find(x=>x[0]==='enemySheet')[1];return x=>merge(x.value,g(x));};
     assert.equal(f(saves.day())({enemy:'enemy.tam_ma',ally:false,value:sheet(0.3)}).guard,0.3);
     const g=f(SAVES.ta())({enemy:'enemy.tam_ma',ally:false,value:sheet(0.3)});assert(g.guard>0.3&&g.guard<CAP&&g.maxHp>1000);
     assert(f(SAVES.ta())({enemy:'enemy.tam_ma',ally:false,value:sheet(0.55)}).guard<CAP);
@@ -39,7 +41,7 @@ function hooks(run){const e=make(run),got=[];e.mod.modify=(p,f)=>got.push([p,f])
     const e=make(null),got=[];e.mod.modify=(p,f)=>got.push([p,f]);
     const M=e.w.Math.min;e.entry.boot(e.tt,e.mod);
     const dmg=got.find(x=>x[0]==='breakthroughChance')[1];
-    e.w.Math.min=()=>NaN;const out=dmg({realm:4,value:0.4});e.w.Math.min=M;
+    e.w.Math.min=()=>NaN;const out=merge(0.4,dmg({realm:4,value:0.4}));e.w.Math.min=M;
     assert(out===0.4||(out>=0&&out<=1),'giá trị sai lọt ra: '+out);
   }
   { // game tắt mod: báo một lần, có phiên bản và cách bật lại, trung tâm hiện nút tải lại

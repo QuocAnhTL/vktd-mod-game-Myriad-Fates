@@ -163,7 +163,7 @@ const why=async p=>{try{await p;return '';}catch(e){return String(e?.message||e)
   }
   { // 12e. cộng hưởng Đạo Lữ: đọc run.companions của game 0.3.5, chỉ số trận qua playerSheet, không đụng lượng cộng chỉ số gốc (statFactor)
     const T='item.van_kiep_tien_tai_',S=()=>({maxHp:1000,spellPower:80,spiritPerTurn:3,spiritMax:9,guard:.1,speed:100,sense:50,healFactor:1});
-    const hooks=run=>{const e=make(run),got=[];e.mod.modify=(p,f)=>got.push([p,f]);e.entry.boot(e.tt,e.mod);const call=(p,x)=>got.filter(g=>g[0]===p).reduce((v,g)=>{const o=g[1]({...x,value:v});return o===undefined?v:o;},x.value);return {e,got,call};};
+    const hooks=run=>{const e=make(run),got=[];e.mod.modify=(p,f)=>got.push([p,f]);e.entry.boot(e.tt,e.mod);const call=(p,x)=>got.filter(g=>g[0]===p).reduce((v,g)=>{const o=g[1]({...x,value:v});return o===undefined?v:v&&typeof v==='object'&&!Array.isArray(v)?{...v,...o}:o;},x.value);return {e,got,call};};
     const mk=(items,companions,extra)=>{const r=saves.day();r.modData.vkt_ta_mach.path='chanh';r.nhanVat.kinhMach.manh=items.map(x=>({item:T+x}));r.companions=companions;Object.assign(r,extra||{});return r;};
     const base=hooks(mk(['han_thuy_lien_tam'],[]));assert(!base.got.some(g=>g[0]==='statFactor'),'còn dùng statFactor: móc ấy là lượng cộng chỉ số gốc');
     assert.equal(base.call('playerSheet',{value:S()}).maxHp,1000,'không có ai đi cùng');

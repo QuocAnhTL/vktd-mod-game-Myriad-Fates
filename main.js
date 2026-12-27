@@ -27,7 +27,24 @@ const vktNotice = (() => {
     warn(text) { try { ui?.(String(text).slice(0, 300)); } catch (_) { /* toast lỗi: bỏ qua */ } },
     _queue: queue,
     // RC56: sổ lỗi thật của mod (không gồm lỗi người chơi như "thiếu linh thạch"), để người chơi sao chép gửi tác giả.
-    version: '2.0.0-beta.2-rc.90',
+    version: '2.0.0-beta.2-rc.91',
+    // RC91: game ghi lý do tắt mod ra console theo mẫu "[mod <id>] lỗi ở <chỗ>: <lỗi>" (đo trên 0.3.5k). Chỉ đọc dòng của Tiên Duyên rồi trả nguyên cho console.
+    gameWhy: '',
+    watch(c) {
+      const old = c?.error;
+      if (typeof old !== 'function' || old.vktWatch) return;
+      const self = this, own = function (...a) {
+        try {
+          if (typeof a[0] === 'string' && a[0].startsWith('[mod van_kiep_tien_tai]')) self.gameWhy = a.map(x => String(x?.message || x)).join(' ').replace('[mod van_kiep_tien_tai]', '').trim().split('\n')[0].slice(0, 220);
+        } catch (_) { /* chỉ để ghi lý do */ }
+        return old.apply(this, a);
+      };
+      own.vktWatch = true;
+      try { c.error = own; } catch (_) { /* console bị khóa: thôi */ }
+    },
+    // Điều đáng biết khi sửa lỗi nhưng không phải lỗi của mod: chỉ nằm trong báo lỗi sao chép, không báo người chơi.
+    notes: new Map(),
+    note(where, text) { if (this.notes.size < 12 && !this.notes.has(where)) this.notes.set(where, String(text).slice(0, 240)); },
     errors: (() => { try { const x = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); return Array.isArray(x) ? x.slice(-20) : []; } catch (_) { return []; } })(),
     error(where, e, tt) {
       try {
@@ -36,8 +53,9 @@ const vktNotice = (() => {
         const msg = String(e?.message || e).slice(0, 300);
         const stack = String(e?.stack || '').split('\n').slice(1, 4).map(x => x.trim().slice(0, 160)).join(' | ');
         const last = this.errors[this.errors.length - 1];
-        if (last && last.where === where && last.msg === msg) { last.n = (last.n || 1) + 1; last.t = Date.now(); }
-        else this.errors.push({ t: Date.now(), where: String(where).slice(0, 80), msg, stack, n: 1 });
+        // RC91: kèm phiên bản lúc xảy ra; khác phiên bản thì là dòng mới, để vết lỗi của bản cũ không bị hiểu nhầm là của bản đang chạy.
+        if (last && last.where === where && last.msg === msg && last.v === this.version) { last.n = (last.n || 1) + 1; last.t = Date.now(); last.stack = stack; }
+        else this.errors.push({ t: Date.now(), where: String(where).slice(0, 80), msg, stack, n: 1, v: this.version });
         if (this.errors.length > 20) this.errors.splice(0, this.errors.length - 20);
         try { localStorage.setItem(ERR_KEY, JSON.stringify(this.errors)); } catch (_) { /* bộ nhớ trình duyệt bị chặn */ }
       } catch (_) { /* không để sổ lỗi gây lỗi */ }
@@ -45,12 +63,15 @@ const vktNotice = (() => {
     clearErrors() { this.errors.splice(0); try { localStorage.removeItem(ERR_KEY); } catch (_) {} },
     report(tt) {
       const lines = ['Vạn Kiếp · Tiên Duyên ' + this.version + ' · game ' + (tt?.gameVersion || '?') + (typeof window !== 'undefined' && window.vktAlive?.off ? ' · MOD ĐANG BỊ GAME TẮT' : '') + ' · ' + new Date().toISOString()];
-      for (const x of this.errors) lines.push(new Date(x.t).toISOString() + ' [' + x.where + ']' + (x.n > 1 ? ' ×' + x.n : '') + ' ' + x.msg + (x.stack ? '\n   ' + x.stack : ''));
+      try { const m = (Array.isArray(tt?.mods) ? tt.mods : []).map(x => String(x?.id || '') + (x?.version ? ' ' + x.version : '')).filter(Boolean).slice(0, 40); if (m.length > 1) lines.push('Mod đang bật: ' + m.join(', ')); } catch (_) { /* thiếu danh sách mod */ }
+      for (const [where, text] of this.notes) lines.push('Ghi chú [' + where + '] ' + text);
+      for (const x of this.errors) lines.push(new Date(x.t).toISOString() + (x.v && x.v !== this.version ? ' (bản ' + x.v + ')' : '') + ' [' + x.where + ']' + (x.n > 1 ? ' ×' + x.n : '') + ' ' + x.msg + (x.stack ? '\n   ' + x.stack : ''));
       return lines.join('\n');
     }
   };
 })();
 if (typeof window !== 'undefined') window.vktNotice = vktNotice;
+try { vktNotice.watch(console); } catch (_) { /* không có console */ }
 // RC84: trước khi nạp mod, game đặt cờ 'tu-tien:mods.booting' và chỉ gỡ khi đã vào xong. Tải lại trang, đóng tab hay bị điện thoại dọn
 // đúng lúc đang nạp thì cờ còn nguyên: lần mở sau game tưởng mod gây treo, chạy KHÔNG có mod, báo "Thiếu mod" rồi dọn đồ của mod khỏi save.
 // Đó là nguyên nhân thật của lỗi "mod bị reset" (đo trên game 0.3.5d; nút "Đã bật lại mod, tải lại" của game không gỡ cờ nên cứ quay lại hộp ấy).
@@ -150,13 +171,13 @@ const vktBag = {
 };
 let base;
 (function(capture){
-/* Vạn Kiếp · Tiên Duyên · 2.0.0-beta.2-rc.90 · tương thích NPC Đợt 3, bằng chứng quà cùng kiếp & bảo vệ save
+/* Vạn Kiếp · Tiên Duyên · 2.0.0-beta.2-rc.91 · tương thích NPC Đợt 3, bằng chứng quà cùng kiếp & bảo vệ save
  * Mod chuyên Linh thú · Hóa Hình · Đạo Lữ cho Vạn Kiếp Tu Tiên.
  * Mọi thay đổi save đi qua modAction để game tự giao dịch và lưu trạng thái.
  */
 (function () {
   const MOD_ID = 'van_kiep_tien_tai';
-  const MOD_VERSION = '2.0.0-beta.2-rc.90';
+  const MOD_VERSION = '2.0.0-beta.2-rc.91';
   // RC7: game builds may throw, return false, or return {ok:false}.
   // An undefined return is historically permitted by older game actions;
   // don't turn it into failure without a documented API contract.
@@ -13175,7 +13196,7 @@ let base;
           if(all===1 && body===1 && sense===1)return value;
           const out={...value};
           const scale=(key,factor)=>{const n=Number(value[key]);if(factor!==1 && Number.isFinite(n) && n>0)out[key]=n*factor;};
-          scale('maxHp',body);out.maxHp=Math.max(1,Math.round(out.maxHp));
+          scale('maxHp',body);if(out.maxHp!==value.maxHp)out.maxHp=Math.max(1,Math.round(out.maxHp));
           scale('speed',all);scale('sense',sense);
           return out;
         } catch (_) { return value; }
@@ -22258,7 +22279,7 @@ const rc37Shops = {
  * Phương pháp học từ Hỗ Trợ Tân Thủ (ký + băm); mã tự viết.
  */
 const VKT_UPDATE_CONFIG = {"manifestUrl": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/latest.json", "pageUrl": "https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates", "publicKey": null, "allowedHosts": []};
-const VKT_UPDATE_VERSION = '2.0.0-beta.2-rc.90';
+const VKT_UPDATE_VERSION = '2.0.0-beta.2-rc.91';
 const vktUpdateCore = (() => {
   const MOD_ID = 'van_kiep_tien_tai';
   const MAX_MANIFEST_CHARS = 200000;
@@ -23200,7 +23221,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
   win.setAttribute('role','dialog');win.setAttribute('aria-modal','true');win.setAttribute('aria-label','Vạn Kiếp · Tiên Duyên');
   const header=element('header','top');
   const emblem=element('div','emblem');const emblemImg=element('img');emblemImg.src=VKT_HUB_EMBLEM;emblemImg.alt='';emblem.append(emblemImg);header.append(emblem);
-  const brand=element('div','brand');brand.append(element('strong','', 'Vạn Kiếp · Tiên Duyên'),element('small','',(window.vktI18n?.T?.hubSub || 'Trung tâm Tiên Duyên · Giao diện RC90')));header.append(brand);
+  const brand=element('div','brand');brand.append(element('strong','', 'Vạn Kiếp · Tiên Duyên'),element('small','',(window.vktI18n?.T?.hubSub || 'Trung tâm Tiên Duyên · Giao diện RC91')));header.append(brand);
   const reload=element('button','btn-icon','↻');reload.type='button';reload.title='Làm mới thông tin';reload.setAttribute('aria-label','Làm mới');
   const close=element('button','btn-icon','✕');close.type='button';close.title='Đóng';close.setAttribute('aria-label','Đóng');const tools=element('div','tools');header.append(tools);
   const tool=(glyph,label,fn)=>{const b=element('button','btn-icon',glyph);b.type='button';b.title=label;b.setAttribute('aria-label',label);b.onclick=fn;return b;};
@@ -23242,7 +23263,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
   side.append(search,nav,sideFoot);
   const content=element('main','content');content.id='vkt-td-content';
   workspace.append(side,content);
-  const footer=element('footer','footer');footer.append(element('span','',(window.vktI18n?.T?.hubFoot || 'RC90 · Trung tâm Tiên Duyên')),element('span','','Alt + Shift + T · Esc'));
+  const footer=element('footer','footer');footer.append(element('span','',(window.vktI18n?.T?.hubFoot || 'RC91 · Trung tâm Tiên Duyên')),element('span','','Alt + Shift + T · Esc'));
   win.append(header,settings,workspace,footer);
   const launcher=element('button','launcher');const launcherImg=element('img');launcherImg.src=VKT_HUB_EMBLEM;launcherImg.alt='';launcher.append(launcherImg);launcher.type='button';launcher.title='Mở Trung tâm Tiên Duyên';launcher.setAttribute('aria-label','Mở Trung tâm Tiên Duyên');let drag=null, suppressClick=false;
   launcher.onclick=e=>{if(suppressClick && e.detail!==0){suppressClick=false;return;}suppressClick=false;opened?closeHub():openHub();};
@@ -23504,8 +23525,8 @@ const vktI18n = (() => {
     nav: S('Bản dịch · Translation', 'Translations', '翻译'),
     navDesc: S('Chỉnh, nhập hoặc xuất bản dịch riêng cho English và 简体中文', 'Edit, import or export your own English and Simplified Chinese translations', '编辑、导入或导出你自己的英文与简体中文翻译'),
     title: S('Bản dịch', 'Translations', '翻译'),
-    hubSub: S('Trung tâm Tiên Duyên · Giao diện RC90', 'Immortal Affinity Hub · RC90 interface', '仙缘中枢 · RC90 界面'),
-    hubFoot: S('RC90 · Trung tâm Tiên Duyên', 'RC90 · Immortal Affinity Hub', 'RC90 · 仙缘中枢'),
+    hubSub: S('Trung tâm Tiên Duyên · Giao diện RC91', 'Immortal Affinity Hub · RC91 interface', '仙缘中枢 · RC91 界面'),
+    hubFoot: S('RC91 · Trung tâm Tiên Duyên', 'RC91 · Immortal Affinity Hub', 'RC91 · 仙缘中枢'),
     intro: S('Chữ trong mod đổi theo ngôn ngữ bạn chọn ở Cài đặt → Chung → Ngôn ngữ của game (game tự tải lại trang). Chỗ nào chưa có bản dịch sẽ giữ tiếng Việt.', 'Mod text follows the language chosen in the game under Settings → General → Language (the game reloads itself). Anything without a translation stays in Vietnamese.', '模组文字会跟随游戏「设置 → 通用 → 语言」中选择的语言（游戏会自动重新加载）。没有翻译的地方保持越南语。'),
     cur: S('Ngôn ngữ game đang chọn:', 'Game language currently selected:', '游戏当前语言：'),
     viNote: S('Đang là tiếng Việt: bản dịch chưa chạy. Bạn vẫn có thể soạn bản dịch riêng bên dưới.', 'Vietnamese is active, so translations are not running. You can still prepare your own translations below.', '当前为越南语，翻译未生效。你仍可在下方准备自己的翻译。'),
@@ -23982,7 +24003,8 @@ if (typeof window !== 'undefined') window.vktI18n = vktI18n;
         if (alive === true) { this.seen = true; this.off = false; return; }
         if (alive !== false || !this.seen || this.off) return;
         this.off = true;
-        vktNotice.error('game-tat-mod', Error('Game đã tạm tắt mọi móc của Tiên Duyên'), tt);
+        const why = vktNotice.gameWhy; // RC91: nguyên văn lý do game ghi, để báo lỗi không còn trống
+        vktNotice.error('game-tat-mod', Error('Game đã tạm tắt mọi móc của Tiên Duyên' + (why ? ' · ' + why : '')), tt);
         vktNotice.warn('Game vừa tạm tắt Tiên Duyên vì lỗi. Vào Trung tâm Tiên Duyên bấm Sao chép báo lỗi, rồi tải lại trang để bật lại mod.');
       } catch (_) { /* chỉ để báo, không được gây lỗi */ }
     }
@@ -24012,7 +24034,7 @@ if (typeof window !== 'undefined') window.vktI18n = vktI18n;
         catch (e) { vktNotice.error('nhip-nam', e, tt); }
       };
       const ask = () => { const run = now(); if (run?.nhanVat && !vktBeat.timer && !seen(run)) vktBeat.timer = setTimeout(look, 250); };
-      try { tt.subscribe?.(ask); } catch (_) { /* thiếu subscribe: vẫn còn nhịp 5 năm của game */ }
+      try { vktSafeListener(tt, 'subscribe', tt)?.(ask); } catch (_) { /* thiếu subscribe: vẫn còn nhịp 5 năm của game */ }
       ask();
     }
   };
@@ -24020,6 +24042,16 @@ if (typeof window !== 'undefined') window.vktI18n = vktI18n;
   // không ném lỗi và không trả false. Vì vậy trước đây mọi nút đều báo "Đã…" dù game vừa từ chối.
   // Mỗi lần gọi có một phiếu; chính hành động đánh dấu phiếu khi chạy xong, nơi gọi nhận false nếu bị từ chối.
   const vktCalls = [];
+  // RC91: hàm nghe `subscribe` / `on` ném lỗi thì game tắt cả mod. Mọi nơi nghe đều phải qua đây, kể cả `host` game đưa cho ô trên thẻ NPC / nơi chốn.
+  const vktSafeListener = (api, key, tt) => (typeof api?.[key] !== 'function' ? api?.[key] : (...args) => {
+    const i = args.length - 1, fn = args[i];
+    if (typeof fn === 'function') args[i] = function (...x) {
+      try { return fn.apply(this, x); } catch (e) { vktNotice.error(key === 'on' ? 'event:' + args[0] : 'subscribe', e, tt); return undefined; }
+    };
+    return api[key](...args);
+  });
+  const vktSafeApi = (api, tt) => (!api || typeof api !== 'object' ? api
+    : new Proxy({}, { has: (_, key) => key in api, get: (_, key) => { if (key === 'on' || key === 'subscribe') return vktSafeListener(api, key, tt); const v = api[key]; return typeof v === 'function' ? v.bind(api) : v; } }));
   function routeGame(tt, enabled, readyUi) {
     // Native story/receipt dialogs are painted by the game, below our fixed overlay.
     // Close only for these explicit user actions, before dispatch; never replay the action.
@@ -24041,13 +24073,7 @@ if (typeof window !== 'undefined') window.vktI18n = vktI18n;
       return typeof value === 'function' ? value.bind(tt.game) : value;
     }});
     // RC80: listener ném lỗi thì game TẮT mọi móc của mod tới lần tải lại. Chặn tại đây: ghi sổ lỗi, các phần khác vẫn chạy.
-    const listener = (key) => (typeof tt[key] !== 'function' ? tt[key] : (...args) => {
-      const i = args.length - 1, fn = args[i];
-      if (typeof fn === 'function') args[i] = function (...x) {
-        try { return fn.apply(this, x); } catch (e) { vktNotice.error(key === 'on' ? 'event:' + args[0] : 'subscribe', e, tt); return undefined; }
-      };
-      return tt[key](...args);
-    });
+    const listener = key => vktSafeListener(tt, key, tt);
     return new Proxy({}, {get: (_, key) => key === 'game' ? game : key==='ui' && readyUi ? readyUi : key === 'on' || key === 'subscribe' ? listener(key) : tt[key]});
   }
   function childHandle(tt, parent, owner) {
@@ -24108,7 +24134,7 @@ if (typeof window !== 'undefined') window.vktI18n = vktI18n;
   }
   // UI adapter: keep the actual game registry and native panels. Only this package
   // gets the wrapper; never patch game globals or another mod's UI methods.
-  function vkt40UiAdapter(ui, defs) {
+  function vkt40UiAdapter(ui, defs, tt) {
     if(!ui)return ui;
     const hub=()=>typeof window!=='undefined'?window.vktTienDuyenHub:null;
     const kit=ui.kit && new Proxy({}, {get(_,key){
@@ -24119,7 +24145,10 @@ if (typeof window !== 'undefined') window.vktI18n = vktI18n;
     return new Proxy({}, {get(_,key){
       if(key==='kit')return kit;
       const val=ui[key];if(typeof val!=='function')return val;
-      if(key==='addPanel'&&defs)return decl=>{const result=val.call(ui,decl);if(decl?.id&&typeof decl.mount==='function')defs.set(decl.id,decl);return result;};
+      const safe=decl=>decl&&typeof decl.mount==='function'?{...decl,mount:(el,host,...rest)=>decl.mount(el,vktSafeApi(host,tt),...rest)}:decl;
+      if(key==='addSlot')return (slot,decl)=>val.call(ui,slot,safe(decl));
+      if(key==='addDock')return decl=>val.call(ui,safe(decl));
+      if(key==='addPanel'&&defs)return decl=>{const result=val.call(ui,safe(decl));if(decl?.id&&typeof decl.mount==='function')defs.set(decl.id,decl);return result;};
       if(key==='openPanel')return (id,page)=>{if(hub()?.navigatePanel(id,page)||hub()?.showPanel?.(id,page))return; if(hub()?.active())hub().close();return val.call(ui,id);};
       if(key==='gamePanel')return (...args)=>{if(hub()?.active())hub().close();return val.apply(ui,args);};
       if(key==='confirm')return (...args)=>{
@@ -24183,9 +24212,22 @@ if (typeof window !== 'undefined') window.vktI18n = vktI18n;
     // RC83: modifier TRẢ sai (NaN, âm, ngoài khoảng, sai kiểu) cũng bị game tính là lỗi và tắt cả mod, dù không ném gì.
     const RANGE = { breakthroughChance: [0, 1], damage: [0, Infinity], encounterWeight: [0, Infinity] };
     const guardCap = () => Number(tt?.core?.['balance/combat']?.HO_THE_MAX) || 0.6;
+    // RC91: luật thật của game (đo trên 0.3.5k): giá trị trả về LUÔN bị kiểm, kể cả khi mod trả lại nguyên vẹn số game đưa vào.
+    // Số gốc đã hỏng sẵn (khí huyết, thân pháp âm… do game hay mod khác) mà trả lại đúng số ấy thì Tiên Duyên bị tính lỗi và bị tắt cả mod,
+    // sổ lỗi thì trống vì mod không ném gì ("playerSheet.maxHp phải là số hữu hạn ≥ 0, nhận -78"). Móc kiểu số cũng không nhận undefined.
+    // Vì vậy: bảng số chỉ trả những ô mod thật sự đổi (thiếu ô nào game giữ ô ấy, {} = không đổi); số thì luôn trả số hợp lệ; danh sách chữ thì trả danh sách.
+    const keep = (point, was) => {
+      if (typeof was === 'number') {
+        const [lo, hi] = RANGE[point] || [-Infinity, Infinity];
+        if (Number.isFinite(was) && was >= lo && was <= hi) return was;
+        return was > hi ? hi : was === Infinity ? Number.MAX_SAFE_INTEGER : 0; // số gốc hỏng (NaN, âm, vô cực): số hợp lệ gần nhất
+      }
+      if (Array.isArray(was)) return was;
+      return was && typeof was === 'object' ? {} : was;
+    };
     const checked = (point, was, out) => {
-      if (out === undefined || out === was) return out;
-      const bad = (why) => { vktNotice.error('modify:' + point, Error('Bỏ giá trị không hợp lệ (' + why + ')'), tt); return was; };
+      if (out === undefined || Object.is(out, was)) return keep(point, was);
+      const bad = (why) => { vktNotice.error('modify:' + point, Error('Bỏ giá trị không hợp lệ (' + why + ')'), tt); return keep(point, was); };
       if (typeof was === 'number') {
         const [lo, hi] = RANGE[point] || [-Infinity, Infinity];
         return typeof out === 'number' && Number.isFinite(out) && out >= lo && out <= hi ? out : bad(String(out));
@@ -24193,13 +24235,21 @@ if (typeof window !== 'undefined') window.vktI18n = vktI18n;
       if (Array.isArray(was)) return Array.isArray(out) && (!was.every(x => typeof x === 'string') || out.every(x => typeof x === 'string')) ? out : bad('không phải mảng chữ');
       if (was && typeof was === 'object') {
         if (!out || typeof out !== 'object') return bad('không phải bảng số');
+        const part = {};
         for (const k of Object.keys(out)) {
-          if (typeof was[k] !== 'number') continue;
           const v = out[k];
-          if (typeof v !== 'number' || !Number.isFinite(v) || v < 0 || (k === 'maxHp' && v < 1) || (k === 'guard' && v > Math.max(was[k], guardCap()))) return bad(k + ' = ' + v);
+          if (Object.is(v, was[k])) continue;
+          if (typeof was[k] === 'number' && (typeof v !== 'number' || !Number.isFinite(v) || v < 0 || (k === 'maxHp' && v < 1) || (k === 'guard' && v > guardCap()))) return bad(k + ' = ' + v);
+          part[k] = v;
         }
+        return part;
       }
       return out;
+    };
+    const askSheet = (point, was) => {
+      if (!was || typeof was !== 'object' || Array.isArray(was)) return;
+      const broken = Object.keys(was).filter(k => typeof was[k] === 'number' && !(Number.isFinite(was[k]) && was[k] >= 0));
+      if (broken.length) vktNotice.note('modify:' + point, 'chỉ số gốc game đưa vào đã hỏng sẵn (không do Tiên Duyên): ' + broken.map(k => k + ' = ' + was[k]).join(', '));
     };
     const told = new Set();
     const soft = (where, fn, fallback) => function (...args) {
@@ -24208,6 +24258,21 @@ if (typeof window !== 'undefined') window.vktI18n = vktI18n;
         if (!told.has(where)) { told.add(where); vktNotice.warn('Tiên Duyên bỏ qua một phần bị lỗi (' + where + '). Vào Trung tâm Tiên Duyên để sao chép báo lỗi.'); }
         return typeof fallback === 'function' ? fallback(...args) : undefined;
       }
+    };
+    // RC91: hàm thay bằng mod.patch mà tự ném lỗi thì game tắt cả mod ngay (đo trên 0.3.5k), và giao diện game gọi hàm này liên tục.
+    // Lỗi của chính mod: ghi sổ rồi dùng hàm gốc. Lỗi của hàm gốc (hay của mod khác bên dưới): để nguyên, game không tính cho mod.
+    const guardPatch = (where, make) => orig => {
+      const NONE = {}; let fault = NONE;
+      const fn = make(function (...a) { try { return orig.apply(this, a); } catch (e) { fault = e; throw e; } });
+      if (typeof fn !== 'function') return fn;
+      return function (...a) {
+        fault = NONE;
+        try { return fn.apply(this, a); } catch (e) {
+          if (e === fault) throw e;
+          vktNotice.error(where, e, tt);
+          return orig.apply(this, a);
+        }
+      };
     };
     // RC61: target PHẢI là {} rỗng. Đối tượng mod thật của game có thuộc tính chỉ-đọc, không cấu hình được (vd. log);
     // Proxy trực tiếp trên nó mà trả hàm đã bind là vi phạm bất biến Proxy → lỗi khởi động trên game thật (RC56–RC60).
@@ -24225,7 +24290,8 @@ if (typeof window !== 'undefined') window.vktI18n = vktI18n;
         });
       };
       if (key === 'addTickHook' && typeof v === 'function') return (fn) => { const safe = soft('tick', fn); vktBeat.hooks.push(safe); return v.call(target, safe); };
-      if (key === 'modify' && typeof v === 'function') return (point, fn, ...rest) => v.call(target, point, soft('modify:' + point, input => checked(point, input?.value, fn(input)), input => input?.value), ...rest);
+      if (key === 'modify' && typeof v === 'function') return (point, fn, ...rest) => v.call(target, point, soft('modify:' + point, input => { askSheet(point, input?.value); return checked(point, input?.value, fn(input)); }, input => keep(point, input?.value)), ...rest);
+      if (key === 'patch' && typeof v === 'function') return (path, name, make) => v.call(target, path, name, guardPatch('patch:' + name, make));
       if (key === 'addCondition' && typeof v === 'function') return (name, fn, opts) => v.call(target, name, soft('condition:' + name, fn, () => false), opts);
       if (key === 'addEffect' && typeof v === 'function') return (name, fn, opts) => v.call(target, name, wrap('effect:' + name, fn), opts);
       return typeof v === 'function' ? v.bind(target) : v;
@@ -24237,9 +24303,9 @@ if (typeof window !== 'undefined') window.vktI18n = vktI18n;
     if (phase === 'boot') vktI18n.registerBoot(mod);
     const enabled = children.filter(child => isOn(child, mod));
     const defs=new Map();
-    const ui=phase==='ready'?vkt40UiAdapter(mod.ui,defs):null;
+    const ui=phase==='ready'?vkt40UiAdapter(mod.ui,defs,tt):null;
     const parent=ui?new Proxy({}, {get(_,key){if(key==='ui')return ui;const v=mod[key];return typeof v==='function'?v.bind(mod):v;}}):mod;
-    const routed = routeGame(tt, enabled, phase==='ready'?vkt40UiAdapter(tt.ui):null);
+    const routed = routeGame(tt, enabled, phase==='ready'?vkt40UiAdapter(tt.ui,null,tt):null);
     // RC80: ở pha ready, một phần khởi động lỗi không được kéo sập các phần còn lại (trung tâm vẫn mở để sao chép báo lỗi).
     const failed = [];
     const step = (name, fn) => {
