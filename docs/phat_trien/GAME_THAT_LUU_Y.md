@@ -32,3 +32,9 @@ Những chỗ khung giả lập từng làm sai nên mod "đạt test" mà vào 
 | Trận đấu | `combatEnd` phát `{result, enemies}` lúc sự kiện vẫn đang mở; `enemies` chứa id NPC nếu đánh người thật. |
 
 Khung giả lập `integration/khung_gia_lap.cjs` đã sửa theo bảng này. Thấy game khác khung thì sửa khung trước, rồi mới sửa mod.
+
+## RC92 (0.3.5n, 28/12/2026)
+- Thương thế là bậc nguyên 0, 1, 2…; linh lực tối đa gốc chỉ 3 → 48 theo cảnh giới, nên cộng từng điểm chứ không cộng %.
+- Bảng rơi `roi` của họ quái chia theo bậc linh thú: có loài trống từ bậc 5 trở lên. Dùng `familiarGiftPool`, đừng đọc thẳng.
+- Tạo linh thú thử bằng `core['familiar/familiar'].createFamiliar(ctx,{template,kind,realm})` (ctx cần `rngFor`).
+- Nhân vật thử dựng tay (nhảy tuổi, cảnh giới) khi tải lại trang sẽ hiện hộp "Dữ liệu lưu có lỗi" dù mod không chạy lệnh nào: đó là do dữ liệu thử, không phải lỗi mod.

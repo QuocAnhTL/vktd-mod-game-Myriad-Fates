@@ -1,0 +1,506 @@
+[
+ [
+  "Linh Miêu",
+  "Spirit Cat",
+  "灵猫",
+  0
+ ],
+ [
+  "Linh lực tối đa",
+  "Max Spirit Power",
+  "灵力上限",
+  0
+ ],
+ [
+  "Khí huyết tối đa +1%",
+  "Max Vitality +1%",
+  "气血上限+1%",
+  0
+ ],
+ [
+  "Linh lực tối đa +1",
+  "Max Spirit Power +1",
+  "灵力上限+1",
+  0
+ ],
+ [
+  "Thương thế nhẹ đi một bậc",
+  "Your injury eases by one level",
+  "伤势减轻一级",
+  0
+ ],
+ [
+  "Mỗi lần: thêm {a}–{b}% tu vi.",
+  "Each time: +{a}–{b}% cultivation.",
+  "每次：修为额外+{a}–{b}%。",
+  1
+ ],
+ [
+  "Mỗi lần: linh thú được thêm {p}% tu vi.",
+  "Each time: the spirit beast gains {p}% more cultivation.",
+  "每次：灵兽额外获得{p}%修为。",
+  1
+ ],
+ [
+  "Mỗi lần: thương thế của bạn nhẹ đi một bậc.",
+  "Each time: your injury eases by one level.",
+  "每次：你的伤势减轻一级。",
+  0
+ ],
+ [
+  "Mỗi lần: tha linh thạch về cho bạn.",
+  "Each time: it brings spirit stones back to you.",
+  "每次：为你衔回灵石。",
+  0
+ ],
+ [
+  "Quà từ bảng rơi của loài: {p}% mỗi lần.",
+  "Gift from the species drop table: {p}% each time.",
+  "物种掉落表赠礼：每次{p}%。",
+  1
+ ],
+ [
+  "Duyên ngộ hiếm: {t}",
+  "Rare insight: {t}",
+  "稀有缘悟：{t}",
+  1
+ ],
+ [
+  "Tâm đắc đồng tu {n}/99: tu vi song tu +{p}%.",
+  "Shared-cultivation insight {n}/99: Dual Cultivation +{p}% cultivation.",
+  "同修心得{n}/99：双修修为+{p}%。",
+  1
+ ],
+ [
+  "Duyên ngộ đã tích: khí huyết tối đa +{a}%, linh lực tối đa +{b}.",
+  "Insight gathered: Max Vitality +{a}%, Max Spirit Power +{b}.",
+  "已积缘悟：气血上限+{a}%，灵力上限+{b}。",
+  1
+ ],
+ [
+  "Linh thú +{n} tu vi",
+  "Spirit beast +{n} cultivation",
+  "灵兽+{n}修为",
+  1
+ ],
+ [
+  "Được tặng {name} ×{n}",
+  "Received a gift: {name} ×{n}",
+  "获赠{name}×{n}",
+  1
+ ],
+ [
+  "Tối đa 1 hoạt động/linh thú/tháng; không tiêu lượt Tri Giác. Cứ 10 điểm tâm đắc, song tu với chính linh thú ấy được thêm 1% tu vi. Du ngoạn có thể +1 thân thiết, Tầm bảo có cơ hội được 1 vật phẩm từ bảng rơi gốc của loài. Đây chưa phải du hành trên bản đồ. Chỉ xem không ghi save.",
+  "At most 1 activity per spirit beast per month; it does not use up a Perception turn. For every 10 points of insight, Dual Cultivation with that same spirit beast gives 1% more cultivation. An Excursion may give +1 Closeness, and a Treasure Hunt has a chance to yield 1 item from the species' base drop table. This is not travel on the map yet. View only; nothing is written to the save.",
+  "每只灵兽每月最多1次活动；不消耗知觉回合。心得每满10点，与该灵兽双修时修为额外+1%。出游可能+1亲密度，寻宝有机会从该物种的基础掉落表中获得1件道具。这还不是地图上的旅行。仅供查看，不写入存档。",
+  0
+ ],
+ [
+  "Ngọc Thố nhảy từng bước ngắn trên lối trăng, thỉnh thoảng dừng lại đợi bạn.",
+  "The Jade Rabbit hops along the moonlit path in short steps, stopping now and then to wait for you.",
+  "玉兔沿着月光小径小步跳着，不时停下来等你。",
+  0
+ ],
+ [
+  "Nó vểnh tai nghe ngóng, rồi bới nhẹ lớp cỏ nơi có mùi linh dược.",
+  "It pricks up its ears to listen, then gently digs through the grass where it smells spirit herbs.",
+  "它竖起耳朵细听，随后轻轻刨开散着灵药香的草丛。",
+  0
+ ],
+ [
+  "Ngọc Thố ngồi cạnh cối ngọc, nhịp thở đều đều như tiếng chày giã thuốc.",
+  "The Jade Rabbit sits beside its jade mortar, breathing as evenly as a pestle grinding medicine.",
+  "玉兔坐在玉臼旁，呼吸匀长，如同捣药的杵声。",
+  0
+ ],
+ [
+  "Bạch Hạc bay thấp trên mặt hồ, bóng trắng dẫn bạn qua làn sương sớm.",
+  "The White Crane flies low over the lake, its white shape leading you through the morning mist.",
+  "白鹤低飞过湖面，白影领着你穿过晨雾。",
+  0
+ ],
+ [
+  "Nó sải bước dọc bờ nước, dùng mỏ khẽ gạt những phiến đá có ánh linh quang.",
+  "It strides along the water's edge, nudging aside stones that glow with spirit light.",
+  "它沿着水边踱步，用喙轻轻拨开泛着灵光的石片。",
+  0
+ ],
+ [
+  "Bạch Hạc đứng một chân bên bạn, linh tức thanh khiết như gió trên đỉnh núi.",
+  "The White Crane stands on one leg beside you, its spirit breath as pure as wind on a mountain peak.",
+  "白鹤单足立在你身旁，灵息清净如山巅之风。",
+  0
+ ],
+ [
+  "Ngân Nguyệt Lang sánh bước cùng bạn qua thảo nguyên, bộ lông bạc loang ánh trăng.",
+  "The Silver Moon Wolf walks beside you across the grassland, moonlight pooling in its silver fur.",
+  "银月狼与你并肩走过草原，银毛上流淌着月光。",
+  0
+ ],
+ [
+  "Nó cúi mũi lần theo một mùi hương cũ, dừng lại trước hốc đá kín.",
+  "It lowers its nose to follow an old scent and stops before a hidden hollow in the rock.",
+  "它低头循着一缕旧气味，停在隐蔽的石穴前。",
+  0
+ ],
+ [
+  "Ngân Nguyệt Lang nằm canh bên cạnh, để bạn yên lòng hấp thu nguyệt hoa.",
+  "The Silver Moon Wolf lies on guard nearby so you can absorb the moon's essence in peace.",
+  "银月狼伏在一旁守着，让你安心吸纳月华。",
+  0
+ ],
+ [
+  "Ngân Giác Lộc đưa bạn qua rừng thưa, cỏ non mọc lên nơi nó vừa bước.",
+  "The Silver-Horned Deer leads you through open woods, and young grass grows where it has just stepped.",
+  "银角鹿带你穿过疏林，它踏过之处长出嫩草。",
+  0
+ ],
+ [
+  "Đôi sừng bạc khẽ sáng khi đến gần nơi có linh thảo ẩn mình.",
+  "Its silver antlers glow faintly as it nears a place where spirit herbs hide.",
+  "靠近灵草藏身之处时，它的银角微微发亮。",
+  0
+ ],
+ [
+  "Ánh sáng dịu từ ngân giác phủ quanh hai người, tạp niệm dần tan.",
+  "Soft light from the silver antlers surrounds you both, and stray thoughts fade away.",
+  "银角的柔光笼罩着你们，杂念渐渐散去。",
+  0
+ ],
+ [
+  "Thực Thiết Thú lững thững đi trước, vừa đi vừa nhai một đọt trúc.",
+  "The Iron-Eater Beast ambles ahead, chewing on a bamboo shoot as it goes.",
+  "食铁兽慢悠悠走在前面，边走边嚼着竹笋。",
+  0
+ ],
+ [
+  "Nó cào lớp đất dưới gốc trúc già, lôi lên một mảnh kim loại lạ rồi ngắm nghía.",
+  "It scratches at the soil under an old bamboo, pulls up a strange piece of metal and studies it.",
+  "它刨开老竹下的泥土，拖出一块奇异的金属端详起来。",
+  0
+ ],
+ [
+  "Nó ngồi phịch xuống bên bạn, bụng phập phồng, tĩnh tọa được một lát thì ngủ quên.",
+  "It flops down beside you, belly rising and falling, and after a moment of meditation falls asleep.",
+  "它一屁股坐在你身边，肚皮起伏，静坐片刻便睡着了。",
+  0
+ ],
+ [
+  "Thanh Ngọc Linh Xà trườn dọc khe suối, vảy ngọc lấp lánh giữa đám rêu.",
+  "The Azure Jade Spirit Snake glides along the stream, its jade scales glinting among the moss.",
+  "青玉灵蛇沿溪涧游走，玉鳞在青苔间闪烁。",
+  0
+ ],
+ [
+  "Nó luồn vào kẽ đá hẹp, một lúc sau mới trở ra với ánh mắt đắc ý.",
+  "It slips into a narrow crack in the rock and comes back out a while later looking pleased.",
+  "它钻进狭窄的石缝，过了一会儿才得意地出来。",
+  0
+ ],
+ [
+  "Linh Xà cuộn quanh phiến đá mát, thủy mộc linh tức chảy chậm như mạch suối ngầm.",
+  "The Spirit Snake coils around a cool slab while water and wood spirit breath flow slowly like an underground spring.",
+  "灵蛇盘在清凉的石板上，水木灵息如地下暗泉缓缓流动。",
+  0
+ ],
+ [
+  "Bạch Trạch vừa đi vừa kể tên những loài linh vật từng sống nơi này.",
+  "Baize walks along, naming the spirit creatures that once lived here.",
+  "白泽边走边说出曾栖居此地的灵物之名。",
+  0
+ ],
+ [
+  "Nó nhớ ra một điển tích cũ, dẫn bạn tới gốc cây có khắc cổ tự.",
+  "It recalls an old tale and leads you to a tree carved with ancient script.",
+  "它想起一则旧典，领你来到刻着古字的树下。",
+  0
+ ],
+ [
+  "Bạch Trạch khẽ giảng một đoạn đạo lý, lòng bạn bỗng sáng ra đôi phần.",
+  "Baize quietly explains a passage of Dao, and your mind suddenly grows a little clearer.",
+  "白泽轻声讲了一段道理，你心中忽然明朗几分。",
+  0
+ ],
+ [
+  "Dạ Ảnh Kiêu lướt qua tán rừng tối, không một tiếng động, chỉ có đôi mắt hổ phách soi đường.",
+  "The Night Shadow Owl glides through the dark canopy without a sound, only its amber eyes lighting the way.",
+  "夜影枭无声掠过幽暗的林冠，唯有琥珀色的双眼照路。",
+  0
+ ],
+ [
+  "Từ trên cao nó thấy một vệt sáng lạ, chao cánh ra hiệu cho bạn.",
+  "From above it spots a strange glimmer and tilts its wings to signal you.",
+  "它在高处望见一道异光，侧翼向你示意。",
+  0
+ ],
+ [
+  "Dạ Ảnh Kiêu đậu trên vai đá canh chừng, đêm khuya trở nên yên ắng lạ thường.",
+  "The Night Shadow Owl keeps watch from a rock shoulder, and the deep night turns strangely quiet.",
+  "夜影枭停在石肩上守望，深夜变得格外宁静。",
+  0
+ ],
+ [
+  "Huyền Dực Bức chao mình quanh vách động, dẫn bạn qua những lối ngầm không ai biết.",
+  "The Mystic Wing Bat swoops around the cave walls, leading you through passages no one knows.",
+  "玄翼蝠绕着洞壁盘旋，带你走过无人知晓的暗道。",
+  0
+ ],
+ [
+  "Nó lắng nghe tiếng vọng trong hang, tìm ra một khoảng rỗng sau vách đá.",
+  "It listens to the echoes in the cave and finds a hollow behind the rock wall.",
+  "它聆听洞中回声，找到石壁后的空洞。",
+  0
+ ],
+ [
+  "Nó treo mình trên mái đá, nhịp thở khẽ khàng hòa vào bóng tối.",
+  "It hangs from the stone ceiling, its faint breathing blending into the darkness.",
+  "它倒挂在石顶上，轻轻的呼吸融入黑暗。",
+  0
+ ],
+ [
+  "Linh Miêu đi trên bờ tường cạnh bạn, đuôi dựng cao, làm như chỉ tình cờ cùng đường.",
+  "The Spirit Cat walks along the wall beside you, tail held high, as if it just happened to be going the same way.",
+  "灵猫走在你身旁的墙头，尾巴高竖，装作只是碰巧同路。",
+  0
+ ],
+ [
+  "Nó ngồi im rất lâu trước một góc tối, rồi thò chân khều ra vật gì lấp lánh.",
+  "It sits still before a dark corner for a long time, then hooks out something glittering with a paw.",
+  "它在暗角前静坐许久，然后伸爪勾出一件闪亮的东西。",
+  0
+ ],
+ [
+  "Linh Miêu cuộn tròn trong lòng bạn, tiếng gừ gừ đều đặn kéo tâm trí về yên tĩnh.",
+  "The Spirit Cat curls up in your lap, its steady purring drawing your mind into calm.",
+  "灵猫蜷在你怀里，均匀的呼噜声让心神归于宁静。",
+  0
+ ],
+ [
+  "Đào Ngột đi trước mở lối, bầy thú quanh vùng đều lặng lẽ tránh xa.",
+  "Taowu walks ahead to clear the way, and the beasts nearby quietly keep their distance.",
+  "梼杌走在前面开路，周围的野兽都悄悄避开。",
+  0
+ ],
+ [
+  "Nó đào tung một gò đất, bên dưới còn sót lại chiến lợi phẩm của ai đó.",
+  "It tears open a mound of earth; someone's old spoils still lie beneath.",
+  "它刨开一座土丘，底下还留着不知谁的战利品。",
+  0
+ ],
+ [
+  "Đào Ngột nằm xuống, hung khí thu lại thành một luồng khí nặng và ấm.",
+  "Taowu lies down, and its fierce aura draws in to a heavy, warm breath.",
+  "梼杌伏下身，凶气收敛成一股沉而温暖的气息。",
+  0
+ ],
+ [
+  "Hỗn Độn trôi bên cạnh bạn như một áng mây, lối đi cũ bỗng thành xa lạ.",
+  "Hundun drifts beside you like a cloud, and a familiar path suddenly feels strange.",
+  "混沌如一片云飘在你身旁，熟悉的路忽然变得陌生。",
+  0
+ ],
+ [
+  "Luồng khí quanh nó xoáy về một hướng, nơi linh vật đang ngủ yên.",
+  "The mist around it swirls toward the place where a spirit object sleeps.",
+  "它周身的气流旋向灵物沉睡之处。",
+  0
+ ],
+ [
+  "Hỗn Độn xoay chậm rãi, thiên địa như trở lại thuở chưa phân.",
+  "Hundun turns slowly, as if heaven and earth had returned to the time before they parted.",
+  "混沌缓缓旋转，天地仿佛回到未分之时。",
+  0
+ ],
+ [
+  "Cùng Kỳ xòe cánh đưa bạn lướt qua vách núi, gió rít bên tai.",
+  "Qiongqi spreads its wings and carries you past the cliffs, wind whistling in your ears.",
+  "穷奇展翅带你掠过山崖，风声在耳边呼啸。",
+  0
+ ],
+ [
+  "Nó hạ cánh trước một hốc đá, gầm khẽ đuổi thứ đang canh giữ bên trong.",
+  "It lands before a rocky hollow and growls to drive off whatever guards it.",
+  "它落在一处石穴前，低吼着赶走里面的守护者。",
+  0
+ ],
+ [
+  "Cùng Kỳ khép cánh che gió cho bạn, ánh mắt vẫn cảnh giác nhìn ra xa.",
+  "Qiongqi folds its wings to shield you from the wind, its eyes still watching the distance.",
+  "穷奇收拢双翼为你挡风，目光仍警惕地望向远处。",
+  0
+ ],
+ [
+  "Thao Thiết vừa đi vừa đánh hơi, chỗ nào có đồ ăn là dừng lại chỗ ấy.",
+  "Taotie sniffs as it walks and stops wherever there is food.",
+  "饕餮边走边嗅，哪里有吃的就停在哪里。",
+  0
+ ],
+ [
+  "Nó nhả ra một vật vừa nuốt nhầm, xem ra không phải thức ăn.",
+  "It spits out something it swallowed by mistake; it does not seem to be food.",
+  "它吐出一件误吞的东西，看来不是食物。",
+  0
+ ],
+ [
+  "Thao Thiết no nê nằm cạnh, linh khí quanh nó bị hút vào rồi tỏa ra đều đặn.",
+  "Well fed, Taotie lies beside you, the spirit energy around it drawn in and released in an even rhythm.",
+  "饱足的饕餮躺在一旁，周围灵气被吸入又均匀散出。",
+  0
+ ],
+ [
+  "Bạch Văn Hổ dạo quanh bụi trúc, bộ lông trắng lẫn vào màn sương mỏng.",
+  "The White-Striped Tiger strolls around the bamboo thicket, its white fur blending into the thin mist.",
+  "白纹虎在竹丛周围踱步，白色的皮毛融入薄雾中。",
+  0
+ ],
+ [
+  "Kim Mao Thử nhẹ nhàng gom những viên sỏi sáng vào bên mép chỗ nằm.",
+  "The Golden-Furred Rat gently gathers shining pebbles along the edge of its bed.",
+  "金毛鼠轻轻把发亮的小石子拢到床边。",
+  0
+ ],
+ [
+  "Tầm Bảo Điêu giấu vài viên đá sáng dưới gối cỏ, chốc chốc lại đếm lại một lượt.",
+  "The Treasure-Seeking Sable hides a few bright stones under its grass pillow and counts them again every so often.",
+  "寻宝貂把几颗亮石藏在草枕下，时不时再数一遍。",
+  0
+ ],
+ [
+  "Thanh Ngưu nằm nhai lại dưới bóng cây, tiếng chuông cổ khẽ rung theo gió.",
+  "The Azure Ox chews its cud in the shade, its neck bell swaying in the wind.",
+  "青牛在树荫下反刍，颈上的铃铛随风轻响。",
+  0
+ ],
+ [
+  "Linh Miêu chọn chỗ cao nhất có nắng, nằm sưởi và giả vờ không thấy ai.",
+  "The Spirit Cat picks the highest sunny spot, basking and pretending to see no one.",
+  "灵猫挑了最高的向阳处晒太阳，装作谁也没看见。",
+  0
+ ],
+ [
+  "Đào Ngột chiếm riêng một góc, nhưng để yên cho lũ thú nhỏ lại gần.",
+  "Taowu claims a corner for itself but lets the smaller beasts come near.",
+  "梼杌独占一角，却任由小兽靠近。",
+  0
+ ],
+ [
+  "Hỗn Độn lơ lửng giữa sân, lá rơi xung quanh cũng xoay chậm theo.",
+  "Hundun floats in the middle of the yard, and the falling leaves slowly turn with it.",
+  "混沌悬在院中，周围的落叶也随它缓缓旋转。",
+  0
+ ],
+ [
+  "Cùng Kỳ đậu trên mái, đôi cánh xếp gọn, mắt dõi ra cổng.",
+  "Qiongqi perches on the roof with its wings folded, watching the gate.",
+  "穷奇停在屋顶，双翼收拢，目光望着大门。",
+  0
+ ],
+ [
+  "Thao Thiết ngủ cạnh máng ăn đã nhẵn bóng.",
+  "Taotie sleeps beside a feeding trough already licked clean.",
+  "饕餮睡在早已舔净的食槽旁。",
+  0
+ ],
+ [
+  "Người ấy bật cười trầm thấp, vằn bạc nơi thái dương ẩn hiện.",
+  "They give a low laugh, silver stripes flickering at the temple.",
+  "那人低声笑了，鬓边银纹若隐若现。",
+  0
+ ],
+ [
+  "Hơi ấm từ người ấy lan sang như bếp lửa đêm đông.",
+  "Warmth spreads from them like a hearth on a winter night.",
+  "暖意从那人身上传来，如冬夜的炉火。",
+  0
+ ],
+ [
+  "Người ấy lục trong tay áo, chìa ra một viên đá nhỏ nói là để dành cho ngươi.",
+  "They rummage in a sleeve and hold out a small stone, saying it was saved for you.",
+  "那人在袖中翻找，递出一颗小石子，说是特意留给你的。",
+  0
+ ],
+ [
+  "Tia điện tím lách tách nơi đầu ngón tay, người ấy vội giấu đi.",
+  "Purple sparks crackle at their fingertips, and they hurry to hide them.",
+  "紫电在那人指尖噼啪作响，又被匆忙藏起。",
+  0
+ ],
+ [
+  "Người ấy nói chậm rãi, từng lời vững như bước chân trên đất.",
+  "They speak slowly, each word as steady as a step on firm ground.",
+  "那人说话很慢，字字稳如踏在大地上的脚步。",
+  0
+ ],
+ [
+  "Đốm lửa nhỏ đậu trên vai áo người ấy rồi lặng lẽ tắt.",
+  "A small ember lands on their shoulder and quietly goes out.",
+  "一点火星落在那人肩头，悄然熄灭。",
+  0
+ ],
+ [
+  "Người ấy đẩy sang phía ngươi nửa phần bánh đã giấu từ sáng.",
+  "They push half a cake toward you, hidden away since morning.",
+  "那人把从早上藏到现在的半块饼推到你面前。",
+  0
+ ],
+ [
+  "Người ấy quay mặt đi, nhưng tay áo vẫn khẽ chạm tay ngươi.",
+  "They look away, but their sleeve still brushes your hand.",
+  "那人别过脸去，衣袖却仍轻轻碰着你的手。",
+  0
+ ],
+ [
+  "Khí thế hung hãn quanh người ấy dịu lại khi nhìn ngươi.",
+  "The ferocity around them softens when they look at you.",
+  "望向你时，那人周身的凶气柔和了下来。",
+  0
+ ],
+ [
+  "Lời người ấy khó hiểu như sương, nhưng ngươi nghe ra sự dịu dàng.",
+  "Their words are as hard to grasp as mist, yet you hear the gentleness in them.",
+  "那人的话如雾般难懂，你却听出了其中的温柔。",
+  0
+ ],
+ [
+  "Người ấy nhếch môi, đôi cánh sau lưng khẽ động.",
+  "They curl a lip, the wings behind them stirring slightly.",
+  "那人微微勾唇，背后的双翼轻轻一动。",
+  0
+ ],
+ [
+  "Người ấy gắp thức ăn cho ngươi trước, một chuyện rất hiếm.",
+  "They serve you food first, which is a very rare thing.",
+  "那人先给你夹菜，这可是极少见的事。",
+  0
+ ],
+ [
+  "Bạn gãi nhẹ giữa hai tai Linh Miêu. Nó lim dim mắt, tiếng gừ gừ khe khẽ vang lên trong đêm.",
+  "You gently scratch between the Spirit Cat's ears. It half closes its eyes, and a soft purr rises in the night.",
+  "你轻挠灵猫双耳之间。它眯起眼睛，夜里响起细细的呼噜声。",
+  0
+ ],
+ [
+  "Bạn chạm vào vành tai mỏng. Đôi tai giật nhẹ, rồi Linh Miêu dụi đầu vào tay bạn như ra lệnh làm tiếp.",
+  "You touch the thin edge of its ear. The ear twitches, then the Spirit Cat butts its head against your hand as if ordering you to go on.",
+  "你碰了碰薄薄的耳廓。耳朵轻轻一抖，灵猫便用头蹭你的手，仿佛命令你继续。",
+  0
+ ],
+ [
+  "Bạn vuốt dọc chiếc đuôi mềm như nhung. Linh Miêu quấn đuôi quanh cổ tay bạn, mặt vẫn ngoảnh đi chỗ khác.",
+  "You stroke its velvety tail. The Spirit Cat wraps the tail around your wrist, still looking the other way.",
+  "你抚过那条丝绒般的尾巴。灵猫用尾巴缠住你的手腕，脸却仍转向别处。",
+  0
+ ],
+ [
+  "Duyên ngộ: {t}",
+  "Rare insight: {t}",
+  "缘悟：{t}",
+  1
+ ],
+ [
+  "May mắn nhận {name} từ bảng rơi loài.",
+  "Luckily received {name} from the species drop table.",
+  "幸运地从物种掉落表中获得了{name}。",
+  1
+ ]
+]

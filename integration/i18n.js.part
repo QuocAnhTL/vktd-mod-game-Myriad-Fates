@@ -223,7 +223,20 @@ const vktI18n = (() => {
     return out;
   }
   const nameOf = (id, n) => people && typeof n?.ten === 'string' ? people.of(id, n) : String(n?.ten || '');
+  // RC92: phần điền vào câu mẫu có khi là nhiều câu nối nhau ("Duyên ngộ +4%. Linh thạch +900; Thần thức +1."), và câu mẫu quá chung như "{name} ×{n}" nuốt cả chuỗi.
+  // Dịch cả chuỗi mà vẫn còn chữ tiếng Việt thì tách từng câu, rồi từng vế "; ", chỉ nhận khi còn ít chữ tiếng Việt hơn. Không áp dụng ở ngoài cùng (depth 0) để không đụng văn bản của game.
+  const vietLeft = s => (s.match(DIACRITIC_ALL) || []).length;
   function tx(text, depth = 0) {
+    const whole = txWhole(text, depth);
+    if (depth < 1 || typeof whole !== 'string' || lang === 'vi' || whole.length > 900 || !DIACRITIC.test(whole)) return whole;
+    const [, a, core, b] = /^(\s*)([\s\S]*?)(\s*)$/.exec(text);
+    let segs = core.split(/(?<=[.%])\s+(?=\p{Lu})/u), glue = ' ', tail = '';
+    if (segs.length < 2 && core.includes('; ')) { tail = core.endsWith('.') ? '.' : ''; segs = (tail ? core.slice(0, -1) : core).split('; '); glue = '; '; }
+    if (segs.length < 2 || segs.length > 16) return whole;
+    const joined = a + segs.map(s => tx(s, Math.min(depth, 2))).join(glue) + tail + b;
+    return vietLeft(joined) < vietLeft(whole) ? joined : whole;
+  }
+  function txWhole(text, depth) {
     if (lang === 'vi' || typeof text !== 'string' || !text) return text;
     if (!maps) buildMaps();
     const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(text);

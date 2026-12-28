@@ -658,5 +658,95 @@
     "tinh": "Kim Mao Thử tu luyện thành hình người, nàng mang linh tức của yêu tộc, thân phận là linh thú đồng hành. Dung mạo tùy tuổi, cảnh giới và Định Nhan.",
     "muon": "Nàng mong được đồng hành và tu luyện cùng người đã kết linh khế.",
     "loi_gap": "Nàng khẽ hành lễ, hơi thở còn mang khí tức của Kim Mao Thử."
+  },
+  {
+    "id": "npc.van_kiep_tien_tai_da_anh_kieu_nam",
+    "loai": "qua_duong",
+    "goi": "nam linh thú Dạ Ảnh Kiêu hóa hình",
+    "ngoi": "chàng",
+    "gioi_tinh": "nam",
+    "tuoi": [
+      18,
+      30
+    ],
+    "pham_chat": "thien_tai",
+    "tinh": "Dạ Ảnh Kiêu tu luyện thành hình người, chàng mang linh tức của yêu tộc, thân phận là linh thú đồng hành. Dung mạo tùy tuổi, cảnh giới và Định Nhan.",
+    "muon": "Chàng mong được đồng hành và tu luyện cùng người đã kết linh khế.",
+    "loi_gap": "Chàng khẽ hành lễ, hơi thở còn mang khí tức của Dạ Ảnh Kiêu."
+  },
+  {
+    "id": "npc.van_kiep_tien_tai_da_anh_kieu_nu",
+    "loai": "qua_duong",
+    "goi": "nữ linh thú Dạ Ảnh Kiêu hóa hình",
+    "ngoi": "nàng",
+    "gioi_tinh": "nu",
+    "tuoi": [
+      18,
+      30
+    ],
+    "pham_chat": "thien_tai",
+    "tinh": "Dạ Ảnh Kiêu tu luyện thành hình người, nàng mang linh tức của yêu tộc, thân phận là linh thú đồng hành. Dung mạo tùy tuổi, cảnh giới và Định Nhan.",
+    "muon": "Nàng mong được đồng hành và tu luyện cùng người đã kết linh khế.",
+    "loi_gap": "Nàng khẽ hành lễ, hơi thở còn mang khí tức của Dạ Ảnh Kiêu."
+  },
+  {
+    "id": "npc.van_kiep_tien_tai_huyen_duc_buc_nam",
+    "loai": "qua_duong",
+    "goi": "nam linh thú Huyền Dực Bức hóa hình",
+    "ngoi": "chàng",
+    "gioi_tinh": "nam",
+    "tuoi": [
+      18,
+      30
+    ],
+    "pham_chat": "thien_tai",
+    "tinh": "Huyền Dực Bức tu luyện thành hình người, chàng mang linh tức của yêu tộc, thân phận là linh thú đồng hành. Dung mạo tùy tuổi, cảnh giới và Định Nhan.",
+    "muon": "Chàng mong được đồng hành và tu luyện cùng người đã kết linh khế.",
+    "loi_gap": "Chàng khẽ hành lễ, hơi thở còn mang khí tức của Huyền Dực Bức."
+  },
+  {
+    "id": "npc.van_kiep_tien_tai_huyen_duc_buc_nu",
+    "loai": "qua_duong",
+    "goi": "nữ linh thú Huyền Dực Bức hóa hình",
+    "ngoi": "nàng",
+    "gioi_tinh": "nu",
+    "tuoi": [
+      18,
+      30
+    ],
+    "pham_chat": "thien_tai",
+    "tinh": "Huyền Dực Bức tu luyện thành hình người, nàng mang linh tức của yêu tộc, thân phận là linh thú đồng hành. Dung mạo tùy tuổi, cảnh giới và Định Nhan.",
+    "muon": "Nàng mong được đồng hành và tu luyện cùng người đã kết linh khế.",
+    "loi_gap": "Nàng khẽ hành lễ, hơi thở còn mang khí tức của Huyền Dực Bức."
+  },
+  {
+    "id": "npc.van_kiep_tien_tai_linh_mieu_nam",
+    "loai": "qua_duong",
+    "goi": "nam linh thú Linh Miêu hóa hình",
+    "ngoi": "chàng",
+    "gioi_tinh": "nam",
+    "tuoi": [
+      18,
+      30
+    ],
+    "pham_chat": "thien_tai",
+    "tinh": "Linh Miêu tu luyện thành hình người, chàng mang linh tức của yêu tộc, thân phận là linh thú đồng hành. Dung mạo tùy tuổi, cảnh giới và Định Nhan.",
+    "muon": "Chàng mong được đồng hành và tu luyện cùng người đã kết linh khế.",
+    "loi_gap": "Chàng khẽ hành lễ, hơi thở còn mang khí tức của Linh Miêu."
+  },
+  {
+    "id": "npc.van_kiep_tien_tai_linh_mieu_nu",
+    "loai": "qua_duong",
+    "goi": "nữ linh thú Linh Miêu hóa hình",
+    "ngoi": "nàng",
+    "gioi_tinh": "nu",
+    "tuoi": [
+      18,
+      30
+    ],
+    "pham_chat": "thien_tai",
+    "tinh": "Linh Miêu tu luyện thành hình người, nàng mang linh tức của yêu tộc, thân phận là linh thú đồng hành. Dung mạo tùy tuổi, cảnh giới và Định Nhan.",
+    "muon": "Nàng mong được đồng hành và tu luyện cùng người đã kết linh khế.",
+    "loi_gap": "Nàng khẽ hành lễ, hơi thở còn mang khí tức của Linh Miêu."
   }
 ]

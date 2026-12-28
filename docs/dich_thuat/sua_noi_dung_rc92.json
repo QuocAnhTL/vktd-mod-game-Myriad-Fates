@@ -1,0 +1,242 @@
+[
+ [
+  "mods/van_kiep_tien_tai/npc/van_kiep_tien_tai_linh_thu.yaml",
+  "npc.van_kiep_tien_tai_da_anh_kieu_nam",
+  "goi",
+  "nam linh thú Dạ Ảnh Kiêu hóa hình",
+  "male Night Shadow Owl spirit beast in human form",
+  "化形的雄性夜影枭灵兽"
+ ],
+ [
+  "mods/van_kiep_tien_tai/npc/van_kiep_tien_tai_linh_thu.yaml",
+  "npc.van_kiep_tien_tai_da_anh_kieu_nam",
+  "ngoi",
+  "chàng",
+  "he",
+  "他"
+ ],
+ [
+  "mods/van_kiep_tien_tai/npc/van_kiep_tien_tai_linh_thu.yaml",
+  "npc.van_kiep_tien_tai_da_anh_kieu_nam",
+  "tinh",
+  "Dạ Ảnh Kiêu tu luyện thành hình người, chàng mang linh tức của yêu tộc, thân phận là linh thú đồng hành. Dung mạo tùy tuổi, cảnh giới và Định Nhan.",
+  "The Night Shadow Owl has cultivated into human form. He bears the spirit breath of the demon race and is a companion spirit beast. His appearance depends on his age, realm, and Visage Fixing.",
+  "夜影枭修炼成人形，他身怀妖族灵息，身份是同行的灵兽。容貌随年龄、境界与定颜而定。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/npc/van_kiep_tien_tai_linh_thu.yaml",
+  "npc.van_kiep_tien_tai_da_anh_kieu_nam",
+  "muon",
+  "Chàng mong được đồng hành và tu luyện cùng người đã kết linh khế.",
+  "He hopes to travel and cultivate alongside the one with whom he forged a spirit pact.",
+  "他希望与结下灵契之人同行并一同修炼。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/npc/van_kiep_tien_tai_linh_thu.yaml",
+  "npc.van_kiep_tien_tai_da_anh_kieu_nam",
+  "loi_gap",
+  "Chàng khẽ hành lễ, hơi thở còn mang khí tức của Dạ Ảnh Kiêu.",
+  "He bows lightly, his breath still carrying the aura of the Night Shadow Owl.",
+  "他微微行礼，吐息间仍带着夜影枭的气息。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/npc/van_kiep_tien_tai_linh_thu.yaml",
+  "npc.van_kiep_tien_tai_da_anh_kieu_nu",
+  "goi",
+  "nữ linh thú Dạ Ảnh Kiêu hóa hình",
+  "female Night Shadow Owl spirit beast in human form",
+  "化形的雌性夜影枭灵兽"
+ ],
+ [
+  "mods/van_kiep_tien_tai/npc/van_kiep_tien_tai_linh_thu.yaml",
+  "npc.van_kiep_tien_tai_da_anh_kieu_nu",
+  "ngoi",
+  "nàng",
+  "she",
+  "她"
+ ],
+ [
+  "mods/van_kiep_tien_tai/npc/van_kiep_tien_tai_linh_thu.yaml",
+  "npc.van_kiep_tien_tai_da_anh_kieu_nu",
+  "tinh",
+  "Dạ Ảnh Kiêu tu luyện thành hình người, nàng mang linh tức của yêu tộc, thân phận là linh thú đồng hành. Dung mạo tùy tuổi, cảnh giới và Định Nhan.",
+  "The Night Shadow Owl has cultivated into human form. She bears the spirit breath of the demon race and is a companion spirit beast. Her appearance depends on her age, realm, and Visage Fixing.",
+  "夜影枭修炼成人形，她身怀妖族灵息，身份是同行的灵兽。容貌随年龄、境界与定颜而定。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/npc/van_kiep_tien_tai_linh_thu.yaml",
+  "npc.van_kiep_tien_tai_da_anh_kieu_nu",
+  "muon",
+  "Nàng mong được đồng hành và tu luyện cùng người đã kết linh khế.",
+  "She hopes to travel and cultivate alongside the one with whom she forged a spirit pact.",
+  "她希望与结下灵契之人同行并一同修炼。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/npc/van_kiep_tien_tai_linh_thu.yaml",
+  "npc.van_kiep_tien_tai_da_anh_kieu_nu",
+  "loi_gap",
+  "Nàng khẽ hành lễ, hơi thở còn mang khí tức của Dạ Ảnh Kiêu.",
+  "She bows lightly, her breath still carrying the aura of the Night Shadow Owl.",
+  "她微微行礼，吐息间仍带着夜影枭的气息。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/npc/van_kiep_tien_tai_linh_thu.yaml",
+  "npc.van_kiep_tien_tai_huyen_duc_buc_nam",
+  "goi",
+  "nam linh thú Huyền Dực Bức hóa hình",
+  "male Mystic Wing Bat spirit beast in human form",
+  "化形的雄性玄翼蝠灵兽"
+ ],
+ [
+  "mods/van_kiep_tien_tai/npc/van_kiep_tien_tai_linh_thu.yaml",
+  "npc.van_kiep_tien_tai_huyen_duc_buc_nam",
+  "ngoi",
+  "chàng",
+  "he",
+  "他"
+ ],
+ [
+  "mods/van_kiep_tien_tai/npc/van_kiep_tien_tai_linh_thu.yaml",
+  "npc.van_kiep_tien_tai_huyen_duc_buc_nam",
+  "tinh",
+  "Huyền Dực Bức tu luyện thành hình người, chàng mang linh tức của yêu tộc, thân phận là linh thú đồng hành. Dung mạo tùy tuổi, cảnh giới và Định Nhan.",
+  "The Mystic Wing Bat has cultivated into human form. He bears the spirit breath of the demon race and is a companion spirit beast. His appearance depends on his age, realm, and Visage Fixing.",
+  "玄翼蝠修炼成人形，他身怀妖族灵息，身份是同行的灵兽。容貌随年龄、境界与定颜而定。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/npc/van_kiep_tien_tai_linh_thu.yaml",
+  "npc.van_kiep_tien_tai_huyen_duc_buc_nam",
+  "muon",
+  "Chàng mong được đồng hành và tu luyện cùng người đã kết linh khế.",
+  "He hopes to travel and cultivate alongside the one with whom he forged a spirit pact.",
+  "他希望与结下灵契之人同行并一同修炼。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/npc/van_kiep_tien_tai_linh_thu.yaml",
+  "npc.van_kiep_tien_tai_huyen_duc_buc_nam",
+  "loi_gap",
+  "Chàng khẽ hành lễ, hơi thở còn mang khí tức của Huyền Dực Bức.",
+  "He bows lightly, his breath still carrying the aura of the Mystic Wing Bat.",
+  "他微微行礼，吐息间仍带着玄翼蝠的气息。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/npc/van_kiep_tien_tai_linh_thu.yaml",
+  "npc.van_kiep_tien_tai_huyen_duc_buc_nu",
+  "goi",
+  "nữ linh thú Huyền Dực Bức hóa hình",
+  "female Mystic Wing Bat spirit beast in human form",
+  "化形的雌性玄翼蝠灵兽"
+ ],
+ [
+  "mods/van_kiep_tien_tai/npc/van_kiep_tien_tai_linh_thu.yaml",
+  "npc.van_kiep_tien_tai_huyen_duc_buc_nu",
+  "ngoi",
+  "nàng",
+  "she",
+  "她"
+ ],
+ [
+  "mods/van_kiep_tien_tai/npc/van_kiep_tien_tai_linh_thu.yaml",
+  "npc.van_kiep_tien_tai_huyen_duc_buc_nu",
+  "tinh",
+  "Huyền Dực Bức tu luyện thành hình người, nàng mang linh tức của yêu tộc, thân phận là linh thú đồng hành. Dung mạo tùy tuổi, cảnh giới và Định Nhan.",
+  "The Mystic Wing Bat has cultivated into human form. She bears the spirit breath of the demon race and is a companion spirit beast. Her appearance depends on her age, realm, and Visage Fixing.",
+  "玄翼蝠修炼成人形，她身怀妖族灵息，身份是同行的灵兽。容貌随年龄、境界与定颜而定。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/npc/van_kiep_tien_tai_linh_thu.yaml",
+  "npc.van_kiep_tien_tai_huyen_duc_buc_nu",
+  "muon",
+  "Nàng mong được đồng hành và tu luyện cùng người đã kết linh khế.",
+  "She hopes to travel and cultivate alongside the one with whom she forged a spirit pact.",
+  "她希望与结下灵契之人同行并一同修炼。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/npc/van_kiep_tien_tai_linh_thu.yaml",
+  "npc.van_kiep_tien_tai_huyen_duc_buc_nu",
+  "loi_gap",
+  "Nàng khẽ hành lễ, hơi thở còn mang khí tức của Huyền Dực Bức.",
+  "She bows lightly, her breath still carrying the aura of the Mystic Wing Bat.",
+  "她微微行礼，吐息间仍带着玄翼蝠的气息。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/npc/van_kiep_tien_tai_linh_thu.yaml",
+  "npc.van_kiep_tien_tai_linh_mieu_nam",
+  "goi",
+  "nam linh thú Linh Miêu hóa hình",
+  "male Spirit Cat spirit beast in human form",
+  "化形的雄性灵猫灵兽"
+ ],
+ [
+  "mods/van_kiep_tien_tai/npc/van_kiep_tien_tai_linh_thu.yaml",
+  "npc.van_kiep_tien_tai_linh_mieu_nam",
+  "ngoi",
+  "chàng",
+  "he",
+  "他"
+ ],
+ [
+  "mods/van_kiep_tien_tai/npc/van_kiep_tien_tai_linh_thu.yaml",
+  "npc.van_kiep_tien_tai_linh_mieu_nam",
+  "tinh",
+  "Linh Miêu tu luyện thành hình người, chàng mang linh tức của yêu tộc, thân phận là linh thú đồng hành. Dung mạo tùy tuổi, cảnh giới và Định Nhan.",
+  "The Spirit Cat has cultivated into human form. He bears the spirit breath of the demon race and is a companion spirit beast. His appearance depends on his age, realm, and Visage Fixing.",
+  "灵猫修炼成人形，他身怀妖族灵息，身份是同行的灵兽。容貌随年龄、境界与定颜而定。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/npc/van_kiep_tien_tai_linh_thu.yaml",
+  "npc.van_kiep_tien_tai_linh_mieu_nam",
+  "muon",
+  "Chàng mong được đồng hành và tu luyện cùng người đã kết linh khế.",
+  "He hopes to travel and cultivate alongside the one with whom he forged a spirit pact.",
+  "他希望与结下灵契之人同行并一同修炼。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/npc/van_kiep_tien_tai_linh_thu.yaml",
+  "npc.van_kiep_tien_tai_linh_mieu_nam",
+  "loi_gap",
+  "Chàng khẽ hành lễ, hơi thở còn mang khí tức của Linh Miêu.",
+  "He bows lightly, his breath still carrying the aura of the Spirit Cat.",
+  "他微微行礼，吐息间仍带着灵猫的气息。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/npc/van_kiep_tien_tai_linh_thu.yaml",
+  "npc.van_kiep_tien_tai_linh_mieu_nu",
+  "goi",
+  "nữ linh thú Linh Miêu hóa hình",
+  "female Spirit Cat spirit beast in human form",
+  "化形的雌性灵猫灵兽"
+ ],
+ [
+  "mods/van_kiep_tien_tai/npc/van_kiep_tien_tai_linh_thu.yaml",
+  "npc.van_kiep_tien_tai_linh_mieu_nu",
+  "ngoi",
+  "nàng",
+  "she",
+  "她"
+ ],
+ [
+  "mods/van_kiep_tien_tai/npc/van_kiep_tien_tai_linh_thu.yaml",
+  "npc.van_kiep_tien_tai_linh_mieu_nu",
+  "tinh",
+  "Linh Miêu tu luyện thành hình người, nàng mang linh tức của yêu tộc, thân phận là linh thú đồng hành. Dung mạo tùy tuổi, cảnh giới và Định Nhan.",
+  "The Spirit Cat has cultivated into human form. She bears the spirit breath of the demon race and is a companion spirit beast. Her appearance depends on her age, realm, and Visage Fixing.",
+  "灵猫修炼成人形，她身怀妖族灵息，身份是同行的灵兽。容貌随年龄、境界与定颜而定。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/npc/van_kiep_tien_tai_linh_thu.yaml",
+  "npc.van_kiep_tien_tai_linh_mieu_nu",
+  "muon",
+  "Nàng mong được đồng hành và tu luyện cùng người đã kết linh khế.",
+  "She hopes to travel and cultivate alongside the one with whom she forged a spirit pact.",
+  "她希望与结下灵契之人同行并一同修炼。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/npc/van_kiep_tien_tai_linh_thu.yaml",
+  "npc.van_kiep_tien_tai_linh_mieu_nu",
+  "loi_gap",
+  "Nàng khẽ hành lễ, hơi thở còn mang khí tức của Linh Miêu.",
+  "She bows lightly, her breath still carrying the aura of the Spirit Cat.",
+  "她微微行礼，吐息间仍带着灵猫的气息。"
+ ]
+]

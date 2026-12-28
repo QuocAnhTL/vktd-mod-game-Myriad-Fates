@@ -1,24 +1,24 @@
 {
   "schema": 1,
   "id": "van_kiep_tien_tai",
-  "version": "2.0.0-beta.2-rc.91",
-  "released": "2026-12-27",
+  "version": "2.0.0-beta.2-rc.92",
+  "released": "2026-12-28",
   "min_game": "0.3.3",
-  "notes": "Sửa lỗi \"đang tạm tắt vì lỗi\" ở mọi nút khi một chỉ số của nhân vật bị âm; báo lỗi kèm lý do game ghi và danh sách mod.",
+  "notes": "Song tu với linh thú nào cũng có thưởng riêng; khí huyết, linh lực tối đa từ duyên ngộ cộng thật; thêm loài Linh Miêu.",
   "changelog": [
+    "Song tu với linh thú nào cũng có thưởng riêng: một phần chắc chắn có và một duyên ngộ hiếm, xem ngay trên nút Song Tu Tâm Khế.",
+    "Khí huyết, linh lực tối đa từ duyên ngộ nay cộng thật vào chỉ số (tính cả số đã tích ở save cũ); tâm đắc đồng tu cho thêm tu vi khi song tu.",
+    "Linh Miêu được nhận là một loài riêng, có Tri Giác, đồng hành, nơi ở, trò chuyện (chưa có tranh).",
+    "Xích Diễm Câu từ bậc 5 và Bạch Hạc Linh từ bậc 6 tặng quà được trở lại.",
     "Sửa lỗi \"Mod Vạn Kiếp · Tiên Duyên đang tạm tắt vì lỗi\" hiện ở mọi nút: một chỉ số của nhân vật bị âm (do game hay mod khác) làm game tắt nhầm Tiên Duyên.",
-    "Báo lỗi sao chép kèm lý do game ghi, chỉ số đang hỏng và danh sách mod đang bật.",
-    "Thêm 88 tranh: Bệnh Kiều Ẩn Nhẫn và Điên Cuồng, Duyên mộng, Dịch Ước, hậu truyện Tà Mạch, Đại hôn, Ngự Trù, Khai Tông. Tranh tải từ mạng, gói vẫn khoảng 20 MB.",
-    "Dịch Ước và hậu truyện Tà Mạch hiện tranh ngay khi đang chờ bạn chọn; tranh tặng món nằm ở thẻ Tặng NPC.",
-    "Bản tiếng Anh, tiếng Trung: mod không còn dịch nửa chừng nhật ký cập nhật của game.",
-    "Chế độ kín đáo (Cấu hình → Mods, mặc định tắt): che tranh hở, tranh ôm, gối đùi và tranh tù binh; lời kể và tính năng giữ nguyên."
+    "Báo lỗi sao chép kèm lý do game ghi, chỉ số đang hỏng và danh sách mod đang bật."
   ],
   "page": "https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates",
   "packages": {
     "install": {
       "url": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/tien_duyen_cai_dat.zip",
-      "size": 19977560,
-      "sha256": "49ace18dda0ac19230b97f0d1e76a09523a1322b97a0edb50c410a6755cb8368"
+      "size": 19993506,
+      "sha256": "55186b7159bdf60accea9b90d95dea3a0ceefc472ed68ec7ee62689bf258b6d6"
     }
   },
   "previous": []

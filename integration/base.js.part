@@ -3481,6 +3481,20 @@
     cam_ly: {wander:'Cẩm Lý đưa bạn dạo quanh hồ sen dưới ánh trăng.',treasure:'Cẩm Lý lượn qua khe đá dưới đáy nước, tìm vật phát sáng.',meditate:'Hai người nhìn mặt hồ yên tĩnh, cùng điều hòa hơi thở.'},
     thanh_dieu: {wander:'Thanh Điểu bay qua những mảng mây sớm, dẫn lối bên sườn núi.',treasure:'Đôi mắt Thanh Điểu phát hiện vật lạ giữa tán cây.',meditate:'Tiếng gió vờn qua cánh Thanh Điểu đưa tâm trí về tĩnh tại.'},
     bach_van_ho: {wander:'Bạch Văn Hổ dạo bước bên rừng trúc, chốc chốc quay lại chờ bạn.',treasure:'Hổ trắng đánh hơi dấu chân cũ dọc vách đá.',meditate:'Linh hổ nằm yên cạnh bạn, linh tức chầm chậm hòa theo hơi thở.'},
+    ngoc_tho: {wander:'Ngọc Thố nhảy từng bước ngắn trên lối trăng, thỉnh thoảng dừng lại đợi bạn.',treasure:'Nó vểnh tai nghe ngóng, rồi bới nhẹ lớp cỏ nơi có mùi linh dược.',meditate:'Ngọc Thố ngồi cạnh cối ngọc, nhịp thở đều đều như tiếng chày giã thuốc.'},
+    bach_hac: {wander:'Bạch Hạc bay thấp trên mặt hồ, bóng trắng dẫn bạn qua làn sương sớm.',treasure:'Nó sải bước dọc bờ nước, dùng mỏ khẽ gạt những phiến đá có ánh linh quang.',meditate:'Bạch Hạc đứng một chân bên bạn, linh tức thanh khiết như gió trên đỉnh núi.'},
+    ngan_nguyet_lang: {wander:'Ngân Nguyệt Lang sánh bước cùng bạn qua thảo nguyên, bộ lông bạc loang ánh trăng.',treasure:'Nó cúi mũi lần theo một mùi hương cũ, dừng lại trước hốc đá kín.',meditate:'Ngân Nguyệt Lang nằm canh bên cạnh, để bạn yên lòng hấp thu nguyệt hoa.'},
+    ngan_giac_loc: {wander:'Ngân Giác Lộc đưa bạn qua rừng thưa, cỏ non mọc lên nơi nó vừa bước.',treasure:'Đôi sừng bạc khẽ sáng khi đến gần nơi có linh thảo ẩn mình.',meditate:'Ánh sáng dịu từ ngân giác phủ quanh hai người, tạp niệm dần tan.'},
+    thuc_thiet_thu: {wander:'Thực Thiết Thú lững thững đi trước, vừa đi vừa nhai một đọt trúc.',treasure:'Nó cào lớp đất dưới gốc trúc già, lôi lên một mảnh kim loại lạ rồi ngắm nghía.',meditate:'Nó ngồi phịch xuống bên bạn, bụng phập phồng, tĩnh tọa được một lát thì ngủ quên.'},
+    thanh_ngoc_linh_xa: {wander:'Thanh Ngọc Linh Xà trườn dọc khe suối, vảy ngọc lấp lánh giữa đám rêu.',treasure:'Nó luồn vào kẽ đá hẹp, một lúc sau mới trở ra với ánh mắt đắc ý.',meditate:'Linh Xà cuộn quanh phiến đá mát, thủy mộc linh tức chảy chậm như mạch suối ngầm.'},
+    bach_trach: {wander:'Bạch Trạch vừa đi vừa kể tên những loài linh vật từng sống nơi này.',treasure:'Nó nhớ ra một điển tích cũ, dẫn bạn tới gốc cây có khắc cổ tự.',meditate:'Bạch Trạch khẽ giảng một đoạn đạo lý, lòng bạn bỗng sáng ra đôi phần.'},
+    da_anh_kieu: {wander:'Dạ Ảnh Kiêu lướt qua tán rừng tối, không một tiếng động, chỉ có đôi mắt hổ phách soi đường.',treasure:'Từ trên cao nó thấy một vệt sáng lạ, chao cánh ra hiệu cho bạn.',meditate:'Dạ Ảnh Kiêu đậu trên vai đá canh chừng, đêm khuya trở nên yên ắng lạ thường.'},
+    huyen_duc_buc: {wander:'Huyền Dực Bức chao mình quanh vách động, dẫn bạn qua những lối ngầm không ai biết.',treasure:'Nó lắng nghe tiếng vọng trong hang, tìm ra một khoảng rỗng sau vách đá.',meditate:'Nó treo mình trên mái đá, nhịp thở khẽ khàng hòa vào bóng tối.'},
+    linh_mieu: {wander:'Linh Miêu đi trên bờ tường cạnh bạn, đuôi dựng cao, làm như chỉ tình cờ cùng đường.',treasure:'Nó ngồi im rất lâu trước một góc tối, rồi thò chân khều ra vật gì lấp lánh.',meditate:'Linh Miêu cuộn tròn trong lòng bạn, tiếng gừ gừ đều đặn kéo tâm trí về yên tĩnh.'},
+    tu_hung_dao_ngot: {wander:'Đào Ngột đi trước mở lối, bầy thú quanh vùng đều lặng lẽ tránh xa.',treasure:'Nó đào tung một gò đất, bên dưới còn sót lại chiến lợi phẩm của ai đó.',meditate:'Đào Ngột nằm xuống, hung khí thu lại thành một luồng khí nặng và ấm.'},
+    tu_hung_hon_don: {wander:'Hỗn Độn trôi bên cạnh bạn như một áng mây, lối đi cũ bỗng thành xa lạ.',treasure:'Luồng khí quanh nó xoáy về một hướng, nơi linh vật đang ngủ yên.',meditate:'Hỗn Độn xoay chậm rãi, thiên địa như trở lại thuở chưa phân.'},
+    tu_hung_cung_ky: {wander:'Cùng Kỳ xòe cánh đưa bạn lướt qua vách núi, gió rít bên tai.',treasure:'Nó hạ cánh trước một hốc đá, gầm khẽ đuổi thứ đang canh giữ bên trong.',meditate:'Cùng Kỳ khép cánh che gió cho bạn, ánh mắt vẫn cảnh giác nhìn ra xa.'},
+    tu_hung_thao_thiet: {wander:'Thao Thiết vừa đi vừa đánh hơi, chỗ nào có đồ ăn là dừng lại chỗ ấy.',treasure:'Nó nhả ra một vật vừa nuốt nhầm, xem ra không phải thức ăn.',meditate:'Thao Thiết no nê nằm cạnh, linh khí quanh nó bị hút vào rồi tỏa ra đều đặn.'},
     thien_ho: {wander:'Thiên Hồ cùng bạn ngắm trăng bên hồ nước phủ sương.',treasure:'Thiên Hồ khẽ nhìn về một bụi cây có ánh sáng khác lạ.',meditate:'Bầu không khí tĩnh lặng, đuôi hồ khẽ lay theo nhịp thở.'}
   });
 
@@ -3667,7 +3681,7 @@
     const pool=familiarGiftPool(ctx,pet).filter((entry)=>entry && Number(entry.weight)>0 &&
       !!mapGet(ctx.content?.items,entry.id));
     if(!pool.length)return null;
-    const chance=species==='tam_bao_dieu'?0.18:0.10;
+    const chance=species==='tam_bao_dieu'||species==='kim_mao_thu'?0.18:0.10;
     if(Number(h.random())>=chance)return null;
     let roll=Number(h.random())*pool.reduce((sum,entry)=>sum+entry.weight,0);
     let chosen=pool[pool.length-1];
@@ -3689,7 +3703,7 @@
       summary.style.cssText='font-weight:650;margin:4px 0 9px';
       summary.textContent=`Tâm đắc đồng tu: ${Math.max(0,Math.min(99,Math.floor(Number(row?.insight)||0)))}/99 · Số hoạt động: ${Math.max(0,Math.floor(Number(row?.total)||0))}`;
       const note=document.createElement('p');note.style.cssText='font-size:12px;opacity:.86';
-      note.textContent='Tối đa 1 hoạt động/linh thú/tháng; không tiêu lượt Tri Giác. Điểm tâm đắc là nhật ký nội bộ, chưa cộng tu vi. Du ngoạn có thể +1 thân thiết, Tầm bảo có cơ hội được 1 vật phẩm từ bảng rơi gốc của loài. Đây chưa phải du hành trên bản đồ. Chỉ xem không ghi save.';
+      note.textContent='Tối đa 1 hoạt động/linh thú/tháng; không tiêu lượt Tri Giác. Cứ 10 điểm tâm đắc, song tu với chính linh thú ấy được thêm 1% tu vi. Du ngoạn có thể +1 thân thiết, Tầm bảo có cơ hội được 1 vật phẩm từ bảng rơi gốc của loài. Đây chưa phải du hành trên bản đồ. Chỉ xem không ghi save.';
       host.append(summary,note);
       if(history.length){
         const counts={wander:0,treasure:0,meditate:0};
@@ -3757,7 +3771,8 @@
     huyen_duc_buc:'son_dong',da_anh_kieu:'van_dai',thanh_dieu:'van_dai',
     bach_hac:'ho_sen',ngoc_tho:'tinh_vien',thien_ho:'ho_sen',
     ngan_nguyet_lang:'thao_nguyen',ngan_giac_loc:'thao_nguyen',
-    bach_trach:'van_dai',thanh_ngoc_linh_xa:'xa_dong'
+    bach_trach:'van_dai',thanh_ngoc_linh_xa:'xa_dong',linh_mieu:'tinh_vien',
+    tu_hung_dao_ngot:'son_dong',tu_hung_hon_don:'van_dai',tu_hung_cung_ky:'van_dai',tu_hung_thao_thiet:'thach_phu'
   });
   function petResidenceRecommended(species,pet) {
     // Chỉ đổi gợi ý Giao Uyên nếu template ĐÃ LÀ Thanh Lân Giao;
@@ -3997,12 +4012,19 @@
     ngan_giac_loc:'Bộ sừng ngân sắc bắt lấy nắng nhạt, bước chân của nó rất khẽ giữa thảm cỏ.',
     thien_ho:'Thiên Hồ vui vẻ chọn một chỗ có ánh trăng rọi xuống, đuôi khẽ phủ lên lớp lá khô.',
     thuc_thiet_thu:'Thực Thiết Thú kéo một nhánh trúc về góc hiên rồi hài lòng ngồi nhai.',
-    bach_van_ho:'Bạch Vân Hồ dạo quanh bụi trúc, bộ lông trắng lẫn vào màn sương mỏng.',
+    bach_van_ho:'Bạch Văn Hổ dạo quanh bụi trúc, bộ lông trắng lẫn vào màn sương mỏng.',
+    tam_bao_dieu:'Tầm Bảo Điêu giấu vài viên đá sáng dưới gối cỏ, chốc chốc lại đếm lại một lượt.',
+    thanh_nguu:'Thanh Ngưu nằm nhai lại dưới bóng cây, tiếng chuông cổ khẽ rung theo gió.',
+    linh_mieu:'Linh Miêu chọn chỗ cao nhất có nắng, nằm sưởi và giả vờ không thấy ai.',
+    tu_hung_dao_ngot:'Đào Ngột chiếm riêng một góc, nhưng để yên cho lũ thú nhỏ lại gần.',
+    tu_hung_hon_don:'Hỗn Độn lơ lửng giữa sân, lá rơi xung quanh cũng xoay chậm theo.',
+    tu_hung_cung_ky:'Cùng Kỳ đậu trên mái, đôi cánh xếp gọn, mắt dõi ra cổng.',
+    tu_hung_thao_thiet:'Thao Thiết ngủ cạnh máng ăn đã nhẵn bóng.',
     da_anh_kieu:'Dạ Ảnh Kiêu lặng lẽ xếp cánh trên mái đá, mắt vẫn dõi theo khu vườn.',
     bach_hac:'Bạch Hạc đứng nơi bờ nước, đôi cánh khẽ mở rồi khép theo nhịp gió.',
     ngoc_tho:'Ngọc Thố nhặt một chiếc lá thơm, đặt ngay ngắn cạnh nơi nghỉ của mình.',
     thanh_dieu:'Thanh Điểu đậu trên cành cao và ngân một tiếng ngắn báo buổi sớm.',
-    kim_mao_thu:'Kim Mao Thú nhẹ nhàng gom những viên sỏi sáng vào bên mép chỗ nằm.',
+    kim_mao_thu:'Kim Mao Thử nhẹ nhàng gom những viên sỏi sáng vào bên mép chỗ nằm.',
     bach_trach:'Bạch Trạch lặng yên nghe tiếng mây trôi, như đang nhớ một câu chuyện xưa.',
     hoa_nha:'Hỏa Nha nhảy qua mỏm đá ấm, để lại một đốm sáng dịu giữa khu cư trú.',
     huyen_duc_buc:'Huyền Dực Bức khép đôi cánh rồi treo mình nơi mái hang yên tĩnh.'
@@ -4488,7 +4510,13 @@
       thanh_dieu:'Người ấy ngước nhìn trời rồi quay lại tiếp lời.',
       da_anh_kieu:'Đôi mắt hổ phách ánh lên dưới trăng, đôi cánh lông vũ khẽ khép lại.',
       huyen_duc_buc:'Đôi cánh màng tím khẽ khép, ánh trăng lướt qua những đường gân cánh mỏng.',
-      cam_ly:'Làn nước hồ sen gợn sóng, vảy Cẩm Lý ánh cam ngọc dưới ánh trăng.'}[species] || '';
+      cam_ly:'Làn nước hồ sen gợn sóng, vảy Cẩm Lý ánh cam ngọc dưới ánh trăng.',
+      bach_van_ho:'Người ấy bật cười trầm thấp, vằn bạc nơi thái dương ẩn hiện.',xich_diem_cau:'Hơi ấm từ người ấy lan sang như bếp lửa đêm đông.',
+      tam_bao_dieu:'Người ấy lục trong tay áo, chìa ra một viên đá nhỏ nói là để dành cho ngươi.',tu_dien_hau:'Tia điện tím lách tách nơi đầu ngón tay, người ấy vội giấu đi.',
+      thanh_nguu:'Người ấy nói chậm rãi, từng lời vững như bước chân trên đất.',hoa_nha:'Đốm lửa nhỏ đậu trên vai áo người ấy rồi lặng lẽ tắt.',
+      kim_mao_thu:'Người ấy đẩy sang phía ngươi nửa phần bánh đã giấu từ sáng.',linh_mieu:'Người ấy quay mặt đi, nhưng tay áo vẫn khẽ chạm tay ngươi.',
+      tu_hung_dao_ngot:'Khí thế hung hãn quanh người ấy dịu lại khi nhìn ngươi.',tu_hung_hon_don:'Lời người ấy khó hiểu như sương, nhưng ngươi nghe ra sự dịu dàng.',
+      tu_hung_cung_ky:'Người ấy nhếch môi, đôi cánh sau lưng khẽ động.',tu_hung_thao_thiet:'Người ấy gắp thức ăn cho ngươi trước, một chuyện rất hiếm.'}[species] || '';
     if(parts)return {speech:opening+(character?' '+character:''),detail};
     return `${npc.ten || 'Đạo Lữ'}: “${opening}${character?' '+character:''}”${detail?'\n'+detail:''}`;
   }
@@ -5913,6 +5941,7 @@
     ngan_giac_loc: 'Ngân Giác Lộc', ngan_nguyet_lang: 'Ngân Nguyệt Lang', thanh_dieu: 'Thanh Điểu',
     tu_hung_dao_ngot: 'Đào Ngột', tu_hung_hon_don: 'Hỗn Độn',
     tu_hung_cung_ky: 'Cùng Kỳ', tu_hung_thao_thiet: 'Thao Thiết',
+    da_anh_kieu: 'Dạ Ảnh Kiêu', huyen_duc_buc: 'Huyền Dực Bức', linh_mieu: 'Linh Miêu',
     linh_thu: 'Linh thú'
   });
   // 1.9.52: Họa Quyển chỉ đọc. Không gọi modAction, không sửa run/save hoặc tiêu lượt Tri Giác.
@@ -5924,7 +5953,7 @@
     ['chan_dung','Chân dung']
   ]);
   const PET_GALLERY_SPECIES = Object.freeze({
-    ...PET_NPC_SPECIES, da_anh_kieu:'Dạ Ảnh Kiêu', huyen_duc_buc:'Huyền Dực Bức'
+    ...PET_NPC_SPECIES
   });
   const PET_GALLERY_KEYS = Object.freeze(Object.keys(PET_GALLERY_SPECIES)
     .filter((key) => !key.startsWith('tu_hung_') && key !== 'linh_thu')
@@ -6420,6 +6449,8 @@
     if (identity.includes('thanh_ngoc_linh_xa') || identity.includes('thanh ngoc linh xa')
       || identity.includes('thanh_lan_giao') || identity.includes('thanh lan giao')) return 'thanh_ngoc_linh_xa';
     if (isFoxFamiliar(ctx || {}, familiar)) return 'thien_ho';
+    // RC92: dòng Linh Miêu của game (Mặc Ngọc → Tam Mệnh → Lục Mệnh → Cửu Mệnh Huyền Miêu) trước đây không được nhận loài nào. Chưa có tranh, lời kể và thưởng đã đủ.
+    if (/^enemy\.(?:[a-z_]*_)?(?:linh|huyen)_mieu$/.test(speciesTemplate)) return 'linh_mieu';
     // Existing addon claims take precedence; never hijack another mod's exact template registration.
     const addonSpecies = petAddonByTemplate.get(familiar.template);
     if (addonSpecies) return addonSpecies;
@@ -7763,7 +7794,19 @@
 
   // Lấy quà từ đúng bảng rơi của tộc / họ / khuôn linh thú trong dữ liệu đang nạp.
   // Không tự khai báo vật phẩm: mọi ID đều phải tồn tại trong tt.content.items.
+  // RC92: bảng rơi của game chia theo bậc, nên có loài hết quà đúng lúc hóa hình (Xích Diễm Câu từ bậc 5, Bạch Hạc Linh từ bậc 6), vài ấu thú thì không có bảng nào.
+  // Trống ở bậc hiện tại thì lấy bậc gần nhất bên dưới, rồi bên trên; vẫn trống thì hỏi khuôn khác cùng dòng tiến hóa.
   function familiarGiftPool(ctx, familiar) {
+    if (!familiar?.template) return [];
+    const realm = Math.max(0, Math.min(12, Math.floor(Number(familiar.realm) || 0)));
+    const order = [realm, ...Array.from({ length: realm }, (_, k) => realm - 1 - k), ...Array.from({ length: 12 - realm }, (_, k) => realm + 1 + k)];
+    for (const template of [familiar.template, ...petLineage(familiar.template)]) for (const r of order) {
+      const pool = familiarGiftPoolOf(ctx, { ...familiar, template, realm: r });
+      if (pool.length) return pool;
+    }
+    return [];
+  }
+  function familiarGiftPoolOf(ctx, familiar) {
     const content = ctx.content || {};
     const items = content.items;
     const enemy = mapGet(content.enemies, familiar?.template);
@@ -8608,15 +8651,67 @@
     return 0.1 * Math.pow(0.1, Math.min(level, 30));
   }
 
-  // Tỷ lệ duyên ngộ riêng loài: mỗi xác suất xét ĐỘC LẬP ngoại trừ cặp 'hoặc'.
-  // Game chưa có API +1 max HP/max MP; thưởng đó lưu vào dữ liệu Tiên Duyên để chờ
-  // điểm mở rộng chính thức (KHÔNG giả cộng Căn Cốt/Thân Pháp thay thế).
+  // RC92 · Thưởng song tu theo loài. Trước đây chỉ 9 loài có thưởng riêng, các loài khác không có gì. Nay loài nào cũng có hai phần:
+  //   each  — chắc chắn có, mỗi lần song tu: tuvi [a,b] % tu vi · pet % tu vi thêm cho linh thú · heal: bớt 1 bậc thương thế · stone: linh thạch theo cảnh giới.
+  //   gift  — khả năng được tặng quà từ bảng rơi của loài (mặc định 25%).
+  //   rare  — duyên ngộ hiếm, xác suất nhỏ: chỉ số gốc +1, hoặc khí huyết / linh lực tối đa. one:true = các mục loại trừ nhau, tung một lần.
+  // Tỉ lệ của 9 loài cũ giữ nguyên.
+  const STAT_VI = Object.freeze({can_cot:'Căn cốt',than_thuc:'Thần thức',khi_van:'Khí vận',than_phap:'Thân pháp',dao_tam:'Đạo tâm',tam_ma:'Tâm ma'});
+  const HP = 'khiHuyetToiDa', LL = 'phapLucToiDa';
+  const PET_DUAL_BOONS = Object.freeze({
+    thien_ho:{each:{tuvi:[5,10]},rare:[{p:0.001,any:['can_cot','than_thuc','khi_van']}]},
+    ngoc_tho:{each:{tuvi:[2,5]},rare:[{p:0.003,stat:'than_phap'}]},
+    thanh_dieu:{each:{pet:25},rare:[{p:0.005,stat:'than_phap'}]},
+    bach_hac:{each:{heal:1},rare:[{p:0.005,stat:'than_phap'},{p:0.001,stat:'khi_van'}]},
+    ngan_nguyet_lang:{each:{pet:25},one:true,rare:[{p:0.001,stat:'than_phap'},{p:0.01,max:[HP]}]},
+    ngan_giac_loc:{each:{heal:1},one:true,rare:[{p:0.001,stat:'dao_tam'},{p:0.01,max:[LL]}]},
+    thuc_thiet_thu:{each:{heal:1},rare:[{p:0.001,stat:'khi_van'},{p:0.01,max:[HP]}]},
+    thanh_ngoc_linh_xa:{each:{tuvi:[2,4]},one:true,rare:[{p:0.001,stat:'tam_ma',delta:-1},{p:0.01,max:[LL]}]},
+    bach_trach:{each:{tuvi:[3,6]},rare:[{p:0.001,stat:'khi_van'},{p:0.001,max:[HP,LL]}]},
+    bach_van_ho:{each:{pet:30},one:true,rare:[{p:0.001,stat:'can_cot'},{p:0.01,max:[HP]}]},
+    xich_diem_cau:{each:{tuvi:[2,4]},rare:[{p:0.003,stat:'than_phap'}]},
+    tam_bao_dieu:{each:{stone:1},gift:0.45,rare:[{p:0.002,stat:'khi_van'}]},
+    kim_mao_thu:{each:{stone:1},gift:0.35,rare:[{p:0.002,stat:'khi_van'}]},
+    tu_dien_hau:{each:{pet:25},one:true,rare:[{p:0.001,stat:'than_phap'},{p:0.01,max:[LL]}]},
+    thanh_nguu:{each:{heal:1},one:true,rare:[{p:0.001,stat:'can_cot'},{p:0.01,max:[HP]}]},
+    hoa_nha:{each:{tuvi:[2,4]},one:true,rare:[{p:0.001,stat:'than_thuc'},{p:0.01,max:[LL]}]},
+    cam_ly:{each:{tuvi:[1,3]},gift:0.35,one:true,rare:[{p:0.001,stat:'khi_van'},{p:0.01,max:[LL]}]},
+    da_anh_kieu:{each:{pet:20},gift:0.35,rare:[{p:0.003,stat:'than_thuc'}]},
+    huyen_duc_buc:{each:{pet:25},one:true,rare:[{p:0.001,stat:'than_thuc'},{p:0.01,max:[HP]}]},
+    linh_mieu:{each:{stone:1},gift:0.35,rare:[{p:0.002,stat:'than_phap'},{p:0.001,stat:'khi_van'}]},
+    tu_hung_dao_ngot:{each:{pet:30},one:true,rare:[{p:0.001,stat:'can_cot'},{p:0.01,max:[HP]}]},
+    tu_hung_hon_don:{each:{tuvi:[3,6]},one:true,rare:[{p:0.001,stat:'than_thuc'},{p:0.01,max:[LL]}]},
+    tu_hung_cung_ky:{each:{pet:30},one:true,rare:[{p:0.001,stat:'than_phap'},{p:0.01,max:[HP]}]},
+    tu_hung_thao_thiet:{each:{heal:1},gift:0.40,one:true,rare:[{p:0.001,stat:'can_cot'},{p:0.01,max:[HP]}]},
+    linh_thu:{each:{tuvi:[1,2]},rare:[{p:0.01,max:[HP]}]}
+  });
+  const petDualBoon = species => PET_DUAL_BOONS[species] || PET_DUAL_BOONS.linh_thu;
+  const petDualGiftChance = species => petDualBoon(species).gift || PET_GIFT_CHANCE;
+  const petDualPetFactor = species => 1 + (petDualBoon(species).each.pet || 0) / 100;
+  const PET_DUAL_STONES = Object.freeze([15, 50, 150, 400, 900, 2000]);
+  // Tâm đắc đồng tu (hoạt động Đồng tu mỗi tháng): cứ 10 điểm thì song tu với chính linh thú ấy được thêm 1% tu vi. Trước đây điểm này chỉ ghi lại, không có tác dụng.
+  function petDualInsight(run, pet) {
+    const row = petCompanionRecord(run, pet);
+    return Math.max(0, Math.min(99, Math.floor(Number(row?.insight) || 0)));
+  }
+  function petDualExtra(run, species, pet, random) {
+    const [a, b] = petDualBoon(species).each.tuvi || [0, 0];
+    return (b ? a + Math.min(b - a, Math.floor(random() * (b - a + 1))) : 0) + (pet ? Math.floor(petDualInsight(run, pet) / 10) : 0);
+  }
+  // Khí huyết / linh lực tối đa từ duyên ngộ: đếm trong petDualRewards (đã có từ các bản trước), nay cộng thật vào bảng chỉ số trận.
+  const PET_DUAL_HP_CAP = 10, PET_DUAL_LL_CAP = 5;
+  function petDualMaxBonus(run) {
+    const d = run?.modData?.[MOD_ID]?.petDualRewards, n = k => Math.max(0, Math.floor(Number(d?.[k]) || 0));
+    return {hp: Math.min(PET_DUAL_HP_CAP, n(HP)), ll: Math.min(PET_DUAL_LL_CAP, n(LL))};
+  }
   function rollPetDualRewards(ctx, oldData, species, random, characterCore) {
     const rewards = { ...(oldData?.petDualRewards || {}) };
     const messages = [];
     let changed = false;
+    const boon = petDualBoon(species), nv = ctx?.run?.nhanVat;
     const r = () => Math.max(0,Math.min(0.999999,Number(random()) || 0));
-    const stat = (key, label, delta=1) => {
+    const stat = (key, delta=1) => {
+      const label = STAT_VI[key];
       // RC80: changeStat nằm ở character/stats, không phải character/character.
       const changeStat = vktCoreFn(frameworkRuntime?.core,'changeStat','character/stats','index','character/character') || (typeof characterCore?.changeStat === 'function' ? characterCore.changeStat.bind(characterCore) : null);
       if (!changeStat) { messages.push(`${label} chưa có API thay đổi`); return; }
@@ -8625,42 +8720,40 @@
       changed = true;
       messages.push(`${label} ${Number(result) > 0 ? '+' : ''}${Number(result)}`);
     };
-    const futureMax = (key, label) => {
-      rewards[key] = Math.max(0,Math.floor(Number(rewards[key])||0))+1;
-      changed = true;
-      messages.push(`${label} +1 (đã lưu, chờ API game áp dụng vào chỉ số thực)`);
+    const max = key => {
+      const cap = key === HP ? PET_DUAL_HP_CAP : PET_DUAL_LL_CAP, now = Math.max(0,Math.floor(Number(rewards[key])||0));
+      if (now >= cap) return;
+      rewards[key] = now + 1; changed = true;
+      messages.push(key === HP ? 'Khí huyết tối đa +1%' : 'Linh lực tối đa +1');
     };
-    if (species === 'thien_ho') {
-      // Sự kiện 0.1%: trúng một trong ba chỉ số, độc lập với bonus tu vi 5–10%.
-      if (r() < 0.001) {
-        const choice = ['can_cot','than_thuc','khi_van'][Math.floor(r()*3)];
-        stat(choice, {can_cot:'Căn cốt',than_thuc:'Thần thức',khi_van:'Khí vận'}[choice]);
-      }
-    } else if (species === 'thanh_dieu' || species === 'bach_hac') {
-      if (r()<0.005) stat('than_phap','Thân pháp');
-      if (species==='bach_hac' && r()<0.001) stat('khi_van','Khí vận');
-    } else if (species === 'ngoc_tho') {
-      if (r()<0.003) stat('than_phap','Thân pháp');
-    } else if (species === 'ngan_nguyet_lang') {
-      const chance = r(); // 'hoặc': hai biến cố loại trừ, tỷ lệ chính xác 0.1% và 1%
-      if (chance<0.001) stat('than_phap','Thân pháp');
-      else if (chance<0.011) futureMax('khiHuyetToiDa','Khí huyết tối đa');
-    } else if (species === 'ngan_giac_loc') {
-      const chance = r(); // 'hoặc': hai biến cố loại trừ, tỷ lệ chính xác 0.1% và 1%
-      if (chance<0.001) stat('dao_tam','Đạo tâm');
-      else if (chance<0.011) futureMax('phapLucToiDa','Pháp lực tối đa');
-    } else if (species === 'thuc_thiet_thu') {
-      if (r()<0.001) stat('khi_van','Khí vận');
-      if (r()<0.01) futureMax('khiHuyetToiDa','Khí huyết tối đa');
-    } else if (species === 'thanh_ngoc_linh_xa') {
-      const chance = r(); // 'hoặc': hai biến cố loại trừ, tỷ lệ chính xác 0.1% và 1%
-      if (chance<0.001) stat('tam_ma','Tâm ma',-1);
-      else if (chance<0.011) futureMax('phapLucToiDa','Pháp lực tối đa');
-    } else if (species === 'bach_trach') {
-      if (r()<0.001) stat('khi_van','Khí vận');
-      if (r()<0.001) {futureMax('khiHuyetToiDa','Khí huyết tối đa');futureMax('phapLucToiDa','Pháp lực tối đa');}
+    const give = x => { if (x.max) x.max.forEach(max); else stat(x.any ? x.any[Math.floor(r()*x.any.length)] : x.stat, x.delta || 1); };
+    if (boon.each.heal && nv && Number(nv.thuongThe) >= 1) {
+      nv.thuongThe = Math.max(0, Number(nv.thuongThe) - boon.each.heal); changed = true;
+      messages.push('Thương thế nhẹ đi một bậc');
     }
+    if (boon.each.stone && nv && Number.isFinite(Number(nv.linhThach))) {
+      const n = PET_DUAL_STONES[Math.max(0, Math.min(PET_DUAL_STONES.length - 1, Math.floor(Number(nv.canhGioi) || 0)))];
+      nv.linhThach = Number(nv.linhThach) + n; changed = true;
+      messages.push(`Linh thạch +${n}`);
+    }
+    if (boon.one) { // 'hoặc': các biến cố loại trừ nhau, tung một lần
+      let x = r();
+      for (const it of boon.rare) { if (x < it.p) { give(it); break; } x -= it.p; }
+    } else for (const it of boon.rare) if (r() < it.p) give(it);
     return { changed, data: { ...oldData, petDualRewards: rewards }, messages };
+  }
+  // Lời giới thiệu ngắn cho giao diện: mỗi phần tử là một dòng.
+  function petDualBoonLines(run, species, pet) {
+    const b = petDualBoon(species), e = b.each, pct = p => String(Math.round(p * 1000) / 10).replace('.', ',');
+    const each = e.tuvi ? `Mỗi lần: thêm ${e.tuvi[0]}–${e.tuvi[1]}% tu vi.` : e.pet ? `Mỗi lần: linh thú được thêm ${e.pet}% tu vi.`
+      : e.heal ? 'Mỗi lần: thương thế của bạn nhẹ đi một bậc.' : 'Mỗi lần: tha linh thạch về cho bạn.';
+    const names = [...new Set(b.rare.flatMap(x => x.max ? x.max.map(k => k === HP ? 'Khí huyết tối đa' : 'Linh lực tối đa') : (x.any || [x.stat]).map(k => STAT_VI[k])))];
+    const lines = [each, `Quà từ bảng rơi của loài: ${pct(petDualGiftChance(species))}% mỗi lần.`, `Duyên ngộ hiếm: ${names.join(' · ')}`];
+    const n = pet ? petDualInsight(run, pet) : 0;
+    lines.push(`Tâm đắc đồng tu ${n}/99: tu vi song tu +${Math.floor(n / 10)}%.`);
+    const m = petDualMaxBonus(run);
+    if (m.hp || m.ll) lines.push(`Duyên ngộ đã tích: khí huyết tối đa +${m.hp}%, linh lực tối đa +${m.ll}.`);
+    return lines;
   }
 
   // Tính toán độc lập để dùng lại cho song tu gốc và song tu linh thú do mod quản lý.
@@ -9051,13 +9144,13 @@
           const base=Number(args?.baseGain);
           if (!Number.isFinite(base) || base <= 0 || base > Number.MAX_SAFE_INTEGER) userError(tt,'Mức thưởng cơ bản không hợp lệ.');
           const pet=findDualPet(ctx,data,npcId);
+          if (pet && vktYoungPet(pet, ctx.content)) userError(tt, VKT_YOUNG_NOTE);
           const gender=pet ? effectivePetGender(run,data,pet) : npc.gioiTinh;
           if (!['nam','nu'].includes(gender)) userError(tt,'Giới tính Đạo Lữ chưa xác định.');
           const species=pet ? petArtSpecies(ctx,pet) || 'linh_thu' : null;
           const rng=typeof ctx.rngFor === 'function' ? ctx.rngFor('van_kiep_tien_duyen_dual_v1') : ctx.rng;
           const random=()=>typeof rng?.next === 'function' ? rng.next() : 1;
-          const extra=species==='thien_ho' ? 5+Math.min(5,Math.floor(random()*6))
-            : species==='ngoc_tho' ? 2+Math.min(3,Math.floor(random()*4)) : 0;
+          const extra=pet ? petDualExtra(run,species,pet,random) : 0;
           if (gender===(run.nhanVat.gioiTinh || 'nam')) userError(tt,'Âm Dương Bổ Nguyên Quyết yêu cầu hai người khác giới (đủ âm và dương).');
           const factors=tucCanDualFactor(run,npcId,!!pet,tt.core);
           const gain=dualRealmTotalGain(base,run,factors.factor,extra);
@@ -9078,7 +9171,7 @@
           if (state.pet) {
             const reward=rollPetDualRewards(ctx,next,state.species,state.random,characterCore);
             next=reward.data;messages.push(...reward.messages);
-            if (ticket.source!==MOD_ID && typeof familiarGrowth?.addFamiliarExp==='function') familiarGrowth.addFamiliarExp(state.pet,ticket.gain);
+            if (ticket.source!==MOD_ID && typeof familiarGrowth?.addFamiliarExp==='function') familiarGrowth.addFamiliarExp(state.pet,Math.floor(ticket.gain*petDualPetFactor(state.species)));
           }
           const conception=vktProcessConception(ctx,next,ticket.npcId,state.random);
           if (conception) next={...next,familyV1:conception.family};
@@ -9116,7 +9209,7 @@
               // Core đã trả 100% tu vi. Chỉ cộng phần chênh tới hệ số Âm–Dương,
               // bao gồm Linh thú x1,2, mỗi người học công pháp nhân độc lập.
               const familiar = (run.nhanVat?.familiars || []).find((pet) => {
-                if (pet?.kind !== 'linh_thu' || !pet.id) return false;
+                if (pet?.kind !== 'linh_thu' || !pet.id || vktYoungPet(pet, ctx.content)) return false;
                 const link = resolveSharedPetLink(run,old,pet.id);
                 return !link.conflict && link.npcId === String(npcId) &&
                   run?.npc?.[String(npcId)]?.danhPhan === 'dao_lu' && isPetHumanForm(pet,old,run);
@@ -9131,8 +9224,7 @@
                 const species=familiar ? (petArtSpecies(ctx,familiar)||'linh_thu') : null;
                 const luckRng=typeof ctx.rngFor==='function'?ctx.rngFor('van_kiep_tien_duyen_song_tu_native'):ctx.rng;
                 const rand=()=>typeof luckRng?.next==='function'?luckRng.next():1;
-                const extraPercent=species==='thien_ho'?(5+Math.floor(rand()*6))
-                  :species==='ngoc_tho'?(2+Math.floor(rand()*4)):0;
+                const extraPercent=familiar?petDualExtra(run,species,familiar,rand):0;
                 const parts60=vktDualGainParts(ctx,tt.core),base=parts60.raw; // RC60: hệ số Tiên Duyên tính trên gốc, không nhân chồng Hợp hoan ×2.
                 const factors=tucCanDualFactor(run,String(npcId),!!familiar,tt.core);
                 const total=dualRealmTotalGain(base,run,factors.factor,extraPercent);
@@ -9142,6 +9234,11 @@
                 if(familiar){
                   const reward=rollPetDualRewards(ctx,next,species,rand,characterCore);
                   next=reward.data;
+                  // RC92: song tu bằng nút của game trước đây bỏ sót linh thú: không được tu vi, không tặng quà. Nay như nút Song tu linh thú.
+                  const petGain=total>0&&typeof familiarGrowth?.addFamiliarExp==='function'?Math.floor(Number(familiarGrowth.addFamiliarExp(familiar,Math.floor(total*petDualPetFactor(species))))||0):0;
+                  if(petGain>0)reward.messages.push(`Linh thú +${petGain.toLocaleString('vi-VN')} tu vi`);
+                  const gift=rollFamiliarGift(ctx,familiar,{random:rand},core,petDualGiftChance(species));
+                  if(gift)reward.messages.push(`Được tặng ${gift.name} ×${gift.count}`);
                   if(reward.messages.length || add>0)contextCore?.baoNguoiChoi?.(ctx,
                     `Tiên Duyên: Song Tu +${add} tu vi; cảnh giới ${Math.round(dualRealmRate(run).factor*100)}% × công pháp ${Math.round(factors.factor*100)}%${extraPercent?` ×${100+extraPercent}% duyên ngộ`:''}.${reward.messages.length?' Duyên ngộ: '+reward.messages.join('; '):''}`);
                 }else if(add>0)vktNotice.minor(tt,ctx,`Tiên Duyên Song Tu: +${add} tu vi bổ sung (cảnh giới ${Math.round(dualRealmRate(run).factor*100)}% × công pháp ${Math.round(factors.factor*100)}%).`);
@@ -10924,6 +11021,11 @@
             head: 'Bạn xoa nhẹ đầu Thực Thiết Thú. Gấu trúc dụi trán vào lòng bàn tay, đôi mắt lim dim giữa rừng trúc.',
             ear: 'Bạn khẽ chạm một bên tai tròn của Thực Thiết Thú. Nó khẽ lắc vai rồi ngồi yên, ngoan ngoãn bên cạnh bạn.'
           },
+          linh_mieu: {
+            head:'Bạn gãi nhẹ giữa hai tai Linh Miêu. Nó lim dim mắt, tiếng gừ gừ khe khẽ vang lên trong đêm.',
+            ear:'Bạn chạm vào vành tai mỏng. Đôi tai giật nhẹ, rồi Linh Miêu dụi đầu vào tay bạn như ra lệnh làm tiếp.',
+            tail:'Bạn vuốt dọc chiếc đuôi mềm như nhung. Linh Miêu quấn đuôi quanh cổ tay bạn, mặt vẫn ngoảnh đi chỗ khác.'
+          },
           thanh_ngoc_linh_xa: {
             head: 'Bạn đặt tay lên đỉnh đầu Thanh Ngọc Linh Xà. Vảy ngọc khẽ ánh lên sắc xanh mát.',
             tail: 'Bạn nhẹ nhàng sờ đuôi Thanh Ngọc Linh Xà. Linh xà uốn mình thư thái bên suối.'
@@ -11553,7 +11655,7 @@
         // tránh bị cắt mất kết quả thật khi diễn biến kể chuyện dài hơn trước.
         const outcome=(kind==='wander'?(bondGain?' Thân thiết +1.':' Thân thiết đã tối đa.'):'')
           +(kind==='treasure'?(reward?` Tìm thấy: ${reward.name} ×1.`:' Hôm nay chưa tìm được vật phẩm.'):'')
-          +(kind==='meditate'?' Tâm đắc đồng tu +2 (ghi nhận trong mod).':'');
+          +(kind==='meditate'?' Tâm đắc đồng tu +2.':'');
         const maxScene=Math.max(0,340-outcome.length);
         const text=sceneText.length<=maxScene?sceneText+outcome
           :sceneText.slice(0,Math.max(0,maxScene-1))+'…'+outcome;
@@ -12874,6 +12976,7 @@
         const familiar = ctx.run?.nhanVat?.familiars?.find((f) => f?.id === id);
         const data = readModData(h);
         if (!familiar || familiar.kind !== 'linh_thu' || !isPetHumanForm(familiar, data, ctx.run)) userError(tt, 'Linh thú chưa hóa hình; cần đạt điều kiện gốc hoặc sử dụng Hóa Hình Đan.');
+        if (vktYoungPet(familiar, ctx.content)) userError(tt, VKT_YOUNG_NOTE);
         const bond = Math.max(0, Math.min(100, Number(familiar.bond) || 0));
         const gender = effectivePetGender(ctx.run, readModData(h), familiar);
         const playerGender = ctx.run?.nhanVat?.gioiTinh || 'nam';
@@ -12896,7 +12999,7 @@
         if (baseGain <= 0) userError(tt, 'Cảnh giới hiện tại chưa nhận được tu vi từ song tu.');
         const species = petArtSpecies(ctx, familiar) || 'linh_thu';
         const giftDescription=()=>{
-          const gift=rollFamiliarGift(ctx,familiar,h,core);
+          const gift=rollFamiliarGift(ctx,familiar,h,core,petDualGiftChance(species));
           if(gift)appendJourney(h,ctx,'vat_quy',`Được ${vktPetName(familiar)} tặng ${gift.name} sau song tu`);
           return gift ? ` May mắn nhận ${gift.name}${gift.count>1?' ×'+gift.count:''} từ bảng rơi loài.`
             : ' Không có quà lần này.';
@@ -12905,7 +13008,7 @@
           const ticket=petDualServices.prepare(ctx,{npcId:linkedNpcId,baseGain,source:MOD_ID});
           const extraPercent=ticket.extraPercent, gain=Math.max(ticket.gain, dualParts.full); // RC60: không cộng chồng Hợp hoan
           characterCore.addTuVi(ctx,gain);
-          const petGain=familiarGrowth.addFamiliarExp(familiar,gain);
+          const petGain=familiarGrowth.addFamiliarExp(familiar,Math.floor(gain*petDualPetFactor(species)));
           const reward=petDualServices.complete(ctx,ticket);
           // Song tu linh thú do mod xử lý riêng; game không chạy afterIntimacy cho lệnh này.
           const conception={pregnant:reward.pregnant};
@@ -12920,14 +13023,13 @@
           userError(tt,'Tâm Khế đã Song Tu trong năm này; không cộng thưởng lặp.');
         const rng=typeof ctx.rngFor === 'function' ? ctx.rngFor('van_kiep_tien_duyen_dual_v1') : ctx.rng;
         const random=()=>typeof rng?.next === 'function' ? rng.next() : 1;
-        const extraPercent = species==='thien_ho' ? 5+Math.min(5,Math.floor(random()*6))
-          : species==='ngoc_tho' ? 2+Math.min(3,Math.floor(random()*4)) : 0;
+        const extraPercent = petDualExtra(ctx.run,species,familiar,random);
         const factors=tucCanDualFactor(ctx.run,null,true,tt.core);
         const gain0=dualRealmTotalGain(baseGain,ctx.run,factors.factor,extraPercent);
         if (!gain0) userError(tt,'Không tính được tu vi Song Tu Tâm Khế an toàn theo cảnh giới.');
         const gain=Math.max(gain0, dualParts.full); // RC60: lấy mức cao hơn giữa Hợp hoan của game và hệ số Tiên Duyên.
         characterCore.addTuVi(ctx,gain);
-        const petGain=familiarGrowth.addFamiliarExp(familiar,gain);
+        const petGain=familiarGrowth.addFamiliarExp(familiar,Math.floor(gain*petDualPetFactor(species)));
         let next=data; const reward=rollPetDualRewards(ctx,next,species,random,characterCore);
         next=reward.data;
         next={...next,petBondDualV1:{scope,year:dualCalendarYear(ctx.run),petId:id,gain}};
@@ -13012,6 +13114,16 @@
           const scale=(key,factor)=>{const n=Number(value[key]);if(factor!==1 && Number.isFinite(n) && n>0)out[key]=n*factor;};
           scale('maxHp',body);if(out.maxHp!==value.maxHp)out.maxHp=Math.max(1,Math.round(out.maxHp));
           scale('speed',all);scale('sense',sense);
+          return out;
+        } catch (_) { return value; }
+      });
+      safeModify('playerSheet', ({ value }) => { // RC92: khí huyết / linh lực tối đa tích từ duyên ngộ song tu
+        try {
+          const run = typeof tt.state === 'function' ? tt.state()?.run : null;
+          if (!run || !value || typeof value !== 'object' || run.tran?.pvp || run.tran?.spectate) return value;
+          const m = petDualMaxBonus(run), hp = Number(value.maxHp), ll = Number(value.spiritMax), out = {...value};
+          if (m.hp && Number.isFinite(hp) && hp > 0) out.maxHp = Math.max(1, Math.round(hp * (1 + m.hp / 100)));
+          if (m.ll && Number.isFinite(ll) && ll > 0) out.spiritMax = ll + m.ll;
           return out;
         } catch (_) { return value; }
       });
@@ -13971,6 +14083,7 @@
                 </div>
                 <div class="vkt-family-overview"><strong>☯ Song Tu Tâm Khế</strong>
                   <small class="vkt-muted" id="vkt-bond-dual-status">Hóa Hình · 100/100 thân thiết · khác giới · từ 18 tuổi. Không cần NPC/Đạo Lữ; một lần mỗi năm.</small>
+                  <div class="vkt-muted" id="vkt-bond-dual-boon"></div>
                   <div class="vkt-btns"><button class="vkt-btn good" data-pet-action="dual">☯ Song Tu Tâm Khế / Đạo Lữ</button></div>
                 </div>
                 <div class="vkt-warn" id="vkt-pet-npc-repair-hint" style="display:none">Phát hiện NPC liên kết đã mất. Hãy xuất save dự phòng trước khi cứu hộ.</div>
@@ -14764,6 +14877,9 @@
               dualStatus.textContent=good
                 ? (sameDualCalendarYear(run?.nhanVat?.dualYear,run)?'Năm này đã Song Tu; chờ năm sau.':'Tâm Khế đủ điều kiện: Hóa Hình + 100/100. Không cần NPC/Đạo Lữ; yêu cầu khác giới, từ 18 tuổi.')
                 :`Muốn Song Tu không cần NPC: hãy Hóa Hình và đạt 100 thân thiết (hiện ${Math.floor(Number(familiar.bond)||0)}/100).`;
+              const boonEl=$('#vkt-bond-dual-boon');
+              if(boonEl){const lines=petDualBoonLines(run,petArtSpecies({content:tt.content},familiar)||'linh_thu',familiar),key=lines.join('|');
+                if(boonEl.dataset.key!==key){boonEl.dataset.key=key;boonEl.replaceChildren(...lines.map(t=>{const d=document.createElement('div');d.textContent=t;return d;}));}}
             }
             const repairHint = $('#vkt-pet-npc-repair-hint');
             const repairButton = $('#vkt-pet-npc-repair-button');
