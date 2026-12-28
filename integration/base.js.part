@@ -8659,7 +8659,9 @@
   const STAT_VI = Object.freeze({can_cot:'Căn cốt',than_thuc:'Thần thức',khi_van:'Khí vận',than_phap:'Thân pháp',dao_tam:'Đạo tâm',tam_ma:'Tâm ma'});
   const HP = 'khiHuyetToiDa', LL = 'phapLucToiDa';
   const PET_DUAL_BOONS = Object.freeze({
-    thien_ho:{each:{tuvi:[5,10]},rare:[{p:0.001,any:['can_cot','than_thuc','khi_van']}]},
+    // RC93: Bạch Hồ là linh thú đầu tiên và là biểu tượng của mod nên có đủ mọi loại thưởng.
+    thien_ho:{emblem:true,each:{tuvi:[5,10],pet:25,heal:1,stone:1},gift:0.45,rare:[{p:0.003,any:['can_cot','than_thuc','khi_van']},{p:0.002,any:['than_phap','dao_tam']},
+      {p:0.002,stat:'tam_ma',delta:-1},{p:0.01,max:[HP]},{p:0.01,max:[LL]}]},
     ngoc_tho:{each:{tuvi:[2,5]},rare:[{p:0.003,stat:'than_phap'}]},
     thanh_dieu:{each:{pet:25},rare:[{p:0.005,stat:'than_phap'}]},
     bach_hac:{each:{heal:1},rare:[{p:0.005,stat:'than_phap'},{p:0.001,stat:'khi_van'}]},
@@ -8745,10 +8747,10 @@
   // Lời giới thiệu ngắn cho giao diện: mỗi phần tử là một dòng.
   function petDualBoonLines(run, species, pet) {
     const b = petDualBoon(species), e = b.each, pct = p => String(Math.round(p * 1000) / 10).replace('.', ',');
-    const each = e.tuvi ? `Mỗi lần: thêm ${e.tuvi[0]}–${e.tuvi[1]}% tu vi.` : e.pet ? `Mỗi lần: linh thú được thêm ${e.pet}% tu vi.`
-      : e.heal ? 'Mỗi lần: thương thế của bạn nhẹ đi một bậc.' : 'Mỗi lần: tha linh thạch về cho bạn.';
-    const names = [...new Set(b.rare.flatMap(x => x.max ? x.max.map(k => k === HP ? 'Khí huyết tối đa' : 'Linh lực tối đa') : (x.any || [x.stat]).map(k => STAT_VI[k])))];
-    const lines = [each, `Quà từ bảng rơi của loài: ${pct(petDualGiftChance(species))}% mỗi lần.`, `Duyên ngộ hiếm: ${names.join(' · ')}`];
+    const each = [b.emblem && 'Bạch Hồ là biểu tượng của Tiên Duyên nên có đủ mọi loại thưởng.', e.tuvi && `Mỗi lần: thêm ${e.tuvi[0]}–${e.tuvi[1]}% tu vi.`,
+      e.pet && `Mỗi lần: linh thú được thêm ${e.pet}% tu vi.`, e.heal && 'Mỗi lần: thương thế của bạn nhẹ đi một bậc.', e.stone && 'Mỗi lần: tha linh thạch về cho bạn.'].filter(Boolean);
+    const names = [...new Set(b.rare.flatMap(x => x.max ? x.max.map(k => k === HP ? 'Khí huyết tối đa' : 'Linh lực tối đa') : (x.any || [x.stat]).map(k => x.delta < 0 ? 'Giảm tâm ma' : STAT_VI[k])))];
+    const lines = [...each, `Quà từ bảng rơi của loài: ${pct(petDualGiftChance(species))}% mỗi lần.`, `Duyên ngộ hiếm: ${names.join(' · ')}`];
     const n = pet ? petDualInsight(run, pet) : 0;
     lines.push(`Tâm đắc đồng tu ${n}/99: tu vi song tu +${Math.floor(n / 10)}%.`);
     const m = petDualMaxBonus(run);

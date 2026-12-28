@@ -20,9 +20,9 @@ const seq=(...v)=>{let i=0;return()=>i<v.length?v[i++]:0.999;};
 assert.equal(species.length,25);
 for(const s of species){ // 1. đủ loài, đủ hai phần thưởng, dòng mô tả sạch
   assert(Object.hasOwn(api.PET_DUAL_BOONS,s),'chưa có thưởng: '+s);
-  const b=api.PET_DUAL_BOONS[s];assert.equal(Object.keys(b.each).length,1,s);assert(b.rare.length>=1,s);
+  const b=api.PET_DUAL_BOONS[s];assert.equal(Object.keys(b.each).length,s==='thien_ho'?4:1,s);assert(b.rare.length>=1,s);
   for(const x of b.rare)assert(x.p>0&&x.p<=0.01,s+' tỉ lệ '+x.p);
-  const lines=api.petDualBoonLines(run(),s,{id:'P'});assert.equal(lines.length,4,s);
+  const lines=api.petDualBoonLines(run(),s,{id:'P'});assert.equal(lines.length,s==='thien_ho'?8:4,s);
   for(const t of lines)assert(!/undefined|NaN|null|\[object/.test(t),s+': '+t);
 }
 for(const s of Object.keys(api.PET_DUAL_BOONS))assert(species.includes(s),'thưởng cho loài lạ: '+s);
@@ -49,6 +49,12 @@ for(const s of Object.keys(api.PET_DUAL_BOONS))assert(species.includes(s),'thư�
   // bộ sinh số hỏng (luôn 1) thì không bao giờ trúng
   for(const s of species){r=run();x=api.rollPetDualRewards({run:r},{},s,()=>1,null);assert.deepEqual(r.nhanVat.chiSo,{},s);assert.deepEqual(x.data.petDualRewards,{},s);}
 }
+{ // RC93: Bạch Hồ có đủ mọi loại thưởng và không loài nào hơn nó về số loại
+  const kinds=s=>{const b=api.PET_DUAL_BOONS[s];return new Set([...Object.keys(b.each),...b.rare.flatMap(x=>x.max||x.any||[x.stat])]);},all=new Set(species.flatMap(s=>[...kinds(s)])),fox=kinds('thien_ho');
+  for(const k of all)assert(fox.has(k),'Bạch Hồ thiếu '+k);for(const s of species)if(s!=='thien_ho'){assert(kinds(s).size<fox.size,s);assert(api.petDualGiftChance(s)<=api.petDualGiftChance('thien_ho'),s);}
+  let r=run(),x=api.rollPetDualRewards({run:r},{},'thien_ho',seq(),null);assert.equal(r.nhanVat.thuongThe,1);assert.equal(r.nhanVat.linhThach,250);assert.deepEqual(r.nhanVat.chiSo,{});
+  r=run();x=api.rollPetDualRewards({run:r},{},'thien_ho',()=>0,null);assert.deepEqual(r.nhanVat.chiSo,{can_cot:1,than_phap:1,tam_ma:-1});assert.deepEqual(x.data.petDualRewards,{khiHuyetToiDa:1,phapLucToiDa:1});assert.equal(x.messages.length,7);
+}
 { // 5. trần cộng dồn; save cũ có số lớn hoặc hỏng vẫn an toàn
   let d={petDualRewards:{khiHuyetToiDa:9}},r=run();
   d=api.rollPetDualRewards({run:r},d,'linh_thu',seq(0),null).data;assert.equal(d.petDualRewards.khiHuyetToiDa,10);
@@ -64,8 +70,8 @@ for(const s of Object.keys(api.PET_DUAL_BOONS))assert(species.includes(s),'thư�
   for(const s of species)for(const v of [0,0.5,1])assert(api.petDualExtra(r,s,{id:'Q'},()=>v)<=19,s);
 }
 { // 7. quà và tu vi linh thú
-  assert.equal(api.petDualGiftChance('thien_ho'),0.25);assert.equal(api.petDualGiftChance('tam_bao_dieu'),0.45);assert.equal(api.petDualGiftChance('khong_co'),0.25);
-  assert.equal(api.petDualPetFactor('bach_van_ho'),1.3);assert.equal(api.petDualPetFactor('thien_ho'),1);
+  assert.equal(api.petDualGiftChance('thien_ho'),0.45);assert.equal(api.petDualGiftChance('ngoc_tho'),0.25);assert.equal(api.petDualGiftChance('tam_bao_dieu'),0.45);assert.equal(api.petDualGiftChance('khong_co'),0.25);
+  assert.equal(api.petDualPetFactor('bach_van_ho'),1.3);assert.equal(api.petDualPetFactor('thien_ho'),1.25);assert.equal(api.petDualPetFactor('ngoc_tho'),1);
 }
 { // 8. mọi loài có lời kể ở đồng hành, nơi ở, trò chuyện; mọi khuôn NPC có trong content
   const comp=between('const PET_COMPANION_SPECIES','function '),zone=between('const PET_RESIDENCE_PREFERENCES','});'),note=between('const PET_RESIDENCE_SPECIES_NOTES','});'),talk=between('function daoLuDialogueText','[species]');

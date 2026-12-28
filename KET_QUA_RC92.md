@@ -7,7 +7,7 @@ Mỗi loài có một phần **chắc chắn có** và một phần **duyên ng�
 
 | Loài | Mỗi lần song tu | Duyên ngộ hiếm |
 |---|---|---|
-| Thiên Hồ * | thêm 5–10% tu vi | Căn cốt, Thần thức hoặc Khí vận 0,1% |
+| Thiên Hồ * (RC93 đã nâng, xem `KET_QUA_RC93.md`) | thêm 5–10% tu vi | Căn cốt, Thần thức hoặc Khí vận 0,1% |
 | Ngọc Thố * | thêm 2–5% tu vi | Thân pháp 0,3% |
 | Bạch Trạch * | thêm 3–6% tu vi | Khí vận 0,1% · cả khí huyết và linh lực tối đa 0,1% |
 | Thanh Ngọc Linh Xà * | thêm 2–4% tu vi | Tâm ma −1 0,1% · linh lực tối đa 1% |
