@@ -1,25 +1,25 @@
 {
   "schema": 1,
   "id": "van_kiep_tien_tai",
-  "version": "2.0.0-beta.2-rc.97",
+  "version": "2.0.0-beta.2-rc.98",
   "released": "2026-12-29",
   "min_game": "0.3.3",
-  "notes": "Chạy được trên game 0.3.6a. Thêm link phiếu khảo sát, sửa lỗi báo mất đồ nhầm.",
+  "notes": "Đã kết Đạo Lữ thì tương tác và Song Tu không giới hạn; lượt thêm chỉ hiện tranh và lời kể.",
   "changelog": [
+    "Đã kết Đạo Lữ thì tương tác và Song Tu bao nhiêu lần cũng được. Lượt có thưởng giữ như cũ, lượt thêm chỉ hiện tranh và lời kể.",
+    "Đạo Lữ là NPC thường có thêm Ngắm trăng, Dạo Linh Cư, Gối đùi trong phần Nói chuyện.",
     "Đã thử trên game 0.3.6a: save cũ, linh thú, vật phẩm còn đủ.",
     "Trang Tổng quan có phiếu khảo sát để góp ý và báo lỗi.",
     "Sửa lỗi báo mất đồ nhầm khi dùng hết một món của mod rồi tải lại sớm.",
     "Vẽ lại ba tranh vuốt đuôi, mặc kín: Ngọc Thố, Tầm Bảo Điêu, Xích Diễm Câu (Hóa Hình nữ).",
-    "Ba tà công của Tà Mạch nay là công pháp thật, đặt lên Kinh Mạch như Âm Dương Bổ Nguyên Quyết. Ai đã tu ở bảng cũ được nhận lại bí tịch, đặt lên lưới mới có tác dụng.",
-    "Nút Tẩy Huyết hiện trở lại trong Ngự Linh (điện thoại là biểu tượng 🩸).",
-    "Bỏ hẳn Luyện Hư, Hợp Thể, Đại Thừa để không vướng mod thêm cảnh giới; save đã vượt Hóa Thần về Hóa Thần Đại viên mãn, đầy tu vi."
+    "Ba tà công của Tà Mạch nay là công pháp thật, đặt lên Kinh Mạch như Âm Dương Bổ Nguyên Quyết. Ai đã tu ở bảng cũ được nhận lại bí tịch, đặt lên lưới mới có tác dụng."
   ],
   "page": "https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates",
   "packages": {
     "install": {
       "url": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/tien_duyen_cai_dat.zip",
-      "size": 20000115,
-      "sha256": "9fb0bc39620398c777fa1c760c3e86f2ff327187d780676e5c322a7c753fbed4"
+      "size": 20004635,
+      "sha256": "2e0aae22ff0944dca3442f99004a7c01e235e1ec4d820e6cda8f84ba6357f6d9"
     }
   },
   "previous": []

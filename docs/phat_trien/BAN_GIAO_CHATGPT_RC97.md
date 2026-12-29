@@ -16,6 +16,8 @@ Gói này là mã nguồn đầy đủ của mod **Vạn Kiếp · Tiên Duyên*
 ## 2. Các phần có thể nhận
 Chủ mod chọn phần nào thì làm phần đó. Xếp theo phiếu khảo sát 20 người (29/12).
 
+> **Đã xong (RC98):** tương tác và Song Tu không giới hạn với Đạo Lữ. Từ RC98, `processPetInteraction` tách lời kể sang `describePetInteraction`; phần A viết mã thì sửa ở đó. **Lấy `main` mới nhất trên GitHub làm nền**, đừng dùng lại gói RC97.
+
 ### A. Bốn tương tác mới cho linh thú: nựng má, gãi cằm, xoa bụng, trêu chọc
 - **Phần hợp nhất với ChatGPT: lời kể.** Mỗi hành động cần lời riêng cho dạng thú và dạng người, theo 6 tính nết trong `PET_TEMPERAMENTS` (`gentle` Hiền hòa, `playful` Tinh nghịch, `proud` Kiêu hãnh, `calm` Điềm tĩnh, `curious` Hiếu kỳ, `loyal` Trung thành); Bạch Hồ nhiều hơn. Mỗi câu 1–2 dòng, tiếng Việt tự nhiên, không lặp khuôn.
 - Nộp ở dạng dữ liệu, ví dụ `integration/loi_ke_tuong_tac_moi.json`: `{hanh_dong: {thu: {tinh_net: [câu…]}, nguoi: {tinh_net: [câu…]}, loai_rieng: {thien_ho: […]}}}`. Dùng `{ten}` cho tên linh thú. Mã loài lấy từ `petArtSpeciesDirect` (cả dòng Bạch Hồ là `thien_ho`).
