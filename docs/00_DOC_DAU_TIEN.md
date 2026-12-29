@@ -1,6 +1,6 @@
 # Đọc đầu tiên · Vạn Kiếp · Tiên Duyên (mod `van_kiep_tien_tai`)
 
-Bản hiện tại: **RC93** (28/12/2026, game 0.3.5n), xem `KET_QUA_RC93.md`. **Trước khi sửa mã, đọc `docs/phat_trien/GAME_THAT_LUU_Y.md`**: những chỗ game thật khác khung giả lập. Phần dưới viết từ RC50, giữ lại cho quy tắc làm việc và lịch sử.
+Bản hiện tại: **RC94** (29/12/2026, game 0.3.5o), xem `KET_QUA_RC94.md`. **Trước khi sửa mã, đọc `docs/phat_trien/GAME_THAT_LUU_Y.md`**: những chỗ game thật khác khung giả lập. Phần dưới viết từ RC50, giữ lại cho quy tắc làm việc và lịch sử.
 
 ## 1. Trạng thái
 - Mã: **RC50** (`mod.yaml` = `2.0.0-beta.2-rc.50`). RC50: bảng Tàng Phương Các (đổi đan phương bằng linh thạch), nút Ngự Linh thu gọn trên điện thoại và tự ẩn khi hộp thoại game che; xem `KET_QUA_RC50.md`. Mã nguồn có trên GitHub `QuocAnhTL/vktd-mod-game-Myriad-Fates`. RC49 so với RC48: gỡ Phi Thăng (giữ khai báo 3 cảnh giới không giao diện cho save cũ), thêm Ban linh thiện (Tà Mạch) và tab Tặng NPC (Bếp Linh), hub nhớ mục đang xem, bộ dịch nhanh hơn; xem `KET_QUA_RC49.md`. So với RC47: **thêm lớp dịch English / 简体中文** (không đổi ID, save, logic game).
@@ -37,7 +37,7 @@ Bản hiện tại: **RC93** (28/12/2026, game 0.3.5n), xem `KET_QUA_RC93.md`. *
 3. Thuật ngữ **Hóa Hình = Shapeshifting / 化形** (đã dùng trong bản dịch): giữ nguyên?
 4. (Đã tích hợp bản dịch trong RC48.) Có cần người bản ngữ đọc lại phần truyện/lời thoại không?
 5. **Bệnh Kiều / Giam Cầm**: xem 5 câu hỏi cuối `docs/phat_trien/THIET_KE_BENH_KIEU_GIAM_CAM_RC50.md` (chờ chủ mod). Hóa Hình = Shapeshifting: chủ mod đã nói để sau.
-6. Xóa nốt khai báo cảnh giới của Phi Thăng (`integration/phi_thang.js.part`)? Chỉ an toàn nếu không save nào đã vượt Hóa Thần viên mãn.
+6. (Xong ở RC94) Đã xóa khai báo Luyện Hư, Hợp Thể, Đại Thừa. **Không khai cảnh giới trong mod này nữa**: trùng mã với mod khác là game báo lỗi; save vượt trần được game kéo về Hóa Thần Đại viên mãn.
 
 ## 5. Việc tiếp theo (đề xuất, chưa làm)
 **Đa ngôn ngữ**: kiểm trong game thật (tên vật phẩm/linh thú có đổi nhờ `addTranslation` không; đường dẫn tệp `mods/van_kiep_tien_tai/...` đã đoán theo bộ kit, nếu sai thì bộ dịch DOM vẫn dịch tên hiển thị trong giao diện mod); bổ sung chuỗi còn sót; người bản ngữ đọc lại. Khi sửa bản dịch: sửa `docs/dich_thuat/tra_ve`, chạy `kiem_tra_ban_dich.py`, `python3 integration/i18n_make_data.py`, rồi `build.py`.

@@ -25,7 +25,7 @@ const mod={options:{ta_mach:true,khai_tong:true,am_thuc:true,phi_thang:true,am_d
  patchContent(){},addCondition(){},setBalance(){},addItemGainHook(){}};
 entry.boot(tt,mod);
 for(const name of ['forage','buy','cook','rc37_doat_xa','rc37_huyet_te_than','rc37_lien_he_ma_than','rc37_te_ma_than','rc37_mo_thuong_phuong'])assert(actions.has(name),name);
-assert.equal(realms.length,3);
+assert.equal(realms.length,0); // RC94: mod không khai cảnh giới nữa
 assert(effects.has('van_kiep_tien_tai_am_thuc_no_bung'));
 const rootBag=JSON.stringify(run.modData.van_kiep_tien_tai);
 const pass={seed:run.seed,kiep:1,year:run.nam,confirmed:true};
@@ -68,7 +68,7 @@ const stopped=Object.assign({},mod,{options:{...mod.options,ta_mach:false,khai_t
  addAction(){},addEffect(n){effectsWhileOff.push(n)},addRealm(d){realmsWhileOff.push(d.id)},addTickHook(){},modify(){}});
 entry.boot(tt,stopped);
 assert(effectsWhileOff.includes('van_kiep_tien_tai_am_thuc_no_bung'));
-assert.deepEqual(realmsWhileOff,['luyen_hu','hop_the','dai_thua']);
+assert.deepEqual(realmsWhileOff,[]); // RC94: mod không khai cảnh giới nữa
 // Static content does not use the food's old effect id; existing item ids untouched.
 const items=fs.readdirSync(path.join(__dirname,'../content/items')).filter(n=>n.startsWith('vkt_am_thuc_'));
 assert.equal(items.length,2);
@@ -76,4 +76,4 @@ for(const file of items) {
  const yaml=fs.readFileSync(path.join(__dirname,'../content/items',file),'utf8');
  assert(!/\b- vkt_am_thuc_no_bung:/.test(yaml));
 }
-console.log('PASS RC37: namespaced integrations; 3 realms; effect route; transactions; deceased-only doat-xa; blood sacrifice; demon offering; shops; old save preservation');
+console.log('PASS RC37: namespaced integrations; no added realms; effect route; transactions; deceased-only doat-xa; blood sacrifice; demon offering; shops; old save preservation');

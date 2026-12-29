@@ -3,7 +3,7 @@
 const assert=require('assert/strict'),fs=require('fs'),path=require('path');
 const {make,saves,ROOT}=require('./khung_gia_lap.cjs');process.on('unhandledRejection',()=>{});
 const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8'),sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const PARTS=['notice','base','ta_mach','khai_tong','am_thuc','phi_thang','module_menu','rc37_extensions','update_check','nghi_su','tang_phuong','rc39_hub','compose'];
+const PARTS=['notice','base','ta_mach','khai_tong','am_thuc','module_menu','rc37_extensions','update_check','nghi_su','tang_phuong','rc39_hub','compose'];
 const FOOD='item.van_kiep_tien_tai_am_thuc_';
 const why=async p=>{try{await p;return '';}catch(e){return String(e?.message||e);}};
 (async()=>{

@@ -1,0 +1,50 @@
+[
+ [
+  "Nút Tẩy Huyết",
+  "Blood Cleansing button",
+  "洗血按钮",
+  0
+ ],
+ [
+  "Nút 🩸 cạnh Ngự Linh để dùng Tẩy Huyết Đan. Tắt thì nút ẩn, trừ khi trong túi còn đan.",
+  "The 🩸 button beside Familiars, for using Blood Cleansing Pills. When off, the button is hidden unless you still carry a pill.",
+  "御灵旁的🩸按钮，用于使用洗血丹。关闭后按钮隐藏，除非背包里仍有丹药。",
+  0
+ ],
+ [
+  "{name} · {kind} · tư chất {apt}/6",
+  "{name} · {kind} · aptitude {apt}/6",
+  "{name}·{kind}·资质{apt}/6",
+  1
+ ],
+ [
+  "{name} · Tư chất {apt}/6 · Đã tẩy {used}/2 · Đan {qty} viên",
+  "{name} · Aptitude {apt}/6 · Cleansed {used}/2 · Pills: {qty}",
+  "{name}·资质{apt}/6·已洗{used}/2·丹药{qty}颗",
+  1
+ ],
+ [
+  "Đan chỉ nâng được tới bậc 5",
+  "The pill only raises up to tier 5",
+  "此丹最多提升至五阶",
+  0
+ ],
+ [
+  "Đan chỉ nâng được tới bậc 5; không tiêu đan.",
+  "The pill only raises up to tier 5; no pill was used.",
+  "此丹最多提升至五阶；未消耗丹药。",
+  0
+ ],
+ [
+  "Dùng một viên cho {name}, nâng tư chất {a} → {b}/6?",
+  "Use one pill on {name} to raise aptitude {a} → {b}/6?",
+  "对{name}使用一颗，资质{a}→{b}/6？",
+  1
+ ],
+ [
+  "Tẩy Huyết thành công: {name} tăng tư chất {a} → {b}/6. Không đổi khuôn loài, nhánh tiến hóa hay tu vi.",
+  "Blood Cleansing succeeded: {name}'s aptitude rose {a} → {b}/6. Species, evolution branch and cultivation are unchanged.",
+  "洗血成功：{name}资质{a}→{b}/6。种类、进化分支与修为不变。",
+  1
+ ]
+]

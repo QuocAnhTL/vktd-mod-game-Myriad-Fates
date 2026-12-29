@@ -1,6 +1,6 @@
 id: van_kiep_tien_tai
 name: Vạn Kiếp · Tiên Duyên
-version: 2.0.0-beta.2-rc.93
+version: 2.0.0-beta.2-rc.94
 api_version: 1
 author: Tứ Nghệ Đạo Quân & ChatGPT
 description: |
@@ -16,7 +16,7 @@ options:
   - {key: khai_tong, label: Khai Tông Lập Thành, type: bool, default: true}
   - {key: native_familiar_portrait, label: Ảnh Hóa Hình trong cửa sổ Ngự Linh gốc, hint: "Thay ảnh linh thú bằng ảnh Hóa Hình trong cửa sổ Ngự Linh của game. Có thể xung đột với mod ảnh khác.", type: bool, default: false}
   - {key: am_thuc, label: Ẩm Thực · Ngự Trù, type: bool, default: true}
-  - {key: legacy_tay_huyet, label: Tẩy Huyết Đan cũ, hint: "Bản game mới đã có cơ chế này. Chỉ bật khi cần dùng tiếp đan cũ trong save.", type: bool, default: false}
+  - {key: legacy_tay_huyet, label: Nút Tẩy Huyết, hint: "Nút 🩸 cạnh Ngự Linh để dùng Tẩy Huyết Đan. Tắt thì nút ẩn, trừ khi trong túi còn đan.", type: bool, default: true}
   - {key: am_do_kho, label: Độ khó bếp, type: choice, default: can_bang, choices: [{value: de, label: Thư giãn}, {value: can_bang, label: Cân bằng}, {value: kho, label: Sinh tồn}]}
   - {key: cap_nhat_tu_dong, label: Tự kiểm tra bản cập nhật, hint: "Mỗi 12 giờ hỏi nguồn cập nhật do chủ mod khai báo một lần. Không gửi dữ liệu save hay thông tin cá nhân.", type: bool, default: true}
   - {key: am_thong_bao, label: Thông báo nấu ăn, type: bool, default: true}

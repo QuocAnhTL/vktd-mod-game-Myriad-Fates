@@ -10,7 +10,6 @@ for name, variable, marker in [
     ('ta_mach','taMach','(window.tuTienMods ??= []).push('),
     ('khai_tong','khaiTong','(window.tuTienMods ??= []).push('),
     ('am_thuc','amThuc','(window.tuTienMods ??= []).push('),
-    ('phi_thang','phiThang','(window.tuTienMods??=[]).push('),
 ]:
     source = (root / (name+'.js.part')).read_text()
     assert source.count(marker)==1, 'Upstream loader changed: '+name

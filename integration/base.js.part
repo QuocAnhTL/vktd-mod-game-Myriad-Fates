@@ -5461,9 +5461,21 @@
     const tayApply=document.createElement('button');tayApply.type='button';tayApply.textContent='Dùng 1 Tẩy Huyết Đan';
     tayApply.style.cssText='padding:7px 9px;border:1px solid #918068;border-radius:5px;background:#e6d5b5;color:#542d28;cursor:pointer;font:600 12px var(--ui-font,"Noto Serif"),"Noto Serif","Times New Roman",serif';
     tayBox.append(tayTitle,taySelect,tayStatus,tayApply);
-    // RC37: hide redundant old bloodline button by default, retain item IDs/save.
-    // RC51: cssText có display:block nên thuộc tính hidden không có tác dụng -> ẩn bằng style.
-    if(mod.options?.legacy_tay_huyet!==true){tayButton.hidden=true;tayButton.style.display='none';}
+    // RC94: nút hiện mặc định trở lại (RC37–RC93 ẩn sau một tùy chọn mặc định tắt nên người chơi có đan mà không có chỗ dùng).
+    // Tắt tùy chọn thì ẩn, trừ khi trong túi còn đan.
+    const tayPills=()=>Math.max(0,Math.floor(Number(getState()?.run?.nhanVat?.tuiDo?.[TAY_HUYET_PILL_ID])||0));
+    const tayVisible=()=>{
+      const on=mod.options?.legacy_tay_huyet!==false||tayPills()>0;
+      tayButton.hidden=!on;tayButton.style.display=on?'block':'none';
+      if(!on&&tayOpen){tayOpen=false;tayBox.hidden=true;tayButton.setAttribute('aria-expanded','false');}
+    };
+    // Bảng canh mép phải theo bề rộng nút (điện thoại nút chỉ 40px), không tràn khỏi màn hình.
+    const tayPlace=()=>{
+      tayBox.style.transform='none';
+      const box=tayBox.getBoundingClientRect(),view=document.documentElement.clientWidth||window.innerWidth;
+      tayBox.style.transform=`translateX(${Math.round(Math.max(6,Math.min(box.left,view-box.width-6))-box.left)}px)`;
+      tayBox.style.maxHeight=Math.max(150,Math.min(360,window.innerHeight-box.top-8))+'px';
+    };
     portal.append(tayButton,tayBox);
     document.body.append(portal);
     let tayOpen=false,tayBusy=false;
@@ -5478,7 +5490,7 @@
         else if(rows.some(f=>f.id===inferredId))taySelect.value=inferredId;
       }
       for(const [i,f] of rows.entries()){
-        const option=taySelect.options[i],label=`${vktPetName(f)} · ${f.kind==='thu'?'Ngự thú':'Linh thú'} · tư chất ${Number(f.aptitude)||'?'}/5`;
+        const option=taySelect.options[i],label=`${vktPetName(f)} · ${f.kind==='thu'?'Ngự thú':'Linh thú'} · tư chất ${Number(f.aptitude)||'?'}/6`;
         // Chỉ thay DOM khi dữ liệu thật sự đổi: tránh tự kích MutationObserver.
         if(option && option.textContent!==label)option.textContent=label;
       }
@@ -5491,8 +5503,8 @@
       const used=Math.max(0,Number(record?.used)||0),atRealm=Array.isArray(record?.realms)&&record.realms.includes(Number(pet.realm));
       const blocked=qty<1||Number(pet.aptitude)>=5||used>=2||atRealm;
       tayApply.disabled=tayBusy||blocked;
-      const reason=qty<1?'Hết đan':Number(pet.aptitude)>=5?'Tư chất tối đa':used>=2?'Đã đủ 2 lần':atRealm?'Đã dùng ở đại cảnh giới này':'Đủ điều kiện';
-      const taySummary=`${vktPetName(pet)} · Tư chất ${pet.aptitude}/5 · Đã tẩy ${used}/2 · Đan ${qty} viên\n${reason}`;
+      const reason=qty<1?'Hết đan':Number(pet.aptitude)>=5?'Đan chỉ nâng được tới bậc 5':used>=2?'Đã đủ 2 lần':atRealm?'Đã dùng ở đại cảnh giới này':'Đủ điều kiện';
+      const taySummary=`${vktPetName(pet)} · Tư chất ${pet.aptitude}/6 · Đã tẩy ${used}/2 · Đan ${qty} viên\n${reason}`;
       if(tayStatus.textContent!==taySummary)tayStatus.textContent=taySummary;
     }
     taySelect.addEventListener('change',refreshTayBox);
@@ -5501,8 +5513,8 @@
       isOpen=false;menu.hidden=true;launcher.setAttribute('aria-expanded','false');
       tayButton.setAttribute('aria-expanded',String(tayOpen));
       if(tayOpen){
-        tayBox.style.transform='translateX(-165px)';
         refreshTayBox();
+        tayPlace();
       }
     });
     tayApply.addEventListener('click',async()=>{
@@ -5513,7 +5525,7 @@
       const captured={id:pet.id,template:pet.template,expectedSeed:run.seed,expectedKiep:run.kiep,confirmed:true};
       try {
         tayBusy=true;tayApply.disabled=true;
-        const yes=await mod.ui.confirm({title:'Tẩy Huyết Đan',text:`Dùng một viên cho ${vktPetName(pet)}, nâng tư chất ${pet.aptitude} → ${Number(pet.aptitude)+1}/5?`,ok:'Tẩy Huyết'});
+        const yes=await mod.ui.confirm({title:'Tẩy Huyết Đan',text:`Dùng một viên cho ${vktPetName(pet)}, nâng tư chất ${pet.aptitude} → ${Number(pet.aptitude)+1}/6?`,ok:'Tẩy Huyết'});
         if(yes){
           const current=getState()?.run;
           if(!current || current.seed!==captured.expectedSeed || current.kiep!==captured.expectedKiep ||
@@ -5691,6 +5703,7 @@
       // RC50: màn hẹp (điện thoại) chỉ hiện nút biểu tượng 40px để không che nội dung Ngự Linh.
       const compact=window.innerWidth<700||tabBox.width<420;
       vkt50Compact(compact);
+      tayVisible();
       // Portal được vẽ trên UI gốc, không chạm cấu trúc React do game quản lý.
       const width=compact?40:Math.min(125,Math.max(95,tabBox.width*.30));
       portal.style.width=`${width}px`;
@@ -5698,7 +5711,7 @@
       portal.style.left=`${Math.min(window.innerWidth-width-6,Math.max(4,tabBox.right-width-5))}px`;
       portal.style.display='block';
       inferredId=findSelected(panelRoot);
-      if(tayOpen)refreshTayBox();
+      if(tayOpen){refreshTayBox();tayPlace();}
       if(vkt36BeastOpen)vkt36BeastRefresh();
       const list=familiars();
       const fingerprint=list.map((f)=>[f.id,readableName(f),f.realm].join(':')).join('|');
@@ -12944,15 +12957,14 @@
 
       // Chính thức cải thiện tư chất của con, không mở khóa huyết mạch/nhánh tiến hóa giả.
       mod.addAction('tien_duyen_tay_huyet_2021',(ctx,args,h)=>{
-        if(mod.options?.legacy_tay_huyet!==true)userError(tt,'Bản RC37 ưu tiên nâng phẩm huyết mạch của game gốc; hãy bật Tẩy Huyết Đan cũ trong Cấu hình Mods nếu thực sự cần.');
         const run=ctx?.run,pet=run?.nhanVat?.familiars?.find(f=>f?.id===String(args?.id||''));
         if(!pet || !['linh_thu','thu','trung'].includes(pet.kind))userError(tt,'Chỉ dùng Tẩy Huyết Đan cho Linh thú, Ngự thú và Cổ/Trùng đang sở hữu.');
         if(args?.confirmed!==true || args?.expectedSeed!==run.seed || args?.expectedKiep!==run.kiep || args?.template!==pet.template)
           userError(tt,'Save hoặc con ngự linh đã thay đổi; hãy xác nhận lại.');
         const aptitude=Number(pet.aptitude),realm=Number(pet.realm);
-        if(!Number.isInteger(aptitude)||aptitude<1||aptitude>5||!Number.isInteger(realm)||realm<0||realm>5)
+        if(!Number.isInteger(aptitude)||aptitude<1||!Number.isInteger(realm)||realm<0)
           userError(tt,'Tư chất hoặc đại cảnh giới không hợp lệ; không tiêu đan.');
-        if(aptitude>=5)userError(tt,'Tư chất đã đạt bậc 5 tối đa; không tiêu đan.');
+        if(aptitude>=5)userError(tt,'Đan chỉ nâng được tới bậc 5; không tiêu đan.');
         const data=readModData(h),scope=duyen20Scope(run),before=data?.tayHuyetV1?.scope===scope?data.tayHuyetV1:{scope,records:{}};
         const old=before.records?.[pet.id]||{used:0,realms:[]};
         if(Number(old.used)>=2)userError(tt,'Con ngự linh này đã Tẩy Huyết 2 lần trong kiếp.');
@@ -12965,7 +12977,7 @@
           used:(Number(old.used)||0)+1,realms:[...(Array.isArray(old.realms)?old.realms:[]),realm],
           template:pet.template,lastYear:Number(run.nam)||0
         }}}});
-        contextCore?.baoNguoiChoi?.(ctx,`Tẩy Huyết thành công: ${vktPetName(pet)} tăng tư chất ${aptitude} → ${pet.aptitude}/5. Không đổi khuôn loài, nhánh tiến hóa hay tu vi.`);
+        contextCore?.baoNguoiChoi?.(ctx,`Tẩy Huyết thành công: ${vktPetName(pet)} tăng tư chất ${aptitude} → ${pet.aptitude}/6. Không đổi khuôn loài, nhánh tiến hóa hay tu vi.`);
         return 'khong_tick';
       });
 

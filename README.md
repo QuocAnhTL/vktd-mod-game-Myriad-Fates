@@ -4,12 +4,12 @@
 >
 > *18+ · For players aged 18 and over: contains romance and fictional captivity. The art in this mod is AI-generated. To cover revealing and captive art: Settings → Mods → Discreet mode, then reload.*
 
-Mod ID: `van_kiep_tien_tai` · Phiên bản: `2.0.0-beta.2-rc.93`
+Mod ID: `van_kiep_tien_tai` · Phiên bản: `2.0.0-beta.2-rc.94`
 
 ## Cài đặt
 ### 👉 [BẤM VÀO ĐÂY ĐỂ TẢI MOD (file ZIP)](https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/raw/main/dist/tien_duyen_cai_dat.zip)
 
-1. Bấm link trên, máy tải về `tien_duyen_cai_dat.zip` (bản mới nhất, hiện là RC93 cho game 0.3.5n).
+1. Bấm link trên, máy tải về `tien_duyen_cai_dat.zip` (bản mới nhất, hiện là RC94 cho game 0.3.5o).
 2. Trong game: **Mods → Cài mod →** chọn file ZIP vừa tải (**không giải nén**).
 3. Tải lại trang game.
 
@@ -20,7 +20,7 @@ https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist
 
 Không cần bấm nút **Code / Download ZIP** của GitHub (đó là mã nguồn, không phải file cài). Mã SHA256 ở `dist/SHA256.txt`.
 
-> Bản thử nghiệm: RC93 đã chạy thử trong game thật trên Chrome máy tính; **chưa thử trên điện thoại thật và chưa thử cùng nhiều mod khác**.
+> Bản thử nghiệm: RC94 đã chạy thử trong game thật trên Chrome máy tính; **chưa thử trên điện thoại thật và chưa thử cùng nhiều mod khác**.
 
 ## Game báo "Thiếu mod", hoặc đồ của mod biến mất?
 Thường do trang bị tải lại hoặc đóng đúng lúc game đang nạp. Mọi thứ lấy lại được, nên làm ngay:
@@ -34,7 +34,13 @@ Thường do trang bị tải lại hoặc đóng đúng lúc game đang nạp. 
 ## Ngôn ngữ
 Tiếng Việt (gốc), English, 简体中文 — tự theo ngôn ngữ của game. Có bảng **Bản dịch · Translation** trong menu mod để tự sửa câu dịch.
 
-## Có gì mới ở RC93
+## Có gì mới ở RC94
+- **Nút Tẩy Huyết hiện trở lại** trong Ngự Linh (điện thoại là biểu tượng 🩸). Trước đây nút bị ẩn sau một tùy chọn mặc định tắt.
+- **Bỏ hẳn Luyện Hư, Hợp Thể, Đại Thừa** để không vướng các mod thêm cảnh giới. Save đã vượt Hóa Thần được game đưa về Hóa Thần Đại viên mãn, đầy tu vi.
+
+Chi tiết: [`KET_QUA_RC94.md`](KET_QUA_RC94.md).
+
+### RC93
 - **Bạch Hồ, biểu tượng của mod, có đủ mọi loại thưởng khi song tu:** tu vi cho bạn, tu vi cho linh thú, chữa thương, linh thạch, quà 45% và nhiều duyên ngộ hiếm nhất.
 
 Chi tiết: [`KET_QUA_RC93.md`](KET_QUA_RC93.md).

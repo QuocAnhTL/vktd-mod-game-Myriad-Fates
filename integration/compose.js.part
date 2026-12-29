@@ -123,7 +123,6 @@
       log: (...args) => parent.log('[' + owner + ']', ...args),
       ui: parent.ui,
       options: owner === 'vkt_am_thuc' ? {get do_kho(){return parent.options?.am_do_kho||'can_bang';},get thong_bao(){return parent.options?.am_thong_bao!==false;},get hao_year_cap(){return parent.options?.hao_year_cap??'15';}} : (parent.options||{}),
-      addRealm: typeof parent.addRealm==='function' ? (decl) => parent.addRealm(decl) : undefined,
       addEffect(name,fn,opts) {
         return parent.addEffect(name,(value,ctx,effect)=>fn(value,ctx,effect,hooks(ctx,'effect:'+name)),opts);
       },
@@ -334,14 +333,12 @@
       el.append(tt.ui.kit.button({ text: 'Mở Trung tâm Tiên Duyên', kind: 'chinh', onClick: () => window.vktTienDuyenHub?.open?.() }), note);
     } }));
     for (const {entry, label} of enabled) step(label, () => entry[phase](routed, childHandle(routed, parent, entry.id)));
-    // Keep static food effects and added realms declared even when their optional UI
-    // is disabled: otherwise existing item ids/realm save data become invalid.
+    // Keep static food effects declared even when their optional UI
+    // is disabled: otherwise existing item ids become invalid.
     if (phase==='boot') for (const child of children) {
       if (!enabled.includes(child) && child.option==='am_thuc')
         child.entry.boot(routed,childHandle(routed,mod,child.entry.id));
     }
-    // Chỉ khai báo cảnh giới cho save cũ (không giao diện), luôn chạy ở pha boot.
-    if (phase==='boot') phiThang.boot(routed,childHandle(routed,mod,phiThang.id));
     // RC50: Tàng Phương Các luôn bật (nguồn đan phương ổn định).
     step('Tàng Phương Các', () => vktTangPhuong[phase](routed,childHandle(routed,parent,vktTangPhuong.id)));
     if (enabled.some(c=>c.option==='ta_mach')) step('Đoạt Xá & Huyết Tế', () => rc37Dark[phase](routed,childHandle(routed,parent,'vkt_ta_mach')));
