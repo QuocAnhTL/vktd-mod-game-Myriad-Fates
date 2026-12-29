@@ -1,24 +1,24 @@
 {
   "schema": 1,
   "id": "van_kiep_tien_tai",
-  "version": "2.0.0-beta.2-rc.95",
+  "version": "2.0.0-beta.2-rc.96",
   "released": "2026-12-29",
   "min_game": "0.3.3",
-  "notes": "Tà công của Tà Mạch đặt được lên Kinh Mạch; ai đã tu ở bảng cũ được nhận lại bí tịch.",
+  "notes": "Vẽ lại ba tranh vuốt đuôi của Ngọc Thố, Tầm Bảo Điêu, Xích Diễm Câu (Hóa Hình nữ).",
   "changelog": [
+    "Vẽ lại ba tranh vuốt đuôi, mặc kín: Ngọc Thố, Tầm Bảo Điêu, Xích Diễm Câu (Hóa Hình nữ).",
     "Ba tà công của Tà Mạch nay là công pháp thật, đặt lên Kinh Mạch như Âm Dương Bổ Nguyên Quyết. Ai đã tu ở bảng cũ được nhận lại bí tịch, đặt lên lưới mới có tác dụng.",
     "Nút Tẩy Huyết hiện trở lại trong Ngự Linh (điện thoại là biểu tượng 🩸).",
     "Bỏ hẳn Luyện Hư, Hợp Thể, Đại Thừa để không vướng mod thêm cảnh giới; save đã vượt Hóa Thần về Hóa Thần Đại viên mãn, đầy tu vi.",
     "Bạch Hồ (cả dòng tới Cửu Vĩ Thiên Hồ) có đủ mọi loại thưởng khi song tu: tu vi cho bạn và linh thú, chữa thương, linh thạch, quà 45%, nhiều duyên ngộ hiếm nhất.",
-    "Song tu với linh thú nào cũng có thưởng riêng: một phần chắc chắn có và một duyên ngộ hiếm, xem ngay trên nút Song Tu Tâm Khế.",
-    "Khí huyết, linh lực tối đa từ duyên ngộ nay cộng thật vào chỉ số (tính cả số đã tích ở save cũ); tâm đắc đồng tu cho thêm tu vi khi song tu."
+    "Song tu với linh thú nào cũng có thưởng riêng: một phần chắc chắn có và một duyên ngộ hiếm, xem ngay trên nút Song Tu Tâm Khế."
   ],
   "page": "https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates",
   "packages": {
     "install": {
       "url": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/tien_duyen_cai_dat.zip",
-      "size": 19998537,
-      "sha256": "f522704e1b6021a75cc860eb98b3b3ae12bd849cb5984e5b194a7eeba87db41b"
+      "size": 19998610,
+      "sha256": "7aeaf927c5b141694efae87be68c4b0db2dfe6a1a25225835f457d62ea864117"
     }
   },
   "previous": []

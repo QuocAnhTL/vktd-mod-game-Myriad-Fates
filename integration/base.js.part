@@ -788,7 +788,7 @@
     'ngoc_tho_hoa_hinh_nam_so_tai.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ngoc_tho_hoa_hinh_nam_so_tai.webp',
     'ngoc_tho_hoa_hinh_nam_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ngoc_tho_hoa_hinh_nam_xoa_dau.webp',
     'ngoc_tho_hoa_hinh_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ngoc_tho_hoa_hinh_nu.webp',
-    'ngoc_tho_hoa_hinh_nu_so_duoi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ngoc_tho_hoa_hinh_nu_so_duoi.webp',
+    'ngoc_tho_hoa_hinh_nu_so_duoi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1798511604/ngu_linh_20261229/ngoc_tho_hoa_hinh_nu_so_duoi.webp',
     'ngoc_tho_hoa_hinh_nu_so_tai.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ngoc_tho_hoa_hinh_nu_so_tai.webp',
     'ngoc_tho_hoa_hinh_nu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ngoc_tho_hoa_hinh_nu_xoa_dau.webp',
     'ngoc_tho_nam_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ngoc_tho_nam_hug.webp',
@@ -799,7 +799,7 @@
     'ngoc_tho_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ngoc_tho_thu_xoa_dau.webp',
     'tam_bao_dieu_hoa_hinh_nam_vuot_duoi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/tam_bao_dieu_hoa_hinh_nam_vuot_duoi.webp',
     'tam_bao_dieu_hoa_hinh_nam_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/tam_bao_dieu_hoa_hinh_nam_xoa_dau.webp',
-    'tam_bao_dieu_hoa_hinh_nu_vuot_duoi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/tam_bao_dieu_hoa_hinh_nu_vuot_duoi.webp',
+    'tam_bao_dieu_hoa_hinh_nu_vuot_duoi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1798511629/ngu_linh_20261229/tam_bao_dieu_hoa_hinh_nu_vuot_duoi.webp',
     'tam_bao_dieu_hoa_hinh_nu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/tam_bao_dieu_hoa_hinh_nu_xoa_dau.webp',
     'tam_bao_dieu_nam_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/tam_bao_dieu_nam_hug.webp',
     'tam_bao_dieu_nam_lap.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/tam_bao_dieu_nam_lap.webp',
@@ -860,7 +860,7 @@
     'xich_diem_cau_hoa_hinh_nam_vuot_duoi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/xich_diem_cau_hoa_hinh_nam_vuot_duoi.webp',
     'xich_diem_cau_hoa_hinh_nam_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/xich_diem_cau_hoa_hinh_nam_xoa_dau.webp',
     'xich_diem_cau_hoa_hinh_nu_vuot_bom.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/xich_diem_cau_hoa_hinh_nu_vuot_bom.webp',
-    'xich_diem_cau_hoa_hinh_nu_vuot_duoi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/xich_diem_cau_hoa_hinh_nu_vuot_duoi.webp',
+    'xich_diem_cau_hoa_hinh_nu_vuot_duoi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1798511622/ngu_linh_20261229/xich_diem_cau_hoa_hinh_nu_vuot_duoi.webp',
     'xich_diem_cau_hoa_hinh_nu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/xich_diem_cau_hoa_hinh_nu_xoa_dau.webp',
     'xich_diem_cau_nam_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/xich_diem_cau_nam_hug.webp',
     'xich_diem_cau_nam_lap.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/xich_diem_cau_nam_lap.webp',
@@ -1205,7 +1205,8 @@
     /_(?:hug|lap|om|goi_dui)\.webp$/, /^duyen_ky_(?:goi_dui|song_tu)/, /^ly_long_t(?:06|07|08|11)_/, /^benh_kieu_(?:chiem_huu|on_nhu)_(?:nam|nu)_02\.webp$/,
     /^benh_kieu_.*_nu(?:_\d+)?\.webp$/, /^td120_(?!dh_|tm_chanh_dao_).*_nu\.webp$/, // RC90: tranh Đại Hôn và Tà Mạch · Chính Đạo mặc kín thì không che
    
-    /^(?:bach_van_ho|bich_lan_mang|cam_ly|hoa_nha|huyen_duc_buc|huyen_quy|kim_mao_thu|liet_khong_ung|ly_long|ly_long_v2|ngan_nguyet_lang|ngoc_tho|phan_son_ho|tam_bao_dieu|thanh_dieu|thanh_nguu|tu_dien_hau|xich_diem_cau)_hoa_hinh_nu(?:_|\.)/,
+    // RC96: ba tranh vuốt đuôi vẽ lại đã mặc kín nên không che
+    /^(?!ngoc_tho_hoa_hinh_nu_so_duoi\.|tam_bao_dieu_hoa_hinh_nu_vuot_duoi\.|xich_diem_cau_hoa_hinh_nu_vuot_duoi\.)(?:bach_van_ho|bich_lan_mang|cam_ly|hoa_nha|huyen_duc_buc|huyen_quy|kim_mao_thu|liet_khong_ung|ly_long|ly_long_v2|ngan_nguyet_lang|ngoc_tho|phan_son_ho|tam_bao_dieu|thanh_dieu|thanh_nguu|tu_dien_hau|xich_diem_cau)_hoa_hinh_nu(?:_|\.)/,
     /^ly_long_v2_nu_/, /^thien_ho_hoa_hinh_(?:chan_dung|so_duoi|so_tai|xoa_dau)\.webp$/, /^thanh_ngoc_linh_xa_hoa_hinh_(?:nam_so_duoi|so_duoi|xoa_dau)\.webp$/,
     /^bach_trach_hoa_hinh_(?:so_duoi|so_tai|xoa_dau)\.webp$/, /^da_anh_kieu_hoa_hinh_nu_(?:so_canh|xoa_dau)\.webp$/, /^(?:ngan_giac_loc|thuc_thiet_thu)_hoa_hinh_nu_/,
     /^ngan_nguyet_lang_hoa_hinh_nam_so_duoi\.webp$/, /^xich_diem_cau_hoa_hinh_nam_vuot_duoi\.webp$/,
@@ -6771,7 +6772,7 @@
   // RC79: không chép lại URL; lấy từ CLOUDINARY_ART (một nguồn duy nhất), chỉ những tên có trong kế hoạch.
   const VKT_ART_READY = Object.freeze(Object.fromEntries(Object.values(VKT_ART_PLAN).flatMap(g=>g.files).filter(f=>Object.prototype.hasOwnProperty.call(CLOUDINARY_ART,f)).map(f=>[f,CLOUDINARY_ART[f]])));
   // RC77: cho phép đúng một thư mục đã duyệt (tien_duyen_mo_rong_112/).
-  const VKT_ART_URL_OK = /^https:\/\/res\.cloudinary\.com\/y9t6jwmc\/image\/upload\/v\d+\/(?:tien_duyen_mo_rong_112\/)?[a-z0-9_]+\.webp$/;
+  const VKT_ART_URL_OK = /^https:\/\/res\.cloudinary\.com\/y9t6jwmc\/image\/upload\/v\d+\/(?:tien_duyen_mo_rong_112\/|ngu_linh_\d{8}\/)?[a-z0-9_]+\.webp$/;
   function vktPlanArtStatus(file) {
     const url = VKT_ART_READY[file];
     if (typeof url === 'string' && VKT_ART_URL_OK.test(url) && url.endsWith('/' + file)) return 'ready';

@@ -13,9 +13,9 @@ const DOC=`/mods/${ROOT}/ui/kin_dao_doc.webp`,NGANG=`/mods/${ROOT}/ui/kin_dao_ng
   // luật nào cũng phải trúng ít nhất một tranh có thật, để gõ sai tên thì biết ngay
   const luat=eval(src.match(/VKT_COVER_RULES = Object\.freeze\((\[[\s\S]*?\])\);/)[1]),moi=[...Object.keys(mang),...fs.readdirSync(path.join(__dirname,'../ui'))];
   for(const r of luat)assert(moi.some(f=>r.test(f)),'luật không trúng tranh nào: '+r);
-  const phai=['tam_bao_dieu_hoa_hinh_nu_vuot_duoi','ngoc_tho_hoa_hinh_nu_so_duoi','xich_diem_cau_hoa_hinh_nu_vuot_duoi','thien_ho_nu_hug','thien_ho_nam_lap','da_anh_kieu_hoa_hinh_nam_om','benh_kieu_si_tinh_nu','benh_kieu_on_nhu_nam_02','ta_mach_bat_coc_chanh_dao_nam','ta_mach_om_ta_dao_nu','ta_mach_thu_han_cuc_cao_ta_dao_nam','ngan_nguyet_lang_hoa_hinh_nam_so_duoi','ly_long_v2_nu_tra_dao'];
+  const phai=['tam_bao_dieu_hoa_hinh_nu_xoa_dau','ngoc_tho_hoa_hinh_nu_so_tai','xich_diem_cau_hoa_hinh_nu_vuot_bom','thien_ho_nu_hug','thien_ho_nam_lap','da_anh_kieu_hoa_hinh_nam_om','benh_kieu_si_tinh_nu','benh_kieu_on_nhu_nam_02','ta_mach_bat_coc_chanh_dao_nam','ta_mach_om_ta_dao_nu','ta_mach_thu_han_cuc_cao_ta_dao_nam','ngan_nguyet_lang_hoa_hinh_nam_so_duoi','ly_long_v2_nu_tra_dao'];
   for(const f of phai)assert(bi.has(f+'.webp'),'phải che '+f);
-  const de=['ta_mach_nen_dia_lao','chanh_dao_nam','chanh_dao_nu','bach_hac_hoa_hinh_nu','hoa_loan_hoa_hinh_nu','thien_ho_xoa_dau','cam_ly_thu_xoa_dau','kim_mao_thu_thu_so_duoi','dong_phu_tam_dien_dem','benh_kieu_si_tinh_nam','thanh_tu_ma_mon_hau_truyen_tai_ngo','le_hoi_trung_thu_nu'];
+  const de=['tam_bao_dieu_hoa_hinh_nu_vuot_duoi','ngoc_tho_hoa_hinh_nu_so_duoi','xich_diem_cau_hoa_hinh_nu_vuot_duoi','ta_mach_nen_dia_lao','chanh_dao_nam','chanh_dao_nu','bach_hac_hoa_hinh_nu','hoa_loan_hoa_hinh_nu','thien_ho_xoa_dau','cam_ly_thu_xoa_dau','kim_mao_thu_thu_so_duoi','dong_phu_tam_dien_dem','benh_kieu_si_tinh_nam','thanh_tu_ma_mon_hau_truyen_tai_ngo','le_hoi_trung_thu_nu'];
   for(const f of de)assert(!bi.has(f+'.webp'),'không nên che '+f);
   assert(![...bi].some(f=>/_thu_(xoa|so|vuot)|_nen_|dong_phu/.test(f)),'không che dạng thú và phong cảnh');
   assert.equal(P1.art('benh_kieu_si_tinh_nu.webp'),DOC);assert.equal(P1.art('benh_kieu_si_tinh_nu_01.webp')??NGANG,NGANG);assert.equal(P1.art('thien_ho_nu_hug.webp'),NGANG);

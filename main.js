@@ -27,7 +27,7 @@ const vktNotice = (() => {
     warn(text) { try { ui?.(String(text).slice(0, 300)); } catch (_) { /* toast lỗi: bỏ qua */ } },
     _queue: queue,
     // RC56: sổ lỗi thật của mod (không gồm lỗi người chơi như "thiếu linh thạch"), để người chơi sao chép gửi tác giả.
-    version: '2.0.0-beta.2-rc.95',
+    version: '2.0.0-beta.2-rc.96',
     // RC91: game ghi lý do tắt mod ra console theo mẫu "[mod <id>] lỗi ở <chỗ>: <lỗi>" (đo trên 0.3.5k). Chỉ đọc dòng của Tiên Duyên rồi trả nguyên cho console.
     gameWhy: '',
     watch(c) {
@@ -171,13 +171,13 @@ const vktBag = {
 };
 let base;
 (function(capture){
-/* Vạn Kiếp · Tiên Duyên · 2.0.0-beta.2-rc.95 · tương thích NPC Đợt 3, bằng chứng quà cùng kiếp & bảo vệ save
+/* Vạn Kiếp · Tiên Duyên · 2.0.0-beta.2-rc.96 · tương thích NPC Đợt 3, bằng chứng quà cùng kiếp & bảo vệ save
  * Mod chuyên Linh thú · Hóa Hình · Đạo Lữ cho Vạn Kiếp Tu Tiên.
  * Mọi thay đổi save đi qua modAction để game tự giao dịch và lưu trạng thái.
  */
 (function () {
   const MOD_ID = 'van_kiep_tien_tai';
-  const MOD_VERSION = '2.0.0-beta.2-rc.95';
+  const MOD_VERSION = '2.0.0-beta.2-rc.96';
   // RC7: game builds may throw, return false, or return {ok:false}.
   // An undefined return is historically permitted by older game actions;
   // don't turn it into failure without a documented API contract.
@@ -961,7 +961,7 @@ let base;
     'ngoc_tho_hoa_hinh_nam_so_tai.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ngoc_tho_hoa_hinh_nam_so_tai.webp',
     'ngoc_tho_hoa_hinh_nam_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ngoc_tho_hoa_hinh_nam_xoa_dau.webp',
     'ngoc_tho_hoa_hinh_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ngoc_tho_hoa_hinh_nu.webp',
-    'ngoc_tho_hoa_hinh_nu_so_duoi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ngoc_tho_hoa_hinh_nu_so_duoi.webp',
+    'ngoc_tho_hoa_hinh_nu_so_duoi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1798511604/ngu_linh_20261229/ngoc_tho_hoa_hinh_nu_so_duoi.webp',
     'ngoc_tho_hoa_hinh_nu_so_tai.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ngoc_tho_hoa_hinh_nu_so_tai.webp',
     'ngoc_tho_hoa_hinh_nu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ngoc_tho_hoa_hinh_nu_xoa_dau.webp',
     'ngoc_tho_nam_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ngoc_tho_nam_hug.webp',
@@ -972,7 +972,7 @@ let base;
     'ngoc_tho_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ngoc_tho_thu_xoa_dau.webp',
     'tam_bao_dieu_hoa_hinh_nam_vuot_duoi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/tam_bao_dieu_hoa_hinh_nam_vuot_duoi.webp',
     'tam_bao_dieu_hoa_hinh_nam_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/tam_bao_dieu_hoa_hinh_nam_xoa_dau.webp',
-    'tam_bao_dieu_hoa_hinh_nu_vuot_duoi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/tam_bao_dieu_hoa_hinh_nu_vuot_duoi.webp',
+    'tam_bao_dieu_hoa_hinh_nu_vuot_duoi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1798511629/ngu_linh_20261229/tam_bao_dieu_hoa_hinh_nu_vuot_duoi.webp',
     'tam_bao_dieu_hoa_hinh_nu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/tam_bao_dieu_hoa_hinh_nu_xoa_dau.webp',
     'tam_bao_dieu_nam_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/tam_bao_dieu_nam_hug.webp',
     'tam_bao_dieu_nam_lap.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/tam_bao_dieu_nam_lap.webp',
@@ -1033,7 +1033,7 @@ let base;
     'xich_diem_cau_hoa_hinh_nam_vuot_duoi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/xich_diem_cau_hoa_hinh_nam_vuot_duoi.webp',
     'xich_diem_cau_hoa_hinh_nam_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/xich_diem_cau_hoa_hinh_nam_xoa_dau.webp',
     'xich_diem_cau_hoa_hinh_nu_vuot_bom.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/xich_diem_cau_hoa_hinh_nu_vuot_bom.webp',
-    'xich_diem_cau_hoa_hinh_nu_vuot_duoi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/xich_diem_cau_hoa_hinh_nu_vuot_duoi.webp',
+    'xich_diem_cau_hoa_hinh_nu_vuot_duoi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/v1798511622/ngu_linh_20261229/xich_diem_cau_hoa_hinh_nu_vuot_duoi.webp',
     'xich_diem_cau_hoa_hinh_nu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/xich_diem_cau_hoa_hinh_nu_xoa_dau.webp',
     'xich_diem_cau_nam_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/xich_diem_cau_nam_hug.webp',
     'xich_diem_cau_nam_lap.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/xich_diem_cau_nam_lap.webp',
@@ -1378,7 +1378,8 @@ let base;
     /_(?:hug|lap|om|goi_dui)\.webp$/, /^duyen_ky_(?:goi_dui|song_tu)/, /^ly_long_t(?:06|07|08|11)_/, /^benh_kieu_(?:chiem_huu|on_nhu)_(?:nam|nu)_02\.webp$/,
     /^benh_kieu_.*_nu(?:_\d+)?\.webp$/, /^td120_(?!dh_|tm_chanh_dao_).*_nu\.webp$/, // RC90: tranh Đại Hôn và Tà Mạch · Chính Đạo mặc kín thì không che
    
-    /^(?:bach_van_ho|bich_lan_mang|cam_ly|hoa_nha|huyen_duc_buc|huyen_quy|kim_mao_thu|liet_khong_ung|ly_long|ly_long_v2|ngan_nguyet_lang|ngoc_tho|phan_son_ho|tam_bao_dieu|thanh_dieu|thanh_nguu|tu_dien_hau|xich_diem_cau)_hoa_hinh_nu(?:_|\.)/,
+    // RC96: ba tranh vuốt đuôi vẽ lại đã mặc kín nên không che
+    /^(?!ngoc_tho_hoa_hinh_nu_so_duoi\.|tam_bao_dieu_hoa_hinh_nu_vuot_duoi\.|xich_diem_cau_hoa_hinh_nu_vuot_duoi\.)(?:bach_van_ho|bich_lan_mang|cam_ly|hoa_nha|huyen_duc_buc|huyen_quy|kim_mao_thu|liet_khong_ung|ly_long|ly_long_v2|ngan_nguyet_lang|ngoc_tho|phan_son_ho|tam_bao_dieu|thanh_dieu|thanh_nguu|tu_dien_hau|xich_diem_cau)_hoa_hinh_nu(?:_|\.)/,
     /^ly_long_v2_nu_/, /^thien_ho_hoa_hinh_(?:chan_dung|so_duoi|so_tai|xoa_dau)\.webp$/, /^thanh_ngoc_linh_xa_hoa_hinh_(?:nam_so_duoi|so_duoi|xoa_dau)\.webp$/,
     /^bach_trach_hoa_hinh_(?:so_duoi|so_tai|xoa_dau)\.webp$/, /^da_anh_kieu_hoa_hinh_nu_(?:so_canh|xoa_dau)\.webp$/, /^(?:ngan_giac_loc|thuc_thiet_thu)_hoa_hinh_nu_/,
     /^ngan_nguyet_lang_hoa_hinh_nam_so_duoi\.webp$/, /^xich_diem_cau_hoa_hinh_nam_vuot_duoi\.webp$/,
@@ -6956,7 +6957,7 @@ let base;
   // RC79: không chép lại URL; lấy từ CLOUDINARY_ART (một nguồn duy nhất), chỉ những tên có trong kế hoạch.
   const VKT_ART_READY = Object.freeze(Object.fromEntries(Object.values(VKT_ART_PLAN).flatMap(g=>g.files).filter(f=>Object.prototype.hasOwnProperty.call(CLOUDINARY_ART,f)).map(f=>[f,CLOUDINARY_ART[f]])));
   // RC77: cho phép đúng một thư mục đã duyệt (tien_duyen_mo_rong_112/).
-  const VKT_ART_URL_OK = /^https:\/\/res\.cloudinary\.com\/y9t6jwmc\/image\/upload\/v\d+\/(?:tien_duyen_mo_rong_112\/)?[a-z0-9_]+\.webp$/;
+  const VKT_ART_URL_OK = /^https:\/\/res\.cloudinary\.com\/y9t6jwmc\/image\/upload\/v\d+\/(?:tien_duyen_mo_rong_112\/|ngu_linh_\d{8}\/)?[a-z0-9_]+\.webp$/;
   function vktPlanArtStatus(file) {
     const url = VKT_ART_READY[file];
     if (typeof url === 'string' && VKT_ART_URL_OK.test(url) && url.endsWith('/' + file)) return 'ready';
@@ -22439,7 +22440,7 @@ const rc37Shops = {
  * Phương pháp học từ Hỗ Trợ Tân Thủ (ký + băm); mã tự viết.
  */
 const VKT_UPDATE_CONFIG = {"manifestUrl": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/latest.json", "pageUrl": "https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates", "publicKey": null, "allowedHosts": []};
-const VKT_UPDATE_VERSION = '2.0.0-beta.2-rc.95';
+const VKT_UPDATE_VERSION = '2.0.0-beta.2-rc.96';
 const vktUpdateCore = (() => {
   const MOD_ID = 'van_kiep_tien_tai';
   const MAX_MANIFEST_CHARS = 200000;
@@ -23381,7 +23382,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
   win.setAttribute('role','dialog');win.setAttribute('aria-modal','true');win.setAttribute('aria-label','Vạn Kiếp · Tiên Duyên');
   const header=element('header','top');
   const emblem=element('div','emblem');const emblemImg=element('img');emblemImg.src=VKT_HUB_EMBLEM;emblemImg.alt='';emblem.append(emblemImg);header.append(emblem);
-  const brand=element('div','brand');brand.append(element('strong','', 'Vạn Kiếp · Tiên Duyên'),element('small','',(window.vktI18n?.T?.hubSub || 'Trung tâm Tiên Duyên · Giao diện RC95')));header.append(brand);
+  const brand=element('div','brand');brand.append(element('strong','', 'Vạn Kiếp · Tiên Duyên'),element('small','',(window.vktI18n?.T?.hubSub || 'Trung tâm Tiên Duyên · Giao diện RC96')));header.append(brand);
   const reload=element('button','btn-icon','↻');reload.type='button';reload.title='Làm mới thông tin';reload.setAttribute('aria-label','Làm mới');
   const close=element('button','btn-icon','✕');close.type='button';close.title='Đóng';close.setAttribute('aria-label','Đóng');const tools=element('div','tools');header.append(tools);
   const tool=(glyph,label,fn)=>{const b=element('button','btn-icon',glyph);b.type='button';b.title=label;b.setAttribute('aria-label',label);b.onclick=fn;return b;};
@@ -23423,7 +23424,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
   side.append(search,nav,sideFoot);
   const content=element('main','content');content.id='vkt-td-content';
   workspace.append(side,content);
-  const footer=element('footer','footer');footer.append(element('span','',(window.vktI18n?.T?.hubFoot || 'RC95 · Trung tâm Tiên Duyên')),element('span','','Alt + Shift + T · Esc'));
+  const footer=element('footer','footer');footer.append(element('span','',(window.vktI18n?.T?.hubFoot || 'RC96 · Trung tâm Tiên Duyên')),element('span','','Alt + Shift + T · Esc'));
   win.append(header,settings,workspace,footer);
   const launcher=element('button','launcher');const launcherImg=element('img');launcherImg.src=VKT_HUB_EMBLEM;launcherImg.alt='';launcher.append(launcherImg);launcher.type='button';launcher.title='Mở Trung tâm Tiên Duyên';launcher.setAttribute('aria-label','Mở Trung tâm Tiên Duyên');let drag=null, suppressClick=false;
   launcher.onclick=e=>{if(suppressClick && e.detail!==0){suppressClick=false;return;}suppressClick=false;opened?closeHub():openHub();};
@@ -23685,8 +23686,8 @@ const vktI18n = (() => {
     nav: S('Bản dịch · Translation', 'Translations', '翻译'),
     navDesc: S('Chỉnh, nhập hoặc xuất bản dịch riêng cho English và 简体中文', 'Edit, import or export your own English and Simplified Chinese translations', '编辑、导入或导出你自己的英文与简体中文翻译'),
     title: S('Bản dịch', 'Translations', '翻译'),
-    hubSub: S('Trung tâm Tiên Duyên · Giao diện RC95', 'Immortal Affinity Hub · RC95 interface', '仙缘中枢 · RC95 界面'),
-    hubFoot: S('RC95 · Trung tâm Tiên Duyên', 'RC95 · Immortal Affinity Hub', 'RC95 · 仙缘中枢'),
+    hubSub: S('Trung tâm Tiên Duyên · Giao diện RC96', 'Immortal Affinity Hub · RC96 interface', '仙缘中枢 · RC96 界面'),
+    hubFoot: S('RC96 · Trung tâm Tiên Duyên', 'RC96 · Immortal Affinity Hub', 'RC96 · 仙缘中枢'),
     intro: S('Chữ trong mod đổi theo ngôn ngữ bạn chọn ở Cài đặt → Chung → Ngôn ngữ của game (game tự tải lại trang). Chỗ nào chưa có bản dịch sẽ giữ tiếng Việt.', 'Mod text follows the language chosen in the game under Settings → General → Language (the game reloads itself). Anything without a translation stays in Vietnamese.', '模组文字会跟随游戏「设置 → 通用 → 语言」中选择的语言（游戏会自动重新加载）。没有翻译的地方保持越南语。'),
     cur: S('Ngôn ngữ game đang chọn:', 'Game language currently selected:', '游戏当前语言：'),
     viNote: S('Đang là tiếng Việt: bản dịch chưa chạy. Bạn vẫn có thể soạn bản dịch riêng bên dưới.', 'Vietnamese is active, so translations are not running. You can still prepare your own translations below.', '当前为越南语，翻译未生效。你仍可在下方准备自己的翻译。'),
