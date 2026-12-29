@@ -13,7 +13,8 @@ const VER = /version:\s*(\S+)/.exec(fs.readFileSync(path.join(__dirname, '../mod
   assert.equal(cmp('2.0.0-beta.2-rc.45', '2.0.0-beta.2-rc.44'), 1);
   assert.equal(cmp('2.0.0-beta.2-rc.9', '2.0.0-beta.2-rc.10'), -1, 'so số, không so chuỗi');
   assert.equal(cmp('2.0.0-beta.2-rc.44', '2.0.0-beta.2-rc.44'), 0);
-  assert.equal(cmp('2.0.0', '2.0.0-beta.2-rc.99'), 1, 'bản chính thức mới hơn bản thử');
+  assert.equal(cmp('2.0.0', '2.0.0-beta.2-rc.999'), 1, 'bản chính thức mới hơn bản thử');
+  assert.equal(cmp('2.0.0-beta.2-rc.100', '2.0.0-beta.2-rc.99'), 1, 'rc.100 mới hơn rc.99, không so theo chữ');
   assert.equal(cmp('2.1.0-beta.1', '2.0.9'), 1);
   assert.equal(cmp('2.0.0-alpha.3', '2.0.0-beta.1'), -1);
   assert(Number.isNaN(cmp('abc', '2.0.0')) && Number.isNaN(cmp('2.0', '2.0.0')));
@@ -44,7 +45,7 @@ const VER = /version:\s*(\S+)/.exec(fs.readFileSync(path.join(__dirname, '../mod
     assert.equal((await U.checkForUpdate({ fetchFn: fetchOf({ [cfg.manifestUrl]: resp(signed) }), cfg, current: cur })).status, 'uptodate');
   // 5) Giả mạo / lỗi bị từ chối
   const bad = async (m, cfg2 = cfg) => (await U.checkForUpdate({ fetchFn: fetchOf({ [cfg.manifestUrl]: resp(m) }), cfg: cfg2, current: '2.0.0-beta.2-rc.45' }));
-  assert.equal((await bad({ ...signed, version: '2.0.0-beta.2-rc.99' })).status, 'error', 'sửa nội dung → chữ ký sai');
+  assert.equal((await bad({ ...signed, version: '2.0.0-beta.2-rc.999' })).status, 'error', 'sửa nội dung → chữ ký sai');
   assert.equal((await bad({ ...signed, packages: { install: { ...signed.packages.install, sha256: '0'.repeat(64) } } })).status, 'error');
   const { signature, ...unsigned } = signed; assert.equal((await bad(unsigned)).status, 'error', 'có khóa công khai thì bắt buộc chữ ký');
   const evil = { ...body, packages: { install: { ...body.packages.install, url: 'https://evil.example/x.zip' } } };

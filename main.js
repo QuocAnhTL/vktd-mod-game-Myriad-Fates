@@ -27,7 +27,7 @@ const vktNotice = (() => {
     warn(text) { try { ui?.(String(text).slice(0, 300)); } catch (_) { /* toast lỗi: bỏ qua */ } },
     _queue: queue,
     // RC56: sổ lỗi thật của mod (không gồm lỗi người chơi như "thiếu linh thạch"), để người chơi sao chép gửi tác giả.
-    version: '2.0.0-beta.2-rc.98',
+    version: '2.0.0-beta.2-rc.99',
     // RC91: game ghi lý do tắt mod ra console theo mẫu "[mod <id>] lỗi ở <chỗ>: <lỗi>" (đo trên 0.3.5k). Chỉ đọc dòng của Tiên Duyên rồi trả nguyên cho console.
     gameWhy: '',
     watch(c) {
@@ -171,13 +171,13 @@ const vktBag = {
 };
 let base;
 (function(capture){
-/* Vạn Kiếp · Tiên Duyên · 2.0.0-beta.2-rc.98 · tương thích NPC Đợt 3, bằng chứng quà cùng kiếp & bảo vệ save
+/* Vạn Kiếp · Tiên Duyên · 2.0.0-beta.2-rc.99 · tương thích NPC Đợt 3, bằng chứng quà cùng kiếp & bảo vệ save
  * Mod chuyên Linh thú · Hóa Hình · Đạo Lữ cho Vạn Kiếp Tu Tiên.
  * Mọi thay đổi save đi qua modAction để game tự giao dịch và lưu trạng thái.
  */
 (function () {
   const MOD_ID = 'van_kiep_tien_tai';
-  const MOD_VERSION = '2.0.0-beta.2-rc.98';
+  const MOD_VERSION = '2.0.0-beta.2-rc.99';
   // RC7: game builds may throw, return false, or return {ok:false}.
   // An undefined return is historically permitted by older game actions;
   // don't turn it into failure without a documented API contract.
@@ -1661,7 +1661,7 @@ let base;
     const r=ctx?.run, n=r?.npc?.[id], data=r?.modData?.[MOD_ID]||{};
     // Tâm Khế 100, danh phận cũ và cờ từ mod khác không thay thế danh phận hiện tại.
     if(!id || !n || n.song===false || n.danhPhan!=='dao_lu' || r.tran || !vktPlayerAdult(r) ||
-       n.namSinh==null || !Number.isFinite(Number(r.nam)-Number(n.namSinh)) || r.nam-n.namSinh<VKT_ADULT)return false;
+       !adultPetNpc(r,n))return false;
     // Chặn cả liên kết chồng (2 linh thú cùng nhận 1 NPC) và liên kết mâu thuẫn.
     let found=null;
     for(const f of r.nhanVat.familiars||[]){
@@ -1876,9 +1876,14 @@ let base;
       ? peer.interopV1.lovers : Array.isArray(peer?.consorts) ? peer.consorts : [];
     return names.includes(npcId) && !!run?.npc?.[npcId] && run.npc[npcId].song!==false;
   }
+  function adultPetNpc(run,npc) {
+    return Number.isFinite(npc?.namSinh) && Number.isFinite(Number(run?.nam)) && run.nam-npc.namSinh>=VKT_ADULT;
+  }
   function daoLuTalkStatus(ctx, npcId) {
     const run=ctx?.run,npc=run?.npc?.[npcId],data=run?.modData?.[MOD_ID] || {};
     if (!npc || npc.song===false) return {ok:false,reason:'Đạo Lữ không còn trong hồ sơ hoặc đã qua đời.'};
+    if (!vktPlayerAdult(run) || !adultPetNpc(run,npc))
+      return {ok:false,reason:VKT_ADULT_NOTE};
     if (npc.danhPhan!=='dao_lu' && !isBinhYenDaoLu(run,npcId))
       return {ok:false,reason:'NPC chưa là Đạo Lữ gốc hoặc Đạo Lữ được Bình Yên ghi nhận.'};
     if (run.tran) return {ok:false,reason:'Hãy kết thúc chiến đấu trước khi nói chuyện.'};
@@ -2063,6 +2068,120 @@ let base;
       img.src=info.url;host.append(note,img,fallback);
     },buttons:[{text:'Đóng',kind:'chinh'}]});
   }
+  // Chỉ thêm lựa chọn khi người chơi chủ động chọn. Danh sách ngẫu nhiên, trọng số
+  // của mod con và sở thích ổn định theo kiếp vẫn lấy từ requestedPetKinds.
+  const PET_STORIES = Object.freeze({"cheek": {"label": ["Nựng má", "Cup cheeks", "捏捏脸"], "thu": {"gentle": ["Bạn khum tay nựng má. {ten} tựa vào đó, nhẹ đến nỗi cánh hoa trên tay áo vẫn nằm yên.", "You cup a cheek. {ten} leans in so gently that the petal on your sleeve barely stirs.", "你轻轻托起脸颊。{ten}靠了过来，连你袖上的花瓣都没惊动。"], "playful": ["Bạn vừa nựng bên trái, {ten} đã xoay phắt sang phải. Đến lượt bên kia rồi!", "You pat one cheek and {ten} promptly turns around. The other side wants a turn!", "你刚捏了左脸，{ten}就把右脸凑了过来。该换边啦！"], "proud": ["{ten} chỉ cho nựng má một lần. Bạn vừa buông tay, nó lại nghiêng sang bên kia, ra vẻ bên ấy chưa tính.", "{ten} allows just one cheek rub. As you let go, the other cheek appears. Apparently that one doesn't count.", "{ten}只许你捏一次脸。你一松手，它又侧过脸来，仿佛另一边得另算。"], "calm": ["Má {ten} ấm dần trong lòng tay bạn. Một hồi chuông xa ngân hết, nó mới mở mắt.", "A cheek warms against your palm. Only when the distant bell fades does {ten} open its eyes.", "{ten}的脸颊在你掌心渐渐暖了起来。远处钟声散尽，它才睁眼。"], "curious": ["{ten} nghiêng má theo từng ngón tay, rồi cúi nhìn xem bạn giấu gì trong lòng bàn tay.", "{ten} follows each fingertip with its cheek, then peers into your palm to see what you're hiding.", "{ten}用脸颊追着你的指尖，又低头去瞧你手心里藏着什么。"], "loyal": ["Nghe động ngoài cửa, {ten} rời tay bạn một thoáng. Đợi lối vào yên hẳn, nó mới quay lại áp má.", "A sound at the gate draws {ten} away from your palm. Once the path is quiet, the familiar cheek returns.", "门外一响，{ten}便离开了你的手。等门前重归寂静，它才回来贴了贴你的掌心。"]}, "nguoi": {"gentle": ["{ten} nghiêng má cho bạn nựng, rồi lấy hai tay ủ những ngón tay lạnh ngắt của bạn.", "{ten} offers a cheek, then folds both hands around your cold fingers to warm them.", "{ten}侧过脸让你捏了捏，又用双手捂暖你冰凉的手指。"], "playful": ["Bạn vừa nựng má, {ten} liền phồng cả hai má lên. “Giờ thử lại xem!”", "At your touch, {ten} puffs out both cheeks. “Now try it!”", "你刚碰上脸颊，{ten}就把两腮鼓了起来。“这回再试试！”"], "proud": ["“Chỉ một chút thôi đấy.” {ten} nói vậy, nhưng vẫn ngồi yên đợi bạn nựng nốt má bên kia.", "“Just for a moment.” Yet {ten} sits quite still, waiting for you to pat the other cheek.", "“就一下啊。”话虽如此，{ten}还是端坐着，等你捏另一边。"], "calm": ["{ten} đánh dấu trang sách bằng một ngón tay, nghiêng má đón bàn tay bạn rồi mới đọc tiếp.", "{ten} marks the page with a finger, leans a cheek into your hand, then resumes reading.", "{ten}用指尖按住书页，偏过脸在你掌心靠了靠，才接着往下读。"], "curious": ["“Dáng người có khác không?” {ten} tự nắn má mình, rồi nhìn bạn chờ câu trả lời.", "“Does it feel different in human form?” {ten} pinches one cheek and waits for your verdict.", "“化形后摸着可有不同？”{ten}捏捏自己的脸，等着你答话。"], "loyal": ["{ten} để bạn nựng má, mắt vẫn dõi theo lối núi. “Cứ nghỉ đi, có ta trông đường rồi.”", "{ten} lets you cup a cheek without taking an eye off the pass. “Rest. I'll watch the trail.”", "{ten}任你托着脸，目光仍守着山口。“你歇着，山路有我看着呢。”"]}, "ho_thu": {"gentle": ["Bạn vuốt đôi má trắng như tuyết. {ten} khẽ rúc vào tay áo, để lộ mỗi chóp mũi đen.", "You stroke soft white cheeks. {ten} nestles into your sleeve until only a black nose peeks out.", "你抚过雪白的双颊。{ten}往你袖里一钻，只露出一点乌黑的鼻尖。"], "playful": ["Bạn nựng được một bên má thì {ten} lấy đuôi che bên kia. Vén đuôi lên, bạn bắt gặp đôi mắt cười.", "You reach one cheek before {ten} hides the other behind a tail. You lift the tail to find two laughing eyes.", "你才捏到一边，{ten}就用尾巴遮住了另一边。掀开狐尾，一双眼睛正笑得弯弯。"], "proud": ["{ten} ngẩng mõm như chẳng màng được nựng. Chỉ có đôi tai hồ ly lặng lẽ cụp xuống vừa tầm tay bạn.", "{ten} lifts a proud muzzle, quite above cheek rubs. Two fox ears quietly fold out of your way.", "{ten}高高扬起鼻尖，似乎不屑让你捏脸。两只狐耳却悄悄往后贴，给你的手让了路。"], "calm": ["Mỗi lần bạn vuốt má, {ten} lại chớp mắt chậm một lần. Chóp đuôi trắng cũng đung đưa theo nhịp ấy.", "With each stroke of the cheek, {ten} blinks slowly. A white tail tip keeps the same gentle time.", "你每抚一下脸颊，{ten}便缓缓眨一次眼。雪白的尾尖也跟着轻轻摇摆。"], "curious": ["Một đốm hồ hỏa lăn qua kẽ tay. {ten} áp má vào lòng tay bạn, chăm chú nhìn sắc lửa đổi dần.", "A wisp of foxfire slips between your fingers. Cheek in your palm, {ten} studies its shifting colours.", "一缕狐火从你指间滚过。{ten}把脸贴在你掌心，专注地看着火光变色。"], "loyal": ["Tay bạn lạnh buốt khi chạm má {ten}. Chiếc đuôi trắng lập tức cuộn lấy cổ tay, ủ ấm cho bạn.", "Your fingers are icy as you stroke a cheek. At once {ten} curls a white tail around your wrist to warm it.", "你用冻凉的手捏了捏{ten}的脸。白尾立刻绕上你的手腕，替你取暖。"]}, "ho_nguoi": {"gentle": ["{ten} tựa má vào tay bạn. Đôi tai trắng chạm nhau trên đỉnh đầu khi người ấy khẽ cúi xuống cười.", "{ten} rests a cheek in your palm. Two white ears touch overhead as your companion bows with a quiet smile.", "{ten}把脸靠在你掌心，低头浅笑时，一双白狐耳轻轻碰到了一起。"], "playful": ["Bạn vừa nựng má, {ten} đã dùng ảo thuật vẽ ba sợi râu hồ ly lên mỗi bên má bạn. “Hòa nhé!”", "You pinch a cheek. With a flick of illusion, {ten} gives you three fox whiskers on each side. “Even!”", "你刚捏了捏脸，{ten}就用幻术在你两颊各添了三根狐须。“扯平啦！”"], "proud": ["“Ta đã Hóa Hình rồi.” {ten} sửa sang cổ áo, rồi kín đáo gạt lọn tóc sang bên để bạn nựng má.", "“I've taken human form, you know.” {ten} straightens a collar, then discreetly brushes a lock away from one cheek.", "“我早已化形了。”{ten}理好衣领，又悄悄把颊边的发丝拨开，好让你捏脸。"], "calm": ["{ten} nghiêng má về phía bạn. Trong chén trà, bóng đôi tai hồ ly chỉ khẽ lay khi tay bạn rời đi.", "{ten} leans a cheek towards you. Reflected in the tea, two fox ears stir only when you draw back.", "{ten}向你侧过脸。茶盏里映着一双狐耳，直到你收手才微微一动。"], "curious": ["{ten} để một bên má hóa lại thành lông trắng mịn. “Thế này hay thế kia ấm hơn?”", "{ten} lets soft white fur return to one cheek. “Which side feels warmer?”", "{ten}让一侧脸颊变回柔软的白绒。“你摸摸，哪边更暖？”"], "loyal": ["Để bạn nựng má xong, {ten} gỡ một nhánh gai khỏi vai áo bạn. “Lần sau cứ để ta đi trước mở đường.”", "Once you let go, {ten} plucks a thorn from your shoulder. “Next time I'll clear the path for you.”", "等你捏完脸，{ten}从你肩头摘下一根刺。“下回让我走在前面开路吧。”"]}, "vay_thu": {"gentle": ["Bạn khum tay bên mép nước. {ten} khẽ áp má vào lòng tay mát rượi, để lại một cánh bèo.", "You cup a hand at the water’s edge. {ten} brushes a cheek against it, leaving a fleck of duckweed behind.", "你在水边掬起手，{ten}轻轻蹭过你的掌心，留下一叶浮萍。"], "playful": ["Vừa nựng được má {ten}, bạn đã bị một chớp đuôi hất nước ướt cả chóp mũi.", "You barely touch one cheek before a flick of the tail from {ten} splashes the tip of your nose.", "你才摸到{ten}的脸颊，它便一甩尾巴，溅湿了你的鼻尖。"], "proud": ["{ten} lướt qua bàn tay đang chờ. Đến vòng thứ ba, một bên má mới vừa khéo chạm vào tay bạn.", "Twice {ten} glides past your waiting hand. On the third pass, a cheek grazes it by the merest chance.", "{ten}从你手边游过两回，第三回才像是碰巧让你摸到了脸颊。"], "calm": ["Bạn vuốt má {ten} bên bóng trăng. Mặt nước chỉ gợn lên một vòng, rồi trăng lại tròn.", "You stroke the cheek of {ten} beside the moon’s reflection. One ripple passes and the moon is whole again.", "你在月影旁轻抚{ten}的脸颊。一圈涟漪散去，水里的月亮又圆了。"], "curious": ["Má vừa chạm tay, {ten} đã nghiêng đầu ngắm hạt nước trên chiếc nhẫn ngọc của bạn.", "As its cheek meets your hand, {ten} tilts its head to study a bead of water on your jade ring.", "脸颊刚贴上你的手，{ten}便歪过头，细看玉戒上的水珠。"], "loyal": ["Bạn ngồi thừ bên bờ từ lúc chiều tà. {ten} lặng lẽ ghé má vào tay bạn như mỗi lần thấy bạn buồn.", "You have sat on the bank since dusk. {ten} quietly slips a cheek into your palm, as it always does when you are sad.", "你从黄昏起就坐在岸边出神。{ten}像往常见你难过时那样，悄悄把脸贴进你手心。"]}, "canh_thu": {"gentle": ["{ten} thu cánh, ghé má vào tay bạn. Một làn gió ấm lướt qua kẽ tay rồi tan.", "{ten} folds its wings and nestles a cheek in your hand. A warm breeze slips between your fingers and fades.", "{ten}收起双翼，把脸颊贴进你手心。一缕暖风从指间悄然散去。"], "playful": ["Bạn định nựng má {ten} thì một bên cánh bật ra che mặt. Vén cánh lên, bạn lại thấy bên má kia.", "As you reach for a cheek, {ten} hides behind one wing. You lift it to find the other cheek waiting.", "你正想捏捏{ten}的脸，它却展开一边翅膀遮住了脸。掀开一看，换了另一边脸颊。"], "proud": ["Đậu trên đầu cành cao nhất, {ten} đợi bạn nhón chân mới chịu cúi xuống cho nựng má.", "From the highest twig, {ten} waits until you stand on tiptoe before dipping its cheek to your hand.", "{ten}停在最高的枝头，非等你踮起脚尖，才肯低头让你摸脸。"], "calm": ["Bạn nựng má {ten} dưới mái hiên. Một giọt mưa đọng ở đầu cánh mãi chẳng rơi.", "You cup the cheek of {ten} under the eaves. A raindrop hangs perfectly still at the tip of one wing.", "你在檐下轻抚{ten}的脸颊。翼尖悬着一滴雨，久久不落。"], "curious": ["Má {ten} kề sát tay bạn. Trong đôi mắt tròn xoe ấy, chiếc vòng bạc trên tay bạn cũng thành hai chiếc.", "{ten} presses a cheek to your hand. Your silver bracelet appears twice, once in each wide eye.", "{ten}把脸凑到你手边，睁圆了双眼。你腕上的银镯在它眼里映成了一对。"], "loyal": ["Bạn vừa đưa tay ra, {ten} đã sà xuống cho nựng má. Cánh vẫn xòe chắn gió lạnh từ bên đèo.", "At the sight of your open hand, {ten} swoops down for a caress, wings spread against the cold wind from the pass.", "你一伸手，{ten}就飞下来让你摸脸，双翼还替你挡着山口的寒风。"]}}, "chin": {"label": ["Gãi cằm", "Scratch chin", "挠下巴"], "thu": {"gentle": ["Bạn gãi nhẹ dưới cằm. {ten} lim dim, khẽ nâng đầu để tay bạn khỏi mỏi.", "As you scratch under the chin, {ten} lifts its head a little to spare your wrist, eyes half closed.", "你轻挠下巴，{ten}眯起眼，稍稍抬头，好让你的手腕省些力气。"], "playful": ["Mỗi lần bạn dừng gãi, {ten} lại hích cằm vào tay bạn. Đến lần thứ ba, cả hai đã thuộc trò này.", "Each time you stop, {ten} nudges your hand with its chin. By the third round, you both know the game.", "你一停手，{ten}就拿下巴拱拱你的手。到了第三回，你俩已经配合得十分默契。"], "proud": ["{ten} quay mặt đi khi bạn đưa tay tới. Vừa thấy bạn định rút tay, nó liền đặt cằm lên đó.", "{ten} looks away as you reach out. Just as you start to withdraw, a chin settles firmly into your palm.", "见你伸手，{ten}把脸扭到一边。你正要收手，它却稳稳地把下巴搁了上来。"], "calm": ["Bạn gãi cằm cho {ten} theo nhịp mưa rơi. Mưa đã tạnh mà nó vẫn chưa buồn mở mắt.", "You scratch under the chin in time with the rain. Long after the last drop, {ten} still has its eyes closed.", "你和着雨声替{ten}挠下巴。雨都停了，它还懒得睁眼。"], "curious": ["{ten} ngửa cằm, cố nhìn xem ngón tay nào đang gãi đúng chỗ. Càng ngửa, nó càng chẳng thấy gì.", "{ten} tips up its chin to see which finger found the perfect spot. The higher it tilts, the less it can see.", "{ten}仰起下巴，想看清是哪根手指挠得正好。偏偏仰得越高，越瞧不见。"], "loyal": ["Vừa được gãi cằm, {ten} đã nhận ra vết xước trên tay bạn. Từ đó nó chỉ tựa vào tay lành.", "Halfway through a chin scratch, {ten} spots a scrape on your hand. From then on, it rests only on the other one.", "挠下巴时，{ten}瞧见你手上有道擦伤，便只肯靠在你没受伤的那只手上。"]}, "nguoi": {"gentle": ["{ten} khẽ nâng cằm. “Vẫn nhớ ta thích được gãi ở đâu à?” Giọng nói bỗng mềm đi.", "{ten} lifts their chin. “You still remember just where I like it?” Their voice softens.", "{ten}微微抬起下巴。“你还记得我喜欢挠哪儿呀？”声音也柔了下来。"], "playful": ["Bạn mới gãi cằm được hai cái, {ten} đã bắt chước tiếng linh thú ngày trước, rồi tự bật cười.", "Two scratches in, {ten} imitates an old beast call and bursts out laughing at the sound.", "你才挠了两下，{ten}便学着从前的兽鸣叫了一声，自己先笑出了声。"], "proud": ["{ten} giữ vẻ nghiêm trang suốt lúc bạn gãi cằm. “Ừm. Tay nghề cũng tạm.”", "{ten} keeps a solemn face through the entire chin scratch. “Hmm. Your technique will do.”", "{ten}始终板着脸让你挠下巴。“嗯，手法还算过得去。”"], "calm": ["{ten} nhắm mắt đếm ba nhịp thở, rồi khẽ gật đầu. “Vừa đủ rồi, đa tạ.”", "{ten} closes their eyes for three breaths and nods. “Just enough. Thank you.”", "{ten}闭目数了三息，轻轻点头。“恰到好处，多谢。”"], "curious": ["“Đổi qua bên trái một chút được không?” {ten} thử nghiêng cằm mấy lần, cuối cùng cũng tìm ra chỗ quen.", "“A little to the left?” After a few experimental tilts, {ten} finds the old sweet spot.", "“能往左挪一点吗？”{ten}试着偏了几次下巴，总算找到了熟悉的位置。"], "loyal": ["{ten} kéo ghế ngồi thấp xuống cho vừa tay bạn. “Đường xa mỏi vai rồi, đừng với cao.”", "{ten} draws up a low stool so you can reach their chin. “Your shoulders ache from the journey. No need to stretch.”", "{ten}搬来矮凳坐下，方便你挠下巴。“赶路累了肩，就别抬那么高了。”"]}, "ho_thu": {"gentle": ["Bạn khẽ gãi dưới cằm {ten}. Một tiếng ư ử thật nhỏ rung qua lớp lông trắng, truyền đến tận đầu ngón tay.", "As you scratch the chin of {ten}, a soft trill travels through the white fur to your fingertips.", "你轻挠{ten}的下巴，一声细细的轻鸣穿过白绒，震得指尖微痒。"], "playful": ["Bạn gãi cằm cho {ten}, chóp đuôi nó lại quét dưới cằm bạn. Hai bên cùng hắt hơi.", "You scratch under the chin of {ten}. A tail tip tickles yours in return. You both sneeze.", "你给{ten}挠下巴，它便拿尾尖扫你的下巴。两个喷嚏同时响了起来。"], "proud": ["{ten} ngồi thẳng như tượng hồ tiên. Bạn vừa gãi đúng chỗ, một bên tai đã phản chủ mà run lên.", "{ten} sits as straight as a fox spirit carved in jade. One perfect scratch and a treacherous ear twitches.", "{ten}端坐如玉雕的狐仙。你才挠到痒处，一只不听话的狐耳就抖了抖。"], "calm": ["Cằm {ten} nằm gọn trong tay bạn. Đốm hồ hỏa bên hiên thu nhỏ dần cho đến khi chỉ còn bằng hạt đậu.", "The chin of {ten} fits neatly in your palm. A wisp of foxfire by the eaves dwindles to the size of a bean.", "{ten}安静地把下巴搁在你掌心。檐下的狐火渐渐缩成了豆大的一点。"], "curious": ["Bạn đổi tay gãi cằm. {ten} ngửi cả hai ống tay áo, quyết tìm bằng được bên nào còn vương mùi quế.", "You switch hands mid-scratch. {ten} sniffs both sleeves, intent on tracing a lingering scent of osmanthus.", "你换了只手挠下巴。{ten}把两边衣袖都嗅了个遍，非要找出哪一边沾了桂花香。"], "loyal": ["{ten} gác cằm lên tay bạn, đuôi vẫn quét nhẹ từng chiếc lá ướt khỏi chỗ bạn ngồi.", "Chin in your hand, {ten} sweeps wet leaves from your seat one by one with a white tail.", "{ten}把下巴搭在你手上，白尾还在一下下替你扫去座旁的湿叶。"]}, "ho_nguoi": {"gentle": ["{ten} cúi đầu cho bạn gãi cằm. Nghe tiếng ngân khe khẽ, cả hai chợt nhớ đêm đầu bên bếp lửa.", "{ten} bows for a chin scratch. A familiar little trill takes you both back to your first night by the hearth.", "{ten}低头让你挠下巴。熟悉的轻鸣一响，你们都想起了初次围炉的那个夜晚。"], "playful": ["Bạn vừa chạm cằm thì bóng {ten} tan thành đốm sáng. “Đoán xem ta ở đâu?” Tiếng cười vọng từ sau lưng.", "At a touch under the chin, the image of {ten} dissolves into sparks. “Guess where I am!” Laughter rings out behind you.", "刚碰到下巴，{ten}的身影就散成点点微光。“猜猜我在哪儿？”笑声却从背后传来。"], "proud": ["“Là ta cho phép đấy.” {ten} ngẩng cằm. Bóng đuôi hồ ly trên vách đã vẫy từ lúc nào.", "“Only because I allow it.” {ten} raises their chin. On the wall, the shadow of a fox tail is already wagging.", "“是我准你挠的。”{ten}抬起下巴，墙上的狐尾影子早已摇了起来。"], "calm": ["Bạn gãi cằm cho {ten} trong lúc chờ trà. Đôi tai trắng khẽ dựng lên đúng lúc nước sôi.", "You scratch under the chin of {ten} as the tea brews. White ears stand up at the first sound of boiling water.", "候茶时，你替{ten}挠了挠下巴。水声初沸，一双白狐耳恰好竖了起来。"], "curious": ["“Lạ thật, gãi ở cằm mà tai lại động.” {ten} soi bóng dưới nước, nhờ bạn thử thêm lần nữa.", "“Odd. Scratch my chin and my ears move.” Studying the reflection in the water, {ten} asks you to try again.", "“怪了，挠的是下巴，动的却是耳朵。”{ten}对着水中倒影，请你再试一次。"], "loyal": ["{ten} hạ cằm xuống tay bạn, một đốm hồ hỏa lặng lẽ bay ra soi sáng bậc thềm tối dưới chân bạn.", "As {ten} rests a chin on your hand, a wisp of foxfire drifts down to light the dark step at your feet.", "{ten}把下巴轻放在你手上，一点狐火悄悄飘下，照亮了你脚边昏暗的石阶。"]}, "vay_thu": {"gentle": ["Bạn gãi thật khẽ dưới cằm. {ten} nương theo đầu ngón tay, vừa đủ để bạn khỏi phải cúi thêm.", "A light scratch under the chin brings {ten} a little closer, sparing you a deeper bend over the water.", "你轻轻挠了挠下巴，{ten}便往前凑了些，免得你再俯身。"], "playful": ["Cứ mỗi lần bạn gãi cằm, {ten} lại lùi một tấc. Bạn sắp với hụt thì nó quay ngoắt trở về.", "With every scratch under the chin, {ten} slips an inch away. Just out of reach, it darts right back.", "你每挠一下下巴，{ten}就退开一寸。眼看够不着了，它又倏地游了回来。"], "proud": ["{ten} nâng cằm đón tay bạn, dáng vẻ đường hoàng như đang nhận một viên minh châu.", "{ten} lifts its chin for a scratch with all the dignity of a sovereign accepting a luminous pearl.", "{ten}微抬下巴让你挠，那份气度倒像是在受人进献夜明珠。"], "calm": ["Bạn đỡ cằm {ten}, gãi chầm chậm. Bóng mây trôi qua hết mặt đầm mà tay bạn vẫn chưa rời.", "You cradle the chin of {ten} and scratch slowly. A cloud’s shadow crosses the pond before you lift your hand.", "你托着{ten}的下巴慢慢轻挠。云影飘过了整座池塘，你才收手。"], "curious": ["Ngón tay gãi cằm khẽ rung theo tiếng đàn xa. {ten} lần theo nhịp ấy, tìm đến tận cổ tay áo.", "Your finger keeps time with a distant zither as you scratch under the chin. {ten} follows the rhythm all the way to your cuff.", "你挠着下巴，指尖随远处的琴声轻颤。{ten}追着这节拍，一直探到了你的袖口。"], "loyal": ["Một hòn sỏi lăn xuống nước. {ten} rời tay bạn đi xem, lát sau mới trở về cho gãi cằm tiếp.", "A pebble tumbles into the water. {ten} goes to investigate before returning for another scratch under the chin.", "一颗石子滚进水里。{ten}先去探了探动静，才回来让你接着挠下巴。"]}, "canh_thu": {"gentle": ["Bạn gãi dưới cằm {ten} một lát. Nó thả lỏng đôi cánh, tựa hẳn vào tay bạn.", "As you scratch beneath its chin, {ten} gradually settles its full weight on your arm.", "你轻挠着{ten}的下巴，它渐渐放松下来，安稳地倚在你臂上。"], "playful": ["Cứ gãi đúng chỗ, {ten} lại vỗ cánh một cái. Chẳng mấy chốc, thư trên bàn đã bay tứ tung.", "Every time you find the sweet spot under its chin, {ten} beats its wings. Soon your letters are everywhere.", "每挠到下巴最舒服的地方，{ten}就扑一下翅膀。没一会儿，桌上的信笺便飞得到处都是。"], "proud": ["{ten} đứng nghiêm trên giá gỗ, cằm hơi hếch. Bạn thử dừng tay, cái cằm ấy lại nhích lên thêm chút nữa.", "{ten} stands tall on the wooden perch, chin raised. When you stop scratching, the chin rises a little higher.", "{ten}端端正正地立在木架上，下巴微扬。你一停手，那下巴便又抬高了些。"], "calm": ["Bạn gãi cằm {ten} theo nhịp võng đung đưa. Đôi cánh khép dần trước cả khi bạn thấy buồn ngủ.", "You scratch the chin of {ten} in time with the hammock’s sway. Both wings fold in before you feel the first tug of sleep.", "你随着吊床摇晃的节奏轻挠{ten}的下巴。你还没犯困，那双翅膀就已经慢慢合上了。"], "curious": ["Nghe chuông trên tay áo reo, {ten} xoay đầu tìm tiếng động. Bạn đành đổi tay gãi cằm cho nó xem.", "A bell rings at your cuff and {ten} turns to find the sound. You switch hands so it can inspect the bell as you scratch.", "听见袖口铃响，{ten}扭头去找。你只好换只手挠下巴，好让它看个明白。"], "loyal": ["Cánh tay cầm kiếm còn hơi run. {ten} đáp lên lan can sát bên, vừa tầm để bạn gãi cằm bằng tay kia.", "Your sword arm still trembles. {ten} lands on the rail beside you, close enough for a chin scratch with your other hand.", "你握剑的手臂还在发颤。{ten}落在身旁的栏杆上，刚好让你用另一只手给它挠下巴。"]}}, "belly": {"label": ["Xoa bụng", "Rub belly", "揉揉肚子"], "thu": {"gentle": ["{ten} nằm nghiêng cho bạn xoa bụng. Thấy tay bạn chậm lại, nó cũng thả lỏng mình theo.", "{ten} settles on one side for a belly rub, relaxing as your strokes slow.", "{ten}侧过身让你揉肚子。你的手慢下来，它也跟着放松了。"], "playful": ["Bạn vừa xoa bụng, {ten} đã lăn sang bên. Bạn đổi chỗ, nó lại lăn về đúng chỗ cũ.", "At the first belly rub, {ten} rolls aside. You move closer and it rolls right back.", "你刚揉了一下肚子，{ten}就滚到一旁。你才挪过去，它又滚回了原处。"], "proud": ["{ten} nhìn quanh một lượt, chắc chắn chẳng ai trông thấy mới chịu ngửa bụng lên.", "{ten} takes a long look around. Only when no one is watching does it offer its belly.", "{ten}环顾一圈，确定四下无人，才肯把肚子亮给你。"], "calm": ["Dưới tay bạn, bụng {ten} phập phồng đều đặn. Chẳng mấy chốc bạn cũng thở cùng nhịp.", "The belly beneath your hand rises and falls steadily. Before long you are breathing in time with {ten}.", "掌下，{ten}的肚子平稳地起伏。不一会儿，你的呼吸也跟上了它的节奏。"], "curious": ["Bạn xoa một vòng, bụng {ten} bỗng réo vang. Nó cúi xuống tìm nơi vừa phát ra tiếng động.", "One little circle and the belly of {ten} rumbles. It looks down to find the source of the noise.", "你才揉了一圈，{ten}的肚子就咕噜一响。它低下头，四处找那声响的来处。"], "loyal": ["Nghe bạn ho, {ten} ngừng đón cái xoa bụng, dịch sang phía đầu gió che cho bạn.", "When you cough, {ten} gives up a belly rub to shelter you from the wind.", "听你咳了一声，{ten}顾不上让你揉肚子，挪到上风处替你挡风。"]}, "nguoi": {"gentle": ["Sau bữa cơm, {ten} nhờ bạn xoa bụng qua lớp áo. “Đỡ nhiều rồi. Lần sau ta sẽ ăn chậm hơn.”", "After supper, {ten} asks for a belly rub over the robe. “Much better. I'll eat slower next time.”", "饭后，{ten}请你隔着衣衫揉揉肚子。“好多了，下次我一定慢点吃。”"], "playful": ["{ten} nhờ bạn xoa bụng sau bữa điểm tâm, rồi giả giọng nghiêm nghị. “Hình như vẫn còn chỗ cho một cái bánh!”", "After breakfast, {ten} asks for a belly rub, then solemnly announces, “Still room for one more bun!”", "早饭后，{ten}请你揉揉肚子，随后一本正经地说：“好像还装得下一个包子！”"], "proud": ["“Chẳng qua hôm nay bánh ngon quá.” {ten} xin bạn xoa bụng một lát rồi lặng lẽ đậy nắp hộp bánh.", "“The cakes were unusually good today.” {ten} asks for a brief belly rub and quietly closes the cake box.", "“只怪今天的糕点太香。”{ten}请你帮忙揉了揉肚子，默默盖上了食盒。"], "calm": ["{ten} đặt tay lên bụng, ra hiệu cho bạn xoa theo ba vòng thật chậm. “Thế là được rồi.”", "{ten} rests a hand on their stomach and guides you through three slow circles. “That's just right.”", "{ten}把手放在腹前，示意你慢慢揉上三圈。“这样正好。”"], "curious": ["{ten} nhờ bạn xoa bụng qua áo, vừa xoa vừa hỏi. “Sao khi Hóa Hình, bụng đói lại kêu to hơn nhỉ?”", "As you rub their belly through the robe, {ten} wonders aloud, “Why does hunger sound louder in human form?”", "{ten}请你隔着衣衫揉揉肚子，好奇地问：“怎么化形后，饿起来叫得更响了？”"], "loyal": ["{ten} nhờ bạn xoa bụng cho đỡ no, tay vẫn đẩy đĩa bánh sang phía bạn. “Phần ngon nhất ta để dành đấy.”", "Full from supper, {ten} asks for a belly rub and slides the plate your way. “I saved you the best piece.”", "{ten}吃得有些撑，央你揉揉肚子，还把糕碟推向你。“最好吃的那块给你留着呢。”"]}, "ho_thu": {"gentle": ["{ten} lăn ra thảm cỏ, phơi một dải lông bụng trắng bông. Bạn xoa đến đâu, đuôi hồ ly duỗi dài đến đó.", "{ten} rolls into the grass, showing a snowy belly. With every stroke the fox tail stretches a little farther.", "{ten}往草地上一滚，露出雪白的肚皮。你每揉一下，狐尾便舒展一分。"], "playful": ["Bạn vừa định xoa bụng, {ten} đã phủ đuôi lên che kín. Dưới lớp lông trắng, cái bụng rung lên vì cười.", "Just as you reach out, {ten} hides its belly under a tail. The white fluff shakes with silent laughter.", "你正要揉肚子，{ten}却把尾巴往上一盖。白绒底下，肚皮笑得一颤一颤。"], "proud": ["{ten} vẫn ngẩng đầu đầy kiêu hãnh khi bạn xoa bụng. Chỉ tiếc một cọng cỏ đã dính lên chóp mũi.", "{ten} holds its head high throughout the belly rub. A blade of grass on the tip of its nose spoils the effect.", "让你揉肚子时，{ten}仍骄傲地昂着头。可惜鼻尖上还粘着一根草。"], "calm": ["Bạn xoa bụng cho {ten} dưới gốc lê. Một cánh hoa rơi lên lớp lông trắng, theo hơi thở nhấp nhô.", "You rub the belly of {ten} under a pear tree. A petal lands on white fur and rides each breath.", "梨树下，你替{ten}揉着肚子。花瓣落在白绒上，随着呼吸一起一伏。"], "curious": ["Mỗi vòng tay bạn xoa trên bụng, {ten} lại dùng chóp đuôi vẽ thử một vòng tròn lên cát.", "For each circle you trace on its belly, {ten} tries to draw another in the sand with the tip of its tail.", "你在肚皮上揉一圈，{ten}就试着用尾尖在沙地上画一个圆。"], "loyal": ["{ten} nằm ngửa cho bạn xoa bụng, chiếc đuôi xù vẫn lót dưới khuỷu tay bạn như một chiếc gối.", "{ten} rolls over for a belly rub, tucking a fluffy tail under your elbow as a cushion.", "{ten}仰身让你揉肚子，蓬松的狐尾还垫在你肘下，像只软枕。"]}, "ho_nguoi": {"gentle": ["{ten} nhờ bạn xoa bụng qua áo sau bữa cơm. Đôi tai trắng dịu dần, một tiếng cảm ơn khẽ như gió.", "After supper, {ten} asks for a belly rub over the robe. White ears relax with a whispered word of thanks.", "饭后，{ten}请你隔衣揉揉肚子。白狐耳渐渐放松，一声道谢轻得像风。"], "playful": ["“Xoa bụng giúp ta với.” {ten} vừa dứt lời, một chiếc bánh giấu trong đuôi đã lăn ra. Cả hai cùng phá lên cười.", "“Could you rub my belly?” A bun rolls out of the tail of {ten} right on cue. You both burst out laughing.", "“帮我揉揉肚子吧。”{ten}话音刚落，狐尾里就滚出一个包子。你们一齐笑出了声。"], "proud": ["{ten} nhờ bạn xoa bụng, quả quyết chỉ ăn đúng một miếng. Vụn bánh trên cả hai tai lại kể chuyện khác.", "{ten} asks for a belly rub, insisting it was only one bite. Crumbs on both fox ears tell a different story.", "{ten}请你揉揉肚子，坚称自己只吃了一口。两只狐耳上的糕屑却另有说法。"], "calm": ["Bạn xoa bụng qua lớp áo theo nhịp {ten} đếm. Đếm đến mười, chiếc đuôi trắng cũng vừa cuộn tròn.", "You rub slow circles over the robe while {ten} counts. At ten, the white tail completes a perfect curl.", "你隔着衣衫轻揉，{ten}慢慢数着。数到十时，白尾也恰好盘成了一个圆。"], "curious": ["{ten} xin bạn xoa bụng, mắt nhìn đốm hồ hỏa đang xoay theo tay bạn. “Đổi chiều xem nó có theo không?”", "As you rub their belly, {ten} watches a foxfire wisp circle with your hand. “Will it follow if you reverse?”", "{ten}请你揉揉肚子，盯着随手势打转的狐火。“换个方向，它也会跟着转吗？”"], "loyal": ["Mới nhờ bạn xoa bụng được một lúc, {ten} đã dựng tai nghe tiếng nước. “Ấm trà của bạn sôi rồi kìa.”", "A moment into the belly rub, the ears of {ten} perk up. “Your kettle's boiling.”", "才请你揉了一会儿肚子，{ten}便竖起狐耳。“听，你的茶水烧开了。”"]}, "vay_thu": {"gentle": ["Bạn luồn tay xuống nước, vuốt nhẹ dọc mép bụng. {ten} chậm lại cho tay bạn theo kịp.", "You reach into the water to stroke along the side of its belly. {ten} slows so that your hand can keep up.", "你把手探进水里，轻抚腹侧。{ten}放慢了游速，好让你的手跟上。"], "playful": ["{ten} lướt bụng qua lòng tay bạn rồi vòng lại. Lần này còn kéo theo cả một chiếc lá sen con.", "{ten} skims belly-first over your palm and circles back, trailing a tiny lotus leaf this time.", "{ten}用肚皮轻擦过你的手掌，兜了一圈回来，还带来了一片小荷叶。"], "proud": ["{ten} chọn đúng phiến đá bạn đang ngồi để bơi ngang. Bạn tranh thủ vuốt bụng một cái, nó mới chịu đi.", "Of all the rocks, {ten} swims past the one you sit on. Only after a stroke along the belly does it move on.", "{ten}偏要游到你坐的那块石头旁，等你顺手摸了摸肚子才肯走。"], "calm": ["Nước trong đến thấy cả sỏi. Bạn xoa nhẹ bên bụng {ten}, đếm từng vệt nắng trôi qua mu bàn tay.", "In water clear down to the pebbles, you rub the flank of {ten} and count the streaks of sunlight crossing your hand.", "水清见底。你轻揉{ten}的腹侧，数着从手背掠过的道道日光。"], "curious": ["Bạn vừa xoa bụng vừa vẽ vòng tròn dưới nước. {ten} quay đầu nhìn mãi những bọt khí lọt qua kẽ tay.", "You trace circles along the belly underwater. {ten} turns to watch the bubbles escaping between your fingers.", "你在水下沿着肚皮轻轻画圈，{ten}回头盯着指缝间冒出的一串小泡。"], "loyal": ["Dòng nước xiết bỗng dịu đi. {ten} đã chọn chỗ khuất sau tảng đá, chờ bạn thả tay xuống xoa bụng.", "The current eases behind a boulder. {ten} has found a sheltered spot there and waits for you to reach down for a belly rub.", "巨石后水流缓了下来。{ten}早已挑好这处避水的地方，等着你伸手来揉肚子。"]}, "canh_thu": {"gentle": ["Bạn luồn hai ngón tay dưới mép cánh khép, xoa nhẹ bên bụng. {ten} nhích lại gần thêm một chút.", "You slip two fingers just beneath a folded wing to rub the side of its belly. {ten} edges closer.", "你把两指轻轻探到收起的翼缘下，揉了揉腹侧。{ten}又往你身边挪了挪。"], "playful": ["Vừa được xoa bụng, {ten} đã dang cánh lấy thăng bằng. Luồng gió ấy cuốn cả chiếc khăn buộc tóc của bạn đi.", "As you rub its belly, {ten} spreads both wings for balance. The gust sends your hair ribbon flying.", "你一揉肚子，{ten}就张开双翼稳住身子。那阵风连你的发带都吹跑了。"], "proud": ["{ten} chỉ hé cánh vừa đủ cho bạn xoa bên bụng. Có tiếng người ngoài sân, đôi cánh lập tức xếp ngay ngắn.", "{ten} lifts a wing just enough for a belly rub. At the sound of voices in the courtyard, both wings snap neatly into place.", "{ten}只把翅膀抬起一点，刚好让你揉到腹侧。院里一有人说话，双翼立刻收得整整齐齐。"], "calm": ["Bạn đặt tay bên bụng {ten}, xoa chậm theo từng nhịp thở. Tiếng gió trên lầu nghe cũng đều hơn.", "You rub the belly of {ten} in time with each breath. Even the wind around the tower seems to find the rhythm.", "你顺着{ten}呼吸的起伏轻揉腹侧，楼头的风声仿佛也跟着匀了起来。"], "curious": ["{ten} cúi nhìn hai ngón tay đang xoa bụng mình. Bạn đổi chiều, cái đầu nhỏ cũng nghiêng theo.", "{ten} peers down at the two fingers rubbing its belly. When you reverse direction, that little head tilts the other way.", "{ten}低头看着你揉肚子的两根手指。你换个方向，那小脑袋也跟着歪向了另一边。"], "loyal": ["Xoa bụng {ten} xong, bạn định rút tay về. Một bên cánh khẽ phủ lên mấy ngón tay lạnh cóng của bạn.", "You finish the belly rub and start to pull away. {ten} gently covers your frozen fingers with one wing.", "你给{ten}揉完肚子，正要收手，一边翅膀轻轻盖住了你冻僵的手指。"]}}, "tease": {"label": ["Trêu chọc", "Tease", "逗一逗"], "thu": {"gentle": ["Bạn giả vờ tìm mãi chẳng thấy {ten}. Nó khẽ chạm vào tay bạn, chỉ sợ bạn lo thật.", "You pretend you've lost sight of {ten}. A soft nudge at your hand makes sure you aren't truly worried.", "你装作怎么也找不到{ten}。它怕你真着急，轻轻碰了碰你的手。"], "playful": ["Bạn giấu chiếc lá sau lưng. {ten} lẻn ra sau, tha luôn cả lá lẫn dây buộc tóc của bạn.", "You hide a leaf behind your back. {ten} slips round and makes off with both the leaf and your hair ribbon.", "你把叶子藏到身后。{ten}悄悄绕过去，连叶子带你的发带一并叼走。"], "proud": ["Bạn giả tiếng gọi của {ten}. Nó lườm bạn một cái rồi cất tiếng thật, chậm rãi như đang dạy học trò.", "You mimic the call of {ten}. After a pointed look, it gives the real call, slowly, as if teaching a pupil.", "你学着{ten}的叫声逗它。它斜睨你一眼，慢慢示范了一遍，活像在教徒弟。"], "calm": ["Bạn đưa cọng cỏ qua lại trước mặt {ten}. Nó đợi đến lúc bạn mỏi tay mới khẽ chạm vào đầu cỏ.", "You wave a grass stem back and forth. Only when your arm tires does {ten} tap the tip.", "你拿草茎在{ten}面前晃来晃去。它等你手都酸了，才轻轻碰了碰草尖。"], "curious": ["Bạn giấu tiếng chuông trong tay áo. {ten} lần theo âm thanh, soi kỹ cả hai cổ tay bạn.", "You hide a chime up your sleeve. Following the sound, {ten} carefully inspects both wrists.", "你把铃声藏进袖中。{ten}循声而来，仔仔细细地查看了你的两只手腕。"], "loyal": ["Bạn giả vờ rẽ sang lối khác. {ten} lập tức vòng lên trước, kiên nhẫn dẫn bạn về đường quen.", "You pretend to take a wrong turn. {ten} circles ahead at once and patiently guides you back.", "你故意拐上岔路。{ten}立刻绕到前头，耐心地把你领回熟悉的小径。"]}, "nguoi": {"gentle": ["Bạn gọi nhầm tên một lần. {ten} cười hiền. “Ta biết bạn trêu mà. Gọi lại cho đúng nào.”", "You deliberately call the wrong name. {ten} smiles gently. “I know you're teasing. Let's hear it properly.”", "你故意叫错了名字。{ten}温和一笑。“知道你在逗我，再好好叫一声吧。”"], "playful": ["Bạn giấu quân cờ của {ten}. Đến lúc cúi xuống, bạn mới biết cả bàn cờ đã bị xoay ngược.", "You pocket a stone from {ten}. When you look down again, the entire board has been turned around.", "你悄悄藏起{ten}的一枚棋子。等你低头，整张棋盘都被掉了个头。"], "proud": ["Bạn chắp tay gọi một tiếng “tiền bối”. {ten} thản nhiên chìa tay. “Vậy lễ bái sư đâu?”", "You bow and address {ten} as “Senior.” An open hand appears. “And my teaching fee?”", "你拱手唤了声“前辈”。{ten}从容伸手。“那拜师礼呢？”"], "calm": ["Bạn lén đổi chỗ hai chén trà. {ten} nhấp một ngụm, mỉm cười. “Cả hai đều là của ta mà.”", "You secretly swap the teacups. {ten} takes a sip and smiles. “They're both mine.”", "你偷偷对调了两只茶盏。{ten}抿了一口，微微一笑。“两盏本来都是我的。”"], "curious": ["Bạn làm đồng xu biến mất giữa hai tay. {ten} quên cả giận dỗi, nhất quyết đòi học cho bằng được.", "You make a coin vanish between your hands. {ten} forgets to protest and insists you teach the trick.", "你让铜钱在两手间消失。{ten}顾不上嗔怪，一心要学会这招。"], "loyal": ["Bạn nói đùa sẽ lên đường một mình. {ten} chỉ tay ra cửa. “Ta đã gói hành lý cho cả hai rồi.”", "You joke about travelling alone. {ten} points to the door. “I've already packed for two.”", "你笑说这趟要独行。{ten}朝门口一指。“两个人的行囊，我都收拾好了。”"]}, "ho_thu": {"gentle": ["Bạn giả vờ bị đuôi hồ ly quét ngã. {ten} vội cúi xuống dụi mũi vào má bạn, mãi đến khi bạn cười mới yên tâm.", "You pretend a fox tail knocked you over. {ten} nuzzles your cheek anxiously until you laugh.", "你假装被狐尾扫倒。{ten}急忙低头用鼻尖蹭你的脸，直到你笑了才安心。"], "playful": ["Bạn huýt sáo trêu {ten}. Bụi trúc bỗng vang lên bốn tiếng sáo đáp lại, còn chính chủ thì đang ngậm đuôi giả ngủ.", "You whistle at {ten}. Four whistles answer from the bamboo while the culprit feigns sleep with a tail between its teeth.", "你吹了声口哨逗{ten}。竹丛里竟回了四声，正主却叼着尾巴装睡。"], "proud": ["Bạn gọi đùa “cún con”. {ten} ngoảnh mặt, dùng đuôi xóa sạch dấu chân bạn vừa vẽ trên cát.", "You call {ten} a pup. With a regal turn, the fox sweeps your drawing from the sand with its tail.", "你故意喊了声“小狗”。{ten}扭过脸，一尾巴抹掉了你刚在沙地上画的脚印。"], "calm": ["Bạn đếm đuôi rồi cố ý đếm sai. {ten} bình thản cuộn đuôi lại thành một búi trắng. Giờ thì dễ đếm rồi.", "You deliberately lose count of the tails. {ten} calmly curls all that white fluff into one neat bundle. Much easier.", "你数狐尾时故意数错。{ten}不慌不忙地把白尾盘成一团。这下好数了。"], "curious": ["Bạn vẽ một con hồ ly bằng bóng tay. {ten} chui ra sau tấm màn, ngơ ngác đi tìm người bạn mới.", "You make a fox with your shadow. {ten} slips behind the screen, puzzled to find no new playmate there.", "你用手影变出一只狐狸。{ten}钻到屏风后，茫然地找起了新玩伴。"], "loyal": ["Bạn trốn sau gốc tùng, để lộ vạt áo. {ten} giả vờ tìm khắp nơi, nhưng đuôi đã quấn lấy gấu áo từ lâu.", "You hide behind a pine with your hem showing. {ten} makes a show of searching, tail already curled around your robe.", "你藏在松树后，露出一角衣摆。{ten}装模作样地四处找你，尾巴却早就勾住了你的衣角。"]}, "ho_nguoi": {"gentle": ["Bạn bảo trên tai {ten} còn dính tuyết. “Biết là bạn trêu, nhưng cứ phủi giúp ta đi.” Đôi tai trắng khẽ nghiêng về phía bạn.", "You claim there is snow on one ear. “I know you're teasing. Brush it off anyway.” {ten} tilts two white ears your way.", "你说{ten}耳上还沾着雪。“知道你在逗我，还是替我拂一下吧。”一双白耳向你偏了过来。"], "playful": ["Bạn gọi {ten} từ sau lưng. Ba bóng hồ ly cùng ngoảnh lại hỏi “Gọi ta à?”, còn người thật đã đứng ngay cạnh bạn.", "You call out to {ten}. Three fox illusions turn and ask, “Me?” The real one is already at your side.", "你从背后唤了声{ten}。三道狐影同时回头问“叫我吗？”，本人却早已站在你身旁。"], "proud": ["Bạn tôn {ten} làm Hồ Tiên Đại Nhân. “Miễn lễ. Hôm nay bổn tiên muốn ăn thêm hai chiếc bánh quế.”", "You hail {ten} as the great Fox Immortal. “Rise. This immortal desires two more osmanthus cakes.”", "你尊称{ten}为狐仙大人。“免礼。本仙今日还想再吃两块桂花糕。”"], "calm": ["Bạn lén đặt một chiếc lá lên tai {ten}. Người ấy cứ thế uống hết chén trà rồi mới hỏi. “Còn chiếc bên kia đâu?”", "You put a leaf on one fox ear. {ten} finishes a whole cup of tea before asking, “And one for the other ear?”", "你悄悄把一片叶子搁在{ten}的狐耳上。对方喝完一盏茶才问：“另一边的呢？”"], "curious": ["Bạn đố {ten} tìm chiếc chuông giấu kín. Hai tai hồ ly xoay hai hướng. “Khoan, để ta thử nhắm mắt nghe.”", "You challenge {ten} to find a hidden bell. Two fox ears swivel apart. “Wait. Let me listen with my eyes closed.”", "你让{ten}找出藏好的铃铛。两只狐耳各转一边。“等等，让我闭上眼睛听听。”"], "loyal": ["Bạn hỏi đùa có nhận ra mình giữa trăm ảo ảnh không. {ten} khẽ cười. “Chỉ cần nghe tiếng bước chân là đủ.”", "You ask if {ten} could pick you out of a hundred illusions. A smile. “I'd know your footsteps anywhere.”", "你笑问{ten}能否从百道幻影中认出你来。对方轻笑。“听脚步就够了。”"]}, "vay_thu": {"gentle": ["Bạn thả một cánh đào trêu {ten}. Cánh hoa theo làn sóng nhỏ trôi về đậu ngay giữa hai tay bạn.", "You float a peach blossom petal out to tease {ten}. A little wave carries it right back into your hands.", "你放了一瓣桃花去逗{ten}。小小的水浪把花瓣又送回了你掌中。"], "playful": ["Bạn gõ hai tiếng lên mạn thuyền. {ten} đáp lại bằng ba tiếng quẫy nước rồi lặn mất tăm.", "You tap twice on the side of the boat. {ten} answers with three splashes and vanishes beneath the surface.", "你在船舷上轻叩两声，{ten}回了三声水响，转眼就潜没了。"], "proud": ["Chiếc thuyền lá trôi qua, {ten} chẳng buồn đuổi. Bạn vừa bảo nó thua, thuyền đã xoay tít giữa đầm.", "{ten} lets your leaf boat drift past. The moment you declare victory, the boat starts spinning in mid-pond.", "小叶舟漂过，{ten}连追都懒得追。你刚说它输了，叶舟就在池心打起了转。"], "calm": ["Bạn khua bóng cành trúc trên mặt nước. {ten} đợi bóng đứng yên mới chạm nhẹ vào ngọn trúc thật.", "You dance a bamboo shadow across the water. {ten} waits for it to settle, then touches the real twig.", "你在水面晃动竹影。{ten}等影子静了，才轻轻碰了碰真正的竹梢。"], "curious": ["Bạn dùng gương đồng hắt một đốm sáng xuống đầm. {ten} bỏ đốm sáng, lần thẳng đến chiếc gương.", "You cast a spot of light on the pond with a bronze mirror. {ten} ignores the spot and heads straight for the mirror.", "你用铜镜在池面映出一个光点。{ten}撇下光点，径直寻到了镜子跟前。"], "loyal": ["Bạn giả vờ đánh rơi dây buộc tóc. {ten} đã đẩy nó sát bờ trước khi bạn kịp bật cười.", "You pretend to drop your hair ribbon. Before a laugh escapes you, {ten} has nudged it back to shore.", "你假装失手掉了发带。还没等你笑出声，{ten}就把它推回了岸边。"]}, "canh_thu": {"gentle": ["Bạn thả một con hạc giấy. {ten} nhịp cánh thật khẽ, nâng hạc bay qua bậc cửa.", "You launch a paper crane. With the gentlest beat of its wings, {ten} lifts it over the threshold.", "你放飞一只纸鹤。{ten}轻轻振翅，托着纸鹤越过了门槛。"], "playful": ["Bạn nấp sau rèm trêu {ten}. Bóng cánh vụt qua bên trái, tiếng gọi lại vang lên bên phải.", "You hide behind a curtain to tease {ten}. A winged shadow darts past on the left and a call rings out on the right.", "你躲在帘后逗{ten}。翅影从左侧一闪而过，叫声却从右边传来。"], "proud": ["Bạn thách {ten} đuổi kịp chiếc diều. Nó bay thẳng lên cao, thảnh thơi đợi diều đuổi kịp mình.", "You challenge {ten} to catch your kite. It soars straight up and leisurely waits for the kite to catch up instead.", "你激{ten}去追风筝。它直上云霄，反倒悠然等着风筝来追它。"], "calm": ["Bạn tung nắm lá khô. {ten} đợi đến chiếc cuối cùng mới cất cánh, đón gọn nó trên lưng.", "You toss a handful of dry leaves. {ten} waits for the very last one, then takes flight and catches it on its back.", "你扬起一捧枯叶。{ten}等到最后一片才振翅而起，稳稳地用背接住了它。"], "curious": ["Bạn xếp tay thành bóng một đôi cánh trên vách. {ten} bay qua bay lại trước đèn, thử ghép bóng mình vào đó.", "You make a pair of wings on the wall with your hands. {ten} flies past the lamp again and again, trying to fit its shadow to yours.", "你用双手在墙上比出一对翅膀。{ten}在灯前来回飞，试着让自己的影子和它重合。"], "loyal": ["Bạn giả tiếng huýt gọi từ sau gốc tùng. {ten} chẳng hề mắc lừa, vẫn bay một vòng về đậu đúng vai bạn.", "You disguise your whistle behind a pine. Unfooled, {ten} circles once and lands on your shoulder as always.", "你躲在松树后换了个哨音。{ten}才不上当，绕了一圈，照旧落在你肩头。"]}}});
+  const PET_CARE = Object.freeze(Object.keys(PET_STORIES));
+  const petCareLabel = kind => td120Text(...PET_STORIES[kind].label);
+  // Tách bộ lời kể khỏi bộ nhận dạng tranh và phần thưởng Song Tu.
+  const petCareForms = new Map([['thien_ho',{thu:'ho_thu',nguoi:'ho_nguoi'}]]);
+  for(const key of ['cam_ly','huyen_quy','thanh_ngoc_linh_xa','bich_lan_mang','ly_long'])
+    petCareForms.set(key,{thu:'vay_thu'});
+  for(const key of ['thanh_dieu','bach_hac','da_anh_kieu','hoa_nha','liet_khong_ung','huyen_duc_buc'])
+    petCareForms.set(key,{thu:'canh_thu'});
+  function petCareSpecies(pet,species) {
+    if(species)return species;
+    const key=String(pet?.template||'').replace(/^enemy\./,'');
+    if(petCareForms.has(key))return key;
+    return Object.keys(MONG_ANH_SPECIES).find(k=>petCareForms.has(k) &&
+      MONG_ANH_SPECIES[k].templates.includes(pet?.template)) || species;
+  }
+  function petCareLine(scene, localized=false) {
+    const baseForm = scene.transformed ? 'nguoi' : 'thu';
+    const form = petCareForms.get(scene.species)?.[baseForm] || baseForm;
+    const row = PET_STORIES[scene.kind]?.[form]?.[scene.temperament];
+    if (!Array.isArray(row)) return '';
+    return (localized ? td120Text(...row) : row[0]).replace('{ten}',()=>scene.name);
+  }
+  // Giữ tiếng Việt trong save như các cảnh trước. Khi đổi ngôn ngữ, dịch riêng
+  // lời chính, phần tăng thân thiết và Duyên Cảnh để tên riêng không bị dịch lẫn.
+  function petCareText(scene) {
+    const vi = petCareLine(scene);
+    if (!vi || !scene.text?.startsWith(vi)) return scene.text;
+    const tx = t => window.vktI18n?.tx?.(t) || t;
+    const tail = scene.text.slice(vi.length);
+    const gain = tail.match(/^ Thân thiết \+(\d+)\./)?.[1];
+    const event = scene.duyenCanh && DUYEN20_G.find(x=>x.id===scene.duyenCanh.id);
+    const detail = event ? td120Text('Duyên Cảnh · ','Affinity Realm · ','缘境 · ') +
+      tx(event.title) + td120Text(' — ',' — ',' · ') + tx(event.text) : '';
+    return petCareLine(scene,true) + (gain ? td120Text(' Thân thiết +',' Closeness +',' 亲密度 +') + gain + td120Text('.','.','。') : '')
+      + (detail ? '\n\n' + detail : '');
+  }
+  function petTurnsUsed(data,pet,month) {
+    if(!Number.isInteger(month))return 0;
+    const q = data.petInteractionMonthly?.[pet.id];
+    const used = q?.month===month ? Math.floor(Number(q.count)||0) : 0;
+    if (data.lastPetScene?.key===`${pet.id}:${month}:2`)return 2;
+    // Save trước khi có bộ đếm: dấu tháng đã ghi hoặc lượt gốc đều tính là lượt đầu.
+    return Math.min(2, Math.max(0,used,Number(pet.lastPetAt)===month || Number(data.petSceneSeen?.[pet.id])===month ? 1 : 0));
+  }
+  function petCareBlock(ctx, pet) {
+    const r=ctx.run;
+    if (!pet || pet.kind!=='linh_thu' || !pet.id || !pet.template) return td120Text('Hãy chọn một linh thú.','Select a spirit beast.','请选择一只灵兽。');
+    if (!vktPlayerAdult(r)) return td120Text(VKT_ADULT_NOTE,'Available from age 18.','角色年满十八岁后开放。');
+    if (vktYoungPet(pet,ctx.content)) return td120Text(VKT_YOUNG_NOTE,'Wait for this young beast to mature.','请等待幼兽长大。');
+    if (r.tran) return td120Text('Kết thúc chiến đấu trước khi tương tác.','Finish the battle first.','请在战斗结束后互动。');
+    const link=resolveSharedPetLink(r,r.modData?.[MOD_ID]||{},pet.id);
+    if (link.conflict) return td120Text('Liên kết linh thú có xung đột.','Conflicting spirit beast links.','灵兽关联冲突。');
+    const npc=r.npc?.[link.npcId];
+    if (link.npcId && (!npc || npc.song===false || !adultPetNpc(r,npc)))
+      return td120Text('Hiện thân của linh thú phải còn sống và đủ 18 tuổi.','The beast\'s human form must be alive and at least 18.','灵兽的人形须健在且年满十八岁。');
+    return '';
+  }
+  // Vẽ đúng một nhóm cho con đang chọn, kể cả khi có hàng trăm linh thú.
+  function createPetCarePanel(tt,mod,getState) {
+    const box=document.createElement('div'),hint=document.createElement('div'),grid=document.createElement('div');
+    box.dataset.vktPetCare='';
+    box.style.cssText='flex:1 1 100%;width:100%;min-width:0;box-sizing:border-box;margin:6px 0';
+    hint.style.cssText='font-size:13px;line-height:1.5;overflow-wrap:anywhere;margin-bottom:5px';
+    grid.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px';
+    box.append(hint,grid);
+    const api=tt.core?.['familiar/pet'] || tt.core?.['familiar/index'];
+    let selected=null;
+    const buttons=PET_CARE.map(kind=>{
+      const b=document.createElement('button');
+      b.type='button'; b.className='vkt-btn good'; b.dataset.vktCare=kind;
+      b.style.cssText='min-width:0;min-height:44px;white-space:normal;overflow-wrap:anywhere;padding:6px;line-height:1.3;cursor:pointer';
+      b.textContent=petCareLabel(kind);
+      b.addEventListener('click',()=>{
+        if (!selected || b.disabled) return;
+        const args={...selected,kind};
+        try {
+          tt.game.modAction(MOD_ID,'linh_thu_cham_soc_tri_giac',args);
+          // modAction luôn trả undefined. Đọc lại dữ liệu thật, không báo thành công giả.
+          const run=getState()?.run;
+          if (selected?.id===args.id && run?.seed===args.expectedSeed && run?.kiep===args.expectedKiep)
+            refresh(run.nhanVat?.familiars?.find(f=>f.id===args.id));
+        } catch (err) {mod.ui?.toast?.(String(err?.message || err));}
+      });
+      grid.append(b); return b;
+    });
+    function refresh(pet,partnerId) {
+      const run=getState()?.run,ctx={run,content:tt.content};
+      const why=petCareBlock(ctx,pet);
+      // Bị chặn thì nói lý do, không giấu cả nhóm: nút biến mất lặng lẽ dễ bị tưởng là lỗi.
+      box.hidden=!pet; grid.style.display=why?'none':'grid'; selected=null;
+      if (why) {
+        for(const b of buttons)b.disabled=true;
+        const text=PET_CARE.map(petCareLabel).join(' · ')+': '+why;
+        if (hint.textContent!==text) hint.textContent=text;
+        return;
+      }
+      const data=run.modData?.[MOD_ID]||{},month=api?.currentMonth?.(run.nam);
+      const ready=Number.isInteger(month) && typeof api?.interactPet==='function';
+      const used=petTurnsUsed(data,pet,month);
+      const unlimited=used>=2 && !!(partnerId===undefined ? extraPetPartner(ctx,pet) : partnerId);
+      const info=!ready ? td120Text('API Tri Giác không khả dụng.','Interaction API unavailable.','互动接口不可用。')
+        : unlimited ? extraNotice()
+        : td120Text(`Tri Giác · Còn ${2-used}/2 lượt thưởng chung tháng này`,
+          `Perception · ${2-used}/2 shared rewards left this month`,`知觉 · 本月共享奖励剩余 ${2-used}/2 次`);
+      if (hint.textContent!==info) hint.textContent=info;
+      for(const b of buttons)b.disabled=!ready || (used>=2 && !unlimited);
+      selected={id:pet.id,template:pet.template,expectedSeed:run.seed,expectedKiep:run.kiep};
+    }
+    refresh(null);
+    return {box,refresh};
+  }
   function requestedPetKinds(species, transformed, gender) {
     const addon=petAddonByKey.get(species);
     if(addon)return addon.kinds;
@@ -2098,7 +2217,8 @@ let base;
   ]);
   const PET_MEMORY_ACTION_LABELS = Object.freeze({
     head:'Xoa đầu',ear:'Sờ tai',tail:'Vuốt đuôi',wing:'Sờ cánh',horn:'Chạm sừng',
-    mane:'Vuốt bờm',hug:'Ôm',lap:'Gối đùi'
+    mane:'Vuốt bờm',hug:'Ôm',lap:'Gối đùi',
+    ...Object.fromEntries(PET_CARE.map(k=>[k,PET_STORIES[k].label[0]]))
   });
   function petMemoryHash(value) {
     // FNV-1a 32-bit: deterministic for the same owned familiar, including across reloads.
@@ -2140,7 +2260,8 @@ let base;
     const first=list.length===0;
     const moment={key:scene.key,year:scene.year,month:scene.month,kind:scene.kind,
       title:scene.title,stage:scene.stage,form:scene.transformed?'hoa_hinh':'thu',
-      note:(first ? 'Kỷ niệm Tri Giác đầu tiên. ' : '') + (petMoodReaction(temper,scene.kind,pet.bond).trim()).slice(0,220)};
+      // Các cảnh mới dựng lại từ kind, form và tính nết. Không nhân bản cả đoạn lời kể cho từng con.
+      note:(first ? 'Kỷ niệm Tri Giác đầu tiên. ' : '') + (PET_CARE.includes(scene.kind)?'':petMoodReaction(temper,scene.kind,pet.bond).trim().slice(0,220))};
     return {...old,[pet.id]:{
       version:1,template:String(pet.template || ''),trait:temper.trait.id,
       firstYear:Number.isFinite(Number(prev.firstYear))?Number(prev.firstYear):scene.year,
@@ -2183,6 +2304,13 @@ let base;
         heading.textContent=`Năm ${Number.isFinite(Number(item.year))?Math.floor(Number(item.year)):0} · ${String(item.title||'Tri Giác').slice(0,50)} · ${item.form==='hoa_hinh'?'Hóa Hình':'Dạng thú'}`;
         const body=document.createElement('p');body.style.cssText='margin:5px 0 0';
         body.textContent=String(item.note||'Một khoảnh khắc bình yên bên linh thú.').slice(0,240);
+        if(PET_CARE.includes(item.kind)){
+          const human=item.form==='hoa_hinh',year=Math.floor(Number(item.year)||0);
+          heading.textContent=td120Text('Năm '+year,'Year '+year,'第'+year+'年')+' · '+petCareLabel(item.kind)+' · '+
+            (human?td120Text('Hóa Hình','Human form','化形'):td120Text('Dạng thú','Beast form','兽形'));
+          body.textContent=(item.note?td120Text('Kỷ niệm Tri Giác đầu tiên. ','First Perception memory. ','初次知觉的记忆。'):'')+
+            petCareLine({name,species:petCareSpecies(pet,species),kind:item.kind,transformed:human,temperament:info.trait.id},true);
+        }
         line.append(heading,body);host.append(line);
       }
     },buttons:[{text:'Đóng',kind:'chinh'}]});
@@ -5449,6 +5577,8 @@ let base;
       const row=document.createElement('div');row.style.cssText='display:flex;flex-wrap:wrap;gap:5px;margin-top:7px';
       fold.append(summary,row);buttons.append(fold);return row;
     };
+    const petCare=createPetCarePanel(tt,mod,getState);
+    buttons.append(petCare.box);
     const affection=group('Ôm / Gối đùi · Không cần Đạo Lữ');
     const affectionBtns=[
       makeButton('Ôm · Tri Giác','aff-hug'),
@@ -5995,6 +6125,7 @@ let base;
         legacyReleaseBtn.disabled=world3;
         legacyReleaseBtn.title=world3?'Kiếp Thế giới sống: đổi danh phận tại thẻ NPC gốc.':'Quản lý danh phận kiếp cũ';
       }
+      petCare.refresh(pet);
       for(const b of affectionBtns){
         const kind=b.dataset.action.endsWith('hug')?'hug':'lap',previewOnly=b.dataset.action.startsWith('preview-');
         const info=pet?petAffectionInfo({run:getState()?.run,content:tt.content},pet.id,kind,previewOnly):{ok:false,reason:'Hãy chọn linh thú.'};
@@ -10930,8 +11061,11 @@ let base;
           // Các tương tác cốt lõi (gồm Ôm/Gối đùi) luôn được ưu tiên trong trang đầu.
           // Nếu bản cập nhật hoặc mod con bổ sung loại tương tác mới, chúng sẽ nằm sau các nút này.
           const available=requestedPetKinds(species,true,effectivePetGender(ctx.run,ctx.run.modData?.[MOD_ID],status.pet));
-          const kinds=[...new Set([...['head','ear','tail','wing','horn'].filter(k=>available.includes(k)),'hug','lap',...available])];
-          const pageSize=8; // 2 cột × 4 hàng; phân trang chỉ khi tổng số lựa chọn vượt quá 8.
+          const kinds=[...new Set([...['head','ear','tail','wing','horn'].filter(k=>available.includes(k)),'hug','lap',...available,...PET_CARE])];
+          for (const k of PET_CARE) labels[k]=petCareLabel(k);
+          const pageSize=8; // 2 cột × 4 hàng. Giữ cả bốn hành động cùng trang khi phải phân trang.
+          const pagesByKind=kinds.length<=pageSize ? [kinds] : [kinds.filter(k=>!PET_CARE.includes(k)), PET_CARE];
+          host.style.maxHeight='min(68vh,620px)';host.style.overflowY='auto';
           const hint=document.createElement('p'),grid=document.createElement('div'),nav=document.createElement('div');
           hint.style.cssText='font-size:12px;white-space:pre-wrap';grid.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px';
           // Cache one Image probe per link for this modal instance. Failed image => disabled button.
@@ -10956,9 +11090,10 @@ let base;
             let live;try{live=tt.game.readCtx();}catch(_){hint.textContent='Save đã đổi; mở lại hội thoại.';grid.replaceChildren();prev.disabled=next.disabled=true;return;}
             if(!live.run || live.run.seed!==seed || live.run.kiep!==kiep){hint.textContent='Save đã đổi; mở lại hội thoại.';grid.replaceChildren();prev.disabled=next.disabled=true;return;}
             const current=daoLuTalkStatus(live,npcId),data=live.run?.modData?.[MOD_ID] || {};
-            const month=petCore?.currentMonth?.(live.run?.nam),q=data.petInteractionMonthly?.[petId];
-            const used=q && q.month===month?Number(q.count)||0:Number(current.pet?.lastPetAt)===month?1:0;
-            const pages=Math.max(1,Math.ceil(kinds.length/pageSize));
+            const month=petCore?.currentMonth?.(live.run?.nam);
+            const used=current.pet?petTurnsUsed(data,current.pet,month):0;
+            const careBlocked=!!petCareBlock(live,current.pet) || !Number.isInteger(month) || typeof petCore?.interactPet!=='function';
+            const pages=pagesByKind.length;
             page=Math.max(0,Math.min(page,pages-1));
             const currentGender=current.pet ? effectivePetGender(live.run,data,current.pet) : null;
             const readyActions=['hug','lap'].filter((kind)=>affectionArt(species,currentGender,kind,true));
@@ -10969,13 +11104,13 @@ let base;
               `Partner ∞ · ${2-used}/2 interaction rewards left this month.`,
               `道侣 ∞ · 本月剩余 ${2-used}/2 次互动奖励。`)) : `Tri Giác: ${used}/2 lượt tháng này. Chọn hành động dùng chung hạn mức với Ngự Linh.\n${readyActions.length?`Ảnh được duyệt: ${readyActions.map(k=>k==='hug'?'Ôm':'Gối đùi').join(', ')}. Ảnh phải tải thành công mới bật nút.`:'Ôm/Gối đùi của loài này đang chờ ảnh đúng loài được duyệt.'}`;
             grid.replaceChildren();
-            for(const kind of kinds.slice(page*pageSize,(page+1)*pageSize)){
+            for(const kind of pagesByKind[page]){
               const b=document.createElement('button');b.type='button';b.dataset.vktRequest=kind;b.textContent=labels[kind] || kind;
               const isAffection=kind==='hug'||kind==='lap';
               const filename=isAffection?affectionArt(species,currentGender,kind,true):null;
               const loadState=filename?ensureAffectionArt(filename,render):null;
               const waiting=isAffection && !filename;
-              b.disabled=waiting || (isAffection && loadState!=='ready') || (used>=2 && !unlimited) || !valid;
+              b.disabled=(PET_CARE.includes(kind) && careBlocked) || waiting || (isAffection && loadState!=='ready') || (used>=2 && !unlimited) || !valid;
               b.style.cssText='min-height:40px;white-space:normal;padding:6px';
               if (waiting) b.textContent+=' · chờ ảnh';
               else if (isAffection && loadState==='loading') b.textContent+=' · đang kiểm tra ảnh';
@@ -10985,7 +11120,7 @@ let base;
                 catch(error){mod.ui?.toast?.(String(error.message || error));}
               });grid.append(b);
             }
-            pageLabel.textContent=`Trang ${page+1}/${pages}`;
+            pageLabel.textContent=td120Text('Trang ','Page ','第 ')+`${page+1}/${pages}`+td120Text('','',' 页');
             // display:inline flex có thể ghi đè thuộc tính HTML hidden; đặt display rõ ràng.
             nav.style.display=pages===1?'none':'flex';
             nav.hidden=pages===1;
@@ -11068,8 +11203,7 @@ let base;
         const month = Number(petCore?.currentMonth?.(ctx.run?.nam));
         const data = readModData(h);
         if (!Number.isInteger(month) || Number(pet.lastPetAt) !== month) userError(tt, 'Linh thú chưa dùng lượt tương tác đầu tiên tháng này.');
-        const record = data.petInteractionMonthly?.[id];
-        if (record?.month === month && Number(record.count) >= 2) userError(tt, 'Đã đủ hai lượt tháng này.');
+        if (petTurnsUsed(data,pet,month)>=2) userError(tt, 'Đã đủ hai lượt tháng này.');
         // lastPetAt bằng tháng hiện tại là bằng chứng từ API gốc cho lượt đầu;
         // không cần bắt buộc loài đó đã có tranh Tri Giác ở bản cũ.
         pet.lastPetAt = month - 1;
@@ -11210,7 +11344,8 @@ let base;
           }
           bondGained = Math.max(0, Math.min(100, Number(familiar.bond) || 0) - bondBefore);
         }
-        if (!species) {
+        const care=PET_CARE.includes(args?.requestedKind);
+        if (!species && !care) {
           if (count === 1 && Number(familiar.lastPetAt) === month) familiar.lastPetAt = month - 1;
           h.setData({ ...prior, petInteractionMonthly: monthly });
           return 'khong_tick';
@@ -11221,10 +11356,10 @@ let base;
         // Thiên Hồ: Xoa đầu 33%, sờ đuôi 34%, sờ tai 33%. Không gọi lại API tương tác gốc.
         // Bạch Trạch và Ngọc Thố (trừ Hóa Hình nam) có 3 cảnh. Thanh Ngọc Linh Xà, Bạch Hạc, Thực Thiết Thú và Ngân Giác Lộc có 2 cảnh.
         // Bạch Hạc dùng 'wing' riêng để không lẫn với 'tail' của hồ ly / linh xà.
-        const chance = Math.max(0, Math.min(0.999999, Number(h.random()) || 0));
+        const chance = care ? 0 : Math.max(0, Math.min(0.999999, Number(h.random()) || 0));
         const maleNgocTho = species === 'ngoc_tho' && transformed && gender === 'nam';
         const addon = petAddonByKey.get(species);
-        const randomKind = addon ? (() => {
+        const randomKind = care ? null : addon ? (() => {
           const total = addon.kinds.reduce((v,k) => v+addon.weights[k],0);
           let roll = chance*total;
           for (const k of addon.kinds) { roll -= addon.weights[k]; if (roll < 0) return k; }
@@ -11247,7 +11382,9 @@ let base;
           : maleNgocTho
           ? (chance < 0.50 ? 'head' : 'ear')
           : (chance < 0.33 ? 'head' : chance < 0.67 ? 'tail' : 'ear');
-        const kind=(requestedPetKinds(species,transformed,gender).includes(args?.requestedKind) || affectionArt(species,gender,args?.requestedKind,transformed))?args.requestedKind:randomKind;
+        const requested=args?.requestedKind;
+        const kind=(care || requestedPetKinds(species,transformed,gender).includes(requested)
+          || affectionArt(species,gender,requested,transformed)) ? requested : randomKind;
         const name = familiarDisplayName(ctx.content, familiar);
         const gift = species === 'thien_ho' && bond >= 85
           ? rollFamiliarGift(ctx, familiar, h, core, FOX_SCENE_GIFT_CHANCE) : null;
@@ -11276,6 +11413,15 @@ let base;
         const id=familiar.id, data=ctx.run.modData?.[MOD_ID]||{}, species=petArtSpecies(ctx,familiar);
         const transformed=petVisualHumanForm(familiar,data,ctx.run), gender=effectivePetGender(ctx.run,data,familiar);
         const addon=petAddonByKey.get(species),bond=Math.max(0,Math.min(100,Number(familiar.bond)||0));
+        if (PET_CARE.includes(kind)) {
+          const temperament=petTemperament(ctx.run,familiar,species);
+          const lastPetScene={key,id,year:Math.floor(Number(ctx.run.nam)||0),month,kind,species:petCareSpecies(familiar,species),gender,
+            name:familiarDisplayName(ctx.content,familiar),stage:bondStage(bond),transformed,
+            title:PET_MEMORY_ACTION_LABELS[kind],temperament:temperament.trait.id,
+            gift:gift ? `${gift.name}${gift.count>1?' ×'+gift.count:''}` : ''};
+          lastPetScene.text=petCareLine(lastPetScene)+(count===2 && bondGained>0 ? ` Thân thiết +${bondGained}.` : '');
+          return {lastPetScene,temperament};
+        }
         const titles = { head: 'Xoa đầu', tail: 'Sờ đuôi', ear: 'Sờ tai', wing: 'Sờ cánh', horn: 'Sờ sừng', mane:'Vuốt bờm', hug:'Ôm', lap:'Gối đùi' };
         const tuHungTitles = {
           tu_hung_dao_ngot: { head: 'Vuốt bờm', tail: 'Chạm đuôi', ear: 'Gãi bên tai' },
@@ -11412,9 +11558,11 @@ let base;
         return {lastPetScene,temperament};
       }
       function extraPetInteraction(ctx,pet,kind,npcId,why='Đã đủ hai lượt Tri Giác tháng này.') {
-        if(!displayExtraScene || !extraSpouse(ctx,npcId,pet) || !petVisualHumanForm(pet,ctx.run.modData?.[MOD_ID],ctx.run) ||
-           !['nam','nu'].includes(effectivePetGender(ctx.run,ctx.run.modData?.[MOD_ID],pet)))
-          userError(tt,why);
+        // Đã Hóa Hình nhưng chọn hiện dáng thú vẫn được chăm sóc. Ôm/Gối đùi
+        // và các cảnh tranh của Đạo Lữ giữ điều kiện dáng người, giới tính như cũ.
+        if(!displayExtraScene || !extraSpouse(ctx,npcId,pet))userError(tt,why);
+        if(!PET_CARE.includes(kind) && (!petVisualHumanForm(pet,ctx.run.modData?.[MOD_ID],ctx.run) ||
+           !['nam','nu'].includes(effectivePetGender(ctx.run,ctx.run.modData?.[MOD_ID],pet))))userError(tt,why);
         const {lastPetScene}=describePetInteraction(ctx,pet,kind);
         displayExtraScene(lastPetScene);
         return 'khong_tick';
@@ -12272,7 +12420,37 @@ let base;
         // Intentionally no appendJourney, no item/EXP/relationship writes and no tick.
         return 'khong_tick';
       });
-      mod.addAction('linh_thu_su_kien_tri_giac',processPetInteraction);
+      // Bốn lựa chọn mới phải qua cổng kiểm tra bên dưới, không gửi qua bộ quan sát.
+      mod.addAction('linh_thu_su_kien_tri_giac',(ctx,args,h)=>{
+        if(PET_CARE.includes(args?.requestedKind))return 'khong_tick';
+        return processPetInteraction(ctx,args,h);
+      });
+      function requestMonthlyPet(ctx,pet,kind,h,npcId,limitNote) {
+        const data=readModData(h);
+        if(PET_CARE.includes(kind) || kind==='hug' || kind==='lap'){
+          const why=petCareBlock(ctx,pet);
+          if(why)userError(tt,why);
+        }
+        const month=petCore?.currentMonth?.(ctx.run.nam);
+        if(!Number.isInteger(month) || typeof petCore?.interactPet!=='function')userError(tt,'API Tri Giác không khả dụng.');
+        const used=petTurnsUsed(data,pet,month);
+        if(used>=2)return extraPetInteraction(ctx,pet,kind,npcId,limitNote);
+        if(Number(pet.lastPetAt)===month){
+          h.setData({...data,petInteractionMonthly:{...(data.petInteractionMonthly || {}),[pet.id]:{month,count:1}}});
+          pet.lastPetAt=month-1;
+        }
+        const bondBefore=Number(pet.bond)||0,result=petCore.interactPet(ctx,pet);
+        if(result?.error)userError(tt,result.error);
+        if(Number(pet.lastPetAt)!==month)userError(tt,td120Text('Chưa xác nhận được lượt Tri Giác.','Interaction not confirmed.','未能确认本次互动。'));
+        return processPetInteraction(ctx,{id:pet.id,month,bondBefore,requestedKind:kind},h);
+      }
+      mod.addAction('linh_thu_cham_soc_tri_giac',(ctx,args,h)=>{
+        const run=ctx.run,pet=run.nhanVat?.familiars?.find(f=>f?.id===args?.id && f.kind==='linh_thu');
+        if(!pet || args.expectedSeed!==run.seed || args.expectedKiep!==run.kiep || args.template!==pet.template)
+          userError(tt,'Save đã đổi; hãy chọn lại linh thú.');
+        if(!PET_CARE.includes(args.kind))userError(tt,'Hành động thân mật không hợp lệ.');
+        return requestMonthlyPet(ctx,pet,args.kind,h,resolveSharedPetLink(run,readModData(h),pet.id).npcId);
+      });
       function requestDaoLuInteraction(ctx,args,h){
         const status=daoLuTalkStatus(ctx,String(args?.id || ''));
         if(!status.ok)userError(tt,status.reason);
@@ -12280,18 +12458,8 @@ let base;
         if(!pet || pet.id!==args?.petId || pet.template!==args?.template)userError(tt,'Liên kết linh thú đã đổi; mở lại hội thoại.');
         if((args?.expectedSeed != null && args.expectedSeed!==ctx.run.seed) || (args?.expectedKiep != null && args.expectedKiep!==ctx.run.kiep))userError(tt,'Save đã đổi; mở lại hội thoại.');
         const species=petArtSpecies(ctx,pet),gender=effectivePetGender(ctx.run,data,pet);
-        if(!requestedPetKinds(species,true,gender).includes(args.kind) && !affectionArt(species,gender,args.kind,true))userError(tt,'Hành động chưa có nội dung/ảnh được duyệt cho linh thú này.');
-        if(typeof petCore?.interactPet!=='function' || typeof petCore?.currentMonth!=='function')userError(tt,'API Tri Giác không khả dụng.');
-        const month=petCore.currentMonth(ctx.run.nam),q=data.petInteractionMonthly?.[pet.id];
-        const used=q && q.month===month?Number(q.count)||0:Number(pet.lastPetAt)===month?1:0;
-        if(used>=2)return extraPetInteraction(ctx,pet,args.kind,args.id);
-        if(Number(pet.lastPetAt)===month){
-          h.setData({...data,petInteractionMonthly:{...(data.petInteractionMonthly || {}),[pet.id]:{month,count:1}}});
-          pet.lastPetAt=month-1;
-        }
-        const bondBefore=Number(pet.bond)||0,result=petCore.interactPet(ctx,pet);
-        if(result?.error)userError(tt,result.error);
-        return processPetInteraction(ctx,{id:pet.id,month,bondBefore,requestedKind:args.kind},h);
+        if(!PET_CARE.includes(args.kind) && !requestedPetKinds(species,true,gender).includes(args.kind) && !affectionArt(species,gender,args.kind,true))userError(tt,'Hành động chưa có nội dung/ảnh được duyệt cho linh thú này.');
+        return requestMonthlyPet(ctx,pet,args.kind,h,args.id);
       }
       mod.addAction('dao_lu_yeu_cau_tuong_tac',requestDaoLuInteraction);
       // Điểm vào độc lập: không gọi daoLuTalkStatus, setBond, taoNpc, songTu, hay sửa consorts của Bình Yên.
@@ -12303,21 +12471,8 @@ let base;
         if(!info.ok)userError(tt,info.reason);
         const pet=info.pet;
         if(pet.template!==args?.template)userError(tt,'Khuôn linh thú đã đổi; hãy chọn lại.');
-        if(typeof petCore?.interactPet!=='function' || typeof petCore?.currentMonth!=='function')
-          userError(tt,'API Tri Giác không khả dụng.');
-        const data=readModData(h),month=petCore.currentMonth(ctx.run.nam),q=data.petInteractionMonthly?.[pet.id];
-        const used=q?.month===month ? Number(q.count)||0 : Number(pet.lastPetAt)===month?1:0;
-        if(used>=2){
-          return extraPetInteraction(ctx,pet,kind,resolveSharedPetLink(ctx.run,data,petId).npcId,
-            'Linh thú đã đủ hai lượt Tri Giác tháng này. Dùng Xem thử ảnh để xem không tốn lượt.');
-        }
-        if(Number(pet.lastPetAt)===month){
-          h.setData({...data,petInteractionMonthly:{...(data.petInteractionMonthly || {}),[pet.id]:{month,count:1}}});
-          pet.lastPetAt=month-1;
-        }
-        const bondBefore=Number(pet.bond)||0,result=petCore.interactPet(ctx,pet);
-        if(result?.error)userError(tt,result.error);
-        return processPetInteraction(ctx,{id:pet.id,month,bondBefore,requestedKind:kind},h);
+        return requestMonthlyPet(ctx,pet,kind,h,resolveSharedPetLink(ctx.run,readModData(h),petId).npcId,
+          'Linh thú đã đủ hai lượt Tri Giác tháng này. Dùng Xem thử ảnh để xem không tốn lượt.');
       });
 
       // Official content patch: append one entry; native scenes own pagination/transcript.
@@ -12328,6 +12483,7 @@ let base;
         const status=ctx=>daoLuTalkStatus(ctx,target(ctx));
         const supported=(ctx,kind)=>{
           const st=status(ctx);if(!st.pet)return false;
+          if(PET_CARE.includes(kind))return true;
           if(['hug','lap'].includes(kind))return true; // Show pending art with a reason.
           return requestedPetKinds(petArtSpecies(ctx,st.pet),true,effectivePetGender(ctx.run,ctx.run.modData?.[MOD_ID],st.pet)).includes(kind);
         };
@@ -12342,11 +12498,13 @@ let base;
           if(typeof petCore?.interactPet!=='function' || typeof petCore?.currentMonth!=='function')return 'API Tri Giác chưa khả dụng.';
           const data=ctx.run.modData?.[MOD_ID] || {},gender=effectivePetGender(ctx.run,data,st.pet);
           if(['hug','lap'].includes(kind) && !affectionArt(petArtSpecies(ctx,st.pet),gender,kind,true))return 'Đang chờ ảnh đúng loài được duyệt.';
-          const month=petCore.currentMonth(ctx.run.nam),q=data.petInteractionMonthly?.[st.pet.id];
-          const used=q && q.month===month?Number(q.count)||0:Number(st.pet.lastPetAt)===month?1:0;
+          if(PET_CARE.includes(kind)){
+            const why=petCareBlock(ctx,st.pet);if(why)return why;
+          }
+          const used=petTurnsUsed(data,st.pet,petCore.currentMonth(ctx.run.nam));
           return used>=2 && !extraSpouse(ctx,target(ctx),st.pet)?'Đã đủ hai lượt Tri Giác tháng này.':'';
         };
-        const kinds=['talk','head','ear','tail','wing','horn','mane','hug','lap','dual_extra'];
+        const kinds=['talk','head','ear','tail','wing','horn','mane','hug','lap','dual_extra',...PET_CARE];
         const validate=v=>kinds.includes(v)?undefined:'Loại tương tác không hợp lệ';
         mod.addCondition(prefix+'_allowed',(kind,ctx)=>!reason(ctx,kind),{validate,describe:(kind,ctx)=>reason(ctx,kind)});
         mod.addCondition(prefix+'_species',(kind,ctx)=>supported(ctx,kind),{validate});
@@ -12376,6 +12534,7 @@ let base;
               '道侣 ∞ · 每月前两次互动与御灵共享。额外互动仅展示画面和文字。'),choices:[
               extraChoice(),
               ...[['head','Xoa đầu'],['ear','Sờ tai'],['tail','Sờ đuôi'],['wing','Sờ cánh'],['horn','Sờ sừng'],['mane','Vuốt bờm'],['hug','Ôm'],['lap','Gối đùi']].map(([k,t])=>interaction(k,t,page1)),
+              ...PET_CARE.map(k=>interaction(k,petCareLabel(k),page1)),
               {text:'Quay lại chuyện Đạo Lữ',effects:[go('start')]}
             ]},
             // Giữ sẵn cảnh mở rộng cho mod con nối thêm choice và liên kết điều hướng.
@@ -13315,6 +13474,8 @@ let base;
         const prior=readModData(h);
         if (!familiar || familiar.kind !== 'linh_thu' || !isPetHumanForm(familiar, prior, ctx.run)) userError(tt, 'Linh thú chưa hóa hình; cần đạt điều kiện gốc hoặc sử dụng Hóa Hình Đan.');
         const link = resolveSharedPetLink(ctx.run, prior, id);
+        const partner=ctx.run.npc?.[link.npcId];
+        if(partner && !adultPetNpc(ctx.run,partner))userError(tt,VKT_ADULT_NOTE);
         const spent=petDualSpent(ctx.run,prior,link.npcId);
         if(!spent)ensureTransformedPetGenders(ctx, h, petCore, familiarAwakenCore);
         const data = spent ? prior : readModData(h);
@@ -13953,7 +14114,9 @@ let base;
         }).catch(error=>mod.log('[Đạo Lữ ∞]',String(error)));
       };
       function showPetScene(scene,extra=false,illustration=null) {
-        if (!scene || (!illustration && !['head', 'tail', 'ear', 'wing', 'horn', 'mane', 'hug', 'lap'].includes(scene.kind))) return;
+        const storyOnly=PET_CARE.includes(scene?.kind);
+        if(storyOnly)scene={...scene,title:petCareLabel(scene.kind),text:petCareText(scene)};
+        if (!scene || (!storyOnly && !illustration && !['head', 'tail', 'ear', 'wing', 'horn', 'mane', 'hug', 'lap'].includes(scene.kind))) return;
         const kit = mod.ui?.kit || tt.ui?.kit;
         if (typeof kit?.modal !== 'function') {
           mod.ui?.toast?.(`${scene.name}: ${scene.title} · ${scene.text}`);
@@ -13987,64 +14150,68 @@ let base;
               `;
               const card = document.createElement('div');
               card.className = 'vkt-fox-card';
-              const picture = document.createElement('div');
-              picture.className = 'vkt-fox-image';
-              const img = document.createElement('img');
-              const artName = illustration || petSceneArtFile(scene);
-              const artIssue = PET_ART_PENDING[artName];
-              const artUrl = artIssue ? null : artSource(artName);
-              const compactMissing=()=>{picture.style.height='auto';picture.style.minHeight='0';picture.style.padding='14px';};
-              const fitRatio=(ratio)=>{if(!(ratio>0))return;const small=window.innerWidth<=600,cap=small?220:290,vh=small?31:34;
-                picture.style.width=`min(100%,${cap*ratio}px,${vh*ratio}vh)`;picture.style.height='auto';picture.style.minHeight='0';picture.style.aspectRatio=String(ratio);};
-              img.onload=()=>fitRatio(PET_ART_VIEWBOX[artName]?PET_ART_VIEWBOX[artName][2]/PET_ART_VIEWBOX[artName][3]:img.naturalWidth/img.naturalHeight);
-              img.alt = `${scene.name} · ${scene.title}`;
-              img.decoding = 'async';
-              img.onerror = () => {
-                img.onerror = null;
-                const backup = artName?.startsWith('/mods/') ? null : FOX_ART_INLINE[artName];
-                if (backup) { img.src = backup; return; }
-                img.remove();
-                compactMissing();
-                const notice = document.createElement('p');
-                notice.textContent = 'Chưa tải được tranh sự kiện; hãy xem nội dung bên dưới.';
-                notice.className = 'vkt-fox-story';
-                picture.append(notice);
-                mod.log(`[VKT 1.9.28] Không tải được ảnh sự kiện: ${artName}`);
-              };
-              if (artUrl) img.src = artUrl;
-              else {
-                img.remove();
-                compactMissing();
-                const notice = document.createElement('p');
-                notice.className = 'vkt-fox-story';
-                notice.textContent = artIssue || 'Chưa có tranh phù hợp cho linh thú này; sự kiện vẫn hoạt động bình thường.';
-                picture.append(notice);
+              if (!storyOnly) {
+                const picture = document.createElement('div');
+                picture.className = 'vkt-fox-image';
+                const img = document.createElement('img');
+                const artName = illustration || petSceneArtFile(scene);
+                const artIssue = PET_ART_PENDING[artName];
+                const artUrl = artIssue ? null : artSource(artName);
+                const compactMissing=()=>{picture.style.height='auto';picture.style.minHeight='0';picture.style.padding='14px';};
+                const fitRatio=(ratio)=>{if(!(ratio>0))return;const small=window.innerWidth<=600,cap=small?220:290,vh=small?31:34;
+                  picture.style.width=`min(100%,${cap*ratio}px,${vh*ratio}vh)`;picture.style.height='auto';picture.style.minHeight='0';picture.style.aspectRatio=String(ratio);};
+                img.onload=()=>fitRatio(PET_ART_VIEWBOX[artName]?PET_ART_VIEWBOX[artName][2]/PET_ART_VIEWBOX[artName][3]:img.naturalWidth/img.naturalHeight);
+                img.alt = `${scene.name} · ${scene.title}`;
+                img.decoding = 'async';
+                img.onerror = () => {
+                  img.onerror = null;
+                  const backup = artName?.startsWith('/mods/') ? null : FOX_ART_INLINE[artName];
+                  if (backup) { img.src = backup; return; }
+                  img.remove();
+                  compactMissing();
+                  const notice = document.createElement('p');
+                  notice.textContent = 'Chưa tải được tranh sự kiện; hãy xem nội dung bên dưới.';
+                  notice.className = 'vkt-fox-story';
+                  picture.append(notice);
+                  mod.log(`[VKT 1.9.28] Không tải được ảnh sự kiện: ${artName}`);
+                };
+                if (artUrl) img.src = artUrl;
+                else {
+                  img.remove();
+                  compactMissing();
+                  const notice = document.createElement('p');
+                  notice.className = 'vkt-fox-story';
+                  notice.textContent = artIssue || 'Chưa có tranh phù hợp cho linh thú này; sự kiện vẫn hoạt động bình thường.';
+                  picture.append(notice);
+                }
+                const petal1 = document.createElement('span');
+                const petal2 = document.createElement('span');
+                petal1.textContent = '✿'; petal2.textContent = '✿';
+                petal1.className = 'vkt-fox-petal'; petal2.className = 'vkt-fox-petal second';
+                if(!artUrl)petal1.hidden=petal2.hidden=true;
+                if (artUrl) {
+                  const crop=PET_ART_VIEWBOX[artName];
+                  if (crop) {
+                    const ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg');
+                    svg.setAttribute('viewBox',crop.join(' '));svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+                    svg.setAttribute('role','img');svg.setAttribute('aria-label',img.alt);
+                    const image=document.createElementNS(ns,'image');image.setAttribute('href',artUrl);
+                    image.setAttribute('width','1280');image.setAttribute('height','720');
+                    image.addEventListener('error',()=>{svg.remove();const note=document.createElement('p');note.textContent='Chưa tải được tranh; tương tác vẫn được giữ.';picture.append(note);});
+                    svg.append(image);picture.append(svg);
+                  } else picture.append(img);
+                }
+                picture.append(petal1,petal2);
+                card.append(picture);
               }
-              const petal1 = document.createElement('span');
-              const petal2 = document.createElement('span');
-              petal1.textContent = '✿'; petal2.textContent = '✿';
-              petal1.className = 'vkt-fox-petal'; petal2.className = 'vkt-fox-petal second';
-              if(!artUrl)petal1.hidden=petal2.hidden=true;
-              if (artUrl) {
-                const crop=PET_ART_VIEWBOX[artName];
-                if (crop) {
-                  const ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg');
-                  svg.setAttribute('viewBox',crop.join(' '));svg.setAttribute('preserveAspectRatio','xMidYMid meet');
-                  svg.setAttribute('role','img');svg.setAttribute('aria-label',img.alt);
-                  const image=document.createElementNS(ns,'image');image.setAttribute('href',artUrl);
-                  image.setAttribute('width','1280');image.setAttribute('height','720');
-                  image.addEventListener('error',()=>{svg.remove();const note=document.createElement('p');note.textContent='Chưa tải được tranh; tương tác vẫn được giữ.';picture.append(note);});
-                  svg.append(image);picture.append(svg);
-                } else picture.append(img);
-              }
-              picture.append(petal1,petal2);
               const info = document.createElement('div');
               info.className = 'vkt-muted';
               info.textContent = extra ? extraNotice() : `Thân thiết: ${scene.stage || 'Chưa rõ'} · Năm ${Math.max(0, Math.floor(Number(scene.year) || 0))}`;
               const story = document.createElement('p');
               story.className = 'vkt-fox-story';
               story.textContent = scene.text || '';
-              card.append(info, picture, story);
+              if (storyOnly) story.style.whiteSpace='pre-line';
+              card.prepend(info);card.append(story);
               if (scene.gift) {
                 const gift = document.createElement('p');
                 gift.className = 'vkt-fox-story';
@@ -14422,6 +14589,7 @@ let base;
                   <small style="display:block">Tranh linh thú · dạng thú hoặc Hóa Hình (thủy mặc)</small>
                 </div>
                 <p class="vkt-hint">Thao tác thường dùng ở <b>Ngự Linh → 🐾 Tiên Tài</b>. Chọn đúng linh thú trong cửa sổ đó.</p>
+                <div id="vkt-care-slot"></div>
                 <div class="vkt-family-overview"><strong>Ôm / Gối đùi · Không cần Đạo Lữ</strong>
                   <small class="vkt-muted">Ôm/Gối đùi: dùng lượt Tri Giác. Xem thử ảnh không tốn lượt.</small>
                   <small class="vkt-muted">Song tu Tâm Khế: Hóa Hình và 100 thân thiết, không cần NPC/Đạo Lữ.</small>
@@ -14441,7 +14609,7 @@ let base;
                 <div class="vkt-warn" id="vkt-pet-npc-repair-hint" style="display:none">Phát hiện NPC liên kết đã mất. Hãy xuất save dự phòng trước khi cứu hộ.</div>
                 <button class="vkt-btn primary" id="vkt-pet-npc-repair-button" data-pet-action="repair" style="display:none;width:100%">🔧 Kiểm tra / Sửa Nhân Mạch</button>
                 <details class="vkt-family-rules"><summary>Công cụ bổ sung</summary><div class="vkt-btns">
-                    <button class="vkt-btn" data-pet-action="replay">Xem lại tranh Tri Giác gần nhất</button>
+                    <button class="vkt-btn" data-pet-action="replay">${td120Text('Xem lại Tri Giác gần nhất','Replay last interaction','回顾上次互动')}</button>
                     <button class="vkt-btn" data-pet-action="sync">Nhận diện giới tính</button>
                     <button class="vkt-btn" data-pet-action="unlock-two">Mở lượt Tri Giác thứ 2 (save cũ)</button>
                 </div></details>
@@ -15154,12 +15322,15 @@ let base;
             if(caption)caption.textContent=`${zoneName} · Xem trước. Bấm Bố trí nơi nghỉ để lưu.`;
           }
           $('#vkt-residence-1955-zone')?.addEventListener('change',renderResidenceArtPreview);
+          const petCare=createPetCarePanel(tt,mod,getState);
+          $('#vkt-care-slot').append(petCare.box);
           function drawSelectedFamiliar() {
             const state = getState();
             const run = state?.run;
             const familiar = run?.nhanVat?.familiars?.find((f) => f?.id === selectedFamiliar);
             const extraTalk=el.querySelector('[data-pet-action="talk"]');
             const extraId=familiar && extraPetPartner({run,content:tt.content},familiar);
+            petCare.refresh(familiar,extraId);
             if(extraTalk){
               extraTalk.hidden=!extraId;
               if(extraId){
@@ -15207,9 +15378,7 @@ let base;
             const family = run?.modData?.[MOD_ID]?.familyV1 || {};
             const reproductive = linkedNpcId ? familyPregnancyStatus(run, family, linkedNpcId, familiar.id) : 'Chưa liên kết Đạo Lữ nên chưa có trạng thái mang thai.';
             const month = Number(tt.core?.['familiar/pet']?.currentMonth?.(run?.nam));
-            const quota = data.petInteractionMonthly?.[familiar.id];
-            const count = quota?.month === month ? Math.floor(Number(quota.count) || 0)
-              : (Number(familiar.lastPetAt) === month ? 1 : 0);
+            const count = petTurnsUsed(data,familiar,month);
             const storedHistory = data.petNpcHistory?.[familiar.id];
             const linkedDaoLu = linkedNpc && linkedNpc.song !== false && linkedNpc.danhPhan === 'dao_lu';
             const daoLuStatus = isCrossLifePet(familiar,data) && !linkedDaoLu ? (linkedNpc ? '♡ Ước Tâm Khế · đã liên kết Nhân Mạch, chờ game xác nhận Đạo Lữ' : '♡ Ước Tâm Khế · chờ liên kết Nhân Mạch (18+)') : linkedDaoLu ? '♡ Đạo Lữ đã đồng bộ'
@@ -16522,6 +16691,13 @@ let base;
               }
               if (action === 'replay') {
                 const scene = getState()?.run?.modData?.[MOD_ID]?.lastPetScene;
+                if (PET_CARE.includes(scene?.kind)) {
+                  // Giữ nguyên hình dạng lúc ghi kỷ niệm.
+                  const run=getState()?.run, pet=run?.nhanVat?.familiars?.find(f=>f.id===scene.id);
+                  const why=petCareBlock({run,content:tt.content},pet);
+                  if(why)mod.ui?.toast?.(why);else showPetScene(scene);
+                  return;
+                }
                 if (['head', 'tail', 'ear', 'wing', 'horn', 'mane'].includes(scene?.kind)) {
                   const state = getState();
                   const familiar = state?.run?.nhanVat?.familiars?.find((f) => f?.id === scene.id);
@@ -22406,6 +22582,519 @@ let amThuc;
     paint();
   }
 /* RC37 expansions: separate adapters, existing save namespaces, no undocumented NPC killing. */
+// Mốc theo từng nghi thức, cùng vòng đời với vkt_ta_mach. Ngưỡng là khóa lưu, không dùng vị trí dòng.
+const rc37Ritual = (() => {
+  const tr = (vi,en,zh) => ({en,zh})[vktI18n.lang()] || vi;
+  const pills = {
+    'item.dinh_than_dan':['Định Thần Đan','Spirit Settling Pill','定神丹'],
+    'item.hoan_hon_dan':['Hoàn Hồn Đan','Soul Returning Pill','还魂丹'],
+    'item.tai_tao_dan':['Tái Tạo Đan','Rebirth Pill','再造丹'],
+    'item.van_sinh_dan':['Vạn Sinh Đan','Myriad Life Pill','万生丹'],
+    'item.cuu_chuyen_kim_dan':['Cửu Chuyển Kim Đan','Nine Turns Golden Pill','九转金丹']
+  };
+  const tracks = {
+    blood:[
+      {at:1, xp:40},
+      {at:3, ink:1},
+      {at:5, xp:90, item:'item.dinh_than_dan'},
+      {at:10, xp:150, cleanse:6},
+      {at:20, xp:250, item:'item.tai_tao_dan'},
+      {at:30, xp:360, cleanse:12},
+      {at:50, xp:600, item:'item.van_sinh_dan'}
+    ],
+    demon:[
+      {at:1, xp:60},
+      {at:3, item:'item.dinh_than_dan'},
+      {at:5, xp:100, ink:1},
+      {at:10, xp:180, item:'item.hoan_hon_dan'},
+      {at:20, xp:300, cleanse:8},
+      {at:30, xp:400, item:'item.tai_tao_dan'},
+      {at:50, xp:600, item:'item.van_sinh_dan'},
+      {at:75, xp:750, cleanse:18},
+      {at:100, xp:1000, item:'item.cuu_chuyen_kim_dan'}
+    ]
+  };
+  const sealXp = 80;
+  const rate = 10; // linh thạch quy ước cho một tu vi, dùng chung cho mọi phần thưởng của hai nghi thức.
+  // Tu vi đã đầy ở tầng cuối của đại cảnh giới: game không cộng thêm nữa cho tới khi đột phá.
+  // Phần tu vi đổi thành linh thạch theo rate để không mất trắng và không chặn việc nhận mốc.
+  function full(tt,nv) {
+    const home=['kernel/realms','index','balance/cultivation'].map(m=>tt?.core?.[m]).find(m=>typeof m?.tuViCan==='function');
+    if(!home || !Number.isFinite(nv?.tuVi))return false;
+    const last=tt.core['kernel/realms']?.MINOR_STAGE_MAX;
+    if(!(nv.tieuCanhGioi>=(Number.isInteger(last)?last:3)))return false;
+    let cap;try{cap=home.tuViCan(nv.canhGioi,nv.tieuCanhGioi);}catch(_){return false;}
+    return Number.isFinite(cap) && cap>0 && nv.tuVi>=cap;
+  }
+  const fullNote=()=>tr('Tu vi đã đầy. Phần tu vi được đổi thành linh thạch, muốn nhận tu vi thì đột phá trước.',
+    'Cultivation is full. The cultivation part becomes spirit stones. Break through first to keep it as cultivation.',
+    '修为已满，修为部分折成灵石。若想领取修为，请先突破。');
+  const scope = run => String(run?.seed || '')+':'+String(run?.kiep ?? '');
+  const inScope = (run,d) => (d.scope==null || d.scope===scope(run)) &&
+    (d.ritualRewardsV1==null || d.ritualRewardsV1.scope===scope(run));
+  const offers = d => {
+    const n=d.maThanRc37?.offers;
+    const count=typeof n==='string' && /^\d+$/.test(n) ? Number(n) : n;
+    return Number.isSafeInteger(count) && count>0 ? count : 0;
+  };
+  function bloodCount(d) {
+    // RC37 chép hợp của cả hai sổ vào sổ vừa dùng. Đếm hợp trừ các lượt đoạt xá,
+    // kể cả khi NPC không còn trong run.npc. Không đủ dữ kiện thì chỉ tính ID chắc chắn.
+    const blood=d.huyetTeRc37?.used, bodies=d.doatXaRc37?.used;
+    const ids = map => map && typeof map==='object' && !Array.isArray(map)
+      ? Object.keys(map).filter(id=>map[id]===true) : [];
+    const a=ids(blood), b=ids(bodies), n=d.doatXaRc37?.count;
+    if(!b.length && !n)return a.length;
+    const certain=a.filter(id=>bodies?.[id]!==true).length;
+    if(!Number.isInteger(n) || n<1 || n>2 || n>b.length)return certain;
+    return Math.min(a.length,certain+b.length-n);
+  }
+  const eligible=(run,id,n)=>typeof id==='string' && Object.prototype.hasOwnProperty.call(run.npc,id) &&
+    n?.song===false && n.chuaGap!==true && n.biGiet===true &&
+    Number.isFinite(n.namMat) && Number.isFinite(n.namSinh) && n.namMat-n.namSinh>=18 &&
+    run.nam>=n.namMat && run.nam-n.namMat<=3 &&
+    !run.modData?.vkt_ta_mach?.huyetTeRc37?.used?.[id] && !run.modData?.vkt_ta_mach?.doatXaRc37?.used?.[id];
+  function progress(d,track) {
+    const rows=tracks[track], total=track==='blood'?bloodCount(d):offers(d);
+    const saved=d.ritualRewardsV1?.[track];
+    const claimed=new Set(Array.isArray(saved)?saved:[]);
+    const ready=rows.filter(r=>r.at<=total && !claimed.has(r.at));
+    return {rows,total,claimed,ready,next:rows.find(r=>r.at>total)};
+  }
+  function bundle(d,take,isFull=false) {
+    const sum=k=>take.reduce((n,r)=>n+(r[k]||0),0);
+    const current=Math.max(0,Math.min(12,Math.floor(Number(d.ink)||0)));
+    const ink=Math.min(12-current,sum('ink'));
+    const xp=sum('xp')+(sum('ink')-ink)*sealXp;
+    return {xp:isFull?0:xp,...(isFull&&xp?{stones:xp*rate}:{}),ink,current,
+      cleanse:Math.min(Math.max(0,Number(d.taO37)||0),sum('cleanse')),
+      items:take.filter(r=>r.item).map(r=>r.item)};
+  }
+  function grant(tt,ctx,h,d,args,fail) {
+    const {run}=ctx, nv=run.nhanVat, {track,at}=args;
+    if(!inScope(run,d) || track!=='blood')
+      fail(tr('Hãy mở lại bảng nghi thức.','Reopen the ritual panel.','请重新打开仪式面板。'));
+    const {rows,ready,claimed}=progress(d,track);
+    const take=at==='all'?ready:ready.filter(r=>r.at===at);
+    if(!take.length)fail(tr('Không có mốc nào để nhận.','No milestones to claim.','暂无可领取的奖励。'));
+    const {xp,stones=0,ink,current,cleanse,items}=bundle(d,take,full(tt,nv));
+    const index=tt.core?.index, registry=(ctx.content||tt.content)?.items;
+    const itemError=tr('Chưa thể trao đan dược. Mốc vẫn có thể nhận lại.','Pills unavailable. You can claim again later.','暂时无法发放丹药，可稍后重试。');
+    if(items.some(id=>!registry?.get?.(id) || typeof index?.giveItem!=='function'))fail(itemError);
+    if(xp && (!Number.isFinite(nv.tuVi) || nv.tuVi<0))
+      fail(tr('Tu vi người chơi không hợp lệ.','Invalid cultivation value.','修为数值无效。'));
+    // modAction là giao dịch của game. Lỗi trao vật phải hủy cả gói, kể cả dấu đã nhận.
+    for(const id of items){
+      const before=vktBag.count(nv.tuiDo,id);
+      try{index.giveItem(ctx,id,1);}catch(_){fail(itemError);}
+      if(vktBag.count(nv.tuiDo,id)!==before+1)fail(itemError);
+    }
+    if(xp){
+      const core=tt.core?.['character/character'];
+      if(typeof core?.addTuVi==='function')core.addTuVi(ctx,xp);
+      else nv.tuVi+=xp; // Cùng đường dự phòng với nghi thức RC37.
+    }
+    if(stones){
+      const before=nv.linhThach, pay=tt.core?.['kernel/effects']?.addStones;
+      const stoneError=tr('Chưa thể trao linh thạch. Mốc vẫn có thể nhận lại.','Spirit stones unavailable. You can claim again later.','暂时无法发放灵石，可稍后重试。');
+      if(!Number.isFinite(before)||before<0)fail(stoneError);
+      try{if(typeof pay==='function')pay(ctx,stones);else nv.linhThach+=stones;}catch(_){fail(stoneError);}
+      if(nv.linhThach!==before+stones)fail(stoneError);
+    }
+    for(const r of take)claimed.add(r.at);
+    const latest=h.data()||d;
+    h.setData({...latest,...(ink?{ink:current+ink}:{}),
+      ...(cleanse?{taO37:Math.max(0,(Number(latest.taO37)||0)-cleanse)}:{}),
+      ritualRewardsV1:{...latest.ritualRewardsV1,scope:scope(run),[track]:rows.filter(r=>claimed.has(r.at)).map(r=>r.at)}});
+    return 'khong_tick';
+  }
+  function label(r) {
+    const parts=[];
+    if(r.xp)parts.push('+'+r.xp+' '+tr('tu vi','cultivation','修为'));
+    if(r.stones)parts.push('+'+r.stones.toLocaleString(vktI18n.lang()==='vi'?'vi-VN':'en-US')+tr(' linh thạch',' stones',' 灵石'));
+    if(r.ink)parts.push('+1 '+tr('Ma ấn','Demon Seal','魔印'));
+    if(r.cleanse)parts.push('−'+r.cleanse+' '+tr('Tà ô','taint','邪污'));
+    for(const id of r.items || (r.item?[r.item]:[]))parts.push(tr(...pills[id])+' ×1');
+    return parts.join(' · ');
+  }
+  function render(el,tt,run,d,open,claim) {
+    const add=(parent,tag,text,css)=>{
+      const node=document.createElement(tag);
+      if(text)node.textContent=text;
+      if(css)node.style.cssText=css;
+      parent.append(node);
+      return node;
+    };
+    const muted='color:var(--td-muted,inherit);font-size:.92em';
+    const flex='display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;';
+    const active=d.path==='ta' && inScope(run,d);
+    const times=n=>n+tr(' lượt',n===1?' ritual':' rituals',' 次');
+    const blocked=!active || !run?.nhanVat || !!(run.tran||run.combat||run.active);
+    add(el,'h3',tr('Mốc Huyết Tế','Blood sacrifice milestones','血祭目标'),'margin:16px 0 2px');
+    add(el,'div',tr('Mỗi mốc nhận một lần trong kiếp này. Đoạt Xá không tính lượt.',
+      'Claim each milestone once per life. Soul Seizure does not count.',
+      '每项奖励每世可领取一次。夺舍不计次数。'),muted);
+    if(!active)add(el,'div',tr('Chọn Tà Đạo để nhận thưởng.','Follow the Heterodox Path to claim rewards.','选择邪道后可领取奖励。'));
+    const grid=add(el,'div','','display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));align-items:start;gap:12px;margin:10px 0');
+    {
+      const track='blood', title=tr('Huyết Tế Hấp Thụ','Blood Sacrifice','血祭吸收');
+      const {rows,total,ready,next,claimed}=progress(inScope(run,d)?d:{},track), isFull=full(tt,run?.nhanVat);
+      const card=add(grid,'section','','min-width:0;border:1px solid var(--td-line,#ac9c86);border-radius:10px;background:var(--td-card,transparent);padding:12px;overflow-wrap:anywhere');
+      card.dataset.ritual=track;
+      const head=add(card,'div','',flex);
+      add(head,'strong',title,'color:var(--td-accent-text,inherit)');
+      add(head,'span',String(total)+tr(' lượt',' total',' 次'),'font-variant-numeric:tabular-nums').dataset.total=total;
+      const bar=add(card,'progress','','display:block;width:100%;height:8px;margin:9px 0;accent-color:var(--td-accent,#953726)');
+      bar.max=next?.at||rows[rows.length-1].at;bar.value=Math.min(bar.max,total);bar.setAttribute('aria-label',title);
+      add(card,'div',next?tr('Mốc ','At ','达到 ')+times(next.at)+' · '+label(next):
+        tr('Đã đạt tất cả các mốc','All milestones reached','已达成全部目标'),muted);
+      if(ready.length)add(card,'div',tr('Có thể nhận','Available','可领取')+' · '+label(bundle(d,ready,isFull)),'margin-top:6px');
+      if(ready.length&&isFull)add(card,'div',fullNote(),muted).dataset.full='1';
+      function button(host,text,at){
+        const b=add(host,'button',text,'min-height:44px;cursor:pointer;max-width:100%;white-space:normal;'+(host===card?'width:100%;margin-top:10px':''));
+        b.className='vkt-btn'+(host===card?' primary':'');b.type='button';
+        b.dataset.claim=at;b.disabled=blocked;
+        b.setAttribute('aria-label',title+' · '+text+(host===card?'':' · '+times(at)));
+        b.onclick=async()=>{if(b.disabled)return;b.disabled=true;try{await claim(track,at,ready.filter(r=>at==='all'||at===r.at).map(r=>r.at));}finally{if(el.contains(b))b.disabled=false;}};
+      }
+      if(ready.length>1)button(card,tr('Nhận tất cả','Claim all','全部领取')+' ('+ready.length+')','all');
+      else if(ready.length)button(card,tr('Nhận mốc ','Claim milestone ','领取目标 ')+ready[0].at,ready[0].at);
+      const list=add(card,'details');
+      list.dataset.ritualList=track;list.open=open.has(track);
+      const count=rows.filter(r=>claimed.has(r.at)).length;
+      add(list,'summary',tr('Các mốc · Đã nhận ','Milestones · Claimed ','奖励明细 · 已领取 ')+count+'/'+rows.length,
+        'cursor:pointer;min-height:44px;box-sizing:border-box;padding:10px 0;font-weight:600');
+      for(const r of rows){
+        const row=add(list,'div','',flex+'padding:8px 0;border-top:1px solid var(--td-line,#ac9c86)');
+        row.dataset.at=r.at;
+        const desc=add(row,'div','','flex:1 1 130px;min-width:0');
+        add(desc,'strong',times(r.at));
+        add(desc,'div',label(r),muted);
+        if(r.ink)add(desc,'div',tr('Nếu đã đủ 12 ấn, nhận thêm ','At 12 seals, the extra seal grants ','已有12枚魔印时，多余魔印转为 ')+sealXp+tr(' tu vi',' cultivation',' 修为'),muted);
+        if(claimed.has(r.at))add(row,'span',tr('✓ Đã nhận','✓ Claimed','✓ 已领取'),muted);
+        else if(r.at<=total)button(row,tr('Nhận','Claim','领取'),r.at);
+        else add(row,'span',tr('Còn ','Need ','还差 ')+(r.at-total)+tr(' lượt',' more',' 次'),muted);
+      }
+    }
+  }
+  return {tr,scope,inScope,offers,eligible,grant,render,progress,bundle,label,rate,full,fullNote};
+})();
+
+// Tế Ma Thần: một giao dịch, hai sổ. Đọc cả hai để bù đúng phần còn thiếu trong save cũ.
+const rc37Favor = (() => {
+  const {tr,scope,offers,inScope}=rc37Ritual;
+  const bases={1:300,3:600,5:900,10:1500,20:2400,30:3200,50:4800,75:6400,100:9000};
+  const steps=Object.keys(bases).map(Number);
+  const types={
+    xp:['Tu vi','Cultivation','修为'],material:['Tài nguyên','Materials','资材'],
+    pill:['Đan dược','Pills','丹药'],stone:['Linh thạch','Spirit stones','灵石']
+  };
+  const valid=k=>typeof k==='string' && Object.prototype.hasOwnProperty.call(types,k);
+  // Chỉ dùng các ID đã đối chiếu bảng 0.3.6a. Giá đọc từ content vào lúc đổi.
+  const catalog={
+    "item.chu_sa": ["material", 0, "Chu Sa", "Cinnabar", "朱砂"],
+    "item.phoi_dao_moc": ["material", 0, "Đào Mộc Phôi", "Peachwood Blank", "桃木坯"],
+    "item.phoi_thanh_ngoc": ["material", 1, "Thanh Ngọc Phôi", "Green Jade Blank", "青玉坯"],
+    "item.phoi_linh_cot": ["material", 2, "Linh Cốt Phôi", "Spirit Bone Blank", "灵骨坯"],
+    "item.huyen_suong_thach": ["material", 2, "Huyền Sương Thạch", "Frost Crystal", "玄霜石"],
+    "item.phoi_han_ngoc": ["material", 3, "Hàn Ngọc Phôi", "Cold Jade Blank", "寒玉坯"],
+    "item.dan_loi_thach": ["material", 3, "Dẫn Lôi Thạch", "Lightning Conductor Stone", "引雷石"],
+    "item.thanh_tam_thao": ["material", 0, "Thanh Tâm Thảo", "Clear Heart Grass", "清心草"],
+    "item.huyet_linh_chi": ["material", 1, "Huyết Linh Chi", "Blood Lingzhi", "血灵芝"],
+    "item.bang_phach_lien": ["material", 2, "Băng Phách Liên", "Ice Soul Lotus", "冰魄莲"],
+    "item.tu_nham_hoa": ["material", 2, "Tử Nham Hoa", "Purple Rock Flower", "紫岩花"],
+    "item.am_hon_chi": ["material", 3, "Âm Hồn Chi", "Yin Soul Lingzhi", "阴魂芝"],
+    "item.bang_tuy_chi": ["material", 4, "Băng Tủy Chi", "Ice Marrow Mushroom", "冰髓芝"],
+    "item.thien_nhat_chan_thuy": ["material", 5, "Thiên Nhất Chân Thủy", "Heavenly Unity True Water", "天一真水"],
+    "item.kim_sang_duoc": ["pill", 0, "Kim Sang Dược", "Wound Powder", "金疮药"],
+    "item.hoi_xuan_dan": ["pill", 0, "Hồi Xuân Đan", "Spring Return Pill", "回春丹"],
+    "item.sinh_co_dan": ["pill", 1, "Sinh Cơ Đan", "Vital Spark Pill", "生肌丹"],
+    "item.thanh_tam_dan": ["pill", 1, "Thanh Tâm Đan", "Clear Heart Pill", "清心丹"],
+    "item.hoi_nguyen_tan": ["pill", 2, "Hồi Nguyên Tán", "Origin Restoring Powder", "回元散"],
+    "item.hoan_hon_dan": ["pill", 2, "Hoàn Hồn Đan", "Soul Returning Pill", "还魂丹"],
+    "item.quan_mach_dan": ["pill", 3, "Quán Mạch Đan", "Meridian Piercing Pill", "贯脉丹"],
+    "item.tai_tao_dan": ["pill", 3, "Tái Tạo Đan", "Rebirth Pill", "再造丹"],
+    "item.thien_mach_dan": ["pill", 4, "Thiên Mạch Đan", "Heavenly Meridian Pill", "天脉丹"],
+    "item.van_sinh_dan": ["pill", 4, "Vạn Sinh Đan", "Myriad Life Pill", "万生丹"]
+  };
+  const rate=rc37Ritual.rate;
+  const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
+  const level=run=>clamp(Math.floor(Number(run?.nhanVat?.canhGioi)||0),0,5);
+  const book=d=>d.maThanRc37?.favorV1;
+  const sameLife=(run,d)=>inScope(run,d) && (book(d)==null || book(d).scope===scope(run));
+  const unavailable=()=>tr('Không đủ vật phẩm phù hợp giá. Hãy chọn loại khác.','No suitable items at these prices. Pick another type.','没有价格合适的物品，请另选奖励。');
+  const expired=()=>tr('Ân ban đã thay đổi. Hãy xem lại trước khi nhận.','The reward changed. Review it before claiming.','恩赐已变动，请重新查看。');
+  const money=n=>n.toLocaleString(vktI18n.lang()==='vi'?'vi-VN':'en-US')+tr(' linh thạch',' stones',' 灵石');
+  function moodAt(d,year){
+    const prev=book(d), last=d.maThanRc37?.offerYear;
+    const gap=last==null?null:year-vktYear(last);
+    const skipped=gap>1?gap-1:0;
+    // Save từng bị phạt xuống 0 cũng trở về sàn 20. Không đụng số tiền đã khóa ở từng mốc.
+    const old=Number.isInteger(prev?.mood)?clamp(prev.mood,20,100):50;
+    const mood=Math.max(20,old-6*skipped);
+    return {mood,stone:mood>=70?mood:Math.min(70,mood+4),food:Math.min(100,mood+12)};
+  }
+  function scale(tt,cg){
+    // Cùng đơn vị chuẩn với túi NPC. Khóa biên để bảng tiền của mod khác không nhân thưởng vô hạn.
+    const realms=tt.core?.['kernel/realms'];
+    let unit=0;
+    try{unit=realms?.stoneTierAmount?.(cg,1);}catch(_){unit=0;}
+    if(!Number.isFinite(unit)||unit<0)unit=0;
+    return 1+cg*0.08+0.25*(unit/(unit+1200));
+  }
+  const budget=(at,factor,mood,roll)=>10*Math.round(bases[at]*factor*(50+mood)/100*(100+roll)/100/10);
+  function ledger(run,d){
+    const old=book(d);
+    const entries={};
+    for(const at of steps){
+      if(at>offers(d))break;
+      // Mốc trước cập nhật không có lịch sử tâm trạng, nhận theo giá gốc, không phạt hồi tố.
+      entries[at]=old?.entries?.[at] ?? {amount:bases[at],realm:level(run),mood:50,legacy:true};
+    }
+    return {...old,scope:scope(run),mood:old?.mood??50,entries};
+  }
+  function record(tt,ctx,h,d,food,fail){
+    const run=ctx.run, year=vktYear(run.nam), at=offers(d)+1;
+    if(!sameLife(run,d) || !Number.isFinite(year) ||
+      (d.maThanRc37.offerYear!=null && vktYear(d.maThanRc37.offerYear)>=year))fail(expired());
+    const next=moodAt(d,year), state=ledger(run,d);
+    state.mood=food?next.food:next.stone;
+    if(bases[at]){
+      const realm=level(run);
+      // Chỉ bốc một lần trong giao dịch hiến tế của mod, không bốc lại lúc xem/nhận.
+      const draw=typeof ctx.rngFor==='function'?h.random():0.5;
+      const roll=Number.isFinite(draw)?clamp(Math.floor(draw*11)-5,-5,5):0;
+      const amount=budget(at,scale(tt,realm),state.mood,roll);
+      state.entries[at]={amount,realm,mood:state.mood,roll};
+    }
+    return state;
+  }
+  function prices(tt,focus){
+    if(focus!=='material' && focus!=='pill')return [];
+    const rows=[];
+    for(const [id,[type,realm]] of Object.entries(catalog)){
+      if(type!==focus)continue;
+      const item=tt.content?.items?.get?.(id);
+      if(!Number.isSafeInteger(item?.gia) || item.gia<=0)continue;
+      rows.push({id,realm,price:item.gia});
+    }
+    return rows.sort((a,b)=>b.price-a.price);
+  }
+  function split(at,entry,focus,goods){
+    const {amount,realm}=entry;
+    if(!Number.isSafeInteger(amount)||amount<100||amount>bases[at]*3 ||
+      !Number.isInteger(realm)||realm<0||realm>5)return null;
+    const out={at,amount,xp:0,stones:0,items:[]};
+    let primary=0;
+    if(focus==='xp' || focus==='stone'){
+      out.xp=Math.round(amount*(focus==='xp'?0.75:0.25)/rate);
+      primary=focus==='xp'?out.xp*rate:amount-out.xp*rate;
+    }else{
+      // Mỗi mốc được đổi riêng. Ưu tiên món giá cao vừa tầm, dùng món rẻ để bù phần lẻ.
+      for(const {id,price,realm:rank} of goods){
+        if(rank>realm)continue;
+        const n=Math.min(Math.round((amount*0.75-primary)/price),Math.floor((amount*0.80-primary)/price));
+        if(n<=0)continue;
+        out.items.push({id,n,price});primary+=n*price;
+        if(primary>=amount*0.70)break;
+      }
+    }
+    if(primary<amount*0.70 || primary>amount*0.80)return null;
+    out.stones=amount-(out.items.length?primary:out.xp*rate);
+    out.primary=primary;
+    return out;
+  }
+  function combine(plans){
+    if(!plans.length || plans.some(p=>!p))return null;
+    const counts=new Map(), result={amount:0,primary:0,xp:0,stones:0,items:[]};
+    for(const p of plans){
+      for(const k of ['amount','primary','xp','stones'])result[k]+=p[k];
+      for(const {id,n} of p.items)counts.set(id,(counts.get(id)||0)+n);
+    }
+    result.items=Array.from(counts,([id,n])=>({id,n}));
+    return result;
+  }
+  function planFor(d,state,progress,at,focus,goods,isFull){
+    const rows=progress.rows.filter(r=>(at==='all'||r.at===at) && state.entries[r.at] &&
+      (!progress.claimed.has(r.at)||!state.entries[r.at].claimed));
+    if(!rows.length)return null;
+    const fixedRows=rows.filter(r=>!progress.claimed.has(r.at));
+    const bonusRows=rows.filter(r=>!state.entries[r.at].claimed);
+    const fixed=rc37Ritual.bundle(d,fixedRows,isFull);
+    const plans=bonusRows.map(r=>split(r.at,state.entries[r.at],focus,goods));
+    const bonus=plans.length?combine(plans):{xp:0,stones:0,items:[]};
+    if(!bonus)return null;
+    if(isFull && bonus.xp){bonus.stones+=bonus.xp*rate;bonus.xp=0;}
+    return {fixed,bonus,keys:rows.map(r=>r.at),fixedKeys:fixedRows.map(r=>r.at),bonusKeys:bonusRows.map(r=>r.at),
+      quote:JSON.stringify(isFull?[plans,'full']:plans),fixedQuote:JSON.stringify([fixedRows.map(r=>r.at),fixed])};
+  }
+  function grant(tt,ctx,h,d,args,fail){
+    const {run}=ctx, nv=run.nhanVat, {at,focus}=args;
+    if(!sameLife(run,d) || !d.maThanRc37?.contact || !valid(focus) ||
+      (at!=='all' && !steps.includes(at)))fail(expired());
+    const state=ledger(run,d), progress=rc37Ritual.progress(d,'demon');
+    const plan=planFor(d,state,progress,at,focus,prices(tt,focus),rc37Ritual.full(tt,nv));
+    if(!plan || args.quote!==plan.quote || args.fixedQuote!==plan.fixedQuote)fail(expired());
+    const {fixed,bonus}=plan, xp=fixed.xp+bonus.xp, stones=bonus.stones+(fixed.stones||0);
+    const items=[...fixed.items.map(id=>({id,n:1})),...bonus.items];
+    const index=tt.core?.index, fx=tt.core?.['kernel/effects'], cc=tt.core?.['character/character'];
+    const registry=(ctx.content||tt.content)?.items;
+    if(!Number.isFinite(nv.linhThach)||nv.linhThach<0 || (xp && (!Number.isFinite(nv.tuVi)||nv.tuVi<0)))fail(expired());
+    if(items.length && (typeof index?.giveItem!=='function' || items.some(it=>!registry?.get?.(it.id))))fail(unavailable());
+    // modAction làm việc trên bản sao. Ném LoiNguoiChoi để game hủy toàn bộ, kể cả phần đã trao.
+    try{
+      for(const {id,n} of items){
+        const before=vktBag.count(nv.tuiDo,id);
+        if(index.giveItem(ctx,id,n)===false || vktBag.count(nv.tuiDo,id)!==before+n)throw Error();
+      }
+      if(xp){
+        const before=nv.tuVi, tier=nv.canhGioi, stage=nv.tieuCanhGioi, barrier=nv.binhCanh??0;
+        if(typeof cc?.addTuVi==='function'){
+          if(cc.addTuVi(ctx,xp)===false)throw Error();
+        }else nv.tuVi+=xp;
+        // Vượt tiểu cảnh có thể đặt lại tu vi. Khi đầy, tu vi có thể chuyển sang bình cảnh.
+        const advanced=nv.canhGioi>tier || nv.tieuCanhGioi>stage || (nv.binhCanh??0)>barrier;
+        if(!Number.isFinite(nv.tuVi)||nv.tuVi<0||(!advanced&&nv.tuVi<=before))throw Error();
+      }
+      if(stones){
+        const before=nv.linhThach;
+        if(typeof fx?.addStones==='function'){
+          if(fx.addStones(ctx,stones)===false)throw Error();
+        }else nv.linhThach+=stones;
+        if(!Number.isFinite(nv.linhThach)||nv.linhThach!==before+stones)throw Error();
+      }
+    }catch(_){fail(tr('Không thể trao trọn phần thưởng. Mốc vẫn chưa nhận.','Could not grant the full reward. Try again.','奖励未能全部发放，请重试。'));}
+    for(const k of plan.bonusKeys)state.entries[k]={...state.entries[k],claimed:focus};
+    for(const k of plan.fixedKeys)progress.claimed.add(k);
+    const latest=h.data()||d;
+    h.setData({...latest,...(fixed.ink?{ink:fixed.current+fixed.ink}:{}),
+      ...(fixed.cleanse?{taO37:Math.max(0,Number(latest.taO37)-fixed.cleanse)}:{}),
+      ritualRewardsV1:{...latest.ritualRewardsV1,scope:scope(run),demon:steps.filter(k=>progress.claimed.has(k))},
+      maThanRc37:{...latest.maThanRc37,favorV1:state}});
+    return 'khong_tick';
+  }
+  function summary(p){
+    const text=[];
+    if(p.xp)text.push('+'+p.xp+' '+tr('tu vi','cultivation','修为'));
+    for(const {id,n} of p.items)text.push(tr(...catalog[id].slice(2))+' ×'+n);
+    if(p.stones)text.push('+'+money(p.stones));
+    return text.join(' · ');
+  }
+  function render(el,tt,mod,run,d,draw,ui,open){
+    if(!run?.nhanVat || !sameLife(run,d))return;
+    const pact=d.maThanRc37, total=offers(d), state=ledger(run,d);
+    const year=vktYear(run.nam);
+    const now=moodAt(d,year), after=moodAt(d,pact?.offerYear!=null && vktYear(pact.offerYear)===year?year+1:year);
+    const progress=rc37Ritual.progress(d,'demon');
+    const unlocked=steps.filter(k=>state.entries[k] && (!state.entries[k].claimed || !progress.claimed.has(k)));
+    const next=steps.find(k=>k>total), factor=scale(tt,level(run));
+    const add=(host,tag,txt,css)=>{
+      const x=document.createElement(tag);if(txt)x.textContent=txt;if(css)x.style.cssText=css;host.append(x);return x;
+    };
+    const muted='font-size:.92em;color:var(--td-muted,inherit);';
+    const line='display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;';
+    const node=add(el,'section','','min-width:0;overflow-wrap:anywhere;margin:14px 0;padding:12px;border:1px solid var(--td-line,#ac9c86);border-radius:10px;background:var(--td-card,transparent)');
+    node.dataset.ritual=node.dataset.favor='demon';
+    const head=add(node,'div','',line);
+    add(head,'strong',tr('Tế Ma Thần','Demon God Offerings','祭魔神'),'color:var(--td-accent-text,inherit);font-size:1.1em');
+    add(head,'span',total+tr(' lượt',' offerings',' 次')).dataset.total=total;
+    const feeling=now.mood<25?tr('Thịnh nộ','Furious','震怒'):now.mood<45?tr('Phật ý','Displeased','不悦'):
+      now.mood<60?tr('Bình thản','Calm','平静'):now.mood<80?tr('Hài lòng','Pleased','满意'):tr('Hoan hỉ','Delighted','欢喜');
+    const moodName=tr('Tâm trạng','Mood','心情');
+    add(head,'span',moodName+' · '+feeling+' '+now.mood+'/100').dataset.mood=now.mood;
+    const bar=add(node,'progress','','width:100%;display:block;height:8px;margin:8px 0;accent-color:var(--td-accent,#953726)');
+    bar.max=100;bar.value=now.mood;bar.setAttribute('aria-label',moodName);
+    if(next){
+      const forecast=add(node,'div','','display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:8px;margin:10px 0');
+      for(const food of [false,true]){
+        const mood=food?after.food:after.stone;
+        const box=add(forecast,'div','','border-radius:7px;background:var(--td-side,transparent);padding:8px 10px');
+        const title=food?tr('Vạn Linh Tiểu Yến','Myriad Spirits Small Banquet','万灵小宴'):money(1200);
+        add(box,'strong',title+' → '+mood+'/100');
+        const mult=((50+mood)/100).toLocaleString(vktI18n.lang()==='vi'?'vi-VN':'en-US',{minimumFractionDigits:2});
+        const amount=next===total+1?' · ≈ '+money(budget(next,factor,mood,0)):'';
+        add(box,'div',tr('Thưởng mốc','Milestone bonus','目标奖励')+' ×'+mult+amount,muted);
+      }
+      add(node,'div',tr('Tế linh thạch tăng 4 điểm đến 70, nếu đã cao hơn thì giữ nguyên. Vạn Linh Tiểu Yến tăng 12 điểm đến 100. Mỗi năm nghỉ trọn giảm 6 điểm, thấp nhất 20.',
+        'Spirit stones add 4 mood up to 70 and preserve higher values. A banquet adds 12 up to 100. Each full year skipped costs 6, down to 20.',
+        '献灵石心情加4，最高70，已超过则不变。万灵小宴加12，最高100。每停祭一整年减6，最低20。'),muted);
+    }
+    add(node,'div',tr('Chọn loại thưởng thêm','Choose a bonus','选择额外奖励'),'margin-top:12px;font-weight:600');
+    const chooser=add(node,'div','','display:grid;grid-template-columns:repeat(auto-fit,minmax(min(110px,100%),1fr));gap:6px;margin:6px 0');
+    const offersPanel=add(node,'div');
+    const details=add(node,'details','','margin-top:4px');
+    details.dataset.ritualList='demon';details.open=open.has('demon');
+    const heading=tr('Chi tiết 9 mốc','All 9 milestones','九个目标详情')+
+      (unlocked.length?' · '+tr('Có thể nhận ','Ready ','可领取 ')+unlocked.length:'');
+    const toggle=add(details,'summary',heading,'min-height:44px;box-sizing:border-box;cursor:pointer;font-weight:600;padding:10px 0');
+    toggle.dataset.ritualKey='demon_list';
+    const rows=add(details,'div');
+    for(const key of Object.keys(types)){
+      const b=add(chooser,'button',tr(...types[key]),'min-height:44px;cursor:pointer;min-width:0;white-space:normal;padding:6px');
+      b.type='button';b.dataset.focus=key;b.dataset.ritualKey='focus_'+key;
+      b.onclick=()=>{ui.focus=key;refresh();};
+    }
+    function refresh(){
+      const focus=ui.focus;
+      for(const b of chooser.children){
+        const picked=b.dataset.focus===focus;
+        b.className='vkt-btn'+(picked?' primary':'');b.setAttribute('aria-pressed',String(picked));
+      }
+      const goods=prices(tt,focus);
+      offersPanel.replaceChildren();rows.replaceChildren();
+      const pending=tr('Còn thiếu ','Need ','还差 ');
+      const claim=(host,plan,at)=>{
+        if(!plan){add(host,'div',unavailable(),muted);return;}
+        const all=at==='all', label=all?tr('Nhận tất cả','Claim all','全部领取')+' ('+plan.keys.length+')':tr('Nhận','Claim','领取');
+        const b=add(host,'button',label,'min-height:44px;cursor:pointer;max-width:100%;white-space:normal;'+(all?'width:100%;margin:6px 0;':''));
+        b.type='button';b.className=all?'vkt-btn primary':'vkt-btn';b.dataset.claim=b.dataset.favorClaim=at;b.dataset.ritualKey='demon_'+at;
+        b.setAttribute('aria-label',all?label:tr('Nhận mốc ','Claim milestone ','领取目标 ')+at);
+        b.disabled=d.path!=='ta'||!pact?.contact||!!(run.active||run.tran||run.combat);
+        b.onclick=async()=>{
+          if(b.disabled||!b.isConnected && !el.contains(b))return;
+          b.disabled=true;
+          try{
+            const out=await tt.game.modAction('vkt_ta_mach','rc37_nhan_an_ma_than',
+              {at,focus,quote:plan.quote,fixedQuote:plan.fixedQuote,confirmed:true,seed:run.seed,kiep:run.kiep,year:run.nam});
+            const live=tt.state()?.run, latest=live?.modData?.vkt_ta_mach, paid=latest?.maThanRc37?.favorV1;
+            if(out===false || out?.ok===false || paid?.scope!==scope(run) || scope(live)!==scope(run) ||
+               !plan.keys.every(k=>paid.entries?.[k]?.claimed && latest.ritualRewardsV1?.demon?.includes(k)))throw Error(expired());
+            mod.ui.toast(tr('Đã nhận mốc ','Claimed ','已领取 ')+plan.keys.join(', '));
+          }catch(err){mod.ui.toast(String(err?.message||err).slice(0,160));}
+          finally{draw();if(el.contains(b))b.disabled=false;}
+        };
+      };
+      const isFull=rc37Ritual.full(tt,run.nhanVat);
+      const get=at=>planFor(d,state,progress,at,focus,goods,isFull);
+      if(unlocked.length&&isFull)add(offersPanel,'div',rc37Ritual.fullNote(),muted).dataset.full='1';
+      if(unlocked.length>1)claim(offersPanel,get('all'),'all');
+      if(!unlocked.length&&!next)add(offersPanel,'div',tr('Đã nhận đủ 9 mốc.','All 9 milestones claimed.','已领取全部九份奖励。'));
+      for(const at of steps){
+        const e=state.entries[at], fixed=progress.rows.find(r=>r.at===at);
+        const row=add(rows,'div','',line+'padding:9px 0;border-top:1px solid var(--td-line,#ac9c86)');
+        row.dataset.at=row.dataset.favorAt=at;
+        const desc=add(row,'div','','flex:1 1 170px;min-width:0');
+        add(desc,'strong',tr('Mốc ','Milestone ','目标 ')+at);
+        if(!e){
+          add(desc,'div',rc37Ritual.label(fixed),muted);
+          add(row,'span',pending+(at-total)+tr(' lượt',' offerings',' 次'),muted);
+          continue;
+        }
+        if(!unlocked.includes(at)){add(row,'span',tr('✓ Đã nhận','✓ Claimed','✓ 已领取'));continue;}
+        const plan=get(at);
+        if(!progress.claimed.has(at)){
+          const pack=rc37Ritual.bundle(d,[fixed],isFull);
+          add(desc,'div',rc37Ritual.label(pack)||tr('Tà ô đã hết','No taint left','邪污已清除'),muted);
+        }
+        if(!e.claimed && plan)add(desc,'div',summary(plan.bonus)).dataset.preview=focus;
+        claim(row,plan,at);
+      }
+    }
+    refresh();
+  }
+  return {record,grant,render};
+})();
+
 const rc37Dark = {
   id: 'vkt_ta_mach',
   boot(tt,mod) {
@@ -22418,13 +23107,19 @@ const rc37Dark = {
       if(data.path!=='ta')fail('Phải chọn con đường Tà Mạch trước.');
       return {run,data};
     };
-    const victims=(run,used={},anyKill=false)=>Object.entries(run.npc||{}).filter(([id,n])=>n&&n.song===false&&n.chuaGap!==true&&n.biGiet===true&&
-      Number.isFinite(n.namMat)&&Number.isFinite(n.namSinh)&&n.namMat-n.namSinh>=18&&
-      run.nam>=n.namMat&&run.nam-n.namMat<=3&&!used[id]&&(!anyKill||n.deathCause!==undefined));
+    mod.addAction('rc37_nhan_an_ma_than',(ctx,args,h)=>{
+      const {data}=validate(ctx,args);
+      return rc37Favor.grant(tt,ctx,h,data,args,fail);
+    });
+    mod.addAction('rc37_nhan_moc_te',(ctx,args,h)=>{
+      const {data}=validate(ctx,args);
+      if(args.track==='demon')return rc37Favor.grant(tt,ctx,h,data,args,fail);
+      return rc37Ritual.grant(tt,ctx,h,data,args,fail);
+    });
     mod.addAction('rc37_doat_xa',(ctx,args,h)=>{
       const {run,data}=validate(ctx,args),nv=run.nhanVat,old=data.doatXaRc37||{},used={...(data.huyetTeRc37?.used||{}),...(old.used||{})};
       const n=run.npc?.[args.npcId];
-      if(!victims(run,used).some(([id])=>id===args.npcId))fail('Chỉ có thể đoạt xá thi thể NPC trưởng thành đã chết dưới tay người chơi trong ba năm gần đây; không tìm thấy mục tiêu hợp lệ.');
+      if(!rc37Ritual.eligible(run,args.npcId,n))fail('Chỉ có thể đoạt xá thi thể NPC trưởng thành đã chết dưới tay người chơi trong ba năm gần đây; không tìm thấy mục tiêu hợp lệ.');
       const bodyAge=n.namMat-n.namSinh;
       if(bodyAge>=Number(nv.tuoi)||bodyAge<18)fail('Thân xác này không trẻ hơn người chơi.');
       if(Number(n.canhGioi)>Number(nv.canhGioi)+1)fail('Thần hồn không đủ sức chiếm thân xác cảnh giới quá cao.');
@@ -22441,9 +23136,9 @@ const rc37Dark = {
     });
     mod.addAction('rc37_huyet_te_than',(ctx,args,h)=>{
       const {run,data}=validate(ctx,args),used={...(data.doatXaRc37?.used||{}),...(data.huyetTeRc37?.used||{})};
-      const victim=victims(run,used).find(([id])=>id===args.npcId);
-      if(!victim)fail('Chỉ dùng NPC đã chết do người chơi sát hại, trong 3 năm và chưa tế trước đó.');
-      const nv=run.nhanVat, n=victim[1];
+      const n=run.npc?.[args.npcId];
+      if(!rc37Ritual.eligible(run,args.npcId,n))fail('Chỉ dùng NPC đã chết do người chơi sát hại, trong 3 năm và chưa tế trước đó.');
+      const nv=run.nhanVat;
       const gain=Math.min(800,Math.max(20,40+(Number(n.canhGioi)||0)*65));
       if(!Number.isFinite(nv.tuVi)||nv.tuVi<0)fail('Tu vi người chơi không hợp lệ.');
       nv.tuVi+=gain;
@@ -22456,7 +23151,7 @@ const rc37Dark = {
       const holding=run.modData?.van_kiep_khai_tong_lap_thanh;
       if(!holding?.village&&!holding?.sect)fail('Phải sở hữu lãnh địa Khai Tông để mở tế đàn.');
       if(data.maThanRc37?.contact)fail('Đã liên hệ thành công, không cần lặp lại.');
-      if(Number(run.nhanVat.linhThach)<2500)fail('Cần 2500 linh thạch bố trí ma đàn.');
+      if(!Number.isFinite(Number(run.nhanVat.linhThach))||run.nhanVat.linhThach<2500)fail('Cần 2500 linh thạch bố trí ma đàn.');
       run.nhanVat.linhThach-=2500;
       h.setData({...data,maThanRc37:{contact:true,year:run.nam,offerYear:null,offers:0}});
       return 'khong_tick';
@@ -22474,11 +23169,12 @@ const rc37Dark = {
         if(vktBag.count(nv.tuiDo,id)<1||typeof bag?.layKhoiTui!=='function')fail('Thiếu Vạn Linh Tiểu Yến trong túi.');
         if(vktBag.take(bag,ctx,id,1)!==1)fail('Game không trừ được món cúng, đã hủy.');
       }else{
-        if(Number(nv.linhThach)<1200)fail('Cần 1200 linh thạch tế phẩm.');
+        if(!Number.isFinite(Number(nv.linhThach))||nv.linhThach<1200)fail('Cần 1200 linh thạch tế phẩm.');
         nv.linhThach-=1200;
       }
+      const favorV1=rc37Favor.record(tt,ctx,h,data,food,fail);
       nv.tuVi=Math.max(0,Number(nv.tuVi)||0)+(food?160:90);
-      h.setData({...data,maThanRc37:{...data.maThanRc37,offerYear:vktYear(run.nam),offers:(data.maThanRc37.offers||0)+1},
+      h.setData({...data,maThanRc37:{...data.maThanRc37,favorV1,offerYear:vktYear(run.nam),offers:rc37Ritual.offers(data)+1},
         taO37:(Number(data.taO37)||0)+4,heat:Math.min(100,(Number(data.heat)||0)+8)});
       return 'khong_tick';
     });
@@ -22516,24 +23212,36 @@ const rc37Dark = {
   },
   ready(tt,mod) {
     mod.ui.addPanel({id:'ta_thuat_rc37',title:'Tà Mạch · Đoạt Xá & Huyết Tế',fab:false,mount(el){
-      let selected='';const draw=()=>{
+      const favorUI={focus:'xp'};
+      let selected='',lastKey=null;
+      const draw=()=>{
+        const held=el.getRootNode()?.activeElement;
+        const focusKey=held && el.contains(held)?held.dataset?.ritualKey:null;
         const run=tt.state()?.run,d=run?.modData?.vkt_ta_mach||{}, nv=run?.nhanVat;
+        const choices=Object.entries(run?.npc||{}).filter(([id,n])=>rc37Ritual.eligible(run,id,n)).slice(0,35);
+        const land=run?.modData?.van_kiep_khai_tong_lap_thanh;
+        const meals=nv?vktBag.count(nv.tuiDo,'item.van_kiep_tien_tai_am_thuc_van_linh_yen'):0;
+        const key=JSON.stringify([run?.seed,run?.kiep,run?.nam,d,nv?.linhThach,nv?.tuVi,nv?.canhGioi,nv?.tieuCanhGioi,
+          !!run?.active,!!run?.tran,!!run?.combat,!!(land?.village||land?.sect),meals,selected,vktI18n.lang(),
+          choices.map(([id,n])=>[id,n.ten,n.namSinh,n.namMat,n.canhGioi])]);
+        if(key===lastKey)return;
+        const open=new Set(Array.from(el.querySelectorAll('details[data-ritual-list][open]'),e=>e.dataset.ritualList));
         el.replaceChildren();
         const p=(text)=>{const e=document.createElement('p');e.textContent=text;el.append(e);return e;};
         p('Đoạt Xá: dùng thi thể NPC do chính bạn giết trong vòng 3 năm. Chỉ thay tuổi, tiêu 1500 linh thạch và 20% tu vi; để lại phản phệ thần hồn và phạt độ kiếp. Không đổi thân phận/giới tính game.');
         p(`Đạo lộ: ${({ta:'Tà Đạo',chinh:'Chính Đạo'})[d.path]||'Chưa chọn'} · Thần hồn bất hợp: ${Math.round((Number(d.doatXaRc37?.penalty)||0)*100)}% · Tà ô: ${d.taO37||0} · Ma thần: ${d.maThanRc37?.contact?'Đã liên hệ':'Chưa liên hệ'}`);
-        const choices=Object.entries(run?.npc||{}).filter(([id,n])=>n?.song===false&&n.biGiet===true&&Number.isFinite(n.namMat)&&Number.isFinite(n.namSinh)&&n.namMat-n.namSinh>=18&&run.nam-n.namMat<=3&&run.nam>=n.namMat).slice(0,35);
         const sel=document.createElement('select');sel.style.cssText='width:100%;padding:8px';
         const blank=document.createElement('option');blank.value='';blank.textContent='Chọn NPC đã chết dưới tay bạn';sel.append(blank);
         for(const [id,n] of choices){const o=document.createElement('option');o.value=id;o.textContent=`${n.ten||'Vô danh'} · thọ ${Math.floor(n.namMat-n.namSinh)} · ${vktNames.realm(tt,n.canhGioi)}`;sel.append(o);}
         sel.value=choices.some(([id])=>id===selected)?selected:'';
-        selected=sel.value;sel.onchange=()=>{selected=sel.value;draw();};el.append(sel);
+        sel.dataset.ritualKey='npc';selected=sel.value;sel.onchange=()=>{selected=sel.value;draw();};el.append(sel);
         const actions=[['Đoạt xá','rc37_doat_xa',()=>({npcId:selected})],['Huyết tế hấp thụ','rc37_huyet_te_than',()=>({npcId:selected})],['Liên hệ Ma Thần','rc37_lien_he_ma_than',()=>({})],['Tế Ma Thần (linh thạch)','rc37_te_ma_than',()=>({food:false})],['Tế Ma Thần (linh thiện)','rc37_te_ma_than',()=>({food:true})]];
         for(const [label,name,params] of actions){
           const btn=document.createElement('button');btn.textContent=label;btn.type='button';btn.className='vkt-btn';btn.style.cssText='margin:4px;padding:8px';
           // RC84: chỉ sáng khi làm được: đã chọn thi thể; có lãnh địa và chưa liên hệ; đã liên hệ và năm nay chưa tế.
           const pact=d.maThanRc37,land=run?.modData?.van_kiep_khai_tong_lap_thanh,offered=pact?.offerYear!=null&&vktYear(pact.offerYear)===vktYear(run?.nam);
-          btn.disabled=!nv||d.path!=='ta'||(/doat_xa|huyet_te/.test(name)?!selected:name==='rc37_lien_he_ma_than'?!!pact?.contact||!(land?.village||land?.sect):!pact?.contact||offered);
+          btn.dataset.ritualKey=name+(params().food?'_food':'');
+          btn.disabled=!nv||d.path!=='ta'||!!(run.active||run.tran||run.combat)||(/doat_xa|huyet_te/.test(name)?!selected:name==='rc37_lien_he_ma_than'?!!pact?.contact||!(land?.village||land?.sect):!pact?.contact||offered);
           btn.onclick=async()=>{
             const cur=tt.state()?.run;if(!cur)return;
             // RC84: hộp xác nhận của game thay cho confirm() của trình duyệt (chặn cả trang, không dịch được, lạc giao diện).
@@ -22544,7 +23252,25 @@ const rc37Dark = {
             }catch(err){mod.ui.toast(String(err?.message||err).slice(0,150));}
           };el.append(btn);
         }
-      };draw();return typeof tt.subscribe==='function'?tt.subscribe(draw):undefined;
+        rc37Favor.render(el,tt,mod,run,d,draw,favorUI,open);
+        rc37Ritual.render(el,tt,run,d,open,async(track,at,expected)=>{
+          const tr=rc37Ritual.tr;
+          try{
+            const out=await tt.game.modAction('vkt_ta_mach','rc37_nhan_moc_te',
+              {track,at,confirmed:true,seed:run.seed,kiep:run.kiep,year:run.nam});
+            const now=tt.state()?.run, got=now?.modData?.vkt_ta_mach?.ritualRewardsV1?.[track];
+            if(out===false || out?.ok===false || now?.kiep!==run.kiep || now?.seed!==run.seed ||
+              !Array.isArray(got) || !expected.every(n=>got.includes(n)))
+              throw Error(tr('Chưa nhận được thưởng. Hãy kiểm tra lại bảng mốc.','Rewards unconfirmed. Check the milestones.','奖励未确认，请查看奖励明细。'));
+            mod.ui.toast(tr('Đã nhận mốc ',expected.length===1?'Claimed milestone ':'Claimed milestones ','已领取目标 ')+expected.join(', '));
+          }catch(err){mod.ui.toast(String(err?.message||err).slice(0,150));}
+          draw();
+        });
+        lastKey=key;
+        if(focusKey)el.querySelector('[data-ritual-key="'+focusKey+'"]')?.focus({preventScroll:true});
+      };
+      draw();
+      return typeof tt.subscribe==='function'?tt.subscribe(()=>draw()):undefined;
     }});
   }
 };
@@ -22618,7 +23344,7 @@ const rc37Shops = {
  * Phương pháp học từ Hỗ Trợ Tân Thủ (ký + băm); mã tự viết.
  */
 const VKT_UPDATE_CONFIG = {"manifestUrl": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/latest.json", "pageUrl": "https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates", "publicKey": null, "allowedHosts": []};
-const VKT_UPDATE_VERSION = '2.0.0-beta.2-rc.98';
+const VKT_UPDATE_VERSION = '2.0.0-beta.2-rc.99';
 const vktUpdateCore = (() => {
   const MOD_ID = 'van_kiep_tien_tai';
   const MAX_MANIFEST_CHARS = 200000;
@@ -23359,6 +24085,142 @@ const vktTangPhuong = (() => {
   }
   return {id: OWNER, boot, ready, _test: {SCROLLS, readData, info, yearlyLimit, shops}};
 })();
+// Bảng tra cứu. Chỉ đọc dữ liệu khi mở hoặc làm mới, không đăng ký hành động hoặc nhịp năm.
+const vktTechniqueGuide = (() => {
+  const t=(vi,en,zh)=>({en,zh})[vktI18n.lang()]||vi;
+  const elements={
+    kim:['Kim','Metal','金'],moc:['Mộc','Wood','木'],thuy:['Thủy','Water','水'],hoa:['Hỏa','Fire','火'],
+    tho:['Thổ','Earth','土'],loi:['Lôi','Lightning','雷'],bang:['Băng','Ice','冰'],phong:['Phong','Wind','风'],
+    am:['Âm','Yin','阴'],vo_sac:['Vô sắc','Colorless','无色']
+  };
+  const names=keys=>keys.map(k=>t(...elements[k])).join(' · ');
+  const list=x=>[...new Set((Array.isArray(x)?x:[x]).filter(k=>Object.hasOwn(elements,k)))];
+  const menu=()=>({id:'techniques',panel:'goi_y_cong_phap',icon:'◇',
+    name:t('Gợi ý công pháp','Technique guide','功法推荐'),
+    desc:t('Tìm công pháp hợp linh căn và chỗ trống trên Kinh Mạch','Find techniques for your roots and meridian grid','按灵根与经脉空位查找功法')});
+  function scan(tt,nv){
+    const api=tt.core?.['character/kinh_mach'], km=nv.kinhMach, items=tt.content?.items;
+    const roots=list(nv.linhCan?.he), worn=new Set((Array.isArray(km?.manh)?km.manh:[]).map(m=>vktBag.base(m?.item)));
+    const rows=[];
+    if(!roots.length||!Number.isInteger(nv.canhGioi)||!items?.values)return {roots,rows,missing:true};
+    let grid,free;
+    try{
+      grid=api?.khuonCua?.(tt.content,nv);
+      if(grid&&Array.isArray(km?.trangThai)&&Array.isArray(km.manh)){
+        const taken=new Set();
+        for(const p of km.manh){
+          const cells=api.oCuaManh(grid,p,items.get(vktBag.base(p.item)));
+          if(!Array.isArray(cells)||!cells.length)throw Error();
+          for(const cell of cells)taken.add(cell);
+        }
+        free=km.trangThai.filter((s,i)=>s==='thong'&&grid.vung?.[i]!==-1&&i!==grid.danDien&&!taken.has(i)).length;
+      }
+    }catch(_){/* Không đoán số ô nếu thiếu khuôn hay dữ liệu mảnh cũ. */}
+    for(const it of items.values()){
+      if(it?.loai!=='cong_phap'||typeof it.id!=='string'||it.fake_of||worn.has(it.id)||it.id.startsWith('item.do_gia~')||!Array.isArray(it.hinh))continue;
+      const he=list(it.he), match=he.filter(k=>k!=='vo_sac'&&roots.includes(k));
+      if(!match.length&&!(he.length===1&&he[0]==='vo_sac'))continue;
+      try{
+        const min=it.canh_gioi??api?.canhGioiDungManh?.(it);
+        if(!Number.isInteger(min)||min>nv.canhGioi)continue;
+        const size=it.hinh.join('').match(/[XABCDE]/g)?.length;
+        if(!size)continue;
+        const row={it,he,match,size,min,owned:vktBag.count(nv.tuiDo,it.id)>0,fit:null,best:null};
+        rows.push(row);
+        // Tôn trọng các ô bị khóa và quy tắc hình học của game. Đặt vừa chưa chắc thông mạch.
+        if(!Array.isArray(km?.manh)||typeof api?.validPlacements!=='function')continue;
+        const choices=api.validPlacements(nv,tt.content,it.id,[0,1,2,3]);
+        if(!Array.isArray(choices))continue;
+        row.fit=choices.length>0;
+        if(!grid||!Array.isArray(km.mau)||!match.length||!api.oCuaManh||!api.heTungO)continue;
+        const colors=new Map();
+        for(const p of choices){
+          if(!colors.has(p.xoay))colors.set(p.xoay,api.heTungO(it,p.xoay));
+          const cells=api.oCuaManh(grid,p,it), els=colors.get(p.xoay);
+          if(cells?.length!==size||els?.length!==size||cells.some(i=>km.mau[i]==null))continue;
+          const hits=cells.filter((v,i)=>els[i]===km.mau[v]).length;
+          row.best=Math.max(row.best??0,hits);
+          if(hits===size)break;
+        }
+      }catch(_){/* API tùy phiên bản. Không suy ra vị trí chỉ từ số ô trống. */}
+    }
+    const fits=r=>r.fit===true?2:r.fit===null?1:0;
+    rows.sort((a,b)=>fits(b)-fits(a)||b.owned-a.owned||b.match.length-a.match.length||
+      (b.best??0)/b.size-(a.best??0)/a.size||b.min-a.min||a.size-b.size||a.it.id.localeCompare(b.it.id));
+    return {roots,rows,free};
+  }
+  function source(tt,it){
+    if(it.tag?.includes('vkt_ta_cong'))return t('Tà Mạch · Bí tịch tà công','Dark Path · Forbidden manuals','邪脉 · 邪功秘笈');
+    // Chỉ dùng nguồn chung miễn phí. Không gọi chức năng dò hỏi địa điểm của game.
+    try{
+      const lookup=tt.core?.['world/lookup'];
+      if(typeof lookup?.generalSources==='function'&&tt.game?.readCtx){
+        const info=lookup.generalSources(tt.game.readCtx(),it.id);
+        if(Array.isArray(info)&&typeof info[0]==='string'&&info[0])return info[0];
+      }
+    }catch(_){}
+    return typeof it.goi_y==='string'?it.goi_y:'';
+  }
+  function mount(el,tt){
+    const add=(at,tag,txt,css)=>{
+      const e=document.createElement(tag);if(txt)e.textContent=txt;if(css)e.style.cssText=css;at.append(e);return e;
+    };
+    const box=add(el,'div','','line-height:1.55;overflow-wrap:anywhere;min-width:0');
+    box.dataset.guide='techniques';
+    const summary=add(box,'strong'), bar=add(box,'div','','display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0');
+    const input=add(bar,'input','','flex:1 1 140px;min-width:0;width:100%;max-width:100%;box-sizing:border-box;padding:8px;min-height:44px');
+    input.type='search';input.placeholder=t('Tìm tên công pháp','Search by name','搜索功法');input.setAttribute('aria-label',input.placeholder);
+    function button(at,label,click){
+      const b=add(at,'button',label,'min-height:44px;padding:6px 10px;max-width:100%;white-space:normal;cursor:pointer');
+      b.type='button';b.onclick=click;return b;
+    }
+    let data,owned=false,page=0;
+    const toggle=button(bar,t('Chỉ trong túi','In bag only','仅背包内'),()=>{
+      owned=!owned;toggle.setAttribute('aria-pressed',String(owned));toggle.textContent=(owned?'✓ ':'')+t('Chỉ trong túi','In bag only','仅背包内');page=0;draw();
+    });
+    toggle.setAttribute('aria-pressed','false');
+    button(bar,t('Làm mới','Refresh','刷新'),load);
+    const info=add(box,'div','','font-size:.92em;opacity:.85');
+    info.textContent=t('Chỉ xem. Đặt vừa chưa chắc thông mạch. Bấm Làm mới sau khi đổi trang bị.',
+      'Read only. A fit does not guarantee a connection. Refresh after changing equipment.',
+      '仅供查看。能放入不代表已通脉，更换装备后请刷新。');
+    const nav=add(box,'div','','display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0');
+    const prev=button(nav,'‹ '+t('Trước','Previous','上一页'),()=>{page--;draw();});
+    const count=add(nav,'span','','flex:1;text-align:center');count.setAttribute('aria-live','polite');
+    const next=button(nav,t('Sau','Next','下一页')+' ›',()=>{page++;draw();});
+    const cards=add(box,'div','','display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr))');
+    const normalize=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+    function draw(){
+      cards.replaceChildren();
+      const q=normalize(input.value.trim()), rows=data.rows.filter(r=>(!owned||r.owned)&&normalize(r.it.ten||r.it.id).includes(q));
+      const pages=Math.max(1,Math.ceil(rows.length/8));
+      page=Math.max(0,Math.min(page,pages-1));prev.disabled=!page;next.disabled=page===pages-1;
+      count.textContent=rows.length+t(' môn',' techniques',' 门')+' · '+(page+1)+' / '+pages;
+      if(!rows.length&&!data.missing)add(cards,'p',t('Không có công pháp phù hợp với bộ lọc.','No techniques match these filters.','没有符合条件的功法。'));
+      for(const r of rows.slice(page*8,page*8+8)){
+        const card=add(cards,'article','','padding:12px;border:1px solid var(--td-line,#ad9c85);border-radius:9px;min-width:0;background:var(--td-card,transparent)');
+        card.dataset.technique=r.it.id;
+        add(card,'strong',r.it.ten||r.it.id,'font-size:1.05em;display:block;margin-bottom:4px');
+        const reason=r.match.length?t('Hợp hệ ','Matches ','契合')+names(r.match):t('Vô sắc · mọi linh căn','Colorless · any root','无色 · 灵根不限');
+        add(card,'div',reason+(r.owned?t(' · Có trong túi',' · In bag',' · 背包已有'):''));
+        const place=r.fit===true?t('Có chỗ đặt','Fits','可放入'):r.fit===false?t('Chưa có chỗ đặt','No valid position','暂无合适位置'):
+          t('Chưa xác minh vị trí','Position unverified','位置未确认');
+        add(card,'div',r.size+t(' ô · ',r.size===1?' cell · ':' cells · ',' 格 · ')+place+(r.best==null?'':t(' · Trùng màu ',' · Color match ',' · 同色 ')+r.best+'/'+r.size));
+        const hint=source(tt,r.it);
+        if(hint)add(card,'div',t('Manh mối · ','Hint · ','线索 · ')+hint,'font-size:.92em;opacity:.87;margin-top:5px');
+      }
+    }
+    function load(){
+      const nv=tt.state()?.run?.nhanVat;
+      data=nv?scan(tt,nv):{rows:[],missing:true};
+      summary.textContent=data.missing?t('Chưa đủ dữ liệu nhân vật và linh căn.','Character or root data unavailable.','暂无角色或灵根信息。'):
+        t('Linh căn · ','Roots · ','灵根 · ')+names(data.roots)+(data.free==null?'':'  ·  '+data.free+t(' ô thông còn trống',' open cells free',' 个空闲通畅格'));
+      page=0;draw();
+    }
+    input.oninput=()=>{page=0;draw();};load();
+  }
+  return {menu,mount};
+})();
 /* RC41: giao diện trung tâm + nhúng mount panel đã đăng ký.
  * Không thay logic giao dịch, định nghĩa item, save schema hoặc DOM của mod khác.
  * Lấy ý tưởng bố cục từ Vạn Kiếp Đa Năng và Trợ Lý; không dùng mã của họ.
@@ -23403,6 +24265,7 @@ function installVkt39Hub(tt, mod, panelDefs = new Map()) {
       {id:'restore',name:'Khôi phục dữ liệu & tài sản mod',icon:'↺',desc:'Lấy lại công pháp, vật phẩm, linh thú, Tín Nhiệm khi mod lỗi làm game gỡ đồ',panel:'khoi_phuc_rc72'},
     ]},
     {group:'TU LUYỆN & NGỰ TRÙ',items:[
+      vktTechniqueGuide.menu(),
       {id:'kitchen',name:'Ẩm Thực · Ngự Trù',icon:'♨',desc:'Bếp Linh, nguyên liệu và linh thiện',panel:'bep_linh',option:'am_thuc'},
       {id:'recipes',name:'Tàng Phương Các',icon:'❖',desc:'Đổi đan phương, bí phương của mod bằng linh thạch; xem nơi kiếm đan phương',panel:'tang_phuong_rc50'},
     ]},
@@ -23561,7 +24424,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
   win.setAttribute('role','dialog');win.setAttribute('aria-modal','true');win.setAttribute('aria-label','Vạn Kiếp · Tiên Duyên');
   const header=element('header','top');
   const emblem=element('div','emblem');const emblemImg=element('img');emblemImg.src=VKT_HUB_EMBLEM;emblemImg.alt='';emblem.append(emblemImg);header.append(emblem);
-  const brand=element('div','brand');brand.append(element('strong','', 'Vạn Kiếp · Tiên Duyên'),element('small','',(window.vktI18n?.T?.hubSub || 'Trung tâm Tiên Duyên · Giao diện RC98')));header.append(brand);
+  const brand=element('div','brand');brand.append(element('strong','', 'Vạn Kiếp · Tiên Duyên'),element('small','',(window.vktI18n?.T?.hubSub || 'Trung tâm Tiên Duyên · Giao diện RC99')));header.append(brand);
   const reload=element('button','btn-icon','↻');reload.type='button';reload.title='Làm mới thông tin';reload.setAttribute('aria-label','Làm mới');
   const close=element('button','btn-icon','✕');close.type='button';close.title='Đóng';close.setAttribute('aria-label','Đóng');const tools=element('div','tools');header.append(tools);
   const tool=(glyph,label,fn)=>{const b=element('button','btn-icon',glyph);b.type='button';b.title=label;b.setAttribute('aria-label',label);b.onclick=fn;return b;};
@@ -23603,7 +24466,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
   side.append(search,nav,sideFoot);
   const content=element('main','content');content.id='vkt-td-content';
   workspace.append(side,content);
-  const footer=element('footer','footer');footer.append(element('span','',(window.vktI18n?.T?.hubFoot || 'RC98 · Trung tâm Tiên Duyên')),element('span','','Alt + Shift + T · Esc'));
+  const footer=element('footer','footer');footer.append(element('span','',(window.vktI18n?.T?.hubFoot || 'RC99 · Trung tâm Tiên Duyên')),element('span','','Alt + Shift + T · Esc'));
   win.append(header,settings,workspace,footer);
   const launcher=element('button','launcher');const launcherImg=element('img');launcherImg.src=VKT_HUB_EMBLEM;launcherImg.alt='';launcher.append(launcherImg);launcher.type='button';launcher.title='Mở Trung tâm Tiên Duyên';launcher.setAttribute('aria-label','Mở Trung tâm Tiên Duyên');let drag=null, suppressClick=false;
   launcher.onclick=e=>{if(suppressClick && e.detail!==0){suppressClick=false;return;}suppressClick=false;opened?closeHub():openHub();};
@@ -23878,8 +24741,8 @@ const vktI18n = (() => {
     nav: S('Bản dịch · Translation', 'Translations', '翻译'),
     navDesc: S('Chỉnh, nhập hoặc xuất bản dịch riêng cho English và 简体中文', 'Edit, import or export your own English and Simplified Chinese translations', '编辑、导入或导出你自己的英文与简体中文翻译'),
     title: S('Bản dịch', 'Translations', '翻译'),
-    hubSub: S('Trung tâm Tiên Duyên · Giao diện RC98', 'Immortal Affinity Hub · RC98 interface', '仙缘中枢 · RC98 界面'),
-    hubFoot: S('RC98 · Trung tâm Tiên Duyên', 'RC98 · Immortal Affinity Hub', 'RC98 · 仙缘中枢'),
+    hubSub: S('Trung tâm Tiên Duyên · Giao diện RC99', 'Immortal Affinity Hub · RC99 interface', '仙缘中枢 · RC99 界面'),
+    hubFoot: S('RC99 · Trung tâm Tiên Duyên', 'RC99 · Immortal Affinity Hub', 'RC99 · 仙缘中枢'),
     intro: S('Chữ trong mod đổi theo ngôn ngữ bạn chọn ở Cài đặt → Chung → Ngôn ngữ của game (game tự tải lại trang). Chỗ nào chưa có bản dịch sẽ giữ tiếng Việt.', 'Mod text follows the language chosen in the game under Settings → General → Language (the game reloads itself). Anything without a translation stays in Vietnamese.', '模组文字会跟随游戏「设置 → 通用 → 语言」中选择的语言（游戏会自动重新加载）。没有翻译的地方保持越南语。'),
     cur: S('Ngôn ngữ game đang chọn:', 'Game language currently selected:', '游戏当前语言：'),
     viNote: S('Đang là tiếng Việt: bản dịch chưa chạy. Bạn vẫn có thể soạn bản dịch riêng bên dưới.', 'Vietnamese is active, so translations are not running. You can still prepare your own translations below.', '当前为越南语，翻译未生效。你仍可在下方准备自己的翻译。'),
@@ -24535,7 +25398,7 @@ if (typeof window !== 'undefined') window.vktI18n = vktI18n;
     const npc = key => args => args?.[key], none = () => undefined;
     const list = {
       npc_dao_lu: npc('id'), npc_song_tu: npc('id'), khung_duyen_song_tu_2018: none, linh_thu_dao_lu: none, linh_thu_song_tu: none,
-      linh_thu_yeu_cau_than_mat: none, dao_lu_yeu_cau_tuong_tac: npc('id'), tuc_can_day_dao_lu_2014: npc('id'), tuc_can_song_tu_2014: npc('id'),
+      linh_thu_cham_soc_tri_giac: none, linh_thu_yeu_cau_than_mat: none, dao_lu_yeu_cau_tuong_tac: npc('id'), tuc_can_day_dao_lu_2014: npc('id'), tuc_can_song_tu_2014: npc('id'),
       npc_tang_dong_sinh_an: npc('id'), dong_sinh_cau_tu_2016: npc('id'), linh_thu_dong_sinh_an: none, gia_that_xep_thiep_that_2014: npc('id'),
       benh_kieu_tuong_tac_rc76: npc('npcId'), benh_kieu_bua_rc85: npc('npcId'), td120_event: args => args?.kind === 'dream' ? undefined : args?.id,
       le_hoi_rc77: npc('npcId'), dai_hon_rc77: npc('npcId'), dai_hon_td120: npc('npcId'), tien_kiep_rc77: npc('link'),
@@ -24697,6 +25560,10 @@ if (typeof window !== 'undefined') window.vktI18n = vktI18n;
     if (phase === 'boot') parent.addTickHook(ctx => vktCouncil.tick(ctx));
     if (phase === 'boot') parent.addAction('vkt_nhip_nam', vktBeat.run);
     if (phase !== 'ready') return;
+    step('Gợi ý công pháp', () => parent.ui.addPanel({
+      id:'goi_y_cong_phap', title:vktTechniqueGuide.menu().name, fab:false,
+      mount(el){return vktTechniqueGuide.mount(el,tt);}
+    }));
     vktCouncil.setToast(text => mod.ui?.toast?.(text));
     parent.ui.addPanel({
       id: 'dien_nghi_su_rc46', title: 'Điện Nghị Sự', fab: false,

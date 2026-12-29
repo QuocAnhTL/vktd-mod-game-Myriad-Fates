@@ -20,6 +20,10 @@ for name, variable, marker in [
         # Tranh TD120 đặt trong ui/ thì tự được đăng ký: thêm lô mới chỉ cần chép tệp vào ui/ rồi dựng lại.
         assert source.count('__VKT_TD120_LOCAL__')==1
         source=source.replace('__VKT_TD120_LOCAL__', json.dumps(sorted(p.name for p in (root.parent/'ui').glob('td120_*.webp'))))
+        # Lời kể ba ngôn ngữ được đóng cùng mã, không có yêu cầu mạng khi tương tác.
+        stories = json.loads((root/'loi_ke_tuong_tac_moi.json').read_text(encoding='utf-8'))
+        assert source.count('__VKT_PET_STORIES__') == 1
+        source = source.replace('__VKT_PET_STORIES__', json.dumps(stories, ensure_ascii=False))
         anchor = '          // The HUD may clip a mod panel.'
         assert source.count(anchor) == 1, 'Tiên Tài panel mount changed'
         source = source.replace(anchor, '          installModuleShortcut(el, mod.ui, mod.options);\n          vkt36InstallArtShortcut(el, mod.ui);\n          installVkt39HubShortcut(el);\n' + anchor)
@@ -43,7 +47,12 @@ update_src = update_src.replace('__VKT_UPDATE_CONFIG__', json.dumps(update_cfg, 
 parts.append(update_src)
 parts.append((root/'nghi_su.js.part').read_text(encoding='utf-8'))
 parts.append((root/'tang_phuong.js.part').read_text(encoding='utf-8'))
-parts.append((root/'rc39_hub.js.part').read_text())
+parts.append((root/'goi_y_cong_phap.js.part').read_text(encoding='utf-8'))
+# Thêm lối vào trước Ngự Trù, giữ nguyên phần còn lại của trung tâm trên nhánh ghép.
+hub = (root/'rc39_hub.js.part').read_text(encoding='utf-8')
+anchor = "      {id:'kitchen',"
+assert hub.count(anchor) == 1, 'Tu luyện menu changed'
+parts.append(hub.replace(anchor, "      vktTechniqueGuide.menu(),\n"+anchor))
 i18n_src = (root/'i18n.js.part').read_text(encoding='utf-8')
 i18n_data = (root/'i18n_data.json').read_text(encoding='utf-8')
 assert i18n_src.count('__VKT_I18N_DATA__')==1

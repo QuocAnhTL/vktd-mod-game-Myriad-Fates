@@ -62,10 +62,16 @@ const KEEP=['Ngân khố','Định hướng','Xây dựng công trình','Thăng 
     assert(x.querySelector('[data-vkt-kt="council"]'),'mở thẳng thẻ Nghị sự');
   }
   { // không vẽ lại khi kiếp không đổi; đổi thì vẽ đúng một lần
-    const w=world(true);w.e.notify();await sleep(60); // lần báo đầu: phần gốc của mod có thể tự ghi sao lưu
+    const w=world(true);w.e.notify();
+    // Nhịp đầu của RC84 chạy sau 250 ms và thay chính run. Đợi nhịp đó cùng lần vẽ của nó
+    // trước khi đo các thông báo chỉ đổi vỏ state. Không bỏ qua thay đổi run trong khoảng đo.
+    const firstBeat=()=>w.e.calls.some(c=>c[0]==='action'&&c[1]==='vkt_nhip_nam');
+    for(let i=0;i<100&&!firstBeat();i++)await sleep(20);
+    assert(firstBeat(),'thiếu nhịp năm đầu');await sleep(60);
+    const stableRun=w.e.state.run;
     let paints=0;new w.e.w.MutationObserver(()=>paints++).observe(w.el,{childList:true});
     w.n.admin=0;for(let i=0;i<6;i++){w.e.prev=w.e.state;w.e.state={...w.e.state};w.e.notify();await sleep(20);}
-    assert.equal(paints,0);assert.equal(w.n.admin,0);
+    assert.equal(w.e.state.run,stableRun);assert.equal(paints,0);assert.equal(w.n.admin,0);
     w.e.prev=w.e.state;w.e.state={...w.e.state,run:{...w.e.state.run,nam:201}};w.e.notify();w.e.notify();await sleep(40);
     assert.equal(paints,1);assert(w.n.admin<=2,'mỗi kiếp chỉ đọc mỗi bên một lần: '+w.n.admin);
   }

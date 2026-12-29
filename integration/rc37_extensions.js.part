@@ -1,4 +1,517 @@
 /* RC37 expansions: separate adapters, existing save namespaces, no undocumented NPC killing. */
+// Mốc theo từng nghi thức, cùng vòng đời với vkt_ta_mach. Ngưỡng là khóa lưu, không dùng vị trí dòng.
+const rc37Ritual = (() => {
+  const tr = (vi,en,zh) => ({en,zh})[vktI18n.lang()] || vi;
+  const pills = {
+    'item.dinh_than_dan':['Định Thần Đan','Spirit Settling Pill','定神丹'],
+    'item.hoan_hon_dan':['Hoàn Hồn Đan','Soul Returning Pill','还魂丹'],
+    'item.tai_tao_dan':['Tái Tạo Đan','Rebirth Pill','再造丹'],
+    'item.van_sinh_dan':['Vạn Sinh Đan','Myriad Life Pill','万生丹'],
+    'item.cuu_chuyen_kim_dan':['Cửu Chuyển Kim Đan','Nine Turns Golden Pill','九转金丹']
+  };
+  const tracks = {
+    blood:[
+      {at:1, xp:40},
+      {at:3, ink:1},
+      {at:5, xp:90, item:'item.dinh_than_dan'},
+      {at:10, xp:150, cleanse:6},
+      {at:20, xp:250, item:'item.tai_tao_dan'},
+      {at:30, xp:360, cleanse:12},
+      {at:50, xp:600, item:'item.van_sinh_dan'}
+    ],
+    demon:[
+      {at:1, xp:60},
+      {at:3, item:'item.dinh_than_dan'},
+      {at:5, xp:100, ink:1},
+      {at:10, xp:180, item:'item.hoan_hon_dan'},
+      {at:20, xp:300, cleanse:8},
+      {at:30, xp:400, item:'item.tai_tao_dan'},
+      {at:50, xp:600, item:'item.van_sinh_dan'},
+      {at:75, xp:750, cleanse:18},
+      {at:100, xp:1000, item:'item.cuu_chuyen_kim_dan'}
+    ]
+  };
+  const sealXp = 80;
+  const rate = 10; // linh thạch quy ước cho một tu vi, dùng chung cho mọi phần thưởng của hai nghi thức.
+  // Tu vi đã đầy ở tầng cuối của đại cảnh giới: game không cộng thêm nữa cho tới khi đột phá.
+  // Phần tu vi đổi thành linh thạch theo rate để không mất trắng và không chặn việc nhận mốc.
+  function full(tt,nv) {
+    const home=['kernel/realms','index','balance/cultivation'].map(m=>tt?.core?.[m]).find(m=>typeof m?.tuViCan==='function');
+    if(!home || !Number.isFinite(nv?.tuVi))return false;
+    const last=tt.core['kernel/realms']?.MINOR_STAGE_MAX;
+    if(!(nv.tieuCanhGioi>=(Number.isInteger(last)?last:3)))return false;
+    let cap;try{cap=home.tuViCan(nv.canhGioi,nv.tieuCanhGioi);}catch(_){return false;}
+    return Number.isFinite(cap) && cap>0 && nv.tuVi>=cap;
+  }
+  const fullNote=()=>tr('Tu vi đã đầy. Phần tu vi được đổi thành linh thạch, muốn nhận tu vi thì đột phá trước.',
+    'Cultivation is full. The cultivation part becomes spirit stones. Break through first to keep it as cultivation.',
+    '修为已满，修为部分折成灵石。若想领取修为，请先突破。');
+  const scope = run => String(run?.seed || '')+':'+String(run?.kiep ?? '');
+  const inScope = (run,d) => (d.scope==null || d.scope===scope(run)) &&
+    (d.ritualRewardsV1==null || d.ritualRewardsV1.scope===scope(run));
+  const offers = d => {
+    const n=d.maThanRc37?.offers;
+    const count=typeof n==='string' && /^\d+$/.test(n) ? Number(n) : n;
+    return Number.isSafeInteger(count) && count>0 ? count : 0;
+  };
+  function bloodCount(d) {
+    // RC37 chép hợp của cả hai sổ vào sổ vừa dùng. Đếm hợp trừ các lượt đoạt xá,
+    // kể cả khi NPC không còn trong run.npc. Không đủ dữ kiện thì chỉ tính ID chắc chắn.
+    const blood=d.huyetTeRc37?.used, bodies=d.doatXaRc37?.used;
+    const ids = map => map && typeof map==='object' && !Array.isArray(map)
+      ? Object.keys(map).filter(id=>map[id]===true) : [];
+    const a=ids(blood), b=ids(bodies), n=d.doatXaRc37?.count;
+    if(!b.length && !n)return a.length;
+    const certain=a.filter(id=>bodies?.[id]!==true).length;
+    if(!Number.isInteger(n) || n<1 || n>2 || n>b.length)return certain;
+    return Math.min(a.length,certain+b.length-n);
+  }
+  const eligible=(run,id,n)=>typeof id==='string' && Object.prototype.hasOwnProperty.call(run.npc,id) &&
+    n?.song===false && n.chuaGap!==true && n.biGiet===true &&
+    Number.isFinite(n.namMat) && Number.isFinite(n.namSinh) && n.namMat-n.namSinh>=18 &&
+    run.nam>=n.namMat && run.nam-n.namMat<=3 &&
+    !run.modData?.vkt_ta_mach?.huyetTeRc37?.used?.[id] && !run.modData?.vkt_ta_mach?.doatXaRc37?.used?.[id];
+  function progress(d,track) {
+    const rows=tracks[track], total=track==='blood'?bloodCount(d):offers(d);
+    const saved=d.ritualRewardsV1?.[track];
+    const claimed=new Set(Array.isArray(saved)?saved:[]);
+    const ready=rows.filter(r=>r.at<=total && !claimed.has(r.at));
+    return {rows,total,claimed,ready,next:rows.find(r=>r.at>total)};
+  }
+  function bundle(d,take,isFull=false) {
+    const sum=k=>take.reduce((n,r)=>n+(r[k]||0),0);
+    const current=Math.max(0,Math.min(12,Math.floor(Number(d.ink)||0)));
+    const ink=Math.min(12-current,sum('ink'));
+    const xp=sum('xp')+(sum('ink')-ink)*sealXp;
+    return {xp:isFull?0:xp,...(isFull&&xp?{stones:xp*rate}:{}),ink,current,
+      cleanse:Math.min(Math.max(0,Number(d.taO37)||0),sum('cleanse')),
+      items:take.filter(r=>r.item).map(r=>r.item)};
+  }
+  function grant(tt,ctx,h,d,args,fail) {
+    const {run}=ctx, nv=run.nhanVat, {track,at}=args;
+    if(!inScope(run,d) || track!=='blood')
+      fail(tr('Hãy mở lại bảng nghi thức.','Reopen the ritual panel.','请重新打开仪式面板。'));
+    const {rows,ready,claimed}=progress(d,track);
+    const take=at==='all'?ready:ready.filter(r=>r.at===at);
+    if(!take.length)fail(tr('Không có mốc nào để nhận.','No milestones to claim.','暂无可领取的奖励。'));
+    const {xp,stones=0,ink,current,cleanse,items}=bundle(d,take,full(tt,nv));
+    const index=tt.core?.index, registry=(ctx.content||tt.content)?.items;
+    const itemError=tr('Chưa thể trao đan dược. Mốc vẫn có thể nhận lại.','Pills unavailable. You can claim again later.','暂时无法发放丹药，可稍后重试。');
+    if(items.some(id=>!registry?.get?.(id) || typeof index?.giveItem!=='function'))fail(itemError);
+    if(xp && (!Number.isFinite(nv.tuVi) || nv.tuVi<0))
+      fail(tr('Tu vi người chơi không hợp lệ.','Invalid cultivation value.','修为数值无效。'));
+    // modAction là giao dịch của game. Lỗi trao vật phải hủy cả gói, kể cả dấu đã nhận.
+    for(const id of items){
+      const before=vktBag.count(nv.tuiDo,id);
+      try{index.giveItem(ctx,id,1);}catch(_){fail(itemError);}
+      if(vktBag.count(nv.tuiDo,id)!==before+1)fail(itemError);
+    }
+    if(xp){
+      const core=tt.core?.['character/character'];
+      if(typeof core?.addTuVi==='function')core.addTuVi(ctx,xp);
+      else nv.tuVi+=xp; // Cùng đường dự phòng với nghi thức RC37.
+    }
+    if(stones){
+      const before=nv.linhThach, pay=tt.core?.['kernel/effects']?.addStones;
+      const stoneError=tr('Chưa thể trao linh thạch. Mốc vẫn có thể nhận lại.','Spirit stones unavailable. You can claim again later.','暂时无法发放灵石，可稍后重试。');
+      if(!Number.isFinite(before)||before<0)fail(stoneError);
+      try{if(typeof pay==='function')pay(ctx,stones);else nv.linhThach+=stones;}catch(_){fail(stoneError);}
+      if(nv.linhThach!==before+stones)fail(stoneError);
+    }
+    for(const r of take)claimed.add(r.at);
+    const latest=h.data()||d;
+    h.setData({...latest,...(ink?{ink:current+ink}:{}),
+      ...(cleanse?{taO37:Math.max(0,(Number(latest.taO37)||0)-cleanse)}:{}),
+      ritualRewardsV1:{...latest.ritualRewardsV1,scope:scope(run),[track]:rows.filter(r=>claimed.has(r.at)).map(r=>r.at)}});
+    return 'khong_tick';
+  }
+  function label(r) {
+    const parts=[];
+    if(r.xp)parts.push('+'+r.xp+' '+tr('tu vi','cultivation','修为'));
+    if(r.stones)parts.push('+'+r.stones.toLocaleString(vktI18n.lang()==='vi'?'vi-VN':'en-US')+tr(' linh thạch',' stones',' 灵石'));
+    if(r.ink)parts.push('+1 '+tr('Ma ấn','Demon Seal','魔印'));
+    if(r.cleanse)parts.push('−'+r.cleanse+' '+tr('Tà ô','taint','邪污'));
+    for(const id of r.items || (r.item?[r.item]:[]))parts.push(tr(...pills[id])+' ×1');
+    return parts.join(' · ');
+  }
+  function render(el,tt,run,d,open,claim) {
+    const add=(parent,tag,text,css)=>{
+      const node=document.createElement(tag);
+      if(text)node.textContent=text;
+      if(css)node.style.cssText=css;
+      parent.append(node);
+      return node;
+    };
+    const muted='color:var(--td-muted,inherit);font-size:.92em';
+    const flex='display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;';
+    const active=d.path==='ta' && inScope(run,d);
+    const times=n=>n+tr(' lượt',n===1?' ritual':' rituals',' 次');
+    const blocked=!active || !run?.nhanVat || !!(run.tran||run.combat||run.active);
+    add(el,'h3',tr('Mốc Huyết Tế','Blood sacrifice milestones','血祭目标'),'margin:16px 0 2px');
+    add(el,'div',tr('Mỗi mốc nhận một lần trong kiếp này. Đoạt Xá không tính lượt.',
+      'Claim each milestone once per life. Soul Seizure does not count.',
+      '每项奖励每世可领取一次。夺舍不计次数。'),muted);
+    if(!active)add(el,'div',tr('Chọn Tà Đạo để nhận thưởng.','Follow the Heterodox Path to claim rewards.','选择邪道后可领取奖励。'));
+    const grid=add(el,'div','','display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));align-items:start;gap:12px;margin:10px 0');
+    {
+      const track='blood', title=tr('Huyết Tế Hấp Thụ','Blood Sacrifice','血祭吸收');
+      const {rows,total,ready,next,claimed}=progress(inScope(run,d)?d:{},track), isFull=full(tt,run?.nhanVat);
+      const card=add(grid,'section','','min-width:0;border:1px solid var(--td-line,#ac9c86);border-radius:10px;background:var(--td-card,transparent);padding:12px;overflow-wrap:anywhere');
+      card.dataset.ritual=track;
+      const head=add(card,'div','',flex);
+      add(head,'strong',title,'color:var(--td-accent-text,inherit)');
+      add(head,'span',String(total)+tr(' lượt',' total',' 次'),'font-variant-numeric:tabular-nums').dataset.total=total;
+      const bar=add(card,'progress','','display:block;width:100%;height:8px;margin:9px 0;accent-color:var(--td-accent,#953726)');
+      bar.max=next?.at||rows[rows.length-1].at;bar.value=Math.min(bar.max,total);bar.setAttribute('aria-label',title);
+      add(card,'div',next?tr('Mốc ','At ','达到 ')+times(next.at)+' · '+label(next):
+        tr('Đã đạt tất cả các mốc','All milestones reached','已达成全部目标'),muted);
+      if(ready.length)add(card,'div',tr('Có thể nhận','Available','可领取')+' · '+label(bundle(d,ready,isFull)),'margin-top:6px');
+      if(ready.length&&isFull)add(card,'div',fullNote(),muted).dataset.full='1';
+      function button(host,text,at){
+        const b=add(host,'button',text,'min-height:44px;cursor:pointer;max-width:100%;white-space:normal;'+(host===card?'width:100%;margin-top:10px':''));
+        b.className='vkt-btn'+(host===card?' primary':'');b.type='button';
+        b.dataset.claim=at;b.disabled=blocked;
+        b.setAttribute('aria-label',title+' · '+text+(host===card?'':' · '+times(at)));
+        b.onclick=async()=>{if(b.disabled)return;b.disabled=true;try{await claim(track,at,ready.filter(r=>at==='all'||at===r.at).map(r=>r.at));}finally{if(el.contains(b))b.disabled=false;}};
+      }
+      if(ready.length>1)button(card,tr('Nhận tất cả','Claim all','全部领取')+' ('+ready.length+')','all');
+      else if(ready.length)button(card,tr('Nhận mốc ','Claim milestone ','领取目标 ')+ready[0].at,ready[0].at);
+      const list=add(card,'details');
+      list.dataset.ritualList=track;list.open=open.has(track);
+      const count=rows.filter(r=>claimed.has(r.at)).length;
+      add(list,'summary',tr('Các mốc · Đã nhận ','Milestones · Claimed ','奖励明细 · 已领取 ')+count+'/'+rows.length,
+        'cursor:pointer;min-height:44px;box-sizing:border-box;padding:10px 0;font-weight:600');
+      for(const r of rows){
+        const row=add(list,'div','',flex+'padding:8px 0;border-top:1px solid var(--td-line,#ac9c86)');
+        row.dataset.at=r.at;
+        const desc=add(row,'div','','flex:1 1 130px;min-width:0');
+        add(desc,'strong',times(r.at));
+        add(desc,'div',label(r),muted);
+        if(r.ink)add(desc,'div',tr('Nếu đã đủ 12 ấn, nhận thêm ','At 12 seals, the extra seal grants ','已有12枚魔印时，多余魔印转为 ')+sealXp+tr(' tu vi',' cultivation',' 修为'),muted);
+        if(claimed.has(r.at))add(row,'span',tr('✓ Đã nhận','✓ Claimed','✓ 已领取'),muted);
+        else if(r.at<=total)button(row,tr('Nhận','Claim','领取'),r.at);
+        else add(row,'span',tr('Còn ','Need ','还差 ')+(r.at-total)+tr(' lượt',' more',' 次'),muted);
+      }
+    }
+  }
+  return {tr,scope,inScope,offers,eligible,grant,render,progress,bundle,label,rate,full,fullNote};
+})();
+
+// Tế Ma Thần: một giao dịch, hai sổ. Đọc cả hai để bù đúng phần còn thiếu trong save cũ.
+const rc37Favor = (() => {
+  const {tr,scope,offers,inScope}=rc37Ritual;
+  const bases={1:300,3:600,5:900,10:1500,20:2400,30:3200,50:4800,75:6400,100:9000};
+  const steps=Object.keys(bases).map(Number);
+  const types={
+    xp:['Tu vi','Cultivation','修为'],material:['Tài nguyên','Materials','资材'],
+    pill:['Đan dược','Pills','丹药'],stone:['Linh thạch','Spirit stones','灵石']
+  };
+  const valid=k=>typeof k==='string' && Object.prototype.hasOwnProperty.call(types,k);
+  // Chỉ dùng các ID đã đối chiếu bảng 0.3.6a. Giá đọc từ content vào lúc đổi.
+  const catalog={
+    "item.chu_sa": ["material", 0, "Chu Sa", "Cinnabar", "朱砂"],
+    "item.phoi_dao_moc": ["material", 0, "Đào Mộc Phôi", "Peachwood Blank", "桃木坯"],
+    "item.phoi_thanh_ngoc": ["material", 1, "Thanh Ngọc Phôi", "Green Jade Blank", "青玉坯"],
+    "item.phoi_linh_cot": ["material", 2, "Linh Cốt Phôi", "Spirit Bone Blank", "灵骨坯"],
+    "item.huyen_suong_thach": ["material", 2, "Huyền Sương Thạch", "Frost Crystal", "玄霜石"],
+    "item.phoi_han_ngoc": ["material", 3, "Hàn Ngọc Phôi", "Cold Jade Blank", "寒玉坯"],
+    "item.dan_loi_thach": ["material", 3, "Dẫn Lôi Thạch", "Lightning Conductor Stone", "引雷石"],
+    "item.thanh_tam_thao": ["material", 0, "Thanh Tâm Thảo", "Clear Heart Grass", "清心草"],
+    "item.huyet_linh_chi": ["material", 1, "Huyết Linh Chi", "Blood Lingzhi", "血灵芝"],
+    "item.bang_phach_lien": ["material", 2, "Băng Phách Liên", "Ice Soul Lotus", "冰魄莲"],
+    "item.tu_nham_hoa": ["material", 2, "Tử Nham Hoa", "Purple Rock Flower", "紫岩花"],
+    "item.am_hon_chi": ["material", 3, "Âm Hồn Chi", "Yin Soul Lingzhi", "阴魂芝"],
+    "item.bang_tuy_chi": ["material", 4, "Băng Tủy Chi", "Ice Marrow Mushroom", "冰髓芝"],
+    "item.thien_nhat_chan_thuy": ["material", 5, "Thiên Nhất Chân Thủy", "Heavenly Unity True Water", "天一真水"],
+    "item.kim_sang_duoc": ["pill", 0, "Kim Sang Dược", "Wound Powder", "金疮药"],
+    "item.hoi_xuan_dan": ["pill", 0, "Hồi Xuân Đan", "Spring Return Pill", "回春丹"],
+    "item.sinh_co_dan": ["pill", 1, "Sinh Cơ Đan", "Vital Spark Pill", "生肌丹"],
+    "item.thanh_tam_dan": ["pill", 1, "Thanh Tâm Đan", "Clear Heart Pill", "清心丹"],
+    "item.hoi_nguyen_tan": ["pill", 2, "Hồi Nguyên Tán", "Origin Restoring Powder", "回元散"],
+    "item.hoan_hon_dan": ["pill", 2, "Hoàn Hồn Đan", "Soul Returning Pill", "还魂丹"],
+    "item.quan_mach_dan": ["pill", 3, "Quán Mạch Đan", "Meridian Piercing Pill", "贯脉丹"],
+    "item.tai_tao_dan": ["pill", 3, "Tái Tạo Đan", "Rebirth Pill", "再造丹"],
+    "item.thien_mach_dan": ["pill", 4, "Thiên Mạch Đan", "Heavenly Meridian Pill", "天脉丹"],
+    "item.van_sinh_dan": ["pill", 4, "Vạn Sinh Đan", "Myriad Life Pill", "万生丹"]
+  };
+  const rate=rc37Ritual.rate;
+  const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
+  const level=run=>clamp(Math.floor(Number(run?.nhanVat?.canhGioi)||0),0,5);
+  const book=d=>d.maThanRc37?.favorV1;
+  const sameLife=(run,d)=>inScope(run,d) && (book(d)==null || book(d).scope===scope(run));
+  const unavailable=()=>tr('Không đủ vật phẩm phù hợp giá. Hãy chọn loại khác.','No suitable items at these prices. Pick another type.','没有价格合适的物品，请另选奖励。');
+  const expired=()=>tr('Ân ban đã thay đổi. Hãy xem lại trước khi nhận.','The reward changed. Review it before claiming.','恩赐已变动，请重新查看。');
+  const money=n=>n.toLocaleString(vktI18n.lang()==='vi'?'vi-VN':'en-US')+tr(' linh thạch',' stones',' 灵石');
+  function moodAt(d,year){
+    const prev=book(d), last=d.maThanRc37?.offerYear;
+    const gap=last==null?null:year-vktYear(last);
+    const skipped=gap>1?gap-1:0;
+    // Save từng bị phạt xuống 0 cũng trở về sàn 20. Không đụng số tiền đã khóa ở từng mốc.
+    const old=Number.isInteger(prev?.mood)?clamp(prev.mood,20,100):50;
+    const mood=Math.max(20,old-6*skipped);
+    return {mood,stone:mood>=70?mood:Math.min(70,mood+4),food:Math.min(100,mood+12)};
+  }
+  function scale(tt,cg){
+    // Cùng đơn vị chuẩn với túi NPC. Khóa biên để bảng tiền của mod khác không nhân thưởng vô hạn.
+    const realms=tt.core?.['kernel/realms'];
+    let unit=0;
+    try{unit=realms?.stoneTierAmount?.(cg,1);}catch(_){unit=0;}
+    if(!Number.isFinite(unit)||unit<0)unit=0;
+    return 1+cg*0.08+0.25*(unit/(unit+1200));
+  }
+  const budget=(at,factor,mood,roll)=>10*Math.round(bases[at]*factor*(50+mood)/100*(100+roll)/100/10);
+  function ledger(run,d){
+    const old=book(d);
+    const entries={};
+    for(const at of steps){
+      if(at>offers(d))break;
+      // Mốc trước cập nhật không có lịch sử tâm trạng, nhận theo giá gốc, không phạt hồi tố.
+      entries[at]=old?.entries?.[at] ?? {amount:bases[at],realm:level(run),mood:50,legacy:true};
+    }
+    return {...old,scope:scope(run),mood:old?.mood??50,entries};
+  }
+  function record(tt,ctx,h,d,food,fail){
+    const run=ctx.run, year=vktYear(run.nam), at=offers(d)+1;
+    if(!sameLife(run,d) || !Number.isFinite(year) ||
+      (d.maThanRc37.offerYear!=null && vktYear(d.maThanRc37.offerYear)>=year))fail(expired());
+    const next=moodAt(d,year), state=ledger(run,d);
+    state.mood=food?next.food:next.stone;
+    if(bases[at]){
+      const realm=level(run);
+      // Chỉ bốc một lần trong giao dịch hiến tế của mod, không bốc lại lúc xem/nhận.
+      const draw=typeof ctx.rngFor==='function'?h.random():0.5;
+      const roll=Number.isFinite(draw)?clamp(Math.floor(draw*11)-5,-5,5):0;
+      const amount=budget(at,scale(tt,realm),state.mood,roll);
+      state.entries[at]={amount,realm,mood:state.mood,roll};
+    }
+    return state;
+  }
+  function prices(tt,focus){
+    if(focus!=='material' && focus!=='pill')return [];
+    const rows=[];
+    for(const [id,[type,realm]] of Object.entries(catalog)){
+      if(type!==focus)continue;
+      const item=tt.content?.items?.get?.(id);
+      if(!Number.isSafeInteger(item?.gia) || item.gia<=0)continue;
+      rows.push({id,realm,price:item.gia});
+    }
+    return rows.sort((a,b)=>b.price-a.price);
+  }
+  function split(at,entry,focus,goods){
+    const {amount,realm}=entry;
+    if(!Number.isSafeInteger(amount)||amount<100||amount>bases[at]*3 ||
+      !Number.isInteger(realm)||realm<0||realm>5)return null;
+    const out={at,amount,xp:0,stones:0,items:[]};
+    let primary=0;
+    if(focus==='xp' || focus==='stone'){
+      out.xp=Math.round(amount*(focus==='xp'?0.75:0.25)/rate);
+      primary=focus==='xp'?out.xp*rate:amount-out.xp*rate;
+    }else{
+      // Mỗi mốc được đổi riêng. Ưu tiên món giá cao vừa tầm, dùng món rẻ để bù phần lẻ.
+      for(const {id,price,realm:rank} of goods){
+        if(rank>realm)continue;
+        const n=Math.min(Math.round((amount*0.75-primary)/price),Math.floor((amount*0.80-primary)/price));
+        if(n<=0)continue;
+        out.items.push({id,n,price});primary+=n*price;
+        if(primary>=amount*0.70)break;
+      }
+    }
+    if(primary<amount*0.70 || primary>amount*0.80)return null;
+    out.stones=amount-(out.items.length?primary:out.xp*rate);
+    out.primary=primary;
+    return out;
+  }
+  function combine(plans){
+    if(!plans.length || plans.some(p=>!p))return null;
+    const counts=new Map(), result={amount:0,primary:0,xp:0,stones:0,items:[]};
+    for(const p of plans){
+      for(const k of ['amount','primary','xp','stones'])result[k]+=p[k];
+      for(const {id,n} of p.items)counts.set(id,(counts.get(id)||0)+n);
+    }
+    result.items=Array.from(counts,([id,n])=>({id,n}));
+    return result;
+  }
+  function planFor(d,state,progress,at,focus,goods,isFull){
+    const rows=progress.rows.filter(r=>(at==='all'||r.at===at) && state.entries[r.at] &&
+      (!progress.claimed.has(r.at)||!state.entries[r.at].claimed));
+    if(!rows.length)return null;
+    const fixedRows=rows.filter(r=>!progress.claimed.has(r.at));
+    const bonusRows=rows.filter(r=>!state.entries[r.at].claimed);
+    const fixed=rc37Ritual.bundle(d,fixedRows,isFull);
+    const plans=bonusRows.map(r=>split(r.at,state.entries[r.at],focus,goods));
+    const bonus=plans.length?combine(plans):{xp:0,stones:0,items:[]};
+    if(!bonus)return null;
+    if(isFull && bonus.xp){bonus.stones+=bonus.xp*rate;bonus.xp=0;}
+    return {fixed,bonus,keys:rows.map(r=>r.at),fixedKeys:fixedRows.map(r=>r.at),bonusKeys:bonusRows.map(r=>r.at),
+      quote:JSON.stringify(isFull?[plans,'full']:plans),fixedQuote:JSON.stringify([fixedRows.map(r=>r.at),fixed])};
+  }
+  function grant(tt,ctx,h,d,args,fail){
+    const {run}=ctx, nv=run.nhanVat, {at,focus}=args;
+    if(!sameLife(run,d) || !d.maThanRc37?.contact || !valid(focus) ||
+      (at!=='all' && !steps.includes(at)))fail(expired());
+    const state=ledger(run,d), progress=rc37Ritual.progress(d,'demon');
+    const plan=planFor(d,state,progress,at,focus,prices(tt,focus),rc37Ritual.full(tt,nv));
+    if(!plan || args.quote!==plan.quote || args.fixedQuote!==plan.fixedQuote)fail(expired());
+    const {fixed,bonus}=plan, xp=fixed.xp+bonus.xp, stones=bonus.stones+(fixed.stones||0);
+    const items=[...fixed.items.map(id=>({id,n:1})),...bonus.items];
+    const index=tt.core?.index, fx=tt.core?.['kernel/effects'], cc=tt.core?.['character/character'];
+    const registry=(ctx.content||tt.content)?.items;
+    if(!Number.isFinite(nv.linhThach)||nv.linhThach<0 || (xp && (!Number.isFinite(nv.tuVi)||nv.tuVi<0)))fail(expired());
+    if(items.length && (typeof index?.giveItem!=='function' || items.some(it=>!registry?.get?.(it.id))))fail(unavailable());
+    // modAction làm việc trên bản sao. Ném LoiNguoiChoi để game hủy toàn bộ, kể cả phần đã trao.
+    try{
+      for(const {id,n} of items){
+        const before=vktBag.count(nv.tuiDo,id);
+        if(index.giveItem(ctx,id,n)===false || vktBag.count(nv.tuiDo,id)!==before+n)throw Error();
+      }
+      if(xp){
+        const before=nv.tuVi, tier=nv.canhGioi, stage=nv.tieuCanhGioi, barrier=nv.binhCanh??0;
+        if(typeof cc?.addTuVi==='function'){
+          if(cc.addTuVi(ctx,xp)===false)throw Error();
+        }else nv.tuVi+=xp;
+        // Vượt tiểu cảnh có thể đặt lại tu vi. Khi đầy, tu vi có thể chuyển sang bình cảnh.
+        const advanced=nv.canhGioi>tier || nv.tieuCanhGioi>stage || (nv.binhCanh??0)>barrier;
+        if(!Number.isFinite(nv.tuVi)||nv.tuVi<0||(!advanced&&nv.tuVi<=before))throw Error();
+      }
+      if(stones){
+        const before=nv.linhThach;
+        if(typeof fx?.addStones==='function'){
+          if(fx.addStones(ctx,stones)===false)throw Error();
+        }else nv.linhThach+=stones;
+        if(!Number.isFinite(nv.linhThach)||nv.linhThach!==before+stones)throw Error();
+      }
+    }catch(_){fail(tr('Không thể trao trọn phần thưởng. Mốc vẫn chưa nhận.','Could not grant the full reward. Try again.','奖励未能全部发放，请重试。'));}
+    for(const k of plan.bonusKeys)state.entries[k]={...state.entries[k],claimed:focus};
+    for(const k of plan.fixedKeys)progress.claimed.add(k);
+    const latest=h.data()||d;
+    h.setData({...latest,...(fixed.ink?{ink:fixed.current+fixed.ink}:{}),
+      ...(fixed.cleanse?{taO37:Math.max(0,Number(latest.taO37)-fixed.cleanse)}:{}),
+      ritualRewardsV1:{...latest.ritualRewardsV1,scope:scope(run),demon:steps.filter(k=>progress.claimed.has(k))},
+      maThanRc37:{...latest.maThanRc37,favorV1:state}});
+    return 'khong_tick';
+  }
+  function summary(p){
+    const text=[];
+    if(p.xp)text.push('+'+p.xp+' '+tr('tu vi','cultivation','修为'));
+    for(const {id,n} of p.items)text.push(tr(...catalog[id].slice(2))+' ×'+n);
+    if(p.stones)text.push('+'+money(p.stones));
+    return text.join(' · ');
+  }
+  function render(el,tt,mod,run,d,draw,ui,open){
+    if(!run?.nhanVat || !sameLife(run,d))return;
+    const pact=d.maThanRc37, total=offers(d), state=ledger(run,d);
+    const year=vktYear(run.nam);
+    const now=moodAt(d,year), after=moodAt(d,pact?.offerYear!=null && vktYear(pact.offerYear)===year?year+1:year);
+    const progress=rc37Ritual.progress(d,'demon');
+    const unlocked=steps.filter(k=>state.entries[k] && (!state.entries[k].claimed || !progress.claimed.has(k)));
+    const next=steps.find(k=>k>total), factor=scale(tt,level(run));
+    const add=(host,tag,txt,css)=>{
+      const x=document.createElement(tag);if(txt)x.textContent=txt;if(css)x.style.cssText=css;host.append(x);return x;
+    };
+    const muted='font-size:.92em;color:var(--td-muted,inherit);';
+    const line='display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;';
+    const node=add(el,'section','','min-width:0;overflow-wrap:anywhere;margin:14px 0;padding:12px;border:1px solid var(--td-line,#ac9c86);border-radius:10px;background:var(--td-card,transparent)');
+    node.dataset.ritual=node.dataset.favor='demon';
+    const head=add(node,'div','',line);
+    add(head,'strong',tr('Tế Ma Thần','Demon God Offerings','祭魔神'),'color:var(--td-accent-text,inherit);font-size:1.1em');
+    add(head,'span',total+tr(' lượt',' offerings',' 次')).dataset.total=total;
+    const feeling=now.mood<25?tr('Thịnh nộ','Furious','震怒'):now.mood<45?tr('Phật ý','Displeased','不悦'):
+      now.mood<60?tr('Bình thản','Calm','平静'):now.mood<80?tr('Hài lòng','Pleased','满意'):tr('Hoan hỉ','Delighted','欢喜');
+    const moodName=tr('Tâm trạng','Mood','心情');
+    add(head,'span',moodName+' · '+feeling+' '+now.mood+'/100').dataset.mood=now.mood;
+    const bar=add(node,'progress','','width:100%;display:block;height:8px;margin:8px 0;accent-color:var(--td-accent,#953726)');
+    bar.max=100;bar.value=now.mood;bar.setAttribute('aria-label',moodName);
+    if(next){
+      const forecast=add(node,'div','','display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:8px;margin:10px 0');
+      for(const food of [false,true]){
+        const mood=food?after.food:after.stone;
+        const box=add(forecast,'div','','border-radius:7px;background:var(--td-side,transparent);padding:8px 10px');
+        const title=food?tr('Vạn Linh Tiểu Yến','Myriad Spirits Small Banquet','万灵小宴'):money(1200);
+        add(box,'strong',title+' → '+mood+'/100');
+        const mult=((50+mood)/100).toLocaleString(vktI18n.lang()==='vi'?'vi-VN':'en-US',{minimumFractionDigits:2});
+        const amount=next===total+1?' · ≈ '+money(budget(next,factor,mood,0)):'';
+        add(box,'div',tr('Thưởng mốc','Milestone bonus','目标奖励')+' ×'+mult+amount,muted);
+      }
+      add(node,'div',tr('Tế linh thạch tăng 4 điểm đến 70, nếu đã cao hơn thì giữ nguyên. Vạn Linh Tiểu Yến tăng 12 điểm đến 100. Mỗi năm nghỉ trọn giảm 6 điểm, thấp nhất 20.',
+        'Spirit stones add 4 mood up to 70 and preserve higher values. A banquet adds 12 up to 100. Each full year skipped costs 6, down to 20.',
+        '献灵石心情加4，最高70，已超过则不变。万灵小宴加12，最高100。每停祭一整年减6，最低20。'),muted);
+    }
+    add(node,'div',tr('Chọn loại thưởng thêm','Choose a bonus','选择额外奖励'),'margin-top:12px;font-weight:600');
+    const chooser=add(node,'div','','display:grid;grid-template-columns:repeat(auto-fit,minmax(min(110px,100%),1fr));gap:6px;margin:6px 0');
+    const offersPanel=add(node,'div');
+    const details=add(node,'details','','margin-top:4px');
+    details.dataset.ritualList='demon';details.open=open.has('demon');
+    const heading=tr('Chi tiết 9 mốc','All 9 milestones','九个目标详情')+
+      (unlocked.length?' · '+tr('Có thể nhận ','Ready ','可领取 ')+unlocked.length:'');
+    const toggle=add(details,'summary',heading,'min-height:44px;box-sizing:border-box;cursor:pointer;font-weight:600;padding:10px 0');
+    toggle.dataset.ritualKey='demon_list';
+    const rows=add(details,'div');
+    for(const key of Object.keys(types)){
+      const b=add(chooser,'button',tr(...types[key]),'min-height:44px;cursor:pointer;min-width:0;white-space:normal;padding:6px');
+      b.type='button';b.dataset.focus=key;b.dataset.ritualKey='focus_'+key;
+      b.onclick=()=>{ui.focus=key;refresh();};
+    }
+    function refresh(){
+      const focus=ui.focus;
+      for(const b of chooser.children){
+        const picked=b.dataset.focus===focus;
+        b.className='vkt-btn'+(picked?' primary':'');b.setAttribute('aria-pressed',String(picked));
+      }
+      const goods=prices(tt,focus);
+      offersPanel.replaceChildren();rows.replaceChildren();
+      const pending=tr('Còn thiếu ','Need ','还差 ');
+      const claim=(host,plan,at)=>{
+        if(!plan){add(host,'div',unavailable(),muted);return;}
+        const all=at==='all', label=all?tr('Nhận tất cả','Claim all','全部领取')+' ('+plan.keys.length+')':tr('Nhận','Claim','领取');
+        const b=add(host,'button',label,'min-height:44px;cursor:pointer;max-width:100%;white-space:normal;'+(all?'width:100%;margin:6px 0;':''));
+        b.type='button';b.className=all?'vkt-btn primary':'vkt-btn';b.dataset.claim=b.dataset.favorClaim=at;b.dataset.ritualKey='demon_'+at;
+        b.setAttribute('aria-label',all?label:tr('Nhận mốc ','Claim milestone ','领取目标 ')+at);
+        b.disabled=d.path!=='ta'||!pact?.contact||!!(run.active||run.tran||run.combat);
+        b.onclick=async()=>{
+          if(b.disabled||!b.isConnected && !el.contains(b))return;
+          b.disabled=true;
+          try{
+            const out=await tt.game.modAction('vkt_ta_mach','rc37_nhan_an_ma_than',
+              {at,focus,quote:plan.quote,fixedQuote:plan.fixedQuote,confirmed:true,seed:run.seed,kiep:run.kiep,year:run.nam});
+            const live=tt.state()?.run, latest=live?.modData?.vkt_ta_mach, paid=latest?.maThanRc37?.favorV1;
+            if(out===false || out?.ok===false || paid?.scope!==scope(run) || scope(live)!==scope(run) ||
+               !plan.keys.every(k=>paid.entries?.[k]?.claimed && latest.ritualRewardsV1?.demon?.includes(k)))throw Error(expired());
+            mod.ui.toast(tr('Đã nhận mốc ','Claimed ','已领取 ')+plan.keys.join(', '));
+          }catch(err){mod.ui.toast(String(err?.message||err).slice(0,160));}
+          finally{draw();if(el.contains(b))b.disabled=false;}
+        };
+      };
+      const isFull=rc37Ritual.full(tt,run.nhanVat);
+      const get=at=>planFor(d,state,progress,at,focus,goods,isFull);
+      if(unlocked.length&&isFull)add(offersPanel,'div',rc37Ritual.fullNote(),muted).dataset.full='1';
+      if(unlocked.length>1)claim(offersPanel,get('all'),'all');
+      if(!unlocked.length&&!next)add(offersPanel,'div',tr('Đã nhận đủ 9 mốc.','All 9 milestones claimed.','已领取全部九份奖励。'));
+      for(const at of steps){
+        const e=state.entries[at], fixed=progress.rows.find(r=>r.at===at);
+        const row=add(rows,'div','',line+'padding:9px 0;border-top:1px solid var(--td-line,#ac9c86)');
+        row.dataset.at=row.dataset.favorAt=at;
+        const desc=add(row,'div','','flex:1 1 170px;min-width:0');
+        add(desc,'strong',tr('Mốc ','Milestone ','目标 ')+at);
+        if(!e){
+          add(desc,'div',rc37Ritual.label(fixed),muted);
+          add(row,'span',pending+(at-total)+tr(' lượt',' offerings',' 次'),muted);
+          continue;
+        }
+        if(!unlocked.includes(at)){add(row,'span',tr('✓ Đã nhận','✓ Claimed','✓ 已领取'));continue;}
+        const plan=get(at);
+        if(!progress.claimed.has(at)){
+          const pack=rc37Ritual.bundle(d,[fixed],isFull);
+          add(desc,'div',rc37Ritual.label(pack)||tr('Tà ô đã hết','No taint left','邪污已清除'),muted);
+        }
+        if(!e.claimed && plan)add(desc,'div',summary(plan.bonus)).dataset.preview=focus;
+        claim(row,plan,at);
+      }
+    }
+    refresh();
+  }
+  return {record,grant,render};
+})();
+
 const rc37Dark = {
   id: 'vkt_ta_mach',
   boot(tt,mod) {
@@ -11,13 +524,19 @@ const rc37Dark = {
       if(data.path!=='ta')fail('Phải chọn con đường Tà Mạch trước.');
       return {run,data};
     };
-    const victims=(run,used={},anyKill=false)=>Object.entries(run.npc||{}).filter(([id,n])=>n&&n.song===false&&n.chuaGap!==true&&n.biGiet===true&&
-      Number.isFinite(n.namMat)&&Number.isFinite(n.namSinh)&&n.namMat-n.namSinh>=18&&
-      run.nam>=n.namMat&&run.nam-n.namMat<=3&&!used[id]&&(!anyKill||n.deathCause!==undefined));
+    mod.addAction('rc37_nhan_an_ma_than',(ctx,args,h)=>{
+      const {data}=validate(ctx,args);
+      return rc37Favor.grant(tt,ctx,h,data,args,fail);
+    });
+    mod.addAction('rc37_nhan_moc_te',(ctx,args,h)=>{
+      const {data}=validate(ctx,args);
+      if(args.track==='demon')return rc37Favor.grant(tt,ctx,h,data,args,fail);
+      return rc37Ritual.grant(tt,ctx,h,data,args,fail);
+    });
     mod.addAction('rc37_doat_xa',(ctx,args,h)=>{
       const {run,data}=validate(ctx,args),nv=run.nhanVat,old=data.doatXaRc37||{},used={...(data.huyetTeRc37?.used||{}),...(old.used||{})};
       const n=run.npc?.[args.npcId];
-      if(!victims(run,used).some(([id])=>id===args.npcId))fail('Chỉ có thể đoạt xá thi thể NPC trưởng thành đã chết dưới tay người chơi trong ba năm gần đây; không tìm thấy mục tiêu hợp lệ.');
+      if(!rc37Ritual.eligible(run,args.npcId,n))fail('Chỉ có thể đoạt xá thi thể NPC trưởng thành đã chết dưới tay người chơi trong ba năm gần đây; không tìm thấy mục tiêu hợp lệ.');
       const bodyAge=n.namMat-n.namSinh;
       if(bodyAge>=Number(nv.tuoi)||bodyAge<18)fail('Thân xác này không trẻ hơn người chơi.');
       if(Number(n.canhGioi)>Number(nv.canhGioi)+1)fail('Thần hồn không đủ sức chiếm thân xác cảnh giới quá cao.');
@@ -34,9 +553,9 @@ const rc37Dark = {
     });
     mod.addAction('rc37_huyet_te_than',(ctx,args,h)=>{
       const {run,data}=validate(ctx,args),used={...(data.doatXaRc37?.used||{}),...(data.huyetTeRc37?.used||{})};
-      const victim=victims(run,used).find(([id])=>id===args.npcId);
-      if(!victim)fail('Chỉ dùng NPC đã chết do người chơi sát hại, trong 3 năm và chưa tế trước đó.');
-      const nv=run.nhanVat, n=victim[1];
+      const n=run.npc?.[args.npcId];
+      if(!rc37Ritual.eligible(run,args.npcId,n))fail('Chỉ dùng NPC đã chết do người chơi sát hại, trong 3 năm và chưa tế trước đó.');
+      const nv=run.nhanVat;
       const gain=Math.min(800,Math.max(20,40+(Number(n.canhGioi)||0)*65));
       if(!Number.isFinite(nv.tuVi)||nv.tuVi<0)fail('Tu vi người chơi không hợp lệ.');
       nv.tuVi+=gain;
@@ -49,7 +568,7 @@ const rc37Dark = {
       const holding=run.modData?.van_kiep_khai_tong_lap_thanh;
       if(!holding?.village&&!holding?.sect)fail('Phải sở hữu lãnh địa Khai Tông để mở tế đàn.');
       if(data.maThanRc37?.contact)fail('Đã liên hệ thành công, không cần lặp lại.');
-      if(Number(run.nhanVat.linhThach)<2500)fail('Cần 2500 linh thạch bố trí ma đàn.');
+      if(!Number.isFinite(Number(run.nhanVat.linhThach))||run.nhanVat.linhThach<2500)fail('Cần 2500 linh thạch bố trí ma đàn.');
       run.nhanVat.linhThach-=2500;
       h.setData({...data,maThanRc37:{contact:true,year:run.nam,offerYear:null,offers:0}});
       return 'khong_tick';
@@ -67,11 +586,12 @@ const rc37Dark = {
         if(vktBag.count(nv.tuiDo,id)<1||typeof bag?.layKhoiTui!=='function')fail('Thiếu Vạn Linh Tiểu Yến trong túi.');
         if(vktBag.take(bag,ctx,id,1)!==1)fail('Game không trừ được món cúng, đã hủy.');
       }else{
-        if(Number(nv.linhThach)<1200)fail('Cần 1200 linh thạch tế phẩm.');
+        if(!Number.isFinite(Number(nv.linhThach))||nv.linhThach<1200)fail('Cần 1200 linh thạch tế phẩm.');
         nv.linhThach-=1200;
       }
+      const favorV1=rc37Favor.record(tt,ctx,h,data,food,fail);
       nv.tuVi=Math.max(0,Number(nv.tuVi)||0)+(food?160:90);
-      h.setData({...data,maThanRc37:{...data.maThanRc37,offerYear:vktYear(run.nam),offers:(data.maThanRc37.offers||0)+1},
+      h.setData({...data,maThanRc37:{...data.maThanRc37,favorV1,offerYear:vktYear(run.nam),offers:rc37Ritual.offers(data)+1},
         taO37:(Number(data.taO37)||0)+4,heat:Math.min(100,(Number(data.heat)||0)+8)});
       return 'khong_tick';
     });
@@ -109,24 +629,36 @@ const rc37Dark = {
   },
   ready(tt,mod) {
     mod.ui.addPanel({id:'ta_thuat_rc37',title:'Tà Mạch · Đoạt Xá & Huyết Tế',fab:false,mount(el){
-      let selected='';const draw=()=>{
+      const favorUI={focus:'xp'};
+      let selected='',lastKey=null;
+      const draw=()=>{
+        const held=el.getRootNode()?.activeElement;
+        const focusKey=held && el.contains(held)?held.dataset?.ritualKey:null;
         const run=tt.state()?.run,d=run?.modData?.vkt_ta_mach||{}, nv=run?.nhanVat;
+        const choices=Object.entries(run?.npc||{}).filter(([id,n])=>rc37Ritual.eligible(run,id,n)).slice(0,35);
+        const land=run?.modData?.van_kiep_khai_tong_lap_thanh;
+        const meals=nv?vktBag.count(nv.tuiDo,'item.van_kiep_tien_tai_am_thuc_van_linh_yen'):0;
+        const key=JSON.stringify([run?.seed,run?.kiep,run?.nam,d,nv?.linhThach,nv?.tuVi,nv?.canhGioi,nv?.tieuCanhGioi,
+          !!run?.active,!!run?.tran,!!run?.combat,!!(land?.village||land?.sect),meals,selected,vktI18n.lang(),
+          choices.map(([id,n])=>[id,n.ten,n.namSinh,n.namMat,n.canhGioi])]);
+        if(key===lastKey)return;
+        const open=new Set(Array.from(el.querySelectorAll('details[data-ritual-list][open]'),e=>e.dataset.ritualList));
         el.replaceChildren();
         const p=(text)=>{const e=document.createElement('p');e.textContent=text;el.append(e);return e;};
         p('Đoạt Xá: dùng thi thể NPC do chính bạn giết trong vòng 3 năm. Chỉ thay tuổi, tiêu 1500 linh thạch và 20% tu vi; để lại phản phệ thần hồn và phạt độ kiếp. Không đổi thân phận/giới tính game.');
         p(`Đạo lộ: ${({ta:'Tà Đạo',chinh:'Chính Đạo'})[d.path]||'Chưa chọn'} · Thần hồn bất hợp: ${Math.round((Number(d.doatXaRc37?.penalty)||0)*100)}% · Tà ô: ${d.taO37||0} · Ma thần: ${d.maThanRc37?.contact?'Đã liên hệ':'Chưa liên hệ'}`);
-        const choices=Object.entries(run?.npc||{}).filter(([id,n])=>n?.song===false&&n.biGiet===true&&Number.isFinite(n.namMat)&&Number.isFinite(n.namSinh)&&n.namMat-n.namSinh>=18&&run.nam-n.namMat<=3&&run.nam>=n.namMat).slice(0,35);
         const sel=document.createElement('select');sel.style.cssText='width:100%;padding:8px';
         const blank=document.createElement('option');blank.value='';blank.textContent='Chọn NPC đã chết dưới tay bạn';sel.append(blank);
         for(const [id,n] of choices){const o=document.createElement('option');o.value=id;o.textContent=`${n.ten||'Vô danh'} · thọ ${Math.floor(n.namMat-n.namSinh)} · ${vktNames.realm(tt,n.canhGioi)}`;sel.append(o);}
         sel.value=choices.some(([id])=>id===selected)?selected:'';
-        selected=sel.value;sel.onchange=()=>{selected=sel.value;draw();};el.append(sel);
+        sel.dataset.ritualKey='npc';selected=sel.value;sel.onchange=()=>{selected=sel.value;draw();};el.append(sel);
         const actions=[['Đoạt xá','rc37_doat_xa',()=>({npcId:selected})],['Huyết tế hấp thụ','rc37_huyet_te_than',()=>({npcId:selected})],['Liên hệ Ma Thần','rc37_lien_he_ma_than',()=>({})],['Tế Ma Thần (linh thạch)','rc37_te_ma_than',()=>({food:false})],['Tế Ma Thần (linh thiện)','rc37_te_ma_than',()=>({food:true})]];
         for(const [label,name,params] of actions){
           const btn=document.createElement('button');btn.textContent=label;btn.type='button';btn.className='vkt-btn';btn.style.cssText='margin:4px;padding:8px';
           // RC84: chỉ sáng khi làm được: đã chọn thi thể; có lãnh địa và chưa liên hệ; đã liên hệ và năm nay chưa tế.
           const pact=d.maThanRc37,land=run?.modData?.van_kiep_khai_tong_lap_thanh,offered=pact?.offerYear!=null&&vktYear(pact.offerYear)===vktYear(run?.nam);
-          btn.disabled=!nv||d.path!=='ta'||(/doat_xa|huyet_te/.test(name)?!selected:name==='rc37_lien_he_ma_than'?!!pact?.contact||!(land?.village||land?.sect):!pact?.contact||offered);
+          btn.dataset.ritualKey=name+(params().food?'_food':'');
+          btn.disabled=!nv||d.path!=='ta'||!!(run.active||run.tran||run.combat)||(/doat_xa|huyet_te/.test(name)?!selected:name==='rc37_lien_he_ma_than'?!!pact?.contact||!(land?.village||land?.sect):!pact?.contact||offered);
           btn.onclick=async()=>{
             const cur=tt.state()?.run;if(!cur)return;
             // RC84: hộp xác nhận của game thay cho confirm() của trình duyệt (chặn cả trang, không dịch được, lạc giao diện).
@@ -137,7 +669,25 @@ const rc37Dark = {
             }catch(err){mod.ui.toast(String(err?.message||err).slice(0,150));}
           };el.append(btn);
         }
-      };draw();return typeof tt.subscribe==='function'?tt.subscribe(draw):undefined;
+        rc37Favor.render(el,tt,mod,run,d,draw,favorUI,open);
+        rc37Ritual.render(el,tt,run,d,open,async(track,at,expected)=>{
+          const tr=rc37Ritual.tr;
+          try{
+            const out=await tt.game.modAction('vkt_ta_mach','rc37_nhan_moc_te',
+              {track,at,confirmed:true,seed:run.seed,kiep:run.kiep,year:run.nam});
+            const now=tt.state()?.run, got=now?.modData?.vkt_ta_mach?.ritualRewardsV1?.[track];
+            if(out===false || out?.ok===false || now?.kiep!==run.kiep || now?.seed!==run.seed ||
+              !Array.isArray(got) || !expected.every(n=>got.includes(n)))
+              throw Error(tr('Chưa nhận được thưởng. Hãy kiểm tra lại bảng mốc.','Rewards unconfirmed. Check the milestones.','奖励未确认，请查看奖励明细。'));
+            mod.ui.toast(tr('Đã nhận mốc ',expected.length===1?'Claimed milestone ':'Claimed milestones ','已领取目标 ')+expected.join(', '));
+          }catch(err){mod.ui.toast(String(err?.message||err).slice(0,150));}
+          draw();
+        });
+        lastKey=key;
+        if(focusKey)el.querySelector('[data-ritual-key="'+focusKey+'"]')?.focus({preventScroll:true});
+      };
+      draw();
+      return typeof tt.subscribe==='function'?tt.subscribe(()=>draw()):undefined;
     }});
   }
 };

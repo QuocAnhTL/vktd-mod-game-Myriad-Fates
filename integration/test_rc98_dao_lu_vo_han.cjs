@@ -41,6 +41,9 @@ async function fixture({discreet=false,bond=86}={}){
   }});
   const r=()=>e.state.run, d=()=>r().modData[ROOT];
   await new Promise(ok=>setTimeout(ok,360)); // Đợi nhịp năm tự động 250 ms khi vừa vào save.
+  // Chốt bản sao khởi động trước khi so toàn bộ save, tránh bộ hẹn giờ RC76
+  // ghi lần đầu giữa hai ảnh chụp trên máy chậm. Không loại trường nào khi so.
+  await e.act('sao_luu_tai_san_rc76',{boot:true});
   const random=e.rnd;e.rnd=()=>{stats.rng++;return random();};
   const request=kind=>({id:'p',petId:'C1',template:pet(r()).template,kind,expectedSeed:r().seed,expectedKiep:r().kiep});
   const hug=kind=>({...request(kind),id:'C1'});
@@ -126,6 +129,20 @@ async function fixture({discreet=false,bond=86}={}){
     d().familiarNpcLinks.C1='gone';await refused(touch,hug('lap'));
     done();
   }
+  {
+    // Thân thiết tối đa nhưng chưa có danh phận, sau đó kết và hủy ngay trong năm.
+    const {e,r,d,stats,readOnly,refused,done}=await fixture({bond:100});
+    const args={id:'C1'};
+    r().npc.p.danhPhan='tri_ky';
+    await e.act(dual,args);await wait();
+    assert.equal(stats.gain,1);assert(d().petBondDualV1);
+    r().nam+=.15;await refused(dual,args);
+    r().npc.p.danhPhan='dao_lu';
+    await readOnly(()=>e.act(dual,args),/song_tu_duoi_den/);
+    r().npc.p.danhPhan='tri_ky';await refused(dual,args);
+    r().nam=Math.floor(r().nam)+1;
+    await e.act(dual,args);assert.equal(stats.gain,2);done();
+  }
   for(const bond of [100,86]){
     const {e,r,d,stats,readOnly,refused,done}=await fixture({bond});
     const args={id:'C1'},nv=()=>r().nhanVat;
@@ -155,7 +172,10 @@ async function fixture({discreet=false,bond=86}={}){
     const id={id:'a'};
     await e.act(npcDual,id);assert.equal(stats.visit,1);delete r().active;
     r().nhanVat.dualYear=r().nam-4.999;
-    for(let i=0;i<3;++i)await readOnly(()=>e.act(npcDual,id),/song_tu_duoi_den/);
+    // Mở liên tục cùng một cảnh không được tính là lượt thăm mới, kể cả sát giờ hồi lượt.
+    const affinity=r().npc.a.haoCam, period=r().nhanVat.dualYear;
+    for(let i=0;i<12;++i)await readOnly(()=>e.act(npcDual,id),/song_tu_duoi_den/);
+    assert.equal(stats.visit,1);assert.equal(r().npc.a.haoCam,affinity);assert.equal(r().nhanVat.dualYear,period);
     await e.act(chat,id);const m=e.modals.at(-1);
     for(const [k,file] of [[0,/ngam_trang/],[1,/cung_dao/],[3,/goi_dui/]]){
       await readOnly(()=>m.el.querySelector('[data-vkt-spouse="'+k+'"]').click(),file);

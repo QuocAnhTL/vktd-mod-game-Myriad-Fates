@@ -12,7 +12,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   const priv = await subtle.exportKey('jwk', pair.privateKey), pf = await subtle.exportKey('jwk', pair.publicKey);
   const pub = { kty: pf.kty, crv: pf.crv, x: pf.x, y: pf.y, ext: true, key_ops: ['verify'] };
   const ZIPURL = 'https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/ci.zip', MURL = 'https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/latest.json';
-  const body = { schema: 1, id: 'van_kiep_tien_tai', version: '2.0.0-beta.2-rc.99', released: '2027-01-01', min_game: '0.3.1', notes: 'Bản thử.', page: 'https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates',
+  const body = { schema: 1, id: 'van_kiep_tien_tai', version: '2.0.0-beta.2-rc.999', released: '2027-01-01', min_game: '0.3.1', notes: 'Bản thử.', page: 'https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates',
     changelog: ['Thêm cập nhật', 'Sửa lỗi nhỏ'], packages: { install: { url: ZIPURL, size: zip.length, sha256: hash } },
     previous: [{ version: '2.0.0-beta.2-rc.44', url: ZIPURL, size: zip.length, sha256: hash }] };
   const manifest = { ...body, signature: await tool.sign(body, priv) };
@@ -62,19 +62,19 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 
   // A) Máy tính: bản mới + chữ ký; sao lưu; tải 2 bước + bước "Lưu tệp"
   let c = await run('ok');
-  assert(c.el.textContent.includes('Có bản mới: 2.0.0-beta.2-rc.99'), c.el.textContent.slice(0, 300));
+  assert(c.el.textContent.includes('Có bản mới: 2.0.0-beta.2-rc.999'), c.el.textContent.slice(0, 300));
   assert(c.el.textContent.includes('Chữ ký hợp lệ') && c.el.textContent.includes('Thêm cập nhật') && c.el.textContent.includes('Sửa lỗi nhỏ'));
   assert(c.w.vktUpdateCore.hasUpdate(), 'hub phải thấy có bản mới');
   clickText(c, 'Lưu tệp sao lưu save'); await wait(20);
   assert.equal(c.saved.length, 1); assert(/^tien-duyen-sao-luu-save-\d+\.txt$/.test(c.saved[0].download));
   assert.equal((await bytesOf(c.urls[0])).toString(), 'NOI_DUNG_SAVE');
   assert(!btn(c, 'Sao chép save vào bộ nhớ tạm'), 'nút dự phòng sao chép save chỉ hiện trên điện thoại');
-  clickText(c, 'Tải gói 2.0.0-beta.2-rc.99'); await wait(10); assert.equal(c.saved.length, 1, 'chưa tải khi chưa xác nhận lần hai');
+  clickText(c, 'Tải gói 2.0.0-beta.2-rc.999'); await wait(10); assert.equal(c.saved.length, 1, 'chưa tải khi chưa xác nhận lần hai');
   assert(c.el.textContent.includes('Bấm lần nữa để xác nhận'));
   clickText(c, 'Bấm lần nữa'); await wait(150);
   assert(c.el.textContent.includes('Đã tải và kiểm tra xong'));
   assert.equal(c.saved.length, 1, 'tải xong vẫn chưa lưu tệp: phải chờ một lần chạm mới');
-  clickText(c, 'Lưu tệp van_kiep_tien_duyen_2.0.0-beta.2-rc.99_cai_dat.zip'); await wait(20);
+  clickText(c, 'Lưu tệp van_kiep_tien_duyen_2.0.0-beta.2-rc.999_cai_dat.zip'); await wait(20);
   assert.equal(c.saved.length, 2); assert(c.saved[1].download.endsWith('_cai_dat.zip'));
   assert.equal((await bytesOf(c.urls[1])).compare(zip), 0);
   assert(c.el.textContent.includes('Quay lại bản cũ') && c.el.textContent.includes('Tải bản 2.0.0-beta.2-rc.44'));
@@ -82,7 +82,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   // liên kết trực tiếp + sao chép liên kết (dự phòng)
   const direct = [...c.el.querySelectorAll('a')].find(a => a.textContent.includes('liên kết tải trực tiếp')); assert(direct && direct.href === ZIPURL && direct.target === '_blank' && direct.rel.includes('noopener'));
   clickText(c, 'Sao chép liên kết'); await wait(10); assert.deepEqual(c.copied, [ZIPURL]); assert(c.el.textContent.includes('Đã sao chép'));
-  clickText(c, 'Nhắc tôi sau'); assert.equal(JSON.parse(c.w.localStorage.getItem('vkt-tien-duyen:update:v1')).dismissed, '2.0.0-beta.2-rc.99');
+  clickText(c, 'Nhắc tôi sau'); assert.equal(JSON.parse(c.w.localStorage.getItem('vkt-tien-duyen:update:v1')).dismissed, '2.0.0-beta.2-rc.999');
   assert(c.el.textContent.includes('Mở màn quản lý Mods') && !c.el.textContent.includes('Trên điện thoại:'));
   c.dispose();
 
@@ -125,6 +125,6 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   assert.equal(c.timers.length, 0, 'bật tiết kiệm dữ liệu thì không lên lịch tự kiểm tra'); assert.equal(c.fetchCount(), 0);
   c = await run('ok', { captureTimers: true, autoOnly: true }); c.w.vktUpdateUi.autoCheck(c.tt, c.mod);
   assert.equal(c.timers.length, 1, 'bình thường thì lên lịch kiểm tra'); await c.timers[0](); await wait(30);
-  assert(c.toasts.some(t => t.includes('bản mới 2.0.0-beta.2-rc.99')), 'có thông báo ngắn khi có bản mới');
+  assert(c.toasts.some(t => t.includes('bản mới 2.0.0-beta.2-rc.999')), 'có thông báo ngắn khi có bản mới');
   console.log('PASS RC45 UI (jsdom): máy tính + điện thoại (hộp chia sẻ, hủy, bị chặn, không có share), lưu tệp bằng lần chạm mới, kiểm SHA-256, gói sửa bị hủy, mất mạng, dữ liệu di động, tiết kiệm dữ liệu, liên kết dự phòng');
 })().catch(e => { console.error(e); process.exit(1); });

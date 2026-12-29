@@ -1,0 +1,136 @@
+// Bảng tra cứu. Chỉ đọc dữ liệu khi mở hoặc làm mới, không đăng ký hành động hoặc nhịp năm.
+const vktTechniqueGuide = (() => {
+  const t=(vi,en,zh)=>({en,zh})[vktI18n.lang()]||vi;
+  const elements={
+    kim:['Kim','Metal','金'],moc:['Mộc','Wood','木'],thuy:['Thủy','Water','水'],hoa:['Hỏa','Fire','火'],
+    tho:['Thổ','Earth','土'],loi:['Lôi','Lightning','雷'],bang:['Băng','Ice','冰'],phong:['Phong','Wind','风'],
+    am:['Âm','Yin','阴'],vo_sac:['Vô sắc','Colorless','无色']
+  };
+  const names=keys=>keys.map(k=>t(...elements[k])).join(' · ');
+  const list=x=>[...new Set((Array.isArray(x)?x:[x]).filter(k=>Object.hasOwn(elements,k)))];
+  const menu=()=>({id:'techniques',panel:'goi_y_cong_phap',icon:'◇',
+    name:t('Gợi ý công pháp','Technique guide','功法推荐'),
+    desc:t('Tìm công pháp hợp linh căn và chỗ trống trên Kinh Mạch','Find techniques for your roots and meridian grid','按灵根与经脉空位查找功法')});
+  function scan(tt,nv){
+    const api=tt.core?.['character/kinh_mach'], km=nv.kinhMach, items=tt.content?.items;
+    const roots=list(nv.linhCan?.he), worn=new Set((Array.isArray(km?.manh)?km.manh:[]).map(m=>vktBag.base(m?.item)));
+    const rows=[];
+    if(!roots.length||!Number.isInteger(nv.canhGioi)||!items?.values)return {roots,rows,missing:true};
+    let grid,free;
+    try{
+      grid=api?.khuonCua?.(tt.content,nv);
+      if(grid&&Array.isArray(km?.trangThai)&&Array.isArray(km.manh)){
+        const taken=new Set();
+        for(const p of km.manh){
+          const cells=api.oCuaManh(grid,p,items.get(vktBag.base(p.item)));
+          if(!Array.isArray(cells)||!cells.length)throw Error();
+          for(const cell of cells)taken.add(cell);
+        }
+        free=km.trangThai.filter((s,i)=>s==='thong'&&grid.vung?.[i]!==-1&&i!==grid.danDien&&!taken.has(i)).length;
+      }
+    }catch(_){/* Không đoán số ô nếu thiếu khuôn hay dữ liệu mảnh cũ. */}
+    for(const it of items.values()){
+      if(it?.loai!=='cong_phap'||typeof it.id!=='string'||it.fake_of||worn.has(it.id)||it.id.startsWith('item.do_gia~')||!Array.isArray(it.hinh))continue;
+      const he=list(it.he), match=he.filter(k=>k!=='vo_sac'&&roots.includes(k));
+      if(!match.length&&!(he.length===1&&he[0]==='vo_sac'))continue;
+      try{
+        const min=it.canh_gioi??api?.canhGioiDungManh?.(it);
+        if(!Number.isInteger(min)||min>nv.canhGioi)continue;
+        const size=it.hinh.join('').match(/[XABCDE]/g)?.length;
+        if(!size)continue;
+        const row={it,he,match,size,min,owned:vktBag.count(nv.tuiDo,it.id)>0,fit:null,best:null};
+        rows.push(row);
+        // Tôn trọng các ô bị khóa và quy tắc hình học của game. Đặt vừa chưa chắc thông mạch.
+        if(!Array.isArray(km?.manh)||typeof api?.validPlacements!=='function')continue;
+        const choices=api.validPlacements(nv,tt.content,it.id,[0,1,2,3]);
+        if(!Array.isArray(choices))continue;
+        row.fit=choices.length>0;
+        if(!grid||!Array.isArray(km.mau)||!match.length||!api.oCuaManh||!api.heTungO)continue;
+        const colors=new Map();
+        for(const p of choices){
+          if(!colors.has(p.xoay))colors.set(p.xoay,api.heTungO(it,p.xoay));
+          const cells=api.oCuaManh(grid,p,it), els=colors.get(p.xoay);
+          if(cells?.length!==size||els?.length!==size||cells.some(i=>km.mau[i]==null))continue;
+          const hits=cells.filter((v,i)=>els[i]===km.mau[v]).length;
+          row.best=Math.max(row.best??0,hits);
+          if(hits===size)break;
+        }
+      }catch(_){/* API tùy phiên bản. Không suy ra vị trí chỉ từ số ô trống. */}
+    }
+    const fits=r=>r.fit===true?2:r.fit===null?1:0;
+    rows.sort((a,b)=>fits(b)-fits(a)||b.owned-a.owned||b.match.length-a.match.length||
+      (b.best??0)/b.size-(a.best??0)/a.size||b.min-a.min||a.size-b.size||a.it.id.localeCompare(b.it.id));
+    return {roots,rows,free};
+  }
+  function source(tt,it){
+    if(it.tag?.includes('vkt_ta_cong'))return t('Tà Mạch · Bí tịch tà công','Dark Path · Forbidden manuals','邪脉 · 邪功秘笈');
+    // Chỉ dùng nguồn chung miễn phí. Không gọi chức năng dò hỏi địa điểm của game.
+    try{
+      const lookup=tt.core?.['world/lookup'];
+      if(typeof lookup?.generalSources==='function'&&tt.game?.readCtx){
+        const info=lookup.generalSources(tt.game.readCtx(),it.id);
+        if(Array.isArray(info)&&typeof info[0]==='string'&&info[0])return info[0];
+      }
+    }catch(_){}
+    return typeof it.goi_y==='string'?it.goi_y:'';
+  }
+  function mount(el,tt){
+    const add=(at,tag,txt,css)=>{
+      const e=document.createElement(tag);if(txt)e.textContent=txt;if(css)e.style.cssText=css;at.append(e);return e;
+    };
+    const box=add(el,'div','','line-height:1.55;overflow-wrap:anywhere;min-width:0');
+    box.dataset.guide='techniques';
+    const summary=add(box,'strong'), bar=add(box,'div','','display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0');
+    const input=add(bar,'input','','flex:1 1 140px;min-width:0;width:100%;max-width:100%;box-sizing:border-box;padding:8px;min-height:44px');
+    input.type='search';input.placeholder=t('Tìm tên công pháp','Search by name','搜索功法');input.setAttribute('aria-label',input.placeholder);
+    function button(at,label,click){
+      const b=add(at,'button',label,'min-height:44px;padding:6px 10px;max-width:100%;white-space:normal;cursor:pointer');
+      b.type='button';b.onclick=click;return b;
+    }
+    let data,owned=false,page=0;
+    const toggle=button(bar,t('Chỉ trong túi','In bag only','仅背包内'),()=>{
+      owned=!owned;toggle.setAttribute('aria-pressed',String(owned));toggle.textContent=(owned?'✓ ':'')+t('Chỉ trong túi','In bag only','仅背包内');page=0;draw();
+    });
+    toggle.setAttribute('aria-pressed','false');
+    button(bar,t('Làm mới','Refresh','刷新'),load);
+    const info=add(box,'div','','font-size:.92em;opacity:.85');
+    info.textContent=t('Chỉ xem. Đặt vừa chưa chắc thông mạch. Bấm Làm mới sau khi đổi trang bị.',
+      'Read only. A fit does not guarantee a connection. Refresh after changing equipment.',
+      '仅供查看。能放入不代表已通脉，更换装备后请刷新。');
+    const nav=add(box,'div','','display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0');
+    const prev=button(nav,'‹ '+t('Trước','Previous','上一页'),()=>{page--;draw();});
+    const count=add(nav,'span','','flex:1;text-align:center');count.setAttribute('aria-live','polite');
+    const next=button(nav,t('Sau','Next','下一页')+' ›',()=>{page++;draw();});
+    const cards=add(box,'div','','display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr))');
+    const normalize=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+    function draw(){
+      cards.replaceChildren();
+      const q=normalize(input.value.trim()), rows=data.rows.filter(r=>(!owned||r.owned)&&normalize(r.it.ten||r.it.id).includes(q));
+      const pages=Math.max(1,Math.ceil(rows.length/8));
+      page=Math.max(0,Math.min(page,pages-1));prev.disabled=!page;next.disabled=page===pages-1;
+      count.textContent=rows.length+t(' môn',' techniques',' 门')+' · '+(page+1)+' / '+pages;
+      if(!rows.length&&!data.missing)add(cards,'p',t('Không có công pháp phù hợp với bộ lọc.','No techniques match these filters.','没有符合条件的功法。'));
+      for(const r of rows.slice(page*8,page*8+8)){
+        const card=add(cards,'article','','padding:12px;border:1px solid var(--td-line,#ad9c85);border-radius:9px;min-width:0;background:var(--td-card,transparent)');
+        card.dataset.technique=r.it.id;
+        add(card,'strong',r.it.ten||r.it.id,'font-size:1.05em;display:block;margin-bottom:4px');
+        const reason=r.match.length?t('Hợp hệ ','Matches ','契合')+names(r.match):t('Vô sắc · mọi linh căn','Colorless · any root','无色 · 灵根不限');
+        add(card,'div',reason+(r.owned?t(' · Có trong túi',' · In bag',' · 背包已有'):''));
+        const place=r.fit===true?t('Có chỗ đặt','Fits','可放入'):r.fit===false?t('Chưa có chỗ đặt','No valid position','暂无合适位置'):
+          t('Chưa xác minh vị trí','Position unverified','位置未确认');
+        add(card,'div',r.size+t(' ô · ',r.size===1?' cell · ':' cells · ',' 格 · ')+place+(r.best==null?'':t(' · Trùng màu ',' · Color match ',' · 同色 ')+r.best+'/'+r.size));
+        const hint=source(tt,r.it);
+        if(hint)add(card,'div',t('Manh mối · ','Hint · ','线索 · ')+hint,'font-size:.92em;opacity:.87;margin-top:5px');
+      }
+    }
+    function load(){
+      const nv=tt.state()?.run?.nhanVat;
+      data=nv?scan(tt,nv):{rows:[],missing:true};
+      summary.textContent=data.missing?t('Chưa đủ dữ liệu nhân vật và linh căn.','Character or root data unavailable.','暂无角色或灵根信息。'):
+        t('Linh căn · ','Roots · ','灵根 · ')+names(data.roots)+(data.free==null?'':'  ·  '+data.free+t(' ô thông còn trống',' open cells free',' 个空闲通畅格'));
+      page=0;draw();
+    }
+    input.oninput=()=>{page=0;draw();};load();
+  }
+  return {menu,mount};
+})();

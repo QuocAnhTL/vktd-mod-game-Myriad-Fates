@@ -2,6 +2,7 @@
 Does not test the live game, native save validation, or other mods loaded concurrently.
 """
 from pathlib import Path
+import os
 from playwright.sync_api import sync_playwright
 r=Path(__file__).resolve().parent
 src=(r.parent/'main.js').read_text()
@@ -33,12 +34,12 @@ def check_bounds(page):
     body=page.locator('.content').bounding_box();assert body['x']>=bounds['x']-1 and body['x']+body['width']<=bounds['x']+bounds['width']+1,(body,bounds)
 
 with sync_playwright() as p:
-    browser=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+    browser=p.chromium.launch(executable_path=os.getenv('CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox'])
     page,errs=setup(browser,1280,860)
-    _n=len(page.evaluate("[...panels.keys()]"));assert _n==16,_n  # TD120 thêm td120_home · RC77 thêm le_hoi_rc77 · RC76 thêm benh_kieu_rc76 · RC72 thêm khoi_phuc_rc72 · 8 gốc + cap_nhat_rc45 + dien_nghi_su_rc46 + ban_dich_rc48 + tang_phuong_rc50 (RC49 gỡ tien_lo)
+    _n=len(page.evaluate("[...panels.keys()]"));assert _n==17,_n  # thêm goi_y_cong_phap · TD120 thêm td120_home · RC77 thêm le_hoi_rc77 · RC76 thêm benh_kieu_rc76 · RC72 thêm khoi_phuc_rc72 · 8 gốc + cap_nhat_rc45 + dien_nghi_su_rc46 + ban_dich_rc48 + tang_phuong_rc50 (RC49 gỡ tien_lo)
     page.get_by_role('button',name='Mở Trung tâm Tiên Duyên',exact=True).click()
     assert page.get_by_text('HÀNH TRÌNH CỦA BẠN').is_visible() and page.get_by_text('Mở nhanh',exact=True).is_visible()  # RC53: trang chủ mới
-    for name in ['Tiên Tài · Tất cả','Đạo Lữ & Nhân Mạch','Gia thất & Gia phả','Ngự Thú & Họa Quyển','Ảnh tùy chỉnh','Ẩm Thực · Ngự Trù','Khai Tông · Lãnh địa','Thương Phường','Tà Mạch','Đoạt Xá & Huyết Tế','Vật phẩm & tiện ích','Bật / tắt mod con']:
+    for name in ['Tiên Tài · Tất cả','Đạo Lữ & Nhân Mạch','Gia thất & Gia phả','Ngự Thú & Họa Quyển','Ảnh tùy chỉnh','Gợi ý công pháp','Ẩm Thực · Ngự Trù','Khai Tông · Lãnh địa','Thương Phường','Tà Mạch','Đoạt Xá & Huyết Tế','Vật phẩm & tiện ích','Bật / tắt mod con']:
         nav(page,name);assert page.locator('.embedded').count()==1,name
         assert page.locator('.embedded').inner_text().strip(),name
         assert page.evaluate('listeners.size-baseListeners') in (0,1),name
@@ -90,4 +91,4 @@ window.testAdapter=vkt40UiAdapter({confirm(){return new Promise(resolve=>window.
     mobile.get_by_role('button',name='Chủ đề và cỡ giao diện').click();mobile.get_by_role('slider',name='Cỡ giao diện').evaluate('(e)=>{e.value=200;e.dispatchEvent(new Event("change",{bubbles:true}));}');check_bounds(mobile)
     assert 'thực tế' in mobile.locator('.settings').inner_text();mobile.get_by_role('button',name='Đặt lại giao diện').click();mobile.keyboard.press('Escape');nav(mobile,'Gia thất & Gia phả');check_bounds(mobile);assert not merrs,merrs
     browser.close()
-print('PASS RC40: actual full ready, 9 registered mounts / 13 destinations, lifecycle cleanup, direct tab selection, native fallback, active mock kitchen, UI preferences, search, hotkey, mobile scale clamp, no automatic game actions.')
+print('PASS RC40: actual full ready, 17 panels including the technique guide, lifecycle cleanup, direct tab selection, native fallback, active mock kitchen, UI preferences, search, hotkey, mobile scale clamp, no automatic game actions.')

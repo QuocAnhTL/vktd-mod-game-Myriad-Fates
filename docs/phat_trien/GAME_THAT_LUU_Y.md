@@ -43,3 +43,6 @@ Khung giả lập `integration/khung_gia_lap.cjs` đã sửa theo bảng này. T
 - Tên cũ (hàm lõi, ô save, content) vẫn dùng được hết: xem bảng đo ở `DOI_TEN_TIENG_ANH.md`.
 - Game không phát `itemUsed` khi đồ bị trừ trong lệnh của chính mod (`mod.addAction`). Việc gì cần biết "túi vừa đổi" thì so túi trong `tt.subscribe`, đừng chỉ nghe sự kiện.
 - `npcBusyReason(ctx, …)` cần `ctx.world`; gọi thử từ console thì trải `tuTien.game.env` vào ctx.
+
+## RC99 (0.3.6a, 29/12/2026)
+- `core['character/character'].addTuVi(ctx,n)` không làm gì khi nhân vật ở tầng cuối (`tieuCanhGioi` = 3) và tu vi đã bằng `tuViCan(canhGioi,3)`: không cộng, không chuyển sang bình cảnh, không báo lỗi. Gần đầy thì chỉ cộng tới trần. Thưởng tu vi của mod phải tính trước trường hợp này (`rc37Ritual.full`), đừng coi "tu vi không tăng" là lỗi.

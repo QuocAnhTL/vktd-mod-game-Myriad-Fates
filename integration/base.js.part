@@ -1488,7 +1488,7 @@
     const r=ctx?.run, n=r?.npc?.[id], data=r?.modData?.[MOD_ID]||{};
     // Tâm Khế 100, danh phận cũ và cờ từ mod khác không thay thế danh phận hiện tại.
     if(!id || !n || n.song===false || n.danhPhan!=='dao_lu' || r.tran || !vktPlayerAdult(r) ||
-       n.namSinh==null || !Number.isFinite(Number(r.nam)-Number(n.namSinh)) || r.nam-n.namSinh<VKT_ADULT)return false;
+       !adultPetNpc(r,n))return false;
     // Chặn cả liên kết chồng (2 linh thú cùng nhận 1 NPC) và liên kết mâu thuẫn.
     let found=null;
     for(const f of r.nhanVat.familiars||[]){
@@ -1703,9 +1703,14 @@
       ? peer.interopV1.lovers : Array.isArray(peer?.consorts) ? peer.consorts : [];
     return names.includes(npcId) && !!run?.npc?.[npcId] && run.npc[npcId].song!==false;
   }
+  function adultPetNpc(run,npc) {
+    return Number.isFinite(npc?.namSinh) && Number.isFinite(Number(run?.nam)) && run.nam-npc.namSinh>=VKT_ADULT;
+  }
   function daoLuTalkStatus(ctx, npcId) {
     const run=ctx?.run,npc=run?.npc?.[npcId],data=run?.modData?.[MOD_ID] || {};
     if (!npc || npc.song===false) return {ok:false,reason:'Đạo Lữ không còn trong hồ sơ hoặc đã qua đời.'};
+    if (!vktPlayerAdult(run) || !adultPetNpc(run,npc))
+      return {ok:false,reason:VKT_ADULT_NOTE};
     if (npc.danhPhan!=='dao_lu' && !isBinhYenDaoLu(run,npcId))
       return {ok:false,reason:'NPC chưa là Đạo Lữ gốc hoặc Đạo Lữ được Bình Yên ghi nhận.'};
     if (run.tran) return {ok:false,reason:'Hãy kết thúc chiến đấu trước khi nói chuyện.'};
@@ -1890,6 +1895,120 @@
       img.src=info.url;host.append(note,img,fallback);
     },buttons:[{text:'Đóng',kind:'chinh'}]});
   }
+  // Chỉ thêm lựa chọn khi người chơi chủ động chọn. Danh sách ngẫu nhiên, trọng số
+  // của mod con và sở thích ổn định theo kiếp vẫn lấy từ requestedPetKinds.
+  const PET_STORIES = Object.freeze(__VKT_PET_STORIES__);
+  const PET_CARE = Object.freeze(Object.keys(PET_STORIES));
+  const petCareLabel = kind => td120Text(...PET_STORIES[kind].label);
+  // Tách bộ lời kể khỏi bộ nhận dạng tranh và phần thưởng Song Tu.
+  const petCareForms = new Map([['thien_ho',{thu:'ho_thu',nguoi:'ho_nguoi'}]]);
+  for(const key of ['cam_ly','huyen_quy','thanh_ngoc_linh_xa','bich_lan_mang','ly_long'])
+    petCareForms.set(key,{thu:'vay_thu'});
+  for(const key of ['thanh_dieu','bach_hac','da_anh_kieu','hoa_nha','liet_khong_ung','huyen_duc_buc'])
+    petCareForms.set(key,{thu:'canh_thu'});
+  function petCareSpecies(pet,species) {
+    if(species)return species;
+    const key=String(pet?.template||'').replace(/^enemy\./,'');
+    if(petCareForms.has(key))return key;
+    return Object.keys(MONG_ANH_SPECIES).find(k=>petCareForms.has(k) &&
+      MONG_ANH_SPECIES[k].templates.includes(pet?.template)) || species;
+  }
+  function petCareLine(scene, localized=false) {
+    const baseForm = scene.transformed ? 'nguoi' : 'thu';
+    const form = petCareForms.get(scene.species)?.[baseForm] || baseForm;
+    const row = PET_STORIES[scene.kind]?.[form]?.[scene.temperament];
+    if (!Array.isArray(row)) return '';
+    return (localized ? td120Text(...row) : row[0]).replace('{ten}',()=>scene.name);
+  }
+  // Giữ tiếng Việt trong save như các cảnh trước. Khi đổi ngôn ngữ, dịch riêng
+  // lời chính, phần tăng thân thiết và Duyên Cảnh để tên riêng không bị dịch lẫn.
+  function petCareText(scene) {
+    const vi = petCareLine(scene);
+    if (!vi || !scene.text?.startsWith(vi)) return scene.text;
+    const tx = t => window.vktI18n?.tx?.(t) || t;
+    const tail = scene.text.slice(vi.length);
+    const gain = tail.match(/^ Thân thiết \+(\d+)\./)?.[1];
+    const event = scene.duyenCanh && DUYEN20_G.find(x=>x.id===scene.duyenCanh.id);
+    const detail = event ? td120Text('Duyên Cảnh · ','Affinity Realm · ','缘境 · ') +
+      tx(event.title) + td120Text(' — ',' — ',' · ') + tx(event.text) : '';
+    return petCareLine(scene,true) + (gain ? td120Text(' Thân thiết +',' Closeness +',' 亲密度 +') + gain + td120Text('.','.','。') : '')
+      + (detail ? '\n\n' + detail : '');
+  }
+  function petTurnsUsed(data,pet,month) {
+    if(!Number.isInteger(month))return 0;
+    const q = data.petInteractionMonthly?.[pet.id];
+    const used = q?.month===month ? Math.floor(Number(q.count)||0) : 0;
+    if (data.lastPetScene?.key===`${pet.id}:${month}:2`)return 2;
+    // Save trước khi có bộ đếm: dấu tháng đã ghi hoặc lượt gốc đều tính là lượt đầu.
+    return Math.min(2, Math.max(0,used,Number(pet.lastPetAt)===month || Number(data.petSceneSeen?.[pet.id])===month ? 1 : 0));
+  }
+  function petCareBlock(ctx, pet) {
+    const r=ctx.run;
+    if (!pet || pet.kind!=='linh_thu' || !pet.id || !pet.template) return td120Text('Hãy chọn một linh thú.','Select a spirit beast.','请选择一只灵兽。');
+    if (!vktPlayerAdult(r)) return td120Text(VKT_ADULT_NOTE,'Available from age 18.','角色年满十八岁后开放。');
+    if (vktYoungPet(pet,ctx.content)) return td120Text(VKT_YOUNG_NOTE,'Wait for this young beast to mature.','请等待幼兽长大。');
+    if (r.tran) return td120Text('Kết thúc chiến đấu trước khi tương tác.','Finish the battle first.','请在战斗结束后互动。');
+    const link=resolveSharedPetLink(r,r.modData?.[MOD_ID]||{},pet.id);
+    if (link.conflict) return td120Text('Liên kết linh thú có xung đột.','Conflicting spirit beast links.','灵兽关联冲突。');
+    const npc=r.npc?.[link.npcId];
+    if (link.npcId && (!npc || npc.song===false || !adultPetNpc(r,npc)))
+      return td120Text('Hiện thân của linh thú phải còn sống và đủ 18 tuổi.','The beast\'s human form must be alive and at least 18.','灵兽的人形须健在且年满十八岁。');
+    return '';
+  }
+  // Vẽ đúng một nhóm cho con đang chọn, kể cả khi có hàng trăm linh thú.
+  function createPetCarePanel(tt,mod,getState) {
+    const box=document.createElement('div'),hint=document.createElement('div'),grid=document.createElement('div');
+    box.dataset.vktPetCare='';
+    box.style.cssText='flex:1 1 100%;width:100%;min-width:0;box-sizing:border-box;margin:6px 0';
+    hint.style.cssText='font-size:13px;line-height:1.5;overflow-wrap:anywhere;margin-bottom:5px';
+    grid.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px';
+    box.append(hint,grid);
+    const api=tt.core?.['familiar/pet'] || tt.core?.['familiar/index'];
+    let selected=null;
+    const buttons=PET_CARE.map(kind=>{
+      const b=document.createElement('button');
+      b.type='button'; b.className='vkt-btn good'; b.dataset.vktCare=kind;
+      b.style.cssText='min-width:0;min-height:44px;white-space:normal;overflow-wrap:anywhere;padding:6px;line-height:1.3;cursor:pointer';
+      b.textContent=petCareLabel(kind);
+      b.addEventListener('click',()=>{
+        if (!selected || b.disabled) return;
+        const args={...selected,kind};
+        try {
+          tt.game.modAction(MOD_ID,'linh_thu_cham_soc_tri_giac',args);
+          // modAction luôn trả undefined. Đọc lại dữ liệu thật, không báo thành công giả.
+          const run=getState()?.run;
+          if (selected?.id===args.id && run?.seed===args.expectedSeed && run?.kiep===args.expectedKiep)
+            refresh(run.nhanVat?.familiars?.find(f=>f.id===args.id));
+        } catch (err) {mod.ui?.toast?.(String(err?.message || err));}
+      });
+      grid.append(b); return b;
+    });
+    function refresh(pet,partnerId) {
+      const run=getState()?.run,ctx={run,content:tt.content};
+      const why=petCareBlock(ctx,pet);
+      // Bị chặn thì nói lý do, không giấu cả nhóm: nút biến mất lặng lẽ dễ bị tưởng là lỗi.
+      box.hidden=!pet; grid.style.display=why?'none':'grid'; selected=null;
+      if (why) {
+        for(const b of buttons)b.disabled=true;
+        const text=PET_CARE.map(petCareLabel).join(' · ')+': '+why;
+        if (hint.textContent!==text) hint.textContent=text;
+        return;
+      }
+      const data=run.modData?.[MOD_ID]||{},month=api?.currentMonth?.(run.nam);
+      const ready=Number.isInteger(month) && typeof api?.interactPet==='function';
+      const used=petTurnsUsed(data,pet,month);
+      const unlimited=used>=2 && !!(partnerId===undefined ? extraPetPartner(ctx,pet) : partnerId);
+      const info=!ready ? td120Text('API Tri Giác không khả dụng.','Interaction API unavailable.','互动接口不可用。')
+        : unlimited ? extraNotice()
+        : td120Text(`Tri Giác · Còn ${2-used}/2 lượt thưởng chung tháng này`,
+          `Perception · ${2-used}/2 shared rewards left this month`,`知觉 · 本月共享奖励剩余 ${2-used}/2 次`);
+      if (hint.textContent!==info) hint.textContent=info;
+      for(const b of buttons)b.disabled=!ready || (used>=2 && !unlimited);
+      selected={id:pet.id,template:pet.template,expectedSeed:run.seed,expectedKiep:run.kiep};
+    }
+    refresh(null);
+    return {box,refresh};
+  }
   function requestedPetKinds(species, transformed, gender) {
     const addon=petAddonByKey.get(species);
     if(addon)return addon.kinds;
@@ -1925,7 +2044,8 @@
   ]);
   const PET_MEMORY_ACTION_LABELS = Object.freeze({
     head:'Xoa đầu',ear:'Sờ tai',tail:'Vuốt đuôi',wing:'Sờ cánh',horn:'Chạm sừng',
-    mane:'Vuốt bờm',hug:'Ôm',lap:'Gối đùi'
+    mane:'Vuốt bờm',hug:'Ôm',lap:'Gối đùi',
+    ...Object.fromEntries(PET_CARE.map(k=>[k,PET_STORIES[k].label[0]]))
   });
   function petMemoryHash(value) {
     // FNV-1a 32-bit: deterministic for the same owned familiar, including across reloads.
@@ -1967,7 +2087,8 @@
     const first=list.length===0;
     const moment={key:scene.key,year:scene.year,month:scene.month,kind:scene.kind,
       title:scene.title,stage:scene.stage,form:scene.transformed?'hoa_hinh':'thu',
-      note:(first ? 'Kỷ niệm Tri Giác đầu tiên. ' : '') + (petMoodReaction(temper,scene.kind,pet.bond).trim()).slice(0,220)};
+      // Các cảnh mới dựng lại từ kind, form và tính nết. Không nhân bản cả đoạn lời kể cho từng con.
+      note:(first ? 'Kỷ niệm Tri Giác đầu tiên. ' : '') + (PET_CARE.includes(scene.kind)?'':petMoodReaction(temper,scene.kind,pet.bond).trim().slice(0,220))};
     return {...old,[pet.id]:{
       version:1,template:String(pet.template || ''),trait:temper.trait.id,
       firstYear:Number.isFinite(Number(prev.firstYear))?Number(prev.firstYear):scene.year,
@@ -2010,6 +2131,13 @@
         heading.textContent=`Năm ${Number.isFinite(Number(item.year))?Math.floor(Number(item.year)):0} · ${String(item.title||'Tri Giác').slice(0,50)} · ${item.form==='hoa_hinh'?'Hóa Hình':'Dạng thú'}`;
         const body=document.createElement('p');body.style.cssText='margin:5px 0 0';
         body.textContent=String(item.note||'Một khoảnh khắc bình yên bên linh thú.').slice(0,240);
+        if(PET_CARE.includes(item.kind)){
+          const human=item.form==='hoa_hinh',year=Math.floor(Number(item.year)||0);
+          heading.textContent=td120Text('Năm '+year,'Year '+year,'第'+year+'年')+' · '+petCareLabel(item.kind)+' · '+
+            (human?td120Text('Hóa Hình','Human form','化形'):td120Text('Dạng thú','Beast form','兽形'));
+          body.textContent=(item.note?td120Text('Kỷ niệm Tri Giác đầu tiên. ','First Perception memory. ','初次知觉的记忆。'):'')+
+            petCareLine({name,species:petCareSpecies(pet,species),kind:item.kind,transformed:human,temperament:info.trait.id},true);
+        }
         line.append(heading,body);host.append(line);
       }
     },buttons:[{text:'Đóng',kind:'chinh'}]});
@@ -5276,6 +5404,8 @@
       const row=document.createElement('div');row.style.cssText='display:flex;flex-wrap:wrap;gap:5px;margin-top:7px';
       fold.append(summary,row);buttons.append(fold);return row;
     };
+    const petCare=createPetCarePanel(tt,mod,getState);
+    buttons.append(petCare.box);
     const affection=group('Ôm / Gối đùi · Không cần Đạo Lữ');
     const affectionBtns=[
       makeButton('Ôm · Tri Giác','aff-hug'),
@@ -5810,6 +5940,7 @@
         legacyReleaseBtn.disabled=world3;
         legacyReleaseBtn.title=world3?'Kiếp Thế giới sống: đổi danh phận tại thẻ NPC gốc.':'Quản lý danh phận kiếp cũ';
       }
+      petCare.refresh(pet);
       for(const b of affectionBtns){
         const kind=b.dataset.action.endsWith('hug')?'hug':'lap',previewOnly=b.dataset.action.startsWith('preview-');
         const info=pet?petAffectionInfo({run:getState()?.run,content:tt.content},pet.id,kind,previewOnly):{ok:false,reason:'Hãy chọn linh thú.'};
@@ -10744,8 +10875,11 @@
           // Các tương tác cốt lõi (gồm Ôm/Gối đùi) luôn được ưu tiên trong trang đầu.
           // Nếu bản cập nhật hoặc mod con bổ sung loại tương tác mới, chúng sẽ nằm sau các nút này.
           const available=requestedPetKinds(species,true,effectivePetGender(ctx.run,ctx.run.modData?.[MOD_ID],status.pet));
-          const kinds=[...new Set([...['head','ear','tail','wing','horn'].filter(k=>available.includes(k)),'hug','lap',...available])];
-          const pageSize=8; // 2 cột × 4 hàng; phân trang chỉ khi tổng số lựa chọn vượt quá 8.
+          const kinds=[...new Set([...['head','ear','tail','wing','horn'].filter(k=>available.includes(k)),'hug','lap',...available,...PET_CARE])];
+          for (const k of PET_CARE) labels[k]=petCareLabel(k);
+          const pageSize=8; // 2 cột × 4 hàng. Giữ cả bốn hành động cùng trang khi phải phân trang.
+          const pagesByKind=kinds.length<=pageSize ? [kinds] : [kinds.filter(k=>!PET_CARE.includes(k)), PET_CARE];
+          host.style.maxHeight='min(68vh,620px)';host.style.overflowY='auto';
           const hint=document.createElement('p'),grid=document.createElement('div'),nav=document.createElement('div');
           hint.style.cssText='font-size:12px;white-space:pre-wrap';grid.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px';
           // Cache one Image probe per link for this modal instance. Failed image => disabled button.
@@ -10770,9 +10904,10 @@
             let live;try{live=tt.game.readCtx();}catch(_){hint.textContent='Save đã đổi; mở lại hội thoại.';grid.replaceChildren();prev.disabled=next.disabled=true;return;}
             if(!live.run || live.run.seed!==seed || live.run.kiep!==kiep){hint.textContent='Save đã đổi; mở lại hội thoại.';grid.replaceChildren();prev.disabled=next.disabled=true;return;}
             const current=daoLuTalkStatus(live,npcId),data=live.run?.modData?.[MOD_ID] || {};
-            const month=petCore?.currentMonth?.(live.run?.nam),q=data.petInteractionMonthly?.[petId];
-            const used=q && q.month===month?Number(q.count)||0:Number(current.pet?.lastPetAt)===month?1:0;
-            const pages=Math.max(1,Math.ceil(kinds.length/pageSize));
+            const month=petCore?.currentMonth?.(live.run?.nam);
+            const used=current.pet?petTurnsUsed(data,current.pet,month):0;
+            const careBlocked=!!petCareBlock(live,current.pet) || !Number.isInteger(month) || typeof petCore?.interactPet!=='function';
+            const pages=pagesByKind.length;
             page=Math.max(0,Math.min(page,pages-1));
             const currentGender=current.pet ? effectivePetGender(live.run,data,current.pet) : null;
             const readyActions=['hug','lap'].filter((kind)=>affectionArt(species,currentGender,kind,true));
@@ -10783,13 +10918,13 @@
               `Partner ∞ · ${2-used}/2 interaction rewards left this month.`,
               `道侣 ∞ · 本月剩余 ${2-used}/2 次互动奖励。`)) : `Tri Giác: ${used}/2 lượt tháng này. Chọn hành động dùng chung hạn mức với Ngự Linh.\n${readyActions.length?`Ảnh được duyệt: ${readyActions.map(k=>k==='hug'?'Ôm':'Gối đùi').join(', ')}. Ảnh phải tải thành công mới bật nút.`:'Ôm/Gối đùi của loài này đang chờ ảnh đúng loài được duyệt.'}`;
             grid.replaceChildren();
-            for(const kind of kinds.slice(page*pageSize,(page+1)*pageSize)){
+            for(const kind of pagesByKind[page]){
               const b=document.createElement('button');b.type='button';b.dataset.vktRequest=kind;b.textContent=labels[kind] || kind;
               const isAffection=kind==='hug'||kind==='lap';
               const filename=isAffection?affectionArt(species,currentGender,kind,true):null;
               const loadState=filename?ensureAffectionArt(filename,render):null;
               const waiting=isAffection && !filename;
-              b.disabled=waiting || (isAffection && loadState!=='ready') || (used>=2 && !unlimited) || !valid;
+              b.disabled=(PET_CARE.includes(kind) && careBlocked) || waiting || (isAffection && loadState!=='ready') || (used>=2 && !unlimited) || !valid;
               b.style.cssText='min-height:40px;white-space:normal;padding:6px';
               if (waiting) b.textContent+=' · chờ ảnh';
               else if (isAffection && loadState==='loading') b.textContent+=' · đang kiểm tra ảnh';
@@ -10799,7 +10934,7 @@
                 catch(error){mod.ui?.toast?.(String(error.message || error));}
               });grid.append(b);
             }
-            pageLabel.textContent=`Trang ${page+1}/${pages}`;
+            pageLabel.textContent=td120Text('Trang ','Page ','第 ')+`${page+1}/${pages}`+td120Text('','',' 页');
             // display:inline flex có thể ghi đè thuộc tính HTML hidden; đặt display rõ ràng.
             nav.style.display=pages===1?'none':'flex';
             nav.hidden=pages===1;
@@ -10882,8 +11017,7 @@
         const month = Number(petCore?.currentMonth?.(ctx.run?.nam));
         const data = readModData(h);
         if (!Number.isInteger(month) || Number(pet.lastPetAt) !== month) userError(tt, 'Linh thú chưa dùng lượt tương tác đầu tiên tháng này.');
-        const record = data.petInteractionMonthly?.[id];
-        if (record?.month === month && Number(record.count) >= 2) userError(tt, 'Đã đủ hai lượt tháng này.');
+        if (petTurnsUsed(data,pet,month)>=2) userError(tt, 'Đã đủ hai lượt tháng này.');
         // lastPetAt bằng tháng hiện tại là bằng chứng từ API gốc cho lượt đầu;
         // không cần bắt buộc loài đó đã có tranh Tri Giác ở bản cũ.
         pet.lastPetAt = month - 1;
@@ -11024,7 +11158,8 @@
           }
           bondGained = Math.max(0, Math.min(100, Number(familiar.bond) || 0) - bondBefore);
         }
-        if (!species) {
+        const care=PET_CARE.includes(args?.requestedKind);
+        if (!species && !care) {
           if (count === 1 && Number(familiar.lastPetAt) === month) familiar.lastPetAt = month - 1;
           h.setData({ ...prior, petInteractionMonthly: monthly });
           return 'khong_tick';
@@ -11035,10 +11170,10 @@
         // Thiên Hồ: Xoa đầu 33%, sờ đuôi 34%, sờ tai 33%. Không gọi lại API tương tác gốc.
         // Bạch Trạch và Ngọc Thố (trừ Hóa Hình nam) có 3 cảnh. Thanh Ngọc Linh Xà, Bạch Hạc, Thực Thiết Thú và Ngân Giác Lộc có 2 cảnh.
         // Bạch Hạc dùng 'wing' riêng để không lẫn với 'tail' của hồ ly / linh xà.
-        const chance = Math.max(0, Math.min(0.999999, Number(h.random()) || 0));
+        const chance = care ? 0 : Math.max(0, Math.min(0.999999, Number(h.random()) || 0));
         const maleNgocTho = species === 'ngoc_tho' && transformed && gender === 'nam';
         const addon = petAddonByKey.get(species);
-        const randomKind = addon ? (() => {
+        const randomKind = care ? null : addon ? (() => {
           const total = addon.kinds.reduce((v,k) => v+addon.weights[k],0);
           let roll = chance*total;
           for (const k of addon.kinds) { roll -= addon.weights[k]; if (roll < 0) return k; }
@@ -11061,7 +11196,9 @@
           : maleNgocTho
           ? (chance < 0.50 ? 'head' : 'ear')
           : (chance < 0.33 ? 'head' : chance < 0.67 ? 'tail' : 'ear');
-        const kind=(requestedPetKinds(species,transformed,gender).includes(args?.requestedKind) || affectionArt(species,gender,args?.requestedKind,transformed))?args.requestedKind:randomKind;
+        const requested=args?.requestedKind;
+        const kind=(care || requestedPetKinds(species,transformed,gender).includes(requested)
+          || affectionArt(species,gender,requested,transformed)) ? requested : randomKind;
         const name = familiarDisplayName(ctx.content, familiar);
         const gift = species === 'thien_ho' && bond >= 85
           ? rollFamiliarGift(ctx, familiar, h, core, FOX_SCENE_GIFT_CHANCE) : null;
@@ -11090,6 +11227,15 @@
         const id=familiar.id, data=ctx.run.modData?.[MOD_ID]||{}, species=petArtSpecies(ctx,familiar);
         const transformed=petVisualHumanForm(familiar,data,ctx.run), gender=effectivePetGender(ctx.run,data,familiar);
         const addon=petAddonByKey.get(species),bond=Math.max(0,Math.min(100,Number(familiar.bond)||0));
+        if (PET_CARE.includes(kind)) {
+          const temperament=petTemperament(ctx.run,familiar,species);
+          const lastPetScene={key,id,year:Math.floor(Number(ctx.run.nam)||0),month,kind,species:petCareSpecies(familiar,species),gender,
+            name:familiarDisplayName(ctx.content,familiar),stage:bondStage(bond),transformed,
+            title:PET_MEMORY_ACTION_LABELS[kind],temperament:temperament.trait.id,
+            gift:gift ? `${gift.name}${gift.count>1?' ×'+gift.count:''}` : ''};
+          lastPetScene.text=petCareLine(lastPetScene)+(count===2 && bondGained>0 ? ` Thân thiết +${bondGained}.` : '');
+          return {lastPetScene,temperament};
+        }
         const titles = { head: 'Xoa đầu', tail: 'Sờ đuôi', ear: 'Sờ tai', wing: 'Sờ cánh', horn: 'Sờ sừng', mane:'Vuốt bờm', hug:'Ôm', lap:'Gối đùi' };
         const tuHungTitles = {
           tu_hung_dao_ngot: { head: 'Vuốt bờm', tail: 'Chạm đuôi', ear: 'Gãi bên tai' },
@@ -11226,9 +11372,11 @@
         return {lastPetScene,temperament};
       }
       function extraPetInteraction(ctx,pet,kind,npcId,why='Đã đủ hai lượt Tri Giác tháng này.') {
-        if(!displayExtraScene || !extraSpouse(ctx,npcId,pet) || !petVisualHumanForm(pet,ctx.run.modData?.[MOD_ID],ctx.run) ||
-           !['nam','nu'].includes(effectivePetGender(ctx.run,ctx.run.modData?.[MOD_ID],pet)))
-          userError(tt,why);
+        // Đã Hóa Hình nhưng chọn hiện dáng thú vẫn được chăm sóc. Ôm/Gối đùi
+        // và các cảnh tranh của Đạo Lữ giữ điều kiện dáng người, giới tính như cũ.
+        if(!displayExtraScene || !extraSpouse(ctx,npcId,pet))userError(tt,why);
+        if(!PET_CARE.includes(kind) && (!petVisualHumanForm(pet,ctx.run.modData?.[MOD_ID],ctx.run) ||
+           !['nam','nu'].includes(effectivePetGender(ctx.run,ctx.run.modData?.[MOD_ID],pet))))userError(tt,why);
         const {lastPetScene}=describePetInteraction(ctx,pet,kind);
         displayExtraScene(lastPetScene);
         return 'khong_tick';
@@ -12086,7 +12234,37 @@
         // Intentionally no appendJourney, no item/EXP/relationship writes and no tick.
         return 'khong_tick';
       });
-      mod.addAction('linh_thu_su_kien_tri_giac',processPetInteraction);
+      // Bốn lựa chọn mới phải qua cổng kiểm tra bên dưới, không gửi qua bộ quan sát.
+      mod.addAction('linh_thu_su_kien_tri_giac',(ctx,args,h)=>{
+        if(PET_CARE.includes(args?.requestedKind))return 'khong_tick';
+        return processPetInteraction(ctx,args,h);
+      });
+      function requestMonthlyPet(ctx,pet,kind,h,npcId,limitNote) {
+        const data=readModData(h);
+        if(PET_CARE.includes(kind) || kind==='hug' || kind==='lap'){
+          const why=petCareBlock(ctx,pet);
+          if(why)userError(tt,why);
+        }
+        const month=petCore?.currentMonth?.(ctx.run.nam);
+        if(!Number.isInteger(month) || typeof petCore?.interactPet!=='function')userError(tt,'API Tri Giác không khả dụng.');
+        const used=petTurnsUsed(data,pet,month);
+        if(used>=2)return extraPetInteraction(ctx,pet,kind,npcId,limitNote);
+        if(Number(pet.lastPetAt)===month){
+          h.setData({...data,petInteractionMonthly:{...(data.petInteractionMonthly || {}),[pet.id]:{month,count:1}}});
+          pet.lastPetAt=month-1;
+        }
+        const bondBefore=Number(pet.bond)||0,result=petCore.interactPet(ctx,pet);
+        if(result?.error)userError(tt,result.error);
+        if(Number(pet.lastPetAt)!==month)userError(tt,td120Text('Chưa xác nhận được lượt Tri Giác.','Interaction not confirmed.','未能确认本次互动。'));
+        return processPetInteraction(ctx,{id:pet.id,month,bondBefore,requestedKind:kind},h);
+      }
+      mod.addAction('linh_thu_cham_soc_tri_giac',(ctx,args,h)=>{
+        const run=ctx.run,pet=run.nhanVat?.familiars?.find(f=>f?.id===args?.id && f.kind==='linh_thu');
+        if(!pet || args.expectedSeed!==run.seed || args.expectedKiep!==run.kiep || args.template!==pet.template)
+          userError(tt,'Save đã đổi; hãy chọn lại linh thú.');
+        if(!PET_CARE.includes(args.kind))userError(tt,'Hành động thân mật không hợp lệ.');
+        return requestMonthlyPet(ctx,pet,args.kind,h,resolveSharedPetLink(run,readModData(h),pet.id).npcId);
+      });
       function requestDaoLuInteraction(ctx,args,h){
         const status=daoLuTalkStatus(ctx,String(args?.id || ''));
         if(!status.ok)userError(tt,status.reason);
@@ -12094,18 +12272,8 @@
         if(!pet || pet.id!==args?.petId || pet.template!==args?.template)userError(tt,'Liên kết linh thú đã đổi; mở lại hội thoại.');
         if((args?.expectedSeed != null && args.expectedSeed!==ctx.run.seed) || (args?.expectedKiep != null && args.expectedKiep!==ctx.run.kiep))userError(tt,'Save đã đổi; mở lại hội thoại.');
         const species=petArtSpecies(ctx,pet),gender=effectivePetGender(ctx.run,data,pet);
-        if(!requestedPetKinds(species,true,gender).includes(args.kind) && !affectionArt(species,gender,args.kind,true))userError(tt,'Hành động chưa có nội dung/ảnh được duyệt cho linh thú này.');
-        if(typeof petCore?.interactPet!=='function' || typeof petCore?.currentMonth!=='function')userError(tt,'API Tri Giác không khả dụng.');
-        const month=petCore.currentMonth(ctx.run.nam),q=data.petInteractionMonthly?.[pet.id];
-        const used=q && q.month===month?Number(q.count)||0:Number(pet.lastPetAt)===month?1:0;
-        if(used>=2)return extraPetInteraction(ctx,pet,args.kind,args.id);
-        if(Number(pet.lastPetAt)===month){
-          h.setData({...data,petInteractionMonthly:{...(data.petInteractionMonthly || {}),[pet.id]:{month,count:1}}});
-          pet.lastPetAt=month-1;
-        }
-        const bondBefore=Number(pet.bond)||0,result=petCore.interactPet(ctx,pet);
-        if(result?.error)userError(tt,result.error);
-        return processPetInteraction(ctx,{id:pet.id,month,bondBefore,requestedKind:args.kind},h);
+        if(!PET_CARE.includes(args.kind) && !requestedPetKinds(species,true,gender).includes(args.kind) && !affectionArt(species,gender,args.kind,true))userError(tt,'Hành động chưa có nội dung/ảnh được duyệt cho linh thú này.');
+        return requestMonthlyPet(ctx,pet,args.kind,h,args.id);
       }
       mod.addAction('dao_lu_yeu_cau_tuong_tac',requestDaoLuInteraction);
       // Điểm vào độc lập: không gọi daoLuTalkStatus, setBond, taoNpc, songTu, hay sửa consorts của Bình Yên.
@@ -12117,21 +12285,8 @@
         if(!info.ok)userError(tt,info.reason);
         const pet=info.pet;
         if(pet.template!==args?.template)userError(tt,'Khuôn linh thú đã đổi; hãy chọn lại.');
-        if(typeof petCore?.interactPet!=='function' || typeof petCore?.currentMonth!=='function')
-          userError(tt,'API Tri Giác không khả dụng.');
-        const data=readModData(h),month=petCore.currentMonth(ctx.run.nam),q=data.petInteractionMonthly?.[pet.id];
-        const used=q?.month===month ? Number(q.count)||0 : Number(pet.lastPetAt)===month?1:0;
-        if(used>=2){
-          return extraPetInteraction(ctx,pet,kind,resolveSharedPetLink(ctx.run,data,petId).npcId,
-            'Linh thú đã đủ hai lượt Tri Giác tháng này. Dùng Xem thử ảnh để xem không tốn lượt.');
-        }
-        if(Number(pet.lastPetAt)===month){
-          h.setData({...data,petInteractionMonthly:{...(data.petInteractionMonthly || {}),[pet.id]:{month,count:1}}});
-          pet.lastPetAt=month-1;
-        }
-        const bondBefore=Number(pet.bond)||0,result=petCore.interactPet(ctx,pet);
-        if(result?.error)userError(tt,result.error);
-        return processPetInteraction(ctx,{id:pet.id,month,bondBefore,requestedKind:kind},h);
+        return requestMonthlyPet(ctx,pet,kind,h,resolveSharedPetLink(ctx.run,readModData(h),petId).npcId,
+          'Linh thú đã đủ hai lượt Tri Giác tháng này. Dùng Xem thử ảnh để xem không tốn lượt.');
       });
 
       // Official content patch: append one entry; native scenes own pagination/transcript.
@@ -12142,6 +12297,7 @@
         const status=ctx=>daoLuTalkStatus(ctx,target(ctx));
         const supported=(ctx,kind)=>{
           const st=status(ctx);if(!st.pet)return false;
+          if(PET_CARE.includes(kind))return true;
           if(['hug','lap'].includes(kind))return true; // Show pending art with a reason.
           return requestedPetKinds(petArtSpecies(ctx,st.pet),true,effectivePetGender(ctx.run,ctx.run.modData?.[MOD_ID],st.pet)).includes(kind);
         };
@@ -12156,11 +12312,13 @@
           if(typeof petCore?.interactPet!=='function' || typeof petCore?.currentMonth!=='function')return 'API Tri Giác chưa khả dụng.';
           const data=ctx.run.modData?.[MOD_ID] || {},gender=effectivePetGender(ctx.run,data,st.pet);
           if(['hug','lap'].includes(kind) && !affectionArt(petArtSpecies(ctx,st.pet),gender,kind,true))return 'Đang chờ ảnh đúng loài được duyệt.';
-          const month=petCore.currentMonth(ctx.run.nam),q=data.petInteractionMonthly?.[st.pet.id];
-          const used=q && q.month===month?Number(q.count)||0:Number(st.pet.lastPetAt)===month?1:0;
+          if(PET_CARE.includes(kind)){
+            const why=petCareBlock(ctx,st.pet);if(why)return why;
+          }
+          const used=petTurnsUsed(data,st.pet,petCore.currentMonth(ctx.run.nam));
           return used>=2 && !extraSpouse(ctx,target(ctx),st.pet)?'Đã đủ hai lượt Tri Giác tháng này.':'';
         };
-        const kinds=['talk','head','ear','tail','wing','horn','mane','hug','lap','dual_extra'];
+        const kinds=['talk','head','ear','tail','wing','horn','mane','hug','lap','dual_extra',...PET_CARE];
         const validate=v=>kinds.includes(v)?undefined:'Loại tương tác không hợp lệ';
         mod.addCondition(prefix+'_allowed',(kind,ctx)=>!reason(ctx,kind),{validate,describe:(kind,ctx)=>reason(ctx,kind)});
         mod.addCondition(prefix+'_species',(kind,ctx)=>supported(ctx,kind),{validate});
@@ -12190,6 +12348,7 @@
               '道侣 ∞ · 每月前两次互动与御灵共享。额外互动仅展示画面和文字。'),choices:[
               extraChoice(),
               ...[['head','Xoa đầu'],['ear','Sờ tai'],['tail','Sờ đuôi'],['wing','Sờ cánh'],['horn','Sờ sừng'],['mane','Vuốt bờm'],['hug','Ôm'],['lap','Gối đùi']].map(([k,t])=>interaction(k,t,page1)),
+              ...PET_CARE.map(k=>interaction(k,petCareLabel(k),page1)),
               {text:'Quay lại chuyện Đạo Lữ',effects:[go('start')]}
             ]},
             // Giữ sẵn cảnh mở rộng cho mod con nối thêm choice và liên kết điều hướng.
@@ -13129,6 +13288,8 @@
         const prior=readModData(h);
         if (!familiar || familiar.kind !== 'linh_thu' || !isPetHumanForm(familiar, prior, ctx.run)) userError(tt, 'Linh thú chưa hóa hình; cần đạt điều kiện gốc hoặc sử dụng Hóa Hình Đan.');
         const link = resolveSharedPetLink(ctx.run, prior, id);
+        const partner=ctx.run.npc?.[link.npcId];
+        if(partner && !adultPetNpc(ctx.run,partner))userError(tt,VKT_ADULT_NOTE);
         const spent=petDualSpent(ctx.run,prior,link.npcId);
         if(!spent)ensureTransformedPetGenders(ctx, h, petCore, familiarAwakenCore);
         const data = spent ? prior : readModData(h);
@@ -13767,7 +13928,9 @@
         }).catch(error=>mod.log('[Đạo Lữ ∞]',String(error)));
       };
       function showPetScene(scene,extra=false,illustration=null) {
-        if (!scene || (!illustration && !['head', 'tail', 'ear', 'wing', 'horn', 'mane', 'hug', 'lap'].includes(scene.kind))) return;
+        const storyOnly=PET_CARE.includes(scene?.kind);
+        if(storyOnly)scene={...scene,title:petCareLabel(scene.kind),text:petCareText(scene)};
+        if (!scene || (!storyOnly && !illustration && !['head', 'tail', 'ear', 'wing', 'horn', 'mane', 'hug', 'lap'].includes(scene.kind))) return;
         const kit = mod.ui?.kit || tt.ui?.kit;
         if (typeof kit?.modal !== 'function') {
           mod.ui?.toast?.(`${scene.name}: ${scene.title} · ${scene.text}`);
@@ -13801,64 +13964,68 @@
               `;
               const card = document.createElement('div');
               card.className = 'vkt-fox-card';
-              const picture = document.createElement('div');
-              picture.className = 'vkt-fox-image';
-              const img = document.createElement('img');
-              const artName = illustration || petSceneArtFile(scene);
-              const artIssue = PET_ART_PENDING[artName];
-              const artUrl = artIssue ? null : artSource(artName);
-              const compactMissing=()=>{picture.style.height='auto';picture.style.minHeight='0';picture.style.padding='14px';};
-              const fitRatio=(ratio)=>{if(!(ratio>0))return;const small=window.innerWidth<=600,cap=small?220:290,vh=small?31:34;
-                picture.style.width=`min(100%,${cap*ratio}px,${vh*ratio}vh)`;picture.style.height='auto';picture.style.minHeight='0';picture.style.aspectRatio=String(ratio);};
-              img.onload=()=>fitRatio(PET_ART_VIEWBOX[artName]?PET_ART_VIEWBOX[artName][2]/PET_ART_VIEWBOX[artName][3]:img.naturalWidth/img.naturalHeight);
-              img.alt = `${scene.name} · ${scene.title}`;
-              img.decoding = 'async';
-              img.onerror = () => {
-                img.onerror = null;
-                const backup = artName?.startsWith('/mods/') ? null : FOX_ART_INLINE[artName];
-                if (backup) { img.src = backup; return; }
-                img.remove();
-                compactMissing();
-                const notice = document.createElement('p');
-                notice.textContent = 'Chưa tải được tranh sự kiện; hãy xem nội dung bên dưới.';
-                notice.className = 'vkt-fox-story';
-                picture.append(notice);
-                mod.log(`[VKT 1.9.28] Không tải được ảnh sự kiện: ${artName}`);
-              };
-              if (artUrl) img.src = artUrl;
-              else {
-                img.remove();
-                compactMissing();
-                const notice = document.createElement('p');
-                notice.className = 'vkt-fox-story';
-                notice.textContent = artIssue || 'Chưa có tranh phù hợp cho linh thú này; sự kiện vẫn hoạt động bình thường.';
-                picture.append(notice);
+              if (!storyOnly) {
+                const picture = document.createElement('div');
+                picture.className = 'vkt-fox-image';
+                const img = document.createElement('img');
+                const artName = illustration || petSceneArtFile(scene);
+                const artIssue = PET_ART_PENDING[artName];
+                const artUrl = artIssue ? null : artSource(artName);
+                const compactMissing=()=>{picture.style.height='auto';picture.style.minHeight='0';picture.style.padding='14px';};
+                const fitRatio=(ratio)=>{if(!(ratio>0))return;const small=window.innerWidth<=600,cap=small?220:290,vh=small?31:34;
+                  picture.style.width=`min(100%,${cap*ratio}px,${vh*ratio}vh)`;picture.style.height='auto';picture.style.minHeight='0';picture.style.aspectRatio=String(ratio);};
+                img.onload=()=>fitRatio(PET_ART_VIEWBOX[artName]?PET_ART_VIEWBOX[artName][2]/PET_ART_VIEWBOX[artName][3]:img.naturalWidth/img.naturalHeight);
+                img.alt = `${scene.name} · ${scene.title}`;
+                img.decoding = 'async';
+                img.onerror = () => {
+                  img.onerror = null;
+                  const backup = artName?.startsWith('/mods/') ? null : FOX_ART_INLINE[artName];
+                  if (backup) { img.src = backup; return; }
+                  img.remove();
+                  compactMissing();
+                  const notice = document.createElement('p');
+                  notice.textContent = 'Chưa tải được tranh sự kiện; hãy xem nội dung bên dưới.';
+                  notice.className = 'vkt-fox-story';
+                  picture.append(notice);
+                  mod.log(`[VKT 1.9.28] Không tải được ảnh sự kiện: ${artName}`);
+                };
+                if (artUrl) img.src = artUrl;
+                else {
+                  img.remove();
+                  compactMissing();
+                  const notice = document.createElement('p');
+                  notice.className = 'vkt-fox-story';
+                  notice.textContent = artIssue || 'Chưa có tranh phù hợp cho linh thú này; sự kiện vẫn hoạt động bình thường.';
+                  picture.append(notice);
+                }
+                const petal1 = document.createElement('span');
+                const petal2 = document.createElement('span');
+                petal1.textContent = '✿'; petal2.textContent = '✿';
+                petal1.className = 'vkt-fox-petal'; petal2.className = 'vkt-fox-petal second';
+                if(!artUrl)petal1.hidden=petal2.hidden=true;
+                if (artUrl) {
+                  const crop=PET_ART_VIEWBOX[artName];
+                  if (crop) {
+                    const ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg');
+                    svg.setAttribute('viewBox',crop.join(' '));svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+                    svg.setAttribute('role','img');svg.setAttribute('aria-label',img.alt);
+                    const image=document.createElementNS(ns,'image');image.setAttribute('href',artUrl);
+                    image.setAttribute('width','1280');image.setAttribute('height','720');
+                    image.addEventListener('error',()=>{svg.remove();const note=document.createElement('p');note.textContent='Chưa tải được tranh; tương tác vẫn được giữ.';picture.append(note);});
+                    svg.append(image);picture.append(svg);
+                  } else picture.append(img);
+                }
+                picture.append(petal1,petal2);
+                card.append(picture);
               }
-              const petal1 = document.createElement('span');
-              const petal2 = document.createElement('span');
-              petal1.textContent = '✿'; petal2.textContent = '✿';
-              petal1.className = 'vkt-fox-petal'; petal2.className = 'vkt-fox-petal second';
-              if(!artUrl)petal1.hidden=petal2.hidden=true;
-              if (artUrl) {
-                const crop=PET_ART_VIEWBOX[artName];
-                if (crop) {
-                  const ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg');
-                  svg.setAttribute('viewBox',crop.join(' '));svg.setAttribute('preserveAspectRatio','xMidYMid meet');
-                  svg.setAttribute('role','img');svg.setAttribute('aria-label',img.alt);
-                  const image=document.createElementNS(ns,'image');image.setAttribute('href',artUrl);
-                  image.setAttribute('width','1280');image.setAttribute('height','720');
-                  image.addEventListener('error',()=>{svg.remove();const note=document.createElement('p');note.textContent='Chưa tải được tranh; tương tác vẫn được giữ.';picture.append(note);});
-                  svg.append(image);picture.append(svg);
-                } else picture.append(img);
-              }
-              picture.append(petal1,petal2);
               const info = document.createElement('div');
               info.className = 'vkt-muted';
               info.textContent = extra ? extraNotice() : `Thân thiết: ${scene.stage || 'Chưa rõ'} · Năm ${Math.max(0, Math.floor(Number(scene.year) || 0))}`;
               const story = document.createElement('p');
               story.className = 'vkt-fox-story';
               story.textContent = scene.text || '';
-              card.append(info, picture, story);
+              if (storyOnly) story.style.whiteSpace='pre-line';
+              card.prepend(info);card.append(story);
               if (scene.gift) {
                 const gift = document.createElement('p');
                 gift.className = 'vkt-fox-story';
@@ -14236,6 +14403,7 @@
                   <small style="display:block">Tranh linh thú · dạng thú hoặc Hóa Hình (thủy mặc)</small>
                 </div>
                 <p class="vkt-hint">Thao tác thường dùng ở <b>Ngự Linh → 🐾 Tiên Tài</b>. Chọn đúng linh thú trong cửa sổ đó.</p>
+                <div id="vkt-care-slot"></div>
                 <div class="vkt-family-overview"><strong>Ôm / Gối đùi · Không cần Đạo Lữ</strong>
                   <small class="vkt-muted">Ôm/Gối đùi: dùng lượt Tri Giác. Xem thử ảnh không tốn lượt.</small>
                   <small class="vkt-muted">Song tu Tâm Khế: Hóa Hình và 100 thân thiết, không cần NPC/Đạo Lữ.</small>
@@ -14255,7 +14423,7 @@
                 <div class="vkt-warn" id="vkt-pet-npc-repair-hint" style="display:none">Phát hiện NPC liên kết đã mất. Hãy xuất save dự phòng trước khi cứu hộ.</div>
                 <button class="vkt-btn primary" id="vkt-pet-npc-repair-button" data-pet-action="repair" style="display:none;width:100%">🔧 Kiểm tra / Sửa Nhân Mạch</button>
                 <details class="vkt-family-rules"><summary>Công cụ bổ sung</summary><div class="vkt-btns">
-                    <button class="vkt-btn" data-pet-action="replay">Xem lại tranh Tri Giác gần nhất</button>
+                    <button class="vkt-btn" data-pet-action="replay">${td120Text('Xem lại Tri Giác gần nhất','Replay last interaction','回顾上次互动')}</button>
                     <button class="vkt-btn" data-pet-action="sync">Nhận diện giới tính</button>
                     <button class="vkt-btn" data-pet-action="unlock-two">Mở lượt Tri Giác thứ 2 (save cũ)</button>
                 </div></details>
@@ -14965,12 +15133,15 @@
             if(caption)caption.textContent=`${zoneName} · Xem trước. Bấm Bố trí nơi nghỉ để lưu.`;
           }
           $('#vkt-residence-1955-zone')?.addEventListener('change',renderResidenceArtPreview);
+          const petCare=createPetCarePanel(tt,mod,getState);
+          $('#vkt-care-slot').append(petCare.box);
           function drawSelectedFamiliar() {
             const state = getState();
             const run = state?.run;
             const familiar = run?.nhanVat?.familiars?.find((f) => f?.id === selectedFamiliar);
             const extraTalk=el.querySelector('[data-pet-action="talk"]');
             const extraId=familiar && extraPetPartner({run,content:tt.content},familiar);
+            petCare.refresh(familiar,extraId);
             if(extraTalk){
               extraTalk.hidden=!extraId;
               if(extraId){
@@ -15018,9 +15189,7 @@
             const family = run?.modData?.[MOD_ID]?.familyV1 || {};
             const reproductive = linkedNpcId ? familyPregnancyStatus(run, family, linkedNpcId, familiar.id) : 'Chưa liên kết Đạo Lữ nên chưa có trạng thái mang thai.';
             const month = Number(tt.core?.['familiar/pet']?.currentMonth?.(run?.nam));
-            const quota = data.petInteractionMonthly?.[familiar.id];
-            const count = quota?.month === month ? Math.floor(Number(quota.count) || 0)
-              : (Number(familiar.lastPetAt) === month ? 1 : 0);
+            const count = petTurnsUsed(data,familiar,month);
             const storedHistory = data.petNpcHistory?.[familiar.id];
             const linkedDaoLu = linkedNpc && linkedNpc.song !== false && linkedNpc.danhPhan === 'dao_lu';
             const daoLuStatus = isCrossLifePet(familiar,data) && !linkedDaoLu ? (linkedNpc ? '♡ Ước Tâm Khế · đã liên kết Nhân Mạch, chờ game xác nhận Đạo Lữ' : '♡ Ước Tâm Khế · chờ liên kết Nhân Mạch (18+)') : linkedDaoLu ? '♡ Đạo Lữ đã đồng bộ'
@@ -16333,6 +16502,13 @@
               }
               if (action === 'replay') {
                 const scene = getState()?.run?.modData?.[MOD_ID]?.lastPetScene;
+                if (PET_CARE.includes(scene?.kind)) {
+                  // Giữ nguyên hình dạng lúc ghi kỷ niệm.
+                  const run=getState()?.run, pet=run?.nhanVat?.familiars?.find(f=>f.id===scene.id);
+                  const why=petCareBlock({run,content:tt.content},pet);
+                  if(why)mod.ui?.toast?.(why);else showPetScene(scene);
+                  return;
+                }
                 if (['head', 'tail', 'ear', 'wing', 'horn', 'mane'].includes(scene?.kind)) {
                   const state = getState();
                   const familiar = state?.run?.nhanVat?.familiars?.find((f) => f?.id === scene.id);

@@ -1,0 +1,206 @@
+{
+  "cheek": {
+    "label": ["Nựng má", "Cup cheeks", "捏捏脸"],
+    "thu": {
+      "gentle": ["Bạn khum tay nựng má. {ten} tựa vào đó, nhẹ đến nỗi cánh hoa trên tay áo vẫn nằm yên.", "You cup a cheek. {ten} leans in so gently that the petal on your sleeve barely stirs.", "你轻轻托起脸颊。{ten}靠了过来，连你袖上的花瓣都没惊动。"],
+      "playful": ["Bạn vừa nựng bên trái, {ten} đã xoay phắt sang phải. Đến lượt bên kia rồi!", "You pat one cheek and {ten} promptly turns around. The other side wants a turn!", "你刚捏了左脸，{ten}就把右脸凑了过来。该换边啦！"],
+      "proud": ["{ten} chỉ cho nựng má một lần. Bạn vừa buông tay, nó lại nghiêng sang bên kia, ra vẻ bên ấy chưa tính.", "{ten} allows just one cheek rub. As you let go, the other cheek appears. Apparently that one doesn't count.", "{ten}只许你捏一次脸。你一松手，它又侧过脸来，仿佛另一边得另算。"],
+      "calm": ["Má {ten} ấm dần trong lòng tay bạn. Một hồi chuông xa ngân hết, nó mới mở mắt.", "A cheek warms against your palm. Only when the distant bell fades does {ten} open its eyes.", "{ten}的脸颊在你掌心渐渐暖了起来。远处钟声散尽，它才睁眼。"],
+      "curious": ["{ten} nghiêng má theo từng ngón tay, rồi cúi nhìn xem bạn giấu gì trong lòng bàn tay.", "{ten} follows each fingertip with its cheek, then peers into your palm to see what you're hiding.", "{ten}用脸颊追着你的指尖，又低头去瞧你手心里藏着什么。"],
+      "loyal": ["Nghe động ngoài cửa, {ten} rời tay bạn một thoáng. Đợi lối vào yên hẳn, nó mới quay lại áp má.", "A sound at the gate draws {ten} away from your palm. Once the path is quiet, the familiar cheek returns.", "门外一响，{ten}便离开了你的手。等门前重归寂静，它才回来贴了贴你的掌心。"]
+    },
+    "nguoi": {
+      "gentle": ["{ten} nghiêng má cho bạn nựng, rồi lấy hai tay ủ những ngón tay lạnh ngắt của bạn.", "{ten} offers a cheek, then folds both hands around your cold fingers to warm them.", "{ten}侧过脸让你捏了捏，又用双手捂暖你冰凉的手指。"],
+      "playful": ["Bạn vừa nựng má, {ten} liền phồng cả hai má lên. “Giờ thử lại xem!”", "At your touch, {ten} puffs out both cheeks. “Now try it!”", "你刚碰上脸颊，{ten}就把两腮鼓了起来。“这回再试试！”"],
+      "proud": ["“Chỉ một chút thôi đấy.” {ten} nói vậy, nhưng vẫn ngồi yên đợi bạn nựng nốt má bên kia.", "“Just for a moment.” Yet {ten} sits quite still, waiting for you to pat the other cheek.", "“就一下啊。”话虽如此，{ten}还是端坐着，等你捏另一边。"],
+      "calm": ["{ten} đánh dấu trang sách bằng một ngón tay, nghiêng má đón bàn tay bạn rồi mới đọc tiếp.", "{ten} marks the page with a finger, leans a cheek into your hand, then resumes reading.", "{ten}用指尖按住书页，偏过脸在你掌心靠了靠，才接着往下读。"],
+      "curious": ["“Dáng người có khác không?” {ten} tự nắn má mình, rồi nhìn bạn chờ câu trả lời.", "“Does it feel different in human form?” {ten} pinches one cheek and waits for your verdict.", "“化形后摸着可有不同？”{ten}捏捏自己的脸，等着你答话。"],
+      "loyal": ["{ten} để bạn nựng má, mắt vẫn dõi theo lối núi. “Cứ nghỉ đi, có ta trông đường rồi.”", "{ten} lets you cup a cheek without taking an eye off the pass. “Rest. I'll watch the trail.”", "{ten}任你托着脸，目光仍守着山口。“你歇着，山路有我看着呢。”"]
+    },
+    "ho_thu": {
+      "gentle": ["Bạn vuốt đôi má trắng như tuyết. {ten} khẽ rúc vào tay áo, để lộ mỗi chóp mũi đen.", "You stroke soft white cheeks. {ten} nestles into your sleeve until only a black nose peeks out.", "你抚过雪白的双颊。{ten}往你袖里一钻，只露出一点乌黑的鼻尖。"],
+      "playful": ["Bạn nựng được một bên má thì {ten} lấy đuôi che bên kia. Vén đuôi lên, bạn bắt gặp đôi mắt cười.", "You reach one cheek before {ten} hides the other behind a tail. You lift the tail to find two laughing eyes.", "你才捏到一边，{ten}就用尾巴遮住了另一边。掀开狐尾，一双眼睛正笑得弯弯。"],
+      "proud": ["{ten} ngẩng mõm như chẳng màng được nựng. Chỉ có đôi tai hồ ly lặng lẽ cụp xuống vừa tầm tay bạn.", "{ten} lifts a proud muzzle, quite above cheek rubs. Two fox ears quietly fold out of your way.", "{ten}高高扬起鼻尖，似乎不屑让你捏脸。两只狐耳却悄悄往后贴，给你的手让了路。"],
+      "calm": ["Mỗi lần bạn vuốt má, {ten} lại chớp mắt chậm một lần. Chóp đuôi trắng cũng đung đưa theo nhịp ấy.", "With each stroke of the cheek, {ten} blinks slowly. A white tail tip keeps the same gentle time.", "你每抚一下脸颊，{ten}便缓缓眨一次眼。雪白的尾尖也跟着轻轻摇摆。"],
+      "curious": ["Một đốm hồ hỏa lăn qua kẽ tay. {ten} áp má vào lòng tay bạn, chăm chú nhìn sắc lửa đổi dần.", "A wisp of foxfire slips between your fingers. Cheek in your palm, {ten} studies its shifting colours.", "一缕狐火从你指间滚过。{ten}把脸贴在你掌心，专注地看着火光变色。"],
+      "loyal": ["Tay bạn lạnh buốt khi chạm má {ten}. Chiếc đuôi trắng lập tức cuộn lấy cổ tay, ủ ấm cho bạn.", "Your fingers are icy as you stroke a cheek. At once {ten} curls a white tail around your wrist to warm it.", "你用冻凉的手捏了捏{ten}的脸。白尾立刻绕上你的手腕，替你取暖。"]
+    },
+    "ho_nguoi": {
+      "gentle": ["{ten} tựa má vào tay bạn. Đôi tai trắng chạm nhau trên đỉnh đầu khi người ấy khẽ cúi xuống cười.", "{ten} rests a cheek in your palm. Two white ears touch overhead as your companion bows with a quiet smile.", "{ten}把脸靠在你掌心，低头浅笑时，一双白狐耳轻轻碰到了一起。"],
+      "playful": ["Bạn vừa nựng má, {ten} đã dùng ảo thuật vẽ ba sợi râu hồ ly lên mỗi bên má bạn. “Hòa nhé!”", "You pinch a cheek. With a flick of illusion, {ten} gives you three fox whiskers on each side. “Even!”", "你刚捏了捏脸，{ten}就用幻术在你两颊各添了三根狐须。“扯平啦！”"],
+      "proud": ["“Ta đã Hóa Hình rồi.” {ten} sửa sang cổ áo, rồi kín đáo gạt lọn tóc sang bên để bạn nựng má.", "“I've taken human form, you know.” {ten} straightens a collar, then discreetly brushes a lock away from one cheek.", "“我早已化形了。”{ten}理好衣领，又悄悄把颊边的发丝拨开，好让你捏脸。"],
+      "calm": ["{ten} nghiêng má về phía bạn. Trong chén trà, bóng đôi tai hồ ly chỉ khẽ lay khi tay bạn rời đi.", "{ten} leans a cheek towards you. Reflected in the tea, two fox ears stir only when you draw back.", "{ten}向你侧过脸。茶盏里映着一双狐耳，直到你收手才微微一动。"],
+      "curious": ["{ten} để một bên má hóa lại thành lông trắng mịn. “Thế này hay thế kia ấm hơn?”", "{ten} lets soft white fur return to one cheek. “Which side feels warmer?”", "{ten}让一侧脸颊变回柔软的白绒。“你摸摸，哪边更暖？”"],
+      "loyal": ["Để bạn nựng má xong, {ten} gỡ một nhánh gai khỏi vai áo bạn. “Lần sau cứ để ta đi trước mở đường.”", "Once you let go, {ten} plucks a thorn from your shoulder. “Next time I'll clear the path for you.”", "等你捏完脸，{ten}从你肩头摘下一根刺。“下回让我走在前面开路吧。”"]
+    },
+    "vay_thu": {
+      "gentle": ["Bạn khum tay bên mép nước. {ten} khẽ áp má vào lòng tay mát rượi, để lại một cánh bèo.", "You cup a hand at the water’s edge. {ten} brushes a cheek against it, leaving a fleck of duckweed behind.", "你在水边掬起手，{ten}轻轻蹭过你的掌心，留下一叶浮萍。"],
+      "playful": ["Vừa nựng được má {ten}, bạn đã bị một chớp đuôi hất nước ướt cả chóp mũi.", "You barely touch one cheek before a flick of the tail from {ten} splashes the tip of your nose.", "你才摸到{ten}的脸颊，它便一甩尾巴，溅湿了你的鼻尖。"],
+      "proud": ["{ten} lướt qua bàn tay đang chờ. Đến vòng thứ ba, một bên má mới vừa khéo chạm vào tay bạn.", "Twice {ten} glides past your waiting hand. On the third pass, a cheek grazes it by the merest chance.", "{ten}从你手边游过两回，第三回才像是碰巧让你摸到了脸颊。"],
+      "calm": ["Bạn vuốt má {ten} bên bóng trăng. Mặt nước chỉ gợn lên một vòng, rồi trăng lại tròn.", "You stroke the cheek of {ten} beside the moon’s reflection. One ripple passes and the moon is whole again.", "你在月影旁轻抚{ten}的脸颊。一圈涟漪散去，水里的月亮又圆了。"],
+      "curious": ["Má vừa chạm tay, {ten} đã nghiêng đầu ngắm hạt nước trên chiếc nhẫn ngọc của bạn.", "As its cheek meets your hand, {ten} tilts its head to study a bead of water on your jade ring.", "脸颊刚贴上你的手，{ten}便歪过头，细看玉戒上的水珠。"],
+      "loyal": ["Bạn ngồi thừ bên bờ từ lúc chiều tà. {ten} lặng lẽ ghé má vào tay bạn như mỗi lần thấy bạn buồn.", "You have sat on the bank since dusk. {ten} quietly slips a cheek into your palm, as it always does when you are sad.", "你从黄昏起就坐在岸边出神。{ten}像往常见你难过时那样，悄悄把脸贴进你手心。"]
+    },
+    "canh_thu": {
+      "gentle": ["{ten} thu cánh, ghé má vào tay bạn. Một làn gió ấm lướt qua kẽ tay rồi tan.", "{ten} folds its wings and nestles a cheek in your hand. A warm breeze slips between your fingers and fades.", "{ten}收起双翼，把脸颊贴进你手心。一缕暖风从指间悄然散去。"],
+      "playful": ["Bạn định nựng má {ten} thì một bên cánh bật ra che mặt. Vén cánh lên, bạn lại thấy bên má kia.", "As you reach for a cheek, {ten} hides behind one wing. You lift it to find the other cheek waiting.", "你正想捏捏{ten}的脸，它却展开一边翅膀遮住了脸。掀开一看，换了另一边脸颊。"],
+      "proud": ["Đậu trên đầu cành cao nhất, {ten} đợi bạn nhón chân mới chịu cúi xuống cho nựng má.", "From the highest twig, {ten} waits until you stand on tiptoe before dipping its cheek to your hand.", "{ten}停在最高的枝头，非等你踮起脚尖，才肯低头让你摸脸。"],
+      "calm": ["Bạn nựng má {ten} dưới mái hiên. Một giọt mưa đọng ở đầu cánh mãi chẳng rơi.", "You cup the cheek of {ten} under the eaves. A raindrop hangs perfectly still at the tip of one wing.", "你在檐下轻抚{ten}的脸颊。翼尖悬着一滴雨，久久不落。"],
+      "curious": ["Má {ten} kề sát tay bạn. Trong đôi mắt tròn xoe ấy, chiếc vòng bạc trên tay bạn cũng thành hai chiếc.", "{ten} presses a cheek to your hand. Your silver bracelet appears twice, once in each wide eye.", "{ten}把脸凑到你手边，睁圆了双眼。你腕上的银镯在它眼里映成了一对。"],
+      "loyal": ["Bạn vừa đưa tay ra, {ten} đã sà xuống cho nựng má. Cánh vẫn xòe chắn gió lạnh từ bên đèo.", "At the sight of your open hand, {ten} swoops down for a caress, wings spread against the cold wind from the pass.", "你一伸手，{ten}就飞下来让你摸脸，双翼还替你挡着山口的寒风。"]
+    }
+  },
+  "chin": {
+    "label": ["Gãi cằm", "Scratch chin", "挠下巴"],
+    "thu": {
+      "gentle": ["Bạn gãi nhẹ dưới cằm. {ten} lim dim, khẽ nâng đầu để tay bạn khỏi mỏi.", "As you scratch under the chin, {ten} lifts its head a little to spare your wrist, eyes half closed.", "你轻挠下巴，{ten}眯起眼，稍稍抬头，好让你的手腕省些力气。"],
+      "playful": ["Mỗi lần bạn dừng gãi, {ten} lại hích cằm vào tay bạn. Đến lần thứ ba, cả hai đã thuộc trò này.", "Each time you stop, {ten} nudges your hand with its chin. By the third round, you both know the game.", "你一停手，{ten}就拿下巴拱拱你的手。到了第三回，你俩已经配合得十分默契。"],
+      "proud": ["{ten} quay mặt đi khi bạn đưa tay tới. Vừa thấy bạn định rút tay, nó liền đặt cằm lên đó.", "{ten} looks away as you reach out. Just as you start to withdraw, a chin settles firmly into your palm.", "见你伸手，{ten}把脸扭到一边。你正要收手，它却稳稳地把下巴搁了上来。"],
+      "calm": ["Bạn gãi cằm cho {ten} theo nhịp mưa rơi. Mưa đã tạnh mà nó vẫn chưa buồn mở mắt.", "You scratch under the chin in time with the rain. Long after the last drop, {ten} still has its eyes closed.", "你和着雨声替{ten}挠下巴。雨都停了，它还懒得睁眼。"],
+      "curious": ["{ten} ngửa cằm, cố nhìn xem ngón tay nào đang gãi đúng chỗ. Càng ngửa, nó càng chẳng thấy gì.", "{ten} tips up its chin to see which finger found the perfect spot. The higher it tilts, the less it can see.", "{ten}仰起下巴，想看清是哪根手指挠得正好。偏偏仰得越高，越瞧不见。"],
+      "loyal": ["Vừa được gãi cằm, {ten} đã nhận ra vết xước trên tay bạn. Từ đó nó chỉ tựa vào tay lành.", "Halfway through a chin scratch, {ten} spots a scrape on your hand. From then on, it rests only on the other one.", "挠下巴时，{ten}瞧见你手上有道擦伤，便只肯靠在你没受伤的那只手上。"]
+    },
+    "nguoi": {
+      "gentle": ["{ten} khẽ nâng cằm. “Vẫn nhớ ta thích được gãi ở đâu à?” Giọng nói bỗng mềm đi.", "{ten} lifts their chin. “You still remember just where I like it?” Their voice softens.", "{ten}微微抬起下巴。“你还记得我喜欢挠哪儿呀？”声音也柔了下来。"],
+      "playful": ["Bạn mới gãi cằm được hai cái, {ten} đã bắt chước tiếng linh thú ngày trước, rồi tự bật cười.", "Two scratches in, {ten} imitates an old beast call and bursts out laughing at the sound.", "你才挠了两下，{ten}便学着从前的兽鸣叫了一声，自己先笑出了声。"],
+      "proud": ["{ten} giữ vẻ nghiêm trang suốt lúc bạn gãi cằm. “Ừm. Tay nghề cũng tạm.”", "{ten} keeps a solemn face through the entire chin scratch. “Hmm. Your technique will do.”", "{ten}始终板着脸让你挠下巴。“嗯，手法还算过得去。”"],
+      "calm": ["{ten} nhắm mắt đếm ba nhịp thở, rồi khẽ gật đầu. “Vừa đủ rồi, đa tạ.”", "{ten} closes their eyes for three breaths and nods. “Just enough. Thank you.”", "{ten}闭目数了三息，轻轻点头。“恰到好处，多谢。”"],
+      "curious": ["“Đổi qua bên trái một chút được không?” {ten} thử nghiêng cằm mấy lần, cuối cùng cũng tìm ra chỗ quen.", "“A little to the left?” After a few experimental tilts, {ten} finds the old sweet spot.", "“能往左挪一点吗？”{ten}试着偏了几次下巴，总算找到了熟悉的位置。"],
+      "loyal": ["{ten} kéo ghế ngồi thấp xuống cho vừa tay bạn. “Đường xa mỏi vai rồi, đừng với cao.”", "{ten} draws up a low stool so you can reach their chin. “Your shoulders ache from the journey. No need to stretch.”", "{ten}搬来矮凳坐下，方便你挠下巴。“赶路累了肩，就别抬那么高了。”"]
+    },
+    "ho_thu": {
+      "gentle": ["Bạn khẽ gãi dưới cằm {ten}. Một tiếng ư ử thật nhỏ rung qua lớp lông trắng, truyền đến tận đầu ngón tay.", "As you scratch the chin of {ten}, a soft trill travels through the white fur to your fingertips.", "你轻挠{ten}的下巴，一声细细的轻鸣穿过白绒，震得指尖微痒。"],
+      "playful": ["Bạn gãi cằm cho {ten}, chóp đuôi nó lại quét dưới cằm bạn. Hai bên cùng hắt hơi.", "You scratch under the chin of {ten}. A tail tip tickles yours in return. You both sneeze.", "你给{ten}挠下巴，它便拿尾尖扫你的下巴。两个喷嚏同时响了起来。"],
+      "proud": ["{ten} ngồi thẳng như tượng hồ tiên. Bạn vừa gãi đúng chỗ, một bên tai đã phản chủ mà run lên.", "{ten} sits as straight as a fox spirit carved in jade. One perfect scratch and a treacherous ear twitches.", "{ten}端坐如玉雕的狐仙。你才挠到痒处，一只不听话的狐耳就抖了抖。"],
+      "calm": ["Cằm {ten} nằm gọn trong tay bạn. Đốm hồ hỏa bên hiên thu nhỏ dần cho đến khi chỉ còn bằng hạt đậu.", "The chin of {ten} fits neatly in your palm. A wisp of foxfire by the eaves dwindles to the size of a bean.", "{ten}安静地把下巴搁在你掌心。檐下的狐火渐渐缩成了豆大的一点。"],
+      "curious": ["Bạn đổi tay gãi cằm. {ten} ngửi cả hai ống tay áo, quyết tìm bằng được bên nào còn vương mùi quế.", "You switch hands mid-scratch. {ten} sniffs both sleeves, intent on tracing a lingering scent of osmanthus.", "你换了只手挠下巴。{ten}把两边衣袖都嗅了个遍，非要找出哪一边沾了桂花香。"],
+      "loyal": ["{ten} gác cằm lên tay bạn, đuôi vẫn quét nhẹ từng chiếc lá ướt khỏi chỗ bạn ngồi.", "Chin in your hand, {ten} sweeps wet leaves from your seat one by one with a white tail.", "{ten}把下巴搭在你手上，白尾还在一下下替你扫去座旁的湿叶。"]
+    },
+    "ho_nguoi": {
+      "gentle": ["{ten} cúi đầu cho bạn gãi cằm. Nghe tiếng ngân khe khẽ, cả hai chợt nhớ đêm đầu bên bếp lửa.", "{ten} bows for a chin scratch. A familiar little trill takes you both back to your first night by the hearth.", "{ten}低头让你挠下巴。熟悉的轻鸣一响，你们都想起了初次围炉的那个夜晚。"],
+      "playful": ["Bạn vừa chạm cằm thì bóng {ten} tan thành đốm sáng. “Đoán xem ta ở đâu?” Tiếng cười vọng từ sau lưng.", "At a touch under the chin, the image of {ten} dissolves into sparks. “Guess where I am!” Laughter rings out behind you.", "刚碰到下巴，{ten}的身影就散成点点微光。“猜猜我在哪儿？”笑声却从背后传来。"],
+      "proud": ["“Là ta cho phép đấy.” {ten} ngẩng cằm. Bóng đuôi hồ ly trên vách đã vẫy từ lúc nào.", "“Only because I allow it.” {ten} raises their chin. On the wall, the shadow of a fox tail is already wagging.", "“是我准你挠的。”{ten}抬起下巴，墙上的狐尾影子早已摇了起来。"],
+      "calm": ["Bạn gãi cằm cho {ten} trong lúc chờ trà. Đôi tai trắng khẽ dựng lên đúng lúc nước sôi.", "You scratch under the chin of {ten} as the tea brews. White ears stand up at the first sound of boiling water.", "候茶时，你替{ten}挠了挠下巴。水声初沸，一双白狐耳恰好竖了起来。"],
+      "curious": ["“Lạ thật, gãi ở cằm mà tai lại động.” {ten} soi bóng dưới nước, nhờ bạn thử thêm lần nữa.", "“Odd. Scratch my chin and my ears move.” Studying the reflection in the water, {ten} asks you to try again.", "“怪了，挠的是下巴，动的却是耳朵。”{ten}对着水中倒影，请你再试一次。"],
+      "loyal": ["{ten} hạ cằm xuống tay bạn, một đốm hồ hỏa lặng lẽ bay ra soi sáng bậc thềm tối dưới chân bạn.", "As {ten} rests a chin on your hand, a wisp of foxfire drifts down to light the dark step at your feet.", "{ten}把下巴轻放在你手上，一点狐火悄悄飘下，照亮了你脚边昏暗的石阶。"]
+    },
+    "vay_thu": {
+      "gentle": ["Bạn gãi thật khẽ dưới cằm. {ten} nương theo đầu ngón tay, vừa đủ để bạn khỏi phải cúi thêm.", "A light scratch under the chin brings {ten} a little closer, sparing you a deeper bend over the water.", "你轻轻挠了挠下巴，{ten}便往前凑了些，免得你再俯身。"],
+      "playful": ["Cứ mỗi lần bạn gãi cằm, {ten} lại lùi một tấc. Bạn sắp với hụt thì nó quay ngoắt trở về.", "With every scratch under the chin, {ten} slips an inch away. Just out of reach, it darts right back.", "你每挠一下下巴，{ten}就退开一寸。眼看够不着了，它又倏地游了回来。"],
+      "proud": ["{ten} nâng cằm đón tay bạn, dáng vẻ đường hoàng như đang nhận một viên minh châu.", "{ten} lifts its chin for a scratch with all the dignity of a sovereign accepting a luminous pearl.", "{ten}微抬下巴让你挠，那份气度倒像是在受人进献夜明珠。"],
+      "calm": ["Bạn đỡ cằm {ten}, gãi chầm chậm. Bóng mây trôi qua hết mặt đầm mà tay bạn vẫn chưa rời.", "You cradle the chin of {ten} and scratch slowly. A cloud’s shadow crosses the pond before you lift your hand.", "你托着{ten}的下巴慢慢轻挠。云影飘过了整座池塘，你才收手。"],
+      "curious": ["Ngón tay gãi cằm khẽ rung theo tiếng đàn xa. {ten} lần theo nhịp ấy, tìm đến tận cổ tay áo.", "Your finger keeps time with a distant zither as you scratch under the chin. {ten} follows the rhythm all the way to your cuff.", "你挠着下巴，指尖随远处的琴声轻颤。{ten}追着这节拍，一直探到了你的袖口。"],
+      "loyal": ["Một hòn sỏi lăn xuống nước. {ten} rời tay bạn đi xem, lát sau mới trở về cho gãi cằm tiếp.", "A pebble tumbles into the water. {ten} goes to investigate before returning for another scratch under the chin.", "一颗石子滚进水里。{ten}先去探了探动静，才回来让你接着挠下巴。"]
+    },
+    "canh_thu": {
+      "gentle": ["Bạn gãi dưới cằm {ten} một lát. Nó thả lỏng đôi cánh, tựa hẳn vào tay bạn.", "As you scratch beneath its chin, {ten} gradually settles its full weight on your arm.", "你轻挠着{ten}的下巴，它渐渐放松下来，安稳地倚在你臂上。"],
+      "playful": ["Cứ gãi đúng chỗ, {ten} lại vỗ cánh một cái. Chẳng mấy chốc, thư trên bàn đã bay tứ tung.", "Every time you find the sweet spot under its chin, {ten} beats its wings. Soon your letters are everywhere.", "每挠到下巴最舒服的地方，{ten}就扑一下翅膀。没一会儿，桌上的信笺便飞得到处都是。"],
+      "proud": ["{ten} đứng nghiêm trên giá gỗ, cằm hơi hếch. Bạn thử dừng tay, cái cằm ấy lại nhích lên thêm chút nữa.", "{ten} stands tall on the wooden perch, chin raised. When you stop scratching, the chin rises a little higher.", "{ten}端端正正地立在木架上，下巴微扬。你一停手，那下巴便又抬高了些。"],
+      "calm": ["Bạn gãi cằm {ten} theo nhịp võng đung đưa. Đôi cánh khép dần trước cả khi bạn thấy buồn ngủ.", "You scratch the chin of {ten} in time with the hammock’s sway. Both wings fold in before you feel the first tug of sleep.", "你随着吊床摇晃的节奏轻挠{ten}的下巴。你还没犯困，那双翅膀就已经慢慢合上了。"],
+      "curious": ["Nghe chuông trên tay áo reo, {ten} xoay đầu tìm tiếng động. Bạn đành đổi tay gãi cằm cho nó xem.", "A bell rings at your cuff and {ten} turns to find the sound. You switch hands so it can inspect the bell as you scratch.", "听见袖口铃响，{ten}扭头去找。你只好换只手挠下巴，好让它看个明白。"],
+      "loyal": ["Cánh tay cầm kiếm còn hơi run. {ten} đáp lên lan can sát bên, vừa tầm để bạn gãi cằm bằng tay kia.", "Your sword arm still trembles. {ten} lands on the rail beside you, close enough for a chin scratch with your other hand.", "你握剑的手臂还在发颤。{ten}落在身旁的栏杆上，刚好让你用另一只手给它挠下巴。"]
+    }
+  },
+  "belly": {
+    "label": ["Xoa bụng", "Rub belly", "揉揉肚子"],
+    "thu": {
+      "gentle": ["{ten} nằm nghiêng cho bạn xoa bụng. Thấy tay bạn chậm lại, nó cũng thả lỏng mình theo.", "{ten} settles on one side for a belly rub, relaxing as your strokes slow.", "{ten}侧过身让你揉肚子。你的手慢下来，它也跟着放松了。"],
+      "playful": ["Bạn vừa xoa bụng, {ten} đã lăn sang bên. Bạn đổi chỗ, nó lại lăn về đúng chỗ cũ.", "At the first belly rub, {ten} rolls aside. You move closer and it rolls right back.", "你刚揉了一下肚子，{ten}就滚到一旁。你才挪过去，它又滚回了原处。"],
+      "proud": ["{ten} nhìn quanh một lượt, chắc chắn chẳng ai trông thấy mới chịu ngửa bụng lên.", "{ten} takes a long look around. Only when no one is watching does it offer its belly.", "{ten}环顾一圈，确定四下无人，才肯把肚子亮给你。"],
+      "calm": ["Dưới tay bạn, bụng {ten} phập phồng đều đặn. Chẳng mấy chốc bạn cũng thở cùng nhịp.", "The belly beneath your hand rises and falls steadily. Before long you are breathing in time with {ten}.", "掌下，{ten}的肚子平稳地起伏。不一会儿，你的呼吸也跟上了它的节奏。"],
+      "curious": ["Bạn xoa một vòng, bụng {ten} bỗng réo vang. Nó cúi xuống tìm nơi vừa phát ra tiếng động.", "One little circle and the belly of {ten} rumbles. It looks down to find the source of the noise.", "你才揉了一圈，{ten}的肚子就咕噜一响。它低下头，四处找那声响的来处。"],
+      "loyal": ["Nghe bạn ho, {ten} ngừng đón cái xoa bụng, dịch sang phía đầu gió che cho bạn.", "When you cough, {ten} gives up a belly rub to shelter you from the wind.", "听你咳了一声，{ten}顾不上让你揉肚子，挪到上风处替你挡风。"]
+    },
+    "nguoi": {
+      "gentle": ["Sau bữa cơm, {ten} nhờ bạn xoa bụng qua lớp áo. “Đỡ nhiều rồi. Lần sau ta sẽ ăn chậm hơn.”", "After supper, {ten} asks for a belly rub over the robe. “Much better. I'll eat slower next time.”", "饭后，{ten}请你隔着衣衫揉揉肚子。“好多了，下次我一定慢点吃。”"],
+      "playful": ["{ten} nhờ bạn xoa bụng sau bữa điểm tâm, rồi giả giọng nghiêm nghị. “Hình như vẫn còn chỗ cho một cái bánh!”", "After breakfast, {ten} asks for a belly rub, then solemnly announces, “Still room for one more bun!”", "早饭后，{ten}请你揉揉肚子，随后一本正经地说：“好像还装得下一个包子！”"],
+      "proud": ["“Chẳng qua hôm nay bánh ngon quá.” {ten} xin bạn xoa bụng một lát rồi lặng lẽ đậy nắp hộp bánh.", "“The cakes were unusually good today.” {ten} asks for a brief belly rub and quietly closes the cake box.", "“只怪今天的糕点太香。”{ten}请你帮忙揉了揉肚子，默默盖上了食盒。"],
+      "calm": ["{ten} đặt tay lên bụng, ra hiệu cho bạn xoa theo ba vòng thật chậm. “Thế là được rồi.”", "{ten} rests a hand on their stomach and guides you through three slow circles. “That's just right.”", "{ten}把手放在腹前，示意你慢慢揉上三圈。“这样正好。”"],
+      "curious": ["{ten} nhờ bạn xoa bụng qua áo, vừa xoa vừa hỏi. “Sao khi Hóa Hình, bụng đói lại kêu to hơn nhỉ?”", "As you rub their belly through the robe, {ten} wonders aloud, “Why does hunger sound louder in human form?”", "{ten}请你隔着衣衫揉揉肚子，好奇地问：“怎么化形后，饿起来叫得更响了？”"],
+      "loyal": ["{ten} nhờ bạn xoa bụng cho đỡ no, tay vẫn đẩy đĩa bánh sang phía bạn. “Phần ngon nhất ta để dành đấy.”", "Full from supper, {ten} asks for a belly rub and slides the plate your way. “I saved you the best piece.”", "{ten}吃得有些撑，央你揉揉肚子，还把糕碟推向你。“最好吃的那块给你留着呢。”"]
+    },
+    "ho_thu": {
+      "gentle": ["{ten} lăn ra thảm cỏ, phơi một dải lông bụng trắng bông. Bạn xoa đến đâu, đuôi hồ ly duỗi dài đến đó.", "{ten} rolls into the grass, showing a snowy belly. With every stroke the fox tail stretches a little farther.", "{ten}往草地上一滚，露出雪白的肚皮。你每揉一下，狐尾便舒展一分。"],
+      "playful": ["Bạn vừa định xoa bụng, {ten} đã phủ đuôi lên che kín. Dưới lớp lông trắng, cái bụng rung lên vì cười.", "Just as you reach out, {ten} hides its belly under a tail. The white fluff shakes with silent laughter.", "你正要揉肚子，{ten}却把尾巴往上一盖。白绒底下，肚皮笑得一颤一颤。"],
+      "proud": ["{ten} vẫn ngẩng đầu đầy kiêu hãnh khi bạn xoa bụng. Chỉ tiếc một cọng cỏ đã dính lên chóp mũi.", "{ten} holds its head high throughout the belly rub. A blade of grass on the tip of its nose spoils the effect.", "让你揉肚子时，{ten}仍骄傲地昂着头。可惜鼻尖上还粘着一根草。"],
+      "calm": ["Bạn xoa bụng cho {ten} dưới gốc lê. Một cánh hoa rơi lên lớp lông trắng, theo hơi thở nhấp nhô.", "You rub the belly of {ten} under a pear tree. A petal lands on white fur and rides each breath.", "梨树下，你替{ten}揉着肚子。花瓣落在白绒上，随着呼吸一起一伏。"],
+      "curious": ["Mỗi vòng tay bạn xoa trên bụng, {ten} lại dùng chóp đuôi vẽ thử một vòng tròn lên cát.", "For each circle you trace on its belly, {ten} tries to draw another in the sand with the tip of its tail.", "你在肚皮上揉一圈，{ten}就试着用尾尖在沙地上画一个圆。"],
+      "loyal": ["{ten} nằm ngửa cho bạn xoa bụng, chiếc đuôi xù vẫn lót dưới khuỷu tay bạn như một chiếc gối.", "{ten} rolls over for a belly rub, tucking a fluffy tail under your elbow as a cushion.", "{ten}仰身让你揉肚子，蓬松的狐尾还垫在你肘下，像只软枕。"]
+    },
+    "ho_nguoi": {
+      "gentle": ["{ten} nhờ bạn xoa bụng qua áo sau bữa cơm. Đôi tai trắng dịu dần, một tiếng cảm ơn khẽ như gió.", "After supper, {ten} asks for a belly rub over the robe. White ears relax with a whispered word of thanks.", "饭后，{ten}请你隔衣揉揉肚子。白狐耳渐渐放松，一声道谢轻得像风。"],
+      "playful": ["“Xoa bụng giúp ta với.” {ten} vừa dứt lời, một chiếc bánh giấu trong đuôi đã lăn ra. Cả hai cùng phá lên cười.", "“Could you rub my belly?” A bun rolls out of the tail of {ten} right on cue. You both burst out laughing.", "“帮我揉揉肚子吧。”{ten}话音刚落，狐尾里就滚出一个包子。你们一齐笑出了声。"],
+      "proud": ["{ten} nhờ bạn xoa bụng, quả quyết chỉ ăn đúng một miếng. Vụn bánh trên cả hai tai lại kể chuyện khác.", "{ten} asks for a belly rub, insisting it was only one bite. Crumbs on both fox ears tell a different story.", "{ten}请你揉揉肚子，坚称自己只吃了一口。两只狐耳上的糕屑却另有说法。"],
+      "calm": ["Bạn xoa bụng qua lớp áo theo nhịp {ten} đếm. Đếm đến mười, chiếc đuôi trắng cũng vừa cuộn tròn.", "You rub slow circles over the robe while {ten} counts. At ten, the white tail completes a perfect curl.", "你隔着衣衫轻揉，{ten}慢慢数着。数到十时，白尾也恰好盘成了一个圆。"],
+      "curious": ["{ten} xin bạn xoa bụng, mắt nhìn đốm hồ hỏa đang xoay theo tay bạn. “Đổi chiều xem nó có theo không?”", "As you rub their belly, {ten} watches a foxfire wisp circle with your hand. “Will it follow if you reverse?”", "{ten}请你揉揉肚子，盯着随手势打转的狐火。“换个方向，它也会跟着转吗？”"],
+      "loyal": ["Mới nhờ bạn xoa bụng được một lúc, {ten} đã dựng tai nghe tiếng nước. “Ấm trà của bạn sôi rồi kìa.”", "A moment into the belly rub, the ears of {ten} perk up. “Your kettle's boiling.”", "才请你揉了一会儿肚子，{ten}便竖起狐耳。“听，你的茶水烧开了。”"]
+    },
+    "vay_thu": {
+      "gentle": ["Bạn luồn tay xuống nước, vuốt nhẹ dọc mép bụng. {ten} chậm lại cho tay bạn theo kịp.", "You reach into the water to stroke along the side of its belly. {ten} slows so that your hand can keep up.", "你把手探进水里，轻抚腹侧。{ten}放慢了游速，好让你的手跟上。"],
+      "playful": ["{ten} lướt bụng qua lòng tay bạn rồi vòng lại. Lần này còn kéo theo cả một chiếc lá sen con.", "{ten} skims belly-first over your palm and circles back, trailing a tiny lotus leaf this time.", "{ten}用肚皮轻擦过你的手掌，兜了一圈回来，还带来了一片小荷叶。"],
+      "proud": ["{ten} chọn đúng phiến đá bạn đang ngồi để bơi ngang. Bạn tranh thủ vuốt bụng một cái, nó mới chịu đi.", "Of all the rocks, {ten} swims past the one you sit on. Only after a stroke along the belly does it move on.", "{ten}偏要游到你坐的那块石头旁，等你顺手摸了摸肚子才肯走。"],
+      "calm": ["Nước trong đến thấy cả sỏi. Bạn xoa nhẹ bên bụng {ten}, đếm từng vệt nắng trôi qua mu bàn tay.", "In water clear down to the pebbles, you rub the flank of {ten} and count the streaks of sunlight crossing your hand.", "水清见底。你轻揉{ten}的腹侧，数着从手背掠过的道道日光。"],
+      "curious": ["Bạn vừa xoa bụng vừa vẽ vòng tròn dưới nước. {ten} quay đầu nhìn mãi những bọt khí lọt qua kẽ tay.", "You trace circles along the belly underwater. {ten} turns to watch the bubbles escaping between your fingers.", "你在水下沿着肚皮轻轻画圈，{ten}回头盯着指缝间冒出的一串小泡。"],
+      "loyal": ["Dòng nước xiết bỗng dịu đi. {ten} đã chọn chỗ khuất sau tảng đá, chờ bạn thả tay xuống xoa bụng.", "The current eases behind a boulder. {ten} has found a sheltered spot there and waits for you to reach down for a belly rub.", "巨石后水流缓了下来。{ten}早已挑好这处避水的地方，等着你伸手来揉肚子。"]
+    },
+    "canh_thu": {
+      "gentle": ["Bạn luồn hai ngón tay dưới mép cánh khép, xoa nhẹ bên bụng. {ten} nhích lại gần thêm một chút.", "You slip two fingers just beneath a folded wing to rub the side of its belly. {ten} edges closer.", "你把两指轻轻探到收起的翼缘下，揉了揉腹侧。{ten}又往你身边挪了挪。"],
+      "playful": ["Vừa được xoa bụng, {ten} đã dang cánh lấy thăng bằng. Luồng gió ấy cuốn cả chiếc khăn buộc tóc của bạn đi.", "As you rub its belly, {ten} spreads both wings for balance. The gust sends your hair ribbon flying.", "你一揉肚子，{ten}就张开双翼稳住身子。那阵风连你的发带都吹跑了。"],
+      "proud": ["{ten} chỉ hé cánh vừa đủ cho bạn xoa bên bụng. Có tiếng người ngoài sân, đôi cánh lập tức xếp ngay ngắn.", "{ten} lifts a wing just enough for a belly rub. At the sound of voices in the courtyard, both wings snap neatly into place.", "{ten}只把翅膀抬起一点，刚好让你揉到腹侧。院里一有人说话，双翼立刻收得整整齐齐。"],
+      "calm": ["Bạn đặt tay bên bụng {ten}, xoa chậm theo từng nhịp thở. Tiếng gió trên lầu nghe cũng đều hơn.", "You rub the belly of {ten} in time with each breath. Even the wind around the tower seems to find the rhythm.", "你顺着{ten}呼吸的起伏轻揉腹侧，楼头的风声仿佛也跟着匀了起来。"],
+      "curious": ["{ten} cúi nhìn hai ngón tay đang xoa bụng mình. Bạn đổi chiều, cái đầu nhỏ cũng nghiêng theo.", "{ten} peers down at the two fingers rubbing its belly. When you reverse direction, that little head tilts the other way.", "{ten}低头看着你揉肚子的两根手指。你换个方向，那小脑袋也跟着歪向了另一边。"],
+      "loyal": ["Xoa bụng {ten} xong, bạn định rút tay về. Một bên cánh khẽ phủ lên mấy ngón tay lạnh cóng của bạn.", "You finish the belly rub and start to pull away. {ten} gently covers your frozen fingers with one wing.", "你给{ten}揉完肚子，正要收手，一边翅膀轻轻盖住了你冻僵的手指。"]
+    }
+  },
+  "tease": {
+    "label": ["Trêu chọc", "Tease", "逗一逗"],
+    "thu": {
+      "gentle": ["Bạn giả vờ tìm mãi chẳng thấy {ten}. Nó khẽ chạm vào tay bạn, chỉ sợ bạn lo thật.", "You pretend you've lost sight of {ten}. A soft nudge at your hand makes sure you aren't truly worried.", "你装作怎么也找不到{ten}。它怕你真着急，轻轻碰了碰你的手。"],
+      "playful": ["Bạn giấu chiếc lá sau lưng. {ten} lẻn ra sau, tha luôn cả lá lẫn dây buộc tóc của bạn.", "You hide a leaf behind your back. {ten} slips round and makes off with both the leaf and your hair ribbon.", "你把叶子藏到身后。{ten}悄悄绕过去，连叶子带你的发带一并叼走。"],
+      "proud": ["Bạn giả tiếng gọi của {ten}. Nó lườm bạn một cái rồi cất tiếng thật, chậm rãi như đang dạy học trò.", "You mimic the call of {ten}. After a pointed look, it gives the real call, slowly, as if teaching a pupil.", "你学着{ten}的叫声逗它。它斜睨你一眼，慢慢示范了一遍，活像在教徒弟。"],
+      "calm": ["Bạn đưa cọng cỏ qua lại trước mặt {ten}. Nó đợi đến lúc bạn mỏi tay mới khẽ chạm vào đầu cỏ.", "You wave a grass stem back and forth. Only when your arm tires does {ten} tap the tip.", "你拿草茎在{ten}面前晃来晃去。它等你手都酸了，才轻轻碰了碰草尖。"],
+      "curious": ["Bạn giấu tiếng chuông trong tay áo. {ten} lần theo âm thanh, soi kỹ cả hai cổ tay bạn.", "You hide a chime up your sleeve. Following the sound, {ten} carefully inspects both wrists.", "你把铃声藏进袖中。{ten}循声而来，仔仔细细地查看了你的两只手腕。"],
+      "loyal": ["Bạn giả vờ rẽ sang lối khác. {ten} lập tức vòng lên trước, kiên nhẫn dẫn bạn về đường quen.", "You pretend to take a wrong turn. {ten} circles ahead at once and patiently guides you back.", "你故意拐上岔路。{ten}立刻绕到前头，耐心地把你领回熟悉的小径。"]
+    },
+    "nguoi": {
+      "gentle": ["Bạn gọi nhầm tên một lần. {ten} cười hiền. “Ta biết bạn trêu mà. Gọi lại cho đúng nào.”", "You deliberately call the wrong name. {ten} smiles gently. “I know you're teasing. Let's hear it properly.”", "你故意叫错了名字。{ten}温和一笑。“知道你在逗我，再好好叫一声吧。”"],
+      "playful": ["Bạn giấu quân cờ của {ten}. Đến lúc cúi xuống, bạn mới biết cả bàn cờ đã bị xoay ngược.", "You pocket a stone from {ten}. When you look down again, the entire board has been turned around.", "你悄悄藏起{ten}的一枚棋子。等你低头，整张棋盘都被掉了个头。"],
+      "proud": ["Bạn chắp tay gọi một tiếng “tiền bối”. {ten} thản nhiên chìa tay. “Vậy lễ bái sư đâu?”", "You bow and address {ten} as “Senior.” An open hand appears. “And my teaching fee?”", "你拱手唤了声“前辈”。{ten}从容伸手。“那拜师礼呢？”"],
+      "calm": ["Bạn lén đổi chỗ hai chén trà. {ten} nhấp một ngụm, mỉm cười. “Cả hai đều là của ta mà.”", "You secretly swap the teacups. {ten} takes a sip and smiles. “They're both mine.”", "你偷偷对调了两只茶盏。{ten}抿了一口，微微一笑。“两盏本来都是我的。”"],
+      "curious": ["Bạn làm đồng xu biến mất giữa hai tay. {ten} quên cả giận dỗi, nhất quyết đòi học cho bằng được.", "You make a coin vanish between your hands. {ten} forgets to protest and insists you teach the trick.", "你让铜钱在两手间消失。{ten}顾不上嗔怪，一心要学会这招。"],
+      "loyal": ["Bạn nói đùa sẽ lên đường một mình. {ten} chỉ tay ra cửa. “Ta đã gói hành lý cho cả hai rồi.”", "You joke about travelling alone. {ten} points to the door. “I've already packed for two.”", "你笑说这趟要独行。{ten}朝门口一指。“两个人的行囊，我都收拾好了。”"]
+    },
+    "ho_thu": {
+      "gentle": ["Bạn giả vờ bị đuôi hồ ly quét ngã. {ten} vội cúi xuống dụi mũi vào má bạn, mãi đến khi bạn cười mới yên tâm.", "You pretend a fox tail knocked you over. {ten} nuzzles your cheek anxiously until you laugh.", "你假装被狐尾扫倒。{ten}急忙低头用鼻尖蹭你的脸，直到你笑了才安心。"],
+      "playful": ["Bạn huýt sáo trêu {ten}. Bụi trúc bỗng vang lên bốn tiếng sáo đáp lại, còn chính chủ thì đang ngậm đuôi giả ngủ.", "You whistle at {ten}. Four whistles answer from the bamboo while the culprit feigns sleep with a tail between its teeth.", "你吹了声口哨逗{ten}。竹丛里竟回了四声，正主却叼着尾巴装睡。"],
+      "proud": ["Bạn gọi đùa “cún con”. {ten} ngoảnh mặt, dùng đuôi xóa sạch dấu chân bạn vừa vẽ trên cát.", "You call {ten} a pup. With a regal turn, the fox sweeps your drawing from the sand with its tail.", "你故意喊了声“小狗”。{ten}扭过脸，一尾巴抹掉了你刚在沙地上画的脚印。"],
+      "calm": ["Bạn đếm đuôi rồi cố ý đếm sai. {ten} bình thản cuộn đuôi lại thành một búi trắng. Giờ thì dễ đếm rồi.", "You deliberately lose count of the tails. {ten} calmly curls all that white fluff into one neat bundle. Much easier.", "你数狐尾时故意数错。{ten}不慌不忙地把白尾盘成一团。这下好数了。"],
+      "curious": ["Bạn vẽ một con hồ ly bằng bóng tay. {ten} chui ra sau tấm màn, ngơ ngác đi tìm người bạn mới.", "You make a fox with your shadow. {ten} slips behind the screen, puzzled to find no new playmate there.", "你用手影变出一只狐狸。{ten}钻到屏风后，茫然地找起了新玩伴。"],
+      "loyal": ["Bạn trốn sau gốc tùng, để lộ vạt áo. {ten} giả vờ tìm khắp nơi, nhưng đuôi đã quấn lấy gấu áo từ lâu.", "You hide behind a pine with your hem showing. {ten} makes a show of searching, tail already curled around your robe.", "你藏在松树后，露出一角衣摆。{ten}装模作样地四处找你，尾巴却早就勾住了你的衣角。"]
+    },
+    "ho_nguoi": {
+      "gentle": ["Bạn bảo trên tai {ten} còn dính tuyết. “Biết là bạn trêu, nhưng cứ phủi giúp ta đi.” Đôi tai trắng khẽ nghiêng về phía bạn.", "You claim there is snow on one ear. “I know you're teasing. Brush it off anyway.” {ten} tilts two white ears your way.", "你说{ten}耳上还沾着雪。“知道你在逗我，还是替我拂一下吧。”一双白耳向你偏了过来。"],
+      "playful": ["Bạn gọi {ten} từ sau lưng. Ba bóng hồ ly cùng ngoảnh lại hỏi “Gọi ta à?”, còn người thật đã đứng ngay cạnh bạn.", "You call out to {ten}. Three fox illusions turn and ask, “Me?” The real one is already at your side.", "你从背后唤了声{ten}。三道狐影同时回头问“叫我吗？”，本人却早已站在你身旁。"],
+      "proud": ["Bạn tôn {ten} làm Hồ Tiên Đại Nhân. “Miễn lễ. Hôm nay bổn tiên muốn ăn thêm hai chiếc bánh quế.”", "You hail {ten} as the great Fox Immortal. “Rise. This immortal desires two more osmanthus cakes.”", "你尊称{ten}为狐仙大人。“免礼。本仙今日还想再吃两块桂花糕。”"],
+      "calm": ["Bạn lén đặt một chiếc lá lên tai {ten}. Người ấy cứ thế uống hết chén trà rồi mới hỏi. “Còn chiếc bên kia đâu?”", "You put a leaf on one fox ear. {ten} finishes a whole cup of tea before asking, “And one for the other ear?”", "你悄悄把一片叶子搁在{ten}的狐耳上。对方喝完一盏茶才问：“另一边的呢？”"],
+      "curious": ["Bạn đố {ten} tìm chiếc chuông giấu kín. Hai tai hồ ly xoay hai hướng. “Khoan, để ta thử nhắm mắt nghe.”", "You challenge {ten} to find a hidden bell. Two fox ears swivel apart. “Wait. Let me listen with my eyes closed.”", "你让{ten}找出藏好的铃铛。两只狐耳各转一边。“等等，让我闭上眼睛听听。”"],
+      "loyal": ["Bạn hỏi đùa có nhận ra mình giữa trăm ảo ảnh không. {ten} khẽ cười. “Chỉ cần nghe tiếng bước chân là đủ.”", "You ask if {ten} could pick you out of a hundred illusions. A smile. “I'd know your footsteps anywhere.”", "你笑问{ten}能否从百道幻影中认出你来。对方轻笑。“听脚步就够了。”"]
+    },
+    "vay_thu": {
+      "gentle": ["Bạn thả một cánh đào trêu {ten}. Cánh hoa theo làn sóng nhỏ trôi về đậu ngay giữa hai tay bạn.", "You float a peach blossom petal out to tease {ten}. A little wave carries it right back into your hands.", "你放了一瓣桃花去逗{ten}。小小的水浪把花瓣又送回了你掌中。"],
+      "playful": ["Bạn gõ hai tiếng lên mạn thuyền. {ten} đáp lại bằng ba tiếng quẫy nước rồi lặn mất tăm.", "You tap twice on the side of the boat. {ten} answers with three splashes and vanishes beneath the surface.", "你在船舷上轻叩两声，{ten}回了三声水响，转眼就潜没了。"],
+      "proud": ["Chiếc thuyền lá trôi qua, {ten} chẳng buồn đuổi. Bạn vừa bảo nó thua, thuyền đã xoay tít giữa đầm.", "{ten} lets your leaf boat drift past. The moment you declare victory, the boat starts spinning in mid-pond.", "小叶舟漂过，{ten}连追都懒得追。你刚说它输了，叶舟就在池心打起了转。"],
+      "calm": ["Bạn khua bóng cành trúc trên mặt nước. {ten} đợi bóng đứng yên mới chạm nhẹ vào ngọn trúc thật.", "You dance a bamboo shadow across the water. {ten} waits for it to settle, then touches the real twig.", "你在水面晃动竹影。{ten}等影子静了，才轻轻碰了碰真正的竹梢。"],
+      "curious": ["Bạn dùng gương đồng hắt một đốm sáng xuống đầm. {ten} bỏ đốm sáng, lần thẳng đến chiếc gương.", "You cast a spot of light on the pond with a bronze mirror. {ten} ignores the spot and heads straight for the mirror.", "你用铜镜在池面映出一个光点。{ten}撇下光点，径直寻到了镜子跟前。"],
+      "loyal": ["Bạn giả vờ đánh rơi dây buộc tóc. {ten} đã đẩy nó sát bờ trước khi bạn kịp bật cười.", "You pretend to drop your hair ribbon. Before a laugh escapes you, {ten} has nudged it back to shore.", "你假装失手掉了发带。还没等你笑出声，{ten}就把它推回了岸边。"]
+    },
+    "canh_thu": {
+      "gentle": ["Bạn thả một con hạc giấy. {ten} nhịp cánh thật khẽ, nâng hạc bay qua bậc cửa.", "You launch a paper crane. With the gentlest beat of its wings, {ten} lifts it over the threshold.", "你放飞一只纸鹤。{ten}轻轻振翅，托着纸鹤越过了门槛。"],
+      "playful": ["Bạn nấp sau rèm trêu {ten}. Bóng cánh vụt qua bên trái, tiếng gọi lại vang lên bên phải.", "You hide behind a curtain to tease {ten}. A winged shadow darts past on the left and a call rings out on the right.", "你躲在帘后逗{ten}。翅影从左侧一闪而过，叫声却从右边传来。"],
+      "proud": ["Bạn thách {ten} đuổi kịp chiếc diều. Nó bay thẳng lên cao, thảnh thơi đợi diều đuổi kịp mình.", "You challenge {ten} to catch your kite. It soars straight up and leisurely waits for the kite to catch up instead.", "你激{ten}去追风筝。它直上云霄，反倒悠然等着风筝来追它。"],
+      "calm": ["Bạn tung nắm lá khô. {ten} đợi đến chiếc cuối cùng mới cất cánh, đón gọn nó trên lưng.", "You toss a handful of dry leaves. {ten} waits for the very last one, then takes flight and catches it on its back.", "你扬起一捧枯叶。{ten}等到最后一片才振翅而起，稳稳地用背接住了它。"],
+      "curious": ["Bạn xếp tay thành bóng một đôi cánh trên vách. {ten} bay qua bay lại trước đèn, thử ghép bóng mình vào đó.", "You make a pair of wings on the wall with your hands. {ten} flies past the lamp again and again, trying to fit its shadow to yours.", "你用双手在墙上比出一对翅膀。{ten}在灯前来回飞，试着让自己的影子和它重合。"],
+      "loyal": ["Bạn giả tiếng huýt gọi từ sau gốc tùng. {ten} chẳng hề mắc lừa, vẫn bay một vòng về đậu đúng vai bạn.", "You disguise your whistle behind a pine. Unfooled, {ten} circles once and lands on your shoulder as always.", "你躲在松树后换了个哨音。{ten}才不上当，绕了一圈，照旧落在你肩头。"]
+    }
+  }
+}
