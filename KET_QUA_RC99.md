@@ -22,10 +22,10 @@ Ngày 29/12/2026 · game 0.3.6a · mod `2.0.0-beta.2-rc.99` · phần chính do 
 
 ## Đã kiểm
 - **Game thật 0.3.6a, Chrome máy tính, trang thử tách riêng, save 114 linh thú, tiếng Việt:**
-  - Nhận thưởng bằng nút thật ở mốc 10 lượt. Tu vi đầy: +6.900 rồi +3.200 linh thạch. Chưa đầy: +589 tu vi và 810 linh thạch, rồi +280 tu vi. Đan dược, Ma ấn, Tà ô đều khớp phép tính, mốc đã nhận trước đó không trả lại.
+  - Nhận thưởng bằng nút thật ở mốc 10 lượt. Tu vi đầy: +6.900 rồi +3.200 linh thạch. Chưa đầy: +589 tu vi và 810 linh thạch, rồi +280 tu vi. Đan dược, Ma ấn, Tà ô đều khớp phép tính, phần cố định đã nhận trước đó không trả lần hai.
   - Bốn tương tác trên 8 loài: 6 con nhận đúng 2 lượt rồi dừng, 2 ấu thú bị từ chối.
   - Gợi ý công pháp mở 69 môn cho linh căn Băng, làm mới mất khoảng 0,1 giây.
-  - Bốn nút hiện đúng ở Ngự Linh → 🐾 Tiên Tài và Ngự Thú & Họa Quyển, dòng lý do hiện đúng cho ấu thú và con mất hiện thân.
+  - Bốn nút hiện đúng ở trang Ngự Thú & Họa Quyển. Dòng lý do hiện đúng cho ấu thú (trang đó) và con mất hiện thân (Ngự Linh → 🐾 Tiên Tài).
   - Mod báo 0 lỗi.
 - **Mô phỏng:** toàn bộ bộ kiểm thử, gồm 6 bài mới của ChatGPT và `test_rc99_tu_vi_day.cjs`.
 
