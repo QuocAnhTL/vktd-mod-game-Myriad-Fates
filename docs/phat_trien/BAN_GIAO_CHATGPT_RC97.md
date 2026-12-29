@@ -1,4 +1,4 @@
-# Bàn giao cho ChatGPT · nền RC97 (29/12/2026, game 0.3.6a)
+# Bàn giao cho ChatGPT · nền RC99 (29/12/2026, game 0.3.6a)
 
 Gói này là mã nguồn đầy đủ của mod **Vạn Kiếp · Tiên Duyên** (`van_kiep_tien_tai`), trùng nhánh `main` trên GitHub `QuocAnhTL/vktd-mod-game-Myriad-Fates`. ChatGPT làm một số phần, gửi lại phần đã đổi, Claude ghép, tối ưu, thử trong game thật rồi phát hành.
 
@@ -16,6 +16,10 @@ Gói này là mã nguồn đầy đủ của mod **Vạn Kiếp · Tiên Duyên*
 ## 2. Các phần có thể nhận
 Chủ mod chọn phần nào thì làm phần đó. Xếp theo phiếu khảo sát 20 người (29/12).
 
+> **Đã xong (RC99):** phần A và B dưới đây, Tế Ma Thần có tâm trạng, thưởng tự chọn. Đừng làm lại. **Lấy RC99 làm nền**, không dựng lại từ bản cũ. Tranh mới theo `docs/phat_trien/QUY_TAC_TRANH.md`.
+> - Thưởng tu vi phải xét trường hợp tu vi đã đầy: game không cộng gì và không báo lỗi. Dùng `rc37Ritual.full(tt,nv)` như hai nghi thức hiện có.
+> - Nút bị khóa thì ghi lý do, không giấu lặng lẽ.
+>
 > **Đã xong (RC98):** tương tác và Song Tu không giới hạn với Đạo Lữ. Từ RC98, `processPetInteraction` tách lời kể sang `describePetInteraction`; phần A viết mã thì sửa ở đó. **Lấy `main` mới nhất trên GitHub làm nền**, đừng dùng lại gói RC97.
 
 ### A. Bốn tương tác mới cho linh thú: nựng má, gãi cằm, xoa bụng, trêu chọc
