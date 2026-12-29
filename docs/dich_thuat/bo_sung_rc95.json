@@ -1,0 +1,128 @@
+[
+ [
+  "Bí tịch nhận về nằm trong túi. Mở Nhân vật, đặt lên lưới Kinh mạch như công pháp thường. Cũng có thể gặp ở hắc thị tà phái hoặc trên người tà tu.",
+  "Manuals you receive go into your bag. Open Character and place them on the Meridians grid like any technique. They can also turn up at heterodox black markets or on heterodox cultivators.",
+  "所得秘籍放入背包。打开人物界面，像普通功法一样放到经脉格上。邪派黑市或邪修身上也可能出现。",
+  0
+ ],
+ [
+  "Trên Kinh Mạch: {names}.",
+  "On the Meridians: {names}.",
+  "经脉上：{names}。",
+  1
+ ],
+ [
+  "Chưa đặt tà công nào lên Kinh Mạch.",
+  "No heterodox art is placed on the Meridians yet.",
+  "经脉上尚未放置任何邪功。",
+  0
+ ],
+ [
+  "Chưa ở Tà Mạch nên sát ý và phản phệ không tính.",
+  "You are not on the Heterodox Path, so killing intent and backlash do not apply.",
+  "未入邪道，杀意与反噬不计。",
+  0
+ ],
+ [
+  "Đặt được cả ba môn; sát ý và phản phệ chỉ tính môn nặng nhất. Mỗi ba năm nhận một bí tịch.",
+  "All three can be placed; killing intent and backlash count only the heaviest one. One manual every three years.",
+  "三门可同时放置；杀意与反噬只计最重的一门。每三年可得一本秘籍。",
+  0
+ ],
+ [
+  "{n} ô Vô sắc, dùng từ {realm}. Khi đặt trên Kinh Mạch: sát thương +{a}%, đột phá −{b} điểm %.",
+  "{n} Colorless cell(s), usable from {realm}. While on the Meridians: damage +{a}%, breakthrough −{b} points.",
+  "无色{n}格，{realm}起可用。置于经脉时：伤害+{a}%，突破−{b}个百分点。",
+  1
+ ],
+ [
+  "Đang nằm trên Kinh Mạch.",
+  "Placed on the Meridians.",
+  "已置于经脉。",
+  0
+ ],
+ [
+  "Đang ở trong túi.",
+  "In your bag.",
+  "在背包中。",
+  0
+ ],
+ [
+  "Lần đầu: cần Ma ấn ≥{ink}; tăng truy xét {heat}, nghiệp {karma}.",
+  "First time: needs Demon Seal ≥{ink}; scrutiny +{heat}, karma +{karma}.",
+  "首次：需魔印≥{ink}；追查+{heat}，业力+{karma}。",
+  1
+ ],
+ [
+  "Lấy bí tịch đã tu",
+  "Collect the manual you practiced",
+  "领取已修秘籍",
+  0
+ ],
+ [
+  "Chép lại · {price} LT",
+  "Copy again · {price} SS",
+  "重新抄录·{price}灵石",
+  1
+ ],
+ [
+  "Nhận bí tịch · {price} LT",
+  "Receive manual · {price} SS",
+  "领取秘籍·{price}灵石",
+  1
+ ],
+ [
+  "Nhận bí tịch {name}, trả {price} linh thạch?",
+  "Receive the manual {name} for {price} spirit stones?",
+  "是否支付{price}灵石领取秘籍{name}？",
+  1
+ ],
+ [
+  "Nhận bí tịch: mở lại từ năm {y}.",
+  "Next manual: available from year {y}.",
+  "领取秘籍：自第{y}年起可再次领取。",
+  1
+ ],
+ [
+  "{name} đã hiện thành bí tịch trong túi. Mở Kinh Mạch đặt lên để tiếp tục vận công.",
+  "{name} is now a manual in your bag. Place it on your Meridians to keep circulating it.",
+  "{name}已化为背包中的秘籍。放上经脉即可继续运功。",
+  1
+ ],
+ [
+  "Tà công nhập mạch",
+  "Heterodox art enters the meridians",
+  "邪功入脉",
+  0
+ ],
+ [
+  "Nhận bí tịch · {name}",
+  "Manual received · {name}",
+  "获得秘籍·{name}",
+  1
+ ],
+ [
+  "Môn này đang nằm trên Kinh Mạch.",
+  "This art is already on your Meridians.",
+  "此门已在经脉上。",
+  0
+ ],
+ [
+  "Bí tịch này đang ở trong túi.",
+  "This manual is already in your bag.",
+  "此秘籍已在背包中。",
+  0
+ ],
+ [
+  "Mỗi ba năm mới được nhận một bí tịch tà công.",
+  "You can receive only one heterodox manual every three years.",
+  "每三年只能领取一本邪功秘籍。",
+  0
+ ],
+ [
+  "Game chưa nạp vật phẩm của môn này; hãy tải lại trang rồi thử lại.",
+  "The game has not loaded this item yet; reload the page and try again.",
+  "游戏尚未载入此物品；请刷新页面后重试。",
+  0
+ ]
+]

@@ -13293,7 +13293,7 @@
       vkt22DeclaredItemIds=[...new Set(Object.entries(vkt22ContentDocuments)
         .filter(([file])=>file.startsWith('items/'))
         .flatMap(([,rows])=>rows.map(row=>row?.id).filter(id=>typeof id==='string')))];
-      vkt22DeclaredItemIds=[...new Set([...vkt22DeclaredItemIds,...vkt38FoodItems])];
+      vkt22DeclaredItemIds=[...new Set([...vkt22DeclaredItemIds,...vkt38FoodItems,...['u_minh_tang_tuc','huyet_anh_nghich_mach','cuu_u_doat_phach'].map(x=>'item.van_kiep_tien_tai_ta_'+x)])];
       try {
         // RC23: packaged content/items + recipes + meta YAML is loaded
         // by the mod ZIP loader BEFORE script boot. Submitting these IDs

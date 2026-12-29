@@ -1,0 +1,50 @@
+[
+ [
+  "mods/van_kiep_tien_tai/items/van_kiep_tien_tai_ta_cong.yaml",
+  "item.van_kiep_tien_tai_ta_u_minh_tang_tuc",
+  "ten",
+  "U Minh Tàng Tức Quyết",
+  "Netherworld Breath-Concealing Art",
+  "幽冥藏息诀"
+ ],
+ [
+  "mods/van_kiep_tien_tai/items/van_kiep_tien_tai_ta_cong.yaml",
+  "item.van_kiep_tien_tai_ta_u_minh_tang_tuc",
+  "mo_ta",
+  "Tà công · tâm pháp Vô sắc, chiếm 1 ô Kinh Mạch. Giấu hơi thở trong tầng sương âm nên khó bị nhận ra ma khí. Người đã nhập Tà Mạch đặt lên Kinh Mạch: sát thương +4%, đột phá giảm 1,5 điểm phần trăm.",
+  "Heterodox art · Colorless mind technique, takes 1 Meridian cell. Hides your breath within layers of yin mist, making demonic qi hard to notice. For those on the Heterodox Path, while placed on the Meridians: damage +4%, breakthrough −1.5 percentage points.",
+  "邪功·无色心法，占经脉1格。将气息藏于层层阴雾之中，魔气难以被察觉。已入邪道者置于经脉时：伤害+4%，突破−1.5个百分点。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/items/van_kiep_tien_tai_ta_cong.yaml",
+  "item.van_kiep_tien_tai_ta_huyet_anh_nghich_mach",
+  "ten",
+  "Huyết Ảnh Nghịch Mạch",
+  "Blood Shadow Reversed Meridian",
+  "血影逆脉"
+ ],
+ [
+  "mods/van_kiep_tien_tai/items/van_kiep_tien_tai_ta_cong.yaml",
+  "item.van_kiep_tien_tai_ta_huyet_anh_nghich_mach",
+  "mo_ta",
+  "Tà công · tâm pháp Vô sắc, chiếm 2 ô Kinh Mạch. Mở một mạch nghịch chạy bên ngoài chính kinh, thân pháp nhanh như bóng máu. Người đã nhập Tà Mạch đặt lên Kinh Mạch: sát thương +8%, đột phá giảm 3,5 điểm phần trăm.",
+  "Heterodox art · Colorless mind technique, takes 2 Meridian cells. Opens a reversed meridian outside the main channels, making you swift as a shadow of blood. For those on the Heterodox Path, while placed on the Meridians: damage +8%, breakthrough −3.5 percentage points.",
+  "邪功·无色心法，占经脉2格。在正经之外开辟一条逆行的经脉，身法快如血影。已入邪道者置于经脉时：伤害+8%，突破−3.5个百分点。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/items/van_kiep_tien_tai_ta_cong.yaml",
+  "item.van_kiep_tien_tai_ta_cuu_u_doat_phach",
+  "ten",
+  "Cửu U Đoạt Phách Kinh",
+  "Nine Netherworlds Soul-Seizing Sutra",
+  "九幽夺魄经"
+ ],
+ [
+  "mods/van_kiep_tien_tai/items/van_kiep_tien_tai_ta_cong.yaml",
+  "item.van_kiep_tien_tai_ta_cuu_u_doat_phach",
+  "mo_ta",
+  "Tà công · tâm pháp Vô sắc, chiếm 3 ô Kinh Mạch. Kết sát ý thành ấn trong thức hải, thần thức sắc lạnh hơn. Người đã nhập Tà Mạch đặt lên Kinh Mạch: sát thương +12%, đột phá giảm 6 điểm phần trăm.",
+  "Heterodox art · Colorless mind technique, takes 3 Meridian cells. Forms killing intent into a seal within the sea of consciousness, sharpening divine sense. For those on the Heterodox Path, while placed on the Meridians: damage +12%, breakthrough −6 percentage points.",
+  "邪功·无色心法，占经脉3格。在识海中将杀意凝成一枚印，神识更加锐利。已入邪道者置于经脉时：伤害+12%，突破−6个百分点。"
+ ]
+]

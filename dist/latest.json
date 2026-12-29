@@ -1,25 +1,24 @@
 {
   "schema": 1,
   "id": "van_kiep_tien_tai",
-  "version": "2.0.0-beta.2-rc.94",
+  "version": "2.0.0-beta.2-rc.95",
   "released": "2026-12-29",
   "min_game": "0.3.3",
-  "notes": "Nút Tẩy Huyết hiện trở lại; bỏ Luyện Hư, Hợp Thể, Đại Thừa để không vướng mod cảnh giới khác.",
+  "notes": "Tà công của Tà Mạch đặt được lên Kinh Mạch; ai đã tu ở bảng cũ được nhận lại bí tịch.",
   "changelog": [
+    "Ba tà công của Tà Mạch nay là công pháp thật, đặt lên Kinh Mạch như Âm Dương Bổ Nguyên Quyết. Ai đã tu ở bảng cũ được nhận lại bí tịch, đặt lên lưới mới có tác dụng.",
     "Nút Tẩy Huyết hiện trở lại trong Ngự Linh (điện thoại là biểu tượng 🩸).",
     "Bỏ hẳn Luyện Hư, Hợp Thể, Đại Thừa để không vướng mod thêm cảnh giới; save đã vượt Hóa Thần về Hóa Thần Đại viên mãn, đầy tu vi.",
     "Bạch Hồ (cả dòng tới Cửu Vĩ Thiên Hồ) có đủ mọi loại thưởng khi song tu: tu vi cho bạn và linh thú, chữa thương, linh thạch, quà 45%, nhiều duyên ngộ hiếm nhất.",
     "Song tu với linh thú nào cũng có thưởng riêng: một phần chắc chắn có và một duyên ngộ hiếm, xem ngay trên nút Song Tu Tâm Khế.",
-    "Khí huyết, linh lực tối đa từ duyên ngộ nay cộng thật vào chỉ số (tính cả số đã tích ở save cũ); tâm đắc đồng tu cho thêm tu vi khi song tu.",
-    "Linh Miêu được nhận là một loài riêng, có Tri Giác, đồng hành, nơi ở, trò chuyện (chưa có tranh).",
-    "Xích Diễm Câu từ bậc 5 và Bạch Hạc Linh từ bậc 6 tặng quà được trở lại."
+    "Khí huyết, linh lực tối đa từ duyên ngộ nay cộng thật vào chỉ số (tính cả số đã tích ở save cũ); tâm đắc đồng tu cho thêm tu vi khi song tu."
   ],
   "page": "https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates",
   "packages": {
     "install": {
       "url": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/tien_duyen_cai_dat.zip",
-      "size": 19993726,
-      "sha256": "16f6ece7d4b7d8cccf96bf593425fd5210093cc42999357d1d20bf61ed504c76"
+      "size": 19998537,
+      "sha256": "f522704e1b6021a75cc860eb98b3b3ae12bd849cb5984e5b194a7eeba87db41b"
     }
   },
   "previous": []

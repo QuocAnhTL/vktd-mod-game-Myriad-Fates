@@ -1,0 +1,67 @@
+# RC95: tà công của Tà Mạch, đặt trên Kinh Mạch. Sát ý / phản phệ nằm ở integration/ta_mach.js.part (MANUALS); đổi giá, số ô thì sửa cả hai nơi.
+- id: item.van_kiep_tien_tai_ta_u_minh_tang_tuc
+  ten: U Minh Tàng Tức Quyết
+  loai: cong_phap
+  pham_cap: 3
+  canh_gioi: 1
+  he:
+  - vo_sac
+  tag:
+  - quy
+  - vkt_ta_cong
+  linh_luc: 1.75
+  hinh:
+  - X
+  bi_dong:
+    toc_do: 0.21
+    an_tuc: 15
+    chi_so:
+      than_phap: 1
+  gia: 380
+  mo_ta: 'Tà công · tâm pháp Vô sắc, chiếm 1 ô Kinh Mạch. Giấu hơi thở trong tầng sương âm nên khó bị nhận ra ma
+    khí. Người đã nhập Tà Mạch đặt lên Kinh Mạch: sát thương +4%, đột phá giảm 1,5 điểm phần trăm.'
+- id: item.van_kiep_tien_tai_ta_huyet_anh_nghich_mach
+  ten: Huyết Ảnh Nghịch Mạch
+  loai: cong_phap
+  pham_cap: 4
+  canh_gioi: 2
+  he:
+  - vo_sac
+  tag:
+  - ma
+  - nghich
+  - vkt_ta_cong
+  linh_luc: 2.75
+  hinh:
+  - XX
+  bi_dong:
+    toc_do: 0.33
+    khi_huyet: 0.04
+    chi_so:
+      than_phap: 2
+  gia: 1100
+  mo_ta: 'Tà công · tâm pháp Vô sắc, chiếm 2 ô Kinh Mạch. Mở một mạch nghịch chạy bên ngoài chính kinh, thân pháp
+    nhanh như bóng máu. Người đã nhập Tà Mạch đặt lên Kinh Mạch: sát thương +8%, đột phá giảm 3,5 điểm phần trăm.'
+- id: item.van_kiep_tien_tai_ta_cuu_u_doat_phach
+  ten: Cửu U Đoạt Phách Kinh
+  loai: cong_phap
+  pham_cap: 5
+  canh_gioi: 3
+  he:
+  - vo_sac
+  tag:
+  - quy
+  - vkt_ta_cong
+  linh_luc: 4
+  hinh:
+  - XX
+  - X.
+  bi_dong:
+    toc_do: 0.48
+    khi_huyet: 0.03
+    an_tuc: 10
+    chi_so:
+      than_thuc: 3
+  gia: 3200
+  mo_ta: 'Tà công · tâm pháp Vô sắc, chiếm 3 ô Kinh Mạch. Kết sát ý thành ấn trong thức hải, thần thức sắc lạnh hơn.
+    Người đã nhập Tà Mạch đặt lên Kinh Mạch: sát thương +12%, đột phá giảm 6 điểm phần trăm.'

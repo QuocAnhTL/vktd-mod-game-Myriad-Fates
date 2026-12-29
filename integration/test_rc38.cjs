@@ -19,8 +19,8 @@ for(const file of files){
  const src=fs.readFileSync(path.join(dir,file),'utf8');
  for(const [,id] of src.matchAll(/(?:^|\n)\s*-\s*id:\s*(item\.[a-z0-9_-]+)/gi)) idMatches.push(id);
 }
-assert.equal(idMatches.length,66,`expected 66 YAML items; found ${idMatches.length}`);
-assert.equal(new Set(idMatches).size,66,'no duplicate item IDs');
+assert.equal(idMatches.length,69,`expected 69 YAML items; found ${idMatches.length}`);
+assert.equal(new Set(idMatches).size,69,'no duplicate item IDs');
 assert(idMatches.every(id=>id.startsWith('item.van_kiep_tien_tai_')),'all item IDs must match main mod namespace');
 const foodIds=idMatches.filter(id=>id.startsWith('item.van_kiep_tien_tai_am_thuc_'));
 assert.equal(foodIds.length,23);
@@ -28,7 +28,7 @@ for(const id of foodIds){
  assert(fs.existsSync(path.join(root,'img','vat',id.slice(5)+'.webp')),`missing icon ${id}`);
 }
 assert.match(build,/const vkt38FoodItems = \[/,'food content checked in diagnosis');
-assert.match(build,/vkt22DeclaredItemIds=\[\.\.\.new Set\(\[\.\.\.vkt22DeclaredItemIds,\.\.\.vkt38FoodItems\]\)\]/,'registry 43+23');
+assert.match(build,/vkt22DeclaredItemIds=\[\.\.\.new Set\(\[\.\.\.vkt22DeclaredItemIds,\.\.\.vkt38FoodItems,/,'registry 43+23+3');
 assert.match(build,/mod\.addAction\('them_vat_pham',/,'inventory action exists');
 assert.match(build,/vktRegisteredItemHas\(catalog,id\)/,'cannot give absent IDs');
 assert.match(build,/core\.giveItem\(ctx, id, count\)/,'uses native inventory transaction');

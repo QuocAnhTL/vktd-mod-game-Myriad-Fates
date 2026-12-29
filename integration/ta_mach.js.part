@@ -59,14 +59,37 @@
   const AMENDS_PRICE = 320;
   const JOBS = Object.freeze({ canh_cua: 'Trấn giữ cửa động', do_tin: 'Dò tin tức', che_dau: 'Che giấu tung tích', chuoc_nghiep: 'Chuộc lỗi và giúp người' });
   const GENDER_PILL_ID = 'item.van_kiep_tien_tai_am_duong_chuyen_linh_dan';
+  // RC95: ba môn tà công là công pháp thật (content/items/van_kiep_tien_tai_ta_cong.yaml), đặt trên Kinh Mạch như Âm Dương Bổ Nguyên Quyết.
+  // Linh lực, tốc độ tu, chỉ số do game tính. Bảng Tà Mạch chỉ trao bí tịch và cộng thêm sát ý / phản phệ. `gia` khớp giá trong tệp vật phẩm.
   const MANUALS = Object.freeze({
-    u_minh: { name: 'U Minh Tàng Tức Quyết', realm: 0, cost: 220, ink: 0, damage: 0.04, backlash: 0.015, heat: 8, karma: 4,
+    u_minh: { item: 'item.van_kiep_tien_tai_ta_u_minh_tang_tuc', gia: 380, cells: 1, name: 'U Minh Tàng Tức Quyết', realm: 1, cost: 220, ink: 0, damage: 0.04, backlash: 0.015, heat: 8, karma: 4,
       text: 'Giấu hơi thở trong tầng sương âm. Sát chiêu mạnh hơn đôi chút, nhưng tâm cảnh khó giữ khi đột phá.' },
-    huyet_anh: { name: 'Huyết Ảnh Nghịch Mạch', realm: 2, cost: 850, ink: 2, damage: 0.08, backlash: 0.035, heat: 15, karma: 8,
+    huyet_anh: { item: 'item.van_kiep_tien_tai_ta_huyet_anh_nghich_mach', gia: 1100, cells: 2, name: 'Huyết Ảnh Nghịch Mạch', realm: 2, cost: 850, ink: 2, damage: 0.08, backlash: 0.035, heat: 15, karma: 8,
       text: 'Tạo một mạch nghịch chạy bên ngoài chính kinh. Khi xuất thủ, bóng đỏ hiện trước lưỡi kiếm.' },
-    cuu_u: { name: 'Cửu U Đoạt Phách Kinh', realm: 3, cost: 2300, ink: 4, damage: 0.12, backlash: 0.06, heat: 24, karma: 15,
+    cuu_u: { item: 'item.van_kiep_tien_tai_ta_cuu_u_doat_phach', gia: 3200, cells: 3, name: 'Cửu U Đoạt Phách Kinh', realm: 3, cost: 2300, ink: 4, damage: 0.12, backlash: 0.06, heat: 24, karma: 15,
       text: 'Lấy sát ý kết thành một ấn; công lực bộc phát, thiên kiếp cũng thêm phần hiểm.' }
   });
+  const manualOf = (key) => typeof key === 'string' && Object.prototype.hasOwnProperty.call(MANUALS, key) ? MANUALS[key] : null;
+  const recopyPrice = (m) => Math.ceil(m.gia * 1.5); // chép lại luôn đắt hơn giá bán, không mua đi bán lại kiếm lời
+  const baseItem = (id) => String(id || '').split('~')[0];
+  const wornManuals = (run) => {
+    const pieces = run?.nhanVat?.kinhMach?.manh;
+    if (!Array.isArray(pieces)) return [];
+    const ids = new Set(pieces.map(p => baseItem(p?.item)));
+    return Object.keys(MANUALS).filter(key => ids.has(MANUALS[key].item));
+  };
+  const bagManuals = (run) => {
+    const bag = run?.nhanVat?.tuiDo || {}, held = new Set(Object.keys(bag).filter(id => Number(bag[id]) > 0).map(baseItem));
+    return Object.keys(MANUALS).filter(key => held.has(MANUALS[key].item));
+  };
+  // Sát ý và phản phệ: chỉ khi đang ở Tà Mạch, tính môn nặng nhất trên Kinh Mạch (không cộng dồn).
+  // Save trước RC95 chưa kịp nhận bí tịch thì môn đã tu ở bảng vẫn còn tác dụng.
+  const activeManual = (run, d) => {
+    if (d?.path !== 'ta') return null;
+    const list = wornManuals(run).map(key => MANUALS[key]);
+    if (manualOf(d.technique)) list.push(MANUALS[d.technique]);
+    return list.reduce((best, m) => !best || m.damage > best.damage ? m : best, null);
+  };
   const SCENES = Object.freeze({
     thu_tan: {
       title: 'Tàn thư dưới mưa',
@@ -273,14 +296,15 @@
   const current = (run, raw) => {
     const old = cleanObject(raw);
     if (old.schema !== DATA_SCHEMA || old.scope !== scopeOf(run)) {
-      return { schema: DATA_SCHEMA, scope: scopeOf(run), path: 'vo_dinh', technique: '', karma: 0,
+      return { schema: DATA_SCHEMA, scope: scopeOf(run), path: 'vo_dinh', technique: '', tomes: {}, karma: 0,
         heat: 0, ink: 0, lastPathYear: -999, lastManualYear: -999, lastPurifyYear: -999,
         lastStoryYear: -999, lastPeaceYear: -999, lastInquiryYear: -999, contracts: {}, offers: {}, letters: {}, journal: [], storyChoices: {}, lastAmendsYear: -999 };
     }
     return {
       ...old, schema: DATA_SCHEMA, scope: scopeOf(run),
       path: ['vo_dinh', 'chinh', 'ta'].includes(old.path) ? old.path : 'vo_dinh',
-      technique: Object.prototype.hasOwnProperty.call(MANUALS, old.technique) ? old.technique : '',
+      technique: manualOf(old.technique) ? old.technique : '',
+      tomes: Object.fromEntries(Object.entries(cleanObject(old.tomes)).filter(([key, y]) => manualOf(key) && Number.isFinite(Number(y)))),
       karma: clamp(old.karma, 0, 1000), heat: clamp(old.heat, 0, 100), ink: clamp(old.ink, 0, 12),
       contracts: cleanObject(old.contracts), offers: recentLedger(old.offers), letters: recentLedger(old.letters),
       journal: Array.isArray(old.journal) ? old.journal.slice(-MAX_JOURNAL) : [],
@@ -337,6 +361,18 @@
     if (!args || args.confirmed !== true || args.scope !== scopeOf(run) || Number(args.year) !== yearOf(run))
       userError(tt, 'Xác nhận cũ hoặc đã đổi save, kiếp, năm. Hãy mở lại bảng Tà Mạch.');
     return run;
+  }
+  const tomeReady = (tt, ctx, m) => typeof tt.core?.index?.giveItem === 'function' && !!(ctx.content || tt.content)?.items?.get?.(m.item);
+  // Save trước RC95: môn tà công đã tu ở bảng đổi thành bí tịch trong túi, không tính tiền lại.
+  function convertOldManual(tt, ctx, d) {
+    const key = d.technique, m = manualOf(key);
+    if (!m) return d;
+    const have = wornManuals(ctx.run).includes(key) || bagManuals(ctx.run).includes(key);
+    if (!have && !tomeReady(tt, ctx, m)) return d;
+    if (!have) tt.core.index.giveItem(ctx, m.item, 1);
+    const text = m.name + ' đã hiện thành bí tịch trong túi. Mở Kinh Mạch đặt lên để tiếp tục vận công.';
+    tt.core?.['kernel/context']?.baoNguoiChoi?.(ctx, text);
+    return journal({ ...d, technique: '', tomes: { ...d.tomes, [key]: yearOf(ctx.run) } }, ctx.run, 'Tà công nhập mạch', text);
   }
   function charge(tt, run, amount) {
     const nv = run.nhanVat, currentGold = Number(nv.linhThach);
@@ -1122,16 +1158,27 @@
     mod.addAction('vkt_ta_mach_luyen_cong', (ctx, args, h) => {
       const run = requireRun(tt, ctx, args), d = current(run, h.data());
       const key = String(args.technique || '');
-      if (!Object.prototype.hasOwnProperty.call(MANUALS, key)) userError(tt, 'Công pháp không tồn tại.');
-      const manual = MANUALS[key];
+      const manual = manualOf(key);
+      if (!manual) userError(tt, 'Công pháp không tồn tại.');
       if (d.path !== 'ta') userError(tt, 'Công pháp chỉ mở khi nhập Tà Mạch.');
-      if (d.technique === key) userError(tt, 'Đã vận chuyển tâm pháp này.');
+      if (d.technique === key) {
+        const moved = convertOldManual(tt, ctx, d);
+        if (moved === d) userError(tt, 'Game chưa nạp vật phẩm của môn này; hãy tải lại trang rồi thử lại.');
+        h.setData(moved);
+        return 'khong_tick';
+      }
+      if (wornManuals(run).includes(key)) userError(tt, 'Môn này đang nằm trên Kinh Mạch.');
+      if (bagManuals(run).includes(key)) userError(tt, 'Bí tịch này đang ở trong túi.');
       if (safeInt(run.nhanVat.canhGioi, -1) < manual.realm) userError(tt, 'Cảnh giới chưa đủ tu hành công pháp.');
-      if (d.ink < manual.ink) userError(tt, 'Thiếu Ma Ấn từ Duyên Ký (cần ' + manual.ink + ').');
-      if (yearOf(run) - safeInt(d.lastManualYear, -999) < 3) userError(tt, 'Mỗi ba năm mới được đổi một môn tà công.');
-      charge(tt, run, manual.cost);
-      let next = changeMeter({ ...d, technique: key, lastManualYear: yearOf(run) }, manual.heat, manual.karma);
-      next = journal(next, run, 'Tu luyện ' + manual.name, manual.text);
+      const again = Object.prototype.hasOwnProperty.call(d.tomes, key);
+      if (!again && d.ink < manual.ink) userError(tt, 'Thiếu Ma Ấn từ Duyên Ký (cần ' + manual.ink + ').');
+      if (yearOf(run) - safeInt(d.lastManualYear, -999) < 3) userError(tt, 'Mỗi ba năm mới được nhận một bí tịch tà công.');
+      if (!tomeReady(tt, ctx, manual)) userError(tt, 'Game chưa nạp vật phẩm của môn này; hãy tải lại trang rồi thử lại.');
+      charge(tt, run, again ? recopyPrice(manual) : manual.cost);
+      tt.core.index.giveItem(ctx, manual.item, 1);
+      let next = { ...d, tomes: { ...d.tomes, [key]: yearOf(run) }, lastManualYear: yearOf(run) };
+      if (!again) next = changeMeter(next, manual.heat, manual.karma);
+      next = journal(next, run, 'Nhận bí tịch · ' + manual.name, manual.text);
       h.setData(next);
       return 'khong_tick';
     });
@@ -1385,7 +1432,7 @@
       const raw = h.data();
       if (!raw || raw.schema !== DATA_SCHEMA || raw.scope !== scopeOf(run)) return;
       const d = current(run, raw);
-      let next = resolveContracts(ctx, h, d);
+      let next = resolveContracts(ctx, h, convertOldManual(tt, ctx, d));
       next = resolveCaptives(ctx, h, next);
       next = duTick(next, run);
       const y = yearOf(run);
@@ -1405,15 +1452,16 @@
     // Những điểm móc này là API công khai 0.3.0; không cộng tu vi, sửa NPC hay sức mạnh vĩnh viễn.
     mod.modify('damage', ({ attacker, value }, h) => {
       const d = cleanObject(h.data());
-      const m = MANUALS[d.technique];
-      if (d.path !== 'ta' || !m || attacker?.ma !== 'ta') return value;
+      if (d.path !== 'ta' || attacker?.ma !== 'ta') return value;
+      const m = activeManual(tt.state?.()?.run, d);
+      if (!m) return value;
       const v = Number(value);
       return Number.isFinite(v) && v >= 0 ? v * (1 + m.damage) : value;
     });
     mod.modify('breakthroughChance', ({ value }, h) => {
       const d = cleanObject(h.data());
-      const m = MANUALS[d.technique];
-      if (d.path !== 'ta' || !m) return value;
+      const m = d.path === 'ta' ? activeManual(tt.state?.()?.run, d) : null;
+      if (!m) return value;
       const v = Number(value);
       return Number.isFinite(v) ? clamp(v - m.backlash, 0, 1) : value;
     });
@@ -1633,7 +1681,7 @@
       if (rosterOpen) { drawSectRoster(el,run,d); return; }
       el.append(button('Tông Môn Kiêu Tử', () => { rosterOpen = true; draw(el); }));
       const description = d.path === 'ta' ? 'Tà Đạo' : d.path === 'chinh' ? 'Chính Đạo' : 'Chưa chọn';
-      const currentManual = MANUALS[d.technique];
+      const currentManual = activeManual(run, d), worn = wornManuals(run), bagged = bagManuals(run);
       const count = Object.keys(d.contracts).length;
       el.append(node('div', `Đạo lộ: ${description}  ·  Nghiệp: ${d.karma}  ·  Truy xét: ${d.heat}/100  ·  Ma ấn: ${d.ink}/12`,
         'padding:9px 10px;border:1px solid rgba(160,160,160,.5);border-radius:8px;font-size:13px;line-height:1.5'));
@@ -1660,15 +1708,28 @@
         for (const [id, n] of choices) school.append(schoolButton(id, n));
       }
       const manuals = section(el, 'II · Ma Đạo Công Pháp');
-      manuals.append(small(currentManual ? `Đang vận: ${currentManual.name}. Sát thương nhân vật +${Math.round(currentManual.damage * 100)}%; tỉ lệ đột phá giảm ${Math.round(currentManual.backlash * 1000) / 10} điểm phần trăm.` : 'Chưa vận công pháp tà đạo. Mỗi lần đổi tâm pháp phải cách nhau 3 năm.'));
+      const wornNames = worn.map(key => MANUALS[key].name).join(', ');
+      manuals.append(small('Bí tịch nhận về nằm trong túi. Mở Nhân vật, đặt lên lưới Kinh mạch như công pháp thường. Cũng có thể gặp ở hắc thị tà phái hoặc trên người tà tu.'));
+      manuals.append(small(wornNames ? `Trên Kinh Mạch: ${wornNames}.` : 'Chưa đặt tà công nào lên Kinh Mạch.'));
+      if (currentManual) manuals.append(small(`Đang vận: ${currentManual.name}. Sát thương nhân vật +${pct(currentManual.damage)}%; tỉ lệ đột phá giảm ${pct(currentManual.backlash)} điểm phần trăm.`));
+      else if (worn.length) manuals.append(small('Chưa ở Tà Mạch nên sát ý và phản phệ không tính.'));
+      manuals.append(small('Đặt được cả ba môn; sát ý và phản phệ chỉ tính môn nặng nhất. Mỗi ba năm nhận một bí tịch.'));
       for (const [id, m] of Object.entries(MANUALS)) {
+        const again = Object.prototype.hasOwnProperty.call(d.tomes, id), legacy = d.technique === id;
+        const price = legacy ? 0 : again ? recopyPrice(m) : m.cost;
         const container = node('div', undefined, 'padding:6px 0;border-bottom:1px dashed rgba(160,160,160,.25)');
-        container.append(node('strong', `${m.name}  ·  ${m.cost} linh thạch`));
-        container.append(small(`${m.text}\nCần ${vktNames.realm(tt, m.realm)} trở lên, Ma ấn ≥${m.ink}; sát thương +${pct(m.damage)}%, đột phá −${pct(m.backlash)} điểm %; tăng truy xét ${m.heat}, nghiệp ${m.karma}.`));
-        if (d.path === 'ta' && d.technique !== id) {
-          const lack = safeInt(run.nhanVat?.canhGioi, -1) < m.realm || d.ink < m.ink, from = openFrom(d.lastManualYear, 3);
-          container.append(button('Tu luyện', () => callAction('vkt_ta_mach_luyen_cong', { technique: id }, 'Vận ' + m.name + ', trả ' + m.cost + ' linh thạch và gánh phản phệ khi đột phá?'), lack || from));
-          if (!lack && from) container.append(small(`Đổi tà công: mở lại từ năm ${from}.`));
+        container.append(node('strong', m.name));
+        container.append(small(m.text));
+        container.append(small(`${m.cells} ô Vô sắc, dùng từ ${vktNames.realm(tt, m.realm)}. Khi đặt trên Kinh Mạch: sát thương +${pct(m.damage)}%, đột phá −${pct(m.backlash)} điểm %.`));
+        if (worn.includes(id)) container.append(small('Đang nằm trên Kinh Mạch.'));
+        else if (bagged.includes(id)) container.append(small('Đang ở trong túi.'));
+        else if (d.path === 'ta') {
+          const low = safeInt(run.nhanVat?.canhGioi, -1) < m.realm, ink = !again && d.ink < m.ink, from = openFrom(d.lastManualYear, 3);
+          if (!again && !legacy) container.append(small(`Lần đầu: cần Ma ấn ≥${m.ink}; tăng truy xét ${m.heat}, nghiệp ${m.karma}.`));
+          container.append(legacy
+            ? button('Lấy bí tịch đã tu', () => callAction('vkt_ta_mach_luyen_cong', { technique: id }))
+            : button(again ? `Chép lại · ${price} LT` : `Nhận bí tịch · ${price} LT`, () => callAction('vkt_ta_mach_luyen_cong', { technique: id }, `Nhận bí tịch ${m.name}, trả ${price} linh thạch?`), low || ink || from));
+          if (!legacy && !low && !ink && from) container.append(small(`Nhận bí tịch: mở lại từ năm ${from}.`));
         }
         manuals.append(container);
       }
