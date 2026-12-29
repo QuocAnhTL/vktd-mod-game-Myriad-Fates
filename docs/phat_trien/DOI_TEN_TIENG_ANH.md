@@ -1,5 +1,30 @@
 # Game sắp đổi tên hàm, biến, content sang tiếng Anh
 
+## Cập nhật 29/12/2026: bản 0.3.6a dự kiến ra trong ngày
+Hải Quân, Discord 29/12, 9:15: thêm cốt truyện chính, mã game đổi nhiều tên sang tiếng Anh. Save cũ chơi tiếp được. **Tên cũ vẫn gọi được, chưa cần sửa mod.** Dễ hỏng nhất là mod dò chữ trong `index-*.js` hoặc thay nguyên một hàm. Anh ấy chưa thử với mod thật. Danh sách tên cũ, tên mới sẽ nằm trong gói mod mẫu (màn Mods).
+
+Lúc 9:50 máy chủ vẫn là 0.3.5o (`index-D0dpn3VP.js`).
+
+**Rà RC96 theo cảnh báo đó:**
+| Điểm | Kết quả |
+|---|---|
+| Dò chữ trong `index-*.js` | Không có chỗ nào |
+| Thay nguyên một hàm | Không. Chỉ bọc một hàm: `core/character/npc_busy` → `npcBusyReason` (hiện thân linh thú không bị "bế quan"). Vẫn gọi hàm gốc; gắn không được thì bỏ qua, mod vẫn chạy |
+| Gọi hàm lõi bằng tên cũ | Khoảng 40 mô-đun. An toàn nếu tên cũ còn gọi được đúng như thông báo |
+| Đọc và ghi ô trong save bằng tên cũ | Gần 2.000 chỗ, trong đó có ghi `linhThach`, `tuVi`, `canhGioi`, `dualYear`, `bond`… **Thông báo không nói rõ phần này, phải thử đầu tiên** |
+| Dò chữ trên màn hình | Một chỗ: tìm thẻ "Dưỡng / Tấn giai / Tri giác" để đặt nút trong Ngự Linh. Đổi chữ thẻ thì ba nút ✧ 🐾 🩸 biến mất |
+
+**Mốc so sánh:** đã lưu tên của 804 mô-đun, 21.310 mục xuất và các ô của `run`, nhân vật, NPC, linh thú, vật phẩm ở 0.3.5o vào `localStorage['kq_moc_ten_cu']` của trang thử (địa chỉ có dấu chấm cuối).
+
+**Khi 0.3.6a lên, thử theo thứ tự:**
+1. Mở trang thử: mod còn chạy, `vktNotice.errors` trống, save cũ mở được, đủ linh thú.
+2. So với mốc trên: tên nào mất, tên nào trong đó mod đang dùng.
+3. 66 vật phẩm YAML + 3 tà công còn đủ trong `tuTien.content` và trong túi.
+4. Ghi thử rồi tải lại trang: trừ linh thạch, song tu, Tẩy Huyết Đan, nhận bí tịch, đặt tà công.
+5. Ba nút trong Ngự Linh; mời đồng hành hiện thân linh thú.
+6. Mở lần lượt 21 trang của mod, ba thứ tiếng.
+7. Lấy danh sách tên cũ / mới trong gói mod mẫu, chép vào đây.
+
 Nguồn: Hải Quân, Discord `@Modder`, 25/12/2026: "Sắp tới có thể game sẽ update các hàm biến, content, content key qua tiếng anh". Chưa có ngày. Bản 0.3.5k (27/12) chưa đổi.
 
 ## Tài liệu 0.3.5k đang nói gì (Mods → Mod Tools → Tải mod mẫu)

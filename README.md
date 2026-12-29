@@ -22,6 +22,10 @@ Không cần bấm nút **Code / Download ZIP** của GitHub (đó là mã ngu�
 
 > Bản thử nghiệm: RC96 đã chạy thử trong game thật trên Chrome máy tính; **chưa thử trên điện thoại thật và chưa thử cùng nhiều mod khác**.
 
+> **Game sắp lên 0.3.6a (bản lớn).** Hãy sao lưu save trước khi cập nhật: **Cấu hình → Tiến trình → Lưu**. RC96 mới thử trên 0.3.5o, **chưa thử trên 0.3.6a**. Lên bản mới mà lỗi thì tắt mod thử, rồi báo kèm ảnh chụp.
+>
+> *Game 0.3.6a is coming soon. Back up your save before updating. RC96 has not been tested on 0.3.6a yet.*
+
 ## Game báo "Thiếu mod", hoặc đồ của mod biến mất?
 Thường do trang bị tải lại hoặc đóng đúng lúc game đang nạp. Mọi thứ lấy lại được, nên làm ngay:
 
