@@ -38,3 +38,8 @@ Khung giả lập `integration/khung_gia_lap.cjs` đã sửa theo bảng này. T
 - Bảng rơi `roi` của họ quái chia theo bậc linh thú: có loài trống từ bậc 5 trở lên. Dùng `familiarGiftPool`, đừng đọc thẳng.
 - Tạo linh thú thử bằng `core['familiar/familiar'].createFamiliar(ctx,{template,kind,realm})` (ctx cần `rngFor`).
 - Nhân vật thử dựng tay (nhảy tuổi, cảnh giới) khi tải lại trang sẽ hiện hộp "Dữ liệu lưu có lỗi" dù mod không chạy lệnh nào: đó là do dữ liệu thử, không phải lỗi mod.
+
+## RC97 (0.3.6a, 29/12/2026)
+- Tên cũ (hàm lõi, ô save, content) vẫn dùng được hết: xem bảng đo ở `DOI_TEN_TIENG_ANH.md`.
+- Game không phát `itemUsed` khi đồ bị trừ trong lệnh của chính mod (`mod.addAction`). Việc gì cần biết "túi vừa đổi" thì so túi trong `tt.subscribe`, đừng chỉ nghe sự kiện.
+- `npcBusyReason(ctx, …)` cần `ctx.world`; gọi thử từ console thì trải `tuTien.game.env` vào ctx.

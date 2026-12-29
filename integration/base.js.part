@@ -2513,6 +2513,15 @@
       if (p && typeof p.id === 'string' && !have.has(p.id) && typeof p.template === 'string' && contentHas('enemy', p.template)) out.pets.push(p);
     return out;
   }
+  // RC97: game chỉ gỡ đồ của mod khi chạy KHÔNG có mod, và gỡ sạch cả túi lẫn linh thú của mod. Lúc vào game mà món đã sao lưu vẫn còn trong túi
+  // (hoặc linh thú của mod vẫn còn) thì phần thiếu là do người chơi dùng, bán, rồi tải lại trước khi kịp sao lưu: không được báo mất.
+  function vktAssetKept(run, snap) {
+    if (!snap || typeof snap !== 'object' || snap.scope !== petCompanionScope(run)) return false;
+    const bag = run?.nhanVat?.tuiDo || {};
+    if (Object.keys(snap.items || {}).some(id => id.startsWith(VKT_ITEM_PREFIX) && Number(bag[id]) > 0)) return true;
+    const have = new Set((run?.nhanVat?.familiars || []).map(p => p?.id));
+    return Array.isArray(snap.pets) && snap.pets.some(p => typeof p?.id === 'string' && have.has(p.id));
+  }
   // RC80: kiểm tra chỉ-đọc trước khi gọi modAction. Mỗi giao dịch của game chép và ghi lại cả save, nên nhặt đồ thường không được kích sao lưu.
   function vktAssetBackupNeeded(run, data, boot, contentHas) {
     const snap = vktAssetSnapshot(run); if (!snap) return false;
@@ -6917,24 +6926,40 @@
   }
   // RC76 · Tự sao lưu tài sản của mod: lần đầu sau khi mod khởi động (hoặc đổi save/kiếp) gửi boot:true; sau đó gom thay đổi đồ đạc.
   function vktInstallAssetGuard(tt, mod) {
-    let timer = 0, pendingBoot = true, lastScope = '';
+    let timer = 0, due = 0, pendingBoot = true, lastScope = '', lastSum = -1;
+    // Hẹn giờ: hẹn sớm hơn thì thay hẹn cũ.
+    const schedule = (ms = 1500) => {
+      const at = Date.now() + ms;
+      if (timer) { if (at >= due) return; clearTimeout(timer); }
+      due = at; timer = setTimeout(fire, ms);
+    };
+    // Nhìn một lần cho mỗi kiếp, ngay lúc thấy save, trước khi người chơi kịp nhặt thêm gì.
+    const kept = new Map();
+    const look = (run) => { const scope = petCompanionScope(run); if (!kept.has(scope)) kept.set(scope, vktAssetKept(run, run.modData?.[MOD_ID]?.modAssetsV1)); return kept.get(scope); };
+    // Đồ của mod trong túi vừa giảm (kể cả do lệnh của chính mod, game không phát sự kiện nào): sao lưu lại sớm.
+    const watchBag = (run) => {
+      let sum = 0; const bag = run.nhanVat.tuiDo || {};
+      for (const id in bag) if (id.startsWith(VKT_ITEM_PREFIX)) sum += Number(bag[id]) || 0;
+      if (lastSum >= 0 && sum < lastSum && !pendingBoot) schedule(300);
+      lastSum = sum;
+    };
     const fire = () => {
       timer = 0;
       const run = tt.state?.()?.run;
       if (!run?.nhanVat) return;
-      if (run.active || run.tran) { timer = setTimeout(fire, 2000); return; }
+      const stillThere = look(run);
+      if (run.active || run.tran) { schedule(2000); return; }
       const scope = petCompanionScope(run);
       if (scope !== lastScope) { pendingBoot = true; lastScope = scope; }
-      const boot = pendingBoot;
-      const tell = () => { if (boot) try { vktLostNotice(tt, mod); } catch (error) { mod.log?.('[Tiên Duyên] Không báo được phần đã mất:', String(error)); } };
+      const first = pendingBoot, boot = first && !stillThere;
+      const tell = () => { if (first) try { vktLostNotice(tt, mod); } catch (error) { mod.log?.('[Tiên Duyên] Không báo được phần đã mất:', String(error)); } };
       if (!vktAssetBackupNeeded(run, run.modData?.[MOD_ID], boot, vktContentHas(tt))) { pendingBoot = false; tell(); return; }
       try {
         Promise.resolve(tt.game?.modAction?.(MOD_ID, 'sao_luu_tai_san_rc76', {boot}))
-          .then(() => { if (boot) pendingBoot = false; tell(); })
+          .then(() => { if (first) pendingBoot = false; tell(); })
           .catch(error => mod.log?.('[Tiên Duyên] Chưa sao lưu được tài sản mod:', String(error)));
       } catch (error) { mod.log?.('[Tiên Duyên] Chưa sao lưu được tài sản mod:', String(error)); }
     };
-    const schedule = (ms = 1500) => { if (!timer) timer = setTimeout(fire, ms); };
     let relSig = '', bkTimer = 0;
     const relationSig = (run) => { let out = ''; for (const [id, n] of Object.entries(run?.npc || {})) if (n && n.song !== false && bkStageOf(n)) out += id + ':' + n.danhPhan + ';'; return out; };
     const bkCheck = () => {
@@ -6951,7 +6976,8 @@
     try { tt.subscribe?.(() => { if (!bkTimer) bkTimer = setTimeout(bkCheck, 2000); }); } catch (_) {}
     for (const ev of ['itemGained', 'itemLost', 'itemUsed', 'itemDonated', 'craft', 'timePass', 'breakthrough'])
       try { tt.on?.(ev, () => schedule()); } catch (_) {}
-    try { tt.subscribe?.(() => { const run = tt.state?.()?.run; if (run?.nhanVat && petCompanionScope(run) !== lastScope) schedule(800); }); } catch (_) {}
+    try { tt.subscribe?.(() => { const run = tt.state?.()?.run; if (!run?.nhanVat) return; look(run); watchBag(run); if (petCompanionScope(run) !== lastScope) schedule(800); }); } catch (_) {}
+    try { const run = tt.state?.()?.run; if (run?.nhanVat) { look(run); watchBag(run); } } catch (_) {}
     schedule(2500);
   }
   // RC76 · tranh hậu truyện / Bệnh Kiều / động phủ: chỉ trả URL khi ảnh đã có trong CLOUDINARY_ART hoặc nằm sẵn trong gói (không đoán).

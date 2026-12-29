@@ -1,0 +1,38 @@
+[
+ [
+  "Góp ý cho mod",
+  "Feedback for the mod",
+  "给模组提意见",
+  0
+ ],
+ [
+  "Phiếu khảo sát của chủ mod: chọn tính năng muốn có, đề xuất tương tác, báo lỗi. Không cần đăng nhập, mod không gửi kèm dữ liệu nào.",
+  "The mod author's survey (in Vietnamese): pick features you want, suggest interactions, report bugs. No sign-in needed, and the mod sends no data along with it.",
+  "模组作者的问卷（越南语）：选择想要的功能、建议互动、反馈错误。无需登录，模组不会附带任何数据。",
+  0
+ ],
+ [
+  "Mở phiếu khảo sát ↗",
+  "Open the survey ↗",
+  "打开问卷 ↗",
+  0
+ ],
+ [
+  "Sao chép link",
+  "Copy link",
+  "复制链接",
+  0
+ ],
+ [
+  "Đã sao chép link phiếu khảo sát.",
+  "Survey link copied.",
+  "已复制问卷链接。",
+  0
+ ],
+ [
+  "Không sao chép được. Link phiếu nằm ở trang tải mod.",
+  "Could not copy. The survey link is on the mod's download page.",
+  "无法复制。问卷链接在模组下载页。",
+  0
+ ]
+]

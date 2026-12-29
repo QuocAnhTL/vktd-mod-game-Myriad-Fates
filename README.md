@@ -4,12 +4,12 @@
 >
 > *18+ · For players aged 18 and over: contains romance and fictional captivity. The art in this mod is AI-generated. To cover revealing and captive art: Settings → Mods → Discreet mode, then reload.*
 
-Mod ID: `van_kiep_tien_tai` · Phiên bản: `2.0.0-beta.2-rc.96`
+Mod ID: `van_kiep_tien_tai` · Phiên bản: `2.0.0-beta.2-rc.97`
 
 ## Cài đặt
 ### 👉 [BẤM VÀO ĐÂY ĐỂ TẢI MOD (file ZIP)](https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/raw/main/dist/tien_duyen_cai_dat.zip)
 
-1. Bấm link trên, máy tải về `tien_duyen_cai_dat.zip` (bản mới nhất, hiện là RC96 cho game 0.3.5o).
+1. Bấm link trên, máy tải về `tien_duyen_cai_dat.zip` (bản mới nhất, hiện là RC97 cho game 0.3.6a).
 2. Trong game: **Mods → Cài mod →** chọn file ZIP vừa tải (**không giải nén**).
 3. Tải lại trang game.
 
@@ -20,11 +20,15 @@ https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist
 
 Không cần bấm nút **Code / Download ZIP** của GitHub (đó là mã nguồn, không phải file cài). Mã SHA256 ở `dist/SHA256.txt`.
 
-> Bản thử nghiệm: RC96 đã chạy thử trong game thật trên Chrome máy tính; **chưa thử trên điện thoại thật và chưa thử cùng nhiều mod khác**.
+> Bản thử nghiệm: RC97 đã chạy thử trong game thật trên Chrome máy tính; **chưa thử trên điện thoại thật và chưa thử cùng nhiều mod khác**.
 
-> **Game sắp lên 0.3.6a (bản lớn).** Hãy sao lưu save trước khi cập nhật: **Cấu hình → Tiến trình → Lưu**. RC96 mới thử trên 0.3.5o, **chưa thử trên 0.3.6a**. Lên bản mới mà lỗi thì tắt mod thử, rồi báo kèm ảnh chụp.
+> **Game đã lên 0.3.6a:** RC97 đã thử trên bản này, save cũ mở được, đủ linh thú và vật phẩm. Vẫn nên sao lưu save trước khi cập nhật: **Cấu hình → Tiến trình → Lưu**. Màn Mods ghi "Đổi luật: còn bật thì Tỉ thí tạm khóa" là luật của game, không phải lỗi.
 >
-> *Game 0.3.6a is coming soon. Back up your save before updating. RC96 has not been tested on 0.3.6a yet.*
+> *Works on game 0.3.6a (tested with RC97). Still, back up your save first. "Tỉ thí" duels are locked by the game while this mod is on.*
+
+## Góp ý, báo lỗi
+### 📝 [PHIẾU KHẢO SÁT: chọn tính năng muốn có, đề xuất tương tác, báo lỗi](https://docs.google.com/forms/d/e/1FAIpQLSd-sry_WsGr9cqPSEqAz6pNfi1bysywGefdObmW78_8jXuYMQ/viewform)
+Không cần đăng nhập. Trong game: mở **Trung tâm Tiên Duyên → Tổng quan → Góp ý cho mod**.
 
 ## Game báo "Thiếu mod", hoặc đồ của mod biến mất?
 Thường do trang bị tải lại hoặc đóng đúng lúc game đang nạp. Mọi thứ lấy lại được, nên làm ngay:
@@ -38,7 +42,14 @@ Thường do trang bị tải lại hoặc đóng đúng lúc game đang nạp. 
 ## Ngôn ngữ
 Tiếng Việt (gốc), English, 简体中文 — tự theo ngôn ngữ của game. Có bảng **Bản dịch · Translation** trong menu mod để tự sửa câu dịch.
 
-## Có gì mới ở RC96
+## Có gì mới ở RC97
+- **Link khảo sát ngay trong mod:** Trung tâm Tiên Duyên → Tổng quan → Góp ý cho mod.
+- **Đã thử trên game 0.3.6a.**
+- **Hết báo mất đồ nhầm:** dùng viên đan cuối cùng rồi tải lại sớm thì mod không còn báo "Game đã gỡ đồ của mod".
+
+Chi tiết: [`KET_QUA_RC97.md`](KET_QUA_RC97.md).
+
+### RC96
 - **Ba tranh vuốt đuôi vẽ lại, mặc kín:** Ngọc Thố, Tầm Bảo Điêu, Xích Diễm Câu (Hóa Hình nữ). Chế độ kín đáo không che ba tranh này nữa.
 
 Chi tiết: [`KET_QUA_RC96.md`](KET_QUA_RC96.md).

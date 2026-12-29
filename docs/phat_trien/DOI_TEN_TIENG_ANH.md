@@ -1,6 +1,26 @@
 # Game sắp đổi tên hàm, biến, content sang tiếng Anh
 
-## Cập nhật 29/12/2026: bản 0.3.6a dự kiến ra trong ngày
+## Kết quả: 0.3.6a đã ra (29/12/2026, khoảng 11 giờ), mod chạy được, không phải sửa tên nào
+Đo trên game thật, trang thử tách riêng, save 114 linh thú, RC96 rồi RC97 (`index-C6ZGH6Jd.js`).
+
+| Kiểm | Kết quả |
+|---|---|
+| Mô-đun lõi | 804/804 tên cũ còn gọi được, game thêm tên mới bên cạnh |
+| Mục xuất | 21.292/21.310 còn. 18 mục không thấy đều là biến tạm bên trong game, mod không dùng |
+| Ô trong save (`run`, `nhanVat`, `kinhMach`, NPC, linh thú) và vật phẩm | Không mất, không đổi tên ô nào |
+| `tuTien.content` | Đủ 56 nhóm cũ, thêm `gateLocks`, `endings`, `epilogues` |
+| Nội dung của mod | 69 vật phẩm, 14 thể chất, 50 NPC, 15 đan phương |
+| Ghi rồi tải lại trang | Vuốt ve, Tẩy Huyết, song tu Cửu Vĩ Thiên Hồ, linh thạch: giữ đủ |
+| 21 trang của trung tâm, ba nút trong Ngự Linh | Hiện đủ, 0 lỗi |
+| Hàm duy nhất mod bọc lại (`npcBusyReason`) | Game có sửa hàm này nên hiện cảnh báo ⚠ ở bản cài từ trước. Đo 7.240 lượt: mã lý do vẫn như cũ, lớp bọc vẫn đúng. Cài lại mod trên 0.3.6a thì cảnh báo tự mất |
+
+**Điểm mới cần biết:** màn Mods ghi mod là **"Đổi luật: còn bật thì Tỉ thí tạm khóa"**. Muốn đấu Tỉ thí thì tắt mod trước (nhớ sao lưu save, vì vào game không có mod là đồ của mod bị gỡ).
+
+**Chưa thử trên 0.3.6a:** bản tiếng Anh, tiếng Trung; cốt truyện chính mới; điện thoại; chạy cùng mod khác.
+
+Viết mã mới: vẫn dùng tên cũ như mã hiện có, đừng trộn hai kiểu tên trong một chỗ. Danh sách tên cũ, tên mới nằm trong gói mod mẫu (Mods → Mod Tools → Tải mod mẫu).
+
+## Ghi chú trước khi 0.3.6a ra (giữ làm lịch sử)
 Hải Quân, Discord 29/12, 9:15: thêm cốt truyện chính, mã game đổi nhiều tên sang tiếng Anh. Save cũ chơi tiếp được. **Tên cũ vẫn gọi được, chưa cần sửa mod.** Dễ hỏng nhất là mod dò chữ trong `index-*.js` hoặc thay nguyên một hàm. Anh ấy chưa thử với mod thật. Danh sách tên cũ, tên mới sẽ nằm trong gói mod mẫu (màn Mods).
 
 Lúc 9:50 máy chủ vẫn là 0.3.5o (`index-D0dpn3VP.js`).

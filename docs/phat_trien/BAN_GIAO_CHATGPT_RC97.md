@@ -1,0 +1,55 @@
+# Bàn giao cho ChatGPT · nền RC97 (29/12/2026, game 0.3.6a)
+
+Gói này là mã nguồn đầy đủ của mod **Vạn Kiếp · Tiên Duyên** (`van_kiep_tien_tai`), trùng nhánh `main` trên GitHub `QuocAnhTL/vktd-mod-game-Myriad-Fates`. ChatGPT làm một số phần, gửi lại phần đã đổi, Claude ghép, tối ưu, thử trong game thật rồi phát hành.
+
+## 1. Quy tắc bắt buộc
+1. **Không sửa `main.js`**, nó được sinh ra. Sửa trong `integration/` rồi chạy `python3 integration/build.py` và `node --check main.js`.
+2. Tệp đang dùng: `base`, `ta_mach`, `khai_tong`, `am_thuc`, `compose`, `rc39_hub`, `rc37_extensions`, `module_menu`, `nghi_su`, `tang_phuong`, `notice`, `i18n`, `update_check`, `familiar_tabs` (đuôi `.js.part`). **Ba tệp `rc36_*.js.part` là bản cũ, không vào bản dựng**: mã thật của chúng nằm trong `base.js.part`.
+3. Giữ nguyên ID mod, ID vật phẩm, tên hành động (`mod.addAction`), cấu trúc save. Chỉ được **thêm** ô mới trong `modData`, luôn kèm `scope` như các ô khác.
+4. Không khai cảnh giới (`addRealm`).
+5. Tên hàm và ô dữ liệu của game: dùng tên cũ như mã hiện có. 0.3.6a có thêm tên tiếng Anh nhưng tên cũ vẫn chạy; đừng trộn hai kiểu.
+6. Đọc `docs/phat_trien/GAME_THAT_LUU_Y.md` trước khi viết mã. Đó là những chỗ game thật khác với suy đoán (ví dụ `modAction` luôn trả `undefined`, năm có phần lẻ, trả giá trị sai ở `modify` là game tắt cả mod).
+7. Nội dung: không cảnh tình dục. Ấu thú không có tương tác thân mật (`vktYoungPet`). Chuyện tình cảm chỉ từ 18 tuổi (`vktAdultOnly`). Tranh hở, ôm, gối đùi phải nằm trong `VKT_COVER_RULES`.
+8. Bạch Hồ là biểu tượng của mod: luôn giữ phần thưởng và lời kể phong phú nhất.
+9. Không ghi "đã thử trong game" nếu chỉ chạy mô phỏng.
+
+## 2. Các phần có thể nhận
+Chủ mod chọn phần nào thì làm phần đó. Xếp theo phiếu khảo sát 20 người (29/12).
+
+### A. Bốn tương tác mới cho linh thú: nựng má, gãi cằm, xoa bụng, trêu chọc
+- **Phần hợp nhất với ChatGPT: lời kể.** Mỗi hành động cần lời riêng cho dạng thú và dạng người, theo 6 tính nết trong `PET_TEMPERAMENTS` (`gentle` Hiền hòa, `playful` Tinh nghịch, `proud` Kiêu hãnh, `calm` Điềm tĩnh, `curious` Hiếu kỳ, `loyal` Trung thành); Bạch Hồ nhiều hơn. Mỗi câu 1–2 dòng, tiếng Việt tự nhiên, không lặp khuôn.
+- Nộp ở dạng dữ liệu, ví dụ `integration/loi_ke_tuong_tac_moi.json`: `{hanh_dong: {thu: {tinh_net: [câu…]}, nguoi: {tinh_net: [câu…]}, loai_rieng: {thien_ho: […]}}}`. Dùng `{ten}` cho tên linh thú. Mã loài lấy từ `petArtSpeciesDirect` (cả dòng Bạch Hồ là `thien_ho`).
+- Nếu viết luôn mã: dùng chung hạn mức **2 lượt Tri Giác mỗi tháng** với các hành động cũ. Xem `processPetInteraction`, `petInteractionMonthly`, `requestedPetKinds`, `PET_MEMORY_ACTION_LABELS`, `petMoodReaction` trong `base.js.part`. Chưa có tranh thì hiện lời kể, không để khung trống.
+
+### B. Gợi ý công pháp, đồ theo linh căn
+- Trang chỉ đọc: xem linh căn (`run.nhanVat.linhCan.he`), ô Kinh Mạch (`run.nhanVat.kinhMach`, màu ô ở `mau`, công pháp đã đặt ở `manh`), rồi liệt kê công pháp trong `tuTien.content.items` có `loai: cong_phap`, hợp `he`, đủ `canh_gioi`. Nói rõ vì sao gợi ý và kiếm ở đâu nếu biết.
+- Không tự học, không tự đặt, không tặng đồ. Mẫu trường công pháp: `content/items/van_kiep_tien_tai_ta_cong.yaml`.
+
+### C. Tương tác cho Ngự Quỷ, Luyện Thi (sau đó Khôi Lỗi, Luyện Trùng)
+- Làm theo hành động `ngu_thu_tuong_tac_rc36` của Ngự Thú: mỗi con 1 lượt/tháng, +2 Tín Nhiệm, tối đa 100, lưu ô mới theo `scope`.
+- Mỗi loại 4 hành động hợp chất của nó (Ngự Quỷ: thắp hương, nghe tâm sự…; Luyện Thi: lau bụi, chỉnh phù…). Không máu me quá đà.
+- Mod mới biết ba mã loại: `linh_thu`, `thu` (Ngự Thú), `trung` (Luyện Trùng). Mã của Ngự Quỷ, Luyện Thi, Khôi Lỗi phải tra trong gói mod mẫu (Mods → Mod Tools → Tải mod mẫu), **đừng đoán**. Không chắc thì ghi vào phần "chưa chắc".
+
+### D. Tranh
+- 15 tranh Linh Miêu: tên tệp và ngoại hình ở `docs/phat_trien/LINH_MIEU_15_TRANH.md`.
+- 6 tranh Kim Mao Thử: `docs/phat_trien/TD120_ANH_CHUA_CO_URL.md`.
+- Tranh mặc kín, người trưởng thành rõ ràng. Tải lên Cloudinary thì gửi kèm địa chỉ có số `v…`.
+
+### Chưa làm
+Hợp thể linh thú khi đánh: đổi sức mạnh trong trận, cần bàn với chủ mod trước.
+
+## 3. Cách gửi lại
+Một trong hai cách:
+- **ZIP chỉ gồm tệp đã đổi**, giữ nguyên đường dẫn (ví dụ `integration/base.js.part`), kèm `GHI_CHU_GPT.md`. Không cần gửi `main.js`, `ui/`, `dist/`.
+- **Nhánh GitHub** tên `codex/<ten-viec>`, tách từ `main`. Không đẩy thẳng vào `main`, không đổi `dist/`, `mod.yaml`.
+
+`GHI_CHU_GPT.md` ghi: làm phần nào (A/B/C/D), sửa tệp và hàm nào, câu mới cần dịch (tiếng Việt, kèm EN/ZH nếu có, dạng `[vi, en, zh, 0 hoặc 1]`, 1 là câu có `{biến}`), đã chạy kiểm thử nào, chỗ chưa chắc.
+
+## 4. Lệnh
+```
+python3 integration/build.py && node --check main.js
+npm i jsdom                                  # một lần, để chạy các bài thử .cjs
+export VKT_JSDOM_DIR=$PWD/node_modules/jsdom/lib/api.js
+node integration/test_rc76_tai_san.cjs       # ví dụ một bài thử; các bài khác: integration/test_*.cjs
+```
+Chưa sửa gì mà dựng lại thì `main.js` phải giữ nguyên từng byte. Nếu khác là môi trường có vấn đề, báo lại trước khi làm tiếp.

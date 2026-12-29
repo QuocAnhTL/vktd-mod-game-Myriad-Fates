@@ -175,6 +175,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
 .tiles .shortcut strong{font-size:14px;margin:0 0 3px}
 .tiles .shortcut small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .callout{border-radius:11px}.callout.attention{border-left:4px solid var(--td-accent);margin:0 0 8px}
+.survey p{margin:0 0 10px}.survey-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.survey .large-action{margin:0;padding:10px 16px;text-decoration:none;font-size:13px}.survey .btn-icon{font-size:13px;padding:8px 14px}
 .tip{font-size:12px;color:var(--td-muted);margin:18px 0 0;line-height:1.6}
 .footer{padding:8px 18px}
 @media (prefers-reduced-motion:reduce){.tiles .shortcut,.btn-icon,.nav-btn{transition:none}.tiles .shortcut:hover{transform:none}}
@@ -319,6 +320,12 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
   const btn = (label, action, cl='large-action') => {
     const button=element('button',cl,label);button.type='button';button.addEventListener('click',action);return button;
   };
+  // RC97: phiếu khảo sát công khai của chủ mod. Đây là link TRẢ LỜI (viewform), không phải link sửa.
+  const VKT_SURVEY_URL='https://docs.google.com/forms/d/e/1FAIpQLSd-sry_WsGr9cqPSEqAz6pNfi1bysywGefdObmW78_8jXuYMQ/viewform';
+  const copyOut=async text=>{
+    try{await navigator.clipboard.writeText(text);return true;}catch{}
+    try{const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('data-vkt-skip','');ta.style.cssText='position:fixed;left:-9999px';document.body.append(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok;}catch{return false;}
+  };
   const closeHub = () => {
     if (!opened) return;
     opened=false;suspended=0;session++;unwatchNative();disposePanel();content.replaceChildren();visibility();
@@ -391,14 +398,21 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
     }
     if(errs.length){
       const cn=element('div','callout attention','Tiên Duyên ghi nhận '+errs.length+' lỗi gần đây. Sao chép rồi gửi tác giả để sửa. ');
-      cn.append(btn('Sao chép báo lỗi',async()=>{const text=window.vktNotice.report(tt);let ok=false;
-        try{await navigator.clipboard.writeText(text);ok=true;}catch{try{const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('data-vkt-skip','');ta.style.cssText='position:fixed;left:-9999px';document.body.append(ta);ta.select();ok=document.execCommand('copy');ta.remove();}catch{}}
+      cn.append(btn('Sao chép báo lỗi',async()=>{const ok=await copyOut(window.vktNotice.report(tt));
         mod.ui?.toast?.(ok?'Đã sao chép báo lỗi.':'Không sao chép được; mở Nhật ký mod của game để xem.');}),
         btn('Xóa',()=>{window.vktNotice.clearErrors();navigate('home');}));
       content.append(cn);
     }
     content.append(element('h3','section-title','Mở nhanh'));
     const quick=element('div','tiles');for(const id of ['core','relations','familiar','recipes','kitchen','council'])quick.append(shortcut(items.find(x=>x.id===id)));content.append(quick);
+    // RC97: góp ý. Mod chỉ mở trang phiếu, không gửi kèm dữ liệu nào. Bản APK có thể không mở được tab mới nên có nút sao chép link.
+    content.append(element('h3','section-title','Góp ý cho mod'));
+    const survey=element('div','callout survey');
+    survey.append(element('p','','Phiếu khảo sát của chủ mod: chọn tính năng muốn có, đề xuất tương tác, báo lỗi. Không cần đăng nhập, mod không gửi kèm dữ liệu nào.'));
+    const surveyLink=element('a','large-action','Mở phiếu khảo sát ↗');surveyLink.href=VKT_SURVEY_URL;surveyLink.target='_blank';surveyLink.rel='noopener noreferrer';
+    const surveyRow=element('div','survey-row');
+    surveyRow.append(surveyLink,btn('Sao chép link',async()=>{const ok=await copyOut(VKT_SURVEY_URL);mod.ui?.toast?.(ok?'Đã sao chép link phiếu khảo sát.':'Không sao chép được. Link phiếu nằm ở trang tải mod.');},'btn-icon'));
+    survey.append(surveyRow);content.append(survey);
     content.append(element('p','tip','Gợi ý: gõ vào ô tìm kiếm để tới nhanh Tà Mạch, Đoạt Xá, Thương Phường, Ảnh riêng… Mod con đang bật: '+['ta_mach','khai_tong','am_thuc'].filter(childOn).length+' / 3.'));
     // RC89: nhãn tuổi, ghi chú tranh AI và trạng thái Chế độ kín đáo.
     const age=element('p','tip','18+ · Dành cho người từ 18 tuổi: có chuyện tình cảm và chuyện giam giữ hư cấu. Tranh trong mod do AI tạo.');age.dataset.vktAge='18';content.append(age,
