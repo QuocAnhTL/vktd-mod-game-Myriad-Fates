@@ -1,26 +1,25 @@
 {
   "schema": 1,
   "id": "van_kiep_tien_tai",
-  "version": "2.0.0-beta.2-rc.99",
-  "released": "2026-12-29",
+  "version": "2.0.0-beta.2-rc.100",
+  "released": "2026-12-30",
   "min_game": "0.3.3",
-  "notes": "Bốn tương tác linh thú mới, Tế Ma Thần có tâm trạng và thưởng tự chọn, thêm trang Gợi ý công pháp.",
+  "notes": "Ngự Trù trong Nhân Vật, gặp người bị giữ tại chỗ, Âm Dương Tạo Hóa Đan, tranh riêng, Bình Chọn. Sửa lỗi Khai Tông đứng yên sau khi game cập nhật.",
   "changelog": [
-    "Bốn tương tác linh thú mới: Nựng má, Gãi cằm, Xoa bụng, Trêu chọc. Dùng chung 2 lượt Tri Giác mỗi tháng.",
-    "Tế Ma Thần có tâm trạng và thưởng tự chọn, Huyết Tế có mốc thưởng. Lượt tế trong save cũ được tính.",
-    "Trang Gợi ý công pháp: xem môn nào hợp linh căn, còn chỗ đặt trên Kinh Mạch không, ai hay mang.",
-    "Đã kết Đạo Lữ thì tương tác và Song Tu bao nhiêu lần cũng được. Lượt có thưởng giữ như cũ, lượt thêm chỉ hiện tranh và lời kể.",
-    "Đạo Lữ là NPC thường có thêm Ngắm trăng, Dạo Linh Cư, Gối đùi trong phần Nói chuyện.",
-    "Đã thử trên game 0.3.6a: save cũ, linh thú, vật phẩm còn đủ.",
-    "Trang Tổng quan có phiếu khảo sát để góp ý và báo lỗi.",
-    "Sửa lỗi báo mất đồ nhầm khi dùng hết một món của mod rồi tải lại sớm."
+    "Sửa lỗi: thôn và tông môn Khai Tông đứng yên sau khi game cập nhật bản đồ.",
+    "Ngự Trù nấu ngay trong Nhân Vật → Mod, có lọc món, tìm món và nấu nhiều mẻ.",
+    "Tà Mạch: người bị giữ có nơi ở, đến động phủ hoặc lãnh địa mới gặp và chăm được. Người bị giữ từ trước thì đến động phủ bấm Bố trí tại đây.",
+    "Âm Dương Tạo Hóa Đan: thêm quà Song Tu, Cầu Tự nếu bạn chọn, 0,01% nâng một bậc phẩm chất đột phá.",
+    "Tùy Chỉnh Tranh: thay tranh tương tác linh thú bằng ảnh trên máy bạn.",
+    "Trang Bình Chọn trong Trung tâm Tiên Duyên.",
+    "Đã thử trên game 0.3.6f, Chrome máy tính."
   ],
   "page": "https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates",
   "packages": {
     "install": {
       "url": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/tien_duyen_cai_dat.zip",
-      "size": 20045095,
-      "sha256": "3a2e86669c660327728344fbfd6e0c4cd39c6afdf80eac0d7f6a196593cee258"
+      "size": 20066649,
+      "sha256": "37932534ef92b14e2453b878c9f74e36d67aad44c3af383f9cf5ff45e908fb99"
     }
   },
   "previous": []

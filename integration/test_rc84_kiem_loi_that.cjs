@@ -149,7 +149,7 @@ const why=async p=>{try{await p;return '';}catch(e){return String(e?.message||e)
     const tabs=btn(/./).slice(0,7).map(b=>b.textContent.replace('● ',''));let buy=0,cook=0,feast=0;
     for(const t of tabs){btn(/./).find(b=>b.textContent.replace('● ','')===t)?.click();
       for(const b of btn(/^Mua$/)){buy++;}
-      for(const b of btn(/^(Chưa mở khóa|Thiếu nguyên liệu)$/)){cook++;assert.equal(b.disabled,true,t+': '+b.textContent+' phải khóa');}
+      for(const b of btn(/^Nấu [135] mẻ$/)){cook++;assert.equal(b.disabled,true,t+': '+b.textContent+' phải khóa');}
       for(const b of btn(/^Mở (?!Bếp|Nhân)/)){const why=b.closest('[data-vkt-nt]')?.querySelector('small');if(why&&!/^Sẽ dùng/.test(why.textContent)){feast++;assert.equal(b.disabled,true,b.textContent+': '+why.textContent);}}}
     assert(cook>0&&feast>0,'không kiểm được nút nấu/mở tiệc: '+JSON.stringify([tabs,cook,feast,buy]));
   }

@@ -6,7 +6,7 @@ const win={};vm.runInNewContext(src,{window:win,console,Map,Set,Date,localStorag
 const entry=win.tuTienMods.find(m=>m.id==='van_kiep_tien_tai')||win.tuTienMods[0];
 const modNpc={reserveNpc(ctx,modId,id,o){ctx.run.npc[id].modJob={mod:modId,label:o.label,until:o.until};},releaseNpc(ctx,modId,id){delete ctx.run.npc[id].modJob;}};
 const mk=(x={})=>({ten:'Người quen',song:true,namSinh:20,haoCam:10,danhPhan:'quen_biet',gioiTinh:'nu',canhGioi:1,...x});
-const run={nam:70,seed:'s',kiep:1,nhanVat:{tuoi:50,linhThach:5000,tuVi:0,canhGioi:3,familiars:[],tuiDo:{}},factionOverlay:{'slot.x':{chinhMa:'chinh'},'slot.m':{chinhMa:'ma'}},
+const run={banDo:'map',viTri:'home',noiChon:{home:{dongPhu:{}}},nam:70,seed:'s',kiep:1,nhanVat:{tuoi:50,linhThach:5000,tuVi:0,canhGioi:3,familiars:[],tuiDo:{}},factionOverlay:{'slot.x':{chinhMa:'chinh'},'slot.m':{chinhMa:'ma'}},
  npc:{xa:mk({ten:'Liễu Thanh'}),b:mk({ten:'Cũ',gioiTinh:'nam'}),c:mk({ten:'Mai'}),
    foe:mk({ten:'Bạch Tuyết Y',theLuc:'slot.x',factionRank:'core_disciple'}),tu:mk({ten:'Mặc Ảnh',gioiTinh:'nam',theLuc:'slot.m'}),ban:mk({ten:'Vân'}),hd:mk({ten:'Hộ'})},
  modData:{vkt_ta_mach:{schema:'vkt-ta-mach/1',scope:'s:1',path:'ta',heat:50,karma:0,ink:0,offers:{},contracts:{},journal:[]}}};

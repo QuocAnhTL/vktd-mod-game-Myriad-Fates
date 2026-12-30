@@ -1,0 +1,134 @@
+  // Chuẩn bị một viên, giữ nguyên trong túi đến khi nhận biên nhận hợp lệ.
+  const creationPill=(()=>{
+    const ID='item.van_kiep_tien_tai_am_duong_tao_hoa_dan',ACTION='chuan_bi_tao_hoa_dan',t=(...a)=>td120Text(...a);
+    const name=()=>t('Âm Dương Tạo Hóa Đan','Yin-Yang Creation Pill','阴阳造化丹');
+    const pending=(r,d)=>d?.taoHoaV1?.scope===duyen20Scope(r)&&typeof d.taoHoaV1.child==='boolean'?d.taoHoaV1:null;
+    const count=r=>vktBag.count(r?.nhanVat?.tuiDo,ID);
+    const chance=(base,scale)=>Math.min(1,base*scale);
+    const grades=['ha','trung','thuong','hoan_my'];
+    function improve(ctx,core,random){
+      const nv=ctx.run.nhanVat,cg=nv.canhGioi,grade=core?.['progress/grade'];
+      const read=core?.['progress/dot_pha']?.phamDotPha||core?.['progress/breakthrough']?.breakthroughGradeOf;
+      // Không suy diễn phẩm từ tên hay dùng giá trị mặc định của save thiếu bảng.
+      if(!Number.isInteger(cg)||!Array.isArray(grade?.GRADE_REALMS)||!grade.GRADE_REALMS.includes(cg)||
+         typeof grade.changeGrade!=='function'||typeof read!=='function'||!Object.hasOwn(nv.phamChat||{},cg))return false;
+      const old=read(nv,cg),i=grades.indexOf(old);
+      if(i<0||old!==nv.phamChat[cg]||i===grades.length-1||!(random()<0.0001))return false;
+      // Đo trên 0.3.6f, cảnh giới 2–5, từng bậc: chỉ đổi phamChat[cg], kimDan (Kết Đan), và khi lên Hoàn Mỹ thì mở thêm một huyệt,
+      // có thể đổi dị anh. Không đụng nurturedRealms / reforgedRealms, năm, tuổi, tu vi, linh thạch, cảnh giới đã qua.
+      // Trong sự kiện, game chép câu sang run.active.transcript (thứ hiện ở màn tổng kết), nên phải xem cả hai nơi.
+      const logs=[ctx.run.log,ctx.run.active?.transcript].filter(Array.isArray).map(a=>[a,a.at(-1)]),km=nv.kinhMach;
+      const keep=[nv.kimDan,nv.diTuong,km?.huyetThem?.slice?.()];
+      try{grade.changeGrade(ctx,grades[i+1],'duong_pham');}
+      catch(e){
+        nv.phamChat[cg]=old;
+        for(const [k,v] of [['kimDan',keep[0]],['diTuong',keep[1]]])if(v===undefined)delete nv[k];else nv[k]=v;
+        if(keep[2])km.huyetThem=keep[2];
+        throw e;
+      }
+      // Game ghi "Ôn dưỡng 0 năm, …" vì mượn nhánh ôn dưỡng. Sửa đúng câu vừa thêm để không tưởng mất lượt Ôn Dưỡng.
+      for(const [log,last] of logs)for(const row of log.slice(log.lastIndexOf(last)+1))
+        if(typeof row?.text==='string'&&/^Ôn dưỡng 0 năm, /.test(row.text))row.text=row.text.replace(/^Ôn dưỡng 0 năm, /,name()+': ');
+      return read(nv,cg)===grades[i+1];
+    }
+    // Lý do chưa Cầu Tự được, rỗng là được. Luật lấy từ conceiveBlock của game: đạo lữ, khác giới, đủ 18 tuổi, đang ở cùng nơi,
+    // tuổi còn sinh được, chưa có tin vui, cách lần trước 5 năm. Mod chỉ thêm phần kiểm dữ liệu.
+    function childBlock(ctx,core,id){
+      const r=ctx?.run,n=r?.npc?.[id],family=core?.['character/family'];
+      if(!n||n.danhPhan!=='dao_lu')return t('chỉ với Đạo Lữ','Dao partner only','仅限道侣');
+      if(!isLivingWorldRun(r)||typeof family?.conceiveChance!=='function'||typeof family?.conceiveBlock!=='function'||
+         (r.family!==undefined&&(!Array.isArray(r.family?.pending)||!Array.isArray(r.family?.members))))
+        return t('gia đình của kiếp này không hỗ trợ','not supported in this life','此世家庭系统不支持');
+      if(!['nam','nu'].includes(n.gioiTinh)||n.gioiTinh===(r.nhanVat.gioiTinh||'nam'))return t('hai người cùng giới','same sex','同性');
+      if(r.tran||r.combat)return t('đang trong trận','in combat','战斗中');
+      try{return String(family.conceiveBlock(ctx,id)||'');}
+      catch(_){return t('game chưa cho phép','not allowed right now','暂不可行');}
+    }
+    function queueChild(run,id,due){
+      const family=run.family??={members:[],pending:[]};
+      family.pending.push({partner:id,due});
+      return family;
+    }
+    function conceive(ctx,core,id,random){
+      const r=ctx.run,n=r.npc?.[id],why=childBlock(ctx,core,id);
+      if(why)return {why};
+      const base=core['character/family'].conceiveChance(ctx,n);
+      if(!Number.isFinite(base)||base<=0||base>1)return {why:t('Không đọc được tỉ lệ Cầu Tự.','Conception chance unavailable.','无法读取求子概率。')};
+      const ok=random()<chance(base,1.3);
+      // Ghi đúng dạng Cầu Tự của game: mốc năm, xóa số lần hụt khi có tin vui, thai sinh sau một năm. Game tự sinh con và ghi gia phả.
+      n.conceiveYear=r.nam;
+      if(ok){delete n.conceiveFails;queueChild(r,id,r.nam+1);}
+      else n.conceiveFails=Math.max(0,Math.floor(Number(n.conceiveFails)||0))+1;
+      return {ok};
+    }
+    function activate(tt,ctx,data,id,pet){
+      const r=ctx.run,p=pending(r,data),n=r.npc?.[id],nv=r.nhanVat;
+      const idle={data,factor:1,child:false,pregnant:false};
+      if(!p||!vktPlayerAdult(r)||!count(r)||r.tran||r.combat||
+        (id&&(!n||n.song===false||!adultPetNpc(r,n)))||(!id&&!pet)||
+        (pet&&(vktYoungPet(pet,ctx.content)||!isPetHumanForm(pet,data,r)||resolveSharedPetLink(r,data,pet.id).conflict)))return idle;
+      const g=pet?effectivePetGender(r,data,pet):n.gioiTinh;
+      if(!['nam','nu'].includes(g)||!['nam','nu'].includes(nv.gioiTinh)||g===nv.gioiTinh)return idle;
+      const rng=typeof ctx.rngFor==='function'?ctx.rngFor('vkt_tao_hoa_dan_v1'):ctx.rng;
+      if(typeof rng?.next!=='function')return idle;
+      if(r.dev?.infinite!==true&&vktBag.take(tt.core?.['character/tui_do'],ctx,ID,1)!==1)return idle;
+      const next={...data};delete next.taoHoaV1;
+      // Đặt dấu ngay trong giao dịch, kể cả khi hook của game phát lại.
+      r.modData[MOD_ID]=next;
+      const random=()=>rng.next();
+      let improved=false,baby=null;
+      try{improved=improve(ctx,tt.core,random);}catch(e){console.warn('[Tiên Duyên] changeGrade',e);}
+      if(p.child&&isLivingWorldRun(r))try{baby=conceive(ctx,tt.core,id,random);}catch(e){console.warn('[Tiên Duyên] conceive',e);}
+      const note=[name(),t('Đã kích hoạt','Activated','已生效')];
+      if(improved)note.push(t('Phẩm chất +1','Realm grade +1','突破品质 +1'));
+      if(p.child&&isLivingWorldRun(r))note.push(baby?.ok===true?t('Đã có tin vui','Expecting a child','求子成功'):
+        baby?.ok===false?t('Cầu Tự chưa thành','Conception unsuccessful','求子未成'):
+        t('Chưa Cầu Tự được: ','No conception attempt: ','未能求子：')+(baby?.why||t('có lỗi','error','出错')));
+      // Ghi nhật ký để dòng kết quả nằm trong màn tổng kết của game; ngoài sự kiện mà có tin lớn thì bật hộp thông báo.
+      const K=tt.core?.['kernel/context'],text=note.join(' · ')+'.';
+      try{
+        if(!r.active&&(improved||baby?.ok)&&K?.baoNguoiChoi)K.baoNguoiChoi(ctx,text);
+        else{K?.log?.(ctx,text);vktNotice.minor(tt,ctx,text);}
+      }catch{}
+      return {data:next,factor:1.2,child:p.child,pregnant:baby?.ok===true};
+    }
+    function register(tt,mod){
+      mod.addAction(ACTION,(ctx,a,h)=>{
+        const r=ctx.run,d=readModData(h),p=pending(r,d);
+        if(r.active||r.tran||r.combat||a?.scope!==duyen20Scope(r))userError(tt,t('Hãy mở lại sau khi hết bận.','Reopen when free.','请在空闲时重新打开。'));
+        if(a.cancel===true){
+          if(p){const next={...d};delete next.taoHoaV1;h.setData(next);}
+        }else{
+          if(!vktPlayerAdult(r)||p||!count(r)||typeof a.child!=='boolean')userError(tt,t('Không thể chuẩn bị thêm đan.','Cannot prepare another pill.','无法再准备丹药。'));
+          h.setData({...d,taoHoaV1:{scope:duyen20Scope(r),child:a.child}});
+        }
+        return 'khong_tick';
+      });
+    }
+    function controls(tt,el,npcId=null){
+      let last='';
+      return ()=>{
+        const r=tt.state()?.run,d=r?.modData?.[MOD_ID],p=pending(r,d),n=count(r),scope=duyen20Scope(r);
+        const busy=!!(r?.active||r?.combat||r?.tran),visible=!!r&&vktPlayerAdult(r)&&!!(n||p);
+        const why=visible&&npcId&&isLivingWorldRun(r)?childBlock({run:r,content:tt.content,world:tt.game?.env?.world,meta:tt.state()?.meta},tt.core,npcId):'';
+        const key=JSON.stringify([scope,p?.child,n,busy,visible,why]);if(key===last)return;
+        last=key;el.replaceChildren();el.hidden=!visible;if(!visible)return;
+        const head=document.createElement('p'),desc=document.createElement('small'),label=document.createElement('label');
+        const choice=document.createElement('input'),btn=document.createElement('button');
+        head.textContent=name()+' ×'+n+(p?' · '+t('Đang chờ','Ready','待生效'):'');
+        desc.textContent=t('Chỉ dùng ở lượt Song Tu có thưởng tiếp theo. Quà ngẫu nhiên ×1,2 · nâng phẩm 0,01%.',
+          'Next rewarded dual cultivation only. Random rewards ×1.2 · grade up 0.01%.','仅下次有奖励的双修生效。随机奖励概率×1.2 · 提升品质0.01%。');
+        choice.type='checkbox';choice.checked=p?.child===true;choice.disabled=!!p||busy;
+        label.style.cssText='display:block;margin:8px 0';label.append(choice,' '+t('Cầu Tự nếu đủ điều kiện ×1,3','Try for a child if eligible ×1.3','符合条件时求子 ×1.3'));
+        btn.type='button';btn.className='vkt-btn';btn.style.minHeight='42px';btn.dataset.vktPill='';btn.disabled=busy;
+        btn.textContent=p?t('Hủy chuẩn bị','Cancel preparation','取消准备'):t('Chuẩn bị cho Song Tu','Prepare for dual cultivation','为双修准备');
+        btn.onclick=()=>{if(btn.isConnected&&!btn.disabled)tt.game.modAction(MOD_ID,ACTION,{scope,cancel:!!p,child:choice.checked});};
+        el.append(head,desc,label);
+        // Trên thẻ một người thì nói trước có Cầu Tự được với người ấy không, để khỏi phí viên đan.
+        if(npcId&&isLivingWorldRun(r)){const s=document.createElement('small');s.dataset.vktPillWhy='';s.style.cssText='display:block;margin:-4px 0 8px';
+          s.textContent=why?t('Cầu Tự với người này: chưa được, ','Conception with this person: not now, ','与此人求子：暂不可，')+why+'.':t('Cầu Tự với người này: được.','Conception with this person: available.','与此人求子：可以。');el.append(s);}
+        el.append(btn);
+      };
+    }
+    return {register,controls,activate,queueChild,chance,childBlock,improve,ID};
+  })();

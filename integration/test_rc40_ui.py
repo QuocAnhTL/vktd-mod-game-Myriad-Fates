@@ -36,7 +36,7 @@ def check_bounds(page):
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.getenv('CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox'])
     page,errs=setup(browser,1280,860)
-    _n=len(page.evaluate("[...panels.keys()]"));assert _n==17,_n  # thêm goi_y_cong_phap · TD120 thêm td120_home · RC77 thêm le_hoi_rc77 · RC76 thêm benh_kieu_rc76 · RC72 thêm khoi_phuc_rc72 · 8 gốc + cap_nhat_rc45 + dien_nghi_su_rc46 + ban_dich_rc48 + tang_phuong_rc50 (RC49 gỡ tien_lo)
+    _n=len(page.evaluate("[...panels.keys()]"));assert _n==18,_n  # thêm goi_y_cong_phap · TD120 thêm td120_home · RC77 thêm le_hoi_rc77 · RC76 thêm benh_kieu_rc76 · RC72 thêm khoi_phuc_rc72 · 8 gốc + cap_nhat_rc45 + dien_nghi_su_rc46 + ban_dich_rc48 + tang_phuong_rc50 (RC49 gỡ tien_lo)
     page.get_by_role('button',name='Mở Trung tâm Tiên Duyên',exact=True).click()
     assert page.get_by_text('HÀNH TRÌNH CỦA BẠN').is_visible() and page.get_by_text('Mở nhanh',exact=True).is_visible()  # RC53: trang chủ mới
     for name in ['Tiên Tài · Tất cả','Đạo Lữ & Nhân Mạch','Gia thất & Gia phả','Ngự Thú & Họa Quyển','Ảnh tùy chỉnh','Gợi ý công pháp','Ẩm Thực · Ngự Trù','Khai Tông · Lãnh địa','Thương Phường','Tà Mạch','Đoạt Xá & Huyết Tế','Vật phẩm & tiện ích','Bật / tắt mod con']:
@@ -45,7 +45,7 @@ with sync_playwright() as p:
         assert page.evaluate('listeners.size-baseListeners') in (0,1),name
     assert not any('Mount ' in log for log in page.evaluate('logs'))
     assert not page.evaluate('calls.some(c=>c[0]==="action")')
-    assert set(page.evaluate('prefWrites'))<={'vkt-tien-duyen:hub-ui:v1'}  # RC49: chỉ ghi mục đang xem vào khóa UI
+    assert set(page.evaluate('prefWrites'))<={'vkt-tien-duyen:hub-ui:v1','vkt-tien-duyen:polls:v1'}  # RC49: chỉ ghi mục đang xem vào khóa UI
     # Select exact core sub-tab, not a link to a second window.
     nav(page,'Đạo Lữ & Nhân Mạch');assert page.locator('[data-vkt-ui-tab=nhan]').get_attribute('aria-selected')=='true'
     assert page.locator('#vkt-npc-search').is_visible()
@@ -71,11 +71,11 @@ with sync_playwright() as p:
     page.get_by_role('button',name='Cỡ 100%').click();page.get_by_role('button',name='Bật/tắt làm mờ nền').click();assert page.locator('.backdrop').evaluate('(e)=>e.style.backdropFilter')=='blur(3px)'  # RC74: mặc định tắt, bấm thì bật
     page.get_by_role('button',name='Phóng rộng cửa sổ').click();check_bounds(page)
     page.screenshot(path=str(r.parent/'RC40_giao_dien_tuy_chinh.png'))
-    assert set(page.evaluate('prefWrites'))=={'vkt-tien-duyen:hub-ui:v1'}
+    assert {'vkt-tien-duyen:hub-ui:v1'} <= set(page.evaluate('prefWrites')) <= {'vkt-tien-duyen:hub-ui:v1','vkt-tien-duyen:polls:v1'}
     page.keyboard.press('Escape');assert not page.locator('.settings').is_visible();assert page.locator('.window').is_visible()
     page.keyboard.press('Escape');assert not page.locator('.window').is_visible();assert page.evaluate('listeners.size')==page.evaluate('baseListeners')
     # Reinstall hub alone from source; stored appearance survives, listeners not duplicated.
-    hub=(r/'rc39_hub.js.part').read_text();page.add_script_tag(content=hub+'\ninstallVkt39Hub(tt,mod,panels);');page.evaluate('vktTienDuyenHub.open()');assert page.locator('.window').get_attribute('data-theme')=='night'
+    hub='const vkt99Text=(s)=>s;'+(r/'polls.js.part').read_text()+'\n'+(r/'rc39_hub.js.part').read_text();page.add_script_tag(content=hub+'\ninstallVkt39Hub(tt,mod,panels);');page.evaluate('vktTienDuyenHub.open()');assert page.locator('.window').get_attribute('data-theme')=='night'
     page.evaluate('mod.options.ta_mach=false');nav(page,'Đoạt Xá & Huyết Tế');assert page.get_by_text('Mod con này đang tắt.',exact=False).is_visible();assert page.locator('.embedded').count()==0
     page.get_by_role('button',name='Mở cài đặt mod con →').click();assert page.get_by_role('heading',name='Bật / tắt mod con').is_visible()
     # Check the adapter's native confirmation: hide hub without dropping subscriptions, then restore.
@@ -91,4 +91,4 @@ window.testAdapter=vkt40UiAdapter({confirm(){return new Promise(resolve=>window.
     mobile.get_by_role('button',name='Chủ đề và cỡ giao diện').click();mobile.get_by_role('slider',name='Cỡ giao diện').evaluate('(e)=>{e.value=200;e.dispatchEvent(new Event("change",{bubbles:true}));}');check_bounds(mobile)
     assert 'thực tế' in mobile.locator('.settings').inner_text();mobile.get_by_role('button',name='Đặt lại giao diện').click();mobile.keyboard.press('Escape');nav(mobile,'Gia thất & Gia phả');check_bounds(mobile);assert not merrs,merrs
     browser.close()
-print('PASS RC40: actual full ready, 17 panels including the technique guide, lifecycle cleanup, direct tab selection, native fallback, active mock kitchen, UI preferences, search, hotkey, mobile scale clamp, no automatic game actions.')
+print('PASS RC40: actual full ready, 18 panels including polls and the technique guide, lifecycle cleanup, direct tab selection, native fallback, active mock kitchen, UI preferences, search, hotkey, mobile scale clamp, no automatic game actions.')

@@ -76,7 +76,7 @@ with sync_playwright() as p:
         page.evaluate("()=>{const el=document.createElement('div');el.id='art';document.body.append(el);panels.get('anh_rieng_rc36').mount(el);}")
         mo=page.locator('#art [data-vkt-mo-rong]');assert '(60 ảnh, chỉ xem)' in mo.inner_text(), mo.inner_text()
         assert page.locator('#art [data-vkt-mo-rong-preview]').count()==60
-        assert page.locator('#art [data-vkt-ta-mach-preview]').count()==100, 'mục cũ giữ nguyên'
+        assert page.locator('#art [data-vkt-ta-mach-preview]').count()==40, 'chỉ còn Bệnh Kiều và Động Phủ'
         mo.locator('summary').click();page.wait_for_timeout(300)
         for i in range(60): page.locator('#art [data-vkt-mo-rong-preview]').nth(i).scroll_into_view_if_needed()
         page.wait_for_timeout(500)

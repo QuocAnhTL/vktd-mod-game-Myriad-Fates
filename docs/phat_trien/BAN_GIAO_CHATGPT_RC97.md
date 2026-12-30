@@ -1,10 +1,10 @@
-# Bàn giao cho ChatGPT · nền RC99 (29/12/2026, game 0.3.6a)
+# Bàn giao cho ChatGPT · nền RC100 (30/12/2026, game 0.3.6f)
 
 Gói này là mã nguồn đầy đủ của mod **Vạn Kiếp · Tiên Duyên** (`van_kiep_tien_tai`), trùng nhánh `main` trên GitHub `QuocAnhTL/vktd-mod-game-Myriad-Fates`. ChatGPT làm một số phần, gửi lại phần đã đổi, Claude ghép, tối ưu, thử trong game thật rồi phát hành.
 
 ## 1. Quy tắc bắt buộc
 1. **Không sửa `main.js`**, nó được sinh ra. Sửa trong `integration/` rồi chạy `python3 integration/build.py` và `node --check main.js`.
-2. Tệp đang dùng: `base`, `ta_mach`, `khai_tong`, `am_thuc`, `compose`, `rc39_hub`, `rc37_extensions`, `module_menu`, `nghi_su`, `tang_phuong`, `notice`, `i18n`, `update_check`, `familiar_tabs` (đuôi `.js.part`). **Ba tệp `rc36_*.js.part` là bản cũ, không vào bản dựng**: mã thật của chúng nằm trong `base.js.part`.
+2. Tệp đang dùng: `base`, `ta_mach`, `khai_tong`, `am_thuc`, `compose`, `rc39_hub`, `rc37_extensions`, `module_menu`, `nghi_su`, `tang_phuong`, `notice`, `i18n`, `update_check`, `familiar_tabs`, `goi_y_cong_phap`, `tao_hoa_dan`, `tranh_ca_nhan`, `polls` (đuôi `.js.part`). **Ba tệp `rc36_*.js.part` là bản cũ, không vào bản dựng**: mã thật của chúng nằm trong `base.js.part`.
 3. Giữ nguyên ID mod, ID vật phẩm, tên hành động (`mod.addAction`), cấu trúc save. Chỉ được **thêm** ô mới trong `modData`, luôn kèm `scope` như các ô khác.
 4. Không khai cảnh giới (`addRealm`).
 5. Tên hàm và ô dữ liệu của game: dùng tên cũ như mã hiện có. 0.3.6a có thêm tên tiếng Anh nhưng tên cũ vẫn chạy; đừng trộn hai kiểu.
@@ -16,7 +16,14 @@ Gói này là mã nguồn đầy đủ của mod **Vạn Kiếp · Tiên Duyên*
 ## 2. Các phần có thể nhận
 Chủ mod chọn phần nào thì làm phần đó. Xếp theo phiếu khảo sát 20 người (29/12).
 
-> **Đã xong (RC99):** phần A và B dưới đây, Tế Ma Thần có tâm trạng, thưởng tự chọn. Đừng làm lại. **Lấy RC99 làm nền**, không dựng lại từ bản cũ. Tranh mới theo `docs/phat_trien/QUY_TAC_TRANH.md`.
+> **Đã xong (RC100):** Ngự Trù ở Nhân Vật, Tà Mạch tại chỗ, Bình Chọn, Tùy Chỉnh Tranh, Âm Dương Tạo Hóa Đan. **Lấy RC100 làm nền.** Claude đã sửa vài chỗ của gói này, đọc bảng ở mục 2 và 3 trong `KET_QUA_RC100.md` để khỏi lặp lại:
+> - Đừng so thẳng mã bản đồ `run.banDo`: dùng `vktMap.same(a,b,slot)`.
+> - Nguyên liệu công thức phải có chỗ mua hoặc trồng. Tra `tag` và nơi xuất hiện trong gói mod mẫu trước khi chọn.
+> - Hỏi lại người chơi bằng `mod.ui.confirm`, không dùng `confirm()` của trình duyệt.
+> - Luật có sẵn của game (ví dụ `conceiveBlock`) thì hỏi game, đừng viết thêm điều kiện riêng.
+> - Còn thiếu: ảnh vật phẩm cho Âm Dương Tạo Hóa Đan và đan phương (hiện chưa có ảnh, giống nhiều đan khác của mod).
+>
+> **Đã xong (RC99):** phần A và B dưới đây, Tế Ma Thần có tâm trạng, thưởng tự chọn. Đừng làm lại. Tranh mới theo `docs/phat_trien/QUY_TAC_TRANH.md`.
 > - Thưởng tu vi phải xét trường hợp tu vi đã đầy: game không cộng gì và không báo lỗi. Dùng `rc37Ritual.full(tt,nv)` như hai nghi thức hiện có.
 > - Nút bị khóa thì ghi lý do, không giấu lặng lẽ.
 >

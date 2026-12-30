@@ -13,7 +13,7 @@ const vktTangPhuong = (() => {
   const SCROLLS = Object.freeze([
     ['tam_giao_dan','dan'],['hoa_hinh_dan','dan'],['tay_huyet','dan'],
     ['thai_nguyen_linh_lo','dan'],['ngu_hanh_duong_mach_dan','dan'],['cuu_chuyen_bao_thai_lien','dan'],
-    ['nhan_yeu_dong_sinh','dan'],['am_duong_chuyen_linh','dan'],['luong_nghi_tuc_can','dan'],
+    ['nhan_yeu_dong_sinh','dan'],['am_duong_chuyen_linh','dan'],['luong_nghi_tuc_can','dan'],['am_duong_tao_hoa_dan','dan'],
     ['bach_linh_dong_tam_boi','khi'],['cuu_vi_huyen_nguyet_kinh','khi'],['huyen_vu_ho_menh_giap','khi'],
     ['long_uyen_trieu_chau','khi'],['song_sinh_truong_menh_dang','khi'],['loan_vu_niet_hoa_phien','khi']
   ].map(([code,kind]) => ({id:P+code, kind})));

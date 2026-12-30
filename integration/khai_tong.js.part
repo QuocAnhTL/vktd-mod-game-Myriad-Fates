@@ -488,7 +488,7 @@
     let changed = false;
     for (const kind of ['village', 'sect']) {
       const saved = next[kind];
-      if (!saved || saved.map !== run?.banDo || (caveHolding(saved) && !ownCave(run, saved.slot))) continue;
+      if (!saved || !vktMap.same(saved.map, run?.banDo, saved.slot) || (caveHolding(saved) && !ownCave(run, saved.slot))) continue;
       const c0 = saved.caravan;
       if (!c0 || !['ready', 'payout'].includes(c0.status)) continue;
       const s = { ...saved, history: [...(saved.history || [])] };
@@ -518,7 +518,7 @@
       } else {
         const targetKind = kind === 'village' ? 'sect' : 'village';
         const target = next[targetKind];
-        if (!target || target.map !== run?.banDo || (caveHolding(target) && !ownCave(run, target.slot))) continue;
+        if (!target || !vktMap.same(target.map, run?.banDo, target.slot) || (caveHolding(target) && !ownCave(run, target.slot))) continue;
         if (!canCreditDelta(target, c.payout || {})) continue;
         const dst = { ...target, history: [...(target.history || [])] };
         applyDelta(dst, c.payout);
@@ -575,7 +575,7 @@
     return { key, admin, home };
   };
   const nativeAtHome = (ctx, tt, kind, holding) => {
-    if (!inheritedHolding(holding) || ctx.run?.banDo !== holding.map) return false;
+    if (!inheritedHolding(holding) || !vktMap.same(holding.map, ctx.run?.banDo, holding.slot)) return false;
     return !!nativeAuthority(ctx, tt, kind, holding.nativeKey, holding.slot);
   };
   const officialActive = (run, s, year = Math.floor(Number(run?.nam) || 0)) => {
@@ -680,7 +680,7 @@
     }
   };
   // Save 0.1.0 thiếu origin vẫn quản lý theo đúng địa điểm cũ.
-  const atHome = (run, s) => !!run && !!s && run.banDo === s.map && run.viTri === s.slot
+  const atHome = (run, s) => !!run && !!s && run.viTri === s.slot && vktMap.same(s.map, run.banDo, s.slot)
     && (!caveHolding(s) || ownCave(run, s.slot))
     && (!inheritedHolding(s) || (run.admin?.[s.nativeKey]?.role === 'head'
       && run.admin[s.nativeKey].kind === (s.kind === 'sect' ? 'sect' : 'clan')
@@ -688,7 +688,7 @@
   // Một động phủ chỉ mang một chức năng chính: phủ thành chủ hoặc nội phủ tông chủ.
   const occupiedCave = (data, map, slot, exclude) => ['village', 'sect'].some((kind) => {
     const h = data[kind];
-    return kind !== exclude && !!h && h.map === map && h.slot === slot;
+    return kind !== exclude && !!h && h.slot === slot && vktMap.same(h.map, map, slot);
   });
   const site = (ctx) => {
     try { return ctx.world.info(ctx.run.viTri); } catch (_) { return null; }
@@ -1111,7 +1111,7 @@
             if (occupiedCave(data, ctx.run.banDo, ctx.run.viTri, kind))
               fail(tt, 'Động phủ này đã được dùng làm cơ nghiệp khác.');
             if (caveHolding(s) && ownCave(ctx.run, s.slot)) {
-              if (s.map === ctx.run.banDo && s.slot === ctx.run.viTri) return 'khong_tick';
+              if (s.slot === ctx.run.viTri && vktMap.same(s.map, ctx.run.banDo, s.slot)) return 'khong_tick';
               fail(tt, 'Căn cứ đang gắn với một động phủ còn tồn tại. Không thể di dời tùy ý.');
             }
             if (s.caravan && !caveHolding(s)) fail(tt, 'Hãy hoàn tất thương đội trước khi chuyển căn cứ.');
@@ -1389,7 +1389,7 @@
             if (typeof args?.escorted !== 'boolean') fail(tt, 'Chế độ hộ tống không hợp lệ.');
             const otherKind = kind === 'village' ? 'sect' : 'village';
             const dest = data[otherKind];
-            if (!dest || dest.map !== s.map) fail(tt, 'Cần có cả thôn/thành và tông môn trên cùng bản đồ để chuyển vận.');
+            if (!dest || !vktMap.same(dest.map, s.map, dest.slot)) fail(tt, 'Cần có cả thôn/thành và tông môn trên cùng bản đồ để chuyển vận.');
             if (caveHolding(dest) && !ownCave(ctx.run, dest.slot)) fail(tt, 'Động phủ căn cứ nhận hàng đã mất.');
             const now = Math.floor(Number(ctx.run.nam) || 0);
             if (s.caravan) fail(tt, 'Đang có thương đội chưa kết toán.');
@@ -1814,7 +1814,7 @@
         const next = { ...raw };
         for (const kind of ['village', 'sect']) {
           const original = raw[kind];
-          if (!original || original.map !== ctx.run?.banDo) continue;
+          if (!original || !vktMap.same(original.map, ctx.run?.banDo, original.slot)) continue;
           const last = Number(original.year);
           if (!Number.isFinite(last) || targetYear <= last) continue;
           const s = { ...original, buildings: { ...original.buildings }, ...(original.offices ? { offices: { ...original.offices } } : {}), ...(original.governance12 ? { governance12: cloneGovernance12(original.governance12) } : {}), history: [...(original.history || [])] };
@@ -2668,7 +2668,7 @@
           }
           const otherKind = kind === 'village' ? 'sect' : 'village';
           const otherHolding = hold(run, otherKind);
-          const otherReady = !!otherHolding && otherHolding.map === s.map && (!caveHolding(otherHolding) || ownCave(run, otherHolding.slot));
+          const otherReady = !!otherHolding && vktMap.same(otherHolding.map, s.map, otherHolding.slot) && (!caveHolding(otherHolding) || ownCave(run, otherHolding.slot));
           el.append(elText('p', otherReady
             ? `Liên kết với ${otherHolding.name}: chuyển hàng mất 2 năm, phí 12 LT, rủi ro cơ bản 10% (mất nửa hàng nếu gặp nạn).`
             : 'Chuyển hàng giữa hai cơ nghiệp yêu cầu cả thôn/thành và tông môn cùng bản đồ, căn cứ nhận còn hợp lệ.', 'opacity:.85;margin:7px 0'));

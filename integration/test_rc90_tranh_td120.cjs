@@ -12,7 +12,7 @@ const sach=e=>assert.deepStrictEqual([...e.bad,...e.errs],[]);
   assert.equal(man.length,120);const cloud=man.filter(x=>x.url),V=new Set();assert.equal(cloud.length,88);
   for(const x of cloud){assert.match(x.url,/^https:\/\/res\.cloudinary\.com\/y9t6jwmc\/image\/upload\/v\d{10}\/td120_[a-z0-9_]+\.webp$/);assert(x.url.endsWith('/'+x.file));V.add(x.url);assert(!fs.existsSync(path.join(UI,x.file)),'tranh trên cloud thì không kèm trong gói');}
   assert.equal(V.size,88);
-  const goc=()=>{const run=saves.day();run.nam=200.5;run.nhanVat.tuoi=30;return run;},ma=['quen_thuoc','mong_vo','di_vat','ky_uc','tiep_duyen','buong_bo'];
+  const goc=()=>{const run=saves.day();Object.assign(run,{banDo:'map',viTri:'home',noiChon:{home:{dongPhu:{}}},});run.nam=200.5;run.nhanVat.tuoi=30;return run;},ma=['quen_thuoc','mong_vo','di_vat','ky_uc','tiep_duyen','buong_bo'];
   for(const g of ['nam','nu']){
     // Duyên mộng
     for(let k=0;k<6;k++){const run=goc(),e=make(run),d=e.state.run.modData[ROOT];d.td120V1={scope:run.seed+'|'+run.kiep,home:null,dreams:[{g,step:k+1}],history:[{i:24+k,g,y:199,id:''}],lastVisit:null};
@@ -26,7 +26,7 @@ const sach=e=>assert.deepStrictEqual([...e.bad,...e.errs],[]);
       const [e,el]=tm({duProfiles:{L:{name:'Liễu Yên',gender:g,outcome:'man_han',end:120,loyalty:10,promises:{},events:{},contact:'cat_dut',touched:120}},duScenes:[{key:k,name:'Liễu Yên',gender:g,year:199}]});co(el,`td120_du_${f}_${g}.webp`,'Dịch Ước '+k);sach(e);}
     // Tà Mạch hậu truyện
     for(const [fa,t] of [['chanh','chanh_dao'],['ta','ma_mon']])for(const b of ['van_toi','bao_oan','luong_thanh','hop_tac']){
-      const [e,el]=tm({tmEvents:[{npcId:'L',branch:b,name:'Liễu Yên',faction:fa,gender:g,year:199}],captiveHistory:{L:{name:'Liễu Yên',faction:fa,gender:g,times:1,firstYear:190,lastYear:192,outcome:'phan_kich',outcomeYear:192,toCaptor:30,toCaptive:20,hatred:72,reunions:0,lastReunion:-999}}});
+      const [e,el]=tm({tmEvents:[{npcId:'L',branch:b,name:'Liễu Yên',faction:fa,gender:g,year:199}],captiveHistory:{L:{site:{map:'map',slot:'home'},name:'Liễu Yên',faction:fa,gender:g,times:1,firstYear:190,lastYear:192,outcome:'phan_kich',outcomeYear:192,toCaptor:30,toCaptive:20,hatred:72,reunions:0,lastReunion:-999}}});
       co(el,`td120_tm_${t}_${b}_${g}.webp`,'Tà Mạch '+b);const cho=[...el.querySelectorAll('[data-vkt-tm]')];assert(cho.length,'phải có nhánh đang chờ');
       for(const c of cho)co(c,`td120_tm_${t}_${c.dataset.vktTm}_${g}.webp`,'nhánh đang chờ');sach(e);}
     // Đại Hôn

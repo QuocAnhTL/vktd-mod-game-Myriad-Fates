@@ -331,6 +331,29 @@
     if (phase === 'ready') step('Thẻ Nhân vật', () => mod.ui?.addSlot?.('characterTab', { id: 'tien_duyen_trung_tam', title: 'Tiên Duyên', mount(el) {
       const note = document.createElement('p'); note.textContent = 'Đạo Lữ, linh thú, gia thất, Khai Tông, Tà Mạch và Ngự Trù trong một bảng.'; note.style.margin = '6px 0 12px';
       el.append(tt.ui.kit.button({ text: 'Mở Trung tâm Tiên Duyên', kind: 'chinh', onClick: () => window.vktTienDuyenHub?.open?.() }), note);
+      el.append(tt.ui.kit.button({text:vktTechniqueGuide.menu().name,kind:'nho',onClick:()=>parent.ui.openPanel('goi_y_cong_phap')}));
+      const pill=document.createElement('div'),draw=mountCreationPill(routed,pill);
+      el.append(pill);draw();return routed.subscribe(draw);
+    } }));
+    if(phase==='ready')step('Động phủ',()=>parent.ui.addSlot('placeInfo',{id:'vkt_residence_links',title:vkt99Text('Tiên Duyên','Fated Bonds','仙缘'),mount(el){
+      let last;
+      const draw=()=>{
+        const r=tt.state()?.run,slot=r?.viTri,land=r?.modData?.van_kiep_khai_tong_lap_thanh;
+        const cave=!!r?.noiChon?.[slot]?.dongPhu,held=[land?.sect,land?.village].some(x=>x&&x.slot===slot&&vktMap.same(x.map,r?.banDo,slot));
+        const key=JSON.stringify([cave,held,slot,r?.banDo]);if(key===last)return;last=key;
+        el.replaceChildren();
+        const jump=(title,panel,page)=>el.append(tt.ui.kit.button({text:title,kind:'nho',onClick:()=>{
+          const h=window.vktTienDuyenHub;if(!h?.showPanel?.(panel,page)&&!h?.navigatePanel?.(panel,page))parent.ui.openPanel(panel);
+        }}));
+        if(cave){
+          jump(vkt99Text('Động phủ','Residence','洞府'),'td120_home');
+          jump(vkt99Text('Gia thất','Family','家眷'),'bang_tien_tai','family');
+          if(mod.options?.am_thuc!==false)jump(vkt99Text('Ngự Trù','Spirit Kitchen','御厨'),'bep_linh');
+        }
+        if(held&&mod.options?.ta_mach!==false)jump(vkt99Text('Nghi thức','Rituals','仪式'),'ta_thuat_rc37');
+        vktSlotShow(el,!!el.childNodes.length);
+      };draw();return routed.subscribe(draw);
+
     } }));
     for (const {entry, label} of enabled) step(label, () => entry[phase](routed, childHandle(routed, parent, entry.id)));
     // Keep static food effects declared even when their optional UI
@@ -367,6 +390,7 @@
       id: 'ban_dich_rc48', title: 'Bản dịch', fab: false,
       mount(el) { vktI18n.mountPanel(el, tt); }
     });
+    step('Bình Chọn',()=>parent.ui.addPanel({id:'binh_chon',title:vktPolls.menu().name,fab:false,mount:vktPolls.mount}));
     step('Cập nhật', () => vktUpdateAutoCheck(tt, mod));
     step('Bản dịch', () => { vktI18n.start(); vktI18n.usePeople(tt); });
     installVkt39Hub(tt, mod, defs);

@@ -29,6 +29,7 @@ function installVkt39Hub(tt, mod, panelDefs = new Map()) {
   const sections = [
     {group:'BẮT ĐẦU',items:[
       {id:'home',name:'Tổng quan',icon:'◈',desc:'Tình trạng nhân vật và lối tắt',panel:null},
+      vktPolls.menu(),
       {id:'core',name:'Tiên Tài · Tất cả',icon:'✧',desc:'Mọi tính năng Tiên Tài trong một bảng',panel:'bang_tien_tai',tab:'all'},
     ]},
     {group:'NHÂN DUYÊN & LINH THÚ',items:[
@@ -342,22 +343,36 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
   const revealNav=()=>{try{nav.querySelector('[aria-current=page]')?.scrollIntoView?.({block:'nearest',inline:'nearest'});}catch{}};
   // Màn hình cảm ứng: đặt con trỏ vào ô tìm sẽ bật bàn phím che nửa màn hình, nên chỉ đặt vào khung.
   const focusStart=frame=>{frame=frame||window.matchMedia?.('(pointer:coarse)')?.matches;if(frame)win.tabIndex=-1;(frame?win:search).focus({preventScroll:true});};
+  const folded=new Set();
+  const paintBadge=()=>{
+    const count=vktPolls.count();
+    for(const badge of root.querySelectorAll('[data-poll-badge]')){badge.hidden=!count;badge.textContent=count?'● '+count:'';}
+  };
+  const badge=element('small');badge.dataset.pollBadge='1';badge.style.cssText='position:absolute;right:0;top:0;border-radius:10px;background:#982e29;color:white;padding:1px 4px';
+  launcher.append(badge);paintBadge();const stopPollBadge=vktPolls.watch(paintBadge);
   const buildNav = () => {
     nav.replaceChildren();let found=0;
     for(const section of sections){
       const visible=section.items.filter(x=>normalize(x.name+' '+x.desc+' '+section.group).includes(normalize(query)));
       if(!visible.length)continue;
       found+=visible.length;
-      const group=element('div','group');group.append(element('div','group-title',section.group));
+      const group=element('div','group'), label=element('button','group-title',section.group);
+      label.type='button';label.style.cssText='cursor:pointer;background:none;border:0;text-align:left';
+      const expanded=!!query||!folded.has(section.group);
+      label.setAttribute('aria-expanded',String(expanded));label.textContent+=(expanded?' ▾':' ▸');
+      label.onclick=()=>{if(query)return;expanded?folded.add(section.group):folded.delete(section.group);buildNav();};
+      group.append(label);if(!expanded){nav.append(group);continue;}
       for(const item of visible){
         const b=element('button','nav-btn');b.type='button';b.setAttribute('aria-current',item.id===current?'page':'false');
         b.append(element('span','nav-icon',item.icon),element('span','nav-label',item.name));
         if(item.option&&!childOn(item.option))b.append(element('small','nav-off','Tắt'));
+        if(item.id==='polls'){const mark=element('small','nav-off');mark.dataset.pollBadge='1';b.append(mark);}
         if(item.id==='update'&&window.vktUpdateCore?.hasUpdate?.())b.append(element('small','nav-off','● Mới'));
         if(item.id==='council'){const n=window.vktCouncil?.openCount?.(state().run)||0;if(n>0)b.append(element('small','nav-off','● '+n));}
         b.addEventListener('click',()=>{navigate(item.id);});group.append(b);
       }nav.append(group);
     }
+    paintBadge();
     if(!found)nav.append(element('div','empty','Không tìm thấy chức năng phù hợp.'));
   };
   const shortcut = item => {
@@ -474,7 +489,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
     showPanel(id,page){const item=items.find(x=>x.id===page)||items.find(x=>x.panel===id);if(!item||suspended||!nativeDialogs().length)return false;if(!opened)openHub();comeForward();navigate(item.id);return true;},
     navigatePanel(id,page){if(!opened||suspended)return false;const item=items.find(x=>x.id===page)||items.find(x=>x.panel===id);if(!item)return false;comeForward();navigate(item.id);return true;},
     suspend(){if(!opened)return ()=>{};const ticket=session;suspended++;visibility();let done=false;return ()=>{if(done)return;done=true;if(ticket!==session)return;suspended=Math.max(0,suspended-1);visibility();};},
-    destroy(){closeHub();unwatchNative();document.removeEventListener('keydown',hotkey);window.removeEventListener('resize',onResize);window.removeEventListener('wheel',hubWheel,true);host.remove();}
+    destroy(){stopPollBadge();closeHub();unwatchNative();document.removeEventListener('keydown',hotkey);window.removeEventListener('resize',onResize);window.removeEventListener('wheel',hubWheel,true);host.remove();}
   });
   mod.log?.('[Tiên Duyên] RC41: trung tâm, bảng nhúng và thiết lập giao diện riêng.');
 }

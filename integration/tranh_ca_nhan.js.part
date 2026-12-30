@@ -1,0 +1,189 @@
+  // Chỉ đọc khóa của cảnh đang mở. Không ghi dữ liệu ảnh hay URL vào run.
+  const petPaint=(()=>{
+    const MB=1048576, t=(...a)=>td120Text(...a);
+    const title=()=>t('Tùy Chỉnh Tranh','Customize art','自定义插画');
+    const error=()=>t('Không đọc được ảnh, gói ảnh hoặc kho cục bộ.','Cannot read the picture, pack or local storage.','无法读取图片、图片包或本地存储。');
+    const labels={head:['Xoa đầu','Pat head','摸头'],ear:['Sờ tai','Touch ears','摸耳朵'],tail:['Sờ đuôi','Stroke tail','摸尾巴'],
+      mane:['Vuốt bờm','Stroke mane','抚鬃'],horn:['Sờ sừng','Touch horns','摸角'],wing:['Sờ cánh','Stroke wings','摸翅膀'],
+      hug:['Ôm','Hug','拥抱'],lap:['Gối đùi','Lap pillow','膝枕'],dual:['Song Tu','Dual cultivation','双修']};
+    const label=k=>PET_CARE.includes(k)?petCareLabel(k):t(...labels[k]);
+    function current(tt,id){
+      const run=tt.state()?.run,pet=run?.nhanVat?.familiars?.find(p=>p?.id===id),ctx={run,content:tt.content};
+      if(!pet||VKT_DISCREET.on||run.combat||petCareBlock(ctx,pet))return null;
+      const data=run.modData?.[MOD_ID]||{},human=!!petVisualHumanForm(pet,data,run);
+      const gender=effectivePetGender(run,data,pet)||'?',species=petArtSpecies(ctx,pet);
+      const form=[petCareSpecies(pet,species)||pet.template,human,gender,'adult'];
+      const kinds=[...new Set([...PET_CARE,...requestedPetKinds(species,human,gender).filter(k=>labels[k]&&!['dual','hug','lap'].includes(k))])];
+      for(const k of ['hug','lap'])if(human&&petAffectionInfo(ctx,id,k).ok)kinds.push(k);
+      if(human&&isPetHumanForm(pet,data,run)&&['nam','nu'].includes(gender)&&gender!==run.nhanVat.gioiTinh&&
+          (Number(pet.bond)>=100||extraPetPartner(ctx,pet)))kinds.push('dual');
+      const key=(k,all=false)=>JSON.stringify([all?'species':[run.seed,run.kiep,pet.id,pet.template],...form,k]);
+      return {kinds,key,form,pet,species,gender,human,scope:key('')};
+    }
+    function batch(ops,write=false){
+      return new Promise((resolve,reject)=>{
+        const req=indexedDB.open('vkt-pet-art-v1',1);
+        req.onupgradeneeded=()=>req.result.createObjectStore('blobs');
+        let blocked=false;
+        req.onerror=req.onblocked=()=>{blocked=true;reject(Error(error()));};
+        req.onsuccess=()=>{
+          const db=req.result;
+          db.onversionchange=()=>db.close();
+          if(blocked){db.close();return;}
+          let tx;
+          try{
+            tx=db.transaction('blobs',write?'readwrite':'readonly');
+            const s=tx.objectStore('blobs'),list=ops.map(([key,value])=>!write?s.get(key):value?s.put(value,key):s.delete(key));
+            tx.oncomplete=()=>{db.close();resolve(list.map(x=>x.result));};
+            tx.onabort=()=>{db.close();reject(Error(error()));};
+          }catch(e){tx?.abort();db.close();reject(e);}
+        };
+      });
+    }
+    async function optimize(file){
+      if(!file?.size||file.size>6*MB)throw Error();
+      const u=new Uint8Array(await file.slice(0,12).arrayBuffer());
+      const sig=String.fromCharCode(...u);
+      const type=sig.startsWith('\x89PNG\r\n\x1a\n')?'image/png':sig.startsWith('\xff\xd8\xff')?'image/jpeg':
+        sig.startsWith('RIFF')&&sig.endsWith('WEBP')?'image/webp':'';
+      if(!type||file.type!==type)throw Error();
+      const img=new Image(),url=URL.createObjectURL(file);
+      try{
+        img.src=url;await img.decode();
+        const w=img.naturalWidth,h=img.naturalHeight;
+        if(!w||!h||w*h>24000000||Math.max(w,h)>8192)throw Error();
+        const r=Math.min(1,1600/Math.max(w,h)),c=document.createElement('canvas');
+        c.width=Math.max(1,Math.round(w*r));c.height=Math.max(1,Math.round(h*r));
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        const b=await new Promise(ok=>c.toBlob(ok,'image/webp',.91));
+        if(!b?.size||b.size>6*MB)throw Error();
+        return b;
+      }finally{URL.revokeObjectURL(url);}
+    }
+    const asData=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b);});
+    async function lookup(tt,c,k,only=null){
+      for(const all of only===null?[false,true]:[only]){
+        const [blob]=await batch([[c.key(k,all)]]);
+        if(!(blob instanceof Blob)||blob.size>6*MB||!/^image\/(webp|png|jpeg)$/.test(blob.type))continue;
+        const img=new Image(),url=URL.createObjectURL(blob);
+        try{img.src=url;await img.decode();}catch{continue;}finally{URL.revokeObjectURL(url);}
+        const now=current(tt,c.pet.id);
+        if(now?.scope!==c.scope||!now.kinds.includes(k))return;
+        img.alt=label(k);img.dataset.vktArt=all?'species':'pet';
+        img.style.cssText='display:block;max-width:100%;max-height:34vh;object-fit:contain;margin:auto;border-radius:8px';
+        return img;
+      }
+    }
+    function show(tt,scene,story,original){
+      const c=scene.id&&current(tt,scene.id);
+      if(!c?.kinds.includes(scene.kind)||c.human!==!!scene.transformed||typeof indexedDB==='undefined'){original();return;}
+      lookup(tt,c,scene.kind).then(img=>{
+        if(current(tt,scene.id)?.scope!==c.scope)return;
+        if(img)story.before(img);else original();
+      }).catch(original);
+    }
+    function afterDual(tt,mod,run,pet){
+      if(!pet||VKT_DISCREET.on||typeof indexedDB==='undefined')return;
+      const scope=duyen20Scope(run),year=run.nam,id=pet.id;
+      // Chờ giao dịch của game hoàn tất. Tách lỗi đọc ảnh khỏi phần thưởng.
+      Promise.resolve().then(async()=>{
+        const valid=()=>{const r=tt.state()?.run;return r&&duyen20Scope(r)===scope&&r.nam===year&&r.nhanVat.dualYear===year;};
+        if(!valid())return;
+        const c=current(tt,id);
+        if(!c?.kinds.includes('dual'))return;
+        const img=await lookup(tt,c,'dual');
+        if(img&&valid())(mod.ui?.kit||tt.ui?.kit)?.modal?.({title:vktPetName(c.pet)+' · '+label('dual'),size:'md',
+          mount(el){if(current(tt,id)?.scope===c.scope)el.append(img);},buttons:[{text:t('Đóng','Close','关闭'),kind:'chinh'}]});
+      }).catch(()=>{});
+    }
+    function open(tt,mod,id){
+      const c=current(tt,id),kit=mod.ui?.kit||tt.ui?.kit;
+      if(!c||!kit?.modal)return;
+      kit.modal({title:title()+' · '+vktPetName(c.pet),size:'md',mount(host){
+        host.style.cssText+=';max-height:65vh;overflow:auto;overflow-wrap:anywhere';
+        function add(tag,text='',parent=host){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el;}
+        add('small',t('Lưu trên thiết bị · PNG, JPG, WebP ≤ 6 MiB · Gói ≤ 32 MiB','Device only · PNG, JPG, WebP ≤ 6 MiB · Pack ≤ 32 MiB','仅存本地 · PNG、JPG、WebP ≤ 6 MiB · 包 ≤ 32 MiB'));
+        const row=add('div'),preview=add('div'),msg=add('p'),actions=add('div');
+        row.style.cssText=actions.style.cssText='display:flex;flex-wrap:wrap;gap:6px;margin:8px 0';
+        function select(opts,name){
+          const el=add('select','',row);el.dataset.art=name;el.style.cssText='flex:1;max-width:100%;min-height:40px';
+          for(const [val,text] of opts)add('option',text,el).value=val;
+          return el;
+        }
+        const kind=select(c.kinds.map(k=>[k,label(k)]),'kind'),scope=select([['pet',t('Riêng cá thể','This beast','此灵兽')],['species',t('Cùng loài, dạng và giới','Species, form and sex','同种、同形态、同性别')]],'scope');
+        const all=()=>scope.value==='species';
+        const check=()=>{const live=current(tt,id);if(live?.scope!==c.scope||!live.kinds.includes(kind.value))throw Error();return live;};
+        // Hộp hỏi của game, không dùng confirm() của trình duyệt: bản app (điện thoại, itch.io) có thể chặn nó và nút sẽ im lặng.
+        const ask=text=>{
+          const ui=mod.ui?.confirm?mod.ui:tt.ui;
+          return Promise.resolve(ui?.confirm?.({title:title(),text,ok:t('Xác nhận','Confirm','确认')}));
+        };
+        let busy=false;
+        async function run(fn){
+          if(busy)return;
+          busy=true;const controls=host.querySelectorAll('select,button');controls.forEach(x=>x.disabled=true);
+          try{check();msg.textContent='';await fn();}catch{preview.replaceChildren();msg.textContent=error();}
+          finally{busy=false;controls.forEach(x=>x.disabled=false);}
+        }
+        function button(name,text,fn){const b=add('button',text,actions);b.type='button';b.className='vkt-btn';b.dataset.art=name;b.style.minHeight='42px';b.onclick=()=>run(fn);return b;}
+        const choose=t('Chọn ảnh từ thiết bị','Choose picture','从设备选择'),change=t('Thay đổi ảnh','Replace picture','更换图片');
+        async function view(){
+          preview.replaceChildren();
+          const img=await lookup(tt,c,kind.value,all());check();
+          pick.textContent=img?change:choose;
+          if(img){preview.append(img);return;}
+          msg.textContent=t('Chưa đặt ảnh ở phạm vi này.','No override for this scope.','此范围尚未设置图片。');
+          if(PET_CARE.includes(kind.value)||kind.value==='dual')return;
+          const file=petSceneArtFile({species:c.species,kind:kind.value,gender:c.gender,transformed:c.human,template:c.pet.template});
+          const url=file&&!PET_ART_PENDING[file]&&artSource(file);
+          if(url){const pic=new Image();pic.style.cssText='max-width:100%;max-height:30vh';pic.src=url;await pic.decode();check();preview.append(pic);}
+        }
+        function input(name,accept,fn){
+          const f=add('input');f.type='file';f.accept=accept;f.hidden=true;f.dataset.art=name;
+          let target;
+          f.onchange=()=>{const file=f.files?.[0];f.value='';if(file&&target===c.key(kind.value,all()))run(()=>fn(file));};
+          return ()=>{target=c.key(kind.value,all());f.click();};
+        }
+        button('preview',t('Xem trước','Preview','预览'),view);
+        const pick=button('choose',choose,input('image','image/png,image/jpeg,image/webp',async file=>{
+          const image=await optimize(file);check();await batch([[c.key(kind.value,all()),image]],true);await view();
+        }));
+        kind.onchange=scope.onchange=()=>{preview.replaceChildren();msg.textContent='';pick.textContent=choose;};
+        button('delete',t('Xóa ảnh tùy chỉnh','Delete override','删除自定义图片'),async()=>{
+          await batch([[c.key(kind.value,all())]],true);await view();
+        });
+        button('restore',t('Khôi phục tranh mặc định','Restore default','恢复默认'),async()=>{
+          if(!await ask(t('Xóa cả ảnh riêng và ảnh dùng chung của tương tác này?','Delete both personal and shared pictures for this action?','删除该动作的个体及共用图片？')))return;
+          check();await batch([[c.key(kind.value)],[c.key(kind.value,true)]],true);await view();
+        });
+        button('export',t('Xuất gói','Export pack','导出图片包'),async()=>{
+          const images={};let size=0;
+          for(const k of check().kinds){
+            const [blob]=await batch([[c.key(k,all())]]);
+            if(!blob)continue;
+            if((size+=blob.size)>23*MB)throw Error();
+            images[k]=await asData(blob);
+          }
+          if(!Object.keys(images).length)throw Error();
+          check();const a=document.createElement('a');a.download='tien-duyen-pet.json';
+          a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,form:c.form,images})],{type:'application/json'}));
+          a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+        });
+        button('import',t('Nhập gói','Import pack','导入图片包'),input('pack','.json',async file=>{
+          if(file.size>32*MB)throw Error();
+          const pack=JSON.parse(await file.text()),ops=[];
+          if(pack.version!==1||JSON.stringify(pack.form)!==JSON.stringify(c.form)||!pack.images)throw Error();
+          for(const [k,src] of Object.entries(pack.images)){
+            if(!check().kinds.includes(k)||typeof src!=='string'||src.length>9*MB)throw Error();
+            const m=/^data:(image\/(?:png|jpeg|webp));base64,/.exec(src);
+            if(!m)throw Error();
+            const bytes=Uint8Array.from(atob(src.slice(m[0].length)),s=>s.charCodeAt(0));
+            ops.push([c.key(k,all()),await optimize(new Blob([bytes],{type:m[1]}))]);
+          }
+          if(!ops.length||!await ask(t('Ghi đè các ảnh trùng trong phạm vi đã chọn?','Replace matching pictures in this scope?','覆盖此范围的同名图片？')))return;
+          check();await batch(ops,true);await view();
+        }));
+      },buttons:[{text:t('Đóng','Close','关闭'),kind:'chinh'}]});
+    }
+    return {title,open,show,afterDual};
+  })();

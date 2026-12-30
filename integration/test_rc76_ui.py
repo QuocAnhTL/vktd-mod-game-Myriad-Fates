@@ -15,7 +15,7 @@ def serve(route):
         if f.exists(): return route.fulfill(status=200,body=f.read_bytes(),headers={'content-type':'image/webp'})
         return route.fulfill(status=200,body=P34 if any(k in f.name for k in ('than_mat_','bat_coc','thu_han')) else P169,headers={'content-type':'image/png'})
     return route.fulfill(status=200,body='<html><head><meta charset="utf-8"></head><body style="background:#e3ddcb"></body></html>',headers={'content-type':'text/html'})
-RUN='''()=>{state.run={seed:'s',kiep:1,nam:80,nhanVat:{ten:'A',tuoi:60,canhGioi:3,linhThach:900,tuiDo:{},kinhMach:{manh:[],mastery:{}},familiars:[]},
+RUN='''()=>{state.run={seed:'s',kiep:1,nam:80,banDo:'m',viTri:'p',noiChon:{p:{dongPhu:{}}},nhanVat:{ten:'A',tuoi:60,canhGioi:3,linhThach:900,tuiDo:{},kinhMach:{manh:[],mastery:{}},familiars:[]},
   npc:{bk:{ten:'Tô Ôn',song:true,gioiTinh:'nu',namSinh:20,danhPhan:'bang_huu'},
        cap:{ten:'Lục Chân',song:true,gioiTinh:'nu',namSinh:20,danhPhan:'ke_thu',canhGioi:4,factionRank:'core_disciple',theLuc:'slot.x',modJob:{mod:'van_kiep_tien_tai',label:'Giam giữ Tà Mạch',until:81}},
        old:{ten:'Mặc Ảnh',song:true,gioiTinh:'nam',namSinh:20,danhPhan:'quen_biet'}},
@@ -23,8 +23,8 @@ RUN='''()=>{state.run={seed:'s',kiep:1,nam:80,nhanVat:{ten:'A',tuoi:60,canhGioi:
     benhKieuV1:{scope:'s|1',seen:{bk:'ban'},npcs:{bk:{variant:'si_tinh',since:79,source:'ban',fromTaMach:true,trust:55,obsession:40,careYear:80,careCount:1,lastScene:{n:2,year:80,act:'o_ben'},maxYears:0,ended:''}}},
     modAssetsLostV1:{scope:'s|1',year:80,items:{'item.van_kiep_tien_tai_am_duong_bo_nguyen_quyet':1},mastery:{'item.van_kiep_tien_tai_am_duong_bo_nguyen_quyet':0.5},pets:[{id:'p1',template:'enemy.van_kiep_tien_tai_ly_long',name:'Ly Long Ấu Tử'}]}},
    vkt_ta_mach:{schema:'vkt-ta-mach/1',scope:'s:1',path:'ta',heat:6,karma:4,ink:0,offers:{},contracts:{},journal:[],
-     captives:{cap:{since:79,stage:'giam',stageYear:80,place:'dia_lao',toCaptor:40,toCaptive:40,hatred:30,faction:'chanh',core:true,gender:'nu',careYear:-999,careCount:0,lastTraKhao:-999,lastMove:-999,lastEvent:null}},
-     captiveHistory:{old:{name:'Mặc Ảnh',faction:'ta',gender:'nam',core:true,times:1,firstYear:70,lastYear:75,outcome:'chuoc',outcomeYear:75,toCaptor:80,toCaptive:75,hatred:10,peakCaptor:80,peakHatred:40,ending:'luu_luyen',ransom:300,reunions:1,lastReunion:76,bond:'tai_ngo'}},
+     captives:{cap:{site:{map:'m',slot:'p'},since:79,stage:'giam',stageYear:80,place:'dia_lao',toCaptor:40,toCaptive:40,hatred:30,faction:'chanh',core:true,gender:'nu',careYear:-999,careCount:0,lastTraKhao:-999,lastMove:-999,lastEvent:null}},
+     captiveHistory:{old:{site:{map:'m',slot:'p'},name:'Mặc Ảnh',faction:'ta',gender:'nam',core:true,times:1,firstYear:70,lastYear:75,outcome:'chuoc',outcomeYear:75,toCaptor:80,toCaptive:75,hatred:10,peakCaptor:80,peakHatred:40,ending:'luu_luyen',ransom:300,reunions:1,lastReunion:76,bond:'tai_ngo'}},
      reunionEvents:[{npcId:'old',name:'Mặc Ảnh',scene:'tai_ngo',year:76,faction:'ta',gender:'nam'}]}}};}'''
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])

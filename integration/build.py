@@ -3,7 +3,7 @@ import json, re
 from pathlib import Path
 root = Path(__file__).resolve().parent
 VERSION = re.search(r"^version:\s*(\S+)", (root.parent / 'mod.yaml').read_text(encoding='utf-8'), re.M).group(1)
-parts = ["(function () {\n'use strict';\nlet readCustomNpcPortrait;\n"]
+parts = ["(function () {\n'use strict';\nlet readCustomNpcPortrait,mountCreationPill;\n"]
 parts.append((root/'notice.js.part').read_text(encoding='utf-8').replace('__VKT_VERSION__', VERSION))
 for name, variable, marker in [
     ('base','base','window.tuTienMods.push('),
@@ -15,6 +15,9 @@ for name, variable, marker in [
     assert source.count(marker)==1, 'Upstream loader changed: '+name
     source=source.replace(marker, 'capture(')
     if name=='base':
+        for tag,filename in [('  // __PET_PAINT__','tranh_ca_nhan'),('  // __PILL__','tao_hoa_dan')]:
+            assert source.count(tag)==1
+            source=source.replace(tag,(root/(filename+'.js.part')).read_text(encoding='utf-8'))
         source = source.replace('  capture({', "  readCustomNpcPortrait = id => vkt36ImageOf('npc', id);\n  capture({", 1)
         source=source.replace('2.0.0-beta.2-rc.30',VERSION)
         # Tranh TD120 đặt trong ui/ thì tự được đăng ký: thêm lô mới chỉ cần chép tệp vào ui/ rồi dựng lại.
@@ -45,6 +48,7 @@ update_src = (root/'update_check.js.part').read_text(encoding='utf-8')
 update_cfg = json.loads((root/'update_config.json').read_text(encoding='utf-8'))
 update_src = update_src.replace('__VKT_UPDATE_CONFIG__', json.dumps(update_cfg, ensure_ascii=False)).replace('__VKT_VERSION__', VERSION)
 parts.append(update_src)
+parts.append((root/'polls.js.part').read_text(encoding='utf-8'))
 parts.append((root/'nghi_su.js.part').read_text(encoding='utf-8'))
 parts.append((root/'tang_phuong.js.part').read_text(encoding='utf-8'))
 parts.append((root/'goi_y_cong_phap.js.part').read_text(encoding='utf-8'))

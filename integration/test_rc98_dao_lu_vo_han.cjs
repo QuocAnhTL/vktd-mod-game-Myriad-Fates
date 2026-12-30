@@ -8,6 +8,10 @@ const month=y=>Math.floor(12*y);
 const talk='dao_lu_yeu_cau_tuong_tac', touch='linh_thu_yeu_cau_than_mat';
 const dual='linh_thu_song_tu', npcDual='npc_song_tu', chat='dao_lu_noi_chuyen';
 const prefix=ROOT+'_chat';
+// RC100: lượt thêm phải giữ nguyên cả viên Âm Dương Tạo Hóa Đan đang chờ (readOnly so toàn bộ save, thống kê và số lần rút ngẫu nhiên).
+const PILL='item.van_kiep_tien_tai_am_duong_tao_hoa_dan';
+const arm=async(e,r)=>{r().nhanVat.tuiDo[PILL]=3;await e.act('chuan_bi_tao_hoa_dan',{scope:'s|1',child:true});await wait();};
+const kept=(r,d)=>{assert.equal(r().nhanVat.tuiDo[PILL],3);assert.equal(d().taoHoaV1.child,true);};
 async function fixture({discreet=false,bond=86}={}){
   const run=saves.song(), stats={touch:0,gain:0,visit:0,rng:0};
   Object.assign(pet(run),{template:'enemy.cuu_vi_thien_ho',name:'Ly',bond,transformed:true});
@@ -92,13 +96,14 @@ async function fixture({discreet=false,bond=86}={}){
     await readOnly(()=>e.act(talk,request('ear')),/so_tai/);
     await readOnly(()=>e.act(touch,hug('hug')),/nu_hug/);
     await readOnly(()=>e.act(touch,hug('lap')),/nu_lap/);
+    await arm(e,r);
     r().active={id:'ev.song_tu',vars:{dl:'p'}};
     const allowed=k=>conditions[prefix+'_allowed'](k,e.ctx());
     const effect=k=>effects[prefix](k,e.ctx(),{},e.h());
     assert(allowed('head'));assert(!allowed('dual_extra'));
     await readOnly(()=>effect('tail'),/so_duoi/);
     r().nhanVat.dualYear=r().nam-2;
-    assert(allowed('dual_extra'));await readOnly(()=>effect('dual_extra'),/song_tu_duoi_den/);
+    assert(allowed('dual_extra'));await readOnly(()=>effect('dual_extra'),/song_tu_duoi_den/);kept(r,d);
     r().npc.p.danhPhan='tri_ky';
     assert(!allowed('head'));assert(!allowed('dual_extra'));
     delete r().active;
@@ -150,9 +155,11 @@ async function fixture({discreet=false,bond=86}={}){
     await e.act(dual,args);await wait();
     assert(nv().tuVi>initial);assert.equal(nv().dualYear,r().nam);assert.equal(stats.gain,1);
     if(bond===100)assert(d().petBondDualV1);else assert(d().dualLedgerV1.partners.p);
-    r().nam+=.25;
+    r().nam+=.25;await arm(e,r);
     for(let i=0;i<4;i++)await readOnly(()=>e.act(dual,args),/song_tu_duoi_den/);
-    await readOnly(()=>e.act(npcDual,{id:'p'}),/song_tu_duoi_den/);
+    await readOnly(()=>e.act(npcDual,{id:'p'}),/song_tu_duoi_den/);kept(r,d);
+    e.state.run=structuredClone(r());e.notify();await wait(); // tải lại save khi đan còn chờ
+    await readOnly(()=>e.act(dual,args),/song_tu_duoi_den/);kept(r,d);
     const n=()=>r().npc.p;
     for(const field of [{danhPhan:'tri_ky'},{song:false},{namSinh:r().nam-17},{namSinh:null}]){
       const saved={...n()};Object.assign(n(),field);await refused(dual,args);r().npc.p=saved;
@@ -165,7 +172,7 @@ async function fixture({discreet=false,bond=86}={}){
     nv().familiars.pop();delete d().familiarNpcLinks.C2;
     const template=pet(r()).template;pet(r()).template='enemy.thanh_nguu_doc';await refused(dual,args);pet(r()).template=template;
     r().nam=Math.floor(r().nam)+1;
-    await e.act(dual,args);assert.equal(stats.gain,2);done();
+    kept(r,d);await e.act(dual,args);assert.equal(stats.gain,2);assert.equal(r().nhanVat.tuiDo[PILL],2,'lượt thật của năm sau mới tiêu một viên');assert(!d().taoHoaV1);done();
   }
   {
     const {e,r,stats,readOnly,refused,done}=await fixture();

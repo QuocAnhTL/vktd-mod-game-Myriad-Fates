@@ -157,7 +157,9 @@
   }
   function container() { return e('div', null, 'border:1px solid var(--vien-hud, #aa9976);border-radius:8px;padding:10px;margin:8px 0;min-width:0'); }
   function levelLabel(level) { return ['','Tập Sự','Sơ Cấp','Trung Cấp','Cao Cấp','Đại Trù'][level] || 'Tập Sự'; }
+  const cookChance=(lvl,r,conf)=>Math.min(0.98,Math.max(0.55,0.87+0.025*(lvl-r.level)+conf.bonus));
   function mountKitchen(el, tt, mod) {
+    let search='',chosen='',busy=false,painted;
     let tab = 'bep';
     let amount = 1;
     let filter = 'tat_ca';
@@ -174,15 +176,14 @@
       try {
         const result = tt.game.modAction(MOD_ID, action, args);
         if (result === false || (result && typeof result === 'object' && result.ok === false)) return;
-        const text = tt.state().run?.modData?.[MOD_ID]?.lastText;
-        if (text) drawMessage(tt, mod, text);
-        render();
+        // cook, forage và buy đã có vktNotice.minor trong giao dịch.
+        if(tt.state()?.run!==painted)render();
       } catch (error) {
         drawMessage(tt, mod, error?.message || 'Hành động chưa thể thực hiện.');
       }
     };
     const render = () => {
-      const run = tt.state().run;
+      const run = tt.state().run;painted=run;
       el.replaceChildren();
       if (!run?.nhanVat) { el.append(e('p', 'Hãy bắt đầu một kiếp rồi mở lại Bếp Linh.')); return; }
       const nv = run.nhanVat;
@@ -203,6 +204,9 @@
         const b=container(); b.style.margin='0'; b.append(e('small',title)); b.append(e('div',value,'font-weight:700;margin-top:3px'));header.append(b);
       }
       el.append(header);
+      const xp=e('progress',null,'width:100%;height:9px;display:block;margin:5px 0;accent-color:var(--ngoc-luc,#46816d)');
+      xp.max=lvl===5?1:LEVEL_XP[lvl+1]-LEVEL_XP[lvl];xp.value=lvl===5?1:d.xp-LEVEL_XP[lvl];
+      xp.setAttribute('aria-label',vkt99Text('Kinh nghiệm nghề','Cooking experience','厨艺经验'));el.append(xp);
       el.append(e('p', `Năm ${year} · Thu hái ${d.forageCount}/${conf.forage} · Mua ${d.buyCount}/${conf.buy} · Nấu ${d.cookCount}/${conf.cook}`, 'font-size:12px;opacity:.85'));
       if (d.lastText) el.append(e('p',d.lastText,'border-left:3px solid var(--ngoc-luc,#46816d);padding-left:10px;font-size:12px'));
       const tabs=e('div',null,'display:flex;flex-wrap:wrap;gap:6px;margin:10px 0');
@@ -211,25 +215,75 @@
       }
       el.append(tabs);
       if (tab === 'bep') {
-        const quantity = e('div', null,'display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px');
-        quantity.append(e('span','Số mẻ mỗi lần:'));
-        for(const n of [1,3,5]) quantity.append(makeButton(tt,(amount===n?'● ':'')+n,()=>{amount=n;render();}));
-        el.append(quantity);
-        for (const r of RECIPES) {
-          const locked = lvl < r.level || realm < r.realm;
-          const missing = Object.entries(r.requires).filter(([k,n])=>have(k)<n*amount);
-          const box=container();
-          const title=e('div',null,'display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap');
-          title.append(e('strong',r.name),e('small',`Bếp bậc ${r.level} · ${REALMS[r.realm]||'Tu sĩ'}`));box.append(title);
-          const owned = have(r.code);
-          const detail = Object.entries(r.requires).map(([k,n])=>`${BY_INGREDIENT[k].name} ${have(k)}/${n*amount}`).join(' · ');
-          box.append(e('p',detail,'font-size:12px;opacity:.85;margin:6px 0'));
-          const footer=e('div',null,'display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap');
-          footer.append(e('small',`Đã có ${owned} phần · No +${r.full}/phần`));
-          const button=makeButton(tt,locked?'Chưa mở khóa':missing.length?'Thiếu nguyên liệu':'Nấu '+amount+' mẻ',()=>notify('cook',{recipe:r.code,count:amount}),!locked&&!missing.length,locked || missing.length>0 || d.cookCount+amount>conf.cook);
-
-          footer.append(button);box.append(footer);el.append(box);
+        const t=vkt99Text, tx=x=>vktI18n.tx(x);
+        const pane=e('section',null,'min-width:0;overflow-wrap:anywhere');pane.dataset.kitchen='recipes';el.append(pane);
+        const row='display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:7px 0';
+        const bar=e('div',null,row), query=e('input',null,'min-height:42px;min-width:0;max-width:100%;flex:1 1 130px;padding:6px;box-sizing:border-box');
+        query.type='search';query.value=search;query.placeholder=t('Tìm món, nguyên liệu','Dish or ingredient','搜索菜品或食材');query.setAttribute('aria-label',query.placeholder);
+        const select=e('select',null,'min-height:42px;max-width:100%;padding:5px');
+        select.setAttribute('aria-label',t('Lọc món','Filter dishes','筛选'));
+        for(const [key,title] of [['tat_ca',t('Tất cả','All','全部')],['open',t('Đã mở khóa','Unlocked','已解锁')],['ready',t('Đủ nguyên liệu','Ingredients ready','材料齐全')],['locked',t('Chưa mở khóa','Locked','未解锁')]]){
+          const opt=e('option',title);opt.value=key;select.append(opt);
         }
+        select.value=filter;bar.append(query,select);pane.append(bar);
+        const quantity=e('div',null,row);quantity.append(e('span',t('Số mẻ mỗi lần:','Batch size','烹饪份数')));
+        for(const n of [1,3,5])quantity.append(makeButton(tt,(amount===n?'● ':'')+n,()=>{amount=n;render();},amount===n));
+        pane.append(quantity);
+        const content=e('div',null,'display:grid;grid-template-columns:repeat(auto-fit,minmax(min(246px,100%),1fr));gap:10px;align-items:start');
+        const list=e('div',null,'display:grid;gap:4px;max-height:min(31vh,340px);overflow:auto;min-width:0;padding:2px'), panel=container();
+        list.setAttribute('aria-label',t('Công thức','Recipes','食谱'));panel.style.margin='0';panel.style.minWidth='0';
+        content.append(list,panel);pane.append(content);
+        const key=x=>String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+        const model=RECIPES.map(r=>{
+          const req=Object.entries(r.requires).map(([k,n])=>({name:tx(BY_INGREDIENT[k].name),have:have(k),need:n*amount}));
+          const locked=lvl<r.level||realm<r.realm, missing=req.some(x=>x.have<x.need);
+          const name=tx(r.name);
+          return {r,name,req,locked,missing,terms:key([name,r.name,...req.map(x=>x.name)].join(' '))};
+        });
+        function show(){
+          const rows=model.filter(m=>m.terms.includes(key(search.trim()))&&({tat_ca:true,open:!m.locked,ready:!m.missing,locked:m.locked})[filter]);
+          list.replaceChildren();panel.replaceChildren();
+          if(!rows.length){list.append(e('p',t('Không tìm thấy món phù hợp.','No matching dishes.','没有符合条件的菜品。')));panel.hidden=true;return;}
+          panel.hidden=false;
+          const current=rows.find(x=>x.r.code===chosen)||rows[0];chosen=current.r.code;
+          for(const m of rows){
+            const b=e('button',m.name+'  ·  '+(m.locked?t('Khóa','Locked','未解锁'):m.missing?t('Thiếu','Missing','缺料'):'✓'),
+              'width:100%;min-height:44px;border:1px solid var(--vien-hud,#b2a48d);border-radius:6px;text-align:left;padding:7px 9px;color:inherit;white-space:normal;cursor:pointer;background:'+(m===current?'var(--td-side,rgba(120,150,115,.22))':'transparent'));
+            b.type='button';b.dataset.recipe=m.r.code;b.setAttribute('aria-pressed',String(m===current));
+            b.onclick=()=>{const y=list.scrollTop;chosen=m.r.code;show();list.scrollTop=y;list.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});};
+            list.append(b);
+          }
+          const {r,name,req,locked,missing}=current, it=tt.content?.items?.get?.(id(r.code));
+          panel.append(e('strong',name),e('div',t('Phẩm ','Grade ','品阶 ')+(it?.pham_cap??giftGrade(r))+' · '+t('Bếp bậc ','Kitchen level ','厨艺等级 ')+r.level+' · '+tx(REALMS[r.realm])));
+          const effects=[];
+          for(const v of Array.isArray(it?.dung)?it.dung:[]){
+            if(v.heal)effects.push(t('Trị thương +','Healing +','疗伤 +')+v.heal);
+            if(v.tam_ma)effects.push(t('Tâm ma ','Inner demons ','心魔 ')+v.tam_ma);
+            if(v.tu_vi)effects.push(t('Tu vi +','Cultivation +','修为 +')+Number((v.tu_vi*100).toFixed(3))+'%');
+          }
+          effects.push(t('No +','Fullness +','饱腹 +')+r.full);
+          panel.append(e('p',effects.join(' · '),'margin:5px 0;opacity:.9'));
+          for(const x of req){
+            const short=x.have<x.need;
+            panel.append(e('div',(short?'! ':'')+x.name+' · '+x.have+'/'+x.need,short?'color:var(--chu-do,#ac422f);font-weight:700':''));
+          }
+          const rate=Number((100*cookChance(lvl,r,conf)).toFixed(2));
+          panel.append(e('p',t('Thành công ','Success ','成功率 ')+rate+'% · '+t('Trong túi ','In bag ','背包 ')+have(r.code),'margin:7px 0;font-weight:600'));
+          const why=locked?t('Chưa đủ cấp nghề hoặc cảnh giới','Kitchen level or realm too low','厨艺或境界不足'):missing?t('Thiếu nguyên liệu','Missing ingredients','材料不足'):
+            d.cookCount+amount>conf.cook?t('Không đủ lượt nấu năm nay','Not enough batches left this year','今年烹饪次数不足'):
+            (run.active||run.combat||run.tran)?t('Đang bận','Busy','当前忙碌'):'';
+          if(why)panel.append(e('small',why,'display:block;margin-bottom:6px'));
+          const cook=makeButton(tt,t('Nấu '+amount+' mẻ','Cook ×'+amount,'烹饪 ×'+amount),()=>{
+            if(why||!pane.isConnected||!panel.contains(cook)||busy)return;
+            const live=tt.state()?.run;
+            if(!live||live.seed!==run.seed||live.kiep!==run.kiep||live.tran||live.active||live.combat){render();return;}
+            busy=true;try{notify('cook',{recipe:r.code,count:amount});}finally{busy=false;}
+          },true,!!why);
+          cook.dataset.cook=r.code;panel.append(cook);
+        }
+        query.oninput=()=>{search=query.value;show();};
+        select.onchange=()=>{filter=select.value;show();};show();
+        const pick=list.querySelector('[aria-pressed=true]');if(pick)list.scrollTop=Math.max(0,pick.offsetTop-list.offsetTop-48);
       } else if (tab === 'hai') {
         el.append(e('p','Tìm nguyên liệu quanh nơi đang đứng. Mỗi lần thu được 1–3 nguyên liệu ngẫu nhiên, loại quý cần cảnh giới cao. Giới hạn làm mới khi qua năm mới.'));
         const b=makeButton(tt,`Thu hái (${Math.max(0,conf.forage-d.forageCount)} lượt còn)`,()=>notify('forage',{}),true,d.forageCount >= conf.forage);
@@ -310,7 +364,7 @@
       }
     };
     // Subscribe giữ giao diện đồng bộ khi dùng thức ăn từ Túi đồ hoặc qua năm mới.
-    const unsubscribe=tt.subscribe(render);
+    const unsubscribe=tt.subscribe(()=>{if(tt.state()?.run!==painted)render();});
     render();
     return ()=>{ if(typeof unsubscribe==='function')unsubscribe(); };
   }
@@ -425,7 +479,7 @@
           if(taken!==n*count)throw new Error(`Lệch dữ liệu túi khi trừ ${ing}; đã hoàn tác mẻ nấu.`);
         }
         let ok=0,failures=0;
-        const success=Math.min(0.98,Math.max(0.55,0.87+0.025*(lvl-r.level)+conf.bonus));
+        const success=cookChance(lvl,r,conf);
         for(let k=0;k<count;k++)(h.random()<success?ok++:failures++);
         if(ok)coreBag.nhanVaoTui(ctx,id(code),ok);
         if(failures)coreBag.nhanVaoTui(ctx,id('mon_chay'),failures);
@@ -543,10 +597,7 @@
     ready(tt,mod){
       mod.ui.addPanel({id:'bep_linh',title:'Ẩm Thực · Bếp Linh',fab:false,mount:el=>mountKitchen(el,tt,mod)});
       // RC37: no floating Bếp dock; access from Tiên Duyên > Tiện ích.
-      mod.ui.addSlot('characterTab',{id:'am_thuc',title:'Ẩm Thực',mount(el){
-        el.append(makeButton(tt,'Mở Bếp Linh',()=>mod.ui.openPanel('bep_linh'),true));
-        el.append(e('span','  Nấu và sử dụng linh thiện từ Túi đồ.'));
-      }});
+      mod.ui.addSlot('characterTab',{id:'am_thuc',title:vkt99Text('Ngự Trù','Spirit Kitchen','御厨'),mount:el=>mountKitchen(el,tt,mod)});
       // RC58: nút "Mời dùng linh thiện" ngay trên thẻ NPC của game (mọi NPC quen biết, trưởng thành, không thù ghét).
       mod.ui.addSlot('npcCard',{id:'vkt_am_thuc_moi_mon',title:'Bếp Linh',mount(el,host,npcId){
         const draw=()=>{fill();vktSlotShow(el,el.childNodes.length>0);};

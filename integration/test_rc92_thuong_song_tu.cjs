@@ -47,6 +47,13 @@ for(const s of Object.keys(api.PET_DUAL_BOONS))assert(species.includes(s),'thư�
   r=run();api.rollPetDualRewards({run:r},{},'bach_hac',seq(0,0),null);assert.deepEqual(r.nhanVat.chiSo,{than_phap:1,khi_van:1});
   r=run();api.rollPetDualRewards({run:r},{},'thanh_ngoc_linh_xa',seq(0),null);assert.equal(r.nhanVat.chiSo.tam_ma,-1);
   // bộ sinh số hỏng (luôn 1) thì không bao giờ trúng
+  // RC99 · 0,5% × 1,2. 0,55% trượt ở bản gốc và trúng khi dùng đan.
+  r=run();api.rollPetDualRewards({run:r},{},'bach_hac',seq(.0055,.5),null);
+  assert.deepEqual(r.nhanVat.chiSo,{});
+  r=run();api.rollPetDualRewards({run:r},{},'bach_hac',seq(.0055,.5),null,1.2);
+  assert.deepEqual(r.nhanVat.chiSo,{than_phap:1});
+  let rolls=0;r=run();api.rollPetDualRewards({run:r},{},'bach_van_ho',()=>{rolls++;return .012;},null,1.2);
+  assert.equal(rolls,1);
   for(const s of species){r=run();x=api.rollPetDualRewards({run:r},{},s,()=>1,null);assert.deepEqual(r.nhanVat.chiSo,{},s);assert.deepEqual(x.data.petDualRewards,{},s);}
 }
 { // RC93: Bạch Hồ có đủ mọi loại thưởng và không loài nào hơn nó về số loại

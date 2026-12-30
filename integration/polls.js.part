@@ -1,0 +1,106 @@
+// Dữ liệu công khai, độc lập với save và manifest đã ký. Chỉ đọc tệp cùng kho GitHub.
+const vktPolls=(()=>{
+  const key='vkt-tien-duyen:polls:v1',t=vkt99Text, langs=['vi','en','zh'];
+  const listeners=new Set(), ids=/^[a-zA-Z0-9_-]{1,64}$/;
+  const hosts=new Set(['docs.google.com','forms.gle','discord.com','discord.gg','github.com','strawpoll.com','www.menti.com','forms.office.com','www.surveymonkey.com']);
+  const urlOK=s=>{
+    if(typeof s!=='string'||s.length>1500||!/^https:\/\/[a-z0-9.-]+\//.test(s)||/[\\\s\u0000-\u001f\u007f]/.test(s))return false;
+    try{
+      const u=new URL(s),p=u.pathname;
+      if(u.protocol!=='https:'||u.port||u.username||u.password||!hosts.has(u.hostname)||/%(?:2f|5c|0d|0a)/i.test(p))return false;
+      if(u.hostname==='docs.google.com')return /^\/forms\/(?:u\/\d+\/)?d\/(?:e\/)?[\w-]+\/viewform\/?$/.test(p);
+      if(u.hostname==='github.com')return /^\/[\w.-]+\/[\w.-]+\/discussions(?:\/\d+)?\/?$/.test(p);
+      if(u.hostname==='discord.com')return /^\/(?:channels\/\d+\/\d+(?:\/\d+)?|invite\/[\w-]+)\/?$/.test(p);
+      return p.length>1&&!/^\/(?:redirect|url|login|oauth|logout)\b/i.test(p);
+    }catch{return false;}
+  };
+  const field=(o,max)=>langs.every(k=>typeof o?.[k]==='string'&&o[k].trim()&&o[k].length<=max&&!/[\u0000-\u0008\u000b-\u001f\u202a-\u202e\u2066-\u2069]/.test(o[k]));
+  function parse(o){
+    if(o?.version!==1||!Array.isArray(o.polls)||o.polls.length>32)throw Error();
+    const unique=new Set();
+    return o.polls.map(p=>{
+      if(typeof p?.id!=='string'||!ids.test(p.id)||unique.has(p.id)||!field(p.title,120)||!field(p.description,600)||
+         !urlOK(p.url)||!['active','ended','hidden'].includes(p.status)||!Number.isInteger(p.priority)||Math.abs(p.priority)>999||
+         (p.deadline!==null&&(typeof p.deadline!=='string'||!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(p.deadline)||
+          new Date(p.deadline).toISOString()!==p.deadline.replace('Z','.000Z'))))throw Error();
+      unique.add(p.id);
+      const copy=x=>Object.fromEntries(langs.map(k=>[k,x[k]]));
+      return {id:p.id,title:copy(p.title),description:copy(p.description),url:p.url,deadline:p.deadline,priority:p.priority,status:p.status};
+    });
+  }
+  let saved={};try{saved=JSON.parse(localStorage.getItem(key))||{};}catch{}
+  let polls=[],checked=0,last=0,seen=new Set(),on=saved.on!==false,loading=false,failed=false,abort;
+  try{
+    polls=parse(saved).slice();seen=new Set(Array.isArray(saved.seen)?saved.seen.filter(x=>typeof x==='string'&&ids.test(x)).slice(-256):[]);
+    if(Number.isFinite(saved.checked)&&saved.checked<=Date.now())checked=saved.checked;
+    if(Number.isFinite(saved.last)&&saved.last<=Date.now())last=saved.last;
+    failed=last>checked;
+  }catch{}
+  function save(){
+    try{localStorage.setItem(key,JSON.stringify({version:1,on,polls,checked,last,seen:[...seen].slice(-256)}));}catch{}
+  }
+  const emit=()=>{for(const f of listeners)try{f();}catch{}};
+  const watch=f=>{listeners.add(f);return ()=>listeners.delete(f);};
+  const live=p=>p.status==='active'&&(!p.deadline||Date.parse(p.deadline)>Date.now());
+  const count=()=>on?polls.filter(p=>live(p)&&!seen.has(p.id)).length:0;
+  const due=(manual=false)=>on&&!loading&&Date.now()-last>=(manual?60000:vktUpdateCore.interval);
+  async function check(manual=false){
+    if(!due(manual)||!VKT_UPDATE_CONFIG.manifestUrl||!globalThis.fetch)return;
+    last=Date.now();loading=true;save();emit();
+    let timer;
+    try{
+      const url=new URL('../integration/polls.json',VKT_UPDATE_CONFIG.manifestUrl);
+      if(url.hostname!=='raw.githubusercontent.com'||!vktUpdateCore.hostAllowed(url.href,VKT_UPDATE_CONFIG))throw Error();
+      abort=new AbortController();timer=setTimeout(()=>abort?.abort(),12000);
+      const response=await vktUpdateCore.fetchWithTimeout(globalThis.fetch,url.href,12000,{cache:'no-cache',redirect:'error',signal:abort.signal});
+      if(!response.ok||Number(response.headers?.get?.('content-length'))>150000)throw Error();
+      let raw='';
+      if(response.body?.getReader){
+        const reader=response.body.getReader(),decoder=new TextDecoder('utf-8',{fatal:true});let size=0;
+        for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>150000){abort.abort();throw Error();}raw+=decoder.decode(value,{stream:true});}
+        raw+=decoder.decode();
+      }else raw=await response.text();
+      if(raw.length>150000||abort.signal.aborted)throw Error();
+      const data=parse(JSON.parse(raw));
+      if(on){polls=data;checked=Date.now();failed=false;}
+    }catch{failed=true;}
+    finally{clearTimeout(timer);abort=null;loading=false;save();emit();}
+  }
+  const menu=()=>({id:'polls',panel:'binh_chon',icon:'☑',name:t('Bình Chọn','Polls','投票'),desc:t('Góp ý cho phiên bản tiếp theo','Shape the next release','为下一版提出意见')});
+  function mount(el){
+    const add=(at,tag,txt,css)=>{const n=document.createElement(tag);n.textContent=txt||'';if(css)n.style.cssText=css;at.append(n);return n;};
+    const date=s=>new Date(s).toLocaleString(({vi:'vi-VN',en:'en-GB',zh:'zh-CN'})[vktI18n.lang()]);
+    function draw(){
+      el.replaceChildren();
+      const head=add(el,'div','','display:flex;gap:10px;align-items:center;flex-wrap:wrap');
+      const label=add(head,'label',t('Tự kiểm tra bình chọn','Check for polls','自动检查投票'));
+      const cb=document.createElement('input');cb.type='checkbox';cb.checked=on;label.prepend(cb);
+      cb.onchange=()=>{on=cb.checked;if(!on)abort?.abort();save();emit();if(on)check();};
+      const b=add(head,'button',loading?t('Đang kiểm tra…','Checking…','正在检查…'):t('Làm mới','Refresh','刷新'),'min-height:42px');
+      b.type='button';b.disabled=loading||!on;
+      const hint=add(el,'small',checked?t('Bản lưu · ','Cached · ','缓存 · ')+date(checked):'');
+      b.onclick=()=>{if(due(true))check(true);else hint.textContent=t('Mỗi phút chỉ kiểm tra một lần.','Please wait one minute between checks.','每分钟只能检查一次。');};
+      if(failed)add(el,'p',t('Chưa tải được danh sách mới.','Could not refresh polls.','暂时无法更新投票。'));
+      const rows=polls.filter(p=>p.status!=='hidden').sort((a,b)=>live(b)-live(a)||b.priority-a.priority);
+      if(!rows.length)add(el,'p',t('Chưa có bình chọn.','No polls available.','暂无投票。'));
+      for(const p of rows){
+        const lang=vktI18n.lang(),card=add(el,'details','','padding:10px;border:1px solid var(--td-line,#ac9c86);border-radius:8px;margin:10px 0;overflow-wrap:anywhere');
+        const title=add(card,'summary',p.title[lang]||p.title.vi,'cursor:pointer;min-height:36px;font-weight:bold');
+        const dot=add(title,'span',!seen.has(p.id)&&live(p)?' ●':'','color:var(--td-accent,#ad5539)');
+        const status=add(card,'small'),desc=add(card,'p',p.description[lang]||p.description.vi,'white-space:pre-wrap');
+        const a=add(card,'a',t('Mở bình chọn','Open poll','打开投票')+' ↗ · '+new URL(p.url).hostname,'display:inline-block;min-height:40px');
+        a.target='_blank';a.rel='noopener noreferrer';a.referrerPolicy='no-referrer';
+        function update(){
+          const ok=live(p);status.textContent=(ok?t('Đang diễn ra','Open','进行中'):t('Đã kết thúc','Closed','已结束'))+(p.deadline?' · '+date(p.deadline):'');
+          if(ok){a.href=p.url;a.style.display='inline-block';}else{a.removeAttribute('href');a.style.display='none';dot.textContent='';}
+        }
+        update();a.onclick=e=>{if(!live(p)||!el.contains(card)){e.preventDefault();update();}};
+        card.ontoggle=()=>{if(!card.open||!el.contains(card))return;update();if(!seen.has(p.id)){seen.add(p.id);dot.textContent='';save();emit();}};
+      }
+    }
+    let prev;
+    const paint=()=>{const key=[last,checked,loading,on,failed].join('|');if(prev!==key){prev=key;draw();}};
+    paint();const off=watch(paint);if(!vktUpdateCore.env.saveData())check();return off;
+  }
+  return {watch,count,menu,check,mount,due};
+})();

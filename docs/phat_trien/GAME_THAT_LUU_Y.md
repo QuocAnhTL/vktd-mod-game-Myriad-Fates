@@ -46,3 +46,12 @@ Khung giả lập `integration/khung_gia_lap.cjs` đã sửa theo bảng này. T
 
 ## RC99 (0.3.6a, 29/12/2026)
 - `core['character/character'].addTuVi(ctx,n)` không làm gì khi nhân vật ở tầng cuối (`tieuCanhGioi` = 3) và tu vi đã bằng `tuViCan(canhGioi,3)`: không cộng, không chuyển sang bình cảnh, không báo lỗi. Gần đầy thì chỉ cộng tới trần. Thưởng tu vi của mod phải tính trước trường hợp này (`rc37Ritual.full`), đừng coi "tu vi không tăng" là lỗi.
+
+## RC100 (0.3.6f, 30/12/2026)
+- **`run.banDo` là mã của cả bản đồ thế giới** (`<số địa điểm>-<mã>`, ví dụ `1677-9o29bl`), không đổi khi đi lại, **nhưng đổi khi game cập nhật bản đồ** (`1678-fkz91w`). Mã ô (`slot.0604`) giữ nguyên. So nơi chốn thì dùng `vktMap.same(a,b,slot)`.
+- `progress/grade.changeGrade(ctx, bậc, 'duong_pham')`: đổi `phamChat[cảnh giới hiện tại]`, `kimDan` ở Kết Đan, dị anh ở Nguyên Anh, lên `hoan_my` thì `huyetThem` +1. Không đụng `nurturedRealms`, `reforgedRealms`, thời gian, tu vi. Ghi câu "Ôn dưỡng 0 năm, …".
+- Đang trong sự kiện, câu nhật ký nằm ở `run.active.transcript`; hết sự kiện game mới chép sang `run.log`. Muốn sửa câu vừa ghi phải xem cả hai.
+- `character/family.conceiveBlock(ctx,id)` trả lý do chặn hoặc `undefined`. Cầu Tự của game ghi `conceiveYear`, trúng thì xóa `conceiveFails` và thêm `family.pending {partner, due: năm + 1}`. Song Tu của game không roll thai.
+- Đan luyện ra không có đuôi hạng, tay nghề chỉ đổi số lượng.
+- `core['progress/crafting'].runCraft(ctx,{dp,phu:[],hoa:'on',soMe},nơi)` luyện thử được trên bản sao từ `tuTien.game.readCtx({live:true})`.
+- Hộp cài mod mới: Mods → Cài mod mở hộp riêng, dán link vào ô thứ hai. `mod.ui.confirm` xếp chồng lên hộp `kit.modal` đang mở, không đóng nó.

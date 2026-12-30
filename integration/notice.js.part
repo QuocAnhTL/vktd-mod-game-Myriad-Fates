@@ -166,3 +166,18 @@ const vktBag = {
     return got;
   }
 };
+
+// `run.banDo` là mã của CẢ bản đồ game (số nơi-mã băm, vd 1678-fkz91w). Game thêm hay sửa một địa điểm là mã đổi cho mọi save,
+// còn mã nơi (slot.0604) giữ nguyên. So mã nguyên văn thì sau mỗi lần game cập nhật, lãnh địa và nơi ở cũ bị coi là "ở bản đồ khác".
+const vktMap = {
+  id: /^\d{2,6}-[a-z0-9]{4,12}$/,
+  same(a, b, slot) {
+    if (a === b) return true;
+    if (typeof a !== 'string' || typeof b !== 'string' || !this.id.test(a) || !this.id.test(b)) return false;
+    let known; try { known = globalThis.tuTien?.game?.env?.world?.slotById; } catch (_) { known = null; }
+    return !known || (known instanceof Map ? known.has(slot) : Object.prototype.hasOwnProperty.call(known, slot));
+  }
+};
+
+// Chuỗi tĩnh của các khung gắn trực tiếp vào giao diện game.
+function vkt99Text(vi,en,zh){return ({en,zh})[vktI18n.lang()]||vi;}

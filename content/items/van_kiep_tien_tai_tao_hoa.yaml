@@ -1,0 +1,18 @@
+- id: item.van_kiep_tien_tai_am_duong_tao_hoa_dan
+  ten: Âm Dương Tạo Hóa Đan
+  loai: dan_duoc
+  pham_cap: 4
+  canh_gioi: 2
+  he: [am, hoa, moc]
+  gia: 1100
+  tag: [vkt_tao_hoa_dan]
+  mo_ta: Dung hòa hai khí âm dương. Chuẩn bị ở Nhân Vật trước khi Song Tu. Một lượt có thưởng, tỷ lệ quà ngẫu nhiên ×1,2, Cầu Tự tùy chọn ×1,3, cơ hội nâng một bậc phẩm chất cảnh giới hiện tại 0,01%.
+- id: item.van_kiep_tien_tai_dp_am_duong_tao_hoa_dan
+  ten: Âm Dương Tạo Hóa Đan · Đan phương
+  loai: don_phuong
+  pham_cap: 4
+  canh_gioi: 2
+  gia: 1800
+  day: dp.van_kiep_tien_tai_am_duong_tao_hoa_dan
+  tag: [vkt_tao_hoa_phuong]
+  mo_ta: Học cách luyện Âm Dương Tạo Hóa Đan.

@@ -1,0 +1,50 @@
+[
+ [
+  "mods/van_kiep_tien_tai/items/van_kiep_tien_tai_tao_hoa.yaml",
+  "item.van_kiep_tien_tai_am_duong_tao_hoa_dan",
+  "ten",
+  "Âm Dương Tạo Hóa Đan",
+  "Yin-Yang Creation Pill",
+  "阴阳造化丹"
+ ],
+ [
+  "mods/van_kiep_tien_tai/items/van_kiep_tien_tai_tao_hoa.yaml",
+  "item.van_kiep_tien_tai_am_duong_tao_hoa_dan",
+  "mo_ta",
+  "Dung hòa hai khí âm dương. Chuẩn bị ở Nhân Vật trước khi Song Tu. Một lượt có thưởng, tỷ lệ quà ngẫu nhiên ×1,2, Cầu Tự tùy chọn ×1,3, cơ hội nâng một bậc phẩm chất cảnh giới hiện tại 0,01%.",
+  "Harmonizes yin and yang. Prepare under Character for one rewarded dual cultivation. Random reward odds ×1.2, optional conception ×1.3, 0.01% chance to improve your current realm grade by one step.",
+  "调和阴阳。在人物页准备，仅限一次有奖励的双修。随机奖励概率×1.2，可选求子概率×1.3，0.01%几率将当前境界的突破品质提升一阶。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/items/van_kiep_tien_tai_tao_hoa.yaml",
+  "item.van_kiep_tien_tai_dp_am_duong_tao_hoa_dan",
+  "ten",
+  "Âm Dương Tạo Hóa Đan · Đan phương",
+  "Yin-Yang Creation Pill · Formula",
+  "阴阳造化丹 · 丹方"
+ ],
+ [
+  "mods/van_kiep_tien_tai/items/van_kiep_tien_tai_tao_hoa.yaml",
+  "item.van_kiep_tien_tai_dp_am_duong_tao_hoa_dan",
+  "mo_ta",
+  "Học cách luyện Âm Dương Tạo Hóa Đan.",
+  "Learn to refine Yin-Yang Creation Pills.",
+  "习得阴阳造化丹的炼制方法。"
+ ],
+ [
+  "mods/van_kiep_tien_tai/recipes/van_kiep_tien_tai_tao_hoa.yaml",
+  "dp.van_kiep_tien_tai_am_duong_tao_hoa_dan",
+  "ten",
+  "Âm Dương Tạo Hóa Đan · Đan phương",
+  "Yin-Yang Creation Pill · Formula",
+  "阴阳造化丹 · 丹方"
+ ],
+ [
+  "mods/van_kiep_tien_tai/recipes/van_kiep_tien_tai_tao_hoa.yaml",
+  "dp.van_kiep_tien_tai_am_duong_tao_hoa_dan",
+  "mo_ta",
+  "Luyện đan hỗ trợ một lượt Song Tu có thưởng.",
+  "Refine a pill for one rewarded dual cultivation.",
+  "炼制用于一次有奖励双修的丹药。"
+ ]
+]

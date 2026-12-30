@@ -16,7 +16,7 @@ def serve(route):
         wide=any(k in name for k in ('_om_','_chua_thuong_','_dut_an_','_xoa_dau_','_goi_dui_','_dao_thoat_','_phan_kich_','_tra_tu_do_','_tu_nguyen_o_lai_','_nen_'))
         return route.fulfill(status=200,body=P169 if wide else P34,headers={'content-type':'image/png'})
     return route.fulfill(status=200,body='<html><head><meta charset="utf-8"></head><body style="background:#e3ddcb"></body></html>',headers={'content-type':'text/html'})
-RUN='''()=>{state.run={seed:'s',kiep:1,nam:72,nhanVat:{ten:'A',canhGioi:3,linhThach:900,tuiDo:{},
+RUN='''()=>{state.run={seed:'s',kiep:1,nam:72,banDo:'m',viTri:'p',noiChon:{p:{dongPhu:{}}},nhanVat:{tuoi:40,ten:'A',canhGioi:3,linhThach:900,tuiDo:{},
   familiars:[{id:'new1',template:'enemy.van_kiep_tien_tai_ly_long',name:'Ly Long Ấu Tử'}]},
   npc:{foe:{ten:'Bạch Tuyết Y',song:true,gioiTinh:'nu',namSinh:20,danhPhan:'ke_thu',modJob:{mod:'van_kiep_tien_tai',label:'Giam giữ Tà Mạch',until:73}},
        bs:{ten:'Bành Sương',song:true,gioiTinh:'nu',namSinh:20,danhPhan:'hiem_khich',modJob:{mod:'van_kiep_tien_tai',label:'Giam giữ Tà Mạch',until:73}},
@@ -24,7 +24,7 @@ RUN='''()=>{state.run={seed:'s',kiep:1,nam:72,nhanVat:{ten:'A',canhGioi:3,linhTh
   modData:{van_kiep_tien_tai:{beastTrustV1:{old1:{scope:'s|1',template:'enemy.van_kiep_tien_tai_ly_long',trust:45}}},
     vkt_ta_mach:{schema:'vkt-ta-mach/1',scope:'s:1',path:'ta',heat:6,karma:4,ink:0,offers:{},contracts:{},journal:[],
       captureChances:{x:72},
-      captives:{bs:{since:72,stage:'ap_giai',stageYear:72,place:'phong_giam_cao_cap',toCaptor:10,toCaptive:10,hatred:60,faction:null,core:false,gender:'nu',careYear:-999,careCount:0,lastTraKhao:-999,lastMove:-999,lastEvent:null},foe:{since:70,stage:'giam',stageYear:72,place:'dia_lao',toCaptor:75,toCaptive:72,hatred:10,faction:'chanh',core:true,gender:'nu',careYear:72,careCount:1,lastTraKhao:-999,lastMove:-999,lastEvent:{kind:'om',year:72}}},
+      captives:{bs:{site:{map:'m',slot:'p'},since:72,stage:'ap_giai',stageYear:72,place:'phong_giam_cao_cap',toCaptor:10,toCaptive:10,hatred:60,faction:null,core:false,gender:'nu',careYear:-999,careCount:0,lastTraKhao:-999,lastMove:-999,lastEvent:null},foe:{site:{map:'m',slot:'p'},since:70,stage:'giam',stageYear:72,place:'dia_lao',toCaptor:75,toCaptive:72,hatred:10,faction:'chanh',core:true,gender:'nu',careYear:72,careCount:1,lastTraKhao:-999,lastMove:-999,lastEvent:{kind:'chua_thuong',year:72}}},
       captiveEvents:[{npcId:'z',name:'Mặc Ảnh',kind:'dao_thoat',year:71,faction:'ta',gender:'nam'}]}}};}'''
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
@@ -40,11 +40,11 @@ with sync_playwright() as p:
         assert card.get_by_role('button',name='Gối đùi',exact=True).count()==0,'gối đùi cần thân mật 80'
         page.wait_for_timeout(700)
         srcs=page.evaluate("[...document.querySelectorAll('#tm img')].map(i=>i.src.split('/').pop())")
-        assert 'ta_mach_om_chanh_dao_nu.webp' in srcs and 'ta_mach_than_mat_cao_chanh_dao_nu.webp' in srcs and 'ta_mach_dao_thoat_ta_dao_nam.webp' in srcs, srcs
+        assert 'ta_mach_chua_thuong_chanh_dao_nu.webp' in srcs and 'ta_mach_than_mat_cao_chanh_dao_nu.webp' in srcs and 'ta_mach_dao_thoat_ta_dao_nam.webp' not in srcs, srcs
         assert page.locator('#tm').get_by_text('Lạ Khách · bị bạn đánh bại năm 72').count()==1
         bs=page.locator('#tm [data-vkt-captive="bs"]');assert 'Kiểu tranh' in bs.inner_text()
         bsrc=page.evaluate("[...document.querySelectorAll('#tm [data-vkt-captive=\"bs\"] img')].map(i=>i.src.split('/').pop())")
-        assert 'ta_mach_than_mat_thap_chanh_dao_nu.webp' in bsrc and 'ta_mach_nen_phong_giam_cao_cap.webp' in bsrc, bsrc
+        assert 'ta_mach_than_mat_thap_chanh_dao_nu.webp' not in bsrc and 'ta_mach_nen_phong_giam_cao_cap.webp' in bsrc, bsrc
         assert page.locator('#tm').get_by_role('button',name='Bắt giữ',exact=True).count()==0
         assert page.locator('#tm').get_by_text('tối đa 2 người',exact=False).count()>=1
         card.get_by_role('button',name='Xoa đầu',exact=True).click();page.wait_for_timeout(200)

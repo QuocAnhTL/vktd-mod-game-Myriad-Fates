@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "polls": [
+    {
+      "id": "huong-phat-trien-01",
+      "title": {
+        "vi": "Bạn muốn Tiên Duyên phát triển theo hướng nào?",
+        "en": "What should we build next?",
+        "zh": "你希望仙缘优先开发什么？"
+      },
+      "description": {
+        "vi": "Chọn tính năng bạn muốn có trong bản tới.",
+        "en": "Vote for your most wanted feature.",
+        "zh": "请选择你最期待的功能。"
+      },
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSd-sry_WsGr9cqPSEqAz6pNfi1bysywGefdObmW78_8jXuYMQ/viewform",
+      "priority": 10,
+      "status": "active",
+      "deadline": null
+    },
+    {
+      "id": "mau-an-02",
+      "title": {
+        "vi": "Bạn muốn Tiên Duyên phát triển theo hướng nào?",
+        "en": "What should we build next?",
+        "zh": "你希望仙缘优先开发什么？"
+      },
+      "description": {
+        "vi": "Chọn tính năng bạn muốn có trong bản tới.",
+        "en": "Vote for your most wanted feature.",
+        "zh": "请选择你最期待的功能。"
+      },
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSd-sry_WsGr9cqPSEqAz6pNfi1bysywGefdObmW78_8jXuYMQ/viewform",
+      "priority": 1,
+      "status": "hidden",
+      "deadline": "2027-12-31T16:59:59Z"
+    }
+  ]
+}

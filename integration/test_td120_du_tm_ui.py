@@ -4,14 +4,14 @@ code=(Path(__file__).resolve().parent/'test_rc40_ui.py').read_text().split('with
 exec(code)
 def serve(route):
     return route.fulfill(status=200,body='<html><head><meta charset="utf-8"></head><body style="background:#e3ddcb"></body></html>',headers={'content-type':'text/html'})
-RUN='''()=>{state.run={seed:'s',kiep:1,nam:90,nhanVat:{ten:'A',canhGioi:3,linhThach:900,tuiDo:{},familiars:[]},
+RUN='''()=>{state.run={banDo:'map',viTri:'home',noiChon:{home:{dongPhu:{}}},seed:'s',kiep:1,nam:90,nhanVat:{tuoi:40,ten:'A',canhGioi:3,linhThach:900,tuiDo:{},familiars:[]},
   npc:{xa:{ten:'Liễu Thanh',song:true,gioiTinh:'nu',namSinh:20,danhPhan:'quen_biet'},
        tu:{ten:'Mặc Ảnh',song:true,gioiTinh:'nam',namSinh:20,danhPhan:'quen_biet',theLuc:'slot.m'},
        mat:{ten:'Đã Mất',song:false,gioiTinh:'nam',namSinh:20,danhPhan:'quen_biet'}},
   modData:{vkt_ta_mach:{schema:'vkt-ta-mach/1',scope:'s:1',path:'ta',heat:6,karma:4,ink:0,offers:{},contracts:{},journal:[],
     duProfiles:{xa:{name:'Liễu Thanh',gender:'nu',outcome:'man_han',end:89,loyalty:85,promises:{ve_que:true,tra_quan:true},events:{},contact:'',touched:89},
                 mat:{name:'Đã Mất',gender:'nam',outcome:'man_han',end:88,loyalty:90,promises:{ve_que:true},events:{},touched:88}},
-    captiveHistory:{tu:{name:'Mặc Ảnh',faction:'ta',gender:'nam',times:1,firstYear:80,lastYear:84,outcome:'phan_kich',outcomeYear:84,toCaptor:30,toCaptive:20,hatred:72,reunions:0,lastReunion:-999}}}}};}'''
+    captiveHistory:{tu:{site:{map:'map',slot:'home'},name:'Mặc Ảnh',faction:'ta',gender:'nam',times:1,firstYear:80,lastYear:84,outcome:'phan_kich',outcomeYear:84,toCaptor:30,toCaptive:20,hatred:72,reunions:0,lastReunion:-999}}}}};}'''
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
     for w,h in ((1280,860),(390,844)):

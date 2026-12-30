@@ -1523,8 +1523,8 @@
       (record?.scope===duyen20Scope(run) && record.year===dualCalendarYear(run)) ||
       (!!id && (dualLedgerHas(run,data,id) || sameDualCalendarYear(run.modData?.[KNOWN_PEER_ID]?.dualYear?.[id],run)));
   }
-  function extraDualScene(run,name) {
-    displayExtraScene({year:run.nam,name,title:extraDualTitle(),
+  function extraDualScene(run,name,pet) {
+    displayExtraScene({id:pet?.id,kind:'dual',transformed:true,year:run.nam,name,title:extraDualTitle(),
       text:td120Text('Dưới ánh đèn, hai người cùng điều tức. Khi mở mắt, nhịp thở vẫn hòa làm một.',
         'By lamplight, you steady your breathing together. As you open your eyes, you are still in sync.',
         '灯下，两人一同调息。睁眼时，呼吸依旧相合。')},'duyen_ky_song_tu_duoi_den.webp');
@@ -1956,13 +1956,21 @@
     return '';
   }
   // Vẽ đúng một nhóm cho con đang chọn, kể cả khi có hàng trăm linh thú.
+  // __PET_PAINT__
+  // __PILL__
+  mountCreationPill=creationPill.controls;
   function createPetCarePanel(tt,mod,getState) {
     const box=document.createElement('div'),hint=document.createElement('div'),grid=document.createElement('div');
     box.dataset.vktPetCare='';
     box.style.cssText='flex:1 1 100%;width:100%;min-width:0;box-sizing:border-box;margin:6px 0';
     hint.style.cssText='font-size:13px;line-height:1.5;overflow-wrap:anywhere;margin-bottom:5px';
     grid.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px';
-    box.append(hint,grid);
+    const custom=document.createElement('button');
+    custom.type='button';custom.className='vkt-btn';custom.dataset.art='open';
+    custom.style.cssText='margin-top:6px;min-height:42px';custom.textContent=petPaint.title();
+    custom.onclick=()=>{if(selected)petPaint.open(tt,mod,selected.id);};
+    const pill=document.createElement('div'),drawPill=creationPill.controls(tt,pill);
+    box.append(hint,grid,custom,pill);
     const api=tt.core?.['familiar/pet'] || tt.core?.['familiar/index'];
     let selected=null;
     const buttons=PET_CARE.map(kind=>{
@@ -1987,6 +1995,7 @@
       const run=getState()?.run,ctx={run,content:tt.content};
       const why=petCareBlock(ctx,pet);
       // Bị chặn thì nói lý do, không giấu cả nhóm: nút biến mất lặng lẽ dễ bị tưởng là lỗi.
+      custom.hidden=!!why||VKT_DISCREET.on;drawPill();
       box.hidden=!pet; grid.style.display=why?'none':'grid'; selected=null;
       if (why) {
         for(const b of buttons)b.disabled=true;
@@ -7768,10 +7777,7 @@
       const who=group==='thanh'?(gender==='nam'?'Thánh tử':'Thánh nữ'):'Bệnh Kiều';
       sharedEntries.push([file,who+' · '+VKT_SHARED_LABELS[variant]+(group==='benh_kieu'?(gender==='nam'?' · nam':' · nữ'):'')]);
     }
-    for(const [faction,byG] of Object.entries(VKT_TA_MACH_SCENES))for(const gender of ['nu','nam'])for(const kind of ['bat_coc','thap','trung_binh','cao','thu_han']){
-      const file=byG[gender]?.[kind];if(!file)continue;
-      sharedEntries.push([file,'Tà Mạch · '+(gender==='nam'?'Thánh tử':'Thánh nữ')+' '+VKT_SHARED_LABELS[faction].toLowerCase()+' · '+VKT_TA_MACH_KIND_LABELS[kind]]);
-    }
+    // Tranh giam giữ chỉ dùng ở nơi giữ, không thể gán vào chân dung để xem từ xa.
     for(let i=sharedEntries.length-1;i>=0;i--)if(vktCovered(sharedEntries[i][0]))sharedEntries.splice(i,1); // RC89: không gán tranh đang bị che làm ảnh riêng
     sharedSum.textContent+=' ('+sharedEntries.length+' ảnh)';
     for(const [file,label] of sharedEntries){
@@ -7792,19 +7798,9 @@
         finally{busy=false;paint();}
       });
     }
-    // RC71: xem trước tranh sự kiện và nền Tà Mạch, ảnh ngang 16:9. Chỉ để xem: không gán làm ảnh đại diện, chỉ tải khi mở.
+    // RC99: chỉ giữ tranh Bệnh Kiều và Động Phủ ở đây. Chỉ để xem: không gán làm ảnh đại diện, chỉ tải khi mở.
     const evBox=document.createElement('details');const evSum=document.createElement('summary');
     const evItems=[];
-    for(const [faction,byG] of Object.entries(VKT_TA_MACH_EVENTS))for(const gender of ['nu','nam'])for(const kind of VKT_TA_MACH_EVENT_KINDS){
-      evItems.push([byG[gender][kind],(gender==='nam'?'Thánh tử':'Thánh nữ')+' '+VKT_SHARED_LABELS[faction].toLowerCase()+' · '+VKT_TA_MACH_KIND_LABELS[kind]]);
-    }
-    for(const [place,file] of Object.entries(VKT_TA_MACH_BACKGROUNDS))evItems.push([file,'Nền · '+VKT_TA_MACH_BG_LABELS[place]]);
-    // RC76: hậu truyện Tà Mạch, cảnh Bệnh Kiều, nền động phủ.
-    const htName={tu_do:'được trả tự do',tai_ngo:'tái ngộ',hoa_giai:'hóa giải',ho_dao:'hộ đạo'};
-    for(const faction of ['chanh','ta'])for(const gender of ['nu','nam'])for(const sc of Object.keys(htName)){
-      const file=`thanh_${gender==='nu'?'nu':'tu'}_${faction==='chanh'?'chanh_dao':'ma_mon'}_hau_truyen_${sc}.webp`;
-      if(Object.prototype.hasOwnProperty.call(CLOUDINARY_ART,file))evItems.push([file,'Hậu truyện · '+(gender==='nam'?'Thánh tử':'Thánh nữ')+' '+VKT_SHARED_LABELS[faction].toLowerCase()+' · '+htName[sc]]);
-    }
     for(const [variant,v] of Object.entries(BK_VARIANTS))for(const gender of ['nu','nam'])for(const k of [1,2,3]){
       const file=bkSceneFile(variant,gender,k);if(Object.prototype.hasOwnProperty.call(CLOUDINARY_ART,file))evItems.push([file,'Bệnh Kiều · '+v.name+' · '+(gender==='nam'?'nam':'nữ')+' · cảnh '+k]);
     }
@@ -7812,9 +7808,9 @@
       const file=`dong_phu_${room}_${time}.webp`;if(Object.prototype.hasOwnProperty.call(CLOUDINARY_ART,file))evItems.push([file,'Động phủ · '+label+' · '+(time==='ngay'?'ngày':'đêm')]);
     }
     for(let i=evItems.length-1;i>=0;i--)if(vktCovered(evItems[i][0]))evItems.splice(i,1);
-    evSum.textContent='Tranh sự kiện, hậu truyện, Bệnh Kiều, động phủ ('+evItems.length+' ảnh, chỉ xem)';evBox.append(evSum);
+    evSum.textContent=vkt99Text('Bệnh Kiều và động phủ','Devotion and residence','病娇与洞府')+' ('+evItems.length+')';evBox.append(evSum);
     const evNote=document.createElement('p');evNote.style.cssText='margin:6px 0;font-size:12.5px;opacity:.85';
-    evNote.textContent='Tranh chỉ hiện khi sự kiện tương ứng thật sự xảy ra (Giam Giữ, hậu truyện, Bệnh Kiều). Mục này để xem trước; nền động phủ dùng trong Động Phủ · Duyên mộng.';
+    evNote.textContent=vkt99Text('Tranh Giam Giữ chỉ hiện khi có mặt tại nơi giữ.','Captivity scenes are available on site only.','关押画面仅在安置地显示。');
     const evGrid=document.createElement('div');evGrid.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px';
     evBox.append(evNote,evGrid);root.append(evBox);
     for(const [file,label] of evItems){
@@ -8930,7 +8926,7 @@
     const d = run?.modData?.[MOD_ID]?.petDualRewards, n = k => Math.max(0, Math.floor(Number(d?.[k]) || 0));
     return {hp: Math.min(PET_DUAL_HP_CAP, n(HP)), ll: Math.min(PET_DUAL_LL_CAP, n(LL))};
   }
-  function rollPetDualRewards(ctx, oldData, species, random, characterCore) {
+  function rollPetDualRewards(ctx, oldData, species, random, characterCore, factor=1) {
     const rewards = { ...(oldData?.petDualRewards || {}) };
     const messages = [];
     let changed = false;
@@ -8964,8 +8960,8 @@
     }
     if (boon.one) { // 'hoặc': các biến cố loại trừ nhau, tung một lần
       let x = r();
-      for (const it of boon.rare) { if (x < it.p) { give(it); break; } x -= it.p; }
-    } else for (const it of boon.rare) if (r() < it.p) give(it);
+      for (const it of boon.rare) { const p=Math.min(1,it.p*factor); if (x < p) { give(it); break; } x -= p; }
+    } else for (const it of boon.rare) if (r() < Math.min(1,it.p*factor)) give(it);
     return { changed, data: { ...oldData, petDualRewards: rewards }, messages };
   }
   // Lời giới thiệu ngắn cho giao diện: mỗi phần tử là một dòng.
@@ -8984,7 +8980,7 @@
 
   // Tính toán độc lập để dùng lại cho song tu gốc và song tu linh thú do mod quản lý.
   // Chỉ gọi sau một lần SONG TU ĐÃ THÀNH CÔNG, không gọi khi mở giao diện song tu.
-  function vktProcessConception(ctx, data, partnerId, random) {
+  function vktProcessConception(ctx, data, partnerId, random, requested=false) {
     const run = ctx?.run, nv = run?.nhanVat;
     if (isLivingWorldRun(run)) return null; // Tránh trùng với run.family của 0.0.3; giữ familyV1 cũ nguyên vẹn.
     const npc = run?.npc?.[partnerId];
@@ -9014,7 +9010,7 @@
     const year = Math.floor(Number(run.nam) || 0);
     const attemptKey = `${partnerId}:${year}`;
     if (family.lastConceptionAttempt === attemptKey) return null;
-    const chance = boosted ? 1 : vktPregnancyChance(nv.canhGioi, npc.canhGioi);
+    const chance = boosted ? 1 : Math.min(1,vktPregnancyChance(nv.canhGioi,npc.canhGioi)*(requested?1.3:1));
     const success = boosted || Number(random()) < chance;
     const result = { ...family, lastConceptionAttempt: attemptKey };
     if (success) {
@@ -9204,17 +9200,21 @@
     if (typeof mod.ui?.addSlot !== 'function') return false;
     try {
       mod.ui.addSlot('npcCard',{id:'linh_thu_tam_khe',title:'Tiên Duyên · Linh khế',mount(el, api, npcId){
+        const pill=document.createElement('div'),drawPill=creationPill.controls(tt,pill,npcId);
         const read=()=>typeof api.state==='function'?api.state()?.run:null;
         let last='';
         const render=()=>{
           const run=read();
           const rows=petNpcCardInfo(run,npcId),race=rows.length?vktPetRaceInfo(tt,run,npcId):null;
-          const fingerprint=JSON.stringify([rows,race]);
+          drawPill();
+          const hasPill=!pill.hidden&&run?.npc?.[npcId]?.danhPhan==='dao_lu';
+          const fingerprint=JSON.stringify([rows,race,hasPill]);
           if(fingerprint===last)return;
           last=fingerprint;
           el.replaceChildren();
           // Với NPC không liên quan, ẩn khối của mod (cả nhãn) để Nhân Mạch không chật.
-          vktSlotShow(el,!!rows.length);
+          vktSlotShow(el,!!rows.length||hasPill);
+          if(hasPill)el.append(pill);
           if(!rows.length)return;
           for(const row of rows){
             const line=document.createElement('div');
@@ -9351,6 +9351,7 @@
 
       // Receipt API for companion mods: compute the ratio BEFORE their payment.
       // Never infer a companion's actual reward from nominal dualGain or remove its bonuses.
+      creationPill.register(tt,mod);
       const dualTickets = new WeakMap(), pendingDual = new WeakMap();
       const findDualPet = (ctx, data, npcId) => (ctx.run?.nhanVat?.familiars || []).find((pet)=>{
         const link = resolveSharedPetLink(ctx.run,data,pet?.id);
@@ -9393,13 +9394,14 @@
           if (!state || state.done || state.run!==run || ticket.year!==dualCalendarYear(run)) userError(tt,'Biên nhận song tu không hợp lệ hoặc đã xử lý.');
           const data=run.modData?.[MOD_ID] || {};
           if (dualLedgerHas(run,data,ticket.npcId)) userError(tt,'Thưởng song tu đã được xử lý.');
-          let next=data;const messages=[];
+          const pill=creationPill.activate(tt,ctx,data,ticket.npcId,state.pet);
+          let next=pill.data;const messages=[];
           if (state.pet) {
-            const reward=rollPetDualRewards(ctx,next,state.species,state.random,characterCore);
+            const reward=rollPetDualRewards(ctx,next,state.species,state.random,characterCore,pill.factor);
             next=reward.data;messages.push(...reward.messages);
             if (ticket.source!==MOD_ID && typeof familiarGrowth?.addFamiliarExp==='function') familiarGrowth.addFamiliarExp(state.pet,Math.floor(ticket.gain*petDualPetFactor(state.species)));
           }
-          const conception=vktProcessConception(ctx,next,ticket.npcId,state.random);
+          const conception=vktProcessConception(ctx,next,ticket.npcId,state.random,pill.child);
           if (conception) next={...next,familyV1:conception.family};
           next=recordDualReceipt(run,next,ticket.npcId,{source:ticket.source,baseGain:ticket.baseGain,gain:ticket.gain,at:Number(run.nam)});
           const partner=run.npc?.[ticket.npcId];
@@ -9412,8 +9414,9 @@
           if(dualStory){const notice=duyen19Notice(next,dualStory.scene,`Duyên Cảnh · ${partner.ten||'Đạo Lữ'}`);if(notice)contextCore?.baoNguoiChoi?.(ctx,notice);}
           // Companion mods keep their multiple-partner cadence; the ledger guards each pair.
           if (ticket.source===MOD_ID) run.nhanVat.dualYear=run.nam;
+          petPaint.afterDual(tt,mod,run,state.pet);
           state.done=true;pendingDual.get(run)?.delete(ticket.npcId);
-          return {gain:ticket.gain,messages,pregnant:!!conception?.pregnant};
+          return {gain:ticket.gain,messages,pregnant:pill.pregnant||!!conception?.pregnant,pillFactor:pill.factor};
         }
       };
 
@@ -9430,7 +9433,7 @@
               if (!run || !npcId) return;
               if (!run.modData || typeof run.modData !== 'object') run.modData = {};
               const old = run.modData[MOD_ID] || {};
-              let next = old;
+              let next = old,requested=false;
               if (dualLedgerHas(run,old,String(npcId))) return;
               // Core đã trả 100% tu vi. Chỉ cộng phần chênh tới hệ số Âm–Dương,
               // bao gồm Linh thú x1,2, mỗi người học công pháp nhân độc lập.
@@ -9457,21 +9460,24 @@
                 // Game đã cộng 100% gốc, chỉ thêm phần chênh, tuyệt đối không cộng lại toàn bộ.
                 const add=total>parts60.full ? total-parts60.full : 0; // RC60: lấy mức cao hơn giữa Hợp hoan của game và hệ số Tiên Duyên.
                 if(add>0 && typeof characterCore?.addTuVi==='function')characterCore.addTuVi(ctx,add);
+                const pill=base>0?creationPill.activate(tt,ctx,next,String(npcId),familiar):{data:next,factor:1,child:false};
+                next=pill.data;requested=pill.child;
                 if(familiar){
-                  const reward=rollPetDualRewards(ctx,next,species,rand,characterCore);
+                  const reward=rollPetDualRewards(ctx,next,species,rand,characterCore,pill.factor);
                   next=reward.data;
                   // RC92: song tu bằng nút của game trước đây bỏ sót linh thú: không được tu vi, không tặng quà. Nay như nút Song tu linh thú.
                   const petGain=total>0&&typeof familiarGrowth?.addFamiliarExp==='function'?Math.floor(Number(familiarGrowth.addFamiliarExp(familiar,Math.floor(total*petDualPetFactor(species))))||0):0;
                   if(petGain>0)reward.messages.push(`Linh thú +${petGain.toLocaleString('vi-VN')} tu vi`);
-                  const gift=rollFamiliarGift(ctx,familiar,{random:rand},core,petDualGiftChance(species));
+                  const gift=rollFamiliarGift(ctx,familiar,{random:rand},core,creationPill.chance(petDualGiftChance(species),pill.factor));
                   if(gift)reward.messages.push(`Được tặng ${gift.name} ×${gift.count}`);
                   if(reward.messages.length || add>0)contextCore?.baoNguoiChoi?.(ctx,
                     `Tiên Duyên: Song Tu +${add} tu vi; cảnh giới ${Math.round(dualRealmRate(run).factor*100)}% × công pháp ${Math.round(factors.factor*100)}%${extraPercent?` ×${100+extraPercent}% duyên ngộ`:''}.${reward.messages.length?' Duyên ngộ: '+reward.messages.join('; '):''}`);
                 }else if(add>0)vktNotice.minor(tt,ctx,`Tiên Duyên Song Tu: +${add} tu vi bổ sung (cảnh giới ${Math.round(dualRealmRate(run).factor*100)}% × công pháp ${Math.round(factors.factor*100)}%).`);
+                petPaint.afterDual(tt,mod,run,familiar);
                 next={...next,nativeDualRewardLast:sourceKey};
               }
               const rng = typeof ctx.rngFor === 'function' ? ctx.rngFor('van_kiep_tien_tai_gia_that') : ctx.rng;
-              const result = vktProcessConception(ctx, next, String(npcId), () => rng?.next?.() ?? 1);
+              const result = vktProcessConception(ctx, next, String(npcId), () => rng?.next?.() ?? 1, requested);
               if (result) next = { ...next, familyV1:result.family };
               next=recordDualReceipt(run,next,String(npcId),{source:verifiedNative?'native':'external-unverified',at:Number(run.nam)});
               // Chỉ kể khi core xác minh game gốc thực sự đã thực hiện Song Tu.
@@ -10481,8 +10487,7 @@
         if(success){
           const due=Number(run.nam)+1;
           // Dạng pending chuẩn 0.3.0: game tự sinh khi đến năm due.
-          const family = run.family ??= {members:[],pending:[]};
-          family.pending.push({partner:id,due});
+          const family=creationPill.queueChild(run,id,due);
           const old=data.dongSinhNativeV2 || {};
           const pending=Array.isArray(old.pending)?old.pending.filter(x=>x && x.scope===beast20Scope(run)).slice(-5):[];
           h.setData({...data,dongSinhNativeV2:{scope:beast20Scope(run),pending:[...pending,{
@@ -10977,7 +10982,7 @@
         if (!npc.gioiTinh || !['nam','nu'].includes(npc.gioiTinh)) userError(tt, 'NPC chưa có giới tính hợp lệ.');
         if (npc.gioiTinh === playerGender) userError(tt,'Không thể dùng Âm Dương Song Tu cùng giới (thiếu một trong hai khí âm/dương).');
         const blocked = gameApi.dualBlock(ctx, id);
-        if (blocked && displayExtraScene && extraNpcDual(ctx,id,blocked))return extraDualScene(ctx.run,npc.ten||'Đạo Lữ');
+        if (blocked && displayExtraScene && extraNpcDual(ctx,id,blocked))return extraDualScene(ctx.run,npc.ten||'Đạo Lữ',findDualPet(ctx,ctx.run.modData?.[MOD_ID]||{},id));
         if (blocked) userError(tt, blocked);
         gameApi.openVisit(ctx, id, 'dual');
         return 'khong_tick';
@@ -12326,7 +12331,7 @@
         mod.addEffect(prefix,(kind,ctx,_effect,h)=>{
           const blocked=reason(ctx,kind);if(blocked)userError(tt,blocked);
           const st=status(ctx),id=target(ctx);
-          if(kind==='dual_extra'){extraDualScene(ctx.run,st.npc.ten||'Đạo Lữ');return;}
+          if(kind==='dual_extra'){extraDualScene(ctx.run,st.npc.ten||'Đạo Lữ',st.pet);return;}
           if(kind==='talk'){
             if(typeof applyEffects==='function'){
               const line=daoLuDialogueText(ctx,st,true);
@@ -13303,7 +13308,7 @@
         if(spent){
           if(!displayExtraScene || !extraSpouse(ctx,link.npcId,familiar))
             userError(tt, 'Năm nay bạn đã song tu; hãy đợi sang năm sau.');
-          return extraDualScene(ctx.run,familiarDisplayName(ctx.content,familiar));
+          return extraDualScene(ctx.run,familiarDisplayName(ctx.content,familiar),familiar);
         }
         const linkedNpcId = !link.conflict ? link.npcId : null;
         const linkedNpc=linkedNpcId ? ctx.run?.npc?.[linkedNpcId] : null;
@@ -13318,8 +13323,8 @@
         const baseGain = dualParts.raw;
         if (baseGain <= 0) userError(tt, 'Cảnh giới hiện tại chưa nhận được tu vi từ song tu.');
         const species = petArtSpecies(ctx, familiar) || 'linh_thu';
-        const giftDescription=()=>{
-          const gift=rollFamiliarGift(ctx,familiar,h,core,petDualGiftChance(species));
+        const giftDescription=factor=>{
+          const gift=rollFamiliarGift(ctx,familiar,h,core,creationPill.chance(petDualGiftChance(species),factor));
           if(gift)appendJourney(h,ctx,'vat_quy',`Được ${vktPetName(familiar)} tặng ${gift.name} sau song tu`);
           return gift ? ` May mắn nhận ${gift.name}${gift.count>1?' ×'+gift.count:''} từ bảng rơi loài.`
             : ' Không có quà lần này.';
@@ -13332,7 +13337,7 @@
           const reward=petDualServices.complete(ctx,ticket);
           // Song tu linh thú do mod xử lý riêng; game không chạy afterIntimacy cho lệnh này.
           const conception={pregnant:reward.pregnant};
-          const giftText=giftDescription();
+          const giftText=giftDescription(reward.pillFactor);
           vktNotice.minor(tt,ctx, `Song tu · ${familiarDisplayName(ctx.content, familiar)}: bạn +${gain.toLocaleString('vi-VN')} tu vi, linh thú +${Math.floor(Number(petGain) || 0).toLocaleString('vi-VN')} tu vi (cảnh giới ×${ticket.realmFactor}).${extraPercent ? ` Duyên ngộ +${extraPercent}%.` : ''}${reward.messages.length ? ' '+reward.messages.join('; ')+'.' : ''}${giftText}${conception?.pregnant ? ' Gia thất: đã có thai kỳ.' : ''}`);
           return 'khong_tick';
         }
@@ -13350,15 +13355,17 @@
         const gain=Math.max(gain0, dualParts.full); // RC60: lấy mức cao hơn giữa Hợp hoan của game và hệ số Tiên Duyên.
         characterCore.addTuVi(ctx,gain);
         const petGain=familiarGrowth.addFamiliarExp(familiar,Math.floor(gain*petDualPetFactor(species)));
-        let next=data; const reward=rollPetDualRewards(ctx,next,species,random,characterCore);
+        const pill=creationPill.activate(tt,ctx,data,normalDaoLu?linkedNpcId:null,familiar);
+        let next=pill.data; const reward=rollPetDualRewards(ctx,next,species,random,characterCore,pill.factor);
         next=reward.data;
         next={...next,petBondDualV1:{scope,year:dualCalendarYear(ctx.run),petId:id,gain}};
         h.setData(next);
         ctx.run.modData ??= {}; ctx.run.modData[MOD_ID]=next;
         ctx.run.nhanVat.dualYear=ctx.run.nam;
+        petPaint.afterDual(tt,mod,ctx.run,familiar);
         appendJourney(h, ctx, 'song_tu_linh_thu', `${vktPetName(familiar)}: Song Tu Tâm Khế (${bond}/100 thân thiết, không cần Đạo Lữ)`);
-        const giftText=giftDescription();
-        vktNotice.minor(tt,ctx, `Song tu Tâm Khế · ${familiarDisplayName(ctx.content, familiar)}: bạn +${gain.toLocaleString('vi-VN')} tu vi, linh thú +${Math.floor(Number(petGain) || 0).toLocaleString('vi-VN')} tu vi (cảnh giới ×${dualRealmRate(ctx.run).factor}).${extraPercent ? ` Duyên ngộ +${extraPercent}%.` : ''}${reward.messages.length ? ' '+reward.messages.join('; ')+'.' : ''}${giftText} Không phát sinh thai kỳ.`);
+        const giftText=giftDescription(pill.factor);
+        vktNotice.minor(tt,ctx, `Song tu Tâm Khế · ${familiarDisplayName(ctx.content, familiar)}: bạn +${gain.toLocaleString('vi-VN')} tu vi, linh thú +${Math.floor(Number(petGain) || 0).toLocaleString('vi-VN')} tu vi (cảnh giới ×${dualRealmRate(ctx.run).factor}).${extraPercent ? ` Duyên ngộ +${extraPercent}%.` : ''}${reward.messages.length ? ' '+reward.messages.join('; ')+'.' : ''}${giftText} ${pill.pregnant?'Gia thất đã có tin vui.':'Không phát sinh thai kỳ.'}`);
         return 'khong_tick';
       });
 
@@ -13595,11 +13602,12 @@
       // RC84: 14 thể chất hậu duệ cũng nằm trong content/the_chat/*.yaml; mã cũ được đổi trong vktHauDueMigrate.
       // RC38: Ẩm Thực gộp vào mod chính: ID vật phẩm bắt buộc cùng namespace.
       const vkt38FoodItems = ["item.van_kiep_tien_tai_am_thuc_bach_hoa_banh","item.van_kiep_tien_tai_am_thuc_bach_hoa_mat","item.van_kiep_tien_tai_am_thuc_bang_lien_canh","item.van_kiep_tien_tai_am_thuc_bang_tam_lien_tu","item.van_kiep_tien_tai_am_thuc_canh_thanh_tam","item.van_kiep_tien_tai_am_thuc_chao_linh_tuc","item.van_kiep_tien_tai_am_thuc_com_nam_huong","item.van_kiep_tien_tai_am_thuc_duoc_huong_diep","item.van_kiep_tien_tai_am_thuc_duoc_huong_duong","item.van_kiep_tien_tai_am_thuc_linh_tuc_me","item.van_kiep_tien_tai_am_thuc_linh_tuyen_thuy","item.van_kiep_tien_tai_am_thuc_long_linh_thao","item.van_kiep_tien_tai_am_thuc_mon_chay","item.van_kiep_tien_tai_am_thuc_nam_nuong_suong","item.van_kiep_tien_tai_am_thuc_ngan_lan_chung","item.van_kiep_tien_tai_am_thuc_ngan_lan_ngu","item.van_kiep_tien_tai_am_thuc_ngu_hoa_tra","item.van_kiep_tien_tai_am_thuc_thanh_tam_thai","item.van_kiep_tien_tai_am_thuc_thien_huong_tiem","item.van_kiep_tien_tai_am_thuc_tinh_suong_nam","item.van_kiep_tien_tai_am_thuc_van_linh_yen","item.van_kiep_tien_tai_am_thuc_yeu_nhuc_ham","item.van_kiep_tien_tai_am_thuc_yeu_thu_tinh_nhuc"];
-      vkt22DeclaredContentFiles=Object.keys(vkt22ContentDocuments);
+      // Hai tệp YAML do game nạp trực tiếp. Chỉ đưa ID vào phần chẩn đoán.
+      vkt22DeclaredContentFiles=[...Object.keys(vkt22ContentDocuments),'items/van_kiep_tien_tai_tao_hoa.yaml','recipes/van_kiep_tien_tai_tao_hoa.yaml'];
       vkt22DeclaredItemIds=[...new Set(Object.entries(vkt22ContentDocuments)
         .filter(([file])=>file.startsWith('items/'))
         .flatMap(([,rows])=>rows.map(row=>row?.id).filter(id=>typeof id==='string')))];
-      vkt22DeclaredItemIds=[...new Set([...vkt22DeclaredItemIds,...vkt38FoodItems,...['u_minh_tang_tuc','huyet_anh_nghich_mach','cuu_u_doat_phach'].map(x=>'item.van_kiep_tien_tai_ta_'+x)])];
+      vkt22DeclaredItemIds=[...new Set([...vkt22DeclaredItemIds,...vkt38FoodItems,'item.van_kiep_tien_tai_am_duong_tao_hoa_dan','item.van_kiep_tien_tai_dp_am_duong_tao_hoa_dan',...['u_minh_tang_tuc','huyet_anh_nghich_mach','cuu_u_doat_phach'].map(x=>'item.van_kiep_tien_tai_ta_'+x)])];
       try {
         // RC23: packaged content/items + recipes + meta YAML is loaded
         // by the mod ZIP loader BEFORE script boot. Submitting these IDs
@@ -13964,14 +13972,15 @@
               `;
               const card = document.createElement('div');
               card.className = 'vkt-fox-card';
-              if (!storyOnly) {
+              function drawDefault() {
+                if(storyOnly)return;
                 const picture = document.createElement('div');
                 picture.className = 'vkt-fox-image';
                 const img = document.createElement('img');
                 const artName = illustration || petSceneArtFile(scene);
                 const artIssue = PET_ART_PENDING[artName];
-                const artUrl = artIssue ? null : artSource(artName);
-                const compactMissing=()=>{picture.style.height='auto';picture.style.minHeight='0';picture.style.padding='14px';};
+                const artUrl = artIssue||!artName ? null : artSource(artName);
+                if(!artUrl)return;
                 const fitRatio=(ratio)=>{if(!(ratio>0))return;const small=window.innerWidth<=600,cap=small?220:290,vh=small?31:34;
                   picture.style.width=`min(100%,${cap*ratio}px,${vh*ratio}vh)`;picture.style.height='auto';picture.style.minHeight='0';picture.style.aspectRatio=String(ratio);};
                 img.onload=()=>fitRatio(PET_ART_VIEWBOX[artName]?PET_ART_VIEWBOX[artName][2]/PET_ART_VIEWBOX[artName][3]:img.naturalWidth/img.naturalHeight);
@@ -13980,24 +13989,10 @@
                 img.onerror = () => {
                   img.onerror = null;
                   const backup = artName?.startsWith('/mods/') ? null : FOX_ART_INLINE[artName];
-                  if (backup) { img.src = backup; return; }
-                  img.remove();
-                  compactMissing();
-                  const notice = document.createElement('p');
-                  notice.textContent = 'Chưa tải được tranh sự kiện; hãy xem nội dung bên dưới.';
-                  notice.className = 'vkt-fox-story';
-                  picture.append(notice);
-                  mod.log(`[VKT 1.9.28] Không tải được ảnh sự kiện: ${artName}`);
+                  if (backup && img.src!==backup) { img.onerror=()=>picture.remove(); img.src=backup; return; }
+                  picture.remove();
                 };
-                if (artUrl) img.src = artUrl;
-                else {
-                  img.remove();
-                  compactMissing();
-                  const notice = document.createElement('p');
-                  notice.className = 'vkt-fox-story';
-                  notice.textContent = artIssue || 'Chưa có tranh phù hợp cho linh thú này; sự kiện vẫn hoạt động bình thường.';
-                  picture.append(notice);
-                }
+                img.src=artUrl;
                 const petal1 = document.createElement('span');
                 const petal2 = document.createElement('span');
                 petal1.textContent = '✿'; petal2.textContent = '✿';
@@ -14011,12 +14006,12 @@
                     svg.setAttribute('role','img');svg.setAttribute('aria-label',img.alt);
                     const image=document.createElementNS(ns,'image');image.setAttribute('href',artUrl);
                     image.setAttribute('width','1280');image.setAttribute('height','720');
-                    image.addEventListener('error',()=>{svg.remove();const note=document.createElement('p');note.textContent='Chưa tải được tranh; tương tác vẫn được giữ.';picture.append(note);});
+                    image.addEventListener('error',()=>picture.remove());
                     svg.append(image);picture.append(svg);
                   } else picture.append(img);
                 }
                 picture.append(petal1,petal2);
-                card.append(picture);
+                story.before(picture);
               }
               const info = document.createElement('div');
               info.className = 'vkt-muted';
@@ -14026,6 +14021,7 @@
               story.textContent = scene.text || '';
               if (storyOnly) story.style.whiteSpace='pre-line';
               card.prepend(info);card.append(story);
+              petPaint.show(tt,scene,story,drawDefault);
               if (scene.gift) {
                 const gift = document.createElement('p');
                 gift.className = 'vkt-fox-story';
