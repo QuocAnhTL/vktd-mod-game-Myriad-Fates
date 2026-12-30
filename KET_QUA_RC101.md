@@ -22,7 +22,10 @@ Ngày 30/12/2026 · game 0.3.6f · mod `2.0.0-beta.2-rc.101` · gồm cả phầ
 - Mở thẻ, đổi qua lại các thẻ, nút Thôi đóng cửa sổ và kết thúc sự kiện sạch.
 - Nấu 7 mẻ bằng nút Tối đa, bấm đúp chỉ tính một lần, trừ đúng 14 và 7 nguyên liệu, năm không đổi.
 - Luyện một mẻ Hồi Xuân Đan của game ngay sau đó: bình thường.
+- Bình Chọn tải danh sách từ GitHub (nhánh `main`) thành công, bấm Làm mới là thấy.
+- Bếp ở Nhân Vật → Mod hiện đúng.
 - Mod báo 0 lỗi.
+- Bản thử khác bản phát hành đúng hai dòng kiểu chữ (nút Nấu khi khóa, số cột nguyên liệu), hai dòng này mới thử mô phỏng.
 
 **Mô phỏng:** toàn bộ bộ kiểm thử. Bài mới `test_rc101_luyen_che_ui.py` dựng cửa sổ bằng React thật, thử vẽ lại, đổi thẻ, đóng mở, ba thứ tiếng, màn hình 360 và 390 px.
 
