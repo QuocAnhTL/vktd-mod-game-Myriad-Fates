@@ -55,3 +55,9 @@ Khung giả lập `integration/khung_gia_lap.cjs` đã sửa theo bảng này. T
 - Đan luyện ra không có đuôi hạng, tay nghề chỉ đổi số lượng.
 - `core['progress/crafting'].runCraft(ctx,{dp,phu:[],hoa:'on',soMe},nơi)` luyện thử được trên bản sao từ `tuTien.game.readCtx({live:true})`.
 - Hộp cài mod mới: Mods → Cài mod mở hộp riêng, dán link vào ô thứ hai. `mod.ui.confirm` xếp chồng lên hộp `kit.modal` đang mở, không đóng nó.
+
+## RC101 (0.3.6f, 30/12/2026)
+- Mở Luyện chế là mở sự kiện: `run.active = {id:'ev.luyen_che', waiting:{kind:'luyen_che'}}`. Lệnh của mod chặn theo `run.active` sẽ bị chặn trong cửa sổ này; dùng `atCraft(run)` để cho qua.
+- Khuôn cửa sổ: `.luyen-che > .hud-popup-than > (.lc-dau, .lc-tab, .lc-than)` và `.luyen-che > .lc-hanh-dong`. Thẻ đang mở có lớp `dang-mo`, nút Thôi / Xong là `.lc-hanh-dong .btn-phu`. `.lc-ds` có `contain:size` nên cao theo phần chi tiết, muốn cao hơn phải đặt `min-height`.
+- Thêm phần tử vào vùng React của game thì được, miễn không xóa hay di chuyển phần tử của React, và chỉ đánh dấu bằng `data-*` (React ghi đè `class`).
+- Ảnh vật phẩm: `tt.assets.get('item', id)` (có từ pha ready). Tên phẩm: `core['character/pham'].phamAt(n).ten`.

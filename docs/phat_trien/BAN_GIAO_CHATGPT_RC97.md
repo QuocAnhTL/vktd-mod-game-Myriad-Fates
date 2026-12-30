@@ -1,4 +1,4 @@
-# Bàn giao cho ChatGPT · nền RC100 (30/12/2026, game 0.3.6f)
+# Bàn giao cho ChatGPT · nền RC101 (30/12/2026, game 0.3.6f)
 
 Gói này là mã nguồn đầy đủ của mod **Vạn Kiếp · Tiên Duyên** (`van_kiep_tien_tai`), trùng nhánh `main` trên GitHub `QuocAnhTL/vktd-mod-game-Myriad-Fates`. ChatGPT làm một số phần, gửi lại phần đã đổi, Claude ghép, tối ưu, thử trong game thật rồi phát hành.
 
@@ -16,7 +16,9 @@ Gói này là mã nguồn đầy đủ của mod **Vạn Kiếp · Tiên Duyên*
 ## 2. Các phần có thể nhận
 Chủ mod chọn phần nào thì làm phần đó. Xếp theo phiếu khảo sát 20 người (29/12).
 
-> **Đã xong (RC100):** Ngự Trù ở Nhân Vật, Tà Mạch tại chỗ, Bình Chọn, Tùy Chỉnh Tranh, Âm Dương Tạo Hóa Đan. **Lấy RC100 làm nền.** Claude đã sửa vài chỗ của gói này, đọc bảng ở mục 2 và 3 trong `KET_QUA_RC100.md` để khỏi lặp lại:
+> **Đã xong (RC101):** Ngự Trù là thẻ trong cửa sổ Luyện chế, một giao diện bếp dùng chung (`mountKitchen` trong `am_thuc.js.part`). Muốn sửa bếp thì sửa ở đó, cả ba nơi đổi theo. Không gọi hàm có thể ném lỗi ở cấp module (lúc nạp mod): hỏng cả mod.
+>
+> **Đã xong (RC100):** Ngự Trù ở Nhân Vật, Tà Mạch tại chỗ, Bình Chọn, Tùy Chỉnh Tranh, Âm Dương Tạo Hóa Đan. **Lấy RC101 làm nền.** Claude đã sửa vài chỗ của gói này, đọc bảng ở mục 2 và 3 trong `KET_QUA_RC100.md` để khỏi lặp lại:
 > - Đừng so thẳng mã bản đồ `run.banDo`: dùng `vktMap.same(a,b,slot)`.
 > - Nguyên liệu công thức phải có chỗ mua hoặc trồng. Tra `tag` và nơi xuất hiện trong gói mod mẫu trước khi chọn.
 > - Hỏi lại người chơi bằng `mod.ui.confirm`, không dùng `confirm()` của trình duyệt.

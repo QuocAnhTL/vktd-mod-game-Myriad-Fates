@@ -1,6 +1,6 @@
 # Đổi bình chọn mà không cần ra bản mod mới
 
-Mod đọc tệp `integration/polls.json` ở nhánh `main` của kho này. Sửa tệp là người chơi thấy, chậm nhất khoảng 12 giờ, hoặc ngay khi họ bấm **Làm mới**.
+Phiếu khảo sát của chủ mod đã gắn sẵn trong mod. Khi có mạng, mod đọc thêm tệp `integration/polls.json` ở nhánh `main` của kho này. Sửa tệp là người chơi thấy, chậm nhất khoảng 12 giờ, hoặc ngay khi họ bấm **Làm mới**.
 
 ## Cách làm
 1. Mở [integration/polls.json](https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/blob/main/integration/polls.json) → biểu tượng bút chì.
@@ -31,6 +31,6 @@ Mod đọc tệp `integration/polls.json` ở nhánh `main` của kho này. Sử
 
 Tối đa 32 bình chọn. Các khối cách nhau bằng dấu phẩy, khối cuối không có phẩy.
 
-**Sai một chỗ thì mod bỏ cả tệp** và giữ danh sách cũ, báo "Chưa tải được danh sách mới". Trước khi lưu nên dán thử vào [jsonlint.com](https://jsonlint.com).
+**Sai một chỗ thì mod bỏ cả tệp** và giữ danh sách cũ, báo "Chưa kiểm tra được lúc này". Trước khi lưu nên dán thử vào [jsonlint.com](https://jsonlint.com).
 
 Không đưa link **chỉnh sửa** của Google Forms (`/edit`) vào đây, mod cũng từ chối link đó.

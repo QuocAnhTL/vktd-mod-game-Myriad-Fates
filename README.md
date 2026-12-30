@@ -4,12 +4,12 @@
 >
 > *18+ · For players aged 18 and over: contains romance and fictional captivity. The art in this mod is AI-generated. To cover revealing and captive art: Settings → Mods → Discreet mode, then reload.*
 
-Mod ID: `van_kiep_tien_tai` · Phiên bản: `2.0.0-beta.2-rc.100`
+Mod ID: `van_kiep_tien_tai` · Phiên bản: `2.0.0-beta.2-rc.101`
 
 ## Cài đặt
 ### 👉 [BẤM VÀO ĐÂY ĐỂ TẢI MOD (file ZIP)](https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/raw/main/dist/tien_duyen_cai_dat.zip)
 
-1. Bấm link trên, máy tải về `tien_duyen_cai_dat.zip` (bản mới nhất, hiện là RC100 cho game 0.3.6f).
+1. Bấm link trên, máy tải về `tien_duyen_cai_dat.zip` (bản mới nhất, hiện là RC101 cho game 0.3.6f).
 2. Trong game: **Mods → Cài mod →** chọn file ZIP vừa tải (**không giải nén**).
 3. Tải lại trang game.
 
@@ -20,11 +20,11 @@ https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist
 
 Không cần bấm nút **Code / Download ZIP** của GitHub (đó là mã nguồn, không phải file cài). Mã SHA256 ở `dist/SHA256.txt`.
 
-> Bản thử nghiệm: RC100 đã chạy thử trong game thật trên Chrome máy tính; **chưa thử trên điện thoại thật và chưa thử cùng nhiều mod khác**.
+> Bản thử nghiệm: RC101 đã chạy thử trong game thật trên Chrome máy tính; **chưa thử trên điện thoại thật và chưa thử cùng nhiều mod khác**.
 
-> **Game đã lên 0.3.6f:** RC100 đã thử trên bản này. Vẫn nên sao lưu save trước khi cập nhật: **Cấu hình → Tiến trình → Lưu**. Màn Mods ghi "Đổi luật: còn bật thì Tỉ thí tạm khóa" là luật của game, không phải lỗi.
+> **Game đã lên 0.3.6f:** RC101 đã thử trên bản này. Vẫn nên sao lưu save trước khi cập nhật: **Cấu hình → Tiến trình → Lưu**. Màn Mods ghi "Đổi luật: còn bật thì Tỉ thí tạm khóa" là luật của game, không phải lỗi.
 >
-> *Works on game 0.3.6f (tested with RC100). Still, back up your save first. "Tỉ thí" duels are locked by the game while this mod is on.*
+> *Works on game 0.3.6f (tested with RC101). Still, back up your save first. "Tỉ thí" duels are locked by the game while this mod is on.*
 
 ## Game báo "Mod Vạn Kiếp Tiên Tài: … mục nội dung lỗi, đã bỏ"?
 Đó là **mod bản cũ** (chi tiết lỗi ghi `[VKT 1.7.7]`, tên mod là "Vạn Kiếp **Tiên Tài**"). Bản mới tên "Vạn Kiếp · **Tiên Duyên**" không bị lỗi này: tải ZIP ở trên và cài đè, rồi tải lại trang.
@@ -47,15 +47,15 @@ Thường do trang bị tải lại hoặc đóng đúng lúc game đang nạp. 
 ## Ngôn ngữ
 Tiếng Việt (gốc), English, 简体中文 — tự theo ngôn ngữ của game. Có bảng **Bản dịch · Translation** trong menu mod để tự sửa câu dịch.
 
-## Có gì mới ở RC100
-- **Ngự Trù** nấu ngay trong Nhân Vật → Mod, có lọc món, tìm món, nấu nhiều mẻ.
+## Có gì mới ở RC101
+- **Ngự Trù nằm trong cửa sổ Luyện chế**, cạnh Trận pháp, bố cục như Luyện bảo. Vẫn mở được ở Nhân Vật → Mod.
 - **Tà Mạch:** người bị giữ có nơi ở, đến động phủ hoặc lãnh địa mới gặp và chăm được. Thương lượng, trả tự do vẫn làm từ xa.
 - **Âm Dương Tạo Hóa Đan:** một viên cho một lượt Song Tu có thưởng: thêm quà, thêm cơ hội Cầu Tự nếu bạn chọn, và 0,01% nâng một bậc phẩm chất đột phá.
 - **Tùy Chỉnh Tranh:** thay tranh tương tác linh thú bằng ảnh trên máy bạn.
-- **Bình Chọn** trong Trung tâm Tiên Duyên.
+- **Bình Chọn** trong Trung tâm Tiên Duyên, có sẵn phiếu khảo sát.
 - **Sửa lỗi:** thôn, tông môn Khai Tông đứng yên sau khi game cập nhật bản đồ.
 
-Chi tiết: [`KET_QUA_RC100.md`](KET_QUA_RC100.md).
+Chi tiết: [`KET_QUA_RC101.md`](KET_QUA_RC101.md) và [`KET_QUA_RC100.md`](KET_QUA_RC100.md).
 
 ### RC99
 - **Bốn tương tác linh thú:** Nựng má, Gãi cằm, Xoa bụng, Trêu chọc, mỗi con một lời kể theo tâm tính và hình dạng. Dùng chung 2 lượt Tri Giác mỗi tháng.

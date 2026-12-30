@@ -41,10 +41,14 @@ with sync_playwright() as p:
         assert jump[0]>20 and abs(jump[0]-jump[1])<2 and abs(jump[0]-jump[2])<2,'thanh cuộn nhảy: '+str(jump)
         assert abs(jump[5])<3,'trang co lại lúc nút của game chưa vẽ xong (thanh cuộn sẽ nhảy): '+str(jump)
         assert not jump[4],'còn giữ chiều cao tạm: '+str(jump)
-        # mở lại đúng trang cũ ở cuối danh mục: mục đang mở phải nằm trong tầm nhìn; con trỏ ở máy tính nằm trong ô tìm
+        # mở lại đúng trang cũ ở cuối danh mục: mục đang mở phải nằm trong tầm nhìn; con trỏ nằm ở khung
         nav(page,'Cập nhật mod');page.evaluate('vktTienDuyenHub.close();vktTienDuyenHub.open()');page.wait_for_timeout(60)
         seen=page.evaluate("()=>{const r=document.getElementById('vkt-tien-duyen-hub-rc39').shadowRoot,n=r.querySelector('.nav').getBoundingClientRect(),b=r.querySelector('.nav-btn[aria-current=page]').getBoundingClientRect();return [b.top>=n.top-1&&b.bottom<=n.bottom+1&&b.left>=n.left-1&&b.right<=n.right+1,r.activeElement&&r.activeElement.tagName]}")
-        assert seen==[True,'INPUT'],seen
+        assert seen==[True,'SECTION'],seen
+        # RC101: mở ra không đặt sẵn vào ô tìm nữa (viền đỏ trông như báo lỗi); gõ chữ thì tự nhảy vào ô tìm và không lọt phím ra game
+        page.evaluate("()=>{window.lot=[];document.addEventListener('keydown',e=>lot.push(e.key))}");page.keyboard.type('ta m')
+        box=page.evaluate("()=>{const r=document.getElementById('vkt-tien-duyen-hub-rc39').shadowRoot;return [r.activeElement.tagName,r.activeElement.value,lot.includes('t')]}");assert box==['INPUT','ta m',False],box
+        page.evaluate("()=>{const x=document.getElementById('vkt-tien-duyen-hub-rc39').shadowRoot.querySelector('.search');x.value='';x.dispatchEvent(new Event('input'))}")
         # hộp thoại của game đóng lại: con trỏ về nút vừa bấm, không nhảy lên ô tìm
         page.locator('.nav-btn[aria-current=page]').focus();page.evaluate("()=>{window.d5=openDialog('x');d5.tabIndex=-1;d5.focus()}");page.wait_for_timeout(80);page.evaluate('d5.remove()');page.wait_for_timeout(80)
         assert page.evaluate("document.getElementById('vkt-tien-duyen-hub-rc39').shadowRoot.activeElement?.className").startswith('nav-btn')

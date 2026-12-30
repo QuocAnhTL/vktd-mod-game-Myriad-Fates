@@ -1,25 +1,25 @@
 {
   "schema": 1,
   "id": "van_kiep_tien_tai",
-  "version": "2.0.0-beta.2-rc.100",
+  "version": "2.0.0-beta.2-rc.101",
   "released": "2026-12-30",
   "min_game": "0.3.3",
-  "notes": "Ngự Trù trong Nhân Vật, gặp người bị giữ tại chỗ, Âm Dương Tạo Hóa Đan, tranh riêng, Bình Chọn. Sửa lỗi Khai Tông đứng yên sau khi game cập nhật.",
+  "notes": "Ngự Trù nằm trong cửa sổ Luyện chế, gặp người bị giữ tại chỗ, Âm Dương Tạo Hóa Đan, tranh riêng, Bình Chọn. Sửa lỗi Khai Tông đứng yên sau khi game cập nhật.",
   "changelog": [
     "Sửa lỗi: thôn và tông môn Khai Tông đứng yên sau khi game cập nhật bản đồ.",
-    "Ngự Trù nấu ngay trong Nhân Vật → Mod, có lọc món, tìm món và nấu nhiều mẻ.",
+    "Ngự Trù là một thẻ trong cửa sổ Luyện chế, bố cục như Luyện bảo: món nấu được lên trước, mua ngay phần thiếu, nút Tối đa.",
     "Tà Mạch: người bị giữ có nơi ở, đến động phủ hoặc lãnh địa mới gặp và chăm được. Người bị giữ từ trước thì đến động phủ bấm Bố trí tại đây.",
     "Âm Dương Tạo Hóa Đan: thêm quà Song Tu, Cầu Tự nếu bạn chọn, 0,01% nâng một bậc phẩm chất đột phá.",
     "Tùy Chỉnh Tranh: thay tranh tương tác linh thú bằng ảnh trên máy bạn.",
-    "Trang Bình Chọn trong Trung tâm Tiên Duyên.",
+    "Trang Bình Chọn trong Trung tâm Tiên Duyên, có sẵn phiếu khảo sát.",
     "Đã thử trên game 0.3.6f, Chrome máy tính."
   ],
   "page": "https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates",
   "packages": {
     "install": {
       "url": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/tien_duyen_cai_dat.zip",
-      "size": 20066649,
-      "sha256": "37932534ef92b14e2453b878c9f74e36d67aad44c3af383f9cf5ff45e908fb99"
+      "size": 20074834,
+      "sha256": "09626a9ba99a24501126d82c5e0cfc1008042ba07056d80004959f2acf3eaa02"
     }
   },
   "previous": []

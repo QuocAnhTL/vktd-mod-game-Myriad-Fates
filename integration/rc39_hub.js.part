@@ -122,7 +122,8 @@ function installVkt39Hub(tt, mod, panelDefs = new Map()) {
 .large-action:disabled{background:#c5b6a6;border-color:#bdaea1;cursor:not-allowed}
 .footer{background:var(--td-card);border-top:1px solid var(--td-line);display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 20px;color:var(--td-muted);font-size:11px}
 .empty{color:var(--td-muted);padding:10px;font-size:12px}
-button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text);outline-offset:2px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text);outline-offset:2px}.search:focus-visible{outline-width:1px;outline-offset:0}
+.panel-actions{float:right;margin:0 0 8px 14px}
 @container(max-width:670px){.top{padding:10px}.emblem{width:34px;height:34px}.brand strong{font-size:16px}.brand small{font-size:10px}.workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.sidebar{padding:10px;gap:7px;max-height:185px;border-right:0;border-bottom:1px solid var(--td-line)}.nav{display:flex;overflow:auto;gap:6px;align-items:start}.group{display:flex;gap:5px;margin:0;flex-shrink:0}.group-title,.side-foot{display:none}.nav-btn{width:max-content;min-width:95px;max-width:175px;padding:8px 10px;background:var(--td-hover);font-size:12px}.nav-icon{display:none}.nav-off{display:none}.content{padding:17px 15px}.grid3{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.heading{font-size:22px}.footer{padding:9px;font-size:10px}}
 @container(max-width:310px){.grid3{grid-template-columns:1fr}}
 
@@ -286,7 +287,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
     if(now===yielding)return;
     yielding=now;visibility();
     // Trả con trỏ về đúng nút vừa bấm; nút đã được vẽ lại thì đặt vào khung, không nhảy lên ô tìm.
-    if(!yielding)try{if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});else focusStart(true);}catch{}
+    if(!yielding)try{if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});else focusStart();}catch{}
   };
   // Đang lùi sau một hộp thoại mà người chơi bấm nút của mod ngay trong hộp ấy: hiện lên lại, coi hộp đang mở là nền.
   const comeForward=()=>{if(!yielding)return;yieldBase=new Set(nativeDialogs());yielding=false;visibility();};
@@ -322,7 +323,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
     const button=element('button',cl,label);button.type='button';button.addEventListener('click',action);return button;
   };
   // RC97: phiếu khảo sát công khai của chủ mod. Đây là link TRẢ LỜI (viewform), không phải link sửa.
-  const VKT_SURVEY_URL='https://docs.google.com/forms/d/e/1FAIpQLSd-sry_WsGr9cqPSEqAz6pNfi1bysywGefdObmW78_8jXuYMQ/viewform';
+  const VKT_SURVEY_URL=vktPolls.SURVEY; // một địa chỉ duy nhất, nằm ở polls.js.part
   const copyOut=async text=>{
     try{await navigator.clipboard.writeText(text);return true;}catch{}
     try{const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('data-vkt-skip','');ta.style.cssText='position:fixed;left:-9999px';document.body.append(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok;}catch{return false;}
@@ -342,7 +343,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
   // RC84: mở lại đúng trang cũ hoặc bấm lối tắt ở Tổng quan thì mục đang mở phải nằm trong tầm nhìn của thanh bên.
   const revealNav=()=>{try{nav.querySelector('[aria-current=page]')?.scrollIntoView?.({block:'nearest',inline:'nearest'});}catch{}};
   // Màn hình cảm ứng: đặt con trỏ vào ô tìm sẽ bật bàn phím che nửa màn hình, nên chỉ đặt vào khung.
-  const focusStart=frame=>{frame=frame||window.matchMedia?.('(pointer:coarse)')?.matches;if(frame)win.tabIndex=-1;(frame?win:search).focus({preventScroll:true});};
+  // RC101: máy tính cũng đặt vào khung (trước đây ô tìm viền đỏ đậm ngay khi mở, trông như báo lỗi). Gõ chữ bất kỳ thì tự nhảy vào ô tìm.
+  const focusStart=()=>{win.tabIndex=-1;win.style.outline='none';win.focus({preventScroll:true});};
   const folded=new Set();
   const paintBadge=()=>{
     const count=vktPolls.count();
@@ -436,14 +438,14 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
   };
   const detail=(item)=>{
     const section=sections.find(s=>s.items.includes(item));
+    // RC101: nút mở riêng nằm cạnh tiêu đề, không chiếm cả một hàng. Bình Chọn chỉ có một danh sách ngắn nên không cần.
+    const actions=element('div','panel-actions');if(item.id!=='polls'){actions.append(btn('Mở bảng gốc ↗',()=>openPanel(item)));content.append(actions);}
     heading(section?.group||'TIÊN DUYÊN',item.name,item.desc);
     if(item.option&&!childOn(item.option)){
       content.append(element('div','callout','Mod con này đang tắt. Bật tại mục cài đặt rồi tải lại game.'));
       content.append(btn('Mở cài đặt mod con →',()=>navigate('modules')));return;
     }
     const def=panelDefs.get(item.panel);
-    const actions=element('div','panel-actions');actions.append(btn('Mở bảng gốc ↗',()=>openPanel(item)));
-    content.append(actions);
     if(!def){content.append(element('div','callout','Không có hàm dựng nội dung trong trung tâm. Hãy mở bảng gốc.'));return;}
     const mount=element('div','embedded');content.append(mount);
     try{
@@ -472,6 +474,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
   });
   reload.addEventListener('click',()=>paint());close.addEventListener('click',closeHub);backdrop.addEventListener('click',closeHub);
   root.addEventListener('keydown',e=>{if(!opened||suspended||yielding)return;if(e.key==='Escape'){e.preventDefault();e.stopPropagation();if(listOpen())closeList();else if(!settings.hidden){settings.hidden=true;appearance.setAttribute('aria-expanded','false');appearance.focus();}else closeHub();}
+    if(e.key.length===1&&e.key!==' '&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/^(INPUT|SELECT|TEXTAREA)$/.test(root.activeElement?.tagName||'')){e.stopPropagation();search.focus({preventScroll:true});}
     if(e.key==='Tab'){
       const focusable=Array.from(root.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled])')).filter(x=>x.getClientRects().length);
       if(!focusable.length)return;

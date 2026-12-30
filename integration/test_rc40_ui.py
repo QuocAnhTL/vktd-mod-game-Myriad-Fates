@@ -61,7 +61,7 @@ with sync_playwright() as p:
     page.evaluate("state.run={seed:99,kiep:36,nam:1451,nhanVat:{ten:'Tần Hàn',canhGioi:5,tieuCanhGioi:2,tuoi:463,linhThach:24298,tuVi:5348,tuiDo:{},familiars:[]},npc:{},modData:{}}")
     page.get_by_role('button',name='Làm mới',exact=True).click();assert page.get_by_text('Tần Hàn',exact=True).is_visible();check_bounds(page)
     page.screenshot(path=str(r.parent/'RC40_giao_dien_desktop.png'))
-    nav(page,'Ẩm Thực · Ngự Trù');assert page.get_by_text('Tay nghề',exact=True).is_visible();assert page.get_by_text('Số mẻ mỗi lần:').is_visible()
+    nav(page,'Ẩm Thực · Ngự Trù');assert page.locator('.nt-head').get_by_text('kinh nghiệm').is_visible();assert page.get_by_text('Số mẻ',exact=True).is_visible()
     page.screenshot(path=str(r.parent/'RC40_giao_dien_bep.png'))
     # UI-only preferences. Test scale clamps and theme on a real viewport.
     page.get_by_role('button',name='Chủ đề và cỡ giao diện').click();page.get_by_role('combobox',name='Chủ đề giao diện').select_option('night');assert page.locator('.window').get_attribute('data-theme')=='night'

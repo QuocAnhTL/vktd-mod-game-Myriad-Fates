@@ -12,15 +12,22 @@ async function cook(){
   const e=make(r),el=slot(e,'am_thuc');e.rnd=()=>0;
   const pick=()=>el.querySelector('[data-recipe="chao_linh_tuc"]');
   assert(pick(),el.innerHTML.slice(0,300));pick().click();
-  click(el,/^3$/);const b=el.querySelector('[data-cook="chao_linh_tuc"] button');
+  click(el,/^\+$/);click(el,/^\+$/); // RC101: chọn số mẻ bằng − / + / Tối đa như Luyện chế
+  const b=el.querySelector('[data-cook="chao_linh_tuc"] button');assert.match(b.textContent,/3/);
   assert(!b.disabled);b.click();b.click();await wait();
   const n=e.state.run.nhanVat.tuiDo;
   assert.equal(n[P+'linh_tuc_me'],4);assert.equal(n[P+'linh_tuyen_thuy'],7);assert.equal(n[P+'chao_linh_tuc'],3);
   assert.equal(e.state.run.modData.vkt_am_thuc.cookCount,3);
-  assert(el.querySelector('[data-cook] button').disabled);
+  assert(!el.querySelector('[data-cook] button').disabled); // còn đủ liệu thì nấu tiếp được
+  click(el,/^Tối đa$/);assert.match(el.querySelector('[data-cook] button').textContent,/Nấu 2 mẻ/);
   const filter=el.querySelector('select');filter.value='locked';filter.onchange();
   assert(!pick());assert(el.querySelector('[data-cook] button').disabled);
   assert.deepEqual(e.bad,[]);
+  // RC101: đang mở Luyện chế thì vẫn nấu được, sự kiện khác thì không, hộp tặng quà vẫn chặn
+  const soup=()=>e.state.run.nhanVat.tuiDo[P+'chao_linh_tuc'],go=async(name,args)=>{try{await e.tt.game.modAction(ROOT,name,args);}catch(_){}};
+  e.state.run.active={id:'ev.luyen_che',waiting:{kind:'luyen_che'}};await go('cook',{recipe:'chao_linh_tuc',count:1});assert.equal(soup(),4);
+  assert.equal(e.state.run.active.id,'ev.luyen_che');
+  for(const active of [{id:'ev.luyen_che',waiting:{kind:'khac'}},{id:'ev.gap_nguoi'}]){e.state.run.active=active;await go('cook',{recipe:'chao_linh_tuc',count:1});assert.equal(soup(),4,JSON.stringify(active));}
 }
 async function location(discreet){
   const r=saves.day(),n=r.npc.d;
@@ -86,17 +93,26 @@ async function polls(){
   const off=draw();await wait();
   assert.match(calls[0],/main\/integration\/polls.json$/);
   assert.equal(el.querySelectorAll('details').length,3,el.textContent);assert.equal(el.querySelectorAll('a[href]').length,2);
-  el.querySelector('summary').click();await wait();
+  // RC101: bình chọn đầu mở sẵn và tính là đã xem, các mục sau vẫn khép
+  assert.deepEqual([...el.querySelectorAll('details')].map(x=>x.open),[true,false,false]);
   const saved=()=>JSON.parse(e.w.localStorage.getItem(k));
   assert.equal(saved().seen[0],'new');off();draw();await wait();assert.equal(calls.length,1);
   assert(!el.querySelector('summary span').textContent);
   for(const url of ['javascript:bad','https://github.com.example.org/abc','http://docs.google.com/forms','https://github.com@evil.org/a']){
-    pack.polls[0].url=url;now+=65000;el.querySelector('button').click();await wait();assert.equal(el.querySelectorAll('a[href]').length,2);assert(saved().polls[0].url!==url);
+    pack.polls[0].url=url;now+=65000;el.querySelector('[data-poll-refresh]').click();await wait();assert.equal(el.querySelectorAll('a[href]').length,2);assert(saved().polls[0].url!==url);
   }
-  e.w.fetch=async()=>{throw Error('offline')};now+=65000;el.querySelector('button').click();await wait();
+  e.w.fetch=async()=>{throw Error('offline')};now+=65000;el.querySelector('[data-poll-refresh]').click();await wait();
   assert.equal(el.querySelectorAll('a[href]').length,2);
-  el.querySelector('input').click();assert.equal(saved().on,false);assert(el.querySelector('button').disabled);
+  el.querySelector('input').click();assert.equal(saved().on,false);assert(el.querySelector('[data-poll-refresh]').disabled);
   assert.equal(opened,0);
+  // Tệp trên GitHub chưa có (404) hoặc mất mạng ngay lần đầu: vẫn thấy phiếu của chủ mod
+  const f=make(saves.day(),{truoc(w){w.fetch=async()=>({ok:false,status:404});}}),box=f.w.document.createElement('div');f.w.document.body.append(box);
+  f.panels.get('binh_chon').mount(box);await wait();
+  const link=[...box.querySelectorAll('a[href]')].map(x=>x.href);assert.equal(link.length,1);assert.equal(link[0],JSON.parse(fs.readFileSync(__dirname+'/polls.json','utf8')).polls[0].url);
+  assert(box.querySelector('details').open&&!/Chưa có bình chọn/.test(box.textContent));
+  assert.equal(JSON.parse(f.w.localStorage.getItem(k)).seen[0],'huong-phat-trien-01');
+  { const own=JSON.parse(f.w.localStorage.getItem(k)).polls,g=make(saves.day(),{truoc(w){w.fetch=async()=>({ok:true,text:async()=>JSON.stringify({version:1,polls:own})});}}),b2=g.w.document.createElement('div');g.w.document.body.append(b2);
+    g.panels.get('binh_chon').mount(b2);await wait();assert(JSON.parse(g.w.localStorage.getItem(k)).checked>0,'mục gắn sẵn đúng khuôn của tệp trên GitHub'); }assert.deepEqual(f.bad,[]);
 }
 (async()=>{await cook();await location(false);await location(true);await polls();await large();console.log('PASS Bếp ×3, chặn trùng, Tà Mạch, di chuyển, trả tự do, kín đáo, cache, HTTPS, mất mạng');})()
 .then(()=>process.exit(0),e=>{console.error(e);process.exit(1);});

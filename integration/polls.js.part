@@ -28,10 +28,17 @@ const vktPolls=(()=>{
       return {id:p.id,title:copy(p.title),description:copy(p.description),url:p.url,deadline:p.deadline,priority:p.priority,status:p.status};
     });
   }
+  // RC101: phiếu của chủ mod gắn sẵn, nên trang này luôn có nội dung kể cả khi mất mạng hoặc tệp trên GitHub chưa có.
+  // Tải được danh sách trên GitHub thì dùng danh sách đó; cùng id nên dấu đã xem không mất.
+  const SURVEY='https://docs.google.com/forms/d/e/1FAIpQLSd-sry_WsGr9cqPSEqAz6pNfi1bysywGefdObmW78_8jXuYMQ/viewform';
+  // Ghi thẳng, không gọi parse() ở đây: ném lỗi lúc nạp thì hỏng cả mod.
+  const BUILTIN=[{id:'huong-phat-trien-01',status:'active',priority:10,deadline:null,url:SURVEY,
+    title:{vi:'Bạn muốn Tiên Duyên phát triển theo hướng nào?',en:'What should we build next?',zh:'你希望仙缘优先开发什么？'},
+    description:{vi:'Chọn tính năng muốn có, đề xuất tương tác, báo lỗi. Không cần đăng nhập.',en:'Pick features, suggest interactions, report bugs. No sign-in needed.',zh:'选择想要的功能、提出互动建议、反馈问题。无需登录。'}}];
   let saved={};try{saved=JSON.parse(localStorage.getItem(key))||{};}catch{}
-  let polls=[],checked=0,last=0,seen=new Set(),on=saved.on!==false,loading=false,failed=false,abort;
+  let polls=[...BUILTIN],checked=0,last=0,seen=new Set(),on=saved.on!==false,loading=false,failed=false,abort;
   try{
-    polls=parse(saved).slice();seen=new Set(Array.isArray(saved.seen)?saved.seen.filter(x=>typeof x==='string'&&ids.test(x)).slice(-256):[]);
+    if(saved.checked)polls=parse(saved).slice();seen=new Set(Array.isArray(saved.seen)?saved.seen.filter(x=>typeof x==='string'&&ids.test(x)).slice(-256):[]);
     if(Number.isFinite(saved.checked)&&saved.checked<=Date.now())checked=saved.checked;
     if(Number.isFinite(saved.last)&&saved.last<=Date.now())last=saved.last;
     failed=last>checked;
@@ -72,35 +79,42 @@ const vktPolls=(()=>{
     const date=s=>new Date(s).toLocaleString(({vi:'vi-VN',en:'en-GB',zh:'zh-CN'})[vktI18n.lang()]);
     function draw(){
       el.replaceChildren();
-      const head=add(el,'div','','display:flex;gap:10px;align-items:center;flex-wrap:wrap');
-      const label=add(head,'label',t('Tự kiểm tra bình chọn','Check for polls','自动检查投票'));
-      const cb=document.createElement('input');cb.type='checkbox';cb.checked=on;label.prepend(cb);
-      cb.onchange=()=>{on=cb.checked;if(!on)abort?.abort();save();emit();if(on)check();};
-      const b=add(head,'button',loading?t('Đang kiểm tra…','Checking…','正在检查…'):t('Làm mới','Refresh','刷新'),'min-height:42px');
-      b.type='button';b.disabled=loading||!on;
-      const hint=add(el,'small',checked?t('Bản lưu · ','Cached · ','缓存 · ')+date(checked):'');
-      b.onclick=()=>{if(due(true))check(true);else hint.textContent=t('Mỗi phút chỉ kiểm tra một lần.','Please wait one minute between checks.','每分钟只能检查一次。');};
-      if(failed)add(el,'p',t('Chưa tải được danh sách mới.','Could not refresh polls.','暂时无法更新投票。'));
-      const rows=polls.filter(p=>p.status!=='hidden').sort((a,b)=>live(b)-live(a)||b.priority-a.priority);
-      if(!rows.length)add(el,'p',t('Chưa có bình chọn.','No polls available.','暂无投票。'));
-      for(const p of rows){
-        const lang=vktI18n.lang(),card=add(el,'details','','padding:10px;border:1px solid var(--td-line,#ac9c86);border-radius:8px;margin:10px 0;overflow-wrap:anywhere');
-        const title=add(card,'summary',p.title[lang]||p.title.vi,'cursor:pointer;min-height:36px;font-weight:bold');
+      const lang=vktI18n.lang(),rows=polls.filter(p=>p.status!=='hidden').sort((a,b)=>live(b)-live(a)||b.priority-a.priority);
+      if(!rows.length)add(el,'p',t('Hiện chưa có bình chọn nào.','No polls right now.','目前没有投票。'));
+      rows.forEach((p,i)=>{
+        const card=add(el,'details','','padding:12px 14px;border:1px solid var(--td-line,#ac9c86);border-radius:9px;background:var(--td-card,transparent);margin:0 0 10px;overflow-wrap:anywhere');
+        const title=add(card,'summary',p.title[lang]||p.title.vi,'cursor:pointer;min-height:30px;font-weight:700;font-size:15px');
         const dot=add(title,'span',!seen.has(p.id)&&live(p)?' ●':'','color:var(--td-accent,#ad5539)');
-        const status=add(card,'small'),desc=add(card,'p',p.description[lang]||p.description.vi,'white-space:pre-wrap');
-        const a=add(card,'a',t('Mở bình chọn','Open poll','打开投票')+' ↗ · '+new URL(p.url).hostname,'display:inline-block;min-height:40px');
+        const status=add(card,'small','','display:block;color:var(--td-muted,#6b6558);margin-top:4px');add(card,'p',p.description[lang]||p.description.vi,'white-space:pre-wrap;margin:8px 0 10px');
+        const row=add(card,'div','','display:flex;flex-wrap:wrap;gap:8px;align-items:center');
+        const a=add(row,'a',t('Mở phiếu bình chọn','Open the poll','打开投票')+' ↗','display:inline-flex;align-items:center;min-height:42px;padding:6px 18px;border-radius:8px;background:var(--td-accent,#87342a);color:#fff6e9;font-weight:700;text-decoration:none');
         a.target='_blank';a.rel='noopener noreferrer';a.referrerPolicy='no-referrer';
+        // Bản app có thể không mở được tab mới nên có nút sao chép link.
+        const copy=add(row,'button',t('Sao chép link','Copy link','复制链接'),'min-height:42px');copy.type='button';copy.dataset.pollCopy='';
+        copy.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(p.url);ok=true;}catch{}copy.textContent=ok?t('Đã sao chép','Copied','已复制'):p.url;};
+        add(row,'small',new URL(p.url).hostname,'color:var(--td-muted,#6b6558)');
         function update(){
-          const ok=live(p);status.textContent=(ok?t('Đang diễn ra','Open','进行中'):t('Đã kết thúc','Closed','已结束'))+(p.deadline?' · '+date(p.deadline):'');
-          if(ok){a.href=p.url;a.style.display='inline-block';}else{a.removeAttribute('href');a.style.display='none';dot.textContent='';}
+          const ok=live(p);status.textContent=(ok?t('Đang diễn ra','Open','进行中'):t('Đã kết thúc','Closed','已结束'))+(p.deadline?' · '+t('đến ','until ','截止 ')+date(p.deadline):'');
+          row.style.display=ok?'flex':'none';if(ok)a.href=p.url;else{a.removeAttribute('href');dot.textContent='';}
         }
         update();a.onclick=e=>{if(!live(p)||!el.contains(card)){e.preventDefault();update();}};
-        card.ontoggle=()=>{if(!card.open||!el.contains(card))return;update();if(!seen.has(p.id)){seen.add(p.id);dot.textContent='';save();emit();}};
-      }
+        const mark=()=>{if(!seen.has(p.id)){seen.add(p.id);dot.textContent='';save();emit();}};
+        card.ontoggle=()=>{if(!card.open||!el.contains(card))return;update();if(live(p))mark();};
+        if(i===0&&live(p))card.open=true; // bình chọn quan trọng nhất mở sẵn, khỏi bấm thêm
+      });
+      const head=add(el,'div','','display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:12px;color:var(--td-muted,#6b6558)');
+      const label=add(head,'label',' '+t('Tự kiểm tra bình chọn mới','Check for new polls','自动检查新投票'));
+      const cb=document.createElement('input');cb.type='checkbox';cb.checked=on;label.prepend(cb);
+      cb.onchange=()=>{on=cb.checked;if(!on)abort?.abort();save();emit();if(on)check();};
+      const b=add(head,'button',loading?t('Đang kiểm tra…','Checking…','正在检查…'):t('Làm mới','Refresh','刷新'),'min-height:36px');
+      b.type='button';b.disabled=loading||!on;b.dataset.pollRefresh='';
+      const hint=add(head,'small',failed?t('Chưa kiểm tra được lúc này, đang dùng danh sách sẵn có.','Could not check right now, showing the saved list.','暂时无法检查，正在显示已有列表。'):
+        checked?t('Cập nhật lúc ','Updated ','更新于 ')+date(checked):'');
+      b.onclick=()=>{if(due(true))check(true);else hint.textContent=t('Mỗi phút chỉ kiểm tra một lần.','Please wait one minute between checks.','每分钟只能检查一次。');};
     }
     let prev;
     const paint=()=>{const key=[last,checked,loading,on,failed].join('|');if(prev!==key){prev=key;draw();}};
     paint();const off=watch(paint);if(!vktUpdateCore.env.saveData())check();return off;
   }
-  return {watch,count,menu,check,mount,due};
+  return {watch,count,menu,check,mount,due,SURVEY};
 })();
