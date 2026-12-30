@@ -23,6 +23,9 @@ for fix in sorted(kit.glob('sua_rc*.json')):
         i = idx.get(row[0].strip())
         if i is None: u.append(row)
         else: u[i] = row
+# RC102: câu của tính năng đã xóa — bo_rc*.json [vi]
+drop = {x.strip() for f in kit.glob('bo_rc*.json') for x in json.loads(f.read_text(encoding='utf-8'))}
+u = [r for r in u if r[0].strip() not in drop]
 c = []
 for e in cat['content']:
     k = e['k']

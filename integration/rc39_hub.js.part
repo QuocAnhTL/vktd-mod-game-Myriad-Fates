@@ -452,7 +452,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
       const release=def.mount(mount);
       if(typeof release==='function')cleanup=release;
       if(item.tab==='all')mount.querySelector('#vkt-ui-layout-toggle')?.click();
-      else if(item.tab)mount.querySelector(`[data-vkt-ui-tab="${item.tab}"]`)?.click();
+      else if(item.tab){
+        mount.querySelector(`[data-vkt-ui-tab="${item.tab}"]`)?.click();
+        // RC102: thanh mục của Trung tâm đã chia nhóm, hàng nút lọc bên trong chỉ lặp lại. Trang Tất cả vẫn giữ.
+        const bar=mount.querySelector('.vkt-ui-toolbar');if(bar)bar.hidden=true;
+      }
       if(item.fold){const target=mount.querySelector(item.fold);const fold=target?.closest('details');if(fold&&!fold.hidden)fold.open=true;}
     }catch(err){disposePanel();mount.replaceChildren(element('p','callout','Không thể hiển thị trong trung tâm. Hãy thử mở bảng gốc.'));mod.log?.('[RC41] Mount '+item.panel+': '+String(err));}
   };

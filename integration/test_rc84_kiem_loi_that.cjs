@@ -101,19 +101,7 @@ const why=async p=>{try{await p;return '';}catch(e){return String(e?.message||e)
     const all=PARTS.map(f=>read(f+'.js.part')).join('\n').split('\n').filter(l=>!l.trim().startsWith('//')).join('\n');
     assert(!/is(Safe)?Integer\((Number\()?\w+\??\.(nam|namSinh|namMat|namGap)\b/.test(all),'còn chỗ đòi năm của game là số nguyên');
     const src=read('base.js.part');
-    for(const [KEY,action,pre] of [['THANH_LOAN','thanh_loan_truyen_thua_2020','thanh_loan'],['HOA_LOAN','hoa_loan_truyen_thua_2019','hoa_loan'],['HUYEN_QUY','huyen_quy_truyen_thua_2018','huyen_quy'],['HOA_LAN','hoa_lan_truyen_thua_2017','hoa_lan']]){
-      const cut=n=>{const i=src.indexOf('  const '+KEY+'_'+n+' = ');assert(i>0,KEY+n);const j=src.indexOf(n==='TEMPLATES'?'});':']);',i)+3;return new Function(src.slice(i,j)+'\nreturn '+KEY+'_'+n+';')();};
-      const template=Object.keys(cut('TEMPLATES')).find(t=>!/_au_/.test(t)),chapters=cut('CHAPTERS');
-      const run=saves.day();run.nam=200.52;run.nhanVat.familiars=[{id:'P1',kind:/huyen_quy|loan|lan/.test(template)?'linh_thu':'thu',template,name:'',realm:4,stage:1,bond:90}];
-      const e=make(run);let real=[...e.actions.keys()].find(k=>k===action)||[...e.actions.keys()].find(k=>k.startsWith(pre+'_truyen_thua'));assert(real,'thiếu hành động '+KEY);
-      assert(src.includes("modAction(MOD_ID,'"+real+"',args)"),KEY+': giao diện gọi sai tên hành động');
-      const args=i=>({id:'P1',expectedTemplate:template,expectedSeed:e.state.run.seed,expectedKiep:e.state.run.kiep,expectedYear:e.state.run.nam,chapter:chapters[i].id,choice:Object.keys(chapters[i].choices)[0]});
-      let err=await why(e.act(real,args(0)));if(/Không đúng/.test(err)){run.nhanVat.familiars[0].kind='thu';const e2=make(run);err=await why(e2.act(real,args(0)));assert.equal(err,'',KEY+': '+err);continue;}
-      assert.equal(err,'',KEY+': '+err);
-      assert.match(await why(e.act(real,args(1))),/một chương mỗi năm/,KEY);
-      e.year(1);assert.equal(await why(e.act(real,args(1))),'',KEY+' năm sau');
-      assert.equal(e.bad.length,0,JSON.stringify(e.bad[0]));
-    }
+    // RC102: bốn truyện nhiều chương đã bỏ; quà của chúng thử ở test_rc102_truyen_thua.cjs (có cả năm lẻ).
     { // Trà Hội, Hóa Oán: giao diện gửi năm tròn, hành động phải so năm tròn (đã từng lệch: nút sáng mà bấm vào báo "Đã đổi save")
       const run=saves.day();run.nam=200.52;const e=make(run),scope=run.seed+'|'+run.kiep;
       for(const [name,extra] of [['npc_tra_hoi_ket_giao_2010',{}],['npc_hoa_oan_gia_beta2',{confirmed:true}]]){

@@ -1,25 +1,27 @@
 {
   "schema": 1,
   "id": "van_kiep_tien_tai",
-  "version": "2.0.0-beta.2-rc.101",
+  "version": "2.0.0-beta.2-rc.102",
   "released": "2026-12-30",
   "min_game": "0.3.3",
-  "notes": "Ngự Trù nằm trong cửa sổ Luyện chế, gặp người bị giữ tại chỗ, Âm Dương Tạo Hóa Đan, tranh riêng, Bình Chọn. Sửa lỗi Khai Tông đứng yên sau khi game cập nhật.",
+  "notes": "Bỏ bốn truyện truyền thừa cũ, quà nay nhận theo Tín Nhiệm. Trung tâm Tiên Duyên gọn hơn. Gồm mọi thứ của RC101.",
   "changelog": [
+    "Bỏ bốn truyện cũ của Hỏa Lân, Huyền Quy, Hỏa Loan, Thanh Loan. Quà vẫn còn: Tín Nhiệm 60 là nhận được. Save cũ không ảnh hưởng.",
+    "Trung tâm Tiên Duyên: bỏ hàng nút lọc bị trùng, mũi tên không đè lên viền, các mục có khoảng cách.",
     "Sửa lỗi: thôn và tông môn Khai Tông đứng yên sau khi game cập nhật bản đồ.",
     "Ngự Trù là một thẻ trong cửa sổ Luyện chế, bố cục như Luyện bảo: món nấu được lên trước, mua ngay phần thiếu, nút Tối đa.",
     "Tà Mạch: người bị giữ có nơi ở, đến động phủ hoặc lãnh địa mới gặp và chăm được. Người bị giữ từ trước thì đến động phủ bấm Bố trí tại đây.",
     "Âm Dương Tạo Hóa Đan: thêm quà Song Tu, Cầu Tự nếu bạn chọn, 0,01% nâng một bậc phẩm chất đột phá.",
     "Tùy Chỉnh Tranh: thay tranh tương tác linh thú bằng ảnh trên máy bạn.",
     "Trang Bình Chọn trong Trung tâm Tiên Duyên, có sẵn phiếu khảo sát.",
-    "Đã thử trên game 0.3.6f, Chrome máy tính."
+    "RC101 đã thử trên game 0.3.6f, Chrome máy tính. Phần thêm của RC102 mới thử mô phỏng."
   ],
   "page": "https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates",
   "packages": {
     "install": {
       "url": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/tien_duyen_cai_dat.zip",
-      "size": 20074834,
-      "sha256": "09626a9ba99a24501126d82c5e0cfc1008042ba07056d80004959f2acf3eaa02"
+      "size": 20050522,
+      "sha256": "45b2c888ab1e398249b12063f639e32f636113aa7a290e1680ed293ef09784c3"
     }
   },
   "previous": []

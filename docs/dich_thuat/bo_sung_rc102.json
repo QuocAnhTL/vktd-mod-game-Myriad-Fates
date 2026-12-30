@@ -1,0 +1,38 @@
+[
+ [
+  "🩸 Huyết Mạch & Linh Cư",
+  "🩸 Bloodline & Spirit Dwelling",
+  "🩸 血脉与灵居",
+  0
+ ],
+ [
+  "Kiểm tra vật phẩm, bí phương & thể chất",
+  "Check items, recipes & constitutions",
+  "检查物品、秘方与体质",
+  0
+ ],
+ [
+  "Quà truyền thừa: mỗi dòng nhận một lần trong kiếp, khi Tín Nhiệm với linh thú đủ cao.",
+  "Inheritance gifts: each can be claimed once per life, when your Trust with that beast is high enough.",
+  "传承之礼：每一项每世可领取一次，需与该灵兽的信任足够高。",
+  0
+ ],
+ [
+  "Chưa có {name} trong Ngự Linh Đại.",
+  "No {name} among your familiars yet.",
+  "御灵袋中还没有{name}。",
+  1
+ ],
+ [
+  "Cần Tín Nhiệm {n}, đang {best}. Tăng bằng 🐾 Tương tác Ngự thú, mỗi tháng một lượt.",
+  "Needs Trust {n}, now {best}. Raise it with 🐾 Beast interactions, once a month.",
+  "需要信任 {n}，当前 {best}。通过“🐾 御兽互动”提升，每月一次。",
+  1
+ ],
+ [
+  "Cần hoàn thành chuyện Long Đàm (chương 5, kết đồng hành).",
+  "Finish the Dragon Pool story (chapter 5, companion ending).",
+  "需完成龙潭故事（第五章，同行结局）。",
+  0
+ ]
+]

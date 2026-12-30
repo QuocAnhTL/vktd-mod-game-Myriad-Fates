@@ -342,6 +342,20 @@
     {code:'hoa_loan',name:'Hỏa Loan',reward:'item.van_kiep_tien_tai_dp_loan_vu_niet_hoa_phien',rewardName:'Bí phương Loan Vũ Niết Hỏa Phiến'},
     {code:'thanh_loan',name:'Thanh Loan',reward:'item.phoi_thanh_ngoc',rewardName:'Thanh Ngọc Phôi'}
   ]);
+  // RC102: bốn truyện nhiều chương (Hỏa Lân, Huyền Quy, Hỏa Loan, Thanh Loan) đã bỏ. Phần thưởng giữ nguyên, điều kiện đổi sang Tín Nhiệm.
+  // Save cũ đã kể đủ bốn chương (…StoryV1, đúng kiếp) mà chưa nhận thì vẫn nhận được.
+  const VKT_LEGACY_TRUST=60;
+  const VKT_LEGACY_BEASTS=Object.freeze({
+    hoa_lan:{old:'hoaLanStoryV1',templates:['enemy.hoa_lan_au_tu','enemy.hoa_lan_thu']},
+    huyen_quy:{old:'huyenQuyStoryV1',templates:['enemy.huyen_quy_au_tu','enemy.huyen_quy']},
+    hoa_loan:{old:'hoaLoanStoryV1',templates:['enemy.hoa_loan_au_so','enemy.hoa_loan']},
+    thanh_loan:{old:'thanhLoanStoryV1',templates:['enemy.thanh_loan_au_so','enemy.thanh_loan']}
+  });
+  function vktLegacyDone(run,pet,store,scope){
+    const row=run?.modData?.[MOD_ID]?.[store]?.[pet.id];
+    return !!row && row.scope===scope && !!row.completed && typeof row.completed==='object' &&
+      Object.values(row.completed).filter(x=>x&&typeof x==='object').length>=4;
+  }
   function vktVanLinhLegacyStatus(run,items,code){
     const rule=VKT_VAN_LINH_LEGACY.find(c=>c.code===code);
     if(!rule)return {ok:false,reason:'Không có tuyến truyền thừa hợp lệ.'};
@@ -352,6 +366,7 @@
     const claimed=run.modData?.[MOD_ID]?.vanLinhLegacyRewardV1;
     const claim=claimed?.scope===scope?claimed.claims?.[code]:null;
     const owned=run.nhanVat.familiars.slice(0,512).filter(p=>p?.kind==='thu' && typeof p.id==='string');
+    const beast=VKT_LEGACY_BEASTS[code],data=run.modData?.[MOD_ID]||{};
     const match=owned.find(p=>{
       if(code==='ly_long'){
         if(!beast20Owned(run,p.id))return false;
@@ -360,17 +375,18 @@
           typeof rec.completed[ch.id]==='object') &&
           rec.completed?.[BEAST20_CHAPTER5]?.ending==='dong_hanh';
       }
-      const next=code==='hoa_lan'?hoaLanNext(run,p.id):
-        code==='huyen_quy'?huyenQuyNext(run,p.id):
-        code==='hoa_loan'?hoaLoanNext(run,p.id):thanhLoanNext(run,p.id);
-      const need=code==='hoa_lan'?HOA_LAN_CHAPTERS.length:
-        code==='huyen_quy'?HUYEN_QUY_CHAPTERS.length:
-        code==='hoa_loan'?HOA_LOAN_CHAPTERS.length:THANH_LOAN_CHAPTERS.length;
-      return next.pet===p && next.completed===need && !next.step;
+      return beast.templates.includes(String(p.template)) &&
+        (mongAnhTrust(run,data,p)>=VKT_LEGACY_TRUST || vktLegacyDone(run,p,beast.old,scope));
     });
     if(claim)return {...empty,claimed:true,pet:match||null,
       reason:'Đã nhận thưởng năm '+String(claim.year??'?')+'. Không thể nhận lại dù đã dùng/học/mất vật phẩm.'};
-    if(!match)return {...empty,reason:'Chưa có cá thể đang sở hữu với toàn bộ chương truyền thừa hoàn tất.'};
+    if(!match && beast){
+      const mine=owned.filter(p=>beast.templates.includes(String(p.template)));
+      if(!mine.length)return {...empty,reason:`Chưa có ${rule.name} trong Ngự Linh Đại.`};
+      const best=Math.max(...mine.map(p=>mongAnhTrust(run,data,p)));
+      return {...empty,reason:`Cần Tín Nhiệm ${VKT_LEGACY_TRUST}, đang ${best}. Tăng bằng 🐾 Tương tác Ngự thú, mỗi tháng một lượt.`};
+    }
+    if(!match)return {...empty,reason:'Cần hoàn thành chuyện Long Đàm (chương 5, kết đồng hành).'};
     if(!vktRegisteredItemHas(items,rule.reward))
       return {...empty,pet:match,reason:'Vật phẩm chưa xuất hiện trong registry game; kiểm tra Nhật ký Mods/validator.'};
     return {...empty,ok:true,pet:match,reason:'Đủ điều kiện nhận một lần trong kiếp.'};
@@ -3260,411 +3276,6 @@
     };
   }
 
-  // Beta.2 RC20 — Thanh Loan · Thanh Phong Truyền Thừa.
-  // This is optional narrative for a verified owned familiar, not a battle
-  // effect, a resurrection, a pregnancy, a new bloodline or a free item.
-  const THANH_LOAN_TEMPLATES = Object.freeze({
-    'enemy.thanh_loan_au_so':'Thanh Loan Ấu Sồ',
-    'enemy.thanh_loan':'Thanh Loan'
-  });
-  const THANH_LOAN_CHAPTERS = Object.freeze([
-    {id:'thanh_loan_01_mam_xanh',title:'Chương 1 · Mầm Xanh Trong Mưa',
-      intro:'Bên một dòng suối cạn, Thanh Loan Ấu Sồ nhảy quanh nhánh cây vừa nhú lộc. Mỗi lần đôi cánh xanh lay động, bụi nước tan thành lớp sương mỏng trên lá.',
-      choices:Object.freeze({giu_im:'Bạn ngồi yên để Thanh Loan tự làm quen với mầm cây. Tiếng gọi non nớt của nó hòa vào âm thanh của mưa.',
-        che_mua:'Bạn dựng một mái lá nhỏ che trận mưa nặng hạt, rồi để Thanh Loan tự chọn nơi đậu an toàn.'})},
-    {id:'thanh_loan_02_gio_rung',title:'Chương 2 · Gió Qua Rừng Trúc',
-      intro:'Một trận gió ngược quấn quanh rừng trúc, khiến lũ chim nhỏ không tìm được lối về. Thanh Loan ngập ngừng trước những tán lá rối.',
-      choices:Object.freeze({dan_loi:'Bạn cùng Thanh Loan lần theo hướng gió, mở một lối đi qua rừng để đàn chim tìm về tổ.',
-        lang_nghe:'Bạn dừng lại nghe tiếng lá trúc, để Thanh Loan tự nhận ra nhịp gió an toàn giữa tiếng xào xạc.'})},
-    {id:'thanh_loan_03_vu_van',title:'Chương 3 · Vũ Văn Trên Lá',
-      intro:'Dưới ánh sớm, trên một chiếc lông rụng xuất hiện những vệt sáng giống mộc văn. Đó mới là dấu hiệu quan sát được, chưa đủ chứng cứ cho huyết mạch Phượng Hoàng thức tỉnh.',
-      choices:Object.freeze({ghi_van:'Bạn phác lại những vệt sáng vào sổ và cất chiếc lông nơi khô ráo, không xem đó là truyền thừa đã được xác nhận.',
-        duong_suc:'Bạn để Thanh Loan nghỉ bên gốc cây, dưỡng sức qua buổi sớm thay vì ép thử một nghi lễ chưa biết rõ.'})},
-    {id:'thanh_loan_04_mua_moi',title:'Chương 4 · Cánh Xanh Đón Mùa',
-      intro:'Ngày trở lại dòng suối cũ, tán cây non đã thành bóng mát. Thanh Loan dang đôi cánh xanh giữa gió trong, gọi vang như chào người bạn đồng hành.',
-      choices:Object.freeze({cung_duong:'Bạn chọn đi tiếp cùng Thanh Loan, hẹn sẽ gìn giữ những khu rừng còn chưa đặt chân tới.',
-        nho_suoi:'Bạn ở lại một lúc bên bờ suối, lưu giữ khoảnh khắc bình yên mà không cần lời hứa về sức mạnh.'})}
-  ]);
-  const THANH_LOAN_MOMENTS = Object.freeze([
-    {name:'Bóng Lá Đầu Ngày',text:'Thanh Loan đậu trên cành thấp, phủi nhẹ giọt sương khỏi bộ lông xanh. Bóng lá chập chờn dưới nắng sớm; đây là cảnh sinh hoạt gợi ý.'},
-    {name:'Gió Mát Ven Suối',text:'Nó dang cánh đón làn gió từ mặt suối. Những chiếc lá trôi theo dòng nước, không phải vật phẩm hay bằng chứng tiến hóa.'},
-    {name:'Mộc Vân Tĩnh Lặng',text:'Thanh Loan nhìn những đường gân lá dưới ánh chiều rồi khẽ kêu. Vệt sáng chỉ là hình ảnh quan sát, không phải huyết mạch đã thức tỉnh.'}
-  ]);
-  function thanhLoanOwned(run,id) {
-    if(typeof id!=='string' || !id || !Array.isArray(run?.nhanVat?.familiars))return null;
-    return run.nhanVat.familiars.find(f=>f?.id===id && f.kind==='thu' &&
-      Object.prototype.hasOwnProperty.call(THANH_LOAN_TEMPLATES,String(f.template)))||null;
-  }
-  function thanhLoanProgress(run,id) {
-    if(!thanhLoanOwned(run,id))return null;
-    const row=run?.modData?.[MOD_ID]?.thanhLoanStoryV1?.[id];
-    return row && typeof row==='object' && !Array.isArray(row) && row.scope===petCompanionScope(run)?row:null;
-  }
-  function thanhLoanNext(run,id) {
-    const pet=thanhLoanOwned(run,id);
-    if(!pet)return {pet:null,step:null,completed:0};
-    const row=thanhLoanProgress(run,id),done=row?.completed||{};
-    let completed=0;
-    for(const step of THANH_LOAN_CHAPTERS) {
-      const rec=Object.prototype.hasOwnProperty.call(done,step.id)?done[step.id]:null;
-      if(!rec||typeof rec!=='object'||!Object.prototype.hasOwnProperty.call(step.choices,rec.choice))
-        return {pet,step,completed};
-      completed++;
-    }
-    return {pet,step:null,completed};
-  }
-  function openThanhLoanStory(tt,mod,getState) {
-    const kit=mod.ui?.kit||tt.ui?.kit;
-    if(typeof kit?.modal!=='function'){mod.ui?.toast?.('Game chưa hỗ trợ cửa sổ Truyền Thừa Thanh Loan.');return;}
-    kit.modal({title:'🌿 Thanh Loan · Thanh Phong Truyền Thừa',size:'md',mount(host){
-      host.style.cssText+=';max-height:min(72vh,650px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y';
-      const note=document.createElement('p');
-      note.textContent='4 chương theo cá thể Thanh Loan đang sở hữu, tối đa 1 chương/năm. Cảnh sinh hoạt chỉ là lời kể xem tại thời điểm mở, không ghi vào lịch sử. Không tăng sức mạnh, không cấp Thanh Loan Vũ, không thay đổi tiến hóa.';
-      const select=document.createElement('select');select.style.cssText='width:100%;padding:7px;max-width:100%';
-      const status=document.createElement('p');status.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere';
-      const moments=document.createElement('details');
-      const momentsTitle=document.createElement('summary');momentsTitle.textContent='Khoảnh khắc đồng hành (chỉ đọc)';
-      const momentSelect=document.createElement('select');momentSelect.style.cssText='width:100%;padding:7px;max-width:100%';
-      const momentText=document.createElement('p');momentText.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere';
-      for(let i=0;i<THANH_LOAN_MOMENTS.length;i++){
-        const opt=document.createElement('option');opt.value=String(i);opt.textContent=THANH_LOAN_MOMENTS[i].name;momentSelect.append(opt);
-      }
-      momentSelect.addEventListener('change',()=>{
-        momentText.textContent=THANH_LOAN_MOMENTS[Number(momentSelect.value)]?.text||'';
-      });
-      moments.append(momentsTitle,momentSelect,momentText);
-      const body=document.createElement('div');body.style.cssText='display:grid;gap:9px';
-      const action=document.createElement('button');action.type='button';action.textContent='Ghi chương tiếp theo';
-      const update=()=>{
-        const run=getState()?.run,own=Array.isArray(run?.nhanVat?.familiars)?run.nhanVat.familiars:[];
-        const rows=own.filter(p=>thanhLoanOwned(run,p?.id)===p).slice(0,80);
-        const currentId=select.value;select.replaceChildren();
-        for(const pet of rows){const opt=document.createElement('option');opt.value=pet.id;
-          opt.textContent=String(pet.name||THANH_LOAN_TEMPLATES[pet.template]).slice(0,75);select.append(opt);}
-        if(rows.some(p=>p.id===currentId))select.value=currentId;
-        const next=thanhLoanNext(run,select.value),record=thanhLoanProgress(run,select.value);
-        body.replaceChildren();moments.hidden=!next.pet;
-        momentText.textContent=next.pet?(THANH_LOAN_MOMENTS[Number(momentSelect.value)]?.text||''):'';
-        status.textContent=!next.pet?'Chưa có Thanh Loan hợp lệ trong Ngự Linh Đại.':
-          `${String(next.pet.name||THANH_LOAN_TEMPLATES[next.pet.template]).slice(0,75)} · ${next.completed}/4 chương · kiếp ${run.kiep}.`;
-        if(!next.pet){action.disabled=true;return;}
-        for(let i=0;i<next.completed;i++){
-          const step=THANH_LOAN_CHAPTERS[i],receipt=record?.completed?.[step.id];
-          const fold=document.createElement('details'),head=document.createElement('summary'),paragraph=document.createElement('p');
-          head.textContent=step.title+' · năm '+receipt.year;paragraph.style.whiteSpace='pre-wrap';
-          paragraph.textContent=step.intro+'\n\n'+step.choices[receipt.choice];fold.append(head,paragraph);body.append(fold);
-        }
-        if(next.step){
-          const step=next.step,title=document.createElement('strong'),p=document.createElement('p'),choice=document.createElement('select');
-          title.textContent=step.title;p.textContent=step.intro;choice.id='vkt-thanhloan-choice';
-          choice.style.cssText='width:100%;padding:7px;max-width:100%';
-          for(const [key,description] of Object.entries(step.choices)){
-            const opt=document.createElement('option');opt.value=key;opt.textContent=description.slice(0,85);choice.append(opt);
-          }
-          body.append(title,p,choice);
-        }
-        const year=vktYear(run?.nam),wait=record && Number.isSafeInteger(record.lastYear)&&record.lastYear>=year;
-        action.disabled=!next.step||!Number.isSafeInteger(year)||year<0||wait||
-          typeof tt.game?.modAction!=='function'||typeof mod.ui?.confirm!=='function';
-        if(wait){const s=document.createElement('small');s.textContent='Đã ghi chương trong năm này; sang năm mới tiếp tục.';body.append(s);}
-      };
-      let pending=false;
-      action.addEventListener('click',async()=>{
-        if(pending)return;
-        const before=getState()?.run,next=thanhLoanNext(before,select.value),step=next.step;
-        const choice=body.querySelector('#vkt-thanhloan-choice')?.value;
-        if(!before||!next.pet||!step||!Object.prototype.hasOwnProperty.call(step.choices,choice))return;
-        const args={id:next.pet.id,expectedTemplate:next.pet.template,expectedSeed:before.seed,
-          expectedKiep:before.kiep,expectedYear:before.nam,chapter:step.id,choice};
-        pending=true;action.disabled=true;
-        try{
-          const yes=await mod.ui.confirm({title:step.title,text:'Ghi chương Thanh Loan vào đúng kiếp và đúng cá thể; không thưởng vật phẩm, chỉ số hoặc tiến hóa.',ok:'Ghi chương'});
-          if(!yes)return;
-          const live=getState()?.run,current=thanhLoanNext(live,args.id);
-          if(live?.seed!==args.expectedSeed||live?.kiep!==args.expectedKiep||live?.nam!==args.expectedYear||
-            current.pet?.template!==args.expectedTemplate||current.step?.id!==args.chapter){
-            mod.ui?.toast?.('Save/kiếp/Thanh Loan đã đổi; chưa ghi.');return;
-          }
-          const reply=await tt.game.modAction(MOD_ID,'thanh_loan_truyen_thua_2020',args);
-          if(!vktActionAccepted(reply)){mod.ui?.toast?.('Game từ chối ghi chương; không cập nhật tiến độ.');return;}
-          const receipt=thanhLoanProgress(getState()?.run,args.id)?.completed?.[args.chapter];
-          mod.ui?.toast?.(receipt?.choice===choice?'Đã ghi chương Thanh Loan.':'Đã gửi yêu cầu; chờ game cập nhật biên nhận.');
-        }catch(error){mod.ui?.toast?.('Không thể ghi chương: '+String(error?.message||error));}
-        finally{pending=false;update();}
-      });
-      select.addEventListener('change',update);
-      host.append(note,select,status,moments,body,action);update();
-    },buttons:[{text:'Đóng',kind:'chinh'}]});
-  }
-
-  // Beta.2 RC19 — Hỏa Loan · Viêm Vũ Truyền Thừa.
-  // This is optional narrative for a verified owned familiar, not a battle
-  // effect, a resurrection, a pregnancy, a new bloodline or a free item.
-  const HOA_LOAN_TEMPLATES = Object.freeze({
-    'enemy.hoa_loan_au_so':'Hỏa Loan Ấu Sồ',
-    'enemy.hoa_loan':'Hỏa Loan'
-  });
-  const HOA_LOAN_CHAPTERS = Object.freeze([
-    {id:'hoa_loan_01_ngo_dong',title:'Chương 1 · Tiếng Hót Trên Ngô Đồng',
-      intro:'Trên ngọn ngô đồng cuối rừng, một chiếc lông đỏ rơi xuống mà không bén lửa. Hỏa Loan nép cánh, nhìn cành cây già đang chờ mùa mới.',
-      choices:Object.freeze({giu_yen:'Bạn đứng im dưới tán cây, để Hỏa Loan tự chọn lúc cất tiếng hót. Ánh than hồng lấp lánh trong bộ lông non.',
-        nhat_long:'Bạn nhặt chiếc lông rơi và đặt lại bên gốc cây, không xem đó là chiến lợi phẩm. Hỏa Loan chớp mắt, rồi đáp gần hơn.'})},
-    {id:'hoa_loan_02_gio_nong',title:'Chương 2 · Gió Nóng Qua Đỉnh Núi',
-      intro:'Một luồng gió bỏng thổi qua khe đá. Hỏa Loan giương cánh che những mầm ngô đồng bé nhỏ, đôi cánh đỏ chao nghiêng trước gió.',
-      choices:Object.freeze({giu_lua:'Bạn cùng nó dựng một vòng chắn gió, giữ lửa ở xa các mầm cây. Sức mạnh được dùng để bảo vệ thay vì thiêu rụi.',
-        tim_loi:'Bạn dẫn Hỏa Loan vòng qua sườn núi lặng gió. Khi quay lại, những mầm cây đã đứng vững dưới nắng đầu ngày.'})},
-    {id:'hoa_loan_03_du_tro',title:'Chương 3 · Tro Xám Và Vũ Sắc',
-      intro:'Giữa lớp tro cũ, một tia hỏa quang phản chiếu trên cánh Loan. Người đời gọi đó là huyết mạch Phượng Hoàng, nhưng một ánh sáng không đủ để xác nhận niết bàn.',
-      choices:Object.freeze({ghi_nhan:'Bạn ghi lại màu sắc và thời điểm của hỏa quang trong sổ, chưa vội thử nghi thức Phản Tổ chưa rõ hậu quả.',
-        an_duong:'Bạn dành thời gian cho Hỏa Loan nghỉ ngơi, không ép nó chứng minh truyền thừa. Tro bụi lặng xuống, cánh Loan cũng dần bình ổn.'})},
-    {id:'hoa_loan_04_troi_moi',title:'Chương 4 · Cánh Loan Dưới Trời Mới',
-      intro:'Khi trở lại cây ngô đồng, nhánh non năm xưa đã vươn cao. Hỏa Loan cất tiếng hót giữa gió, một âm thanh vừa mạnh mẽ vừa dịu dàng.',
-      choices:Object.freeze({cung_bay:'Bạn hẹn Hỏa Loan sẽ còn cùng đi qua những miền trời khác, dù phía trước chưa có pháp bảo hay vinh quang được định sẵn.',
-        giu_canh:'Bạn ở lại cùng nó đến khi chiều tàn. Ánh lửa trên cánh không hứa sự bất tử, chỉ soi sáng một kỷ niệm đồng hành.'})}
-  ]);
-  const HOA_LOAN_MOMENTS = Object.freeze([
-    {name:'Vũ Ấm Ngô Đồng',text:'Hỏa Loan đậu trên cành ngô đồng, rũ nhẹ lông cánh. Hơi ấm lan qua thân cây, nhưng không làm cháy một chiếc lá.'},
-    {name:'Hồng Vũ Trong Gió',text:'Một cơn gió đi qua vách đá. Hỏa Loan xoay cánh cho luồng khí nóng tan đều, để hai người cùng nhìn dãy núi xa.'},
-    {name:'Tro Tàn Mùa Cũ',text:'Hỏa Loan nhìn lớp tro dưới gốc cây rồi cất tiếng gọi rất khẽ. Đó là một cảnh sinh hoạt có thể quan sát, không phải chứng cứ đã Niết Bàn.'}
-  ]);
-  function hoaLoanOwned(run,id) {
-    if(typeof id!=='string' || !id || !Array.isArray(run?.nhanVat?.familiars))return null;
-    return run.nhanVat.familiars.find(f=>f?.id===id && f.kind==='thu' &&
-      Object.prototype.hasOwnProperty.call(HOA_LOAN_TEMPLATES,String(f.template)))||null;
-  }
-  function hoaLoanProgress(run,id) {
-    if(!hoaLoanOwned(run,id))return null;
-    const row=run?.modData?.[MOD_ID]?.hoaLoanStoryV1?.[id];
-    return row && typeof row==='object' && !Array.isArray(row) && row.scope===petCompanionScope(run)?row:null;
-  }
-  function hoaLoanNext(run,id) {
-    const pet=hoaLoanOwned(run,id);
-    if(!pet)return {pet:null,step:null,completed:0};
-    const row=hoaLoanProgress(run,id),done=row?.completed||{};
-    let completed=0;
-    for(const step of HOA_LOAN_CHAPTERS) {
-      const rec=Object.prototype.hasOwnProperty.call(done,step.id)?done[step.id]:null;
-      if(!rec||typeof rec!=='object'||!Object.prototype.hasOwnProperty.call(step.choices,rec.choice))
-        return {pet,step,completed};
-      completed++;
-    }
-    return {pet,step:null,completed};
-  }
-  function openHoaLoanStory(tt,mod,getState) {
-    const kit=mod.ui?.kit||tt.ui?.kit;
-    if(typeof kit?.modal!=='function'){mod.ui?.toast?.('Game chưa hỗ trợ cửa sổ Truyền Thừa Hỏa Loan.');return;}
-    kit.modal({title:'🔥 Hỏa Loan · Viêm Vũ Truyền Thừa',size:'md',mount(host){
-      host.style.cssText+=';max-height:min(72vh,650px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y';
-      const note=document.createElement('p');
-      note.textContent='4 chương theo cá thể Hỏa Loan đang sở hữu, tối đa 1 chương/năm. Cảnh sinh hoạt là gợi ý xem tại thời điểm mở, không ghi vào lịch sử. Không tăng sức mạnh, không cấp lông Loan, không thay đổi tiến hóa.';
-      const select=document.createElement('select');select.style.cssText='width:100%;padding:7px;max-width:100%';
-      const status=document.createElement('p');status.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere';
-      const moments=document.createElement('details');
-      const momentsTitle=document.createElement('summary');momentsTitle.textContent='Khoảnh khắc đồng hành (chỉ đọc)';
-      const momentSelect=document.createElement('select');momentSelect.style.cssText='width:100%;padding:7px;max-width:100%';
-      const momentText=document.createElement('p');momentText.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere';
-      for(let i=0;i<HOA_LOAN_MOMENTS.length;i++){
-        const opt=document.createElement('option');opt.value=String(i);opt.textContent=HOA_LOAN_MOMENTS[i].name;momentSelect.append(opt);
-      }
-      momentSelect.addEventListener('change',()=>{
-        momentText.textContent=HOA_LOAN_MOMENTS[Number(momentSelect.value)]?.text||'';
-      });
-      moments.append(momentsTitle,momentSelect,momentText);
-      const body=document.createElement('div');body.style.cssText='display:grid;gap:9px';
-      const action=document.createElement('button');action.type='button';action.textContent='Ghi chương tiếp theo';
-      const update=()=>{
-        const run=getState()?.run,own=Array.isArray(run?.nhanVat?.familiars)?run.nhanVat.familiars:[];
-        const rows=own.filter(p=>hoaLoanOwned(run,p?.id)===p).slice(0,80);
-        const currentId=select.value;select.replaceChildren();
-        for(const pet of rows){const opt=document.createElement('option');opt.value=pet.id;
-          opt.textContent=String(pet.name||HOA_LOAN_TEMPLATES[pet.template]).slice(0,75);select.append(opt);}
-        if(rows.some(p=>p.id===currentId))select.value=currentId;
-        const next=hoaLoanNext(run,select.value),record=hoaLoanProgress(run,select.value);
-        body.replaceChildren();moments.hidden=!next.pet;
-        momentText.textContent=next.pet?(HOA_LOAN_MOMENTS[Number(momentSelect.value)]?.text||''):'';
-        status.textContent=!next.pet?'Chưa có Hỏa Loan hợp lệ trong Ngự Linh Đại.':
-          `${String(next.pet.name||HOA_LOAN_TEMPLATES[next.pet.template]).slice(0,75)} · ${next.completed}/4 chương · kiếp ${run.kiep}.`;
-        if(!next.pet){action.disabled=true;return;}
-        for(let i=0;i<next.completed;i++){
-          const step=HOA_LOAN_CHAPTERS[i],receipt=record?.completed?.[step.id];
-          const fold=document.createElement('details'),head=document.createElement('summary'),paragraph=document.createElement('p');
-          head.textContent=step.title+' · năm '+receipt.year;paragraph.style.whiteSpace='pre-wrap';
-          paragraph.textContent=step.intro+'\n\n'+step.choices[receipt.choice];fold.append(head,paragraph);body.append(fold);
-        }
-        if(next.step){
-          const step=next.step,title=document.createElement('strong'),p=document.createElement('p'),choice=document.createElement('select');
-          title.textContent=step.title;p.textContent=step.intro;choice.id='vkt-hoaloan-choice';
-          choice.style.cssText='width:100%;padding:7px;max-width:100%';
-          for(const [key,description] of Object.entries(step.choices)){
-            const opt=document.createElement('option');opt.value=key;opt.textContent=description.slice(0,85);choice.append(opt);
-          }
-          body.append(title,p,choice);
-        }
-        const year=vktYear(run?.nam),wait=record && Number.isSafeInteger(record.lastYear)&&record.lastYear>=year;
-        action.disabled=!next.step||!Number.isSafeInteger(year)||year<0||wait||
-          typeof tt.game?.modAction!=='function'||typeof mod.ui?.confirm!=='function';
-        if(wait){const s=document.createElement('small');s.textContent='Đã ghi chương trong năm này; sang năm mới tiếp tục.';body.append(s);}
-      };
-      let pending=false;
-      action.addEventListener('click',async()=>{
-        if(pending)return;
-        const before=getState()?.run,next=hoaLoanNext(before,select.value),step=next.step;
-        const choice=body.querySelector('#vkt-hoaloan-choice')?.value;
-        if(!before||!next.pet||!step||!Object.prototype.hasOwnProperty.call(step.choices,choice))return;
-        const args={id:next.pet.id,expectedTemplate:next.pet.template,expectedSeed:before.seed,
-          expectedKiep:before.kiep,expectedYear:before.nam,chapter:step.id,choice};
-        pending=true;action.disabled=true;
-        try{
-          const yes=await mod.ui.confirm({title:step.title,text:'Ghi chương Hỏa Loan vào đúng kiếp và đúng cá thể; không thưởng vật phẩm, chỉ số hoặc tiến hóa.',ok:'Ghi chương'});
-          if(!yes)return;
-          const live=getState()?.run,current=hoaLoanNext(live,args.id);
-          if(live?.seed!==args.expectedSeed||live?.kiep!==args.expectedKiep||live?.nam!==args.expectedYear||
-            current.pet?.template!==args.expectedTemplate||current.step?.id!==args.chapter){
-            mod.ui?.toast?.('Save/kiếp/Hỏa Loan đã đổi; chưa ghi.');return;
-          }
-          const reply=await tt.game.modAction(MOD_ID,'hoa_loan_truyen_thua_2019',args);
-          if(!vktActionAccepted(reply)){mod.ui?.toast?.('Game từ chối ghi chương; không cập nhật tiến độ.');return;}
-          const receipt=hoaLoanProgress(getState()?.run,args.id)?.completed?.[args.chapter];
-          mod.ui?.toast?.(receipt?.choice===choice?'Đã ghi chương Hỏa Loan.':'Đã gửi yêu cầu; chờ game cập nhật biên nhận.');
-        }catch(error){mod.ui?.toast?.('Không thể ghi chương: '+String(error?.message||error));}
-        finally{pending=false;update();}
-      });
-      select.addEventListener('change',update);
-      host.append(note,select,status,moments,body,action);update();
-    },buttons:[{text:'Đóng',kind:'chinh'}]});
-  }
-
-  // Beta.2 RC18 — Huyền Quy · Tĩnh Thủy Truyền Thừa.
-  // Narrative receipts only. Form & lineage information are observations from
-  // the player's actually owned beast; no mutation of evolution, bloodline or NPC.
-  const HUYEN_QUY_TEMPLATES = Object.freeze({
-    'enemy.huyen_quy_au_tu':'Huyền Quy Ấu Tử',
-    'enemy.huyen_quy':'Huyền Quy'
-  });
-  const HUYEN_QUY_CHAPTERS = Object.freeze([
-    {id:'huyen_quy_01_mai_co',title:'Chương 1 · Mai Cổ Bên Hồ',
-      intro:'Trên mặt hồ tĩnh lặng, Huyền Quy khẽ nghiêng mai, để lộ vân giáp như đường nước của năm tháng. Đuôi xà chậm rãi khuấy mặt nước xanh đen.',
-      choices:Object.freeze({lang_nghe:'Bạn ngồi xuống cạnh bờ hồ, lắng nghe nhịp thở chậm của Huyền Quy. Có những điều không thể hiểu chỉ bằng một cái nhìn.',
-        giu_khoang:'Bạn giữ một khoảng cách để nó an tâm quan sát. Đến khi trăng lên, Huyền Quy mới chậm rãi tiến về phía bạn.'})},
-    {id:'huyen_quy_02_thuy_mach',title:'Chương 2 · Dưới Lòng Thủy Mạch',
-      intro:'Mưa dâng làm dòng thủy mạch đổi hướng. Mai Huyền Quy che một khe đá nhỏ, như bảo vệ thứ gì đó đang ngủ bên dưới.',
-      choices:Object.freeze({dan_dong:'Bạn cùng Huyền Quy tìm dòng nước nông, mở đường để sinh linh trong khe đá thoát ra.',
-        cho_doi:'Bạn chọn chờ nước rút rồi mới đi tiếp. Huyền Quy đứng chắn gió suốt đêm, không hấp tấp một khắc.'})},
-    {id:'huyen_quy_03_huyen_van',title:'Chương 3 · Huyền Văn Không Lời',
-      intro:'Dưới ánh bình minh, vân giáp phát ra một vệt sáng nhạt. Đó có thể là dấu vết tổ huyết, cũng có thể chỉ là thủy linh khí phản chiếu; chưa thể kết luận truyền thừa đã thức tỉnh.',
-      choices:Object.freeze({ghi_chep:'Bạn ghi lại hình vân giáp vào sổ, không ép Huyền Quy thử nghi thức chưa biết hậu quả.',
-        an_duong:'Bạn để Huyền Quy nghỉ ngơi, giữ mạch linh khí ổn định. Nó khép mắt, bình thản như mặt hồ lúc không gió.'})},
-    {id:'huyen_quy_04_dong_hanh',title:'Chương 4 · Vững Như Huyền Sơn',
-      intro:'Một năm nữa trôi qua, trên mỏm đá cũ, Huyền Quy vẫn đợi người bạn từng cùng vượt mưa. Dấu vết chân xưa đã phủ rêu xanh.',
-      choices:Object.freeze({cung_di:'Bạn quyết định tiếp tục đồng hành, dù bước chân chậm cũng không ai bị bỏ lại.',
-        loi_hua:'Bạn hứa sẽ trân trọng từng mùa bên Huyền Quy. Mai già lặng lẽ, nhưng sự tin tưởng đã hiện rõ.'})}
-  ]);
-  function huyenQuyOwned(run,id) {
-    if(typeof id!=='string'||!id||!Array.isArray(run?.nhanVat?.familiars))return null;
-    return run.nhanVat.familiars.find(f=>f?.id===id && f.kind==='thu' &&
-      Object.prototype.hasOwnProperty.call(HUYEN_QUY_TEMPLATES,String(f.template)))||null;
-  }
-  function huyenQuyProgress(run,id) {
-    if(!huyenQuyOwned(run,id))return null;
-    const row=run?.modData?.[MOD_ID]?.huyenQuyStoryV1?.[id];
-    return row && typeof row==='object' && !Array.isArray(row) &&
-      row.scope===petCompanionScope(run) ? row : null;
-  }
-  function huyenQuyNext(run,id) {
-    const pet=huyenQuyOwned(run,id);
-    if(!pet)return {pet:null,step:null,completed:0};
-    const row=huyenQuyProgress(run,id),done=row?.completed||{};
-    let completed=0;
-    for(const step of HUYEN_QUY_CHAPTERS){
-      const receipt=Object.prototype.hasOwnProperty.call(done,step.id)?done[step.id]:null;
-      if(!receipt || typeof receipt!=='object' ||
-        !Object.prototype.hasOwnProperty.call(step.choices,receipt.choice))return {pet,step,completed};
-      completed++;
-    }
-    return {pet,step:null,completed};
-  }
-  function openHuyenQuyStory(tt,mod,getState) {
-    const kit=mod.ui?.kit||tt.ui?.kit;
-    if(typeof kit?.modal!=='function'){mod.ui?.toast?.('Game chưa có cửa sổ Truyền Thừa Huyền Quy.');return;}
-    kit.modal({title:'🐢 Huyền Quy · Tĩnh Thủy Truyền Thừa',size:'md',mount(host){
-      host.style.cssText+=';max-height:min(72vh,650px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y';
-      const note=document.createElement('p');note.textContent='Bốn chương ghi theo đúng Huyền Quy sở hữu, một chương mỗi năm. Quan sát huyết mạch chỉ đọc khuôn/thuộc tính game thực có; không phải Phản Tổ hay tiến hóa. Không có thưởng.';
-      const select=document.createElement('select');select.style.cssText='width:100%;padding:7px;max-width:100%';
-      const status=document.createElement('p');status.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere';
-      const lineage=document.createElement('p');lineage.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px';
-      const body=document.createElement('div');body.style.cssText='display:grid;gap:9px';
-      const action=document.createElement('button');action.type='button';action.textContent='Ghi chương tiếp theo';
-      const update=()=>{
-        const run=getState()?.run;
-        const residents=Array.isArray(run?.nhanVat?.familiars)?run.nhanVat.familiars:[];
-        const rows=residents.filter(p=>huyenQuyOwned(run,p?.id)===p).slice(0,80);
-        const saved=select.value;select.replaceChildren();
-        for(const pet of rows){const opt=document.createElement('option');opt.value=pet.id;
-          opt.textContent=String(pet.name||HUYEN_QUY_TEMPLATES[pet.template]).slice(0,75);select.append(opt);}
-        if(rows.some(p=>p.id===saved))select.value=saved;
-        body.replaceChildren();
-        const current=huyenQuyNext(run,select.value),record=huyenQuyProgress(run,select.value);
-        const year=vktYear(run?.nam);
-        status.textContent=!current.pet?'Chưa có Huyền Quy hợp lệ trong Ngự Linh Đại.':
-          `${current.pet.name||HUYEN_QUY_TEMPLATES[current.pet.template]} · ${current.completed}/4 chương · kiếp ${run.kiep}.`;
-        if(!current.pet){lineage.textContent='Không có dữ liệu huyết mạch để đọc.';action.disabled=true;return;}
-        const pet=current.pet;
-        const blood=typeof pet.bloodline==='string' && pet.bloodline.trim() ?pet.bloodline.trim():
-          (typeof pet.huyetMach==='string' && pet.huyetMach.trim()?pet.huyetMach.trim():null);
-        lineage.textContent=`Khuôn game hiện tại: ${HUYEN_QUY_TEMPLATES[pet.template]}.\n`+
-          (blood?`Dữ liệu huyết mạch game lưu: ${blood.slice(0,100)}.\n`:'Chưa thấy trường huyết mạch tường minh trong hồ sơ Ngự thú.\n')+
-          'Muốn đổi nhánh tiến hóa, dùng nghi thức Ngự Linh gốc; sổ truyện không mở khóa hay tăng huyết mạch.';
-        for(let i=0;i<current.completed;i++){
-          const step=HUYEN_QUY_CHAPTERS[i],receipt=record?.completed?.[step.id];
-          const fold=document.createElement('details'),summary=document.createElement('summary');
-          summary.textContent=step.title+' · năm '+receipt.year;
-          const content=document.createElement('p');content.style.whiteSpace='pre-wrap';
-          content.textContent=step.intro+'\n\n'+step.choices[receipt.choice];
-          fold.append(summary,content);body.append(fold);
-        }
-        if(current.step){
-          const step=current.step,heading=document.createElement('strong');heading.textContent=step.title;
-          const p=document.createElement('p');p.textContent=step.intro;
-          const choice=document.createElement('select');choice.id='vkt-huyenquy-choice';
-          choice.style.cssText='width:100%;padding:7px;max-width:100%';
-          for(const [key,desc] of Object.entries(step.choices)){
-            const opt=document.createElement('option');opt.value=key;opt.textContent=desc.slice(0,68);choice.append(opt);
-          }
-          body.append(heading,p,choice);
-        }
-        const cooling=record && Number.isSafeInteger(record.lastYear) && record.lastYear>=year;
-        action.disabled=!current.step||!Number.isSafeInteger(year)||cooling||
-          typeof tt.game?.modAction!=='function'||typeof mod.ui?.confirm!=='function';
-        if(cooling){const wait=document.createElement('small');wait.textContent='Năm này đã ghi một chương; chờ năm tiếp theo.';body.append(wait);}
-      };
-      let pending=false;
-      action.addEventListener('click',async()=>{
-        if(pending)return;
-        const before=getState()?.run,current=huyenQuyNext(before,select.value),step=current.step;
-        const choice=body.querySelector('#vkt-huyenquy-choice')?.value;
-        if(!before||!current.pet||!step||!Object.prototype.hasOwnProperty.call(step.choices,choice))return;
-        const args={id:current.pet.id,expectedTemplate:current.pet.template,expectedSeed:before.seed,
-          expectedKiep:before.kiep,expectedYear:before.nam,chapter:step.id,choice};
-        pending=true;action.disabled=true;
-        try{
-          const yes=await mod.ui.confirm({title:step.title,text:'Ghi chương cho đúng Huyền Quy và kiếp hiện tại; không tiêu vật phẩm, không mở Phản Tổ.',ok:'Ghi chương'});
-          if(!yes)return;
-          const live=getState()?.run,fresh=huyenQuyNext(live,args.id);
-          if(live?.seed!==args.expectedSeed||live?.kiep!==args.expectedKiep||live?.nam!==args.expectedYear||
-            fresh.pet?.template!==args.expectedTemplate||fresh.step?.id!==args.chapter){
-            mod.ui?.toast?.('Save/kiếp/Huyền Quy đã đổi, vui lòng mở lại chương.');return;}
-          const reply=await tt.game.modAction(MOD_ID,'huyen_quy_truyen_thua_2018',args);
-          if(!vktActionAccepted(reply)){mod.ui?.toast?.('Game từ chối ghi chương; tiến độ giữ nguyên.');return;}
-          const receipt=huyenQuyProgress(getState()?.run,args.id)?.completed?.[step.id];
-          mod.ui?.toast?.(receipt?.choice===choice?'Đã ghi chương Huyền Quy.':'Đã gửi yêu cầu; cần kiểm tra lại biên nhận sau khi game cập nhật.');
-        }catch(err){mod.ui?.toast?.('Ghi chương thất bại: '+String(err?.message||err));}
-        finally{pending=false;update();}
-      });
-      select.addEventListener('change',update);
-      host.append(note,select,status,lineage,body,action);update();
-    },buttons:[{text:'Đóng',kind:'chinh'}]});
-  }
-
   // 1.9.54 – Đồng Hành Tu Tiên. Separate from Tri Giác, Gia thất and other mods.
   // This is a short narrative activity, NOT a world-map expedition or an automatic combat action.
   const PET_COMPANION_KINDS = Object.freeze({
@@ -3697,125 +3308,6 @@
     thien_ho: {wander:'Thiên Hồ cùng bạn ngắm trăng bên hồ nước phủ sương.',treasure:'Thiên Hồ khẽ nhìn về một bụi cây có ánh sáng khác lạ.',meditate:'Bầu không khí tĩnh lặng, đuôi hồ khẽ lay theo nhịp thở.'}
   });
 
-  // Beta.2 RC17 — Hỏa Lân · Truyền Thừa Ngự Thú.
-  // This is a real, receipt-backed chapter journal, NOT a species evolution,
-  // battle reward or an NPC relationship. Records stay inside our own modData.
-  const HOA_LAN_TEMPLATES = Object.freeze({
-    'enemy.hoa_lan_au_tu':'Hỏa Lân Ấu Tử',
-    'enemy.hoa_lan_thu':'Hỏa Lân Thú'
-  });
-  const HOA_LAN_CHAPTERS = Object.freeze([
-    {id:'hoa_lan_01_tro_tan',title:'Chương 1 · Tro Tàn Chưa Tắt',
-      intro:'Trong khe núi phủ tro nguội, Hỏa Lân dừng trước một vết móng cổ. Ngọn lửa nơi bờm chợt bùng lên, rồi lắng xuống như đang lắng nghe.',
-      choices:Object.freeze({lang_nghe:'Bạn ngồi bên Hỏa Lân, đợi nó chủ động kể câu chuyện của mình. Không có lời thề ràng buộc, chỉ có ngọn lửa nhỏ đủ sưởi ấm đêm dài.',
-        quan_sat:'Bạn lùi một bước, để Hỏa Lân tự tìm hiểu vết móng. Khi quay về, nó chạm nhẹ đầu vào tay bạn, như cảm ơn vì được tin tưởng.'})},
-    {id:'hoa_lan_02_mach_hoa',title:'Chương 2 · Hỏa Mạch Dưới Đá',
-      intro:'Một đường hỏa mạch nứt qua nền đá. Hỏa Lân đứng trước lối đi nóng bỏng, ngập ngừng giữa bản năng tiến lên và nỗi lo làm bạn bị thương.',
-      choices:Object.freeze({dong_hanh:'Bạn chọn sải bước bên cạnh, giữ một khoảng cách an toàn. Hỏa Lân điều hòa ngọn lửa trên lưng và hai người vượt qua lối hẹp cùng nhau.',
-        bao_ho:'Bạn tìm đường vòng bớt nguy hiểm. Hỏa Lân kiên nhẫn chờ, nhận ra sự can đảm không nhất thiết là lao vào nơi lửa mạnh nhất.'})},
-    {id:'hoa_lan_03_hoa_van',title:'Chương 3 · Hỏa Vân Chiếu Ảnh',
-      intro:'Trên đỉnh đồi, mây lửa lấp lánh như một dấu ấn truyền thừa. Không ai biết đó là huyết mạch cổ xưa hay chỉ là linh khí trời đất ngưng tụ.',
-      choices:Object.freeze({ghi_nho:'Bạn ghi nhớ đường vân trong mây và cùng Hỏa Lân quan sát. Nó học cách giữ lửa bình ổn, không cần chứng minh huyết thống bằng một nghi thức nguy hiểm.',
-        an_tam:'Bạn nhắc Hỏa Lân rằng nó không cần trở thành thần thú để xứng đáng được đồng hành. Vệt hỏa vân tan đi, để lại sự bình yên giữa hai người.'})},
-    {id:'hoa_lan_04_loi_hen',title:'Chương 4 · Lời Hẹn Trên Tiên Lộ',
-      intro:'Sau nhiều mùa vượt núi, Hỏa Lân quay lại nơi từng phủ tro lạnh. Nơi ấy giờ đã mọc cỏ mới; ngọn lửa không còn là điều nó phải sợ.',
-      choices:Object.freeze({tiep_buoc:'Bạn và Hỏa Lân chọn bước tiếp trên con đường dài. Không có linh bảo từ trên trời rơi xuống, chỉ có dấu mốc đồng hành được ghi lại.',
-        giu_loi:'Bạn hứa sẽ tiếp tục chăm nom Hỏa Lân khi có thể. Nó khẽ cúi đầu, để vệt lửa nơi bờm soi sáng lối về.'})}
-  ]);
-  function hoaLanOwned(run,id) {
-    if(typeof id!=='string' || !id || !Array.isArray(run?.nhanVat?.familiars))return null;
-    return run.nhanVat.familiars.find(f=>f?.id===id && f.kind==='thu' &&
-      Object.prototype.hasOwnProperty.call(HOA_LAN_TEMPLATES,String(f.template)))||null;
-  }
-  function hoaLanProgress(run,id) {
-    if(!hoaLanOwned(run,id))return null;
-    const row=run?.modData?.[MOD_ID]?.hoaLanStoryV1?.[id];
-    return row && !Array.isArray(row) && row.scope===petCompanionScope(run) ? row : null;
-  }
-  function hoaLanNext(run,id) {
-    const pet=hoaLanOwned(run,id);
-    if(!pet)return {pet:null,step:null,completed:0};
-    const row=hoaLanProgress(run,id),done=row?.completed||{};
-    let completed=0;
-    for(const step of HOA_LAN_CHAPTERS){
-      const receipt=Object.prototype.hasOwnProperty.call(done,step.id)?done[step.id]:null;
-      if(!receipt || typeof receipt!=='object' ||
-        !Object.prototype.hasOwnProperty.call(step.choices,receipt.choice))return {pet,step,completed};
-      completed++;
-    }
-    return {pet,step:null,completed};
-  }
-  function openHoaLanStory(tt,mod,getState) {
-    const kit=mod.ui?.kit||tt.ui?.kit;
-    if(typeof kit?.modal!=='function'){mod.ui?.toast?.('Game chưa có giao diện modal cho Hỏa Lân.');return;}
-    kit.modal({title:'🔥 Hỏa Lân · Truyền Thừa',size:'md',mount(host){
-      host.style.cssText+=';max-height:min(72vh,650px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y';
-      const note=document.createElement('p');note.textContent='Truyện 4 chương cho Hỏa Lân thật đang sở hữu. Mỗi năm ghi tối đa một chương/cá thể; đọc lại miễn phí. Không cộng chỉ số, không phát bảo vật và không mở khóa tiến hóa.';
-      const select=document.createElement('select');select.style.cssText='width:100%;padding:7px;max-width:100%';
-      const status=document.createElement('p');status.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere';
-      const body=document.createElement('div');body.style.cssText='display:grid;gap:9px';
-      const action=document.createElement('button');action.type='button';action.textContent='Ghi chương tiếp theo';
-      const update=()=>{
-        const run=getState()?.run;
-        const residents=Array.isArray(run?.nhanVat?.familiars)?run.nhanVat.familiars:[];
-        const rows=residents.filter(p=>hoaLanOwned(run,p?.id)===p).slice(0,80);
-        const saved=select.value;select.replaceChildren();
-        for(const pet of rows){const option=document.createElement('option');option.value=pet.id;option.textContent=String(pet.name||HOA_LAN_TEMPLATES[pet.template]).slice(0,75);select.append(option);}
-        if(rows.some(p=>p.id===saved))select.value=saved;
-        body.replaceChildren();
-        const current=hoaLanNext(run,select.value),record=hoaLanProgress(run,select.value);
-        const year=vktYear(run?.nam);
-        status.textContent=!current.pet?'Chưa có Hỏa Lân hợp lệ trong Ngự Linh Đại.':
-          `${current.pet.name||HOA_LAN_TEMPLATES[current.pet.template]} · ${current.completed}/4 chương đã ghi · kiếp ${run.kiep}.`;
-        if(!current.pet){action.disabled=true;return;}
-        for(let i=0;i<current.completed;i++){
-          const step=HOA_LAN_CHAPTERS[i],receipt=record?.completed?.[step.id];
-          const fold=document.createElement('details'),summary=document.createElement('summary');
-          summary.textContent=step.title+' · năm '+receipt.year;
-          const content=document.createElement('p');content.style.whiteSpace='pre-wrap';
-          content.textContent=step.intro+'\n\n'+step.choices[receipt.choice];fold.append(summary,content);body.append(fold);
-        }
-        if(current.step){
-          const step=current.step,heading=document.createElement('strong');heading.textContent=step.title;
-          const p=document.createElement('p');p.textContent=step.intro;
-          const choice=document.createElement('select');choice.id='vkt-hoalan-choice';
-          choice.style.cssText='width:100%;padding:7px;max-width:100%';
-          for(const [key,desc] of Object.entries(step.choices)){
-            const option=document.createElement('option');option.value=key;option.textContent=key==='lang_nghe'?'Lắng nghe':key==='quan_sat'?'Quan sát':key==='dong_hanh'?'Cùng tiến':key==='bao_ho'?'Tìm đường an toàn':key==='ghi_nho'?'Ghi nhớ':key==='an_tam'?'An ủi':key==='tiep_buoc'?'Cùng bước tiếp':'Giữ lời hẹn';choice.append(option);
-          }
-          body.append(heading,p,choice);
-        }
-        const nowValid=Number.isSafeInteger(year);
-        const cooling=record && Number.isSafeInteger(record.lastYear) && record.lastYear>=year;
-        action.disabled=!current.step||!nowValid||cooling||typeof tt.game?.modAction!=='function'||typeof mod.ui?.confirm!=='function';
-        if(cooling){const note=document.createElement('small');note.textContent='Đã ghi một chương trong năm này; chờ sang năm kế tiếp.';body.append(note);}
-      };
-      let pending=false;
-      action.addEventListener('click',async()=>{
-        if(pending)return;
-        const before=getState()?.run,next=hoaLanNext(before,select.value),step=next.step;
-        const choice=body.querySelector('#vkt-hoalan-choice')?.value;
-        if(!before||!next.pet||!step||!Object.prototype.hasOwnProperty.call(step.choices,choice))return;
-        const args={id:next.pet.id,expectedTemplate:next.pet.template,
-          expectedSeed:before.seed,expectedKiep:before.kiep,expectedYear:before.nam,chapter:step.id,choice};
-        pending=true;action.disabled=true;
-        try{
-          const yes=await mod.ui.confirm({title:step.title,text:'Ghi lựa chọn vào sổ Hỏa Lân của đúng kiếp. Không tiêu vật phẩm hoặc cộng sức mạnh.',ok:'Ghi chương'});
-          if(!yes)return;
-          const live=getState()?.run,current=hoaLanNext(live,args.id);
-          if(live?.seed!==args.expectedSeed||live?.kiep!==args.expectedKiep||live?.nam!==args.expectedYear||
-            current.pet?.template!==args.expectedTemplate||current.step?.id!==step.id){mod.ui?.toast?.('Save/kiếp/Hỏa Lân đã đổi; hãy mở lại chương.');return;}
-          const reply=await tt.game.modAction(MOD_ID,'hoa_lan_truyen_thua_2017',args);
-          if(!vktActionAccepted(reply)){mod.ui?.toast?.('Game từ chối ghi chương; chưa thay đổi tiến độ.');return;}
-          const receipt=hoaLanProgress(getState()?.run,args.id)?.completed?.[step.id];
-          mod.ui?.toast?.(receipt?.choice===choice?'Đã ghi chương Hỏa Lân.':'Đã gửi yêu cầu; chưa xác nhận biên nhận, xem lại tiến độ sau khi game cập nhật.');
-        }catch(error){mod.ui?.toast?.('Không thể ghi chương: '+String(error?.message||error));}
-        finally{pending=false;update();}
-      });
-      select.addEventListener('change',update);
-      host.append(note,select,status,body,action);update();
-    },buttons:[{text:'Đóng',kind:'chinh'}]});
-  }
   function petCompanionScope(run) {
     return `${String(run?.seed ?? '')}|${String(run?.kiep ?? '')}`;
   }
@@ -11963,128 +11455,6 @@
         vktNotice.minor(tt,ctx,`${name} · ${PET_COMPANION_KINDS[kind]}: ${text}`.slice(0,350));
         return 'khong_tick';
       });
-      // RC17: verified Hỏa Lân ownership and sequential, scoped story receipt only.
-      // No NPC creation, no loot, no stat changes, no foreign-mod writes.
-      mod.addAction('hoa_lan_truyen_thua_2017',(ctx,args,h)=>{
-        const run=ctx?.run;
-        if(!run?.nhanVat || run.tran || run.active)userError(tt,'Hãy kết thúc trận/sự kiện trước khi ghi Hỏa Lân Truyền Thừa.');
-        if(args?.expectedSeed!==run.seed || args?.expectedKiep!==run.kiep ||
-          args?.expectedYear!==run.nam || !Number.isSafeInteger(vktYear(run.nam)))
-          userError(tt,'Save, kiếp hoặc năm đã đổi; chưa ghi truyền thừa.');
-        const next=hoaLanNext(run,String(args?.id||'')),step=next.step;
-        if(!next.pet || next.pet.template!==args?.expectedTemplate || !step || step.id!==args?.chapter)
-          userError(tt,'Không đúng Hỏa Lân đang sở hữu hoặc chưa đủ chương trước.');
-        if(!Object.prototype.hasOwnProperty.call(step.choices,String(args?.choice||'')))
-          userError(tt,'Lựa chọn truyền thừa không hợp lệ.');
-        const year=vktYear(run.nam),previous=hoaLanProgress(run,next.pet.id);
-        if(previous && Number.isSafeInteger(previous.lastYear) && previous.lastYear>=year)
-          userError(tt,'Mỗi Hỏa Lân chỉ ghi một chương mỗi năm.');
-        const data=readModData(h),all=data.hoaLanStoryV1&&typeof data.hoaLanStoryV1==='object'&&
-          !Array.isArray(data.hoaLanStoryV1)?data.hoaLanStoryV1:{};
-        const completed=previous?.completed && typeof previous.completed==='object' && !Array.isArray(previous.completed)
-          ?previous.completed:{};
-        const receipt={choice:String(args.choice),year,template:String(next.pet.template)};
-        h.setData({...data,hoaLanStoryV1:{...all,[next.pet.id]:{
-          scope:petCompanionScope(run),lastYear:year,completed:{...completed,[step.id]:receipt}
-        }}});
-        vktNotice.minor(tt,ctx,`Hỏa Lân · ${step.title} đã ghi vào sổ truyền thừa. Không có thưởng chỉ số hoặc vật phẩm.`);
-        return 'khong_tick';
-      });
-      // RC20: Thanh Loan chapters are only a scoped narrative receipt.
-      // No NPC/family edits, no loot, no evolution and no unverified battle mechanics.
-      mod.addAction('thanh_loan_truyen_thua_2020',(ctx,args,h)=>{
-        const run=ctx?.run;
-        if(!run?.nhanVat || run.tran || run.active)
-          userError(tt,'Hãy kết thúc trận/sự kiện trước khi ghi Thanh Loan Truyền Thừa.');
-        if(args?.expectedSeed!==run.seed || args?.expectedKiep!==run.kiep ||
-          args?.expectedYear!==run.nam || !Number.isSafeInteger(vktYear(run.nam)))
-          userError(tt,'Save, kiếp hoặc năm đã đổi; chưa ghi truyền thừa.');
-        const next=thanhLoanNext(run,String(args?.id||'')),step=next.step;
-        if(!next.pet || next.pet.template!==args?.expectedTemplate || !step || step.id!==args?.chapter)
-          userError(tt,'Không đúng Thanh Loan đang sở hữu hoặc chưa đủ chương trước.');
-        if(!Object.prototype.hasOwnProperty.call(step.choices,String(args?.choice||'')))
-          userError(tt,'Lựa chọn Thanh Loan không hợp lệ.');
-        const year=vktYear(run.nam),previous=thanhLoanProgress(run,next.pet.id);
-        if(previous && Number.isSafeInteger(previous.lastYear) && previous.lastYear>=year)
-          userError(tt,'Mỗi Thanh Loan chỉ ghi một chương mỗi năm.');
-        const data=readModData(h),all=data.thanhLoanStoryV1 && typeof data.thanhLoanStoryV1==='object' &&
-          !Array.isArray(data.thanhLoanStoryV1) ? data.thanhLoanStoryV1:{};
-        const scope=petCompanionScope(run);
-        if(!Object.prototype.hasOwnProperty.call(all,next.pet.id) &&
-          Object.values(all).filter(row=>row?.scope===scope).length>=80)
-          userError(tt,'Sổ đã đạt giới hạn 80 Thanh Loan/kiếp, chưa ghi thêm.');
-        const completed=previous?.completed && typeof previous.completed==='object' && !Array.isArray(previous.completed)
-          ?previous.completed:{};
-        const receipt={choice:String(args.choice),year,template:String(next.pet.template)};
-        h.setData({...data,thanhLoanStoryV1:{...all,[next.pet.id]:{
-          scope,lastYear:year,completed:{...completed,[step.id]:receipt}
-        }}});
-        vktNotice.minor(tt,ctx,`Thanh Loan · ${step.title} đã ghi. Không có thưởng chỉ số, vật phẩm hoặc tiến hóa.`);
-        return 'khong_tick';
-      });
-      // RC19: Hỏa Loan chapters are only a scoped narrative receipt.
-      // No NPC/family edits, no loot, no evolution and no unverified battle mechanics.
-      mod.addAction('hoa_loan_truyen_thua_2019',(ctx,args,h)=>{
-        const run=ctx?.run;
-        if(!run?.nhanVat || run.tran || run.active)
-          userError(tt,'Hãy kết thúc trận/sự kiện trước khi ghi Hỏa Loan Truyền Thừa.');
-        if(args?.expectedSeed!==run.seed || args?.expectedKiep!==run.kiep ||
-          args?.expectedYear!==run.nam || !Number.isSafeInteger(vktYear(run.nam)))
-          userError(tt,'Save, kiếp hoặc năm đã đổi; chưa ghi truyền thừa.');
-        const next=hoaLoanNext(run,String(args?.id||'')),step=next.step;
-        if(!next.pet || next.pet.template!==args?.expectedTemplate || !step || step.id!==args?.chapter)
-          userError(tt,'Không đúng Hỏa Loan đang sở hữu hoặc chưa đủ chương trước.');
-        if(!Object.prototype.hasOwnProperty.call(step.choices,String(args?.choice||'')))
-          userError(tt,'Lựa chọn Hỏa Loan không hợp lệ.');
-        const year=vktYear(run.nam),previous=hoaLoanProgress(run,next.pet.id);
-        if(previous && Number.isSafeInteger(previous.lastYear) && previous.lastYear>=year)
-          userError(tt,'Mỗi Hỏa Loan chỉ ghi một chương mỗi năm.');
-        const data=readModData(h),all=data.hoaLoanStoryV1 && typeof data.hoaLoanStoryV1==='object' &&
-          !Array.isArray(data.hoaLoanStoryV1) ? data.hoaLoanStoryV1:{};
-        const scope=petCompanionScope(run);
-        if(!Object.prototype.hasOwnProperty.call(all,next.pet.id) &&
-          Object.values(all).filter(row=>row?.scope===scope).length>=80)
-          userError(tt,'Sổ đã đạt giới hạn 80 Hỏa Loan/kiếp, chưa ghi thêm.');
-        const completed=previous?.completed && typeof previous.completed==='object' && !Array.isArray(previous.completed)
-          ?previous.completed:{};
-        const receipt={choice:String(args.choice),year,template:String(next.pet.template)};
-        h.setData({...data,hoaLoanStoryV1:{...all,[next.pet.id]:{
-          scope,lastYear:year,completed:{...completed,[step.id]:receipt}
-        }}});
-        vktNotice.minor(tt,ctx,`Hỏa Loan · ${step.title} đã ghi. Không có thưởng chỉ số, vật phẩm hoặc tiến hóa.`);
-        return 'khong_tick';
-      });
-      // RC18: four read-only bloodline-themed chapters for *owned* Huyền Quy.
-      // The only write is a scoped story receipt inside this mod's namespace.
-      mod.addAction('huyen_quy_truyen_thua_2018',(ctx,args,h)=>{
-        const run=ctx?.run;
-        if(!run?.nhanVat || run.tran || run.active)userError(tt,'Hãy kết thúc trận/sự kiện trước khi ghi Huyền Quy Truyền Thừa.');
-        if(args?.expectedSeed!==run.seed || args?.expectedKiep!==run.kiep ||
-          args?.expectedYear!==run.nam || !Number.isSafeInteger(vktYear(run.nam)))
-          userError(tt,'Save, kiếp hoặc năm đã đổi; chưa ghi truyền thừa.');
-        const next=huyenQuyNext(run,String(args?.id||'')),step=next.step;
-        if(!next.pet || next.pet.template!==args?.expectedTemplate || !step || step.id!==args?.chapter)
-          userError(tt,'Không đúng Huyền Quy đang sở hữu hoặc chưa đủ chương trước.');
-        if(!Object.prototype.hasOwnProperty.call(step.choices,String(args?.choice||'')))
-          userError(tt,'Lựa chọn Huyền Quy không hợp lệ.');
-        const year=vktYear(run.nam),previous=huyenQuyProgress(run,next.pet.id);
-        if(previous && Number.isSafeInteger(previous.lastYear) && previous.lastYear>=year)
-          userError(tt,'Mỗi Huyền Quy chỉ ghi một chương mỗi năm.');
-        const data=readModData(h),all=data.huyenQuyStoryV1 && typeof data.huyenQuyStoryV1==='object' &&
-          !Array.isArray(data.huyenQuyStoryV1)?data.huyenQuyStoryV1:{};
-        const scope=petCompanionScope(run);
-        if(!Object.prototype.hasOwnProperty.call(all,next.pet.id) &&
-          Object.values(all).filter(row=>row?.scope===scope).length>=80)
-          userError(tt,'Sổ đã đạt giới hạn 80 Huyền Quy/kiếp, chưa ghi thêm.');
-        const completed=previous?.completed && typeof previous.completed==='object' && !Array.isArray(previous.completed)
-          ?previous.completed:{};
-        const receipt={choice:String(args.choice),year,template:String(next.pet.template)};
-        h.setData({...data,huyenQuyStoryV1:{...all,[next.pet.id]:{
-          scope,lastYear:year,completed:{...completed,[step.id]:receipt}
-        }}});
-        vktNotice.minor(tt,ctx,`Huyền Quy · ${step.title} đã ghi. Không có thưởng chỉ số, vật phẩm hoặc tiến hóa.`);
-        return 'khong_tick';
-      });
       // RC21 — Truyền Thừa Vạn Linh: claim at most one native-registered item
       // per species in the current save/life; user must explicitly claim.
       // This is a modAction transaction. Never mint unregistered identifiers.
@@ -14183,7 +13553,12 @@
               .vkt-family-rules{border:1px solid var(--vien-hud);border-radius:8px;padding:6px 8px;margin:8px 0;min-width:0}
               .vkt-family-rules>summary{cursor:pointer;font-weight:650;font-size:12px}
               .vkt-fold{padding:9px 11px}
-              .vkt-fold>summary{cursor:pointer;font-size:14px;font-weight:700;line-height:1.45;list-style:disclosure-closed;display:list-item;padding:3px 2px}
+              .vkt-fold .vkt-fold{margin-top:8px}
+              .vkt-legacy-gift{margin:0}.vkt-legacy-gift>small{display:block;margin:2px 0 6px;line-height:1.45}
+              .vkt-fold>summary{cursor:pointer;font-size:14px;font-weight:700;line-height:1.45;list-style:none;display:block;position:relative;padding:3px 24px 3px 2px}
+              .vkt-fold>summary::-webkit-details-marker{display:none}
+              .vkt-fold>summary::after{content:'';position:absolute;right:5px;top:50%;width:7px;height:7px;margin-top:-6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);opacity:.5}
+              .vkt-fold[open]>summary::after{transform:rotate(225deg);margin-top:-3px}
               .vkt-fold[open]>summary{margin-bottom:10px;border-bottom:1px solid var(--vien-hud);padding-bottom:9px}
               .vkt-fold:not([open]) .vkt-value{font-size:12px}
               .vkt-none-yet>:not(summary):not(#vkt-pill-charge):not(#vkt-pet-results),.vkt-none-picked [data-npc-action]{display:none!important}
@@ -14289,37 +13664,8 @@
                 <div class="vkt-stack vkt-journal" id="vkt-life-duyen-list">Chưa có chuyện Nhân Mạch được ghi.</div>
               </details>
 
-              <details class="vkt-card vkt-fold" id="vkt-legacy-heritage-rc37" data-vkt-pane="linh">
-                <summary>📜 Truyện truyền thừa cũ (4) · mở khi cần</summary>
-                <p class="vkt-muted">Các chương truyện vẫn còn, không xóa dữ liệu save; giao diện chính ưu tiên tương tác Ngự Linh gốc.</p>
-              <details class="vkt-card vkt-fold" id="vkt-hoalan-rc17-fold" data-vkt-pane="linh">
-                <summary>🔥 Hỏa Lân · Truyền Thừa Ngự Thú (RC17)</summary>
-                <p class="vkt-muted">Bốn chương theo Hỏa Lân đang sở hữu, lựa chọn được ghi vào sổ theo từng kiếp. Không tự tiến hóa, tăng tu vi hoặc phát pháp bảo. Chưa cần tranh mới.</p>
-                <button type="button" class="vkt-btn good" id="vkt-open-hoalan-rc17">Mở Truyền Thừa Hỏa Lân</button>
-              </details>
-
-              <details class="vkt-card vkt-fold" id="vkt-thanhloan-rc20-fold" data-vkt-pane="linh">
-                <summary>🌿 Thanh Loan · Thanh Phong Truyền Thừa (RC20)</summary>
-                <p class="vkt-muted">Bốn chương theo Thanh Loan đang sở hữu, ba khoảnh khắc sinh hoạt chỉ đọc. Lựa chọn được ghi theo cá thể và kiếp, không tăng sức mạnh, không phát Thanh Loan Vũ, không tự thức tỉnh.</p>
-                <button type="button" class="vkt-btn good" id="vkt-open-thanhloan-rc20">Mở Truyền Thừa Thanh Loan</button>
-              </details>
-
-              <details class="vkt-card vkt-fold" id="vkt-hoaloan-rc19-fold" data-vkt-pane="linh">
-                <summary>🔥 Hỏa Loan · Viêm Vũ Truyền Thừa (RC19)</summary>
-                <p class="vkt-muted">Bốn chương theo Hỏa Loan đang sở hữu; 3 khoảnh khắc sinh hoạt đọc lại tùy ý, không tạo sự kiện thật. Không có thưởng chỉ số, vật phẩm hay Niết Bàn.</p>
-                <button type="button" class="vkt-btn good" id="vkt-open-hoaloan-rc19">Mở Truyền Thừa Hỏa Loan</button>
-              </details>
-
-              <details class="vkt-card vkt-fold" id="vkt-huyenquy-rc18-fold" data-vkt-pane="linh">
-                <summary>🐢 Huyền Quy · Tĩnh Thủy Truyền Thừa (RC18)</summary>
-                <p class="vkt-muted">Bốn chương theo Huyền Quy sở hữu, xem vân giáp/huyết mạch có thật theo dữ liệu game. Không Phản Tổ, không tự tiến hóa hoặc phát thưởng.</p>
-                <button type="button" class="vkt-btn good" id="vkt-open-huyenquy-rc18">Mở Truyền Thừa Huyền Quy</button>
-              </details>
-
-              </details><!-- /Truyện truyền thừa cũ -->
-
               <details class="vkt-card vkt-fold" id="vkt-beta2-fold" data-vkt-pane="linh">
-                <summary>🩸 Beta.2 · Huyết Mạch & Linh Cư</summary>
+                <summary>🩸 Huyết Mạch & Linh Cư</summary>
                 <div class="vkt-muted">Đọc tư chất/nhánh tiến hóa từ game; Khảo Huyết ghi dấu mốc theo cá thể và cảnh giới (miễn phí, không buff). Nâng cảnh quan Linh Cư bằng nguyên liệu thật. Phản Tổ Đan chưa phát hành.</div>
                 <div class="vkt-btns">
                   <button type="button" class="vkt-btn good" id="vkt-open-huyet-mach-beta2">Huyết Mạch Đồ Giám</button>
@@ -15428,11 +14774,11 @@
             const run=state?.run;
             vanLinhLegacyStatusEl.replaceChildren();
             const intro=document.createElement('small');intro.className='vkt-muted';
-            intro.textContent='Thưởng một lần mỗi tuyến/kiếp sau khi hoàn thành mọi chương. Chỉ cấp vật phẩm đã được game nạp; không tự học bí phương, luyện bảo hay phát chỉ số.';
+            intro.textContent='Quà truyền thừa: mỗi dòng nhận một lần trong kiếp, khi Tín Nhiệm với linh thú đủ cao.';
             vanLinhLegacyStatusEl.append(intro);
             for(const rule of VKT_VAN_LINH_LEGACY){
               const status=vktVanLinhLegacyStatus(run,tt.content?.items,rule.code);
-              const row=document.createElement('div');row.className='vkt-family-rules';
+              const row=document.createElement('div');row.className='vkt-family-rules vkt-legacy-gift';
               const title=document.createElement('div');title.textContent=rule.name+' → '+rule.rewardName;
               const desc=document.createElement('small');desc.className='vkt-muted';desc.textContent=status.reason;
               const btn=document.createElement('button');btn.type='button';btn.className='vkt-btn';
@@ -15570,10 +14916,6 @@
 
           $('#vkt-open-bach-linh')?.addEventListener('click',()=>openLinhDoGiam(tt,mod,getState));
           $('#vkt-open-huyet-mach-beta2')?.addEventListener('click',()=>openHuyetMachSurvey(tt,mod,getState));
-          $('#vkt-open-hoalan-rc17')?.addEventListener('click',()=>openHoaLanStory(tt,mod,getState));
-          $('#vkt-open-huyenquy-rc18')?.addEventListener('click',()=>openHuyenQuyStory(tt,mod,getState));
-          $('#vkt-open-hoaloan-rc19')?.addEventListener('click',()=>openHoaLoanStory(tt,mod,getState));
-          $('#vkt-open-thanhloan-rc20')?.addEventListener('click',()=>openThanhLoanStory(tt,mod,getState));
           $('#vkt-peer-audit-beta2')?.addEventListener('click',()=>vktShowCoexistenceAudit(tt,mod,getState));
           $('#vkt-open-linh-cu-bac-beta2')?.addEventListener('click',()=>openLinhCuDecor(tt,mod,getState));
           $('#vkt-open-art-gallery')?.addEventListener('click',()=>openPetArtGallery(tt,mod));
@@ -15801,7 +15143,7 @@
             // Do not include current run/save/NPC data in the shareable report.
             const message=vkt25PreflightText(tt);
             const kit=mod.ui?.kit||tt.ui?.kit;
-            if(typeof kit?.modal==='function')kit.modal({title:'RC25 · Kiểm tra vật phẩm, bí phương & thể chất',size:'md',mount(host){
+            if(typeof kit?.modal==='function')kit.modal({title:'Kiểm tra vật phẩm, bí phương & thể chất',size:'md',mount(host){
               const note=document.createElement('p');
               note.textContent='Báo cáo chỉ đọc. Sao chép để gửi cùng Nhật ký Mods khi registry thiếu nội dung.';
               host.append(note);
