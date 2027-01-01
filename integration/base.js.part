@@ -1357,11 +1357,60 @@
       human:isPetHumanForm(f,data,run),young:vktYoungPet(f),gender:effectivePetGender(run,data,f),
       npcId:resolveSharedPetLink(run,data,f.id).npcId}));
   }
+  // RC104: quà linh thú do mod con góp. Mod con chỉ khai món đồ của mình và điều kiện; Tiên Duyên lo trang nhận, kiểm điều kiện và biên nhận.
+  // Nhờ vậy món làm bằng công cụ ngoài (Item Forge…) gắn được với linh thú mà không phải viết mã.
+  const frameworkGifts = new Map();
+  function registerFrameworkGifts(child,rows) {
+    const errors=[];
+    if(rows.length>12)errors.push('gifts: tối đa 12 món');
+    rows.slice(0,12).forEach((x,i)=>{
+      const from=x?.from===undefined?[]:Array.isArray(x.from)?x.from:[x.from],need=x?.trust!==undefined?'trust':'bond',n=Number(x?.[need]);
+      if(typeof x?.item!=='string'||!x.item.startsWith('item.'+child.id+'_')||!/^item\.[a-z0-9_]{3,120}$/.test(x.item))errors.push(`gifts[${i}]: item phải là vật phẩm của chính mod con, bắt đầu bằng item.${child.id}_`);
+      else if(!Number.isInteger(n)||n<1||n>100)errors.push(`gifts[${i}]: cần trust hoặc bond là số nguyên từ 1 đến 100`);
+      else if(from.length>32||from.some(t=>typeof t!=='string'||!/^enemy\.[a-z0-9_.]+$/.test(t)))errors.push(`gifts[${i}]: from là mã yêu thú enemy.… hoặc một mảng mã`);
+      else if(frameworkGifts.has(child.id+'|'+x.item))errors.push(`gifts[${i}]: món này đã khai rồi`);
+      else frameworkGifts.set(child.id+'|'+x.item,Object.freeze({key:child.id+'|'+x.item,modId:child.id,item:x.item,from:Object.freeze([...from]),need,n,note:frameworkText(x.note,160)}));
+    });
+    const mine=[...frameworkGifts.values()].some(g=>g.modId===child.id);
+    if(mine&&!registerFrameworkHubPage({schema:FRAMEWORK_SCHEMA,modId:child.id,id:'qua-linh-thu',name:frameworkText('Quà linh thú · '+child.name,48),icon:'❁',desc:'Linh thú đủ thân sẽ tặng món của mod con này, mỗi kiếp một lần',mount:el=>mountFrameworkGifts(el,child.id)}))
+      errors.push('gifts: không mở được trang nhận quà (mod con đã đủ 6 trang)');
+    return errors;
+  }
+  function frameworkGiftStatus(run,gift,content) {
+    const out=(ok,reason,pet=null,claimed=false)=>({ok,reason,pet,claimed});
+    if(!run?.nhanVat)return out(false,'Chưa vào kiếp.');
+    const scope=petCompanionScope(run),saved=run.modData?.[MOD_ID]?.modConQuaV1,done=saved?.scope===scope?saved.claims?.[gift.key]:null;
+    if(done)return out(false,`Đã nhận năm ${done.year}.`,null,true);
+    if(!vktRegisteredItemHas(content?.items,gift.item))return out(false,'Vật phẩm chưa nạp được. Xem lỗi ở màn Mods.');
+    const pets=frameworkPets(run).filter(p=>!gift.from.length||gift.from.includes(p.template));
+    if(!pets.length){const names=gift.from.map(t=>mapGet(content?.enemies,t)?.ten).filter(Boolean);return out(false,`Chưa có ${names.slice(0,3).join(' / ')||'linh thú phù hợp'} bên bạn.`);}
+    const best=pets.reduce((a,b)=>b[gift.need]>a[gift.need]?b:a);
+    return best[gift.need]>=gift.n?out(true,`${best.name} muốn tặng bạn.`,best):out(false,`Cần ${gift.need==='trust'?'Tín Nhiệm':'Thân thiết'} ${gift.n}, cao nhất đang ${best[gift.need]}.`);
+  }
+  function mountFrameworkGifts(el,modId) {
+    const tt=frameworkRuntime,style=document.createElement('style'),list=document.createElement('div');
+    style.textContent='.vkt-gift{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--td-line,#d7c8ad);border-radius:9px;background:var(--td-card,#fffaf2);padding:10px 12px;margin:0 0 9px}.vkt-gift img{width:44px;height:44px;object-fit:contain}.vkt-gift strong,.vkt-gift small{display:block;overflow-wrap:anywhere}.vkt-gift small{color:var(--td-muted,#766857);margin-top:3px;line-height:1.45}.vkt-gift button{padding:8px 12px;border:1px solid var(--td-accent,#87342a);border-radius:7px;background:var(--td-accent,#87342a);color:#fff}.vkt-gift button:disabled{background:none;color:var(--td-muted,#766857);border-color:var(--td-line,#d7c8ad)}';
+    el.append(style,list);
+    let seen;
+    const draw=()=>{
+      const run=tt?.state?.()?.run;if(run===seen&&list.childElementCount)return;seen=run;
+      list.replaceChildren(...[...frameworkGifts.values()].filter(g=>g.modId===modId).map(g=>{
+        const s=frameworkGiftStatus(run,g,tt?.content),row=document.createElement('div'),img=document.createElement('img'),text=document.createElement('div'),b=document.createElement('button');
+        row.className='vkt-gift';img.alt='';let src;try{src=tt?.assets?.get?.('item',g.item);}catch(_){/* chưa có tranh */}
+        if(src)img.src=src;else img.style.visibility='hidden';
+        const name=document.createElement('strong'),why=document.createElement('small');name.textContent=mapGet(tt?.content?.items,g.item)?.ten||g.item;why.textContent=s.reason;text.append(name,why);
+        if(g.note){const n=document.createElement('small');n.textContent=g.note;text.append(n);}
+        b.type='button';b.textContent=s.claimed?'Đã nhận':'Nhận quà';b.disabled=!s.ok;
+        b.addEventListener('click',()=>{b.disabled=true;try{tt.game.modAction(MOD_ID,'mod_con_nhan_qua_rc104',{key:g.key,seed:run.seed,kiep:run.kiep});}finally{seen=null;draw();}});
+        row.append(img,text,b);return row;}));
+    };
+    draw();return tt?.subscribe?.(draw);
+  }
   // Khai cả mod con trong một lần. Phần nào sai thì phần đó bị bỏ và có câu nói rõ vì sao; phần đúng vẫn chạy.
   function registerFrameworkMod(spec) {
     const errors=[],list=k=>{const v=spec?.[k];if(v===undefined)return [];if(Array.isArray(v))return v;errors.push(`${k}: phải là một mảng`);return [];};
-    const part={menu:list('menu'),pages:list('pages'),stories:list('stories'),residence:list('residence'),species:list('species')};
-    const features=[part.menu.length&&'menu-entry',part.pages.length&&'hub-page',part.stories.length&&'dual-narrative',part.residence.length&&'residence-narrative',part.species.length&&'species'].filter(Boolean);
+    const part={menu:list('menu'),pages:list('pages'),stories:list('stories'),residence:list('residence'),species:list('species'),gifts:list('gifts')};
+    const features=[part.menu.length&&'menu-entry',(part.pages.length||part.gifts.length)&&'hub-page',part.stories.length&&'dual-narrative',part.residence.length&&'residence-narrative',part.species.length&&'species'].filter(Boolean);
     const base={schema:FRAMEWORK_SCHEMA,modId:spec?.modId},child={...base,name:spec?.name,version:spec?.version,description:spec?.description,features};
     const check=validateFrameworkChild(child);
     if(!check.valid)errors.push(...check.errors);
@@ -1371,6 +1420,7 @@
         if(!v.valid)errors.push(`species[${i}]: ${v.errors.join('; ')}`);else if(!registerPetAddon(s))errors.push(`species[${i}]: key hoặc template đã có mod khác đăng ký`);});
       part.pages.forEach((x,i)=>{if(!registerFrameworkHubPage({...x,...base}))errors.push(`pages[${i}]: cần id chữ thường không dấu từ 2 ký tự (không trùng), name, và mount là một hàm; tối đa 6 trang`);});
       part.menu.forEach((x,i)=>{if(!registerFrameworkMenuEntry({...x,...base}))errors.push(`menu[${i}]: cần id chữ thường không dấu từ 2 ký tự (không trùng), title, và action là tên đã gọi mod.addAction; tối đa 8 nút`);});
+      if(part.gifts.length)errors.push(...registerFrameworkGifts(frameworkChildren.get(spec.modId),part.gifts));
       if(part.stories.length&&!registerFrameworkStoryPack({...base,scenes:part.stories}))errors.push("stories: mỗi cảnh cần id, mode 'single' hoặc 'group', title, text; id không trùng; tối đa 24 cảnh");
       if(part.residence.length&&!registerFrameworkResidencePack({...base,scenes:part.residence}))errors.push(`residence: mỗi cảnh cần template thuộc mod con, zone có thật, text tối đa 440 chữ; tối đa 12 cảnh`);
     }
@@ -1496,7 +1546,7 @@
       }),
       registerArtPack:(id,tt)=>id===ART_PACK_ID ? activateArtPack(tt) : false,
       listSpecies:()=>Array.from(petAddonByKey.keys())});
-    const framework=Object.freeze({schema:FRAMEWORK_SCHEMA,version:'1.3.0',coreVersion:MOD_VERSION,
+    const framework=Object.freeze({schema:FRAMEWORK_SCHEMA,version:'1.4.0',coreVersion:MOD_VERSION,
       // RC103: lối vào nên dùng cho mod con mới; các hàm lẻ bên dưới giữ nguyên cho mod con cũ.
       registerMod:registerFrameworkMod,pets:frameworkPets,
       registerHubPage:registerFrameworkHubPage,listHubPages:listFrameworkHubPages,
@@ -1507,7 +1557,7 @@
       registerMenuEntry:registerFrameworkMenuEntry,listMenuEntries:listFrameworkMenuEntries,
       registerResidencePack:registerFrameworkResidencePack,listResidencePacks:listFrameworkResidencePacks,
       publishDualScene:publishFrameworkDualScene,
-      capabilities:Object.freeze(['child-registry','dual-narrative','species-vkt-addon-1','read-only-discovery','menu-entry','residence-narrative','hub-page','register-mod','read-pets'])
+      capabilities:Object.freeze(['child-registry','dual-narrative','species-vkt-addon-1','read-only-discovery','menu-entry','residence-narrative','hub-page','register-mod','read-pets','pet-gifts'])
     });
     window.vktTienTaiFramework=framework;
     const frameworkQueue=Array.isArray(window.vktTienTaiFrameworkQueue)?window.vktTienTaiFrameworkQueue:[];
@@ -7095,7 +7145,7 @@
       const pname = (id) => String(run.npc?.[id]?.ten || id).slice(0, 48);
       // Lễ hội
       const fb = box(); fb.dataset.vktLeHoi = 'fest'; fb.append(h3('Lễ hội'));
-      fb.append(p('Lịch của mod theo tháng game: ' + Object.values(TD_FESTIVALS).map(f => `${f.name} tháng ${f.month}`).join(' · ') + '.', 'font-size:12.5px;opacity:.85'));
+      fb.append(p('Lịch của mod theo tháng game: ' + Object.values(TD_FESTIVALS).map(f => `${f.name} ${td120Text('tháng','month','月份')} ${f.month}`).join(' · ') + '.', 'font-size:12.5px;opacity:.85'));
       const fest = moy === null ? null : tdFestivalNow(moy);
       if (moy === null) fb.append(p('Chưa đọc được tháng game.'));
       else if (!fest) fb.append(p(`Hiện là tháng ${moy}. Chưa đến mùa lễ hội.`));
@@ -11511,6 +11561,20 @@
       // RC21 — Truyền Thừa Vạn Linh: claim at most one native-registered item
       // per species in the current save/life; user must explicitly claim.
       // This is a modAction transaction. Never mint unregistered identifiers.
+      // RC104: nhận quà do mod con góp. Kiểm lại điều kiện trong giao dịch, ghi biên nhận trước khi đưa đồ.
+      mod.addAction('mod_con_nhan_qua_rc104',(ctx,args,h)=>{
+        const run=ctx?.run,gift=frameworkGifts.get(String(args?.key||''));
+        if(!gift)userError(tt,'Mod con chưa khai món quà này.');
+        if(!run?.nhanVat||run.tran||run.active)userError(tt,'Hãy kết thúc trận hoặc sự kiện trước khi nhận quà.');
+        if(args?.seed!==run.seed||args?.kiep!==run.kiep)userError(tt,'Save hoặc kiếp đã đổi; chưa nhận quà.');
+        const s=frameworkGiftStatus(run,gift,ctx.content);if(!s.ok)userError(tt,s.reason);
+        const bag=tt.core?.['character/tui_do'];if(typeof bag?.nhanVaoTui!=='function')userError(tt,'Game không cung cấp Túi Đồ, chưa nhận quà.');
+        const data=readModData(h),scope=petCompanionScope(run),claims=data.modConQuaV1?.scope===scope?data.modConQuaV1.claims:{};
+        h.setData({...data,modConQuaV1:{scope,claims:{...claims,[gift.key]:{petId:s.pet.id,year:vktYear(run.nam)}}}});
+        bag.nhanVaoTui(ctx,gift.item,1,'mod');
+        vktNotice.minor(tt,ctx,`${s.pet.name} tặng bạn ${mapGet(ctx.content?.items,gift.item)?.ten||'một món quà'}.`);
+        return 'khong_tick';
+      });
       mod.addAction('van_linh_nhan_truyen_thua_2021',(ctx,args,h)=>{
         const run=ctx?.run;
         if(!run?.nhanVat || run.tran || run.active)

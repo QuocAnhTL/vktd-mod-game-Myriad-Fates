@@ -57,6 +57,7 @@ function installVkt39Hub(tt, mod, panelDefs = new Map()) {
     {group:'CÀI ĐẶT',items:[
       {id:'utilities',name:'Vật phẩm & tiện ích',icon:'▤',desc:'Thêm vật phẩm, bí phương, thời gian',panel:'bang_tien_tai',tab:'khac',fold:'#vkt-utility-fold'},
       {id:'i18n',name:'Bản dịch · Translation',icon:'文',desc:'Chỉnh, nhập hoặc xuất bản dịch riêng cho English và 简体中文',panel:'ban_dich_rc48'},
+      vktMaker.menu(),
       {id:'modules',name:'Bật / tắt mod con',icon:'⚙',desc:'Quản lý tính năng và tải lại an toàn',panel:'mod_phu'},
       {id:'update',name:'Cập nhật mod',icon:'⇪',desc:'Kiểm tra bản mới, xem thay đổi, sao lưu save và tải gói đã kiểm tra',panel:'cap_nhat_rc45'},
     ]}
@@ -362,7 +363,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
       const group=element('div','group'), label=element('button','group-title',section.group);
       label.type='button';label.style.cssText='cursor:pointer;background:none;border:0;text-align:left';
       const expanded=!!query||!folded.has(section.group);
-      label.setAttribute('aria-expanded',String(expanded));label.textContent+=(expanded?' ▾':' ▸');
+      label.setAttribute('aria-expanded',String(expanded));label.append(expanded?' ▾':' ▸'); // nút chữ riêng, để tên nhóm ngắn như CÀI ĐẶT vẫn dịch được
       label.onclick=()=>{if(query)return;expanded?folded.add(section.group):folded.delete(section.group);buildNav();};
       group.append(label);if(!expanded){nav.append(group);continue;}
       for(const item of visible){
@@ -410,12 +411,13 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
     if(todo.length){content.append(element('h3','section-title','Việc cần làm'));for(const [t,l,f] of todo){const cn=element('div','callout attention',t+' ');cn.append(btn(l,f));content.append(cn);}}
     // RC56: chỉ hiện khi mod thật sự ghi nhận lỗi; có nút sao chép để gửi tác giả.
     const errs=window.vktNotice?.errors||[];
+    const lost=vktContent.notice(tt);if(lost)content.append(lost);
     if(window.vktAlive?.off){
       const cn=element('div','callout attention','Game đang tạm tắt Tiên Duyên vì lỗi nên mọi nút của mod không có tác dụng. Bấm Sao chép báo lỗi bên dưới, rồi tải lại trang để bật lại. ');
       cn.append(btn('Tải lại trang',()=>location.reload()));content.append(cn);
     }
-    if(errs.length){
-      const cn=element('div','callout attention','Tiên Duyên ghi nhận '+errs.length+' lỗi gần đây. Sao chép rồi gửi tác giả để sửa. ');
+    if(errs.length||lost){
+      const cn=element('div','callout attention',errs.length?'Tiên Duyên ghi nhận '+errs.length+' lỗi gần đây. Sao chép rồi gửi tác giả để sửa. ':'Báo lỗi có ghi bản game, bản mod và các mod đang bật. ');
       cn.append(btn('Sao chép báo lỗi',async()=>{const ok=await copyOut(window.vktNotice.report(tt));
         mod.ui?.toast?.(ok?'Đã sao chép báo lỗi.':'Không sao chép được; mở Nhật ký mod của game để xem.');}),
         btn('Xóa',()=>{window.vktNotice.clearErrors();navigate('home');}));

@@ -1,0 +1,554 @@
+[
+ [
+  "Linh thú đủ thân sẽ tặng món của mod con này, mỗi kiếp một lần",
+  "Close beasts give you this child mod's items, once per life",
+  "足够亲近的灵兽会赠送该子模组的物品，每世一次",
+  0
+ ],
+ [
+  "Quà linh thú · {name}",
+  "Beast gifts · {name}",
+  "灵兽赠礼 · {name}",
+  1
+ ],
+ [
+  "Nhận quà",
+  "Accept gift",
+  "收下礼物",
+  0
+ ],
+ [
+  "{name} muốn tặng bạn.",
+  "{name} has something for you.",
+  "{name}想送你一件东西。",
+  1
+ ],
+ [
+  "{pet} tặng bạn {item}.",
+  "{pet} gave you {item}.",
+  "{pet}送给你{item}。",
+  1
+ ],
+ [
+  "Chưa có {name} bên bạn.",
+  "No {name} by your side yet.",
+  "你身边还没有{name}。",
+  1
+ ],
+ [
+  "Đã nhận năm {y}.",
+  "Received in year {y}.",
+  "已于第{y}年领取。",
+  1
+ ],
+ [
+  "Vật phẩm chưa nạp được. Xem lỗi ở màn Mods.",
+  "The item failed to load. See the Mods screen for errors.",
+  "物品未能加载，请在模组界面查看错误。",
+  0
+ ],
+ [
+  "Nựng má",
+  "Pinch cheeks",
+  "捏脸颊",
+  0
+ ],
+ [
+  "Gãi cằm",
+  "Scratch chin",
+  "挠下巴",
+  0
+ ],
+ [
+  "Xoa bụng",
+  "Rub belly",
+  "揉肚子",
+  0
+ ],
+ [
+  "Trêu chọc",
+  "Tease",
+  "逗一逗",
+  0
+ ],
+ [
+  "{name}: Nựng má ({a}/{b})",
+  "{name}: Pinch cheeks ({a}/{b})",
+  "{name}：捏脸颊（{a}/{b}）",
+  1
+ ],
+ [
+  "{name}: Gãi cằm ({a}/{b})",
+  "{name}: Scratch chin ({a}/{b})",
+  "{name}：挠下巴（{a}/{b}）",
+  1
+ ],
+ [
+  "{name}: Xoa bụng ({a}/{b})",
+  "{name}: Rub belly ({a}/{b})",
+  "{name}：揉肚子（{a}/{b}）",
+  1
+ ],
+ [
+  "{name}: Trêu chọc ({a}/{b})",
+  "{name}: Tease ({a}/{b})",
+  "{name}：逗一逗（{a}/{b}）",
+  1
+ ],
+ [
+  "Tín Nhiệm",
+  "Trust",
+  "信任",
+  0
+ ],
+ [
+  "Thân thiết",
+  "Closeness",
+  "亲密",
+  0
+ ],
+ [
+  "An cư",
+  "Settle down",
+  "安居",
+  0
+ ],
+ [
+  "Đứa trẻ",
+  "The child",
+  "孩子",
+  0
+ ],
+ [
+  "linh thú phù hợp",
+  "a suitable beast",
+  "合适的灵兽",
+  0
+ ],
+ [
+  "người ấy",
+  "that person",
+  "那人",
+  0
+ ],
+ [
+  "Người ấy",
+  "That person",
+  "那人",
+  0
+ ],
+ [
+  "một món quà",
+  "a gift",
+  "一份礼物",
+  0
+ ],
+ [
+  "cùng dự",
+  "attended together",
+  "一同参加",
+  0
+ ],
+ [
+  "từ chối",
+  "declined",
+  "拒绝",
+  0
+ ],
+ [
+  "Tân hôn",
+  "Newlyweds",
+  "新婚",
+  0
+ ],
+ [
+  "chính đạo",
+  "righteous path",
+  "正道",
+  0
+ ],
+ [
+  "tà đạo",
+  "dark path",
+  "邪道",
+  0
+ ],
+ [
+  "người thường",
+  "ordinary person",
+  "常人",
+  0
+ ],
+ [
+  "người vừa bại trận",
+  "the one you just defeated",
+  "刚刚败给你的人",
+  0
+ ],
+ [
+  "Không rõ loài",
+  "Unknown species",
+  "未知种类",
+  0
+ ],
+ [
+  "Nhận bí tịch",
+  "Received manual",
+  "获得秘籍",
+  0
+ ],
+ [
+  "cảnh giới {n}",
+  "realm {n}",
+  "境界{n}",
+  1
+ ],
+ [
+  "Hiện thân của {name} đã qua đời. Mod không hồi sinh người đã mất.",
+  "The human form of {name} has passed away. The mod does not revive the dead.",
+  "{name}的人形已经离世。模组不会复活逝者。",
+  1
+ ],
+ [
+  "Hai người cùng giới; xác nhận riêng quan hệ cùng giới. Không mang thai tự nhiên, nhưng có con được nhờ Nhân Yêu Đồng Sinh Đan · Cầu tự.",
+  "You are the same gender; this bond is confirmed separately. No natural pregnancy, but a child is possible with the Human-Demon Shared Life Pill · Seek an Heir.",
+  "你们是同性，需单独确认同性关系。不会自然怀孕，但可通过人妖同生丹·求嗣得子。",
+  0
+ ],
+ [
+  "Đã chọn Mộng Ảnh {x}.",
+  "Dream Image chosen: {x}.",
+  "已选择梦影：{x}。",
+  1
+ ],
+ [
+  "{name} · Tư chất {a}/6 · Đã tẩy {b}/2 · Đan {c} viên",
+  "{name} · Aptitude {a}/6 · Cleansed {b}/2 · {c} pills",
+  "{name}·资质 {a}/6·已洗 {b}/2·丹药 {c} 枚",
+  1
+ ],
+ [
+  "{x} Nên làm ngay, vì phần chơi sau đó sẽ không còn.",
+  "{x} Best done now: anything you play after that point will be lost.",
+  "{x}建议立即进行，因为之后的进度将不会保留。",
+  1
+ ],
+ [
+  "từng bị bạn giam giữ",
+  "once held captive by you",
+  "曾被你囚禁",
+  0
+ ],
+ [
+  "đã an nhiên",
+  "at peace now",
+  "已释然",
+  0
+ ],
+ [
+  "đang bị chấp niệm giày vò",
+  "tormented by obsession",
+  "正被执念折磨",
+  0
+ ],
+ [
+  "Lịch của mod theo tháng game: {x}.",
+  "Mod calendar by game month: {x}.",
+  "模组日历（按游戏月份）：{x}。",
+  1
+ ],
+ [
+  "đã cùng {name} dự lễ",
+  "attended the festival with {name}",
+  "与{name}一同参加了节庆",
+  1
+ ],
+ [
+  "đã từ chối lời mời của {name}",
+  "declined the invitation from {name}",
+  "拒绝了{name}的邀请",
+  1
+ ],
+ [
+  "{name} · Mộng Ảnh {x}",
+  "{name} · Dream Image {x}",
+  "{name}·梦影 {x}",
+  1
+ ],
+ [
+  "Tâm đắc đồng tu +2.",
+  "Shared cultivation insight +2.",
+  "同修心得 +2。",
+  0
+ ],
+ [
+  "Mod con chưa khai món quà này.",
+  "The child mod has not declared this gift.",
+  "子模组尚未声明这份礼物。",
+  0
+ ],
+ [
+  "Hãy kết thúc trận hoặc sự kiện trước khi nhận quà.",
+  "Finish the current battle or event before accepting the gift.",
+  "请先结束当前战斗或事件再收礼。",
+  0
+ ],
+ [
+  "Save hoặc kiếp đã đổi; chưa nhận quà.",
+  "The save or life has changed; no gift was given.",
+  "存档或转世已变更，未领取礼物。",
+  0
+ ],
+ [
+  "Game không cung cấp Túi Đồ, chưa nhận quà.",
+  "The game did not provide the bag; no gift was given.",
+  "游戏未提供背包，未领取礼物。",
+  0
+ ],
+ [
+  "Chưa có Đạo Lữ hợp lệ.",
+  "No eligible Dao Companion yet.",
+  "暂无符合条件的道侣。",
+  0
+ ],
+ [
+  "Đã học {n} bí phương: {x}.",
+  "Learned {n} secret recipes: {x}.",
+  "已学会{n}种秘方：{x}。",
+  1
+ ],
+ [
+  "Đã học {n} bí phương: {x}. Giữ lại {m} cuốn cần tay nghề cao hơn.",
+  "Learned {n} secret recipes: {x}. Kept {m} that need higher craft skill.",
+  "已学会{n}种秘方：{x}。保留{m}卷需要更高技艺的秘方。",
+  1
+ ],
+ [
+  "Song tu Tâm Khế · {name}: bạn +{a} tu vi, linh thú +{b} tu vi (cảnh giới ×{c}).{x}",
+  "Soul Pact Dual Cultivation · {name}: you +{a} cultivation, beast +{b} cultivation (realm ×{c}).{x}",
+  "心契双修·{name}：你 +{a} 修为，灵兽 +{b} 修为（境界 ×{c}）。{x}",
+  1
+ ],
+ [
+  "Gia thất đã có tin vui.",
+  "There is happy news in the household.",
+  "家中有喜。",
+  0
+ ],
+ [
+  "Không phát sinh thai kỳ.",
+  "No pregnancy occurred.",
+  "未怀孕。",
+  0
+ ],
+ [
+  "Huyết mạch: {x}",
+  "Bloodline: {x}",
+  "血脉：{x}",
+  1
+ ],
+ [
+  "{x} (bán yêu)",
+  "{x} (half-demon)",
+  "{x}（半妖）",
+  1
+ ],
+ [
+  "{name} cúi chào rồi rời đi, hẹn ngày gặp lại.",
+  "{name} bows and leaves, promising to meet again.",
+  "{name}行礼告别，相约再会。",
+  1
+ ],
+ [
+  "{name} được thả. Người ấy đi không ngoảnh lại.",
+  "{name} is released and leaves without looking back.",
+  "{name}获释，头也不回地离开了。",
+  1
+ ],
+ [
+  "Bạn thả người, không lấy tiền chuộc.",
+  "You let them go without taking a ransom.",
+  "你放了人，没有收赎金。",
+  0
+ ],
+ [
+  "{x} trả {n} linh thạch.",
+  "{x} paid {n} spirit stones.",
+  "{x}付了{n}灵石。",
+  1
+ ],
+ [
+  "Chăm sóc, gần gũi còn {a}/2 lượt năm nay. {x}, thù hận ≤ {n}.",
+  "Care and closeness: {a}/2 turns left this year. {x}, hatred ≤ {n}.",
+  "照料与亲近今年还剩 {a}/2 次。{x}，仇恨 ≤ {n}。",
+  1
+ ],
+ [
+  "{x}: cần thân mật ≥ {n}",
+  "{x}: needs closeness ≥ {n}",
+  "{x}：需亲密 ≥ {n}",
+  1
+ ],
+ [
+  "Địa điểm: {x}.",
+  "Location: {x}.",
+  "地点：{x}。",
+  1
+ ],
+ [
+  "Chưa có vụ việc. Vụ mới mở mỗi {n} năm.",
+  "No cases yet. A new one opens every {n} years.",
+  "暂无事务。每{n}年开启一件新事务。",
+  1
+ ],
+ [
+  "Chưa có vụ việc. Vụ mới mở mỗi {n} năm (sớm nhất năm {y}).",
+  "No cases yet. A new one opens every {n} years (year {y} at the earliest).",
+  "暂无事务。每{n}年开启一件新事务（最早第{y}年）。",
+  1
+ ],
+ [
+  "Biết khẩu vị",
+  "Learning their taste",
+  "得知口味",
+  0
+ ],
+ [
+  "Món đầu tiên năm nào",
+  "The first dish, years ago",
+  "当年的第一道菜",
+  0
+ ],
+ [
+  "Hộp đáp lễ",
+  "A return gift",
+  "回礼食盒",
+  0
+ ],
+ [
+  "Cần {n} phần linh thiện trong túi.",
+  "Needs {n} spirit dishes in your bag.",
+  "背包中需有{n}份灵膳。",
+  1
+ ],
+ [
+  "Cần {n} phần linh thiện trong túi, trong đó ít nhất 1 món phẩm {m}+.",
+  "Needs {n} spirit dishes in your bag, at least 1 of grade {m}+.",
+  "背包中需有{n}份灵膳，其中至少1道为{m}品以上。",
+  1
+ ],
+ [
+  "Khẩu vị: {x} (món hợp ý ×1,5 trong trần năm) · đã mời {n} bữa",
+  "Taste: {x} (favorite dishes ×1.5 within the yearly cap) · {n} meals shared",
+  "口味：{x}（合口味的菜 ×1.5，计入年度上限）·已请 {n} 顿",
+  1
+ ],
+ [
+  "Khẩu vị: {x} (món hợp ý ×1,5 trong trần năm) · món đầu tiên: {d} (năm {y}) · đã mời {n} bữa",
+  "Taste: {x} (favorite dishes ×1.5 within the yearly cap) · first dish: {d} (year {y}) · {n} meals shared",
+  "口味：{x}（合口味的菜 ×1.5，计入年度上限）·第一道菜：{d}（第{y}年）·已请 {n} 顿",
+  1
+ ],
+ [
+  "Năm {y}: Sơn tặc tập kích, tổn thất {n} linh thạch.",
+  "Year {y}: Bandits raided; {n} spirit stones lost.",
+  "第{y}年：山贼来袭，损失{n}灵石。",
+  1
+ ],
+ [
+  "Sơn tặc tập kích, tổn thất {n} linh thạch.",
+  "Bandits raided; {n} spirit stones lost.",
+  "山贼来袭，损失{n}灵石。",
+  1
+ ],
+ [
+  "Tiên Duyên gặp lỗi ở thao tác này nên đã hoàn tác: {x} Mod vẫn chạy; vào Trung tâm Tiên Duyên để sao chép báo lỗi.",
+  "Tiên Duyên hit an error in this action, so it was undone: {x} The mod is still running; open the Tiên Duyên hub to copy the error report.",
+  "仙缘在此操作中出错，已撤销：{x} 模组仍在运行；请到仙缘中心复制错误报告。",
+  1
+ ],
+ [
+  "Game đang tạm tắt Tiên Duyên vì lỗi nên mọi nút của mod không có tác dụng. Bấm Sao chép báo lỗi bên dưới, rồi tải lại trang để bật lại.",
+  "The game has paused Tiên Duyên because of an error, so none of its buttons work. Press Copy error report below, then reload the page to turn it back on.",
+  "游戏因错误暂停了仙缘，模组按钮暂时无效。请点击下方“复制错误报告”，然后刷新页面重新启用。",
+  0
+ ],
+ [
+  "Gợi ý công pháp",
+  "Technique suggestions",
+  "功法推荐",
+  0
+ ],
+ [
+  "Bình Chọn",
+  "Polls",
+  "投票",
+  0
+ ],
+ [
+  "Cập nhật",
+  "Updates",
+  "更新",
+  0
+ ],
+ [
+  "Cần Tín Nhiệm {n}, cao nhất đang {m}.",
+  "Needs Trust {n}, your highest is {m}.",
+  "需要信任 {n}，目前最高 {m}。",
+  1
+ ],
+ [
+  "Cần Thân thiết {n}, cao nhất đang {m}.",
+  "Needs Closeness {n}, your highest is {m}.",
+  "需要亲密 {n}，目前最高 {m}。",
+  1
+ ],
+ [
+  "Game chỉ nạp {a}/{b} vật phẩm của Tiên Duyên.",
+  "The game loaded only {a}/{b} of Tiên Duyên's items.",
+  "游戏只加载了仙缘物品中的 {a}/{b}。",
+  1
+ ],
+ [
+  "Vì vậy đan phương, đan dược, linh thiện của mod bị thiếu. Thường do một mod khác bị lỗi hoặc trùng vật phẩm, hoặc do bản game và bản mod không khớp.",
+  "So the mod's recipes, pills and dishes are missing. This usually means another mod has an error or reuses an item, or the game and mod versions do not match.",
+  "因此模组的丹方、丹药与灵膳缺失。通常是其他模组出错或物品重复，或游戏与模组版本不匹配。",
+  0
+ ],
+ [
+  "Lưu save trước: Cấu hình → Tiến trình → Lưu. Game có hỏi gỡ nội dung mod thì đừng đồng ý.",
+  "Save first: Settings → Progress → Save. If the game asks to remove mod content, do not agree.",
+  "请先保存：设置 → 进度 → 保存。若游戏询问是否移除模组内容，请不要同意。",
+  0
+ ],
+ [
+  "Cập nhật game và Tiên Duyên lên bản mới nhất.",
+  "Update both the game and Tiên Duyên.",
+  "将游戏与仙缘更新到最新版本。",
+  0
+ ],
+ [
+  "Mở Cấu hình → Mods, đưa Tiên Duyên lên đầu danh sách, rồi tải lại trang.",
+  "Open Settings → Mods, move Tiên Duyên to the top, then reload the page.",
+  "打开设置 → 模组，将仙缘移到最上方，然后刷新页面。",
+  0
+ ],
+ [
+  "Vẫn thiếu thì tắt hết mod khác và tải lại. Đủ lại rồi thì bật từng mod để tìm mod gây lỗi.",
+  "Still missing? Turn off all other mods and reload. Once it is complete, enable them one by one to find the culprit.",
+  "仍然缺失则关闭其他所有模组并刷新。恢复后逐个启用，找出出错的模组。",
+  0
+ ],
+ [
+  "Không được nữa thì vào Tổng quan của Trung tâm, bấm Sao chép báo lỗi rồi gửi tác giả.",
+  "If that fails, open the hub Overview, press Copy error report and send it to the author.",
+  "若仍不行，请到中心的总览页点击“复制错误报告”并发给作者。",
+  0
+ ],
+ [
+  "Báo lỗi có ghi bản game, bản mod và các mod đang bật.",
+  "The report lists the game version, mod version and enabled mods.",
+  "报告包含游戏版本、模组版本与已启用的模组。",
+  0
+ ]
+]

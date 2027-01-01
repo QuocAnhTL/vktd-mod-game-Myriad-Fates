@@ -154,6 +154,7 @@ const vktI18n = (() => {
       shortMap = new Map(shorts);
       try { shortRe = new RegExp('(?<![\\p{L}\\p{N}])(?:' + shorts.map(([k]) => escRe(k)).join('|') + ')(?![\\p{L}\\p{N}])', 'gu'); } catch (_) { shortRe = null; }
     }
+    for (const [vi, to] of speciesRows) if (!ovr[vi]) exact.set(vi, to);
     templates.sort((a, b) => b.lit - a.lit);
     frags.sort((a, b) => b[0].length - a[0].length);
     // Chỉ mục theo từ đầu của mảnh: câu chỉ thử các mảnh có từ đầu xuất hiện trong câu.
@@ -190,6 +191,41 @@ const vktI18n = (() => {
     };
     nameDirty = true;
     try { tt.subscribe?.(() => { nameDirty = true; }); } catch (_) { people = null; }
+  }
+  // RC104: tên loài. Mod và nhật ký cũ trong save gọi tên tiếng Việt, còn màn hình game gọi tên đã dịch (Ly Long → Chi Dragon).
+  // tuTien.yaml(mã) luôn cho tên gốc tiếng Việt, content cho tên đang hiện, nên ghép được mọi loài và tự theo khi game đổi bản dịch.
+  let speciesRows = [], speciesIdx = new Map();
+  function useSpecies(tt) {
+    const api = typeof window !== 'undefined' ? window.tuTien : null, ids = [];
+    if (lang === 'vi' || typeof api?.yaml !== 'function' || typeof tt?.content?.enemies?.forEach !== 'function') return;
+    tt.content.enemies.forEach((v, id) => { if (v?.loai === 'yeu_thu' && typeof v.ten === 'string' && typeof id === 'string') ids.push([id, v.ten]); });
+    const found = new Map();
+    const step = () => { // chia nhỏ để không giữ máy lúc mở game
+      for (const [id, to] of ids.splice(0, 40)) {
+        try {
+          const vi = /^\s+ten:\s*(.+?)\s*$/m.exec(String(api.yaml(id) || ''))?.[1].replace(/^(['"])(.*)\1$/, '$2');
+          if (vi && vi !== to && !found.has(vi)) found.set(vi, to);
+        } catch (_) { /* mã lạ: bỏ qua */ }
+      }
+      if (ids.length) { setTimeout(step, 0); return; }
+      speciesRows = [...found]; speciesIdx = new Map(); maps = null;
+      for (const [vi, to] of speciesRows) {
+        const w = firstWord(vi); if (!w || !vi.includes(' ')) continue;
+        if (!speciesIdx.has(w)) speciesIdx.set(w, []);
+        speciesIdx.get(w).push({vi, to, re: null});
+      }
+      for (const row of speciesIdx.values()) row.sort((a, b) => b.vi.length - a.vi.length);
+    };
+    setTimeout(step, 0);
+  }
+  function speciesIn(text) {
+    if (!speciesIdx.size) return text;
+    let out = text;
+    for (const w of new Set(text.split(SPLIT))) for (const x of speciesIdx.get(w) || []) if (out.includes(x.vi)) {
+      x.re ??= new RegExp('(?<![\\p{L}\\p{N}])' + escRe(x.vi) + '(?![\\p{L}\\p{N}]| \\p{Lu})', 'gu'); // không đụng "Ly Long" trong "Ly Long Triều Tức Quyết"
+      out = out.replace(x.re, () => x.to);
+    }
+    return out;
   }
   function readNames() {
     nameDirty = false;
@@ -245,7 +281,8 @@ const vktI18n = (() => {
     const hit = exact.get(core);
     if (hit !== undefined) return m[1] + hit + m[3];
     if (depth === 0 && people) { const t = named(core); if (t !== core) { core = t; text = m[1] + core + m[3]; } }
-    if (!DIACRITIC.test(core) || neg.has(core)) return text;
+    if (!DIACRITIC.test(core)) return speciesIn(text); // "Ly Long" không có dấu
+    if (neg.has(core)) return text;
     if (depth < 3) for (const t of templates) {
       if (!core.includes(t.anchor)) continue;
       const r = t.re.exec(core);
@@ -275,6 +312,7 @@ const vktI18n = (() => {
       const words = out.split(NOT_LETTER).filter(Boolean), viet = words.filter(w => DIACRITIC.test(w)).length;
       if (viet >= 8 && viet * 2 > words.length) { changed = false; out = text; }
     }
+    const kinds = speciesIn(out); if (kinds !== out) { out = kinds; changed = true; }
     if (!changed) { if (neg.size > 6000) neg.clear(); neg.add(core); }
     return out;
   }
@@ -334,6 +372,8 @@ const vktI18n = (() => {
   }
 
   // Đăng ký với cơ chế dịch chính thức (chạy ở pha boot).
+  // RC104: chữ game đã có bản dịch chính thức (đối chiếu 0.3.7d). Gửi kèm thì mod đè lên chữ trên màn hình của game ("Sect Lord" thành "Sect Master").
+  const GAME_OWN = new Set(["Đóng", "Tất cả", "Bật", "Đã mất", "Kết giao", "Phòng thủ", "Linh điền", "Tàng Kinh Các", "Hộ pháp", "Tông", "tông", "nhà", "Công trình", "Đổi tên", "Rút", "Từ chối", "Thế lực", "Tuyên chiến", "Tắt", "chưa chọn", "Tự động", "Người nhà", "Uy danh", "Trả tự do", "Chữa thương", "Danh vọng", "Khách khanh", "Sản nghiệp", "Nghị sự", "Tông Chủ", "Gia Chủ", "Tỏ lòng", "Ngỏ ý"]);
   function registerBoot(mod) {
     try {
       ensureData();
@@ -343,7 +383,7 @@ const vktI18n = (() => {
         const idx = uiIdx(L), cidx = L === 'zh' ? 5 : 4;
         const ui = {};
         for (const row of data.u) {
-          if (row[3] === 1 || /^\s|\s$/.test(row[0]) || row[0].length < 2) continue;
+          if (row[3] === 1 || /^\s|\s$/.test(row[0]) || row[0].length < 2 || GAME_OWN.has(row[0])) continue;
           const tr = ovr[L][row[0].trim()] ?? row[idx];
           if (tr && tr !== row[0]) { ui[row[0]] = L === 'zh' ? tr.trim() : tr; nUi++; }
         }
@@ -490,7 +530,7 @@ const vktI18n = (() => {
     draw();
   }
 
-  return {lang: () => (lang === 'vi' ? detectLang() : lang), active: () => lang !== 'vi', tx, start, usePeople, nameOf, observe, registerBoot, mountPanel, T,
+  return {lang: () => (lang === 'vi' ? detectLang() : lang), active: () => lang !== 'vi', tx, start, usePeople, useSpecies, nameOf, observe, registerBoot, mountPanel, T,
     exportOverrides: () => readOvr(), _rows: rows};
 })();
 if (typeof window !== 'undefined') window.vktI18n = vktI18n;

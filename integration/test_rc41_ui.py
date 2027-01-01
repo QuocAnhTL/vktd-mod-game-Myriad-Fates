@@ -44,7 +44,7 @@ with sync_playwright() as p:
     assert not page.locator('.window').is_visible(), 'drag must not open the mod'
     moved=launcher.bounding_box();assert abs(moved['x']-278)<3 and abs(moved['y']-228)<3,moved
     saved=page.evaluate("JSON.parse(localStorage.getItem('vkt-tien-duyen:hub-ui:v1')).fabPos");assert 0<saved['x']<1 and 0<saved['y']<1
-    page.add_script_tag(content='const vkt99Text=(s)=>s;'+(r/'polls.js.part').read_text()+'\n'+(r/'rc39_hub.js.part').read_text()+'\ninstallVkt39Hub(tt,mod,panels);');after=launcher.bounding_box();assert abs(after['x']-moved['x'])<2 and abs(after['y']-moved['y'])<2,(after,moved)
+    page.add_script_tag(content='const vkt99Text=(s)=>s;'+(r/'polls.js.part').read_text()+'\n'+(r/'tu_lam_mod.js.part').read_text()+'\n'+(r/'rc39_hub.js.part').read_text()+'\ninstallVkt39Hub(tt,mod,panels);');after=launcher.bounding_box();assert abs(after['x']-moved['x'])<2 and abs(after['y']-moved['y'])<2,(after,moved)
     page.set_viewport_size({'width':390,'height':844});b=launcher.bounding_box();assert 0<=b['x'] and b['x']+b['width']<=391 and 0<=b['y'] and b['y']+b['height']<=845,b
     launcher.click();assert page.locator('.window').is_visible()
     page.get_by_role('button',name='Chủ đề và cỡ giao diện').click();page.get_by_role('button',name='Đặt lại giao diện').click();page.keyboard.press('Escape');page.keyboard.press('Escape');assert launcher.evaluate('(e)=>e.style.right')=='16px';assert page.evaluate("JSON.parse(localStorage.getItem('vkt-tien-duyen:hub-ui:v1')).fabPos") is None

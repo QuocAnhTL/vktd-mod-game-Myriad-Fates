@@ -1,11 +1,14 @@
 {
   "schema": 1,
   "id": "van_kiep_tien_tai",
-  "version": "2.0.0-beta.2-rc.103",
+  "version": "2.0.0-beta.2-rc.104",
   "released": "2027-01-01",
   "min_game": "0.3.3",
-  "notes": "Sửa lỗi gõ chữ trong Trung tâm bị hiểu thành phím tắt. Bỏ bốn truyện cũ, quà nhận theo Tín Nhiệm. Mod con có trang riêng trong Trung tâm.",
+  "notes": "Báo đúng khi Tàng Phương Các trống, tên linh thú đúng tên game khi chơi tiếng Anh, sửa gõ chữ bị hiểu thành phím tắt, trang Tự làm mod con.",
   "changelog": [
+    "Tàng Phương Các trống: mod báo đúng nguyên nhân khi game không nạp vật phẩm của mod, và chỉ cách xử lý.",
+    "Chơi tiếng Anh, tiếng Trung: gọi linh thú đúng tên trong game, dịch thêm các câu còn sót.",
+    "Trang Tự làm mod con trong Trung tâm: chép sẵn lời nhờ AI, link công cụ. Mod con cho linh thú tặng món đồ riêng mà không phải viết mã.",
     "Sửa lỗi: gõ chữ vào ô tìm trong Trung tâm Tiên Duyên thì mở nhầm màn khác của game (máy tính).",
     "Mod con của Tiên Duyên có trang riêng trong Trung tâm. Có hướng dẫn và mẫu cho người muốn tự làm.",
     "Bỏ bốn truyện cũ của Hỏa Lân, Huyền Quy, Hỏa Loan, Thanh Loan. Quà vẫn còn: Tín Nhiệm 60 là nhận được. Save cũ không ảnh hưởng.",
@@ -22,8 +25,8 @@
   "packages": {
     "install": {
       "url": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/tien_duyen_cai_dat.zip",
-      "size": 20064545,
-      "sha256": "07bb1a90ccd59872a8c3b91f31ebd98f92213422e918d55eea9ff8d6ca18b49f"
+      "size": 20077957,
+      "sha256": "3cbe433dc2c5f5ba1c7751f4827de0faac0855a94e53c623f782530b3a056046"
     }
   },
   "previous": []

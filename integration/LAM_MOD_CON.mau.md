@@ -57,6 +57,7 @@ Gọi một lần trong `ready`. Trả về `{ ok, errors }`. Phần nào sai th
 | `description` | | một câu giới thiệu |
 | `pages` | | trang trong Trung tâm: `{ id, name, icon, desc, mount(el) }`, tối đa 6. `id` chữ thường không dấu, từ 2 ký tự |
 | `menu` | | nút ở Tiên Tài · Tất cả → 🧩 Mod con: `{ id, title, description, action }`, tối đa 8. `action` là tên đã gọi `mod.addAction` trong `boot` |
+| `gifts` | | quà linh thú tặng, không phải viết mã: `{ item, bond }` hoặc `{ item, trust }`, thêm `from`, `note` nếu cần; tối đa 12 (mục 4) |
 | `species` | | loài linh thú mới có tranh và tương tác riêng (mục 4) |
 | `stories` | | chuyện kể sau Song Tu (mục 4) |
 | `residence` | | lời kể ở Linh Cư cho loài của mod con (mục 4) |
@@ -83,6 +84,15 @@ Gọi một lần trong `ready`. Trả về `{ ok, errors }`. Phần nào sai th
 **Thêm việc làm đổi save (tặng quà, ghi chép, luyện tập):** viết `mod.addAction` trong `boot`, rồi gọi từ nút trong trang bằng `tt.game.modAction(ID, 'ten_lenh', {...})`. Dữ liệu của bạn lưu bằng `h.setData`, đọc lại ở `run.modData.<id mod>`.
 
 **Thêm vật phẩm, sự kiện, đan phương, yêu thú:** đặt YAML trong `content/`, mã theo dạng `item.<id mod>_ten`, `ev.<id mod>_ten`, `enemy.<id mod>_ten`. Nội dung của bạn được dùng lại vật phẩm Tiên Duyên ở mục 5, ví dụ sự kiện thưởng `item.van_kiep_tien_tai_hoa_hinh_thao`. Muốn mẫu từng loại mục: vào game, F12 → Console, gõ `tuTien.yaml.find('tên')` rồi `copy(tuTien.yaml('<mã>'))`.
+
+**Món đồ do linh thú tặng:** khai vật phẩm trong `content/`, rồi thêm `gifts`. Tiên Duyên tự dựng trang nhận quà, kiểm điều kiện, mỗi kiếp cho một lần. Cần Tiên Duyên RC104 trở lên.
+```js
+gifts: [
+  { item: 'item.mod_cua_toi_ngoc_boi', bond: 60 },                                         // linh thú nào thân thiết 60 cũng tặng
+  { item: 'item.mod_cua_toi_long_chau', trust: 80, from: ['enemy.ly_long'], note: 'Vớt dưới đáy Long Đàm.' },   // chỉ Ly Long, Tín Nhiệm 80
+]
+```
+`item` phải là vật phẩm của chính mod con. Linh thú dùng `bond` (thân thiết), ngự thú dùng `trust` (Tín Nhiệm).
 
 **Thêm loài linh thú có tranh và tương tác:** khai yêu thú trong `content/`, rồi thêm vào `species`:
 ```js
@@ -129,6 +139,7 @@ Dùng mã này trong YAML của mod con (phần thưởng, điều kiện, nguy�
 | `registerMod` không có | Tiên Duyên cũ hơn RC103, cập nhật Tiên Duyên |
 | `errors` ghi "đã đăng ký rồi" | `registerMod` chỉ gọi một lần |
 | Bấm nút trong menu không thấy gì | `action` phải trùng tên trong `mod.addAction`, khai ở `boot` |
+| Trang quà ghi "Vật phẩm chưa nạp được" | Mã trong `gifts` khác mã trong `content/`, hoặc YAML viết khóa tiếng Anh mà `mod.yaml` thiếu `content_keys: en` |
 | Chữ trong trang bị tự dịch sai khi chơi tiếng Anh | Thêm thuộc tính `data-vkt-skip` vào phần tử đó |
 
 ## 8. Mẫu đầy đủ: Sổ Tay Linh Thú
@@ -144,10 +155,42 @@ Trang xem độ thân và ghi chú từng linh thú. Tải: `mau_mod_con/so_tay_
 {{MAU_JS}}
 ```
 
-## 9. Lời nhờ AI soạn sẵn
+### Mẫu thứ hai: Quà Linh Thú
+Một món đồ, linh thú thân thiết 60 thì tặng. Khóa YAML viết tiếng Anh, giống tệp Item Forge xuất ra.
+
+`mod.yaml`
+```yaml
+{{MAU2_YAML}}
+```
+
+`content/items/nguyet_nha_boi.yaml`
+```yaml
+{{MAU2_ITEM}}
+```
+
+`main.js`
+```js
+{{MAU2_JS}}
+```
+
+## 9. Làm món đồ không cần viết YAML: Item Forge
+[Item Forge](https://item-forge.somnanglong.workers.dev/) là trang của người khác, không thuộc Tiên Duyên. Trang này cho chọn loại, bậc, chỉ số, icon của pháp khí, bảo vật, công pháp rồi xuất ra một mod `.zip`. Biến nó thành mod con:
+
+1. Trên trang, đặt **Mod id** riêng, làm món đồ, bấm **Xuất mod (.zip)** rồi giải nén.
+2. Mở `mod.yaml`, thêm dòng `requires: [van_kiep_tien_tai]`. Giữ nguyên dòng `content_keys: en`.
+3. Mở `main.js`, dán vào **đầu tệp**, thay mã mod và mã món đồ của bạn:
+```js
+window.vktTienTaiFramework?.registerMod({ modId: 'mod_cua_toi', name: 'Mod Của Tôi', version: '1.0.0',
+  gifts: [{ item: 'item.mod_cua_toi_ngoc_boi', bond: 60 }] });
+```
+4. Nén lại rồi cài. Trong Trung tâm Tiên Duyên có trang **Quà linh thú**.
+
+Mod của Item Forge còn có bảng riêng để nhận thẳng món đồ. Muốn người chơi chỉ nhận được từ linh thú thì dùng mẫu Quà Linh Thú ở mục 8, chép tệp trong `content/items/` và `img/` sang, rồi sửa phần đầu mã vật phẩm theo mã mod mới.
+
+## 10. Lời nhờ AI soạn sẵn
 Gửi AI gói Tiên Duyên (hoặc riêng tệp này) kèm câu dưới, thay phần trong ngoặc:
 
 > Đọc LAM_MOD_CON.md. Làm cho tôi một mod con của Vạn Kiếp · Tiên Duyên, mã `[ma_mod]`, tên "[Tên mod]". Tính năng: [mô tả]. Lấy Sổ Tay Linh Thú ở mục 8 làm khung, chỉ dùng các hàm có trong tài liệu, trả về mod.yaml và main.js đủ để nén thành zip.
 
 ## English summary
-Tiên Duyên is a base mod. A child mod is a separate mod with `requires: [van_kiep_tien_tai]` that calls `window.vktTienTaiFramework.registerMod({ modId, name, version, pages, menu, species, stories, residence })` in `ready`; it returns `{ ok, errors }`. `pages[].mount(el)` renders inside the Tiên Duyên hub (shadow DOM). `pets(run?)` returns read-only copies of the player's beasts. Write only your own data with `h.setData` inside `mod.addAction`. Section 8 is a complete working example. If you want a standalone mod, follow the game's own modding docs instead.
+Tiên Duyên is a base mod. A child mod is a separate mod with `requires: [van_kiep_tien_tai]` that calls `window.vktTienTaiFramework.registerMod({ modId, name, version, pages, menu, gifts, species, stories, residence })` in `ready`; it returns `{ ok, errors }`. `pages[].mount(el)` renders inside the Tiên Duyên hub (shadow DOM). `pets(run?)` returns read-only copies of the player's beasts. `gifts` lets a player's beast hand over your own item once it is close enough, with no code; this also works for items exported from Item Forge (section 9). Write only your own data with `h.setData` inside `mod.addAction`. Section 8 has two complete working examples. If you want a standalone mod, follow the game's own modding docs instead.

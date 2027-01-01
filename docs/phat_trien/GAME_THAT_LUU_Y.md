@@ -67,3 +67,10 @@ Khung giả lập `integration/khung_gia_lap.cjs` đã sửa theo bảng này. T
 - Gói mod có thêm tệp `.md` ở gốc vẫn cài bình thường.
 - `requires` chạy đúng: mod con nạp sau Tiên Duyên, gọi `window.vktTienTaiFramework` được ngay trong `ready`.
 - Cài mod mới bằng link thì game hỏi xác nhận một lần; cập nhật mod đã có thì không hỏi.
+
+## RC104 (0.3.7d, 01/01/2027)
+- `tuTien.yaml(mã)` luôn trả tên gốc tiếng Việt ở mọi ngôn ngữ; `tuTien.content` trả tên đang hiện. Ghép hai cái là có bảng tên. Đọc cả 725 mục mất khoảng 145 ms.
+- `localStorage['tu-tien:mods.check']` = `{key, broken, entries}`: game ghi kết quả kiểm nội dung cho bộ mod đang bật, không kiểm lại tới khi đổi bộ mod hoặc bản game. Chỉ đọc.
+- `?lang=en|zh|vi` ở địa chỉ đổi ngôn ngữ cho lần mở đó. `?nomods` hiện hộp Thiếu mod: **đừng bấm gỡ nội dung**.
+- Chữ giao diện chính thức nằm ở `assets/lang-en-*.json`, khóa `/content/_ui.yaml`. Mod gửi `addUiStrings` trùng khóa thì đè lên chữ của game.
+- Vật phẩm của mod con viết khóa tiếng Anh với `content_keys: en` nạp được.

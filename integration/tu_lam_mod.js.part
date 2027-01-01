@@ -1,0 +1,47 @@
+// RC104: trang "Tự làm mod con". Có ô viết ý tưởng rồi chép thành lời nhờ AI, và link công cụ. Link ghi cứng trong mã,
+// mod chỉ mở trang khi người chơi bấm, không tải hay gửi gì.
+const vktMaker=(()=>{
+  const t=vkt99Text,repo='https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates',raw='https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/';
+  const GUIDE=raw+'LAM_MOD_CON.md';
+  const menu=()=>({id:'maker',name:t('Tự làm mod con','Make a child mod','自制子模组'),icon:'✎',desc:t('Nhờ AI làm mod con cho Tiên Duyên, công cụ làm vật phẩm và chiêu thức','Ask an AI to build a child mod; tools for items and skill effects','让AI制作仙缘子模组；物品与招式工具'),panel:'tu_lam_mod'});
+  const links=()=>[
+    {name:t('Hướng dẫn làm mod con','Child mod guide','子模组指南'),url:repo+'/blob/main/LAM_MOD_CON.md',own:true,
+      desc:t('Cách làm từng bước, mã mẫu, danh sách vật phẩm dùng lại được.','Step by step, sample code and reusable items (Vietnamese, with an English summary).','分步说明、示例代码与可复用物品（越南语，附英文摘要）。')},
+    {name:t('Mod con mẫu','Sample child mods','子模组示例'),url:repo+'/tree/main/mau_mod_con',own:true,
+      desc:t('Sổ Tay Linh Thú và Quà Linh Thú: tải về, đổi tên, sửa thành của bạn.','Beast Notebook and Beast Gifts: download, rename and make them yours.','灵兽手册与灵兽赠礼：下载、改名、改成你自己的。')},
+    {name:'Item Forge',url:'https://item-forge.somnanglong.workers.dev/',
+      desc:t('Làm pháp khí, bảo vật, công pháp bằng cách bấm chọn, xuất ra mod .zip. Thêm vài dòng là linh thú tặng được món đó: xem mục 9 trong hướng dẫn.','Build artifacts, treasures and techniques by clicking, then export a mod .zip. A few extra lines let your beast hand it over: see section 9 of the guide.','点选制作法器、宝物、功法并导出模组 .zip。再加几行即可由灵兽赠送：见指南第9节。')},
+    {name:t('Xưởng Chiêu Thức','Skill Effect Workshop','招式工坊'),url:'https://makeff.aeoc.cloud/',
+      desc:t('Vẽ hiệu ứng chiêu cho mod Quỷ Cốc Dị Dung, hiện nhận chiêu gốc phẩm 7 và 8 của game. Không xuất ra mod con.','Draw skill effects for the Guigu Visuals mod, currently for the game\'s own grade 7 and 8 skills. It does not export a child mod.','为“鬼谷异容”模组绘制招式特效，目前仅接受游戏原有的七、八品招式，不能导出子模组。')},
+  ];
+  const copy=async(text,box)=>{try{await navigator.clipboard.writeText(text);return true;}catch{}try{box.hidden=false;box.value=text;box.focus();box.select();return document.execCommand('copy');}catch{return false;}};
+  function prompt(idea){
+    return [t('Làm cho tôi một mod con của mod "Vạn Kiếp · Tiên Duyên" (game Vạn Kiếp Tu Tiên).','Build me a child mod for the mod "Vạn Kiếp · Tiên Duyên" (game Myriad Fates: Path to Immortality).','请为模组“Vạn Kiếp · Tiên Duyên”（游戏《万劫修仙》）制作一个子模组。'),
+      t('Đọc hướng dẫn trước: ','Read the guide first: ','请先阅读指南：')+GUIDE+t(' (không mở được link thì bảo tôi gửi tệp LAM_MOD_CON.md, tệp này nằm trong gói cài Tiên Duyên).',' (if you cannot open it, ask me for LAM_MOD_CON.md, which is inside the Tiên Duyên package).','（如果无法打开，请让我发送 LAM_MOD_CON.md，它就在仙缘安装包里）。'),
+      t('Ý tưởng: ','Idea: ','想法：')+(idea||t('hãy hỏi tôi muốn làm gì, mỗi lần một câu','ask me what I want, one question at a time','请一次一个问题地询问我的需求')),
+      t('Yêu cầu: mod riêng, mã mod mới, có requires: [van_kiep_tien_tai]; chỉ dùng các hàm có trong hướng dẫn; trả về đủ mod.yaml, main.js và tệp trong content/ nếu có, rồi chỉ tôi cách nén thành .zip và cài.',
+        'Requirements: a separate mod with a new mod id and requires: [van_kiep_tien_tai]; use only the functions in the guide; return complete mod.yaml, main.js and any files in content/, then tell me how to zip and install it.',
+        '要求：独立模组，使用新的模组ID，并包含 requires: [van_kiep_tien_tai]；只使用指南中的函数；返回完整的 mod.yaml、main.js 以及 content/ 中的文件，并说明如何打包成 .zip 并安装。')].join('\n');
+  }
+  function mount(el){
+    const add=(at,tag,txt,css)=>{const n=document.createElement(tag);if(txt)n.textContent=txt;if(css)n.style.cssText=css;at.append(n);return n;};
+    const card='padding:12px 14px;border:1px solid var(--td-line,#ac9c86);border-radius:9px;background:var(--td-card,transparent);margin:0 0 10px;overflow-wrap:anywhere',muted='color:var(--td-muted,#6b6558)',
+      main='display:inline-flex;align-items:center;min-height:42px;padding:6px 18px;border:0;border-radius:8px;background:var(--td-accent,#87342a);color:#fff6e9;font-weight:700;text-decoration:none',field='width:100%;padding:9px;border:1px solid var(--td-line,#ac9c86);border-radius:7px;background:var(--td-bg,transparent);color:inherit;font:inherit';
+    const ai=add(el,'div','',card);add(ai,'strong',t('Nhờ AI làm','Ask an AI','请AI制作'),'font-size:15px');
+    add(ai,'p',t('Viết ý tưởng, bấm chép, dán vào ChatGPT, Claude hay Gemini. Mod con cần cài kèm Tiên Duyên.','Write your idea, copy, then paste into ChatGPT, Claude or Gemini. A child mod needs Tiên Duyên installed.','写下想法，点击复制，粘贴到 ChatGPT、Claude 或 Gemini。子模组需与仙缘一同安装。'),'margin:6px 0 9px;line-height:1.5');
+    const idea=add(ai,'textarea','',field+';min-height:76px;resize:vertical');idea.maxLength=800;idea.setAttribute('data-vkt-skip','');
+    idea.placeholder=t('Ví dụ: linh thú thân thiết thì mỗi mùa mang về một món quà','For example: a close beast brings back a gift every season','例如：亲密的灵兽每季带回一份礼物');idea.setAttribute('aria-label',t('Ý tưởng mod của bạn','Your mod idea','你的模组想法'));
+    const row=add(ai,'div','','display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:9px'),go=add(row,'button',t('Chép lời nhờ AI','Copy the AI request','复制给AI的请求'),main),say=add(row,'small','',muted);go.type='button';
+    const out=add(ai,'textarea','',field+';min-height:120px;margin-top:9px');out.readOnly=true;out.hidden=true;out.setAttribute('data-vkt-skip','');
+    go.onclick=async()=>{const ok=await copy(prompt(idea.value.trim()),out);say.textContent=ok?t('Đã chép.','Copied.','已复制。'):t('Không chép tự động được. Chọn hết chữ trong ô dưới rồi chép.','Could not copy. Select the text below and copy it.','无法自动复制，请手动选择下方文字复制。');};
+    add(el,'h3',t('Công cụ','Tools','工具'),'margin:16px 0 9px;font-size:15px');
+    for(const x of links()){
+      const c=add(el,'div','',card);add(c,'strong',x.name);if(!x.own)add(c,'small',' · '+t('trang của người khác','third-party site','第三方网站'),muted);
+      add(c,'p',x.desc,'margin:5px 0 9px;line-height:1.5');const r=add(c,'div','','display:flex;flex-wrap:wrap;gap:8px;align-items:center'),a=add(r,'a',t('Mở trang','Open','打开')+' ↗',main);
+      a.href=x.url;a.target='_blank';a.rel='noopener noreferrer';a.referrerPolicy='no-referrer';
+      const b=add(r,'button',t('Sao chép link','Copy link','复制链接'),'min-height:42px'),hid=add(c,'textarea','',field+';margin-top:8px');hid.hidden=true;hid.readOnly=true;b.type='button';
+      b.onclick=async()=>{b.textContent=await copy(x.url,hid)?t('Đã sao chép','Copied','已复制'):t('Chép link bên dưới','Copy the link below','请复制下方链接');};
+    }
+  }
+  return {menu,mount,prompt,links};
+})();

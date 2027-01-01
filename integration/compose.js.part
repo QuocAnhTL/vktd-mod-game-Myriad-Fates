@@ -390,9 +390,10 @@
       id: 'ban_dich_rc48', title: 'Bản dịch', fab: false,
       mount(el) { vktI18n.mountPanel(el, tt); }
     });
+    step('Tự làm mod con',()=>parent.ui.addPanel({id:'tu_lam_mod',title:vktMaker.menu().name,fab:false,mount:vktMaker.mount}));
     step('Bình Chọn',()=>parent.ui.addPanel({id:'binh_chon',title:vktPolls.menu().name,fab:false,mount:vktPolls.mount}));
     step('Cập nhật', () => vktUpdateAutoCheck(tt, mod));
-    step('Bản dịch', () => { vktI18n.start(); vktI18n.usePeople(tt); });
+    step('Bản dịch', () => { vktI18n.start(); vktI18n.usePeople(tt); vktI18n.useSpecies(tt); });
     installVkt39Hub(tt, mod, defs);
     vktAlive.check(tt);
     vktBeat.start(tt);

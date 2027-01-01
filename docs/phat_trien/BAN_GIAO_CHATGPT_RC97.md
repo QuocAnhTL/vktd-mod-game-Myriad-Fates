@@ -1,4 +1,4 @@
-# Bàn giao cho ChatGPT · nền RC103 (01/01/2027, game 0.3.7d)
+# Bàn giao cho ChatGPT · nền RC104 (01/01/2027, game 0.3.7d)
 
 Gói này là mã nguồn đầy đủ của mod **Vạn Kiếp · Tiên Duyên** (`van_kiep_tien_tai`), trùng nhánh `main` trên GitHub `QuocAnhTL/vktd-mod-game-Myriad-Fates`. ChatGPT làm một số phần, gửi lại phần đã đổi, Claude ghép, tối ưu, thử trong game thật rồi phát hành.
 
@@ -16,13 +16,15 @@ Gói này là mã nguồn đầy đủ của mod **Vạn Kiếp · Tiên Duyên*
 ## 2. Các phần có thể nhận
 Chủ mod chọn phần nào thì làm phần đó. Xếp theo phiếu khảo sát 20 người (29/12).
 
+> **Đã xong (RC104):** `gifts` trong cổng mod con 1.4.0, trang Tự làm mod con (`tu_lam_mod.js.part`), tên loài lấy từ game (`useSpecies` trong `i18n.js.part`), báo khi game bỏ vật phẩm (`vktContent` trong `notice.js.part`). Thêm câu hiện cho người chơi thì thêm dòng dịch EN, ZH vào `docs/dich_thuat/bo_sung_rcNN.json`; câu mẫu không để hai biến sát nhau và không để câu quá chung (`{x} tháng {n}` từng dịch nhầm nhật ký của game).
+>
 > **Đã xong (RC103):** cổng mod con 1.3.0 (`registerMod`, trang riêng trong Trung tâm, `pets()`), ghi chú cho AI ở đầu `main.js`, `AGENTS.md`, `LAM_MOD_CON.md`. Các ghi chú đó dành cho người làm mod con, không áp dụng khi sửa chính Tiên Duyên. Sửa chữ ở `integration/ghi_chu_mod_con.txt` và `integration/LAM_MOD_CON.mau.md`, không sửa thẳng tệp dựng ra. Đóng gói cài phải kèm `LAM_MOD_CON.md` và `AGENTS.md`. Đừng bỏ hay đổi tên hàm trong `window.vktTienTaiFramework`: mod con của người khác đang gọi.
 >
 > **Đã xong (RC102):** xóa hẳn bốn truyện truyền thừa cũ (Hỏa Lân, Huyền Quy, Hỏa Loan, Thanh Loan), đừng thêm lại. Quà nhận theo Tín Nhiệm 60, xem `VKT_LEGACY_BEASTS` trong `base.js.part`. Khóa save `…StoryV1` vẫn giữ để đọc save cũ. Xóa tính năng thì ghi câu dịch cần bỏ vào `docs/dich_thuat/bo_rcNN.json`.
 >
 > **Đã xong (RC101):** Ngự Trù là thẻ trong cửa sổ Luyện chế, một giao diện bếp dùng chung (`mountKitchen` trong `am_thuc.js.part`). Muốn sửa bếp thì sửa ở đó, cả ba nơi đổi theo. Không gọi hàm có thể ném lỗi ở cấp module (lúc nạp mod): hỏng cả mod.
 >
-> **Đã xong (RC100):** Ngự Trù ở Nhân Vật, Tà Mạch tại chỗ, Bình Chọn, Tùy Chỉnh Tranh, Âm Dương Tạo Hóa Đan. **Lấy RC103 làm nền.** Claude đã sửa vài chỗ của gói này, đọc bảng ở mục 2 và 3 trong `KET_QUA_RC100.md` để khỏi lặp lại:
+> **Đã xong (RC100):** Ngự Trù ở Nhân Vật, Tà Mạch tại chỗ, Bình Chọn, Tùy Chỉnh Tranh, Âm Dương Tạo Hóa Đan. **Lấy RC104 làm nền.** Claude đã sửa vài chỗ của gói này, đọc bảng ở mục 2 và 3 trong `KET_QUA_RC100.md` để khỏi lặp lại:
 > - Đừng so thẳng mã bản đồ `run.banDo`: dùng `vktMap.same(a,b,slot)`.
 > - Nguyên liệu công thức phải có chỗ mua hoặc trồng. Tra `tag` và nơi xuất hiện trong gói mod mẫu trước khi chọn.
 > - Hỏi lại người chơi bằng `mod.ui.confirm`, không dùng `confirm()` của trình duyệt.

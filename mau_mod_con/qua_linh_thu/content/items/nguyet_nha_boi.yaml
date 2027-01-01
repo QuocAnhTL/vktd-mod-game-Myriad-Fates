@@ -1,0 +1,17 @@
+- id: item.qua_linh_thu_nguyet_nha_boi
+  name: Nguyệt Nha Bội
+  type: artifact
+  grade_level: 2
+  realm: 0
+  element:
+    - water
+  price: 70
+  shape:
+    - X
+  tag:
+    - artifact
+  spiritual_power: 0.7
+  passives:
+    concealment: 10
+  hint: Linh thú thân thiết ngậm về tặng bạn.
+  description: Mảnh ngọc hình trăng khuyết, còn in dấu răng nhỏ. Đeo vào thì khí tức lắng xuống như đêm.

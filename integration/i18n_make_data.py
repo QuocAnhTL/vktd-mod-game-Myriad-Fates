@@ -37,5 +37,9 @@ for fix in sorted(kit.glob('sua_noi_dung_rc*.json')):  # [tep, id, truong, vi, e
         i = idx.get((row[1], row[2]))
         if i is None: c.append(row)  # nội dung mới thêm sau khi bộ dịch chốt (RC84: thể chất hậu duệ)
         else: c[i] = row
+# RC104: gọi loài bằng đúng tên chính thức của bản game tiếng Anh (Ly Long → Chi Dragon), kể cả khi tên nằm giữa câu.
+for old, new in json.loads((kit / 'ten_chinh_thuc.json').read_text(encoding='utf-8'))['en']:
+    for r in u: r[1] = r[1].replace(old, new)
+    for r in c: r[4] = r[4].replace(old, new)
 (root / 'i18n_data.json').write_text(json.dumps({'u': u, 'c': c}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 print('ui', len(u), 'content', len(c))

@@ -167,7 +167,10 @@ const vktTangPhuong = (() => {
         list.append(card);
       }
       el.append(list);
-      if (!shown) el.append(e('p', 'Không có cuốn nào khớp bộ lọc.'));
+      // RC104: trống vì game không nạp vật phẩm của mod thì nói thẳng, đừng đổ cho bộ lọc.
+      const lost = vktContent.notice(tt);
+      if (lost) el.insertBefore(lost, el.firstChild);
+      if (!shown && !lost) el.append(e('p', 'Không có cuốn nào khớp bộ lọc.'));
       if (d.last) el.append(e('p', d.last, 'margin-top:8px;font-size:12px;opacity:.8'));
     };
     draw();

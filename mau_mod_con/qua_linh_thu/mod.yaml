@@ -1,0 +1,13 @@
+# Mod con mẫu thứ hai: món đồ riêng, linh thú đủ thân thì tặng. Hợp với món làm bằng Item Forge.
+# content_keys: en vì tệp vật phẩm viết khóa tiếng Anh, đúng kiểu Item Forge xuất ra.
+id: qua_linh_thu
+name: Quà Linh Thú
+version: 1.0.0
+api_version: 1
+author: Tên của bạn
+description: |
+  Mod con của Vạn Kiếp · Tiên Duyên (cần cài Tiên Duyên bản RC104 trở lên).
+  Linh thú thân với bạn sẽ tặng Nguyệt Nha Bội, mỗi kiếp một lần.
+requires: [van_kiep_tien_tai]
+content_keys: en
+script: main.js

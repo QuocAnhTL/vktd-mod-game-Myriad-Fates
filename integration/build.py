@@ -4,7 +4,9 @@ from pathlib import Path
 root = Path(__file__).resolve().parent
 VERSION = re.search(r"^version:\s*(\S+)", (root.parent / 'mod.yaml').read_text(encoding='utf-8'), re.M).group(1)
 parts = ["(function () {\n'use strict';\nlet readCustomNpcPortrait,mountCreationPill;\n"]
-parts.append((root/'notice.js.part').read_text(encoding='utf-8').replace('__VKT_VERSION__', VERSION))
+ITEM_IDS = [m for f in sorted((root.parent/'content'/'items').glob('*.yaml')) for m in re.findall(r'(?m)^- id:\s*(item\.\w+)', f.read_text(encoding='utf-8'))]
+assert len(ITEM_IDS) > 50 and len(set(ITEM_IDS)) == len(ITEM_IDS)
+parts.append((root/'notice.js.part').read_text(encoding='utf-8').replace('__VKT_VERSION__', VERSION).replace('__VKT_ITEM_IDS__', ' '.join(ITEM_IDS)))
 for name, variable, marker in [
     ('base','base','window.tuTienMods.push('),
     ('ta_mach','taMach','(window.tuTienMods ??= []).push('),
@@ -49,6 +51,7 @@ update_cfg = json.loads((root/'update_config.json').read_text(encoding='utf-8'))
 update_src = update_src.replace('__VKT_UPDATE_CONFIG__', json.dumps(update_cfg, ensure_ascii=False)).replace('__VKT_VERSION__', VERSION)
 parts.append(update_src)
 parts.append((root/'polls.js.part').read_text(encoding='utf-8'))
+parts.append((root/'tu_lam_mod.js.part').read_text(encoding='utf-8'))
 parts.append((root/'nghi_su.js.part').read_text(encoding='utf-8'))
 parts.append((root/'tang_phuong.js.part').read_text(encoding='utf-8'))
 parts.append((root/'goi_y_cong_phap.js.part').read_text(encoding='utf-8'))
@@ -81,9 +84,13 @@ def guide():
             rows.append((get('id'), get('ten')))
     assert len(rows) > 50 and all(a.startswith('item.') and b for a, b in rows), 'Đọc danh sách vật phẩm hỏng'
     sample = root.parent/'mau_mod_con'/'so_tay_linh_thu'
+    second = root.parent/'mau_mod_con'/'qua_linh_thu'
     text = (root/'LAM_MOD_CON.mau.md').read_text(encoding='utf-8')
     for k, v in {'VERSION': VERSION, 'FW': fw, 'ZONES': ', '.join(zones),
                  'ITEMS': '| Mã | Tên |\n|---|---|\n' + '\n'.join(f'| `{a}` | {b} |' for a, b in rows),
+                 'MAU2_YAML': (second/'mod.yaml').read_text(encoding='utf-8').rstrip(),
+                 'MAU2_ITEM': (second/'content'/'items'/'nguyet_nha_boi.yaml').read_text(encoding='utf-8').rstrip(),
+                 'MAU2_JS': (second/'main.js').read_text(encoding='utf-8').rstrip(),
                  'MAU_YAML': (sample/'mod.yaml').read_text(encoding='utf-8').rstrip(),
                  'MAU_JS': (sample/'main.js').read_text(encoding='utf-8').rstrip()}.items():
         assert text.count('{{'+k+'}}') == 1, k

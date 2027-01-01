@@ -61,6 +61,7 @@ const vktNotice = (() => {
     report(tt) {
       const lines = ['Vạn Kiếp · Tiên Duyên ' + this.version + ' · game ' + (tt?.gameVersion || '?') + (typeof window !== 'undefined' && window.vktAlive?.off ? ' · MOD ĐANG BỊ GAME TẮT' : '') + ' · ' + new Date().toISOString()];
       try { const m = (Array.isArray(tt?.mods) ? tt.mods : []).map(x => String(x?.id || '') + (x?.version ? ' ' + x.version : '')).filter(Boolean).slice(0, 40); if (m.length > 1) lines.push('Mod đang bật: ' + m.join(', ')); } catch (_) { /* thiếu danh sách mod */ }
+      try { const c = typeof window !== 'undefined' && window.vktContent?.line?.(tt); if (c) lines.push(c); } catch (_) { /* báo lỗi vẫn phải ra được */ }
       for (const [where, text] of this.notes) lines.push('Ghi chú [' + where + '] ' + text);
       for (const x of this.errors) lines.push(new Date(x.t).toISOString() + (x.v && x.v !== this.version ? ' (bản ' + x.v + ')' : '') + ' [' + x.where + ']' + (x.n > 1 ? ' ×' + x.n : '') + ' ' + x.msg + (x.stack ? '\n   ' + x.stack : ''));
       return lines.join('\n');
@@ -68,6 +69,36 @@ const vktNotice = (() => {
   };
 })();
 if (typeof window !== 'undefined') window.vktNotice = vktNotice;
+// RC104: một mục lỗi hoặc trùng mã với mod khác thì game bỏ CẢ phần vật phẩm của mod, phần giao diện vẫn chạy. Người chơi chỉ thấy Tàng Phương Các
+// trống trơn (báo cáo 30/12/2026). Ở đây so vật phẩm mod phải có với vật phẩm game đã nạp, để nói đúng chuyện và chỉ cách xử lý.
+const vktContent = (() => {
+  const IDS = '__VKT_ITEM_IDS__'.split(' ').filter(x => x.startsWith('item.')); // build.py điền danh sách
+  const has = (reg, id) => typeof reg?.has === 'function' ? reg.has(id) : typeof reg?.get === 'function' ? reg.get(id) != null : !!reg && reg[id] != null;
+  function check(tt) {
+    const reg = tt?.content?.items; if (!reg) return null; // chưa nạp xong: chưa kết luận
+    const missing = IDS.filter(id => !has(reg, id));
+    let dropped = false; // game ghi kết quả kiểm nội dung của bộ mod đang bật ở đây (chỉ đọc)
+    try { dropped = JSON.stringify(JSON.parse(localStorage.getItem('tu-tien:mods.check'))?.broken || []).includes('"van_kiep_tien_tai"'); } catch (_) { /* không có cũng không sao */ }
+    return {total: IDS.length, got: IDS.length - missing.length, missing, dropped};
+  }
+  const bad = tt => { const c = check(tt); return c && c.missing.length ? c : null; };
+  // Trả về khối hướng dẫn, hoặc null khi vật phẩm vẫn đủ.
+  function notice(tt) {
+    const c = bad(tt); if (!c) return null;
+    const box = document.createElement('div'), add = (tag, text, css) => { const n = document.createElement(tag); n.textContent = text; if (css) n.style.cssText = css; box.append(n); return n; };
+    box.className = 'callout attention'; box.dataset.vktContent = String(c.got); box.style.cssText = 'padding:12px 14px;border:1px solid var(--td-accent,#a3442f);border-radius:9px;line-height:1.55;margin:0 0 12px';
+    add('strong', `Game chỉ nạp ${c.got}/${c.total} vật phẩm của Tiên Duyên.`, 'display:block;margin-bottom:5px');
+    add('p', 'Vì vậy đan phương, đan dược, linh thiện của mod bị thiếu. Thường do một mod khác bị lỗi hoặc trùng vật phẩm, hoặc do bản game và bản mod không khớp.', 'margin:0 0 6px');
+    const ol = document.createElement('ol'); ol.style.cssText = 'margin:0 0 6px;padding-left:20px';
+    for (const t of ['Lưu save trước: Cấu hình → Tiến trình → Lưu. Game có hỏi gỡ nội dung mod thì đừng đồng ý.', 'Cập nhật game và Tiên Duyên lên bản mới nhất.',
+      'Mở Cấu hình → Mods, đưa Tiên Duyên lên đầu danh sách, rồi tải lại trang.', 'Vẫn thiếu thì tắt hết mod khác và tải lại. Đủ lại rồi thì bật từng mod để tìm mod gây lỗi.',
+      'Không được nữa thì vào Tổng quan của Trung tâm, bấm Sao chép báo lỗi rồi gửi tác giả.']) { const li = document.createElement('li'); li.textContent = t; ol.append(li); }
+    box.append(ol); return box;
+  }
+  const line = tt => { const c = check(tt); return c ? `Vật phẩm của mod: ${c.got}/${c.total}${c.dropped ? ' · game đã bỏ phần nội dung' : ''}${c.missing.length && c.got ? ' · thiếu ' + c.missing.slice(0, 6).join(', ') : ''}` : ''; };
+  return {check, bad, notice, line};
+})();
+if (typeof window !== 'undefined') window.vktContent = vktContent;
 try { vktNotice.watch(console); } catch (_) { /* không có console */ }
 // RC84: trước khi nạp mod, game đặt cờ 'tu-tien:mods.booting' và chỉ gỡ khi đã vào xong. Tải lại trang, đóng tab hay bị điện thoại dọn
 // đúng lúc đang nạp thì cờ còn nguyên: lần mở sau game tưởng mod gây treo, chạy KHÔNG có mod, báo "Thiếu mod" rồi dọn đồ của mod khỏi save.

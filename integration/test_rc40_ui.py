@@ -36,7 +36,7 @@ def check_bounds(page):
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.getenv('CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox'])
     page,errs=setup(browser,1280,860)
-    _n=len(page.evaluate("[...panels.keys()]"));assert _n==18,_n  # thêm goi_y_cong_phap · TD120 thêm td120_home · RC77 thêm le_hoi_rc77 · RC76 thêm benh_kieu_rc76 · RC72 thêm khoi_phuc_rc72 · 8 gốc + cap_nhat_rc45 + dien_nghi_su_rc46 + ban_dich_rc48 + tang_phuong_rc50 (RC49 gỡ tien_lo)
+    _n=len(page.evaluate("[...panels.keys()]"));assert _n==19,_n  # RC104 thêm tu_lam_mod · thêm goi_y_cong_phap · TD120 thêm td120_home · RC77 thêm le_hoi_rc77 · RC76 thêm benh_kieu_rc76 · RC72 thêm khoi_phuc_rc72 · 8 gốc + cap_nhat_rc45 + dien_nghi_su_rc46 + ban_dich_rc48 + tang_phuong_rc50 (RC49 gỡ tien_lo)
     page.get_by_role('button',name='Mở Trung tâm Tiên Duyên',exact=True).click()
     assert page.get_by_text('HÀNH TRÌNH CỦA BẠN').is_visible() and page.get_by_text('Mở nhanh',exact=True).is_visible()  # RC53: trang chủ mới
     for name in ['Tiên Tài · Tất cả','Đạo Lữ & Nhân Mạch','Gia thất & Gia phả','Ngự Thú & Họa Quyển','Ảnh tùy chỉnh','Gợi ý công pháp','Ẩm Thực · Ngự Trù','Khai Tông · Lãnh địa','Thương Phường','Tà Mạch','Đoạt Xá & Huyết Tế','Vật phẩm & tiện ích','Bật / tắt mod con']:
@@ -75,7 +75,7 @@ with sync_playwright() as p:
     page.keyboard.press('Escape');assert not page.locator('.settings').is_visible();assert page.locator('.window').is_visible()
     page.keyboard.press('Escape');assert not page.locator('.window').is_visible();assert page.evaluate('listeners.size')==page.evaluate('baseListeners')
     # Reinstall hub alone from source; stored appearance survives, listeners not duplicated.
-    hub='const vkt99Text=(s)=>s;'+(r/'polls.js.part').read_text()+'\n'+(r/'rc39_hub.js.part').read_text();page.add_script_tag(content=hub+'\ninstallVkt39Hub(tt,mod,panels);');page.evaluate('vktTienDuyenHub.open()');assert page.locator('.window').get_attribute('data-theme')=='night'
+    hub='const vkt99Text=(s)=>s;'+(r/'polls.js.part').read_text()+'\n'+(r/'tu_lam_mod.js.part').read_text()+'\n'+(r/'rc39_hub.js.part').read_text();page.add_script_tag(content=hub+'\ninstallVkt39Hub(tt,mod,panels);');page.evaluate('vktTienDuyenHub.open()');assert page.locator('.window').get_attribute('data-theme')=='night'
     page.evaluate('mod.options.ta_mach=false');nav(page,'Đoạt Xá & Huyết Tế');assert page.get_by_text('Mod con này đang tắt.',exact=False).is_visible();assert page.locator('.embedded').count()==0
     page.get_by_role('button',name='Mở cài đặt mod con →').click();assert page.get_by_role('heading',name='Bật / tắt mod con').is_visible()
     # Check the adapter's native confirmation: hide hub without dropping subscriptions, then restore.
