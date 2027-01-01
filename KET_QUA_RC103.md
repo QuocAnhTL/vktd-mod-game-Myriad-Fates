@@ -7,7 +7,7 @@ Ngày 01/01/2027 · mod `2.0.0-beta.2-rc.103` · gồm cả RC102 (xóa bốn tr
 |---|---|
 | Đầu `main.js` | Ghi chú của tác giả, tiếng Việt và tiếng Anh: đề nghị làm mod con, lý do, mã ngắn chạy được |
 | `AGENTS.md` | Tệp nhiều công cụ AI tự đọc khi mở thư mục |
-| `LAM_MOD_CON.md` | Hướng dẫn đủ: cổng mod con, công thức theo ý tưởng, 66 mã vật phẩm dùng lại được, lỗi hay gặp, mẫu đầy đủ, câu nhờ AI soạn sẵn |
+| `LAM_MOD_CON.md` | Hướng dẫn đủ: cổng mod con, công thức theo ý tưởng, 71 mã vật phẩm dùng lại được, lỗi hay gặp, mẫu đầy đủ, câu nhờ AI soạn sẵn |
 | `mau_mod_con/so_tay_linh_thu/` | Mod con mẫu chạy được |
 
 - Ba tệp đầu nằm trong gói cài, nên ai đưa gói mod cho AI thì AI đều thấy.
