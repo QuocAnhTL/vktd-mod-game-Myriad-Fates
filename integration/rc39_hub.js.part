@@ -53,6 +53,7 @@ function installVkt39Hub(tt, mod, panelDefs = new Map()) {
       {id:'dark',name:'Tà Mạch',icon:'⚚',desc:'Nghi thức, đạo pháp và cơ chế tà đạo',panel:'ta_mach',option:'ta_mach'},
       {id:'ritual',name:'Đoạt Xá & Huyết Tế',icon:'♜',desc:'Nghi thức tà đạo và hình phạt',panel:'ta_thuat_rc37',option:'ta_mach'},
     ]},
+    {group:'MOD CON ĐÃ CÀI',items:[],children:true}, // RC103: trang do mod con đăng ký, trống thì không hiện
     {group:'CÀI ĐẶT',items:[
       {id:'utilities',name:'Vật phẩm & tiện ích',icon:'▤',desc:'Thêm vật phẩm, bí phương, thời gian',panel:'bang_tien_tai',tab:'khac',fold:'#vkt-utility-fold'},
       {id:'i18n',name:'Bản dịch · Translation',icon:'文',desc:'Chỉnh, nhập hoặc xuất bản dịch riêng cho English và 简体中文',panel:'ban_dich_rc48'},
@@ -71,7 +72,7 @@ function installVkt39Hub(tt, mod, panelDefs = new Map()) {
       if(['left','right'].includes(p.fabSide))prefs.fabSide=p.fabSide;
       if(p.fabPos && Number.isFinite(p.fabPos.x) && Number.isFinite(p.fabPos.y))prefs.fabPos={x:Math.max(0,Math.min(1,p.fabPos.x)),y:Math.max(0,Math.min(1,p.fabPos.y))};
       if(Number.isFinite(p.scale))prefs.scale=Math.max(50,Math.min(200,Math.round(p.scale/5)*5));
-      if(typeof p.last==='string'&&p.last.length<48)prefs.last=p.last;
+      if(typeof p.last==='string'&&p.last.length<140)prefs.last=p.last;
       for(const key of ['auto','wide','fab','dock'])if(typeof p[key]==='boolean')prefs[key]=p[key];
       // Chỉ giữ làm mờ khi người chơi tự bật lại từ RC74 trở đi (thiết lập cũ blur:true là mặc định cũ, không phải lựa chọn).
       if(p.blurChosen===true&&typeof p.blur==='boolean'){prefs.blur=p.blur;prefs.blurChosen=true;}}
@@ -460,11 +461,26 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
       if(item.fold){const target=mount.querySelector(item.fold);const fold=target?.closest('details');if(fold&&!fold.hidden)fold.open=true;}
     }catch(err){disposePanel();mount.replaceChildren(element('p','callout','Không thể hiển thị trong trung tâm. Hãy thử mở bảng gốc.'));mod.log?.('[RC41] Mount '+item.panel+': '+String(err));}
   };
+  const childItem=p=>({id:'con:'+p.modId+':'+p.id,name:p.name,icon:p.icon,desc:p.desc||p.modName,panel:null,child:p});
+  const syncChildren=()=>{
+    const group=sections.find(s=>s.children),pages=window.vktTienTaiFramework?.listHubPages?.()||[];
+    group.items=pages.map(childItem);items.splice(0,items.length,...sections.flatMap(s=>s.items));
+    // Mod con đăng ký sau Trung tâm: lúc này mới biết trang xem lần trước có còn không.
+    if(!opened&&prefs.last&&items.some(x=>x.id===prefs.last))current=prefs.last;
+    if(opened)buildNav();
+  };
+  const childPage=item=>{
+    heading(item.child.modName,item.name,item.desc);
+    const mount=element('div','embedded');content.append(mount);
+    try{const release=item.child.mount(mount);if(typeof release==='function')cleanup=release;}
+    catch(err){mount.replaceChildren(element('p','callout','Trang này của mod '+item.child.modName+' bị lỗi. Hãy báo tác giả mod đó.'));
+      console.warn('[Tiên Duyên] Trang mod con '+item.id+':',err);mod.log?.('[Mod con] '+item.id+': '+String(err?.message||err));}
+  };
   const placeDonate=()=>{
     // RC47: mục Ủng hộ luôn nằm cuối phần nội dung (cuộn được), không nằm trong thanh bên: thanh bên có chiều cao giới hạn nên trước đây QR đè lên menu (điện thoại dọc và ngang).
     if(donate.parentNode!==content||content.lastChild!==donate)content.append(donate);
   };
-  const paint=()=>{disposePanel();buildNav();content.replaceChildren();const item=items.find(x=>x.id===current)||items[0];if(item.id==='home')home();else detail(item);placeDonate();};
+  const paint=()=>{disposePanel();buildNav();content.replaceChildren();const item=items.find(x=>x.id===current)||items[0];if(item.id==='home')home();else if(item.child)childPage(item);else detail(item);placeDonate();};
   const openHub=()=>{
     if(opened)return;previousFocus=document.activeElement;opened=true;session++;watchNative();visibility();
     current=current||'home';paint();revealNav();focusStart();
@@ -477,6 +493,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
     }
   });
   reload.addEventListener('click',()=>paint());close.addEventListener('click',closeHub);backdrop.addEventListener('click',closeHub);
+  // RC103: game nghe phím tắt ở window và bỏ qua khi đang gõ trong ô nhập, nhưng ô nhập ở đây nằm trong shadow DOM nên game không nhận ra:
+  // gõ "r" vào ô tìm là mở luôn một màn của game. Phím gõ trong ô nhập thì giữ lại ở Trung tâm; Esc, Tab và tổ hợp Ctrl/Alt vẫn như cũ.
+  const typing=()=>{const a=root.activeElement;return !!a&&(/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)||a.isContentEditable);};
+  for(const type of ['keydown','keypress','keyup'])root.addEventListener(type,e=>{
+    if(opened&&!suspended&&!yielding&&typing()&&e.key!=='Escape'&&e.key!=='Tab'&&!e.ctrlKey&&!e.metaKey&&!e.altKey)e.stopPropagation();});
   root.addEventListener('keydown',e=>{if(!opened||suspended||yielding)return;if(e.key==='Escape'){e.preventDefault();e.stopPropagation();if(listOpen())closeList();else if(!settings.hidden){settings.hidden=true;appearance.setAttribute('aria-expanded','false');appearance.focus();}else closeHub();}
     if(e.key.length===1&&e.key!==' '&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/^(INPUT|SELECT|TEXTAREA)$/.test(root.activeElement?.tagName||'')){e.stopPropagation();search.focus({preventScroll:true});}
     if(e.key==='Tab'){
@@ -487,6 +508,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
       if(!e.shiftKey&&root.activeElement===z){e.preventDefault();a.focus();}
     }
   });
+  const offChildren=window.vktTienTaiFramework?.onChange?.(syncChildren);syncChildren();
   const hotkey=e=>{if(e.altKey&&e.shiftKey&&!e.ctrlKey&&!e.metaKey&&e.code==='KeyT'&&!e.repeat){e.preventDefault();if(opened){if(!suspended&&!yielding)closeHub();}else openHub();}};
   document.addEventListener('keydown',hotkey);
   window.vktTienDuyenHub=Object.freeze({owner:'van_kiep_tien_tai',open:openHub,close:closeHub,
@@ -496,7 +518,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
     showPanel(id,page){const item=items.find(x=>x.id===page)||items.find(x=>x.panel===id);if(!item||suspended||!nativeDialogs().length)return false;if(!opened)openHub();comeForward();navigate(item.id);return true;},
     navigatePanel(id,page){if(!opened||suspended)return false;const item=items.find(x=>x.id===page)||items.find(x=>x.panel===id);if(!item)return false;comeForward();navigate(item.id);return true;},
     suspend(){if(!opened)return ()=>{};const ticket=session;suspended++;visibility();let done=false;return ()=>{if(done)return;done=true;if(ticket!==session)return;suspended=Math.max(0,suspended-1);visibility();};},
-    destroy(){stopPollBadge();closeHub();unwatchNative();document.removeEventListener('keydown',hotkey);window.removeEventListener('resize',onResize);window.removeEventListener('wheel',hubWheel,true);host.remove();}
+    openChild(modId,page){const id='con:'+modId+':'+page;if(!items.some(x=>x.id===id)||suspended)return false;if(!opened)openHub();comeForward();navigate(id);return true;},
+    destroy(){offChildren?.();stopPollBadge();closeHub();unwatchNative();document.removeEventListener('keydown',hotkey);window.removeEventListener('resize',onResize);window.removeEventListener('wheel',hubWheel,true);host.remove();}
   });
   mod.log?.('[Tiên Duyên] RC41: trung tâm, bảng nhúng và thiết lập giao diện riêng.');
 }

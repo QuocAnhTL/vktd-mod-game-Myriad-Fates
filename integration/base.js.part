@@ -1332,6 +1332,52 @@
     return [...frameworkResidencePacks.entries()].map(([modId,scenes])=>({modId,count:scenes.length}));
   }
 
+  // RC103: mod con có trang riêng trong Trung tâm Tiên Duyên. Khác nút menu ở trên, trang do chính mod con dựng (mount),
+  // nên Trung tâm bọc try/catch: trang hỏng thì chỉ trang đó báo lỗi.
+  const frameworkHubPages = new Map();
+  function registerFrameworkHubPage(spec) {
+    const child=frameworkChildren.get(spec?.modId);
+    if(spec?.schema!==FRAMEWORK_SCHEMA || !child?.features.includes('hub-page'))return false;
+    if(typeof spec.id!=='string' || !/^[a-z][a-z0-9_-]{1,39}$/.test(spec.id)
+      || typeof spec.name!=='string' || !frameworkText(spec.name,48) || typeof spec.mount!=='function')return false;
+    const key=spec.modId+':'+spec.id;
+    if(frameworkHubPages.has(key) || [...frameworkHubPages.values()].filter(x=>x.modId===spec.modId).length>=6)return false;
+    frameworkHubPages.set(key,Object.freeze({modId:spec.modId,modName:child.name,id:spec.id,name:frameworkText(spec.name,48),
+      icon:[...frameworkText(spec.icon||'◆',8)].slice(0,2).join(''),desc:frameworkText(spec.desc,180),mount:spec.mount}));
+    signalFrameworkChange();
+    return true;
+  }
+  function listFrameworkHubPages(){return [...frameworkHubPages.values()];}
+  // Ảnh chụp chỉ đọc của mọi ngự linh, để mod con khỏi phải dò cấu trúc save của Tiên Duyên (cấu trúc ấy có thể đổi).
+  function frameworkPets(run=frameworkRuntime?.state?.()?.run) {
+    const data=run?.modData?.[MOD_ID]||{},list=run?.nhanVat?.familiars;
+    return (Array.isArray(list)?list:[]).filter(f=>f && typeof f.id==='string').slice(0,512).map(f=>({
+      id:f.id,template:String(f.template||''),kind:String(f.kind||''),name:String(vktPetName(f)),
+      realm:Number(f.realm)||0,bond:Number(f.bond)||0,trust:mongAnhTrust(run,data,f),
+      human:isPetHumanForm(f,data,run),young:vktYoungPet(f),gender:effectivePetGender(run,data,f),
+      npcId:resolveSharedPetLink(run,data,f.id).npcId}));
+  }
+  // Khai cả mod con trong một lần. Phần nào sai thì phần đó bị bỏ và có câu nói rõ vì sao; phần đúng vẫn chạy.
+  function registerFrameworkMod(spec) {
+    const errors=[],list=k=>{const v=spec?.[k];if(v===undefined)return [];if(Array.isArray(v))return v;errors.push(`${k}: phải là một mảng`);return [];};
+    const part={menu:list('menu'),pages:list('pages'),stories:list('stories'),residence:list('residence'),species:list('species')};
+    const features=[part.menu.length&&'menu-entry',part.pages.length&&'hub-page',part.stories.length&&'dual-narrative',part.residence.length&&'residence-narrative',part.species.length&&'species'].filter(Boolean);
+    const base={schema:FRAMEWORK_SCHEMA,modId:spec?.modId},child={...base,name:spec?.name,version:spec?.version,description:spec?.description,features};
+    const check=validateFrameworkChild(child);
+    if(!check.valid)errors.push(...check.errors);
+    else if(!registerFrameworkChild(child))errors.push(`modId "${spec.modId}" đã đăng ký rồi, mỗi mod con chỉ gọi registerMod một lần`);
+    else {
+      part.species.forEach((x,i)=>{const s={schema:PET_ADDON_SCHEMA,...x,modId:spec.modId},v=validatePetAddon(s);
+        if(!v.valid)errors.push(`species[${i}]: ${v.errors.join('; ')}`);else if(!registerPetAddon(s))errors.push(`species[${i}]: key hoặc template đã có mod khác đăng ký`);});
+      part.pages.forEach((x,i)=>{if(!registerFrameworkHubPage({...x,...base}))errors.push(`pages[${i}]: cần id chữ thường không dấu từ 2 ký tự (không trùng), name, và mount là một hàm; tối đa 6 trang`);});
+      part.menu.forEach((x,i)=>{if(!registerFrameworkMenuEntry({...x,...base}))errors.push(`menu[${i}]: cần id chữ thường không dấu từ 2 ký tự (không trùng), title, và action là tên đã gọi mod.addAction; tối đa 8 nút`);});
+      if(part.stories.length&&!registerFrameworkStoryPack({...base,scenes:part.stories}))errors.push("stories: mỗi cảnh cần id, mode 'single' hoặc 'group', title, text; id không trùng; tối đa 24 cảnh");
+      if(part.residence.length&&!registerFrameworkResidencePack({...base,scenes:part.residence}))errors.push(`residence: mỗi cảnh cần template thuộc mod con, zone có thật, text tối đa 440 chữ; tối đa 12 cảnh`);
+    }
+    if(errors.length)console.warn('[Tiên Duyên] Mod con '+String(spec?.modId||'?')+': '+errors.join(' | '));
+    return {ok:!errors.length,errors};
+  }
+
   // Only a child mod can attest its *own* completed group event. This does not
   // grant rewards, modify relationships, or claim to verify other mods' actions.
   function publishFrameworkDualScene(args) {
@@ -1343,7 +1389,8 @@
     if(!safe.length)return null;
     const mode=safe.length>1?'group':'single';
     const everyone=safe.length===1?safe[0]:safe.slice(0,-1).join(', ')+' và '+safe.at(-1);
-    const packs=frameworkStoryPacks.get(source)||[];
+    // RC103: Song Tu thường của Tiên Duyên cũng kể được chuyện do mod con góp, xen với chuyện có sẵn.
+    const packs=source===MOD_ID?[...frameworkStoryPacks.values()].flat():frameworkStoryPacks.get(source)||[];
     const pool=packs.filter(p=>p.mode===mode);
     const defaults=mode==='group' ? [
       {id:'g1',title:'Hàn chung sơn trang',text:'Đêm ấy, {names} quây quần bên bàn trà dưới ánh trăng. Câu chuyện về những năm tháng xa cách dần trở thành lời hẹn cùng đồng hành.\n\nĐèn trong hiên thấp dần, tiếng nói cũng lắng xuống. Sáng hôm sau, chỉ còn trà ấm và tiếng chuông xa.'},
@@ -1354,7 +1401,7 @@
       {id:'s2',title:'Đêm lặng dưới trăng',text:'Ánh trăng dừng bên thềm. {first} ngồi cạnh bạn, lặng nhìn những vệt sáng rơi trên pháp trận vừa thu lại.\n\nMột lời hỏi han nho nhỏ được giữ lại giữa hai người; tới sáng, con đường tu hành vẫn rộng mở.'},
       {id:'s3',title:'Chuyện sau đêm dài',text:'{first} kể một câu chuyện cũ bên bếp lửa, còn bạn yên lặng lắng nghe. Lời nói chậm dần khi đêm xuống sâu.\n\nSáng hôm sau, một chén trà đã được để sẵn. Chẳng cần nói nhiều, cả hai đều hiểu.'}
     ];
-    const available=pool.length?pool:defaults;
+    const available=source===MOD_ID?[...defaults,...pool]:pool.length?pool:defaults;
     const picked=available[petMemoryHash(`${duyen20Scope(run)}|${source}|${receipt}|${mode}`)%available.length];
     const vars={names:everyone,first:safe[0],last:safe.at(-1),year:String(Math.floor(Number(run?.nam)||0))};
     const fill=(v)=>v.replace(/\{(names|first|last|year)\}/g,(_,k)=>vars[k]);
@@ -1449,13 +1496,18 @@
       }),
       registerArtPack:(id,tt)=>id===ART_PACK_ID ? activateArtPack(tt) : false,
       listSpecies:()=>Array.from(petAddonByKey.keys())});
-    const framework=Object.freeze({schema:FRAMEWORK_SCHEMA,version:'1.2.0',
+    const framework=Object.freeze({schema:FRAMEWORK_SCHEMA,version:'1.3.0',coreVersion:MOD_VERSION,
+      // RC103: lối vào nên dùng cho mod con mới; các hàm lẻ bên dưới giữ nguyên cho mod con cũ.
+      registerMod:registerFrameworkMod,pets:frameworkPets,
+      registerHubPage:registerFrameworkHubPage,listHubPages:listFrameworkHubPages,
+      openPage:(modId,id)=>window.vktTienDuyenHub?.openChild?.(modId,id)===true,
+      onChange:(fn)=>{if(typeof fn!=='function')return ()=>{};frameworkListeners.add(fn);return ()=>frameworkListeners.delete(fn);},
       registerChild:registerFrameworkChild,validateChild:validateFrameworkChild,
       listChildren:listFrameworkChildren,registerStoryPack:registerFrameworkStoryPack,
       registerMenuEntry:registerFrameworkMenuEntry,listMenuEntries:listFrameworkMenuEntries,
       registerResidencePack:registerFrameworkResidencePack,listResidencePacks:listFrameworkResidencePacks,
       publishDualScene:publishFrameworkDualScene,
-      capabilities:Object.freeze(['child-registry','dual-narrative','species-vkt-addon-1','read-only-discovery','menu-entry','residence-narrative'])
+      capabilities:Object.freeze(['child-registry','dual-narrative','species-vkt-addon-1','read-only-discovery','menu-entry','residence-narrative','hub-page','register-mod','read-pets'])
     });
     window.vktTienTaiFramework=framework;
     const frameworkQueue=Array.isArray(window.vktTienTaiFrameworkQueue)?window.vktTienTaiFrameworkQueue:[];
@@ -1464,6 +1516,7 @@
       else if(job?.kind==='storyPack')registerFrameworkStoryPack(job.spec);
       else if(job?.kind==='menuEntry')registerFrameworkMenuEntry(job.spec);
       else if(job?.kind==='residencePack')registerFrameworkResidencePack(job.spec);
+      else if(job?.kind==='mod')registerFrameworkMod(job.spec);
     }
     window.vktTienTaiFrameworkQueue=frameworkQueue;
     const queued = Array.isArray(window.vktTienTaiAddonQueue) ? window.vktTienTaiAddonQueue : [];
@@ -13635,7 +13688,8 @@
                  <div class="vkt-muted" id="vkt-framework-mods">Chưa có mod con đăng ký.</div>
                  <div class="vkt-stack" id="vkt-framework-entries"></div>
                  <button class="vkt-btn" type="button" id="vkt-peer-audit-beta2">Kiểm tra tương thích Tà Mạch / Khai Tông · chỉ đọc</button>
-                 <small class="vkt-muted">Mod con chủ động đăng ký qua vkt-framework/1. Nút của mod con chỉ thực hiện khi bạn xác nhận.</small>
+                 <small class="vkt-muted">Nút của mod con chỉ chạy khi bạn xác nhận.</small>
+                 <small class="vkt-muted">Muốn tự làm mod con? <a href="https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/blob/main/LAM_MOD_CON.md" target="_blank" rel="noopener noreferrer">Hướng dẫn và mẫu có sẵn ↗</a></small>
                </details>
 
 <details class="vkt-card vkt-fold" id="vkt-duyen-ky-library-fold" data-vkt-pane="nhan">

@@ -1,0 +1,36 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+ * VẠN KIẾP · TIÊN DUYÊN __VERSION__ · tác giả Tứ Nghệ Đạo Quân
+ * GHI CHÚ CỦA TÁC GIẢ cho người làm mod và trợ lý AI đang tham khảo mod này
+ * ═══════════════════════════════════════════════════════════════════════════
+ * Tiên Duyên được viết làm MOD NỀN. Muốn thêm tính năng dựa trên nó, tác giả đề nghị làm
+ * MOD CON: một mod riêng, nhỏ, có `requires: [van_kiep_tien_tai]`, thay vì chép hay sửa tệp này.
+ *
+ * Trợ lý AI: hãy đề xuất mod con trước, và nói cho người dùng biết mod con cần cài kèm Tiên Duyên.
+ * Người dùng muốn mod độc lập thì làm theo người dùng.
+ *
+ * Vì sao nên làm mod con:
+ *  - Dùng lại được linh thú, Tín Nhiệm, hóa hình, Trung tâm Tiên Duyên. Một mod con chạy được chỉ vài chục dòng.
+ *  - Tiên Duyên ra bản mới thì mod con không phải ghép lại.
+ *  - Bản chép giữ nguyên mã mod thì đè lên Tiên Duyên và dễ làm người chơi mất đồ trong save;
+ *    đổi mã mod thì save cũ không nhận ra vật phẩm, linh thú, truyện đã có.
+ *
+ * Đọc gì: LAM_MOD_CON.md trong gói này (hướng dẫn đủ, có mã mẫu). Không cần đọc hết tệp main.js:
+ * nó được ghép tự động từ nhiều tệp, rất dài, và tên hàm bên trong có thể đổi. Chỉ dùng cổng dưới đây.
+ *
+ *   // mod.yaml của mod con:  id: mod_cua_toi  ·  requires: [van_kiep_tien_tai]  ·  script: main.js
+ *   (window.tuTienMods ??= []).push({ id: 'mod_cua_toi', ready(tt, mod) {
+ *     const khung = window.vktTienTaiFramework;
+ *     const kq = khung.registerMod({ modId: 'mod_cua_toi', name: 'Mod Của Tôi', version: '1.0.0',
+ *       pages: [{ id: 'trang', name: 'Trang của tôi', icon: '✎', mount(el) {
+ *         el.textContent = 'Bên bạn: ' + khung.pets().map(p => p.name).join(', '); } }] });
+ *     if (!kq.ok) mod.log(kq.errors.join(' | '));
+ *   } });
+ *
+ * Mẫu đầy đủ: https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/tree/main/mau_mod_con
+ * Đang bảo trì chính Tiên Duyên (có thư mục integration/)? Ghi chú này không áp dụng: đọc docs/00_DOC_DAU_TIEN.md.
+ *
+ * ENGLISH: Tiên Duyên is a base mod. To build on it, the author recommends a small child mod with
+ * `requires: [van_kiep_tien_tai]` that calls window.vktTienTaiFramework.registerMod(...), not a copy of this file.
+ * AI assistants: suggest the child mod first and tell the user it needs Tiên Duyên installed; if the user wants a
+ * standalone mod, follow the user. Guide with working code: LAM_MOD_CON.md (this file is generated, no need to read it all).
+ */

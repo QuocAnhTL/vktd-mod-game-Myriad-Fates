@@ -1,11 +1,13 @@
 {
   "schema": 1,
   "id": "van_kiep_tien_tai",
-  "version": "2.0.0-beta.2-rc.102",
-  "released": "2026-12-30",
+  "version": "2.0.0-beta.2-rc.103",
+  "released": "2027-01-01",
   "min_game": "0.3.3",
-  "notes": "Bỏ bốn truyện truyền thừa cũ, quà nay nhận theo Tín Nhiệm. Trung tâm Tiên Duyên gọn hơn. Gồm mọi thứ của RC101.",
+  "notes": "Sửa lỗi gõ chữ trong Trung tâm bị hiểu thành phím tắt. Bỏ bốn truyện cũ, quà nhận theo Tín Nhiệm. Mod con có trang riêng trong Trung tâm.",
   "changelog": [
+    "Sửa lỗi: gõ chữ vào ô tìm trong Trung tâm Tiên Duyên thì mở nhầm màn khác của game (máy tính).",
+    "Mod con của Tiên Duyên có trang riêng trong Trung tâm. Có hướng dẫn và mẫu cho người muốn tự làm.",
     "Bỏ bốn truyện cũ của Hỏa Lân, Huyền Quy, Hỏa Loan, Thanh Loan. Quà vẫn còn: Tín Nhiệm 60 là nhận được. Save cũ không ảnh hưởng.",
     "Trung tâm Tiên Duyên: bỏ hàng nút lọc bị trùng, mũi tên không đè lên viền, các mục có khoảng cách.",
     "Sửa lỗi: thôn và tông môn Khai Tông đứng yên sau khi game cập nhật bản đồ.",
@@ -14,14 +16,14 @@
     "Âm Dương Tạo Hóa Đan: thêm quà Song Tu, Cầu Tự nếu bạn chọn, 0,01% nâng một bậc phẩm chất đột phá.",
     "Tùy Chỉnh Tranh: thay tranh tương tác linh thú bằng ảnh trên máy bạn.",
     "Trang Bình Chọn trong Trung tâm Tiên Duyên, có sẵn phiếu khảo sát.",
-    "RC101 đã thử trên game 0.3.6f, Chrome máy tính. Phần thêm của RC102 mới thử mô phỏng."
+    "Đã thử trên game 0.3.7d, Chrome máy tính."
   ],
   "page": "https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates",
   "packages": {
     "install": {
       "url": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/tien_duyen_cai_dat.zip",
-      "size": 20050522,
-      "sha256": "45b2c888ab1e398249b12063f639e32f636113aa7a290e1680ed293ef09784c3"
+      "size": 20064545,
+      "sha256": "07bb1a90ccd59872a8c3b91f31ebd98f92213422e918d55eea9ff8d6ca18b49f"
     }
   },
   "previous": []

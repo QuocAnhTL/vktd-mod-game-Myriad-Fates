@@ -4,12 +4,12 @@
 >
 > *18+ · For players aged 18 and over: contains romance and fictional captivity. The art in this mod is AI-generated. To cover revealing and captive art: Settings → Mods → Discreet mode, then reload.*
 
-Mod ID: `van_kiep_tien_tai` · Phiên bản: `2.0.0-beta.2-rc.102`
+Mod ID: `van_kiep_tien_tai` · Phiên bản: `2.0.0-beta.2-rc.103`
 
 ## Cài đặt
 ### 👉 [BẤM VÀO ĐÂY ĐỂ TẢI MOD (file ZIP)](https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/raw/main/dist/tien_duyen_cai_dat.zip)
 
-1. Bấm link trên, máy tải về `tien_duyen_cai_dat.zip` (bản mới nhất, hiện là RC102 cho game 0.3.6f).
+1. Bấm link trên, máy tải về `tien_duyen_cai_dat.zip` (bản mới nhất, hiện là RC103 cho game 0.3.7d).
 2. Trong game: **Mods → Cài mod →** chọn file ZIP vừa tải (**không giải nén**).
 3. Tải lại trang game.
 
@@ -20,11 +20,11 @@ https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist
 
 Không cần bấm nút **Code / Download ZIP** của GitHub (đó là mã nguồn, không phải file cài). Mã SHA256 ở `dist/SHA256.txt`.
 
-> Bản thử nghiệm: RC101 đã chạy thử trong game thật trên Chrome máy tính; phần dọn dẹp của RC102 mới thử mô phỏng; **chưa thử trên điện thoại thật và chưa thử cùng nhiều mod khác**.
+> Bản thử nghiệm: RC103 đã chạy thử trong game thật trên Chrome máy tính; **chưa thử trên điện thoại thật và chưa thử cùng nhiều mod khác**.
 
-> **Game đã lên 0.3.6f:** RC101 đã thử trên bản này, RC102 chỉ dọn thêm giao diện. Vẫn nên sao lưu save trước khi cập nhật: **Cấu hình → Tiến trình → Lưu**. Màn Mods ghi "Đổi luật: còn bật thì Tỉ thí tạm khóa" là luật của game, không phải lỗi.
+> **Game đã lên 0.3.7d:** RC103 đã thử trên bản này. Vẫn nên sao lưu save trước khi cập nhật: **Cấu hình → Tiến trình → Lưu**. Màn Mods ghi "Đổi luật: còn bật thì Tỉ thí tạm khóa" là luật của game, không phải lỗi.
 >
-> *Works on game 0.3.6f (tested with RC101). Still, back up your save first. "Tỉ thí" duels are locked by the game while this mod is on.*
+> *Works on game 0.3.7d (tested with RC103). Still, back up your save first. "Tỉ thí" duels are locked by the game while this mod is on.*
 
 ## Game báo "Mod Vạn Kiếp Tiên Tài: … mục nội dung lỗi, đã bỏ"?
 Đó là **mod bản cũ** (chi tiết lỗi ghi `[VKT 1.7.7]`, tên mod là "Vạn Kiếp **Tiên Tài**"). Bản mới tên "Vạn Kiếp · **Tiên Duyên**" không bị lỗi này: tải ZIP ở trên và cài đè, rồi tải lại trang.
@@ -47,7 +47,20 @@ Thường do trang bị tải lại hoặc đóng đúng lúc game đang nạp. 
 ## Ngôn ngữ
 Tiếng Việt (gốc), English, 简体中文 — tự theo ngôn ngữ của game. Có bảng **Bản dịch · Translation** trong menu mod để tự sửa câu dịch.
 
-## Có gì mới ở RC102
+## Làm mod con cho Tiên Duyên
+Tiên Duyên được viết làm mod nền. Muốn thêm tính năng dựa trên nó, hãy làm một mod con nhỏ thay vì chép cả mod:
+- Hướng dẫn: [`LAM_MOD_CON.md`](LAM_MOD_CON.md). Có sẵn câu để nhờ AI làm giúp.
+- Mẫu chạy được: [`mau_mod_con/so_tay_linh_thu`](mau_mod_con/so_tay_linh_thu), tải nhanh: [`dist/mau_mod_con.zip`](dist/mau_mod_con.zip).
+
+*Making a mod on top of Tiên Duyên? Write a small child mod: see [`LAM_MOD_CON.md`](LAM_MOD_CON.md) (English summary at the end).*
+
+## Có gì mới ở RC103
+- **Mod con có trang riêng trong Trung tâm Tiên Duyên**, kèm hướng dẫn và mẫu.
+- **Sửa lỗi:** gõ chữ vào ô tìm trong Trung tâm thì mở nhầm màn khác của game (máy tính).
+
+Chi tiết: [`KET_QUA_RC103.md`](KET_QUA_RC103.md).
+
+### RC102
 - **Bỏ bốn truyện truyền thừa cũ** (Hỏa Lân, Huyền Quy, Hỏa Loan, Thanh Loan). Quà của chúng vẫn còn: nay chỉ cần Tín Nhiệm 60 với linh thú đó. Save cũ không ảnh hưởng.
 - **Trung tâm Tiên Duyên gọn hơn:** bỏ hàng nút lọc bị trùng, mũi tên không đè lên viền, các mục có khoảng cách.
 

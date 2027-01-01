@@ -1,0 +1,32 @@
+[
+ [
+  "MOD CON ĐÃ CÀI",
+  "INSTALLED CHILD MODS",
+  "已安装的子模组",
+  0
+ ],
+ [
+  "Trang này của mod {name} bị lỗi. Hãy báo tác giả mod đó.",
+  "This page from the mod {name} failed to load. Please tell that mod's author.",
+  "模组 {name} 的这个页面出错了，请告知该模组作者。",
+  1
+ ],
+ [
+  "Nút của mod con chỉ chạy khi bạn xác nhận.",
+  "Child mod buttons only run after you confirm.",
+  "子模组按钮需经你确认后才会执行。",
+  0
+ ],
+ [
+  "Muốn tự làm mod con?",
+  "Want to make your own child mod?",
+  "想自己做子模组？",
+  0
+ ],
+ [
+  "Hướng dẫn và mẫu có sẵn ↗",
+  "Guide and ready-made sample ↗",
+  "查看指南与现成样例 ↗",
+  0
+ ]
+]

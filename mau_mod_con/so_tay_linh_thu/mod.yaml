@@ -1,0 +1,14 @@
+# Mod con mẫu của Vạn Kiếp · Tiên Duyên. Làm mod của bạn từ mẫu này:
+#   1. Đổi `id` ở đây và ID trong main.js, hai chỗ phải giống nhau (chữ thường không dấu, số, gạch dưới).
+#   2. Giữ dòng requires: game sẽ nạp Tiên Duyên trước, và không chạy mod này khi người chơi chưa bật Tiên Duyên.
+#   3. Nội dung mới (vật phẩm, sự kiện, yêu thú…) đặt trong content/*.yaml với mã <loại>.<id mod>_<tên>.
+id: so_tay_linh_thu
+name: Sổ Tay Linh Thú
+version: 1.0.0
+api_version: 1
+author: Tên của bạn
+description: |
+  Mod con của Vạn Kiếp · Tiên Duyên (cần cài Tiên Duyên bản RC103 trở lên).
+  Thêm trang Sổ Tay Linh Thú vào Trung tâm Tiên Duyên: xem độ thân của từng con và ghi chú riêng.
+requires: [van_kiep_tien_tai]
+script: main.js

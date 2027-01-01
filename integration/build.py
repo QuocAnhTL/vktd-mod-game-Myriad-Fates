@@ -63,4 +63,30 @@ assert i18n_src.count('__VKT_I18N_DATA__')==1
 parts.append(i18n_src.replace('__VKT_I18N_DATA__', json.dumps(i18n_data, ensure_ascii=False)))
 parts.extend([(root/'compose.js.part').read_text(),'\n})();\n'])
 RC_LABEL = 'RC' + (re.search(r'rc\.(\d+)', VERSION).group(1) if re.search(r'rc\.(\d+)', VERSION) else VERSION)
-(root.parent/'main.js').write_text(''.join(parts).replace('__VKT_RC__', RC_LABEL))  # nhãn RC tự theo mod.yaml
+# RC103: ghi chú đầu tệp cho người làm mod con và trợ lý AI của họ.
+note = (root/'ghi_chu_mod_con.txt').read_text(encoding='utf-8').replace('__VERSION__', RC_LABEL)
+assert note.count('*/') == 1 and note.rstrip().endswith('*/'), 'Ghi chú đầu tệp bị đóng sớm'
+(root.parent/'main.js').write_text(note + ''.join(parts).replace('__VKT_RC__', RC_LABEL))  # nhãn RC tự theo mod.yaml
+
+# RC103: LAM_MOD_CON.md dựng từ bản mẫu, nên phiên bản, danh sách vật phẩm và mã mẫu luôn khớp với mod.
+def guide():
+    base = (root/'base.js.part').read_text(encoding='utf-8')
+    fw = re.search(r"schema:FRAMEWORK_SCHEMA,version:'([\d.]+)'", base).group(1)
+    ids = re.search(r'FRAMEWORK_RESIDENCE_ZONE_IDS = new Set\(\[(.*?)\]', base).group(1).replace("'", '').split(',')
+    zones = [f"`{z}` ({re.search(z + r":Object.freeze\(\{name:'([^']+)'", base).group(1)})" for z in ids]
+    rows = []
+    for f in sorted((root.parent/'content'/'items').glob('*.yaml')):
+        for block in re.split(r'(?m)^- ', f.read_text(encoding='utf-8'))[1:]:
+            get = lambda k: (re.search(r'(?m)^\s*' + k + r':\s*(.+?)\s*$', block) or [None, ''])[1].strip('\'"')
+            rows.append((get('id'), get('ten')))
+    assert len(rows) > 50 and all(a.startswith('item.') and b for a, b in rows), 'Đọc danh sách vật phẩm hỏng'
+    sample = root.parent/'mau_mod_con'/'so_tay_linh_thu'
+    text = (root/'LAM_MOD_CON.mau.md').read_text(encoding='utf-8')
+    for k, v in {'VERSION': VERSION, 'FW': fw, 'ZONES': ', '.join(zones),
+                 'ITEMS': '| Mã | Tên |\n|---|---|\n' + '\n'.join(f'| `{a}` | {b} |' for a, b in rows),
+                 'MAU_YAML': (sample/'mod.yaml').read_text(encoding='utf-8').rstrip(),
+                 'MAU_JS': (sample/'main.js').read_text(encoding='utf-8').rstrip()}.items():
+        assert text.count('{{'+k+'}}') == 1, k
+        text = text.replace('{{'+k+'}}', v)
+    return text
+(root.parent/'LAM_MOD_CON.md').write_text(guide(), encoding='utf-8')

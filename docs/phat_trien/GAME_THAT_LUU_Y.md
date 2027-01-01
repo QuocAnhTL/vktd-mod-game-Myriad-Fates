@@ -61,3 +61,9 @@ Khung giả lập `integration/khung_gia_lap.cjs` đã sửa theo bảng này. T
 - Khuôn cửa sổ: `.luyen-che > .hud-popup-than > (.lc-dau, .lc-tab, .lc-than)` và `.luyen-che > .lc-hanh-dong`. Thẻ đang mở có lớp `dang-mo`, nút Thôi / Xong là `.lc-hanh-dong .btn-phu`. `.lc-ds` có `contain:size` nên cao theo phần chi tiết, muốn cao hơn phải đặt `min-height`.
 - Thêm phần tử vào vùng React của game thì được, miễn không xóa hay di chuyển phần tử của React, và chỉ đánh dấu bằng `data-*` (React ghi đè `class`).
 - Ảnh vật phẩm: `tt.assets.get('item', id)` (có từ pha ready). Tên phẩm: `core['character/pham'].phamAt(n).ten`.
+
+## RC103 (0.3.7d, 01/01/2027)
+- Game nghe phím tắt ở `window` và chỉ bỏ qua khi đích là ô nhập. Ô nhập trong shadow DOM bị đổi đích thành phần tử chủ, nên game tưởng là phím tắt. Giao diện shadow DOM nào có ô nhập đều phải `stopPropagation` cho `keydown`, `keypress`, `keyup` khi đang gõ.
+- Gói mod có thêm tệp `.md` ở gốc vẫn cài bình thường.
+- `requires` chạy đúng: mod con nạp sau Tiên Duyên, gọi `window.vktTienTaiFramework` được ngay trong `ready`.
+- Cài mod mới bằng link thì game hỏi xác nhận một lần; cập nhật mod đã có thì không hỏi.
