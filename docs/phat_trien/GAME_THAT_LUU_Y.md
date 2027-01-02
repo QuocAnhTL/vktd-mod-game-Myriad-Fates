@@ -93,3 +93,7 @@ Khung giả lập `integration/khung_gia_lap.cjs` đã sửa theo bảng này. T
 - 0.3.7f thêm `mod.setBattle`, `mod.addScreen`, `mod.addToolbarButton` (tối đa 2 nút), `mod.hideButtons`, `lands:`, `base_content:`, `terms:`. Mod chưa dùng cái nào.
 - `realm` của đơn vị trong móc trận là cảnh giới thật, không cộng Phá áp nữa.
 - Màn Cài mod có thêm mod của game ("Nuôi cổ") nên các ô dịch chỗ so với trước.
+
+## RC108 (0.3.7f, 02/01/2027)
+- Đưa nhiều ảnh lên Cloudinary: đặt ảnh ở nhánh thử trên GitHub, mở Media Library, lấy ảnh về bằng `fetch` rồi thả (`drop`) vào lưới ảnh. Tên tệp thành public ID. Xong thì tải ngược lại và so SHA-256.
+- Tranh mới: bản gốc để ở `docs/anh_goc_cloud/`, địa chỉ khai trong `CLOUDINARY_ART`. Đừng bỏ vào `ui/`.

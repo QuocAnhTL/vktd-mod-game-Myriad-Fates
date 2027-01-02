@@ -24,11 +24,12 @@ with sync_playwright() as pw:
         page.on('pageerror',lambda e:errors.append(str(e)))
         def route(r):
             url=r.request.url
-            if not url.startswith('https://test.invalid/mods/van_kiep_tien_tai/ui/'):
+            goi=url.startswith('https://test.invalid/mods/van_kiep_tien_tai/ui/')  # bìa Kín đáo vẫn nằm trong gói
+            if not goi and not url.startswith('https://res.cloudinary.com/y9t6jwmc/image/upload/'):
                 return r.abort()
             f=url.split('/')[-1];seen.append(f)
             if f=='bau_ban_thi.webp':return r.fulfill(status=404,body='missing')
-            file=here.parent/'ui'/f
+            file=here.parent/('ui' if goi else 'docs/anh_goc_cloud')/f
             if not file.is_file():return r.abort()
             return r.fulfill(path=str(file),content_type='image/webp')
         page.route('**/*',route)

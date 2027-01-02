@@ -4,12 +4,12 @@
 >
 > *18+ · For players aged 18 and over: contains romance and fictional captivity. The art in this mod is AI-generated. To cover revealing and captive art: Settings → Mods → Discreet mode, then reload.*
 
-Mod ID: `van_kiep_tien_tai` · Phiên bản: `2.0.0-beta.2-rc.107`
+Mod ID: `van_kiep_tien_tai` · Phiên bản: `2.0.0-beta.2-rc.108`
 
 ## Cài đặt
 ### 👉 [BẤM VÀO ĐÂY ĐỂ TẢI MOD (file ZIP)](https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/raw/main/dist/tien_duyen_cai_dat.zip)
 
-1. Bấm link trên, máy tải về `tien_duyen_cai_dat.zip` (bản mới nhất, hiện là RC107 cho game 0.3.7f).
+1. Bấm link trên, máy tải về `tien_duyen_cai_dat.zip` (bản mới nhất, hiện là RC108 cho game 0.3.7f).
 2. Trong game: **Mods → Cài mod →** chọn file ZIP vừa tải (**không giải nén**).
 3. Tải lại trang game.
 
@@ -20,11 +20,11 @@ https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist
 
 Không cần bấm nút **Code / Download ZIP** của GitHub (đó là mã nguồn, không phải file cài). Mã SHA256 ở `dist/SHA256.txt`.
 
-> Bản thử nghiệm: RC107 đã chạy thử trong game thật trên Chrome máy tính; **chưa thử trên điện thoại thật và chưa thử cùng nhiều mod khác**.
+> Bản thử nghiệm: RC108 đã chạy thử trong game thật trên Chrome máy tính; **chưa thử trên điện thoại thật và chưa thử cùng nhiều mod khác**.
 
-> **Game đã lên 0.3.7f:** RC107 đã thử trên bản này. Vẫn nên sao lưu save trước khi cập nhật: **Cấu hình → Tiến trình → Lưu**. Màn Mods ghi "Đổi luật: còn bật thì Tỉ thí tạm khóa" là luật của game, không phải lỗi.
+> **Game đã lên 0.3.7f:** RC108 đã thử trên bản này. Vẫn nên sao lưu save trước khi cập nhật: **Cấu hình → Tiến trình → Lưu**. Màn Mods ghi "Đổi luật: còn bật thì Tỉ thí tạm khóa" là luật của game, không phải lỗi.
 >
-> *Works on game 0.3.7f (tested with RC107). Still, back up your save first. "Tỉ thí" duels are locked by the game while this mod is on.*
+> *Works on game 0.3.7f (tested with RC108). Still, back up your save first. "Tỉ thí" duels are locked by the game while this mod is on.*
 
 ## Game báo "Mod Vạn Kiếp Tiên Tài: … mục nội dung lỗi, đã bỏ"?
 Đó là **mod bản cũ** (chi tiết lỗi ghi `[VKT 1.7.7]`, tên mod là "Vạn Kiếp **Tiên Tài**"). Bản mới tên "Vạn Kiếp · **Tiên Duyên**" không bị lỗi này: tải ZIP ở trên và cài đè, rồi tải lại trang.
@@ -54,7 +54,13 @@ Tiên Duyên được viết làm mod nền. Muốn thêm tính năng dựa trê
 
 *Making a mod on top of Tiên Duyên? Write a small child mod: see [`LAM_MOD_CON.md`](LAM_MOD_CON.md) (English summary at the end).*
 
-## Có gì mới ở RC107
+## Có gì mới ở RC108
+- **Gói cài còn 2 MB** (trước 39 MB). Tranh chuyển lên mạng, mở tới đâu tải tới đó.
+- **Khung 🐾 Bầu bạn** dùng được trên điện thoại nằm ngang.
+
+Chi tiết: [`KET_QUA_RC108.md`](KET_QUA_RC108.md).
+
+### RC107
 - **123 tranh mới.** Khung 🐾 Bầu bạn có tranh riêng cho từng ngự thú, cổ trùng, khôi lỗi, thi khôi, quỷ hồn.
 - **Sáu loài ngự thú mở Mộng Ảnh nam và nữ:** Hỏa Lân, Thanh Loan, Phệ Nguyệt Lang, Thiên Huyễn Hồ, Phiên Giang Giao, Hàn Thiên Bằng.
 - **Sửa ảnh không hiện trên app Windows và Android.**

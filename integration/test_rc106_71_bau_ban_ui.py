@@ -17,10 +17,10 @@ with sync_playwright() as pw:
         seen=[];errors=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
         def load(r):
-            if not r.request.url.startswith('https://test.invalid/mods/van_kiep_tien_tai/ui/'):return r.abort()
+            if not r.request.url.startswith('https://res.cloudinary.com/y9t6jwmc/image/upload/'):return r.abort()
             f=r.request.url.rsplit('/',1)[-1]
             seen.append(f)
-            path=here.parent/'ui'/f
+            path=here.parent/'docs/anh_goc_cloud'/f
             if not path.exists():return r.abort()
             return r.fulfill(path=str(path),content_type='image/webp')
         page.route('**/*',load)

@@ -18,7 +18,7 @@ fx=fx.replace('window.state={run:r,meta:{}};',"""
 """)
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox'])
-    for w,h,lang,i in [(1280,860,'vi',0),(390,844,'en',1),(360,640,'zh',2),(320,568,'vi',0)]:
+    for w,h,lang,i in [(1280,860,'vi',0),(390,844,'en',1),(360,640,'zh',2),(320,568,'vi',0),(800,351,'vi',0)]:
         page=browser.new_page(viewport={'width':w,'height':h},has_touch=w<600,offline=True)
         page.set_default_timeout(4500)
         errs=[]
@@ -34,6 +34,12 @@ with sync_playwright() as pw:
         box=page.locator('#vkt36-beast-compact')
         select=box.locator('select')
         story=box.locator('#vkt-ban-story')
+        if h<400:
+            # RC108: điện thoại nằm ngang, khung phải cao gần hết màn, không tràn và không che nút mở
+            page.wait_for_timeout(900)
+            rect,nut=box.bounding_box(),page.locator('#vkt-beast-20-entry').bounding_box()
+            assert rect['height']>=230 and rect['y']>=0 and rect['y']+rect['height']<=h,(rect,nut)
+            assert rect['x']>=0 and rect['x']+rect['width']<=nut['x']+1,(rect,nut)
         assert box.is_visible() and select.locator('option').count()==109
         assert select.locator('optgroup').evaluate_all("es=>es.map(e=>e.label)")==[obj['label'][i] for obj in book.values()]
         for key,tier,moment,pay in [('thu',4,0,0),('hon',0,30,1000),('hon2',0,30,0),('thi',2,0,0),('khoi_loi',2,60,2000),('trung',4,100,4000)]:

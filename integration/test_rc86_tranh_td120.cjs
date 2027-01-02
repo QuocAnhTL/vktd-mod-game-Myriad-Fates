@@ -1,10 +1,10 @@
-// RC86 + RC90 · TD120: 32 tệp đi kèm gói, 88 tệp trên Cloudinary; Động Phủ (DP) và Bệnh Kiều (BK) đúng cảnh, đúng giới tính. Các nhóm khác: test_rc90_tranh_td120.cjs.
+// RC86 + RC90 · TD120: RC108: cả 120 tệp trên Cloudinary (32 tệp của RC86 đã rời gói); Động Phủ (DP) và Bệnh Kiều (BK) đúng cảnh, đúng giới tính. Các nhóm khác: test_rc90_tranh_td120.cjs.
 const {make,saves,ROOT}=require('./khung_gia_lap.cjs'),assert=require('assert'),fs=require('fs'),path=require('path'),wait=ms=>new Promise(r=>setTimeout(r,ms));
-const UI=path.join(__dirname,'../ui'),man=JSON.parse(fs.readFileSync(path.join(__dirname,'../docs/phat_trien/TD120_MANIFEST_120.json'),'utf8'));
+const UI=path.join(__dirname,'../docs/anh_goc_cloud'),man=JSON.parse(fs.readFileSync(path.join(__dirname,'../docs/phat_trien/TD120_MANIFEST_120.json'),'utf8'));
 const co=man.filter(x=>/^integrated_rc(86|90)$/.test(x.status));assert.equal(co.length,120,'RC90: đủ 120');
-const goi=co.filter(x=>x.status==='integrated_rc86'),url=f=>{const x=co.find(x=>x.file===f);return x.status==='integrated_rc86'?`/mods/${ROOT}/ui/${f}`:x.url;};assert.equal(goi.length,32);
+const goi=co.filter(x=>x.status==='integrated_rc86'),url=f=>{const x=co.find(x=>x.file===f);return x.status==='integrated_rc86'?`https://res.cloudinary.com/y9t6jwmc/image/upload/${f}`:x.url;};assert.equal(goi.length,32);
 for(const x of goi){const b=fs.readFileSync(path.join(UI,x.file));assert.equal(b.toString('latin1',0,4)+b.toString('latin1',8,12),'RIFFWEBP',x.file);assert(b.length<1024*1024,x.file+' quá 1 MB');}
-assert.deepEqual(fs.readdirSync(UI).filter(f=>f.startsWith('td120_')).sort(),goi.map(x=>x.file).sort(),'ui/ phải khớp danh sách');
+assert.deepEqual(fs.readdirSync(path.join(__dirname,'../ui')).filter(f=>f.startsWith('td120_')),[],'gói cài không còn tranh TD120');
 const tep=(id)=>man.find(x=>x.id===id).file,src=el=>[...el.querySelectorAll('img')].map(i=>i.getAttribute('src'));
 (async()=>{
   const nguoi=(g)=>({ten:'Liễu Yên',song:true,gioiTinh:g,danhPhan:'dao_lu',namSinh:150,haoCam:70,canhGioi:2});
@@ -26,7 +26,7 @@ const tep=(id)=>man.find(x=>x.id===id).file,src=el=>[...el.querySelectorAll('img
       const run=saves.day();run.nam=200.5;run.nhanVat.tuoi=30;run.npc.L=nguoi(g);const e=make(run),d=e.state.run.modData[ROOT],scope=run.seed+'|'+run.kiep;
       d.td120V1={scope,home:null,dreams:[],history:[{i,g,y:200,id:'L'}],lastVisit:200};
       const el=e.w.document.createElement('div');e.w.document.body.append(el);e.panels.get('td120_home').mount(el);
-      const want=`/mods/${ROOT}/ui/${tep('DP'+String(i*2+(g==='nam'?1:2)).padStart(2,'0'))}`;assert(src(el).includes(want),want+' ← '+src(el));
+      const want=`https://res.cloudinary.com/y9t6jwmc/image/upload/${tep('DP'+String(i*2+(g==='nam'?1:2)).padStart(2,'0'))}`;assert(src(el).includes(want),want+' ← '+src(el));
     }
   }
   { // chương bị khóa thì nói rõ lý do

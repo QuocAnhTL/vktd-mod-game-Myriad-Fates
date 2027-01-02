@@ -25,9 +25,9 @@ for(const [template,kind,file,flag] of rows){
  assert.equal(api.banArtFile(p),file,template);
  if(!file)continue;
  assert(!known.has(file),file);known.add(file);
- const url='/mods/van_kiep_tien_tai/ui/'+file;
+ const url='https://res.cloudinary.com/y9t6jwmc/image/upload/'+file; // RC108: tranh trên Cloudinary
  assert.equal(api.CLOUDINARY_ART[file],url);assert.equal(api.artSource(file),url);
- const bytes=fs.readFileSync(path.join(__dirname,'../ui/',file));
+ const bytes=fs.readFileSync(path.join(__dirname,'../docs/anh_goc_cloud/',file));
  assert.equal(bytes.toString('ascii',8,12),'WEBP');assert(bytes.length<600000);
  if(flag!=='moi')continue;
  assert.equal(api.banArtFile({...p,kind:kind==='thu'?'trung':'thu'}),null,template+' sai loại');

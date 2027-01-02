@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
- * VẠN KIẾP · TIÊN DUYÊN RC107 · tác giả Tứ Nghệ Đạo Quân
+ * VẠN KIẾP · TIÊN DUYÊN RC108 · tác giả Tứ Nghệ Đạo Quân
  * GHI CHÚ CỦA TÁC GIẢ cho người làm mod và trợ lý AI đang tham khảo mod này
  * ═══════════════════════════════════════════════════════════════════════════
  * Tiên Duyên được viết làm MOD NỀN. Muốn thêm tính năng dựa trên nó, tác giả đề nghị làm
@@ -63,7 +63,7 @@ const vktNotice = (() => {
     warn(text) { try { ui?.(String(text).slice(0, 300)); } catch (_) { /* toast lỗi: bỏ qua */ } },
     _queue: queue,
     // RC56: sổ lỗi thật của mod (không gồm lỗi người chơi như "thiếu linh thạch"), để người chơi sao chép gửi tác giả.
-    version: '2.0.0-beta.2-rc.107',
+    version: '2.0.0-beta.2-rc.108',
     // RC91: game ghi lý do tắt mod ra console theo mẫu "[mod <id>] lỗi ở <chỗ>: <lỗi>" (đo trên 0.3.5k). Chỉ đọc dòng của Tiên Duyên rồi trả nguyên cho console.
     gameWhy: '',
     watch(c) {
@@ -253,13 +253,13 @@ const vktMap = {
 function vkt99Text(vi,en,zh){return ({en,zh})[vktI18n.lang()]||vi;}
 let base;
 (function(capture){
-/* Vạn Kiếp · Tiên Duyên · 2.0.0-beta.2-rc.107 · tương thích NPC Đợt 3, bằng chứng quà cùng kiếp & bảo vệ save
+/* Vạn Kiếp · Tiên Duyên · 2.0.0-beta.2-rc.108 · tương thích NPC Đợt 3, bằng chứng quà cùng kiếp & bảo vệ save
  * Mod chuyên Linh thú · Hóa Hình · Đạo Lữ cho Vạn Kiếp Tu Tiên.
  * Mọi thay đổi save đi qua modAction để game tự giao dịch và lưu trạng thái.
  */
 (function () {
   const MOD_ID = 'van_kiep_tien_tai';
-  const MOD_VERSION = '2.0.0-beta.2-rc.107';
+  const MOD_VERSION = '2.0.0-beta.2-rc.108';
   // RC7: game builds may throw, return false, or return {ok:false}.
   // An undefined return is historically permitted by older game actions;
   // don't turn it into failure without a documented API contract.
@@ -954,147 +954,211 @@ let base;
   const ART_PACK_ID = 'vkt_tien_tai_hoa_quyen';
   let FOX_ART_BASE = '/mods/van_kiep_tien_tai/ui/'; // local fallback for art not moved to Cloudinary
   const CLOUDINARY_ART = Object.freeze({
-    // Bầu bạn theo đúng khuôn trong game. Tệp cục bộ, chỉ tải khi mở bảng.
-    'bau_ban_am_binh.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_am_binh.webp',
-    'bau_ban_am_hon.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_am_hon.webp',
-    'bau_ban_bach_cot_kho_lau.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_bach_cot_kho_lau.webp',
-    'bach_ngac_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/bach_ngac_thu_xoa_dau.webp',
-    'ban_son_vien_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/ban_son_vien_thu_xoa_dau.webp',
-    'bau_ban_bang_thi.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_bang_thi.webp',
-    'bau_ban_bat_hoa_cot.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_bat_hoa_cot.webp',
-    'bau_ban_bich_hat.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_bich_hat.webp',
-    'bich_lan_xa_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/bich_lan_xa_thu_xoa_dau.webp',
-    'boi_son_quy_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/boi_son_quy_thu_xoa_dau.webp',
-    'bau_ban_co_chien_khoi_binh.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_co_chien_khoi_binh.webp',
-    'bau_ban_co_chien_khoi_tuong.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_co_chien_khoi_tuong.webp',
-    'da_vien_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/da_vien_thu_xoa_dau.webp',
-    'bau_ban_dang_thi.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_dang_thi.webp',
-    'bau_ban_doc_ngo_cong.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_doc_ngo_cong.webp',
-    'bau_ban_dong_giap_khoi_loi.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_dong_giap_khoi_loi.webp',
-    'bau_ban_dong_hac_khoi.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_dong_hac_khoi.webp',
-    'bau_ban_hac_cuong.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_hac_cuong.webp',
-    'hac_phong_bao_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/hac_phong_bao_thu_xoa_dau.webp',
-    'hac_phong_lang_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/hac_phong_lang_thu_xoa_dau.webp',
-    'bau_ban_hac_qua_chu.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_hac_qua_chu.webp',
-    'hac_thuy_giao_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/hac_thuy_giao_thu_xoa_dau.webp',
-    'bau_ban_hanh_thi.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_hanh_thi.webp',
-    'hoa_vu_ke_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/hoa_vu_ke_thu_xoa_dau.webp',
-    'bau_ban_huyen_bang_tam.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_huyen_bang_tam.webp',
-    'bau_ban_huyet_co.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_huyet_co.webp',
-    'bau_ban_huyet_sao_co.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_huyet_sao_co.webp',
-    'bau_ban_kim_giap_trung.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_kim_giap_trung.webp',
-    'bau_ban_kim_tam_co.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_kim_tam_co.webp',
-    'bau_ban_le_quy.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_le_quy.webp',
-    'liet_son_hung_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/liet_son_hung_thu_xoa_dau.webp',
-    'bau_ban_mao_cuong.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_mao_cuong.webp',
-    'bau_ban_moc_hau_khoi.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_moc_hau_khoi.webp',
-    'bau_ban_moc_khoi_loi.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_moc_khoi_loi.webp',
-    'bau_ban_moc_lang_khoi.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_moc_lang_khoi.webp',
-    'bau_ban_moc_nhan_khoi.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_moc_nhan_khoi.webp',
-    'bau_ban_ngu_doc_co.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_ngu_doc_co.webp',
-    'bau_ban_ngu_doc_co_vuong.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_ngu_doc_co_vuong.webp',
-    'bau_ban_oan_linh.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_oan_linh.webp',
-    'bau_ban_phe_hon_nghi.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_phe_hon_nghi.webp',
-    'bau_ban_phe_huyet_co.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_phe_huyet_co.webp',
-    'bau_ban_phe_kim_trung.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_phe_kim_trung.webp',
-    'bau_ban_phe_kim_trung_vuong.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_phe_kim_trung_vuong.webp',
-    'bau_ban_phi_cuong.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_phi_cuong.webp',
-    'phu_nhac_quy_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/phu_nhac_quy_thu_xoa_dau.webp',
-    'bau_ban_quy_mau.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_quy_mau.webp',
-    'bau_ban_quy_vuong.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_quy_vuong.webp',
-    'sa_tich_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/sa_tich_thu_xoa_dau.webp',
-    'bau_ban_tat_phong_diep.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_tat_phong_diep.webp',
-    'bau_ban_thanh_dong_cu_khoi.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_thanh_dong_cu_khoi.webp',
-    'thanh_van_quy_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/thanh_van_quy_thu_xoa_dau.webp',
-    'thanh_vu_hac_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/thanh_vu_hac_thu_xoa_dau.webp',
-    'thanh_vu_tien_hac_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/thanh_vu_tien_hac_thu_xoa_dau.webp',
-    'bau_ban_that_thai_doc_co.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_that_thai_doc_co.webp',
-    'bau_ban_thien_tam_co_mau.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_thien_tam_co_mau.webp',
-    'thiet_boi_hung_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/thiet_boi_hung_thu_xoa_dau.webp',
-    'bau_ban_thiet_si_kim_trung.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_thiet_si_kim_trung.webp',
-    'bau_ban_thiet_thi_khoi.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_thiet_thi_khoi.webp',
-    'thiet_ty_vien_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/thiet_ty_vien_thu_xoa_dau.webp',
-    'bau_ban_thuy_quy.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_thuy_quy.webp',
-    'bau_ban_thuy_thi.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_thuy_thi.webp',
-    'truy_phong_ung_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/truy_phong_ung_thu_xoa_dau.webp',
-    'tu_giap_hat_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/tu_giap_hat_thu_xoa_dau.webp',
-    'bau_ban_tu_loi_huynh.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_tu_loi_huynh.webp',
-    'tuyet_vu_bang_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/tuyet_vu_bang_thu_xoa_dau.webp',
-    'van_anh_bao_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/van_anh_bao_thu_xoa_dau.webp',
-    'van_doc_hat_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/van_doc_hat_thu_xoa_dau.webp',
-    'bau_ban_xich_cot_kho_lau.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_xich_cot_kho_lau.webp',
-    'xich_van_ho_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/xich_van_ho_thu_xoa_dau.webp',
-    'xich_vi_ho_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/xich_vi_ho_thu_xoa_dau.webp',
-    'bau_ban_xuyen_giap_kim_trung.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_xuyen_giap_kim_trung.webp',
-    // Bầu bạn và Mộng Ảnh · tệp đi cùng mod, không cần mạng.
-    'bau_ban_hon.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_hon.webp',
-    'bau_ban_thi.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_thi.webp',
-    'bau_ban_khoi_loi.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_khoi_loi.webp',
-    'bau_ban_trung.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_trung.webp',
-    'liet_khong_ung_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/liet_khong_ung_thu_xoa_dau.webp',
-    'phan_son_ho_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/phan_son_ho_thu_xoa_dau.webp',
-    'bich_lan_mang_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/bich_lan_mang_thu_xoa_dau.webp',
-    'huyen_quy_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/huyen_quy_thu_xoa_dau.webp',
-    'hoa_loan_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/hoa_loan_thu_xoa_dau.webp',
-    'ly_long_v2_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/ly_long_v2_thu_xoa_dau.webp',
-    'hoa_lan_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/hoa_lan_thu_xoa_dau.webp',
-    'hoa_lan_hoa_hinh_nu.webp':'/mods/van_kiep_tien_tai/ui/hoa_lan_hoa_hinh_nu.webp',
-    'hoa_lan_hoa_hinh_nam.webp':'/mods/van_kiep_tien_tai/ui/hoa_lan_hoa_hinh_nam.webp',
-    'hoa_lan_hoa_hinh_nu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/hoa_lan_hoa_hinh_nu_xoa_dau.webp',
-    'hoa_lan_nu_hug.webp':'/mods/van_kiep_tien_tai/ui/hoa_lan_nu_hug.webp',
-    'hoa_lan_hoa_hinh_nam_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/hoa_lan_hoa_hinh_nam_xoa_dau.webp',
-    'hoa_lan_nam_hug.webp':'/mods/van_kiep_tien_tai/ui/hoa_lan_nam_hug.webp',
-    'thanh_loan_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/thanh_loan_thu_xoa_dau.webp',
-    'thanh_loan_hoa_hinh_nu.webp':'/mods/van_kiep_tien_tai/ui/thanh_loan_hoa_hinh_nu.webp',
-    'thanh_loan_hoa_hinh_nam.webp':'/mods/van_kiep_tien_tai/ui/thanh_loan_hoa_hinh_nam.webp',
-    'thanh_loan_hoa_hinh_nu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/thanh_loan_hoa_hinh_nu_xoa_dau.webp',
-    'thanh_loan_nu_hug.webp':'/mods/van_kiep_tien_tai/ui/thanh_loan_nu_hug.webp',
-    'thanh_loan_hoa_hinh_nam_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/thanh_loan_hoa_hinh_nam_xoa_dau.webp',
-    'thanh_loan_nam_hug.webp':'/mods/van_kiep_tien_tai/ui/thanh_loan_nam_hug.webp',
-    'phe_nguyet_lang_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/phe_nguyet_lang_thu_xoa_dau.webp',
-    'phe_nguyet_lang_hoa_hinh_nu.webp':'/mods/van_kiep_tien_tai/ui/phe_nguyet_lang_hoa_hinh_nu.webp',
-    'phe_nguyet_lang_hoa_hinh_nam.webp':'/mods/van_kiep_tien_tai/ui/phe_nguyet_lang_hoa_hinh_nam.webp',
-    'phe_nguyet_lang_hoa_hinh_nu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/phe_nguyet_lang_hoa_hinh_nu_xoa_dau.webp',
-    'phe_nguyet_lang_nu_hug.webp':'/mods/van_kiep_tien_tai/ui/phe_nguyet_lang_nu_hug.webp',
-    'phe_nguyet_lang_hoa_hinh_nam_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/phe_nguyet_lang_hoa_hinh_nam_xoa_dau.webp',
-    'phe_nguyet_lang_nam_hug.webp':'/mods/van_kiep_tien_tai/ui/phe_nguyet_lang_nam_hug.webp',
-    'thien_huyen_ho_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/thien_huyen_ho_thu_xoa_dau.webp',
-    'thien_huyen_ho_hoa_hinh_nu.webp':'/mods/van_kiep_tien_tai/ui/thien_huyen_ho_hoa_hinh_nu.webp',
-    'thien_huyen_ho_hoa_hinh_nam.webp':'/mods/van_kiep_tien_tai/ui/thien_huyen_ho_hoa_hinh_nam.webp',
-    'thien_huyen_ho_hoa_hinh_nu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/thien_huyen_ho_hoa_hinh_nu_xoa_dau.webp',
-    'thien_huyen_ho_nu_hug.webp':'/mods/van_kiep_tien_tai/ui/thien_huyen_ho_nu_hug.webp',
-    'thien_huyen_ho_hoa_hinh_nam_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/thien_huyen_ho_hoa_hinh_nam_xoa_dau.webp',
-    'thien_huyen_ho_nam_hug.webp':'/mods/van_kiep_tien_tai/ui/thien_huyen_ho_nam_hug.webp',
-    'phien_giang_giao_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/phien_giang_giao_thu_xoa_dau.webp',
-    'phien_giang_giao_hoa_hinh_nu.webp':'/mods/van_kiep_tien_tai/ui/phien_giang_giao_hoa_hinh_nu.webp',
-    'phien_giang_giao_hoa_hinh_nam.webp':'/mods/van_kiep_tien_tai/ui/phien_giang_giao_hoa_hinh_nam.webp',
-    'phien_giang_giao_hoa_hinh_nu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/phien_giang_giao_hoa_hinh_nu_xoa_dau.webp',
-    'phien_giang_giao_nu_hug.webp':'/mods/van_kiep_tien_tai/ui/phien_giang_giao_nu_hug.webp',
-    'phien_giang_giao_hoa_hinh_nam_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/phien_giang_giao_hoa_hinh_nam_xoa_dau.webp',
-    'phien_giang_giao_nam_hug.webp':'/mods/van_kiep_tien_tai/ui/phien_giang_giao_nam_hug.webp',
-    'han_thien_bang_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/han_thien_bang_thu_xoa_dau.webp',
-    'han_thien_bang_hoa_hinh_nu.webp':'/mods/van_kiep_tien_tai/ui/han_thien_bang_hoa_hinh_nu.webp',
-    'han_thien_bang_hoa_hinh_nam.webp':'/mods/van_kiep_tien_tai/ui/han_thien_bang_hoa_hinh_nam.webp',
-    'han_thien_bang_hoa_hinh_nu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/han_thien_bang_hoa_hinh_nu_xoa_dau.webp',
-    'han_thien_bang_nu_hug.webp':'/mods/van_kiep_tien_tai/ui/han_thien_bang_nu_hug.webp',
-    'han_thien_bang_hoa_hinh_nam_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/han_thien_bang_hoa_hinh_nam_xoa_dau.webp',
-    'han_thien_bang_nam_hug.webp':'/mods/van_kiep_tien_tai/ui/han_thien_bang_nam_hug.webp',
-    // RC105: 15 tranh Linh Miêu và 6 tranh Kim Mao Thử nằm trong gói (ui/), xem được cả khi mất mạng. Đưa lên Cloudinary thì chỉ đổi địa chỉ ở đây.
-    'linh_mieu_hoa_hinh_nam.webp':'/mods/van_kiep_tien_tai/ui/linh_mieu_hoa_hinh_nam.webp',
-    'linh_mieu_hoa_hinh_nam_so_duoi.webp':'/mods/van_kiep_tien_tai/ui/linh_mieu_hoa_hinh_nam_so_duoi.webp',
-    'linh_mieu_hoa_hinh_nam_so_tai.webp':'/mods/van_kiep_tien_tai/ui/linh_mieu_hoa_hinh_nam_so_tai.webp',
-    'linh_mieu_hoa_hinh_nam_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/linh_mieu_hoa_hinh_nam_xoa_dau.webp',
-    'linh_mieu_hoa_hinh_nu.webp':'/mods/van_kiep_tien_tai/ui/linh_mieu_hoa_hinh_nu.webp',
-    'linh_mieu_hoa_hinh_nu_so_duoi.webp':'/mods/van_kiep_tien_tai/ui/linh_mieu_hoa_hinh_nu_so_duoi.webp',
-    'linh_mieu_hoa_hinh_nu_so_tai.webp':'/mods/van_kiep_tien_tai/ui/linh_mieu_hoa_hinh_nu_so_tai.webp',
-    'linh_mieu_hoa_hinh_nu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/linh_mieu_hoa_hinh_nu_xoa_dau.webp',
-    'linh_mieu_nam_hug.webp':'/mods/van_kiep_tien_tai/ui/linh_mieu_nam_hug.webp',
-    'linh_mieu_nam_lap.webp':'/mods/van_kiep_tien_tai/ui/linh_mieu_nam_lap.webp',
-    'linh_mieu_nu_hug.webp':'/mods/van_kiep_tien_tai/ui/linh_mieu_nu_hug.webp',
-    'linh_mieu_nu_lap.webp':'/mods/van_kiep_tien_tai/ui/linh_mieu_nu_lap.webp',
-    'linh_mieu_thu_so_duoi.webp':'/mods/van_kiep_tien_tai/ui/linh_mieu_thu_so_duoi.webp',
-    'linh_mieu_thu_so_tai.webp':'/mods/van_kiep_tien_tai/ui/linh_mieu_thu_so_tai.webp',
-    'linh_mieu_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/linh_mieu_thu_xoa_dau.webp',
+    // RC108: tranh trong gói chuyển hết lên Cloudinary để gói cài nhẹ. Chỉ biểu tượng vật phẩm và bìa Kín đáo còn nằm trong ui/.
+    // Tranh cũ từng nằm trong gói: Động Phủ, Bệnh Kiều, Duyên Ký, truyện Ly Long, Linh Cư.
+    'duyen_ky_bang_huu_danh_co.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/duyen_ky_bang_huu_danh_co.webp',
+    'duyen_ky_cung_dao_linh_cu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/duyen_ky_cung_dao_linh_cu.webp',
+    'duyen_ky_dao_lu_ngam_tuyet.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/duyen_ky_dao_lu_ngam_tuyet.webp',
+    'duyen_ky_goi_dui_dao_lu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/duyen_ky_goi_dui_dao_lu.webp',
+    'duyen_ky_luan_dao_tri_ky.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/duyen_ky_luan_dao_tri_ky.webp',
+    'duyen_ky_ngam_trang_dao_lu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/duyen_ky_ngam_trang_dao_lu.webp',
+    'duyen_ky_song_tu_duoi_den.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/duyen_ky_song_tu_duoi_den.webp',
+    'duyen_ky_tra_dam_bang_huu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/duyen_ky_tra_dam_bang_huu.webp',
+    'duyen_ky_tri_ky_xem_thu_duoi_mua.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/duyen_ky_tri_ky_xem_thu_duoi_mua.webp',
+    'linh_cu_giao_uyen.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/linh_cu_giao_uyen.webp',
+    'linh_cu_ho_sen.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/linh_cu_ho_sen.webp',
+    'linh_cu_hoa_coc.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/linh_cu_hoa_coc.webp',
+    'linh_cu_long_dam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/linh_cu_long_dam.webp',
+    'linh_cu_son_dong.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/linh_cu_son_dong.webp',
+    'linh_cu_thach_phu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/linh_cu_thach_phu.webp',
+    'linh_cu_thao_nguyen.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/linh_cu_thao_nguyen.webp',
+    'linh_cu_van_dai.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/linh_cu_van_dai.webp',
+    'linh_cu_xa_dong.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/linh_cu_xa_dong.webp',
+    'ly_long_t01_gap_go_duoi_trang_ho_sen.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ly_long_t01_gap_go_duoi_trang_ho_sen.webp',
+    'ly_long_t02_xoa_dau_ben_ho_sen.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ly_long_t02_xoa_dau_ben_ho_sen.webp',
+    'ly_long_t03_duoi_anh_trang_lien_hoa.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ly_long_t03_duoi_anh_trang_lien_hoa.webp',
+    'ly_long_t04_ngam_trang_long_dam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ly_long_t04_ngam_trang_long_dam.webp',
+    'ly_long_t05_nam_tay_dao_ho.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ly_long_t05_nam_tay_dao_ho.webp',
+    'ly_long_t06_tinh_yeu_long_dam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ly_long_t06_tinh_yeu_long_dam.webp',
+    'ly_long_t07_om_nhau_duoi_trang.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ly_long_t07_om_nhau_duoi_trang.webp',
+    'ly_long_t08_goi_dui_ben_den.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ly_long_t08_goi_dui_ben_den.webp',
+    'ly_long_t09_tua_vai_duoi_trang.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ly_long_t09_tua_vai_duoi_trang.webp',
+    'ly_long_t10_xoa_toc_ben_ho.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ly_long_t10_xoa_toc_ben_ho.webp',
+    'ly_long_t11_giac_ngu_ben_ho.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ly_long_t11_giac_ngu_ben_ho.webp',
+    'ly_long_t12_loi_hen_long_dam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ly_long_t12_loi_hen_long_dam.webp',
+    'td120_bk_chiem_huu_mo_long_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/td120_bk_chiem_huu_mo_long_nam.webp',
+    'td120_bk_chiem_huu_mo_long_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/td120_bk_chiem_huu_mo_long_nu.webp',
+    'td120_bk_chiem_huu_mot_ngay_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/td120_bk_chiem_huu_mot_ngay_nam.webp',
+    'td120_bk_chiem_huu_mot_ngay_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/td120_bk_chiem_huu_mot_ngay_nu.webp',
+    'td120_bk_chiem_huu_ranh_gioi_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/td120_bk_chiem_huu_ranh_gioi_nam.webp',
+    'td120_bk_chiem_huu_ranh_gioi_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/td120_bk_chiem_huu_ranh_gioi_nu.webp',
+    'td120_bk_chiem_huu_tin_vat_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/td120_bk_chiem_huu_tin_vat_nam.webp',
+    'td120_bk_chiem_huu_tin_vat_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/td120_bk_chiem_huu_tin_vat_nu.webp',
+    'td120_bk_on_nhu_an_nhien_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/td120_bk_on_nhu_an_nhien_nam.webp',
+    'td120_bk_on_nhu_an_nhien_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/td120_bk_on_nhu_an_nhien_nu.webp',
+    'td120_bk_on_nhu_den_khuya_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/td120_bk_on_nhu_den_khuya_nam.webp',
+    'td120_bk_on_nhu_den_khuya_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/td120_bk_on_nhu_den_khuya_nu.webp',
+    'td120_bk_on_nhu_loi_hen_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/td120_bk_on_nhu_loi_hen_nam.webp',
+    'td120_bk_on_nhu_loi_hen_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/td120_bk_on_nhu_loi_hen_nu.webp',
+    'td120_bk_on_nhu_tra_cu_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/td120_bk_on_nhu_tra_cu_nam.webp',
+    'td120_bk_on_nhu_tra_cu_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/td120_bk_on_nhu_tra_cu_nu.webp',
+    'td120_dp_linh_hoa_vien_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/td120_dp_linh_hoa_vien_nam.webp',
+    'td120_dp_linh_hoa_vien_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/td120_dp_linh_hoa_vien_nu.webp',
+    'td120_dp_linh_thu_vien_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/td120_dp_linh_thu_vien_nam.webp',
+    'td120_dp_linh_thu_vien_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/td120_dp_linh_thu_vien_nu.webp',
+    'td120_dp_linh_tuyen_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/td120_dp_linh_tuyen_nam.webp',
+    'td120_dp_linh_tuyen_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/td120_dp_linh_tuyen_nu.webp',
+    'td120_dp_mat_that_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/td120_dp_mat_that_nam.webp',
+    'td120_dp_mat_that_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/td120_dp_mat_that_nu.webp',
+    'td120_dp_tam_dien_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/td120_dp_tam_dien_nam.webp',
+    'td120_dp_tam_dien_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/td120_dp_tam_dien_nu.webp',
+    'td120_dp_thien_phong_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/td120_dp_thien_phong_nam.webp',
+    'td120_dp_thien_phong_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/td120_dp_thien_phong_nu.webp',
+    'td120_dp_thu_phong_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/td120_dp_thu_phong_nam.webp',
+    'td120_dp_thu_phong_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/td120_dp_thu_phong_nu.webp',
+    'td120_dp_vong_nguyet_dai_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/td120_dp_vong_nguyet_dai_nam.webp',
+    'td120_dp_vong_nguyet_dai_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/td120_dp_vong_nguyet_dai_nu.webp',
+    // Bầu bạn theo đúng khuôn trong game. Chỉ tải khi mở bảng.
+    'bau_ban_am_binh.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_am_binh.webp',
+    'bau_ban_am_hon.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_am_hon.webp',
+    'bau_ban_bach_cot_kho_lau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_bach_cot_kho_lau.webp',
+    'bach_ngac_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bach_ngac_thu_xoa_dau.webp',
+    'ban_son_vien_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ban_son_vien_thu_xoa_dau.webp',
+    'bau_ban_bang_thi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_bang_thi.webp',
+    'bau_ban_bat_hoa_cot.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_bat_hoa_cot.webp',
+    'bau_ban_bich_hat.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_bich_hat.webp',
+    'bich_lan_xa_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bich_lan_xa_thu_xoa_dau.webp',
+    'boi_son_quy_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/boi_son_quy_thu_xoa_dau.webp',
+    'bau_ban_co_chien_khoi_binh.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_co_chien_khoi_binh.webp',
+    'bau_ban_co_chien_khoi_tuong.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_co_chien_khoi_tuong.webp',
+    'da_vien_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/da_vien_thu_xoa_dau.webp',
+    'bau_ban_dang_thi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_dang_thi.webp',
+    'bau_ban_doc_ngo_cong.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_doc_ngo_cong.webp',
+    'bau_ban_dong_giap_khoi_loi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_dong_giap_khoi_loi.webp',
+    'bau_ban_dong_hac_khoi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_dong_hac_khoi.webp',
+    'bau_ban_hac_cuong.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_hac_cuong.webp',
+    'hac_phong_bao_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/hac_phong_bao_thu_xoa_dau.webp',
+    'hac_phong_lang_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/hac_phong_lang_thu_xoa_dau.webp',
+    'bau_ban_hac_qua_chu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_hac_qua_chu.webp',
+    'hac_thuy_giao_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/hac_thuy_giao_thu_xoa_dau.webp',
+    'bau_ban_hanh_thi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_hanh_thi.webp',
+    'hoa_vu_ke_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/hoa_vu_ke_thu_xoa_dau.webp',
+    'bau_ban_huyen_bang_tam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_huyen_bang_tam.webp',
+    'bau_ban_huyet_co.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_huyet_co.webp',
+    'bau_ban_huyet_sao_co.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_huyet_sao_co.webp',
+    'bau_ban_kim_giap_trung.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_kim_giap_trung.webp',
+    'bau_ban_kim_tam_co.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_kim_tam_co.webp',
+    'bau_ban_le_quy.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_le_quy.webp',
+    'liet_son_hung_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/liet_son_hung_thu_xoa_dau.webp',
+    'bau_ban_mao_cuong.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_mao_cuong.webp',
+    'bau_ban_moc_hau_khoi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_moc_hau_khoi.webp',
+    'bau_ban_moc_khoi_loi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_moc_khoi_loi.webp',
+    'bau_ban_moc_lang_khoi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_moc_lang_khoi.webp',
+    'bau_ban_moc_nhan_khoi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_moc_nhan_khoi.webp',
+    'bau_ban_ngu_doc_co.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_ngu_doc_co.webp',
+    'bau_ban_ngu_doc_co_vuong.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_ngu_doc_co_vuong.webp',
+    'bau_ban_oan_linh.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_oan_linh.webp',
+    'bau_ban_phe_hon_nghi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_phe_hon_nghi.webp',
+    'bau_ban_phe_huyet_co.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_phe_huyet_co.webp',
+    'bau_ban_phe_kim_trung.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_phe_kim_trung.webp',
+    'bau_ban_phe_kim_trung_vuong.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_phe_kim_trung_vuong.webp',
+    'bau_ban_phi_cuong.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_phi_cuong.webp',
+    'phu_nhac_quy_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/phu_nhac_quy_thu_xoa_dau.webp',
+    'bau_ban_quy_mau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_quy_mau.webp',
+    'bau_ban_quy_vuong.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_quy_vuong.webp',
+    'sa_tich_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/sa_tich_thu_xoa_dau.webp',
+    'bau_ban_tat_phong_diep.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_tat_phong_diep.webp',
+    'bau_ban_thanh_dong_cu_khoi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_thanh_dong_cu_khoi.webp',
+    'thanh_van_quy_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/thanh_van_quy_thu_xoa_dau.webp',
+    'thanh_vu_hac_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/thanh_vu_hac_thu_xoa_dau.webp',
+    'thanh_vu_tien_hac_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/thanh_vu_tien_hac_thu_xoa_dau.webp',
+    'bau_ban_that_thai_doc_co.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_that_thai_doc_co.webp',
+    'bau_ban_thien_tam_co_mau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_thien_tam_co_mau.webp',
+    'thiet_boi_hung_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/thiet_boi_hung_thu_xoa_dau.webp',
+    'bau_ban_thiet_si_kim_trung.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_thiet_si_kim_trung.webp',
+    'bau_ban_thiet_thi_khoi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_thiet_thi_khoi.webp',
+    'thiet_ty_vien_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/thiet_ty_vien_thu_xoa_dau.webp',
+    'bau_ban_thuy_quy.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_thuy_quy.webp',
+    'bau_ban_thuy_thi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_thuy_thi.webp',
+    'truy_phong_ung_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/truy_phong_ung_thu_xoa_dau.webp',
+    'tu_giap_hat_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/tu_giap_hat_thu_xoa_dau.webp',
+    'bau_ban_tu_loi_huynh.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_tu_loi_huynh.webp',
+    'tuyet_vu_bang_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/tuyet_vu_bang_thu_xoa_dau.webp',
+    'van_anh_bao_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/van_anh_bao_thu_xoa_dau.webp',
+    'van_doc_hat_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/van_doc_hat_thu_xoa_dau.webp',
+    'bau_ban_xich_cot_kho_lau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_xich_cot_kho_lau.webp',
+    'xich_van_ho_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/xich_van_ho_thu_xoa_dau.webp',
+    'xich_vi_ho_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/xich_vi_ho_thu_xoa_dau.webp',
+    'bau_ban_xuyen_giap_kim_trung.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_xuyen_giap_kim_trung.webp',
+    // Bầu bạn và Mộng Ảnh · sáu loài Ngự Thú.
+    'bau_ban_hon.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_hon.webp',
+    'bau_ban_thi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_thi.webp',
+    'bau_ban_khoi_loi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_khoi_loi.webp',
+    'bau_ban_trung.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bau_ban_trung.webp',
+    'liet_khong_ung_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/liet_khong_ung_thu_xoa_dau.webp',
+    'phan_son_ho_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/phan_son_ho_thu_xoa_dau.webp',
+    'bich_lan_mang_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bich_lan_mang_thu_xoa_dau.webp',
+    'huyen_quy_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/huyen_quy_thu_xoa_dau.webp',
+    'hoa_loan_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/hoa_loan_thu_xoa_dau.webp',
+    'ly_long_v2_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/ly_long_v2_thu_xoa_dau.webp',
+    'hoa_lan_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/hoa_lan_thu_xoa_dau.webp',
+    'hoa_lan_hoa_hinh_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/hoa_lan_hoa_hinh_nu.webp',
+    'hoa_lan_hoa_hinh_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/hoa_lan_hoa_hinh_nam.webp',
+    'hoa_lan_hoa_hinh_nu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/hoa_lan_hoa_hinh_nu_xoa_dau.webp',
+    'hoa_lan_nu_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/hoa_lan_nu_hug.webp',
+    'hoa_lan_hoa_hinh_nam_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/hoa_lan_hoa_hinh_nam_xoa_dau.webp',
+    'hoa_lan_nam_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/hoa_lan_nam_hug.webp',
+    'thanh_loan_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/thanh_loan_thu_xoa_dau.webp',
+    'thanh_loan_hoa_hinh_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/thanh_loan_hoa_hinh_nu.webp',
+    'thanh_loan_hoa_hinh_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/thanh_loan_hoa_hinh_nam.webp',
+    'thanh_loan_hoa_hinh_nu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/thanh_loan_hoa_hinh_nu_xoa_dau.webp',
+    'thanh_loan_nu_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/thanh_loan_nu_hug.webp',
+    'thanh_loan_hoa_hinh_nam_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/thanh_loan_hoa_hinh_nam_xoa_dau.webp',
+    'thanh_loan_nam_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/thanh_loan_nam_hug.webp',
+    'phe_nguyet_lang_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/phe_nguyet_lang_thu_xoa_dau.webp',
+    'phe_nguyet_lang_hoa_hinh_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/phe_nguyet_lang_hoa_hinh_nu.webp',
+    'phe_nguyet_lang_hoa_hinh_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/phe_nguyet_lang_hoa_hinh_nam.webp',
+    'phe_nguyet_lang_hoa_hinh_nu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/phe_nguyet_lang_hoa_hinh_nu_xoa_dau.webp',
+    'phe_nguyet_lang_nu_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/phe_nguyet_lang_nu_hug.webp',
+    'phe_nguyet_lang_hoa_hinh_nam_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/phe_nguyet_lang_hoa_hinh_nam_xoa_dau.webp',
+    'phe_nguyet_lang_nam_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/phe_nguyet_lang_nam_hug.webp',
+    'thien_huyen_ho_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/thien_huyen_ho_thu_xoa_dau.webp',
+    'thien_huyen_ho_hoa_hinh_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/thien_huyen_ho_hoa_hinh_nu.webp',
+    'thien_huyen_ho_hoa_hinh_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/thien_huyen_ho_hoa_hinh_nam.webp',
+    'thien_huyen_ho_hoa_hinh_nu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/thien_huyen_ho_hoa_hinh_nu_xoa_dau.webp',
+    'thien_huyen_ho_nu_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/thien_huyen_ho_nu_hug.webp',
+    'thien_huyen_ho_hoa_hinh_nam_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/thien_huyen_ho_hoa_hinh_nam_xoa_dau.webp',
+    'thien_huyen_ho_nam_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/thien_huyen_ho_nam_hug.webp',
+    'phien_giang_giao_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/phien_giang_giao_thu_xoa_dau.webp',
+    'phien_giang_giao_hoa_hinh_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/phien_giang_giao_hoa_hinh_nu.webp',
+    'phien_giang_giao_hoa_hinh_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/phien_giang_giao_hoa_hinh_nam.webp',
+    'phien_giang_giao_hoa_hinh_nu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/phien_giang_giao_hoa_hinh_nu_xoa_dau.webp',
+    'phien_giang_giao_nu_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/phien_giang_giao_nu_hug.webp',
+    'phien_giang_giao_hoa_hinh_nam_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/phien_giang_giao_hoa_hinh_nam_xoa_dau.webp',
+    'phien_giang_giao_nam_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/phien_giang_giao_nam_hug.webp',
+    'han_thien_bang_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/han_thien_bang_thu_xoa_dau.webp',
+    'han_thien_bang_hoa_hinh_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/han_thien_bang_hoa_hinh_nu.webp',
+    'han_thien_bang_hoa_hinh_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/han_thien_bang_hoa_hinh_nam.webp',
+    'han_thien_bang_hoa_hinh_nu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/han_thien_bang_hoa_hinh_nu_xoa_dau.webp',
+    'han_thien_bang_nu_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/han_thien_bang_nu_hug.webp',
+    'han_thien_bang_hoa_hinh_nam_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/han_thien_bang_hoa_hinh_nam_xoa_dau.webp',
+    'han_thien_bang_nam_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/han_thien_bang_nam_hug.webp',
+    // RC105: 15 tranh Linh Miêu và 6 tranh Kim Mao Thử.
+    'linh_mieu_hoa_hinh_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/linh_mieu_hoa_hinh_nam.webp',
+    'linh_mieu_hoa_hinh_nam_so_duoi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/linh_mieu_hoa_hinh_nam_so_duoi.webp',
+    'linh_mieu_hoa_hinh_nam_so_tai.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/linh_mieu_hoa_hinh_nam_so_tai.webp',
+    'linh_mieu_hoa_hinh_nam_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/linh_mieu_hoa_hinh_nam_xoa_dau.webp',
+    'linh_mieu_hoa_hinh_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/linh_mieu_hoa_hinh_nu.webp',
+    'linh_mieu_hoa_hinh_nu_so_duoi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/linh_mieu_hoa_hinh_nu_so_duoi.webp',
+    'linh_mieu_hoa_hinh_nu_so_tai.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/linh_mieu_hoa_hinh_nu_so_tai.webp',
+    'linh_mieu_hoa_hinh_nu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/linh_mieu_hoa_hinh_nu_xoa_dau.webp',
+    'linh_mieu_nam_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/linh_mieu_nam_hug.webp',
+    'linh_mieu_nam_lap.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/linh_mieu_nam_lap.webp',
+    'linh_mieu_nu_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/linh_mieu_nu_hug.webp',
+    'linh_mieu_nu_lap.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/linh_mieu_nu_lap.webp',
+    'linh_mieu_thu_so_duoi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/linh_mieu_thu_so_duoi.webp',
+    'linh_mieu_thu_so_tai.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/linh_mieu_thu_so_tai.webp',
+    'linh_mieu_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/linh_mieu_thu_xoa_dau.webp',
     'bach_hac_hoa_hinh_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bach_hac_hoa_hinh_nam.webp',
     'bach_hac_hoa_hinh_nam_so_canh.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bach_hac_hoa_hinh_nam_so_canh.webp',
     'bach_hac_hoa_hinh_nam_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bach_hac_hoa_hinh_nam_xoa_dau.webp',
@@ -1315,12 +1379,12 @@ let base;
     'kim_mao_thu_hoa_hinh_nam_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/kim_mao_thu_hoa_hinh_nam_xoa_dau.webp',
     'kim_mao_thu_hoa_hinh_nu_so_duoi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/kim_mao_thu_hoa_hinh_nu_so_duoi.webp',
     'kim_mao_thu_hoa_hinh_nu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/kim_mao_thu_hoa_hinh_nu_xoa_dau.webp',
-    'kim_mao_thu_nam_hug.webp':'/mods/van_kiep_tien_tai/ui/kim_mao_thu_nam_hug.webp',
-    'kim_mao_thu_nam_lap.webp':'/mods/van_kiep_tien_tai/ui/kim_mao_thu_nam_lap.webp',
-    'kim_mao_thu_nu_hug.webp':'/mods/van_kiep_tien_tai/ui/kim_mao_thu_nu_hug.webp',
-    'kim_mao_thu_nu_lap.webp':'/mods/van_kiep_tien_tai/ui/kim_mao_thu_nu_lap.webp',
-    'kim_mao_thu_thu_so_duoi.webp':'/mods/van_kiep_tien_tai/ui/kim_mao_thu_thu_so_duoi.webp',
-    'kim_mao_thu_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/kim_mao_thu_thu_xoa_dau.webp',    // RC69: 19 ảnh RC68 đã lên Cloudinary (khớp từng byte với docs/anh_goc_cloud/).
+    'kim_mao_thu_nam_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/kim_mao_thu_nam_hug.webp',
+    'kim_mao_thu_nam_lap.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/kim_mao_thu_nam_lap.webp',
+    'kim_mao_thu_nu_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/kim_mao_thu_nu_hug.webp',
+    'kim_mao_thu_nu_lap.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/kim_mao_thu_nu_lap.webp',
+    'kim_mao_thu_thu_so_duoi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/kim_mao_thu_thu_so_duoi.webp',
+    'kim_mao_thu_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/kim_mao_thu_thu_xoa_dau.webp',    // RC69: 19 ảnh RC68 đã lên Cloudinary (khớp từng byte với docs/anh_goc_cloud/).
     'bach_hac_nu_lap.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bach_hac_nu_lap.webp',
     'benh_kieu_ghen_tuong_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/benh_kieu_ghen_tuong_nam.webp',
     'benh_kieu_ghen_tuong_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/benh_kieu_ghen_tuong_nu.webp',
@@ -4574,7 +4638,7 @@ let base;
   });
   function petResidenceArtUrl(zone) {
     if (!Object.prototype.hasOwnProperty.call(PET_RESIDENCE_ART,zone)) return null;
-    return vktLocalUrl(`/mods/${MOD_ID}/ui/${PET_RESIDENCE_ART[zone]}`);
+    return artSource(PET_RESIDENCE_ART[zone]);
   }
   function appendPetResidenceArt(host,zone) {
     const url=petResidenceArtUrl(zone);
@@ -6094,7 +6158,7 @@ let base;
       banArtKey=src;banArtSlot.hidden=true;banArtSlot.replaceChildren();
       if(!src)return;
       const img=document.createElement('img');img.id='vkt-ban-art';img.alt='';img.decoding='async';
-      img.style.cssText='display:block;width:auto;max-width:100%;height:auto;max-height:min(17vh,148px);object-fit:contain;margin:4px auto;border-radius:6px';
+      img.style.cssText='display:block;width:auto;max-width:100%;height:auto;max-height:clamp(104px,17vh,148px);object-fit:contain;margin:4px auto;border-radius:6px';
       img.onload=()=>{if(img.parentNode===banArtSlot)banArtSlot.hidden=false;};
       img.onerror=()=>{if(img.parentNode===banArtSlot){img.remove();banArtSlot.hidden=true;}};
       banArtSlot.append(img);img.src=src;
@@ -6735,6 +6799,11 @@ let base;
         const available=Math.max(100,window.innerHeight-portal.getBoundingClientRect().top-100);
         vkt36BeastBox.style.maxHeight=Math.min(500,available)+'px'; // RC107: có tranh nên cần cao hơn để thấy luôn Mộng Ảnh
         vkt36BeastBox.style.transform='translateX(-'+Math.max(0,300-width)+'px)';
+        // RC108: màn thấp (điện thoại nằm ngang) không đủ chỗ dưới nút thì đặt khung bên trái hàng nút, cao gần hết màn.
+        const low=available<260,at=beastLauncher.getBoundingClientRect();
+        vkt36BeastBox.style.position=low?'fixed':'';vkt36BeastBox.style.top=low?'6px':'';
+        vkt36BeastBox.style.right=low?Math.max(6,Math.min(window.innerWidth-at.left+6,window.innerWidth-306))+'px':'';
+        if(low){vkt36BeastBox.style.maxHeight=(window.innerHeight-12)+'px';vkt36BeastBox.style.transform='none';}
       }
       if (isOpen) {
         // Không che toàn bộ panel trên màn hình nhỏ.
@@ -7902,7 +7971,7 @@ let base;
   }
   // RC76 · tranh hậu truyện / Bệnh Kiều / động phủ: chỉ trả URL khi ảnh đã có trong CLOUDINARY_ART hoặc nằm sẵn trong gói (không đoán).
   // RC86: tranh TD120 đi kèm gói; build.py điền danh sách theo tệp thật trong ui/. Có tên trong CLOUDINARY_ART thì ưu tiên Cloudinary.
-  const TD120_LOCAL = new Set(["td120_bk_chiem_huu_mo_long_nam.webp", "td120_bk_chiem_huu_mo_long_nu.webp", "td120_bk_chiem_huu_mot_ngay_nam.webp", "td120_bk_chiem_huu_mot_ngay_nu.webp", "td120_bk_chiem_huu_ranh_gioi_nam.webp", "td120_bk_chiem_huu_ranh_gioi_nu.webp", "td120_bk_chiem_huu_tin_vat_nam.webp", "td120_bk_chiem_huu_tin_vat_nu.webp", "td120_bk_on_nhu_an_nhien_nam.webp", "td120_bk_on_nhu_an_nhien_nu.webp", "td120_bk_on_nhu_den_khuya_nam.webp", "td120_bk_on_nhu_den_khuya_nu.webp", "td120_bk_on_nhu_loi_hen_nam.webp", "td120_bk_on_nhu_loi_hen_nu.webp", "td120_bk_on_nhu_tra_cu_nam.webp", "td120_bk_on_nhu_tra_cu_nu.webp", "td120_dp_linh_hoa_vien_nam.webp", "td120_dp_linh_hoa_vien_nu.webp", "td120_dp_linh_thu_vien_nam.webp", "td120_dp_linh_thu_vien_nu.webp", "td120_dp_linh_tuyen_nam.webp", "td120_dp_linh_tuyen_nu.webp", "td120_dp_mat_that_nam.webp", "td120_dp_mat_that_nu.webp", "td120_dp_tam_dien_nam.webp", "td120_dp_tam_dien_nu.webp", "td120_dp_thien_phong_nam.webp", "td120_dp_thien_phong_nu.webp", "td120_dp_thu_phong_nam.webp", "td120_dp_thu_phong_nu.webp", "td120_dp_vong_nguyet_dai_nam.webp", "td120_dp_vong_nguyet_dai_nu.webp"]);
+  const TD120_LOCAL = new Set([]);
   const vktArtIfKnown = (file) => !file ? null : Object.prototype.hasOwnProperty.call(CLOUDINARY_ART, file) ? artSource(file)
     : TD120_LOCAL.has(file) ? (vktCovered(file) ? vktCoverUrl(file) : vktLocalUrl(`/mods/${MOD_ID}/ui/${file}`)) : null;
   function vktHauTruyenUrl(faction, gender, scene) {
@@ -24036,7 +24105,7 @@ const rc37Shops = {
  * Phương pháp học từ Hỗ Trợ Tân Thủ (ký + băm); mã tự viết.
  */
 const VKT_UPDATE_CONFIG = {"manifestUrl": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/latest.json", "pageUrl": "https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates", "publicKey": null, "allowedHosts": []};
-const VKT_UPDATE_VERSION = '2.0.0-beta.2-rc.107';
+const VKT_UPDATE_VERSION = '2.0.0-beta.2-rc.108';
 const vktUpdateCore = (() => {
   const MOD_ID = 'van_kiep_tien_tai';
   const MAX_MANIFEST_CHARS = 200000;
@@ -25293,7 +25362,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
   win.setAttribute('role','dialog');win.setAttribute('aria-modal','true');win.setAttribute('aria-label','Vạn Kiếp · Tiên Duyên');
   const header=element('header','top');
   const emblem=element('div','emblem');const emblemImg=element('img');emblemImg.src=VKT_HUB_EMBLEM;emblemImg.alt='';emblem.append(emblemImg);header.append(emblem);
-  const brand=element('div','brand');brand.append(element('strong','', 'Vạn Kiếp · Tiên Duyên'),element('small','',(window.vktI18n?.T?.hubSub || 'Trung tâm Tiên Duyên · Giao diện RC107')));header.append(brand);
+  const brand=element('div','brand');brand.append(element('strong','', 'Vạn Kiếp · Tiên Duyên'),element('small','',(window.vktI18n?.T?.hubSub || 'Trung tâm Tiên Duyên · Giao diện RC108')));header.append(brand);
   const reload=element('button','btn-icon','↻');reload.type='button';reload.title='Làm mới thông tin';reload.setAttribute('aria-label','Làm mới');
   const close=element('button','btn-icon','✕');close.type='button';close.title='Đóng';close.setAttribute('aria-label','Đóng');const tools=element('div','tools');header.append(tools);
   const tool=(glyph,label,fn)=>{const b=element('button','btn-icon',glyph);b.type='button';b.title=label;b.setAttribute('aria-label',label);b.onclick=fn;return b;};
@@ -25335,7 +25404,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
   side.append(search,nav,sideFoot);
   const content=element('main','content');content.id='vkt-td-content';
   workspace.append(side,content);
-  const footer=element('footer','footer');footer.append(element('span','',(window.vktI18n?.T?.hubFoot || 'RC107 · Trung tâm Tiên Duyên')),element('span','','Alt + Shift + T · Esc'));
+  const footer=element('footer','footer');footer.append(element('span','',(window.vktI18n?.T?.hubFoot || 'RC108 · Trung tâm Tiên Duyên')),element('span','','Alt + Shift + T · Esc'));
   win.append(header,settings,workspace,footer);
   const launcher=element('button','launcher');const launcherImg=element('img');launcherImg.src=VKT_HUB_EMBLEM;launcherImg.alt='';launcher.append(launcherImg);launcher.type='button';launcher.title='Mở Trung tâm Tiên Duyên';launcher.setAttribute('aria-label','Mở Trung tâm Tiên Duyên');let drag=null, suppressClick=false;
   launcher.onclick=e=>{if(suppressClick && e.detail!==0){suppressClick=false;return;}suppressClick=false;opened?closeHub():openHub();};
@@ -25653,8 +25722,8 @@ const vktI18n = (() => {
     nav: S('Bản dịch · Translation', 'Translations', '翻译'),
     navDesc: S('Chỉnh, nhập hoặc xuất bản dịch riêng cho English và 简体中文', 'Edit, import or export your own English and Simplified Chinese translations', '编辑、导入或导出你自己的英文与简体中文翻译'),
     title: S('Bản dịch', 'Translations', '翻译'),
-    hubSub: S('Trung tâm Tiên Duyên · Giao diện RC107', 'Immortal Affinity Hub · RC107 interface', '仙缘中枢 · RC107 界面'),
-    hubFoot: S('RC107 · Trung tâm Tiên Duyên', 'RC107 · Immortal Affinity Hub', 'RC107 · 仙缘中枢'),
+    hubSub: S('Trung tâm Tiên Duyên · Giao diện RC108', 'Immortal Affinity Hub · RC108 interface', '仙缘中枢 · RC108 界面'),
+    hubFoot: S('RC108 · Trung tâm Tiên Duyên', 'RC108 · Immortal Affinity Hub', 'RC108 · 仙缘中枢'),
     intro: S('Chữ trong mod đổi theo ngôn ngữ bạn chọn ở Cài đặt → Chung → Ngôn ngữ của game (game tự tải lại trang). Chỗ nào chưa có bản dịch sẽ giữ tiếng Việt.', 'Mod text follows the language chosen in the game under Settings → General → Language (the game reloads itself). Anything without a translation stays in Vietnamese.', '模组文字会跟随游戏「设置 → 通用 → 语言」中选择的语言（游戏会自动重新加载）。没有翻译的地方保持越南语。'),
     cur: S('Ngôn ngữ game đang chọn:', 'Game language currently selected:', '游戏当前语言：'),
     viNote: S('Đang là tiếng Việt: bản dịch chưa chạy. Bạn vẫn có thể soạn bản dịch riêng bên dưới.', 'Vietnamese is active, so translations are not running. You can still prepare your own translations below.', '当前为越南语，翻译未生效。你仍可在下方准备自己的翻译。'),

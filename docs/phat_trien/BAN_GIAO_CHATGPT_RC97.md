@@ -1,6 +1,6 @@
-# Bàn giao cho ChatGPT · nền RC107 (02/01/2027, game 0.3.7f)
+# Bàn giao cho ChatGPT · nền RC108 (02/01/2027, game 0.3.7f)
 
-Gói này là mã nguồn đầy đủ của mod **Vạn Kiếp · Tiên Duyên** (`van_kiep_tien_tai`), bản RC107. **Lấy gói này làm nền, không lấy `main` trên GitHub**: `main` có thể còn là RC101. ChatGPT làm các việc ở mục 2, gửi lại phần đã đổi, Claude ghép, tối ưu, thử trong game thật rồi phát hành.
+Gói này là mã nguồn đầy đủ của mod **Vạn Kiếp · Tiên Duyên** (`van_kiep_tien_tai`), bản RC108. **Lấy gói này làm nền, không lấy `main` trên GitHub**: `main` có thể còn là RC101. ChatGPT làm các việc ở mục 2, gửi lại phần đã đổi, Claude ghép, tối ưu, thử trong game thật rồi phát hành.
 
 ## 1. Quy tắc bắt buộc
 1. **Không sửa `main.js`**, nó được sinh ra. Sửa trong `integration/` rồi chạy `python3 integration/build.py` và `node --check main.js`.
@@ -22,7 +22,10 @@ Danh sách và link tranh cũ: đợt 3 trong `docs/phat_trien/GIAO_ANH_RC106.md
 ### Việc B · Mộng Ảnh cho sáu loài của đợt 4
 Liệt Sơn Hùng, Bàn Sơn Viên, Thanh Vũ Tiên Hạc, Vân Ảnh Báo, Phụ Nhạc Quy, Vạn Độc Hạt. Dạng thú đã có tranh, chỉ cần **6 tranh mỗi loài** (2 chân dung, 2 Xoa đầu, 2 Ôm). Mã khuôn ở cuối `GIAO_ANH_RC106.md`. Làm mã đúng kiểu sáu loài RC107: `MONG_ANH_SPECIES`, `MONG_ANH_PAT`, `PET_AFFECTION_APPROVED`, `CLOUDINARY_ART`.
 
-### Cỡ ảnh bỏ vào gói
+### Chỗ để ảnh
+RC108: **không bỏ tranh vào `ui/` nữa**. ChatGPT gửi ảnh gốc, Claude thu cỡ, đưa lên Cloudinary rồi điền địa chỉ. Trong mã cứ khai `CLOUDINARY_ART` dạng `https://res.cloudinary.com/y9t6jwmc/image/upload/<tên tệp>`. Ảnh để thử đặt ở `docs/anh_goc_cloud/`.
+
+### Cỡ ảnh
 Claude sẽ thu lại khi ghép: cảnh Mộng Ảnh rộng 1280, tranh Bầu bạn rộng 960, chân dung rộng 900. ChatGPT gửi bản gốc đủ nét như lần này là tốt nhất. Bài thử đừng đòi đúng 1672×941.
 
 Ngọc Tủy Tinh, Sâm Tinh, Tuyết Liên Tinh: **không thêm vào Mộng Ảnh**, chỉ Bầu bạn.

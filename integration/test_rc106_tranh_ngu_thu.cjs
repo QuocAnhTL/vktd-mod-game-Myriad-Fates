@@ -10,7 +10,7 @@ vm.runInNewContext(code.replace(point,`  window.test106=()=>({MONG_ANH_SPECIES, 
 const mod={options:{},ui:{},log(){},patchContent(){},addEffect(){},addCondition(){},setBalance(){},addAction(n,f){actions.set(n,f)},addTickHook(){},modify(){}};
 const core={'kernel/context':{LoiNguoiChoi:Error,baoNguoiChoi(){}},'familiar/pet':{currentMonth:y=>Math.floor(12*y)}};
 window.tuTienMods[0].boot({game:{},core,content:{npc:new Map(),items:new Map(),enemies:new Map()}},mod);
-const P=window.test106(),all=P.MONG_ANH_SPECIES,seen=new Set(),files=new Set(),base='/mods/'+id+'/ui/';
+const P=window.test106(),all=P.MONG_ANH_SPECIES,seen=new Set(),files=new Set(),base='https://res.cloudinary.com/y9t6jwmc/image/upload/';
 let lang='vi';window.vktI18n={lang:()=>lang};
 const groups={
   hoa_lan:['hoa_lan_au_tu','hoa_lan_thu'],
@@ -22,7 +22,7 @@ const groups={
 };
 function file(f) {
   assert.equal(P.CLOUDINARY_ART[f],base+f);assert.equal(P.artSource(f),base+f);
-  const b=fs.readFileSync(path.join(__dirname,'../ui',f));
+  const b=fs.readFileSync(path.join(__dirname,'../docs/anh_goc_cloud',f));
   assert.equal(b.toString('ascii',0,4),'RIFF');assert.equal(b.toString('ascii',8,12),'WEBP');
   assert(b.length<600000);files.add(f);
 }

@@ -1,5 +1,5 @@
 'use strict';
-// RC105 (giả lập): tranh Linh Miêu, Kim Mao Thử nằm trong gói; cổng mod con đọc Tín Nhiệm của năm loại ngự linh.
+// RC105 (giả lập): tranh Linh Miêu, Kim Mao Thử (RC108: trên Cloudinary); cổng mod con đọc Tín Nhiệm của năm loại ngự linh.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {make,saves,ROOT}=require('./khung_gia_lap.cjs');
 const root=path.join(__dirname,'..'),src=fs.readFileSync(root+'/main.js','utf8');
@@ -11,7 +11,7 @@ const api=new Function('petAddonByKey','petAddonByTemplate','MOD_ID','TU_HUNG_NA
   +grab('  const MONG_ANH_PAT =','  function petSceneArtFile(scene) {')
   +grab('  function petSceneArtFile(scene) {','\n  }\n')+'\n  }\n'+grab('  function petPortraitArtFile(species, gender) {','\n  }\n')+'\n  }\n'
   +'return {artSource,petSceneArtFile,petPortraitArtFile,affectionArt,VKT_DISCREET,PET_ART_PENDING,CLOUDINARY_ART};')(new Map(),new Map(),'van_kiep_tien_tai',{},()=>null,()=>null,'x');
-const has=url=>{assert.match(url,/^\/mods\/van_kiep_tien_tai\/ui\/[a-z0-9_]+\.webp$/);const f=root+'/ui/'+url.split('/').pop();assert(fs.existsSync(f),f);return fs.statSync(f).size;};
+const has=url=>{assert.match(url,/^https:\/\/res\.cloudinary\.com\/y9t6jwmc\/image\/upload\/[a-z0-9_]+\.webp$/);const f=root+'/docs/anh_goc_cloud/'+url.split('/').pop();assert(fs.existsSync(f),f);return fs.statSync(f).size;};
 {
   const used=new Set();
   for(const [species,acts] of [['linh_mieu',['head','ear','tail','hug','lap']],['kim_mao_thu',['head','tail','hug','lap']]])
@@ -24,7 +24,9 @@ const has=url=>{assert.match(url,/^\/mods\/van_kiep_tien_tai\/ui\/[a-z0-9_]+\.we
   for(const g of ['nam','nu']){const f=api.petPortraitArtFile('linh_mieu',g);used.add(f);has(api.artSource(f));}
   assert.equal(api.petPortraitArtFile('linh_mieu',null),null);
   assert.equal(api.petSceneArtFile({species:'linh_mieu',transformed:true,gender:null,kind:'head'}),null,'chưa rõ giới tính thì không mượn tranh');
-  const local=Object.keys(api.CLOUDINARY_ART).filter(k=>/^(linh_mieu|kim_mao_thu)_/.test(k)&&api.CLOUDINARY_ART[k].startsWith('/mods/'));
+  // RC108: 21 tranh này rời gói cài, bản gốc nằm ở docs/anh_goc_cloud.
+  const local=fs.readdirSync(root+'/docs/anh_goc_cloud').filter(k=>/^(linh_mieu|kim_mao_thu)_/.test(k));
+  for(const k of local)assert(api.CLOUDINARY_ART[k],k);
   assert.equal(local.length,21);for(const k of local)assert(used.has(k),'tranh không ai dùng: '+k);
   assert.deepEqual(Object.keys(api.PET_ART_PENDING),[]);
   // Kín đáo: che tám tranh Ôm, Gối đùi; tranh mặc kín khác vẫn hiện
@@ -49,5 +51,5 @@ const has=url=>{assert.match(url,/^\/mods\/van_kiep_tien_tai\/ui\/[a-z0-9_]+\.we
     assert.match(tx('Vạn Kiếp · Tiên Duyên: Tiên Duyên Song Tu: +3772 tu vi bổ sung (cảnh giới 350% × công pháp 120%).'),want,lang+': thông báo nhanh có tên mod đứng trước');
     assert.doesNotMatch(tx('Vạn Kiếp · Tiên Duyên'),/[ạấế]/);
   }
-  console.log('PASS RC105: 21 tranh trong gói, kín đáo, Tín Nhiệm năm loại cho mod con (giả lập)');
+  console.log('PASS RC105: 21 tranh Linh Miêu, Kim Mao Thử, kín đáo, Tín Nhiệm năm loại cho mod con (giả lập)');
 })().then(()=>process.exit(0),x=>{console.error(x);process.exit(1);});
