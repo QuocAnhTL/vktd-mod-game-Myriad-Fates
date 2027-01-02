@@ -10,7 +10,14 @@ const dual='linh_thu_song_tu', npcDual='npc_song_tu', chat='dao_lu_noi_chuyen';
 const prefix=ROOT+'_chat';
 // RC100: lượt thêm phải giữ nguyên cả viên Âm Dương Tạo Hóa Đan đang chờ (readOnly so toàn bộ save, thống kê và số lần rút ngẫu nhiên).
 const PILL='item.van_kiep_tien_tai_am_duong_tao_hoa_dan';
-const arm=async(e,r)=>{r().nhanVat.tuiDo[PILL]=3;await e.act('chuan_bi_tao_hoa_dan',{scope:'s|1',child:true});await wait();};
+const arm=async(e,r)=>{
+  // Ghi nhận ba viên vừa thêm vào túi giả trước khi đo. Nếu để hẹn giờ RC76 chạy giữa hai
+  // lần so save, riêng bản sao kho đồ sẽ thay đổi dù không tiêu đan. Vẫn so nguyên save và RNG.
+  r().nhanVat.tuiDo[PILL]=3;
+  await e.act('sao_luu_tai_san_rc76',{boot:false});
+  assert.equal(r().modData[ROOT].modAssetsV1.items[PILL],3);
+  await e.act('chuan_bi_tao_hoa_dan',{scope:'s|1',child:true});await wait();
+};
 const kept=(r,d)=>{assert.equal(r().nhanVat.tuiDo[PILL],3);assert.equal(d().taoHoaV1.child,true);};
 async function fixture({discreet=false,bond=86}={}){
   const run=saves.song(), stats={touch:0,gain:0,visit:0,rng:0};

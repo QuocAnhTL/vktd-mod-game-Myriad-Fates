@@ -86,3 +86,10 @@ Khung giả lập `integration/khung_gia_lap.cjs` đã sửa theo bảng này. T
 ## RC106 (0.3.7d, 02/01/2027)
 - Mã 57 khuôn Ngự Thú đọc trực tiếp trong game nằm ở `MONG_ANH_SPECIES`, `BAN_GIAO_CHATGPT_RC97.md` mục 2 và `GIAO_ANH_RC106.md`. Tên không phải lúc nào cũng có chữ "Ấu" (`enemy.bang_so` là chim non).
 - Đổi nút mở một màn thì tìm xem màn cũ còn đường vào không: màn Long Duyên từng mất nút từ RC36 tới RC105 mà không bài thử nào báo.
+
+## RC107 (0.3.7f, 02/01/2027)
+- Địa chỉ ảnh trong gói: dùng `artSource(tên)` hoặc `vktLocalUrl(đường)`. Đừng ghép `/mods/<mã>/…` rồi gán thẳng vào `img.src`: app Windows và Android không có đường đó.
+- Tài liệu và mẫu mod mới nhất tải ở `/mod/template.zip` ngay trên trang game (có `docs/api/battle.md`, `screens.md`, `base-content.md`).
+- 0.3.7f thêm `mod.setBattle`, `mod.addScreen`, `mod.addToolbarButton` (tối đa 2 nút), `mod.hideButtons`, `lands:`, `base_content:`, `terms:`. Mod chưa dùng cái nào.
+- `realm` của đơn vị trong móc trận là cảnh giới thật, không cộng Phá áp nữa.
+- Màn Cài mod có thêm mod của game ("Nuôi cổ") nên các ô dịch chỗ so với trước.

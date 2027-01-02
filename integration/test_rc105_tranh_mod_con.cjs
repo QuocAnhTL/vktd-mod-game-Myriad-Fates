@@ -8,6 +8,7 @@ const grab=(a,b)=>{const i=src.indexOf(a),j=src.indexOf(b,i);assert(i>0&&j>i,a);
 const api=new Function('petAddonByKey','petAddonByTemplate','MOD_ID','TU_HUNG_NAMES','customPetScene','tuHungPortraitUrl','TU_HUNG_ID',
   'let FOX_ART_BASE="/mods/van_kiep_tien_tai/ui/";'+grab('const CLOUDINARY_ART = Object.freeze({','  // Alpha.18: vkt-framework/1').replace(/^[\s\S]*?(?=const CLOUDINARY_ART)/,'')
   +grab('  const PET_AFFECTION_APPROVED = Object.freeze({','  // No guessed fallback from a pet nickname')+grab('  const DA_ANH_KIEU_SCENES','  // 1.9.38:')
+  +grab('  const MONG_ANH_PAT =','  function petSceneArtFile(scene) {')
   +grab('  function petSceneArtFile(scene) {','\n  }\n')+'\n  }\n'+grab('  function petPortraitArtFile(species, gender) {','\n  }\n')+'\n  }\n'
   +'return {artSource,petSceneArtFile,petPortraitArtFile,affectionArt,VKT_DISCREET,PET_ART_PENDING,CLOUDINARY_ART};')(new Map(),new Map(),'van_kiep_tien_tai',{},()=>null,()=>null,'x');
 const has=url=>{assert.match(url,/^\/mods\/van_kiep_tien_tai\/ui\/[a-z0-9_]+\.webp$/);const f=root+'/ui/'+url.split('/').pop();assert(fs.existsSync(f),f);return fs.statSync(f).size;};

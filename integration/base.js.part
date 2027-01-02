@@ -699,6 +699,131 @@
   const ART_PACK_ID = 'vkt_tien_tai_hoa_quyen';
   let FOX_ART_BASE = '/mods/van_kiep_tien_tai/ui/'; // local fallback for art not moved to Cloudinary
   const CLOUDINARY_ART = Object.freeze({
+    // Bầu bạn theo đúng khuôn trong game. Tệp cục bộ, chỉ tải khi mở bảng.
+    'bau_ban_am_binh.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_am_binh.webp',
+    'bau_ban_am_hon.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_am_hon.webp',
+    'bau_ban_bach_cot_kho_lau.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_bach_cot_kho_lau.webp',
+    'bach_ngac_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/bach_ngac_thu_xoa_dau.webp',
+    'ban_son_vien_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/ban_son_vien_thu_xoa_dau.webp',
+    'bau_ban_bang_thi.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_bang_thi.webp',
+    'bau_ban_bat_hoa_cot.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_bat_hoa_cot.webp',
+    'bau_ban_bich_hat.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_bich_hat.webp',
+    'bich_lan_xa_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/bich_lan_xa_thu_xoa_dau.webp',
+    'boi_son_quy_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/boi_son_quy_thu_xoa_dau.webp',
+    'bau_ban_co_chien_khoi_binh.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_co_chien_khoi_binh.webp',
+    'bau_ban_co_chien_khoi_tuong.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_co_chien_khoi_tuong.webp',
+    'da_vien_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/da_vien_thu_xoa_dau.webp',
+    'bau_ban_dang_thi.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_dang_thi.webp',
+    'bau_ban_doc_ngo_cong.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_doc_ngo_cong.webp',
+    'bau_ban_dong_giap_khoi_loi.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_dong_giap_khoi_loi.webp',
+    'bau_ban_dong_hac_khoi.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_dong_hac_khoi.webp',
+    'bau_ban_hac_cuong.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_hac_cuong.webp',
+    'hac_phong_bao_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/hac_phong_bao_thu_xoa_dau.webp',
+    'hac_phong_lang_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/hac_phong_lang_thu_xoa_dau.webp',
+    'bau_ban_hac_qua_chu.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_hac_qua_chu.webp',
+    'hac_thuy_giao_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/hac_thuy_giao_thu_xoa_dau.webp',
+    'bau_ban_hanh_thi.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_hanh_thi.webp',
+    'hoa_vu_ke_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/hoa_vu_ke_thu_xoa_dau.webp',
+    'bau_ban_huyen_bang_tam.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_huyen_bang_tam.webp',
+    'bau_ban_huyet_co.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_huyet_co.webp',
+    'bau_ban_huyet_sao_co.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_huyet_sao_co.webp',
+    'bau_ban_kim_giap_trung.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_kim_giap_trung.webp',
+    'bau_ban_kim_tam_co.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_kim_tam_co.webp',
+    'bau_ban_le_quy.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_le_quy.webp',
+    'liet_son_hung_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/liet_son_hung_thu_xoa_dau.webp',
+    'bau_ban_mao_cuong.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_mao_cuong.webp',
+    'bau_ban_moc_hau_khoi.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_moc_hau_khoi.webp',
+    'bau_ban_moc_khoi_loi.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_moc_khoi_loi.webp',
+    'bau_ban_moc_lang_khoi.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_moc_lang_khoi.webp',
+    'bau_ban_moc_nhan_khoi.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_moc_nhan_khoi.webp',
+    'bau_ban_ngu_doc_co.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_ngu_doc_co.webp',
+    'bau_ban_ngu_doc_co_vuong.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_ngu_doc_co_vuong.webp',
+    'bau_ban_oan_linh.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_oan_linh.webp',
+    'bau_ban_phe_hon_nghi.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_phe_hon_nghi.webp',
+    'bau_ban_phe_huyet_co.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_phe_huyet_co.webp',
+    'bau_ban_phe_kim_trung.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_phe_kim_trung.webp',
+    'bau_ban_phe_kim_trung_vuong.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_phe_kim_trung_vuong.webp',
+    'bau_ban_phi_cuong.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_phi_cuong.webp',
+    'phu_nhac_quy_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/phu_nhac_quy_thu_xoa_dau.webp',
+    'bau_ban_quy_mau.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_quy_mau.webp',
+    'bau_ban_quy_vuong.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_quy_vuong.webp',
+    'sa_tich_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/sa_tich_thu_xoa_dau.webp',
+    'bau_ban_tat_phong_diep.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_tat_phong_diep.webp',
+    'bau_ban_thanh_dong_cu_khoi.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_thanh_dong_cu_khoi.webp',
+    'thanh_van_quy_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/thanh_van_quy_thu_xoa_dau.webp',
+    'thanh_vu_hac_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/thanh_vu_hac_thu_xoa_dau.webp',
+    'thanh_vu_tien_hac_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/thanh_vu_tien_hac_thu_xoa_dau.webp',
+    'bau_ban_that_thai_doc_co.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_that_thai_doc_co.webp',
+    'bau_ban_thien_tam_co_mau.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_thien_tam_co_mau.webp',
+    'thiet_boi_hung_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/thiet_boi_hung_thu_xoa_dau.webp',
+    'bau_ban_thiet_si_kim_trung.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_thiet_si_kim_trung.webp',
+    'bau_ban_thiet_thi_khoi.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_thiet_thi_khoi.webp',
+    'thiet_ty_vien_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/thiet_ty_vien_thu_xoa_dau.webp',
+    'bau_ban_thuy_quy.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_thuy_quy.webp',
+    'bau_ban_thuy_thi.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_thuy_thi.webp',
+    'truy_phong_ung_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/truy_phong_ung_thu_xoa_dau.webp',
+    'tu_giap_hat_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/tu_giap_hat_thu_xoa_dau.webp',
+    'bau_ban_tu_loi_huynh.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_tu_loi_huynh.webp',
+    'tuyet_vu_bang_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/tuyet_vu_bang_thu_xoa_dau.webp',
+    'van_anh_bao_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/van_anh_bao_thu_xoa_dau.webp',
+    'van_doc_hat_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/van_doc_hat_thu_xoa_dau.webp',
+    'bau_ban_xich_cot_kho_lau.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_xich_cot_kho_lau.webp',
+    'xich_van_ho_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/xich_van_ho_thu_xoa_dau.webp',
+    'xich_vi_ho_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/xich_vi_ho_thu_xoa_dau.webp',
+    'bau_ban_xuyen_giap_kim_trung.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_xuyen_giap_kim_trung.webp',
+    // Bầu bạn và Mộng Ảnh · tệp đi cùng mod, không cần mạng.
+    'bau_ban_hon.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_hon.webp',
+    'bau_ban_thi.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_thi.webp',
+    'bau_ban_khoi_loi.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_khoi_loi.webp',
+    'bau_ban_trung.webp':'/mods/van_kiep_tien_tai/ui/bau_ban_trung.webp',
+    'liet_khong_ung_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/liet_khong_ung_thu_xoa_dau.webp',
+    'phan_son_ho_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/phan_son_ho_thu_xoa_dau.webp',
+    'bich_lan_mang_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/bich_lan_mang_thu_xoa_dau.webp',
+    'huyen_quy_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/huyen_quy_thu_xoa_dau.webp',
+    'hoa_loan_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/hoa_loan_thu_xoa_dau.webp',
+    'ly_long_v2_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/ly_long_v2_thu_xoa_dau.webp',
+    'hoa_lan_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/hoa_lan_thu_xoa_dau.webp',
+    'hoa_lan_hoa_hinh_nu.webp':'/mods/van_kiep_tien_tai/ui/hoa_lan_hoa_hinh_nu.webp',
+    'hoa_lan_hoa_hinh_nam.webp':'/mods/van_kiep_tien_tai/ui/hoa_lan_hoa_hinh_nam.webp',
+    'hoa_lan_hoa_hinh_nu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/hoa_lan_hoa_hinh_nu_xoa_dau.webp',
+    'hoa_lan_nu_hug.webp':'/mods/van_kiep_tien_tai/ui/hoa_lan_nu_hug.webp',
+    'hoa_lan_hoa_hinh_nam_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/hoa_lan_hoa_hinh_nam_xoa_dau.webp',
+    'hoa_lan_nam_hug.webp':'/mods/van_kiep_tien_tai/ui/hoa_lan_nam_hug.webp',
+    'thanh_loan_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/thanh_loan_thu_xoa_dau.webp',
+    'thanh_loan_hoa_hinh_nu.webp':'/mods/van_kiep_tien_tai/ui/thanh_loan_hoa_hinh_nu.webp',
+    'thanh_loan_hoa_hinh_nam.webp':'/mods/van_kiep_tien_tai/ui/thanh_loan_hoa_hinh_nam.webp',
+    'thanh_loan_hoa_hinh_nu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/thanh_loan_hoa_hinh_nu_xoa_dau.webp',
+    'thanh_loan_nu_hug.webp':'/mods/van_kiep_tien_tai/ui/thanh_loan_nu_hug.webp',
+    'thanh_loan_hoa_hinh_nam_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/thanh_loan_hoa_hinh_nam_xoa_dau.webp',
+    'thanh_loan_nam_hug.webp':'/mods/van_kiep_tien_tai/ui/thanh_loan_nam_hug.webp',
+    'phe_nguyet_lang_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/phe_nguyet_lang_thu_xoa_dau.webp',
+    'phe_nguyet_lang_hoa_hinh_nu.webp':'/mods/van_kiep_tien_tai/ui/phe_nguyet_lang_hoa_hinh_nu.webp',
+    'phe_nguyet_lang_hoa_hinh_nam.webp':'/mods/van_kiep_tien_tai/ui/phe_nguyet_lang_hoa_hinh_nam.webp',
+    'phe_nguyet_lang_hoa_hinh_nu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/phe_nguyet_lang_hoa_hinh_nu_xoa_dau.webp',
+    'phe_nguyet_lang_nu_hug.webp':'/mods/van_kiep_tien_tai/ui/phe_nguyet_lang_nu_hug.webp',
+    'phe_nguyet_lang_hoa_hinh_nam_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/phe_nguyet_lang_hoa_hinh_nam_xoa_dau.webp',
+    'phe_nguyet_lang_nam_hug.webp':'/mods/van_kiep_tien_tai/ui/phe_nguyet_lang_nam_hug.webp',
+    'thien_huyen_ho_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/thien_huyen_ho_thu_xoa_dau.webp',
+    'thien_huyen_ho_hoa_hinh_nu.webp':'/mods/van_kiep_tien_tai/ui/thien_huyen_ho_hoa_hinh_nu.webp',
+    'thien_huyen_ho_hoa_hinh_nam.webp':'/mods/van_kiep_tien_tai/ui/thien_huyen_ho_hoa_hinh_nam.webp',
+    'thien_huyen_ho_hoa_hinh_nu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/thien_huyen_ho_hoa_hinh_nu_xoa_dau.webp',
+    'thien_huyen_ho_nu_hug.webp':'/mods/van_kiep_tien_tai/ui/thien_huyen_ho_nu_hug.webp',
+    'thien_huyen_ho_hoa_hinh_nam_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/thien_huyen_ho_hoa_hinh_nam_xoa_dau.webp',
+    'thien_huyen_ho_nam_hug.webp':'/mods/van_kiep_tien_tai/ui/thien_huyen_ho_nam_hug.webp',
+    'phien_giang_giao_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/phien_giang_giao_thu_xoa_dau.webp',
+    'phien_giang_giao_hoa_hinh_nu.webp':'/mods/van_kiep_tien_tai/ui/phien_giang_giao_hoa_hinh_nu.webp',
+    'phien_giang_giao_hoa_hinh_nam.webp':'/mods/van_kiep_tien_tai/ui/phien_giang_giao_hoa_hinh_nam.webp',
+    'phien_giang_giao_hoa_hinh_nu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/phien_giang_giao_hoa_hinh_nu_xoa_dau.webp',
+    'phien_giang_giao_nu_hug.webp':'/mods/van_kiep_tien_tai/ui/phien_giang_giao_nu_hug.webp',
+    'phien_giang_giao_hoa_hinh_nam_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/phien_giang_giao_hoa_hinh_nam_xoa_dau.webp',
+    'phien_giang_giao_nam_hug.webp':'/mods/van_kiep_tien_tai/ui/phien_giang_giao_nam_hug.webp',
+    'han_thien_bang_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/han_thien_bang_thu_xoa_dau.webp',
+    'han_thien_bang_hoa_hinh_nu.webp':'/mods/van_kiep_tien_tai/ui/han_thien_bang_hoa_hinh_nu.webp',
+    'han_thien_bang_hoa_hinh_nam.webp':'/mods/van_kiep_tien_tai/ui/han_thien_bang_hoa_hinh_nam.webp',
+    'han_thien_bang_hoa_hinh_nu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/han_thien_bang_hoa_hinh_nu_xoa_dau.webp',
+    'han_thien_bang_nu_hug.webp':'/mods/van_kiep_tien_tai/ui/han_thien_bang_nu_hug.webp',
+    'han_thien_bang_hoa_hinh_nam_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/han_thien_bang_hoa_hinh_nam_xoa_dau.webp',
+    'han_thien_bang_nam_hug.webp':'/mods/van_kiep_tien_tai/ui/han_thien_bang_nam_hug.webp',
     // RC105: 15 tranh Linh Miêu và 6 tranh Kim Mao Thử nằm trong gói (ui/), xem được cả khi mất mạng. Đưa lên Cloudinary thì chỉ đổi địa chỉ ở đây.
     'linh_mieu_hoa_hinh_nam.webp':'/mods/van_kiep_tien_tai/ui/linh_mieu_hoa_hinh_nam.webp',
     'linh_mieu_hoa_hinh_nam_so_duoi.webp':'/mods/van_kiep_tien_tai/ui/linh_mieu_hoa_hinh_nam_so_duoi.webp',
@@ -1246,15 +1371,22 @@
   ]);
   const VKT_COVER_TALL = /_hoa_hinh_(?:nam|nu)\.webp$|_chan_dung\.webp$|^ta_dao_nu\.webp$|^benh_kieu_[a-z_]+_(?:nam|nu)\.webp$|^ta_mach_(?:than_mat|bat_coc|thu_han)/;
   const vktCovered = (file) => VKT_DISCREET.on && typeof file === 'string' && VKT_COVER_RULES.some((r) => r.test(file));
-  const vktCoverUrl = (file) => `/mods/${MOD_ID}/ui/kin_dao_${VKT_COVER_TALL.test(file) ? 'doc' : 'ngang'}.webp`;
+  // RC107: bản app Windows / Android không phục vụ đường /mods/<mã>/…, phải hỏi game địa chỉ dùng được (blob:). Trên web kết quả vẫn là đường cũ.
+  let vktAssetUrl = null; // mod.assetUrl, gán khi boot
+  function vktLocalUrl(path) {
+    const root = `/mods/${MOD_ID}/`;
+    if (typeof path !== 'string' || !path.startsWith(root) || !vktAssetUrl) return path;
+    try { return vktAssetUrl(path.slice(root.length)) || path; } catch (_) { return path; }
+  }
+  const vktCoverUrl = (file) => vktLocalUrl(`/mods/${MOD_ID}/ui/kin_dao_${VKT_COVER_TALL.test(file) ? 'doc' : 'ngang'}.webp`);
   // 1.9.57: route 212 art files via public Cloudinary IDs; retain 5 local item icons.
   function artSource(filename) {
     if (typeof filename !== 'string' || !filename) return null;
-    if (filename.startsWith('/mods/')) return filename;
+    if (filename.startsWith('/mods/')) return vktLocalUrl(filename);
     if (vktCovered(filename)) return vktCoverUrl(filename);
     const cloud = CLOUDINARY_ART[filename];
-    if (cloud) return cloud;
-    return FOX_ART_BASE ? FOX_ART_BASE + filename : null;
+    if (cloud) return vktLocalUrl(cloud);
+    return FOX_ART_BASE ? vktLocalUrl(FOX_ART_BASE + filename) : null;
   }
   // Alpha.18: vkt-framework/1 expands vkt-addon/1. Registration is opt-in;
   // independent mods never become children automatically, nor share save ownership.
@@ -1897,6 +2029,13 @@
   }
   // Only APPROVED human-form interaction art. Never derive paths or guess missing scenes.
   const PET_AFFECTION_APPROVED = Object.freeze({
+    // Sáu loài Ngự Thú mới chỉ có Ôm, chưa có Gối đầu.
+    hoa_lan:Object.freeze({nam:Object.freeze({hug:'hoa_lan_nam_hug.webp'}),nu:Object.freeze({hug:'hoa_lan_nu_hug.webp'})}),
+    thanh_loan:Object.freeze({nam:Object.freeze({hug:'thanh_loan_nam_hug.webp'}),nu:Object.freeze({hug:'thanh_loan_nu_hug.webp'})}),
+    phe_nguyet_lang:Object.freeze({nam:Object.freeze({hug:'phe_nguyet_lang_nam_hug.webp'}),nu:Object.freeze({hug:'phe_nguyet_lang_nu_hug.webp'})}),
+    thien_huyen_ho:Object.freeze({nam:Object.freeze({hug:'thien_huyen_ho_nam_hug.webp'}),nu:Object.freeze({hug:'thien_huyen_ho_nu_hug.webp'})}),
+    phien_giang_giao:Object.freeze({nam:Object.freeze({hug:'phien_giang_giao_nam_hug.webp'}),nu:Object.freeze({hug:'phien_giang_giao_nu_hug.webp'})}),
+    han_thien_bang:Object.freeze({nam:Object.freeze({hug:'han_thien_bang_nam_hug.webp'}),nu:Object.freeze({hug:'han_thien_bang_nu_hug.webp'})}),
     // 1.9.49: exactly four approved images per new spirit, never substitute gender/form.
     bach_van_ho:Object.freeze({
       nam:Object.freeze({hug:'bach_van_ho_nam_hug.webp',lap:'bach_van_ho_nam_lap.webp'}),
@@ -2099,6 +2238,97 @@
   // __PET_PAINT__
   // __PILL__
   // __BAN__
+
+  // Tra trực tiếp bằng loại và mã hiện tại. Một quả trứng có thể cho nhiều nhánh tiến hóa.
+  // Ảnh này chỉ minh họa Bầu bạn, không đăng ký giới tính hay mở Mộng Ảnh.
+  const BAN_ART_BY_TEMPLATE = Object.freeze({
+    'enemy.am_binh':Object.freeze(['hon','bau_ban_am_binh.webp']),
+    'enemy.am_hon':Object.freeze(['hon','bau_ban_am_hon.webp']),
+    'enemy.le_quy':Object.freeze(['hon','bau_ban_le_quy.webp']),
+    'enemy.oan_linh':Object.freeze(['hon','bau_ban_oan_linh.webp']),
+    'enemy.quy_mau':Object.freeze(['hon','bau_ban_quy_mau.webp']),
+    'enemy.quy_vuong':Object.freeze(['hon','bau_ban_quy_vuong.webp']),
+    'enemy.thuy_quy':Object.freeze(['hon','bau_ban_thuy_quy.webp']),
+    'enemy.co_chien_khoi_binh':Object.freeze(['khoi_loi','bau_ban_co_chien_khoi_binh.webp']),
+    'enemy.co_chien_khoi_tuong':Object.freeze(['khoi_loi','bau_ban_co_chien_khoi_tuong.webp']),
+    'enemy.dong_giap_khoi_loi':Object.freeze(['khoi_loi','bau_ban_dong_giap_khoi_loi.webp']),
+    'enemy.dong_hac_khoi':Object.freeze(['khoi_loi','bau_ban_dong_hac_khoi.webp']),
+    'enemy.moc_hau_khoi':Object.freeze(['khoi_loi','bau_ban_moc_hau_khoi.webp']),
+    'enemy.moc_khoi_loi':Object.freeze(['khoi_loi','bau_ban_moc_khoi_loi.webp']),
+    'enemy.moc_lang_khoi':Object.freeze(['khoi_loi','bau_ban_moc_lang_khoi.webp']),
+    'enemy.moc_nhan_khoi':Object.freeze(['khoi_loi','bau_ban_moc_nhan_khoi.webp']),
+    'enemy.thanh_dong_cu_khoi':Object.freeze(['khoi_loi','bau_ban_thanh_dong_cu_khoi.webp']),
+    'enemy.thiet_thi_khoi':Object.freeze(['khoi_loi','bau_ban_thiet_thi_khoi.webp']),
+    'enemy.bach_cot_kho_lau':Object.freeze(['thi','bau_ban_bach_cot_kho_lau.webp']),
+    'enemy.bang_thi':Object.freeze(['thi','bau_ban_bang_thi.webp']),
+    'enemy.bat_hoa_cot':Object.freeze(['thi','bau_ban_bat_hoa_cot.webp']),
+    'enemy.dang_thi':Object.freeze(['thi','bau_ban_dang_thi.webp']),
+    'enemy.hac_cuong':Object.freeze(['thi','bau_ban_hac_cuong.webp']),
+    'enemy.hanh_thi':Object.freeze(['thi','bau_ban_hanh_thi.webp']),
+    'enemy.mao_cuong':Object.freeze(['thi','bau_ban_mao_cuong.webp']),
+    'enemy.phi_cuong':Object.freeze(['thi','bau_ban_phi_cuong.webp']),
+    'enemy.thuy_thi':Object.freeze(['thi','bau_ban_thuy_thi.webp']),
+    'enemy.xich_cot_kho_lau':Object.freeze(['thi','bau_ban_xich_cot_kho_lau.webp']),
+    'enemy.bach_ngac':Object.freeze(['thu','bach_ngac_thu_xoa_dau.webp']),
+    'enemy.ban_son_vien':Object.freeze(['thu','ban_son_vien_thu_xoa_dau.webp']),
+    'enemy.bich_lan_xa':Object.freeze(['thu','bich_lan_xa_thu_xoa_dau.webp']),
+    'enemy.boi_son_quy':Object.freeze(['thu','boi_son_quy_thu_xoa_dau.webp']),
+    'enemy.da_vien':Object.freeze(['thu','da_vien_thu_xoa_dau.webp']),
+    'enemy.hac_phong_bao':Object.freeze(['thu','hac_phong_bao_thu_xoa_dau.webp']),
+    'enemy.hac_phong_lang':Object.freeze(['thu','hac_phong_lang_thu_xoa_dau.webp']),
+    'enemy.hac_thuy_giao':Object.freeze(['thu','hac_thuy_giao_thu_xoa_dau.webp']),
+    'enemy.hoa_vu_ke':Object.freeze(['thu','hoa_vu_ke_thu_xoa_dau.webp']),
+    'enemy.liet_son_hung':Object.freeze(['thu','liet_son_hung_thu_xoa_dau.webp']),
+    'enemy.phu_nhac_quy':Object.freeze(['thu','phu_nhac_quy_thu_xoa_dau.webp']),
+    'enemy.sa_tich':Object.freeze(['thu','sa_tich_thu_xoa_dau.webp']),
+    'enemy.thanh_van_quy':Object.freeze(['thu','thanh_van_quy_thu_xoa_dau.webp']),
+    'enemy.thanh_vu_hac':Object.freeze(['thu','thanh_vu_hac_thu_xoa_dau.webp']),
+    'enemy.thanh_vu_tien_hac':Object.freeze(['thu','thanh_vu_tien_hac_thu_xoa_dau.webp']),
+    'enemy.thiet_boi_hung':Object.freeze(['thu','thiet_boi_hung_thu_xoa_dau.webp']),
+    'enemy.thiet_ty_vien':Object.freeze(['thu','thiet_ty_vien_thu_xoa_dau.webp']),
+    'enemy.truy_phong_ung':Object.freeze(['thu','truy_phong_ung_thu_xoa_dau.webp']),
+    'enemy.tu_giap_hat':Object.freeze(['thu','tu_giap_hat_thu_xoa_dau.webp']),
+    'enemy.tuyet_vu_bang':Object.freeze(['thu','tuyet_vu_bang_thu_xoa_dau.webp']),
+    'enemy.van_anh_bao':Object.freeze(['thu','van_anh_bao_thu_xoa_dau.webp']),
+    'enemy.van_doc_hat':Object.freeze(['thu','van_doc_hat_thu_xoa_dau.webp']),
+    'enemy.xich_van_ho':Object.freeze(['thu','xich_van_ho_thu_xoa_dau.webp']),
+    'enemy.xich_vi_ho':Object.freeze(['thu','xich_vi_ho_thu_xoa_dau.webp']),
+    'enemy.bich_hat':Object.freeze(['trung','bau_ban_bich_hat.webp']),
+    'enemy.doc_ngo_cong':Object.freeze(['trung','bau_ban_doc_ngo_cong.webp']),
+    'enemy.hac_qua_chu':Object.freeze(['trung','bau_ban_hac_qua_chu.webp']),
+    'enemy.huyen_bang_tam':Object.freeze(['trung','bau_ban_huyen_bang_tam.webp']),
+    'enemy.huyet_co':Object.freeze(['trung','bau_ban_huyet_co.webp']),
+    'enemy.huyet_sao_co':Object.freeze(['trung','bau_ban_huyet_sao_co.webp']),
+    'enemy.kim_giap_trung':Object.freeze(['trung','bau_ban_kim_giap_trung.webp']),
+    'enemy.kim_tam_co':Object.freeze(['trung','bau_ban_kim_tam_co.webp']),
+    'enemy.ngu_doc_co':Object.freeze(['trung','bau_ban_ngu_doc_co.webp']),
+    'enemy.ngu_doc_co_vuong':Object.freeze(['trung','bau_ban_ngu_doc_co_vuong.webp']),
+    'enemy.phe_hon_nghi':Object.freeze(['trung','bau_ban_phe_hon_nghi.webp']),
+    'enemy.phe_huyet_co':Object.freeze(['trung','bau_ban_phe_huyet_co.webp']),
+    'enemy.phe_kim_trung':Object.freeze(['trung','bau_ban_phe_kim_trung.webp']),
+    'enemy.phe_kim_trung_vuong':Object.freeze(['trung','bau_ban_phe_kim_trung_vuong.webp']),
+    'enemy.tat_phong_diep':Object.freeze(['trung','bau_ban_tat_phong_diep.webp']),
+    'enemy.that_thai_doc_co':Object.freeze(['trung','bau_ban_that_thai_doc_co.webp']),
+    'enemy.thien_tam_co_mau':Object.freeze(['trung','bau_ban_thien_tam_co_mau.webp']),
+    'enemy.thiet_si_kim_trung':Object.freeze(['trung','bau_ban_thiet_si_kim_trung.webp']),
+    'enemy.tu_loi_huynh':Object.freeze(['trung','bau_ban_tu_loi_huynh.webp']),
+    'enemy.xuyen_giap_kim_trung':Object.freeze(['trung','bau_ban_xuyen_giap_kim_trung.webp']),
+  });
+  const BAN_ART = Object.freeze({
+    hon:'bau_ban_hon.webp', thi:'bau_ban_thi.webp',
+    khoi_loi:'bau_ban_khoi_loi.webp', trung:'bau_ban_trung.webp'
+  });
+  function banArtFile(pet,content) {
+    if(!pet || vktYoungPet(pet,content))return null;
+    if(typeof pet.template==='string' && Object.prototype.hasOwnProperty.call(BAN_ART_BY_TEMPLATE,pet.template)){
+      const [kind,file]=BAN_ART_BY_TEMPLATE[pet.template];
+      return kind===pet.kind?file:null;
+    }
+    if(pet.kind!=='thu')return Object.prototype.hasOwnProperty.call(BAN_ART,pet.kind)?BAN_ART[pet.kind]:null;
+    const species=mongAnhSpeciesOf(pet.template),art=species&&MONG_ANH_SPECIES[species]?.art;
+    const file=art&&art+'_thu_xoa_dau.webp';
+    return file&&Object.prototype.hasOwnProperty.call(CLOUDINARY_ART,file)?file:null;
+  }
   mountCreationPill=creationPill.controls;
   function createPetCarePanel(tt,mod,getState) {
     const box=document.createElement('div'),hint=document.createElement('div'),grid=document.createElement('div');
@@ -2344,7 +2574,92 @@
       nu:Object.freeze({tra_dao:{label:'Trà đạo',min:20,art:'ly_long_v2_nu_tra_dao.webp',text:'Bên Long Đàm, Ly Long pha trà bằng nước hồ trăng, rót cho bạn chén đầu tiên.'},
         thuy_lien:{label:'Thủy liên',min:40,art:'ly_long_v2_nu_thuy_lien.webp',text:'Ly Long kết thủy khí thành một đóa sen, đặt vào lòng bàn tay bạn.'}}),
       nam:Object.freeze({vuot_sung:{label:'Vuốt long giác',min:30,art:'ly_long_v2_nam_vuot_sung.webp',text:'Bạn chạm lên long giác bạc. Chàng Ly Long khựng lại, rồi cúi đầu cho bạn chạm tiếp.'},
-        goi_dau:{label:'Gối đầu',min:70,art:'ly_long_v2_nam_lap.webp',text:'Chàng Ly Long gối đầu lên đùi bạn, hơi nước Long Đàm mát lạnh quanh hai người.'}})})
+        goi_dau:{label:'Gối đầu',min:70,art:'ly_long_v2_nam_lap.webp',text:'Chàng Ly Long gối đầu lên đùi bạn, hơi nước Long Đàm mát lạnh quanh hai người.'}})}),
+    // Ngự Thú 0.3.7d · đọc ngôn ngữ khi hiện cảnh.
+    hoa_lan:Object.freeze({get name(){return td120Text("Hỏa Lân","Fire Qilin","火麟");},art:'hoa_lan',templates:Object.freeze(['enemy.hoa_lan_au_tu','enemy.hoa_lan_thu']),
+      nu:Object.freeze({
+        xoa_dau:Object.freeze({get label(){return td120Text("Xoa đầu","Pat head","摸头");},min:0,art:'hoa_lan_hoa_hinh_nu_xoa_dau.webp',
+          get text(){return td120Text("Bạn khẽ vuốt tóc giữa đôi sừng nhỏ. Vảy son bên thái dương nàng ấm dần lên.","You brush the hair between her little horns. The crimson scales at her temples grow warm.","你轻抚她双角间的发丝，她鬓边的朱鳞渐渐暖了起来。");}}),
+        om:Object.freeze({get label(){return td120Text("Ôm","Hug","拥抱");},min:50,art:'hoa_lan_nu_hug.webp',
+          get text(){return td120Text("Nàng ôm bạn giữa đồng cỏ. Khi hai người rời đi, chẳng một ngọn cỏ nào bị giẫm gãy.","She embraces you in the meadow. When you leave together, not a blade of grass lies broken.","她在草甸上拥住你。两人走后，竟连一根草叶也未曾折断。");}}),
+      }),
+      nam:Object.freeze({
+        xoa_dau:Object.freeze({get label(){return td120Text("Xoa đầu","Pat head","摸头");},min:0,art:'hoa_lan_hoa_hinh_nam_xoa_dau.webp',
+          get text(){return td120Text("Chàng cúi đầu để tay bạn khỏi vướng sừng, vẻ nghiêm nghị tan đi trong thoáng chốc.","He lowers his head so your hand can slip past his horns. For a moment his solemn look melts away.","他低下头，让你的手避开双角，眉间的肃然也跟着散了。");}}),
+        om:Object.freeze({get label(){return td120Text("Ôm","Hug","拥抱");},min:50,art:'hoa_lan_nam_hug.webp',
+          get text(){return td120Text("Chàng đón bạn vào lòng. Hơi ấm từ áo bào hong khô cả vạt áo còn đẫm sương của bạn.","He gathers you close. Warmth from his robes dries the dew from your hem.","他将你拥入怀中，袍上的暖意渐渐烘干了你衣角的露水。");}}),
+      }),
+    }),
+    thanh_loan:Object.freeze({get name(){return td120Text("Thanh Loan","Azure Luan","青鸾");},art:'thanh_loan',templates:Object.freeze(['enemy.thanh_loan_au_so','enemy.thanh_loan']),
+      nu:Object.freeze({
+        xoa_dau:Object.freeze({get label(){return td120Text("Xoa đầu","Pat head","摸头");},min:0,art:'thanh_loan_hoa_hinh_nu_xoa_dau.webp',
+          get text(){return td120Text("Bạn vuốt lại chiếc lông xanh trên tóc nàng. Nàng ngân một tiếng, cành khô trên đầu bỗng nhú lộc.","You smooth the blue plume in her hair. At a single note from her, the bare branch above you buds.","你理好她发间的青羽。她轻吟一声，头顶的枯枝便冒出了新芽。");}}),
+        om:Object.freeze({get label(){return td120Text("Ôm","Hug","拥抱");},min:50,art:'thanh_loan_nu_hug.webp',
+          get text(){return td120Text("Nàng khép đôi cánh quanh bạn. Qua kẽ lông xanh, bạn thấy hoa đầu mùa vừa nở.","She folds her wings around you. Between the blue feathers you catch sight of the first blossom of spring.","她收拢双翼环住你。透过青羽的缝隙，你看见了今春的第一朵花。");}}),
+      }),
+      nam:Object.freeze({
+        xoa_dau:Object.freeze({get label(){return td120Text("Xoa đầu","Pat head","摸头");},min:0,art:'thanh_loan_hoa_hinh_nam_xoa_dau.webp',
+          get text(){return td120Text("Chàng nghiêng đầu theo tay bạn, khe khẽ ngân nốt cuối của khúc nhạc còn dang dở.","He leans into your touch and hums the last note of the tune he had left unfinished.","他顺着你的手微微偏头，轻轻哼完了那支曲子的最后一个音。");}}),
+        om:Object.freeze({get label(){return td120Text("Ôm","Hug","拥抱");},min:50,art:'thanh_loan_nam_hug.webp',
+          get text(){return td120Text("Chàng ôm bạn dưới tán cây vừa hồi xanh. Một chiếc lông vũ rơi bên vai bạn, nhẹ như tiếng thở.","He embraces you beneath the fresh green leaves. A feather settles on your shoulder, light as a breath.","他在新绿的树荫下拥住你。一片羽毛落在你肩头，轻如一声叹息。");}}),
+      }),
+    }),
+    phe_nguyet_lang:Object.freeze({get name(){return td120Text("Phệ Nguyệt Lang","Moon-Devouring Wolf","噬月狼");},art:'phe_nguyet_lang',templates:Object.freeze(['enemy.hac_phong_au_lang','enemy.hac_phong_lang','enemy.phe_nguyet_lang']),
+      nu:Object.freeze({
+        xoa_dau:Object.freeze({get label(){return td120Text("Xoa đầu","Pat head","摸头");},min:0,art:'phe_nguyet_lang_hoa_hinh_nu_xoa_dau.webp',
+          get text(){return td120Text("Đôi tai đen vẫn lắng nghe từng tiếng động trong rừng. Mãi khi bạn vuốt tóc, nàng mới chịu nhắm mắt.","Her black ears follow every sound in the woods. Only when you stroke her hair does she close her eyes.","她的黑耳还在细听林间动静。直到你抚过她的发丝，她才肯闭上眼。");}}),
+        om:Object.freeze({get label(){return td120Text("Ôm","Hug","拥抱");},min:50,art:'phe_nguyet_lang_nu_hug.webp',
+          get text(){return td120Text("Nàng ôm bạn thật lâu. Vầng trăng mờ sau tiếng hú dần sáng lại trên vai áo hai người.","She holds you for a long while. The moon, dimmed by her howl, slowly lights your shoulders again.","她久久拥着你。被长嗥遮暗的月色，又一点点洒上两人的肩头。");}}),
+      }),
+      nam:Object.freeze({
+        xoa_dau:Object.freeze({get label(){return td120Text("Xoa đầu","Pat head","摸头");},min:0,art:'phe_nguyet_lang_hoa_hinh_nam_xoa_dau.webp',
+          get text(){return td120Text("Bạn gỡ lá thông mắc giữa đôi tai sói. Chàng chẳng nói gì, chỉ cúi thấp đầu thêm một chút.","You pick a pine needle from between his wolf ears. Without a word, he lowers his head a little further.","你摘去他狼耳间的一根松针。他一言不发，只把头又低了些。");}}),
+        om:Object.freeze({get label(){return td120Text("Ôm","Hug","拥抱");},min:50,art:'phe_nguyet_lang_nam_hug.webp',
+          get text(){return td120Text("Chàng kéo áo choàng lông bọc lấy bạn trong vòng tay. Đêm nay, tiếng sói gọi trăng ở rất xa.","He wraps his fur cloak around you as he draws you close. Tonight the wolves calling to the moon sound far away.","他将你拥进怀里，用毛氅裹住你。今夜，唤月的狼嗥听来格外遥远。");}}),
+      }),
+    }),
+    thien_huyen_ho:Object.freeze({get name(){return td120Text("Thiên Huyễn Hồ","Celestial Mirage Fox","天幻狐");},art:'thien_huyen_ho',templates:Object.freeze(['enemy.xich_vi_au_ho','enemy.xich_vi_ho','enemy.thien_huyen_ho']),
+      nu:Object.freeze({
+        xoa_dau:Object.freeze({get label(){return td120Text("Xoa đầu","Pat head","摸头");},min:0,art:'thien_huyen_ho_hoa_hinh_nu_xoa_dau.webp',
+          get text(){return td120Text("Bạn vừa chạm mái tóc nâu đỏ, một chiếc lá phong đã hóa thành con cáo nhỏ chạy dọc tay áo bạn. Nàng bật cười.","At your touch, a maple leaf turns into a tiny fox and scampers down your sleeve. She laughs.","你刚摸到她赤褐的发丝，一片枫叶便化作小狐，沿着你的衣袖跑去。她笑出了声。");}}),
+        om:Object.freeze({get label(){return td120Text("Ôm","Hug","拥抱");},min:50,art:'thien_huyen_ho_nu_hug.webp',
+          get text(){return td120Text("Nàng ôm bạn giữa rừng phong rực rỡ. Khi ảo cảnh tan đi, một chiếc lá thật vẫn vương trên vai bạn.","She hugs you in a glowing maple grove. When the illusion fades, one real leaf remains on your shoulder.","她在烂漫的枫林中拥住你。幻境散去，你肩上却留着一片真的枫叶。");}}),
+      }),
+      nam:Object.freeze({
+        xoa_dau:Object.freeze({get label(){return td120Text("Xoa đầu","Pat head","摸头");},min:0,art:'thien_huyen_ho_hoa_hinh_nam_xoa_dau.webp',
+          get text(){return td120Text("Chàng vờ né bàn tay bạn. Đôi tai đỏ lại tự nghiêng về phía bạn trước cả khi chàng kịp cười.","He pretends to dodge your hand. His red ears lean toward you before he can even grin.","他佯装躲开你的手，笑意还未浮起，赤耳却已朝你偏了过来。");}}),
+        om:Object.freeze({get label(){return td120Text("Ôm","Hug","拥抱");},min:50,art:'thien_huyen_ho_nam_hug.webp',
+          get text(){return td120Text("Chàng dang tay ôm bạn, đuôi cáo xòe ra thành cả rừng thu. Lần này chàng để bạn tự tìm đường về.","He opens his arms to you and his tails unfurl into an autumn forest. This time he lets you find the way home.","他张臂拥住你，狐尾舒展成一整片秋林。这一回，他让你自己寻路回家。");}}),
+      }),
+    }),
+    phien_giang_giao:Object.freeze({get name(){return td120Text("Phiên Giang Giao","River-Turning Jiao","翻江蛟");},art:'phien_giang_giao',templates:Object.freeze(['enemy.hac_thuy_au_giao','enemy.hac_thuy_giao','enemy.phien_giang_giao']),
+      nu:Object.freeze({
+        xoa_dau:Object.freeze({get label(){return td120Text("Xoa đầu","Pat head","摸头");},min:0,art:'phien_giang_giao_hoa_hinh_nu_xoa_dau.webp',
+          get text(){return td120Text("Bạn vuốt mái tóc còn vương nước sông. Nàng khép mắt, sóng dưới chân cũng dịu theo.","You stroke the river water from her hair. As she closes her eyes, the waves at your feet subside.","你轻抚她沾着江水的长发。她闭上双眼，脚下的浪涛也静了下来。");}}),
+        om:Object.freeze({get label(){return td120Text("Ôm","Hug","拥抱");},min:50,art:'phien_giang_giao_nu_hug.webp',
+          get text(){return td120Text("Nàng đón bạn vào lòng giữa tiếng sóng dội bờ. Những chiếc vảy nơi cổ tay nàng ánh lên màu thép biếc.","She draws you close as waves pound the bank. The scales at her wrist gleam like blue steel.","涛声拍岸，她将你拥入怀中，腕上的鳞片泛着青钢般的光。");}}),
+      }),
+      nam:Object.freeze({
+        xoa_dau:Object.freeze({get label(){return td120Text("Xoa đầu","Pat head","摸头");},min:0,art:'phien_giang_giao_hoa_hinh_nam_xoa_dau.webp',
+          get text(){return td120Text("Chàng cúi đầu cho bạn vuốt tóc. Con nước vốn cuồn cuộn sau lưng bỗng lặng đi một nhịp.","He bows his head beneath your hand. For one heartbeat the rushing river behind him stands still.","他俯首让你轻抚长发。身后奔涌的江水忽然静了一瞬。");}}),
+        om:Object.freeze({get label(){return td120Text("Ôm","Hug","拥抱");},min:50,art:'phien_giang_giao_nam_hug.webp',
+          get text(){return td120Text("Chàng ôm bạn, xoay lưng chắn một đợt sóng lớn. Khi buông tay, chàng còn cẩn thận phủi giọt nước trên vai bạn.","He embraces you and turns his back to a breaking wave. As he lets go, he brushes a stray drop from your shoulder.","他拥住你，转身挡下一道巨浪。松手时，他还细心拂去了你肩上的水珠。");}}),
+      }),
+    }),
+    han_thien_bang:Object.freeze({get name(){return td120Text("Hàn Thiên Bằng","Frostsky Peng","寒天鹏");},art:'han_thien_bang',templates:Object.freeze(['enemy.bang_so','enemy.tuyet_vu_bang','enemy.han_thien_bang']),
+      nu:Object.freeze({
+        xoa_dau:Object.freeze({get label(){return td120Text("Xoa đầu","Pat head","摸头");},min:0,art:'han_thien_bang_hoa_hinh_nu_xoa_dau.webp',
+          get text(){return td120Text("Bạn khẽ vuốt tóc nàng. Hạt sương trên hàng mi bạc tan thành giọt nước trong veo.","You gently stroke her hair. A fleck of frost on her silver lashes melts into a clear drop.","你轻抚她的长发，银睫上的一点霜花融成了晶莹的水珠。");}}),
+        om:Object.freeze({get label(){return td120Text("Ôm","Hug","拥抱");},min:50,art:'han_thien_bang_nu_hug.webp',
+          get text(){return td120Text("Nàng khép đôi cánh trắng lam ôm lấy bạn. Bên ngoài tuyết vẫn bay, bên trong chỉ còn tiếng tim đập.","She folds her white and blue wings around you. Snow still falls outside, but within you hear only a heartbeat.","她收拢冰蓝的白翼拥住你。翼外飞雪未停，翼下只听得见心跳声。");}}),
+      }),
+      nam:Object.freeze({
+        xoa_dau:Object.freeze({get label(){return td120Text("Xoa đầu","Pat head","摸头");},min:0,art:'han_thien_bang_hoa_hinh_nam_xoa_dau.webp',
+          get text(){return td120Text("Bạn phủi bông tuyết trên mái tóc bạc của chàng. Chàng lặng lẽ hạ cánh che gió cho bạn.","You brush a snowflake from his silver hair. Quietly he lowers a wing to shelter you from the wind.","你拂去他银发上的雪花。他悄悄垂下一翼，替你挡风。");}}),
+        om:Object.freeze({get label(){return td120Text("Ôm","Hug","拥抱");},min:50,art:'han_thien_bang_nam_hug.webp',
+          get text(){return td120Text("Chàng ôm bạn giữa trời tuyết, đôi cánh lớn che khuất nửa tầng mây. Lòng bàn tay chàng lại ấm lạ thường.","He holds you in the snow, great wings hiding half the sky. His palm is surprisingly warm.","他在雪中拥住你，双翼遮了半边云天。掌心却出奇地暖。");}}),
+      }),
+    }),
   });
   const MONG_ANH_BY_TEMPLATE = new Map(Object.entries(MONG_ANH_SPECIES).flatMap(([k, v]) => v.templates.map(t => [t, k])));
   const mongAnhSpeciesOf = (template) => MONG_ANH_BY_TEMPLATE.get(String(template || ''))
@@ -3580,7 +3895,7 @@
   });
   function petResidenceArtUrl(zone) {
     if (!Object.prototype.hasOwnProperty.call(PET_RESIDENCE_ART,zone)) return null;
-    return `/mods/${MOD_ID}/ui/${PET_RESIDENCE_ART[zone]}`;
+    return vktLocalUrl(`/mods/${MOD_ID}/ui/${PET_RESIDENCE_ART[zone]}`);
   }
   function appendPetResidenceArt(host,zone) {
     const url=petResidenceArtUrl(zone);
@@ -5090,6 +5405,21 @@
       vkt36BeastButtons.append(b);
     }
     const vkt36BeastNote=document.createElement('small');
+    // Chỉ tạo ảnh đang xem. Không đặt chỗ khi chưa tải hoặc khi tệp bị thiếu.
+    const banArtSlot=document.createElement('div');
+    banArtSlot.id='vkt-ban-art-slot';banArtSlot.hidden=true;
+    let banArtKey=null;
+    function banArtRefresh(file){
+      const src=file&&artSource(file);
+      if(src===banArtKey)return;
+      banArtKey=src;banArtSlot.hidden=true;banArtSlot.replaceChildren();
+      if(!src)return;
+      const img=document.createElement('img');img.id='vkt-ban-art';img.alt='';img.decoding='async';
+      img.style.cssText='display:block;width:auto;max-width:100%;height:auto;max-height:min(17vh,148px);object-fit:contain;margin:4px auto;border-radius:6px';
+      img.onload=()=>{if(img.parentNode===banArtSlot)banArtSlot.hidden=false;};
+      img.onerror=()=>{if(img.parentNode===banArtSlot){img.remove();banArtSlot.hidden=true;}};
+      banArtSlot.append(img);img.src=src;
+    }
     const banStory=document.createElement('p');banStory.hidden=true;banStory.id='vkt-ban-story';
     banStory.setAttribute('aria-live','polite');
     banStory.style.cssText='white-space:pre-line;overflow-wrap:anywhere;margin:6px 0;line-height:1.5;font-size:14px;color:#522f20';
@@ -5210,7 +5540,7 @@
       const block=beastRomanceBlock(run,pet,tt.content);
       if(block){ // Khóa thì nói lý do, không giấu lặng lẽ.
         vkt77Title.textContent='Mộng Ảnh · '+MONG_ANH_SPECIES[species].name;vkt77Status.textContent=block;
-        vkt77Img.hidden=true;vkt77Gender.dataset.key='';vkt77Gender.replaceChildren();vkt77Buttons.replaceChildren();return null;
+        vkt77Img.hidden=true;vkt77Img.removeAttribute('src');delete vkt77Img.dataset.src;vkt77Gender.dataset.key='';vkt77Gender.replaceChildren();vkt77Buttons.replaceChildren();return null;
       }
       const data=run?.modData?.[MOD_ID]||{},info=MONG_ANH_SPECIES[species],gi=mongAnhGender(run,data,pet,species),trust=mongAnhTrust(run,data,pet,species);
       const scope=petCompanionScope(run),a=data.lyLongTriGiacRc51?.[pet.id],b=data.mongAnhRc77?.[pet.id];
@@ -5218,8 +5548,8 @@
       vkt77Title.textContent=`Mộng Ảnh · ${info.name}${gi.gender?' · '+(gi.gender==='nam'?'nam':'nữ'):''}`;
       vkt77Status.textContent=`Tín Nhiệm ${trust}/100`+(month===null?' · Chưa có API tháng game':used?' · Đã Tri giác tháng này':' · Còn 1 lượt tháng này');
       const portrait=gi.gender?mongAnhPortrait(species,gi.gender):null;
-      if(portrait){const src=artSource(portrait);if(vkt77Img.dataset.src!==src){vkt77Img.dataset.src=src;vkt77Img.hidden=false;vkt77Img.src=src;}}else vkt77Img.hidden=true;
-      const gkey=gi.source+'|'+gi.gender+'|'+(vkt36BeastBusy?1:0);
+      if(portrait){const src=artSource(portrait);if(vkt77Img.dataset.src!==src){vkt77Img.dataset.src=src;vkt77Img.hidden=false;vkt77Img.src=src;}}else{vkt77Img.hidden=true;vkt77Img.removeAttribute('src');delete vkt77Img.dataset.src;}
+      const gkey=banTitle()+'|'+gi.source+'|'+gi.gender+'|'+(vkt36BeastBusy?1:0);
       if(vkt77Gender.dataset.key!==gkey){vkt77Gender.dataset.key=gkey;vkt77Gender.replaceChildren();
         if(!gi.locked){
           const lab=document.createElement('span');lab.textContent=gi.source==='chua_chon'?'Chọn Mộng Ảnh (một lần):':'Đổi Mộng Ảnh:';vkt77Gender.append(lab);
@@ -5230,12 +5560,12 @@
       vkt77Buttons.replaceChildren();
       if(gi.gender)for(const [kind,sc] of Object.entries(info[gi.gender])){
         const x=document.createElement('button');x.type='button';x.dataset.vkt77Kind=kind;x.dataset.vkt77Species=species;x.dataset.vkt77Gender=gi.gender;
-        x.textContent=trust>=sc.min?sc.label:`${sc.label} · cần ${sc.min}`;x.disabled=vkt36BeastBusy||used||month===null||!!run?.tran||trust<sc.min;
+        x.textContent=trust>=sc.min?sc.label:`${sc.label} · ${td120Text("cần","requires","需要")} ${sc.min}`;x.disabled=vkt36BeastBusy||used||month===null||!!run?.tran||trust<sc.min;
         x.style.cssText='padding:7px 4px;min-height:36px;cursor:pointer;border:1px solid #9e8570;border-radius:4px;background:#efe0f0;color:#542b24;white-space:normal';vkt77Buttons.append(x);
       }
       return gi;
     };
-    vkt36BeastBox.append(vkt36BeastTitle,vkt36BeastSelect,vkt36BeastStatus,banStory,vkt36BeastButtons,banLong,vkt51Tg,vkt77,vkt36BeastNote);
+    vkt36BeastBox.append(vkt36BeastTitle,vkt36BeastSelect,vkt36BeastStatus,banArtSlot,banStory,vkt36BeastButtons,banLong,vkt51Tg,vkt77,vkt36BeastNote);
     portal.append(vkt36BeastBox);
     let vkt36BeastOpen=false,vkt36BeastBusy=false,banList='',banView='',banFocus='';
     const vkt36BeastPets=()=>((getState()?.run?.nhanVat?.familiars)||[]).filter(vktBan.valid);
@@ -5265,11 +5595,13 @@
       const pet=pets.find(p=>p.id===vkt36BeastSelect.value),id=pet?.id,focus=banId(run,pet);
       const valid=pet&&vktBan.row(data,pet,scope),used=valid?.month===month;
       const species=pet?.kind==='thu'&&mongAnhSpeciesOf(pet.template);
-      const view=JSON.stringify([focus,month,Math.floor(run?.nam),!!run?.tran,!!run?.active,vkt36BeastBusy,
+      const banFile=banArtFile(pet,tt.content);
+      const view=JSON.stringify([focus,banFile,species&&beastRomanceBlock(run,pet,tt.content),month,Math.floor(run?.nam),!!run?.tran,!!run?.active,vkt36BeastBusy,
         vktBan.trust(valid),used,pet&&vktPetName(pet),banTitle(),species&&mongAnhGender(run,data,pet,species),
         ...['beastTrustV1','mongAnhRc77','lyLongTriGiacRc51','lyLongTamSuRc52'].map(k=>data?.[k]?.[id])]);
       if(view===banView)return;
       banView=view;
+      banArtRefresh(banFile);
       if(focus!==banFocus||!used&&month!==null&&banStory.dataset.month!==String(month)){
         banFocus=focus;banShow('');banStory.dataset.month=String(month);
       }
@@ -5710,7 +6042,7 @@
       if(!pet){bondBtn.disabled=true;pillBtn.disabled=true;genderBtn.disabled=true;toggleBtn.disabled=true;sealBtn.disabled=true;quickRepairBtn.disabled=true;quickRepairBtn.style.display='none';snapshotBtn.disabled=true;emergencyBtn.disabled=true;recreateBtn.disabled=true;}
       if(vkt36BeastOpen){
         const available=Math.max(100,window.innerHeight-portal.getBoundingClientRect().top-100);
-        vkt36BeastBox.style.maxHeight=Math.min(320,available)+'px';
+        vkt36BeastBox.style.maxHeight=Math.min(500,available)+'px'; // RC107: có tranh nên cần cao hơn để thấy luôn Mộng Ảnh
         vkt36BeastBox.style.transform='translateX(-'+Math.max(0,300-width)+'px)';
       }
       if (isOpen) {
@@ -6376,7 +6708,18 @@
     'thanh_ngoc_linh_xa_so_duoi.webp':Object.freeze([208,0,865,720])
   });
 
+  // Các bộ mới có đúng hai cảnh cho mỗi giới, còn dạng thú chỉ có Xoa đầu.
+  const MONG_ANH_PAT = new Set(["hoa_lan", "thanh_loan", "phe_nguyet_lang", "thien_huyen_ho", "phien_giang_giao", "han_thien_bang"]);
   function petSceneArtFile(scene) {
+    if(MONG_ANH_PAT.has(scene?.species)){
+      if(scene.template&&vktYoungPet(scene))return null;
+      const info=MONG_ANH_SPECIES[scene.species];
+      if(!scene.transformed)return scene.kind==='head'||scene.kind==='xoa_dau'?info.art+'_thu_xoa_dau.webp':null;
+      if(!['nam','nu'].includes(scene.gender))return null;
+      if(scene.kind==='head'||scene.kind==='xoa_dau')return info[scene.gender].xoa_dau.art;
+      if(scene.kind==='hug'||scene.kind==='om')return affectionArt(scene.species,scene.gender,'hug',true);
+      return null;
+    }
     const affection=affectionArt(scene?.species,scene?.gender,scene?.kind,scene?.transformed);if(affection)return affection;
     if (scene?.kind === 'hug' || scene?.kind === 'lap') return null; // Explicitly missing, never use Xoa đầu as fallback.
     const addon = petAddonByKey.get(scene?.species);
@@ -6870,7 +7213,7 @@
   // RC86: tranh TD120 đi kèm gói; build.py điền danh sách theo tệp thật trong ui/. Có tên trong CLOUDINARY_ART thì ưu tiên Cloudinary.
   const TD120_LOCAL = new Set(__VKT_TD120_LOCAL__);
   const vktArtIfKnown = (file) => !file ? null : Object.prototype.hasOwnProperty.call(CLOUDINARY_ART, file) ? artSource(file)
-    : TD120_LOCAL.has(file) ? (vktCovered(file) ? vktCoverUrl(file) : `/mods/${MOD_ID}/ui/${file}`) : null;
+    : TD120_LOCAL.has(file) ? (vktCovered(file) ? vktCoverUrl(file) : vktLocalUrl(`/mods/${MOD_ID}/ui/${file}`)) : null;
   function vktHauTruyenUrl(faction, gender, scene) {
     if (!['chanh','ta'].includes(faction) || !['nam','nu'].includes(gender) || !['tu_do','tai_ngo','hoa_giai','ho_dao'].includes(scene)) return null;
     return vktArtIfKnown(`thanh_${gender === 'nu' ? 'nu' : 'tu'}_${faction === 'chanh' ? 'chanh_dao' : 'ma_mon'}_hau_truyen_${scene}.webp`);
@@ -7658,6 +8001,7 @@
   }
 
   function petPortraitArtFile(species, gender) {
+    if(MONG_ANH_PAT.has(species))return mongAnhPortrait(species,gender);
     if (['bach_van_ho','xich_diem_cau','tam_bao_dieu','tu_dien_hau','thanh_nguu','hoa_nha','kim_mao_thu'].includes(species)) {
       return ['nam','nu'].includes(gender) ? `${species}_hoa_hinh_${gender}_xoa_dau.webp` : null;
     }
@@ -8955,6 +9299,7 @@
     id: MOD_ID,
 
     boot(tt, mod) {
+      vktAssetUrl = typeof mod.assetUrl === 'function' ? (path) => mod.assetUrl(path) : null;
       VKT_DISCREET.on = mod.options?.kin_dao === true;
       const core = tt.core?.['index'] || {};
       if (!tt.core || typeof tt.core !== 'object') {

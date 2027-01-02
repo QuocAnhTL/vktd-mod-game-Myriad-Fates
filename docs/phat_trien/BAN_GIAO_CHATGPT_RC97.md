@@ -1,6 +1,6 @@
-# Bàn giao cho ChatGPT · nền RC106 (02/01/2027, game 0.3.7d)
+# Bàn giao cho ChatGPT · nền RC107 (02/01/2027, game 0.3.7f)
 
-Gói này là mã nguồn đầy đủ của mod **Vạn Kiếp · Tiên Duyên** (`van_kiep_tien_tai`), bản RC106. **Lấy gói này làm nền, không lấy `main` trên GitHub**: `main` có thể còn là RC101. ChatGPT làm các việc ở mục 2, gửi lại phần đã đổi, Claude ghép, tối ưu, thử trong game thật rồi phát hành.
+Gói này là mã nguồn đầy đủ của mod **Vạn Kiếp · Tiên Duyên** (`van_kiep_tien_tai`), bản RC107. **Lấy gói này làm nền, không lấy `main` trên GitHub**: `main` có thể còn là RC101. ChatGPT làm các việc ở mục 2, gửi lại phần đã đổi, Claude ghép, tối ưu, thử trong game thật rồi phát hành.
 
 ## 1. Quy tắc bắt buộc
 1. **Không sửa `main.js`**, nó được sinh ra. Sửa trong `integration/` rồi chạy `python3 integration/build.py` và `node --check main.js`.
@@ -14,34 +14,16 @@ Gói này là mã nguồn đầy đủ của mod **Vạn Kiếp · Tiên Duyên*
 9. Không ghi "đã thử trong game" nếu chỉ chạy mô phỏng.
 
 ## 2. Việc đang có
-Dạy dỗ, Bầu bạn, 21 tranh và 2 biểu tượng **đã ghép ở RC105, đừng làm lại**.
+Dạy dỗ, Bầu bạn, 21 tranh RC105 và **123 tranh RC107 đã ghép, đừng làm lại**. Xem `KET_QUA_RC107.md`.
 
-### Việc A · Vẽ tranh Ngự Thú và Bầu bạn
-Danh sách tệp, cỡ, tạo hình: `docs/phat_trien/GIAO_ANH_RC106.md`. Làm đợt 1, rồi đợt 2 theo từng loài. Xong phần nào gửi phần đó.
+### Việc A · Vẽ lại 22 tranh linh thú nhỏ, mờ
+Danh sách và link tranh cũ: đợt 3 trong `docs/phat_trien/GIAO_ANH_RC106.md`. Giữ đúng người, trang phục, tư thế. Giữ nguyên tên tệp. Chưa cần sửa mã: Claude đổi địa chỉ khi ghép.
 
-### Việc B · Gắn tranh vào khung Bầu bạn (làm cùng đợt 1)
-- Thêm bảng `BAN_ART` cạnh `vktBan`: `hon`, `thi`, `khoi_loi`, `trung` trỏ tới `bau_ban_{loại}.webp`; Ngự Thú lấy `{art}_thu_xoa_dau.webp` theo `mongAnhSpeciesOf`.
-- Vẽ trong khung có sẵn (`vkt36Beast…`, khoảng dòng 5231–5330 của `base.js.part`), giữa dòng Tín Nhiệm và hàng nút. Lấy địa chỉ bằng `artSource`. Không có tranh hoặc tải lỗi thì ẩn hẳn ô tranh, khung trở lại như bây giờ.
-- Ấu thú: không hiện tranh thú trưởng thành. Giữ chữ như hiện tại.
-- Không đổi `vktBan.act`, thưởng mốc và ô save.
+### Việc B · Mộng Ảnh cho sáu loài của đợt 4
+Liệt Sơn Hùng, Bàn Sơn Viên, Thanh Vũ Tiên Hạc, Vân Ảnh Báo, Phụ Nhạc Quy, Vạn Độc Hạt. Dạng thú đã có tranh, chỉ cần **6 tranh mỗi loài** (2 chân dung, 2 Xoa đầu, 2 Ôm). Mã khuôn ở cuối `GIAO_ANH_RC106.md`. Làm mã đúng kiểu sáu loài RC107: `MONG_ANH_SPECIES`, `MONG_ANH_PAT`, `PET_AFFECTION_APPROVED`, `CLOUDINARY_ART`.
 
-### Việc C · Thêm loài vào Mộng Ảnh (làm cùng đợt 2)
-Thêm vào `MONG_ANH_SPECIES`, giữ đúng dạng của sáu loài cũ. Mã khuôn lấy trực tiếp từ game 0.3.7d:
-
-| Loài | `templates` |
-|---|---|
-| `hoa_lan` | `enemy.hoa_lan_au_tu`, `enemy.hoa_lan_thu` |
-| `thanh_loan` | `enemy.thanh_loan_au_so`, `enemy.thanh_loan` |
-| `phe_nguyet_lang` | `enemy.hac_phong_au_lang`, `enemy.hac_phong_lang`, `enemy.phe_nguyet_lang` |
-| `thien_huyen_ho` | `enemy.xich_vi_au_ho`, `enemy.xich_vi_ho`, `enemy.thien_huyen_ho` |
-| `phien_giang_giao` | `enemy.hac_thuy_au_giao`, `enemy.hac_thuy_giao`, `enemy.phien_giang_giao` |
-| `han_thien_bang` | `enemy.bang_so`, `enemy.tuyet_vu_bang`, `enemy.han_thien_bang` |
-
-- Mỗi giới hai cảnh: `xoa_dau` (Tín Nhiệm 0) và `om` (Tín Nhiệm 50). Lời kể 1–2 câu, xưng "bạn", đủ VI/EN/ZH.
-- Khai khuôn ấu thú để nó nhận đúng loài và hiện câu "nuôi tới khi trưởng thành". Chặn đã có ở `beastRomanceBlock` (RC106), **không gỡ, không thêm đường vòng**.
-- Đăng ký tranh trong `CLOUDINARY_ART` (link có số phiên bản) hoặc đặt trong `ui/` như RC105. Tranh `_hug` đã tự vào Chế độ kín đáo.
-- Loài chưa đủ 7 tranh thì chưa khai.
-- Bài thử mới: đủ tệp cho mọi cảnh đã khai, mỗi khuôn chỉ thuộc một loài, ấu thú bị từ chối, tháng này dùng rồi thì không dùng lại.
+### Cỡ ảnh bỏ vào gói
+Claude sẽ thu lại khi ghép: cảnh Mộng Ảnh rộng 1280, tranh Bầu bạn rộng 960, chân dung rộng 900. ChatGPT gửi bản gốc đủ nét như lần này là tốt nhất. Bài thử đừng đòi đúng 1672×941.
 
 Ngọc Tủy Tinh, Sâm Tinh, Tuyết Liên Tinh: **không thêm vào Mộng Ảnh**, chỉ Bầu bạn.
 

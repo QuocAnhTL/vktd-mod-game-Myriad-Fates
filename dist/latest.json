@@ -1,11 +1,14 @@
 {
   "schema": 1,
   "id": "van_kiep_tien_tai",
-  "version": "2.0.0-beta.2-rc.106",
+  "version": "2.0.0-beta.2-rc.107",
   "released": "2027-01-02",
   "min_game": "0.3.3",
-  "notes": "Truyện Ly Long mở lại được ở nút 🐾 Bầu bạn. Ngự Thú còn nhỏ không mở Mộng Ảnh nữa. Bầu bạn với Ngự Quỷ, Luyện Thi, Khôi Lỗi, Luyện Trùng, Ngự Thú. Dạy dỗ linh thú. Đủ tranh Linh Miêu, Kim Mao Thử. Sửa thông báo dịch dở khi chơi tiếng Anh, tiếng Trung.",
+  "notes": "123 tranh mới: khung Bầu bạn có tranh cho từng ngự linh, sáu loài ngự thú mở Mộng Ảnh nam và nữ. Sửa ảnh không hiện trên app Windows và Android. Truyện Ly Long mở lại được.",
   "changelog": [
+    "123 tranh mới. Khung Bầu bạn có tranh riêng cho từng ngự thú, cổ trùng, khôi lỗi, thi khôi, quỷ hồn.",
+    "Sáu loài ngự thú mở Mộng Ảnh nam và nữ: Hỏa Lân, Thanh Loan, Phệ Nguyệt Lang, Thiên Huyễn Hồ, Phiên Giang Giao, Hàn Thiên Bằng.",
+    "Sửa lỗi: ảnh trong gói không hiện trên app Windows và Android.",
     "Truyện Ly Long mở lại được: 🐾 Bầu bạn, chọn Ly Long, bấm 🐉 Long Duyên. Xong 5 chương thì nhận được Ly Long Triều Tức Quyết.",
     "Ngự Thú còn nhỏ không mở Mộng Ảnh và chuyện tình cảm. Vẫn Bầu bạn được, Tín Nhiệm giữ nguyên, lớn lên là mở lại.",
     "Bầu bạn ngự linh: Ngự Quỷ, Luyện Thi, Khôi Lỗi, Luyện Trùng, Ngự Thú đều có bốn cách bầu bạn và lời kể riêng. Tín Nhiệm 30, 60, 100 có kỷ niệm và linh thạch.",
@@ -25,14 +28,14 @@
     "Âm Dương Tạo Hóa Đan: thêm quà Song Tu, Cầu Tự nếu bạn chọn, 0,01% nâng một bậc phẩm chất đột phá.",
     "Tùy Chỉnh Tranh: thay tranh tương tác linh thú bằng ảnh trên máy bạn.",
     "Trang Bình Chọn trong Trung tâm Tiên Duyên, có sẵn phiếu khảo sát.",
-    "Đã thử trên game 0.3.7d, Chrome máy tính."
+    "Đã thử trên game 0.3.7f, Chrome máy tính."
   ],
   "page": "https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates",
   "packages": {
     "install": {
       "url": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/tien_duyen_cai_dat.zip",
-      "size": 23324418,
-      "sha256": "baafe0b2ed0f3324a2436b6cba6770cf854cc941fbad6834bb4ffcf26cd4d326"
+      "size": 38746202,
+      "sha256": "08110af4c2b0da5edde63bb0af174b54a8b942f07b6546a263cc0c14286f1661"
     }
   },
   "previous": []
