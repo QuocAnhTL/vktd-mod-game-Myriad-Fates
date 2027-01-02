@@ -82,3 +82,7 @@ Khung giả lập `integration/khung_gia_lap.cjs` đã sửa theo bảng này. T
 - `kernel/effects.addStones(ctx, n)` cộng đúng `n`, trả `undefined`. Theo tài liệu game, trong hang nhiều tầng thì gom lại, ra khỏi hang mới tính (chưa đo).
 - Nhật ký có trần số dòng: thêm câu mới thì câu cũ rơi ra, độ dài mảng không đổi. Tìm câu vừa thêm bằng đối tượng cuối cũ, đừng so độ dài.
 - Thử một kết quả hiếm trên bản sao kiếp: lấy `tuTien.game.readCtx({live:true})`, thay `ctx.rngFor` cho đúng tên luồng ngẫu nhiên của mod.
+
+## RC106 (0.3.7d, 02/01/2027)
+- Mã 57 khuôn Ngự Thú đọc trực tiếp trong game nằm ở `MONG_ANH_SPECIES`, `BAN_GIAO_CHATGPT_RC97.md` mục 2 và `GIAO_ANH_RC106.md`. Tên không phải lúc nào cũng có chữ "Ấu" (`enemy.bang_so` là chim non).
+- Đổi nút mở một màn thì tìm xem màn cũ còn đường vào không: màn Long Duyên từng mất nút từ RC36 tới RC105 mà không bài thử nào báo.

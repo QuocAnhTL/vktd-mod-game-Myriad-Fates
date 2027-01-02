@@ -1,11 +1,13 @@
 {
   "schema": 1,
   "id": "van_kiep_tien_tai",
-  "version": "2.0.0-beta.2-rc.105",
+  "version": "2.0.0-beta.2-rc.106",
   "released": "2027-01-02",
   "min_game": "0.3.3",
-  "notes": "Bầu bạn với Ngự Quỷ, Luyện Thi, Khôi Lỗi, Luyện Trùng, Ngự Thú. Dạy dỗ linh thú. Đủ tranh Linh Miêu, Kim Mao Thử. Sửa thông báo dịch dở khi chơi tiếng Anh, tiếng Trung.",
+  "notes": "Truyện Ly Long mở lại được ở nút 🐾 Bầu bạn. Ngự Thú còn nhỏ không mở Mộng Ảnh nữa. Bầu bạn với Ngự Quỷ, Luyện Thi, Khôi Lỗi, Luyện Trùng, Ngự Thú. Dạy dỗ linh thú. Đủ tranh Linh Miêu, Kim Mao Thử. Sửa thông báo dịch dở khi chơi tiếng Anh, tiếng Trung.",
   "changelog": [
+    "Truyện Ly Long mở lại được: 🐾 Bầu bạn, chọn Ly Long, bấm 🐉 Long Duyên. Xong 5 chương thì nhận được Ly Long Triều Tức Quyết.",
+    "Ngự Thú còn nhỏ không mở Mộng Ảnh và chuyện tình cảm. Vẫn Bầu bạn được, Tín Nhiệm giữ nguyên, lớn lên là mở lại.",
     "Bầu bạn ngự linh: Ngự Quỷ, Luyện Thi, Khôi Lỗi, Luyện Trùng, Ngự Thú đều có bốn cách bầu bạn và lời kể riêng. Tín Nhiệm 30, 60, 100 có kỷ niệm và linh thạch.",
     "Dạy dỗ linh thú: thêm một cách tương tác, mỗi tính nết một lời.",
     "15 tranh Linh Miêu; Kim Mao Thử mở Ôm và Gối đùi; biểu tượng Âm Dương Tạo Hóa Đan.",
@@ -29,8 +31,8 @@
   "packages": {
     "install": {
       "url": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/tien_duyen_cai_dat.zip",
-      "size": 23322879,
-      "sha256": "6b537fbd6a16ebc87b3e6b9f52c8d3245029fb5fe396d4f66e2cfd4f14c4bfb7"
+      "size": 23324418,
+      "sha256": "baafe0b2ed0f3324a2436b6cba6770cf854cc941fbad6834bb4ffcf26cd4d326"
     }
   },
   "previous": []

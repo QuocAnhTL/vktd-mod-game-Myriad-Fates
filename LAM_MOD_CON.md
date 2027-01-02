@@ -1,6 +1,6 @@
 # Làm mod con cho Vạn Kiếp · Tiên Duyên
 
-> Tệp này đi kèm Tiên Duyên `2.0.0-beta.2-rc.105`. Cổng mod con: `vkt-framework/1`, bản 1.5.0.
+> Tệp này đi kèm Tiên Duyên `2.0.0-beta.2-rc.106`. Cổng mod con: `vkt-framework/1`, bản 1.5.0.
 > Viết cho người làm mod và cho trợ lý AI của họ. Mã mẫu cuối trang chạy được ngay.
 
 **Mod con** là một mod riêng, có mã riêng, cần cài kèm Tiên Duyên. Tác giả đề nghị làm mod con khi muốn thêm tính năng dựa trên Tiên Duyên, thay vì chép hay sửa `main.js`.

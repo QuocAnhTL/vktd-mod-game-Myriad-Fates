@@ -42,6 +42,8 @@ with sync_playwright() as pw:
             assert story.is_hidden()
             for section in ['#vkt51-ly-long-tri-giac','#vkt77-mong-anh']:
                 assert box.locator(section).is_visible()==(k=='thu'),(k,section)
+            # RC106: Ly Long phải có đường mở màn Long Duyên (từng mất nút từ RC36)
+            assert box.locator('#vkt-ban-long-duyen').is_visible()==(k=='thu'),k
             buttons=box.locator('[data-vkt36-beast]')
             actions=list(book[k]['acts'].values())
             assert buttons.all_text_contents()==[a['label'][i] for a in actions],(lang,k,buttons.all_text_contents())
@@ -68,6 +70,12 @@ with sync_playwright() as pw:
         box.locator('[data-vkt77-kind="xoa_dau"]').click()
         page.wait_for_timeout(90)
         assert book['thu']['moments']['30'][i].replace('{ten}','Lin') in story.text_content(),(story.text_content(),page.evaluate('errors'))
+        assert box.locator('#vkt-ban-long-duyen').is_hidden()
+        select.select_option('thu')
+        box.locator('#vkt-ban-long-duyen').click()
+        page.wait_for_timeout(120)
+        assert page.evaluate("document.querySelector('#beast20-list')?.value")=='thu',page.evaluate('errors')
+        assert page.evaluate("document.querySelector('#beast20-continue-story')?.disabled")==False
         assert not errs,errs
         print('PASS',w,h,lang,'Bầu bạn, nhóm, từ chối, mốc và Mộng Ảnh')
         page.close()

@@ -1,6 +1,6 @@
-# Bàn giao cho ChatGPT · nền RC105 (02/01/2027, game 0.3.7d)
+# Bàn giao cho ChatGPT · nền RC106 (02/01/2027, game 0.3.7d)
 
-Gói này là mã nguồn đầy đủ của mod **Vạn Kiếp · Tiên Duyên** (`van_kiep_tien_tai`), bản RC105. **Lấy gói này làm nền, không lấy `main` trên GitHub**: `main` có thể còn là RC101. ChatGPT làm các việc ở mục 2, gửi lại phần đã đổi, Claude ghép, tối ưu, thử trong game thật rồi phát hành.
+Gói này là mã nguồn đầy đủ của mod **Vạn Kiếp · Tiên Duyên** (`van_kiep_tien_tai`), bản RC106. **Lấy gói này làm nền, không lấy `main` trên GitHub**: `main` có thể còn là RC101. ChatGPT làm các việc ở mục 2, gửi lại phần đã đổi, Claude ghép, tối ưu, thử trong game thật rồi phát hành.
 
 ## 1. Quy tắc bắt buộc
 1. **Không sửa `main.js`**, nó được sinh ra. Sửa trong `integration/` rồi chạy `python3 integration/build.py` và `node --check main.js`.
@@ -14,11 +14,41 @@ Gói này là mã nguồn đầy đủ của mod **Vạn Kiếp · Tiên Duyên*
 9. Không ghi "đã thử trong game" nếu chỉ chạy mô phỏng.
 
 ## 2. Việc đang có
-Ba việc của RC104 (Dạy dỗ, Bầu bạn ngự linh, 21 tranh và 2 biểu tượng) **đã ghép ở RC105, đừng làm lại**. Xem `KET_QUA_RC105.md`. Chưa có việc mới: chờ chủ mod chọn.
+Dạy dỗ, Bầu bạn, 21 tranh và 2 biểu tượng **đã ghép ở RC105, đừng làm lại**.
+
+### Việc A · Vẽ tranh Ngự Thú và Bầu bạn
+Danh sách tệp, cỡ, tạo hình: `docs/phat_trien/GIAO_ANH_RC106.md`. Làm đợt 1, rồi đợt 2 theo từng loài. Xong phần nào gửi phần đó.
+
+### Việc B · Gắn tranh vào khung Bầu bạn (làm cùng đợt 1)
+- Thêm bảng `BAN_ART` cạnh `vktBan`: `hon`, `thi`, `khoi_loi`, `trung` trỏ tới `bau_ban_{loại}.webp`; Ngự Thú lấy `{art}_thu_xoa_dau.webp` theo `mongAnhSpeciesOf`.
+- Vẽ trong khung có sẵn (`vkt36Beast…`, khoảng dòng 5231–5330 của `base.js.part`), giữa dòng Tín Nhiệm và hàng nút. Lấy địa chỉ bằng `artSource`. Không có tranh hoặc tải lỗi thì ẩn hẳn ô tranh, khung trở lại như bây giờ.
+- Ấu thú: không hiện tranh thú trưởng thành. Giữ chữ như hiện tại.
+- Không đổi `vktBan.act`, thưởng mốc và ô save.
+
+### Việc C · Thêm loài vào Mộng Ảnh (làm cùng đợt 2)
+Thêm vào `MONG_ANH_SPECIES`, giữ đúng dạng của sáu loài cũ. Mã khuôn lấy trực tiếp từ game 0.3.7d:
+
+| Loài | `templates` |
+|---|---|
+| `hoa_lan` | `enemy.hoa_lan_au_tu`, `enemy.hoa_lan_thu` |
+| `thanh_loan` | `enemy.thanh_loan_au_so`, `enemy.thanh_loan` |
+| `phe_nguyet_lang` | `enemy.hac_phong_au_lang`, `enemy.hac_phong_lang`, `enemy.phe_nguyet_lang` |
+| `thien_huyen_ho` | `enemy.xich_vi_au_ho`, `enemy.xich_vi_ho`, `enemy.thien_huyen_ho` |
+| `phien_giang_giao` | `enemy.hac_thuy_au_giao`, `enemy.hac_thuy_giao`, `enemy.phien_giang_giao` |
+| `han_thien_bang` | `enemy.bang_so`, `enemy.tuyet_vu_bang`, `enemy.han_thien_bang` |
+
+- Mỗi giới hai cảnh: `xoa_dau` (Tín Nhiệm 0) và `om` (Tín Nhiệm 50). Lời kể 1–2 câu, xưng "bạn", đủ VI/EN/ZH.
+- Khai khuôn ấu thú để nó nhận đúng loài và hiện câu "nuôi tới khi trưởng thành". Chặn đã có ở `beastRomanceBlock` (RC106), **không gỡ, không thêm đường vòng**.
+- Đăng ký tranh trong `CLOUDINARY_ART` (link có số phiên bản) hoặc đặt trong `ui/` như RC105. Tranh `_hug` đã tự vào Chế độ kín đáo.
+- Loài chưa đủ 7 tranh thì chưa khai.
+- Bài thử mới: đủ tệp cho mọi cảnh đã khai, mỗi khuôn chỉ thuộc một loài, ấu thú bị từ chối, tháng này dùng rồi thì không dùng lại.
+
+Ngọc Tủy Tinh, Sâm Tinh, Tuyết Liên Tinh: **không thêm vào Mộng Ảnh**, chỉ Bầu bạn.
 
 Chỗ Claude đã thêm vào gói của ChatGPT, giữ khi sửa tiếp:
 - `tao_hoa_dan.js.part`: `snap`, `putBack`, `onlyGrade`. Nâng phẩm hỏng hay đụng thứ ngoài phẩm chất thì trả cả kiếp về như cũ. Khung giả trong bài thử không được ghi ô lạ vào `nhanVat`.
 - Nút ở màn Ngự Linh là "🐾 Bầu bạn" (ngắn để khỏi rớt dòng), tiêu đề khung vẫn là "🐾 Bầu bạn ngự linh".
+- RC106: nút `#vkt-ban-long-duyen` trong khung Bầu bạn là **đường duy nhất** vào màn Long Duyên của Ly Long. Đừng bỏ khi thêm ô tranh.
 - Tranh mới nằm trong `ui/`, địa chỉ ở `CLOUDINARY_ART` dạng `/mods/van_kiep_tien_tai/ui/…`. Loài mới phải nối đủ: `PET_AFFECTION_APPROVED`, `petSceneArtFile`, `petPortraitArtFile`.
 - Cổng mod con 1.5.0: `pets().trust` đọc `nguLinhBanV1` cho bốn loại không phải linh thú, ngự thú.
 

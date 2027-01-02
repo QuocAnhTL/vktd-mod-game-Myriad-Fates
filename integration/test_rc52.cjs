@@ -51,7 +51,7 @@ const load=(options)=>{
 // ---- Ly Long tâm sự
 {
   const own={id:'L1',kind:'thu',template:'enemy.ly_long',name:'Ly Long',realm:3};
-  const run={seed:77,kiep:9,nam:100,nhanVat:{familiars:[own,{id:'S',kind:'thu',template:'enemy.soi'}]},modData:{van_kiep_tien_tai:{beastTrustV1:{L1:{scope:'77|9',trust:10,history:[1]}}}},npc:{}};
+  const run={seed:77,kiep:9,nam:100,nhanVat:{tuoi:30,familiars:[own,{id:'S',kind:'thu',template:'enemy.soi'}]},modData:{van_kiep_tien_tai:{beastTrustV1:{L1:{scope:'77|9',trust:10,history:[1]}}}},npc:{}};
   global.__run=run;
   const actions=load({ta_mach:false,khai_tong:false});
   const act=actions.get('ly_long_tam_su_rc52');assert(act,'thiếu ly_long_tam_su_rc52');

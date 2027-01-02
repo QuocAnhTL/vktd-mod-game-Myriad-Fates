@@ -8,8 +8,8 @@ const core={'kernel/context':{LoiNguoiChoi:Error,baoNguoiChoi:(c,m)=>said.push(m
 const mod={options:{},ui:{},log(){},patchContent(){},addEffect(){},addCondition(){},setBalance(){},addAction(n,f){actions.set(n,f)},addTickHook(f){ticks.push(f)},modify(){}};
 window.tuTienMods[0].boot({game:{},core,content:{npc:new Map(),items:new Map(),enemies:new Map()}},mod);
 const jeq=(a,b,m)=>assert.equal(JSON.stringify(a),JSON.stringify(b),m);
-const pets=[{id:'p1',kind:'thu',template:'enemy.liet_khong_au_ung',name:'Ưng'},{id:'p2',kind:'thu',template:'enemy.huyen_quy',name:'Quy'},
-  {id:'p3',kind:'thu',template:'enemy.ly_long_au_tu',name:'Long'},{id:'p4',kind:'thu',template:'enemy.bach_linh_ho',name:'Hồ'},
+const pets=[{id:'p1',kind:'thu',template:'enemy.liet_khong_ung',name:'Ưng'},{id:'p2',kind:'thu',template:'enemy.huyen_quy',name:'Quy'},
+  {id:'p3',kind:'thu',template:'enemy.ly_long',name:'Long'},{id:'p4',kind:'thu',template:'enemy.bach_linh_ho',name:'Hồ'},
   {id:'p5',kind:'thu',template:'enemy.bich_lan_xa',name:'Xà'}];
 const run={seed:'S',kiep:1,nam:100+6/12,nhanVat:{tuoi:30,familiars:pets},
   npc:{d:{ten:'Dao',song:true,gioiTinh:'nam',danhPhan:'dao_lu',namSinh:60},e:{ten:'Em',song:true,gioiTinh:'nu',danhPhan:'tri_ky',namSinh:70},
@@ -17,26 +17,34 @@ const run={seed:'S',kiep:1,nam:100+6/12,nhanVat:{tuoi:30,familiars:pets},
 const h=()=>({data:()=>run.modData[root],setData:d=>run.modData[root]=d,random:()=>0.5});
 const ctx={run};const A=(n,a)=>actions.get(n)(ctx,{expectedSeed:'S',expectedKiep:1,...a},h());const D=()=>run.modData[root];
 // ---- Mộng Ảnh Ngự thú
-assert.throws(()=>A('mong_anh_tri_giac_rc77',{id:'p4',template:'enemy.bach_linh_ho',kind:'xoa_dau'}),/6 loài/,'loài khác không có Mộng Ảnh');
-assert.throws(()=>A('mong_anh_tri_giac_rc77',{id:'p1',template:'enemy.liet_khong_au_ung',kind:'xoa_dau'}),/chọn giới tính/);
-A('mong_anh_gioi_tinh_rc77',{id:'p1',template:'enemy.liet_khong_au_ung',gender:'nu'});
-assert.throws(()=>A('mong_anh_gioi_tinh_rc77',{id:'p1',template:'enemy.liet_khong_au_ung',gender:'nam'}),/Đã chọn/,'không đổi giới sau khi chọn');
-assert.throws(()=>A('mong_anh_tri_giac_rc77',{id:'p1',template:'enemy.liet_khong_au_ung',kind:'om'}),/không hợp lệ/,'cảnh nam không dùng cho Mộng Ảnh nữ');
-assert.throws(()=>A('mong_anh_tri_giac_rc77',{id:'p1',template:'enemy.liet_khong_au_ung',kind:'so_canh'}),/Tín Nhiệm 30/);
-A('mong_anh_tri_giac_rc77',{id:'p1',template:'enemy.liet_khong_au_ung',kind:'xoa_dau'});
+assert.throws(()=>A('mong_anh_tri_giac_rc77',{id:'p4',template:'enemy.bach_linh_ho',kind:'xoa_dau'}),/loài có Mộng Ảnh/,'loài khác không có Mộng Ảnh');
+assert.throws(()=>A('mong_anh_tri_giac_rc77',{id:'p1',template:'enemy.liet_khong_ung',kind:'xoa_dau'}),/chọn giới tính/);
+A('mong_anh_gioi_tinh_rc77',{id:'p1',template:'enemy.liet_khong_ung',gender:'nu'});
+assert.throws(()=>A('mong_anh_gioi_tinh_rc77',{id:'p1',template:'enemy.liet_khong_ung',gender:'nam'}),/Đã chọn/,'không đổi giới sau khi chọn');
+assert.throws(()=>A('mong_anh_tri_giac_rc77',{id:'p1',template:'enemy.liet_khong_ung',kind:'om'}),/không hợp lệ/,'cảnh nam không dùng cho Mộng Ảnh nữ');
+assert.throws(()=>A('mong_anh_tri_giac_rc77',{id:'p1',template:'enemy.liet_khong_ung',kind:'so_canh'}),/Tín Nhiệm 30/);
+A('mong_anh_tri_giac_rc77',{id:'p1',template:'enemy.liet_khong_ung',kind:'xoa_dau'});
 assert.equal(D().beastCompanionRc36.p1.trust,1);assert.equal(D().mongAnhRc77.p1.kind,'xoa_dau');
-assert.throws(()=>A('mong_anh_tri_giac_rc77',{id:'p1',template:'enemy.liet_khong_au_ung',kind:'xoa_dau'}),/tháng này/);
+assert.throws(()=>A('mong_anh_tri_giac_rc77',{id:'p1',template:'enemy.liet_khong_ung',kind:'xoa_dau'}),/tháng này/);
 // giới tính cá thể đã có thì khóa theo cá thể
 D().familiarGenders={p2:'nam'};
 assert.throws(()=>A('mong_anh_gioi_tinh_rc77',{id:'p2',template:'enemy.huyen_quy',gender:'nu'}),/giới tính trong game/);
 D().beastCompanionRc36.p2={scope:D().beastCompanionRc36.p1.scope,month:-1,trust:25,history:[]};
 A('mong_anh_tri_giac_rc77',{id:'p2',template:'enemy.huyen_quy',kind:'luan_dao'});assert.equal(D().mongAnhRc77.p2.gender,'nam');
 // Ly Long: mặc định nữ, chung lượt tháng với Tri giác cũ, Tín Nhiệm Tâm Giao
-D().beastTrustV1={p3:{scope:D().beastCompanionRc36.p1.scope,template:'enemy.ly_long_au_tu',trust:40}};
-A('mong_anh_tri_giac_rc77',{id:'p3',template:'enemy.ly_long_au_tu',kind:'thuy_lien'});assert.equal(D().beastTrustV1.p3.trust,41);
-assert.throws(()=>A('ly_long_tri_giac_rc51',{id:'p3',template:'enemy.ly_long_au_tu',kind:'xoa_dau'}),/tháng này/,'dùng chung 1 lượt/tháng với Tri giác Ly Long');
+D().beastTrustV1={p3:{scope:D().beastCompanionRc36.p1.scope,template:'enemy.ly_long',trust:40}};
+A('mong_anh_tri_giac_rc77',{id:'p3',template:'enemy.ly_long',kind:'thuy_lien'});assert.equal(D().beastTrustV1.p3.trust,41);
+assert.throws(()=>A('ly_long_tri_giac_rc51',{id:'p3',template:'enemy.ly_long',kind:'xoa_dau'}),/tháng này/,'dùng chung 1 lượt/tháng với Tri giác Ly Long');
 // Bích Lân Xà (giai đoạn giữa) cũng thuộc loài Bích Lân Mãng
 A('mong_anh_gioi_tinh_rc77',{id:'p5',template:'enemy.bich_lan_xa',gender:'nam'});
+// RC106: ấu thú và người chơi dưới 18 tuổi không mở được Mộng Ảnh, không đổi save; lớn lên thì mở lại, Tín Nhiệm còn nguyên
+for(const [id,con] of [['p1','enemy.liet_khong_au_ung'],['p3','enemy.ly_long_au_tu'],['p5','enemy.bich_lan_au_mang']]){
+  const pet=pets.find(x=>x.id===id),lon=pet.template,truoc=JSON.stringify(run.modData);pet.template=con;
+  for(const [act,a] of [['mong_anh_gioi_tinh_rc77',{gender:'nu'}],['mong_anh_tri_giac_rc77',{kind:'xoa_dau'}],...(id==='p3'?[['ly_long_tri_giac_rc51',{kind:'xoa_dau'}],['ngu_thu_tam_giao_20',{kind:'head'}]]:[])])
+    assert.throws(()=>A(act,{id,template:con,...a}),/ấu thú/,act+' '+con);
+  assert.equal(JSON.stringify(run.modData),truoc);pet.template=lon;
+}
+run.nhanVat.tuoi=17;assert.throws(()=>A('mong_anh_tri_giac_rc77',{id:'p2',template:'enemy.huyen_quy',kind:'luan_dao'}),/18 tuổi/);run.nhanVat.tuoi=30;
 // ---- Lễ hội: tháng 7 = Thất Tịch
 const moy=(Math.floor(run.nam*12)%12)+1;assert.equal(moy,7);
 assert.throws(()=>A('le_hoi_rc77',{fest:'trung_thu',npcId:'d'}),/tháng 8/);

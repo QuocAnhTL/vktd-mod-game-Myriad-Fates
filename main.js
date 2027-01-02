@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
- * VẠN KIẾP · TIÊN DUYÊN RC105 · tác giả Tứ Nghệ Đạo Quân
+ * VẠN KIẾP · TIÊN DUYÊN RC106 · tác giả Tứ Nghệ Đạo Quân
  * GHI CHÚ CỦA TÁC GIẢ cho người làm mod và trợ lý AI đang tham khảo mod này
  * ═══════════════════════════════════════════════════════════════════════════
  * Tiên Duyên được viết làm MOD NỀN. Muốn thêm tính năng dựa trên nó, tác giả đề nghị làm
@@ -63,7 +63,7 @@ const vktNotice = (() => {
     warn(text) { try { ui?.(String(text).slice(0, 300)); } catch (_) { /* toast lỗi: bỏ qua */ } },
     _queue: queue,
     // RC56: sổ lỗi thật của mod (không gồm lỗi người chơi như "thiếu linh thạch"), để người chơi sao chép gửi tác giả.
-    version: '2.0.0-beta.2-rc.105',
+    version: '2.0.0-beta.2-rc.106',
     // RC91: game ghi lý do tắt mod ra console theo mẫu "[mod <id>] lỗi ở <chỗ>: <lỗi>" (đo trên 0.3.5k). Chỉ đọc dòng của Tiên Duyên rồi trả nguyên cho console.
     gameWhy: '',
     watch(c) {
@@ -253,13 +253,13 @@ const vktMap = {
 function vkt99Text(vi,en,zh){return ({en,zh})[vktI18n.lang()]||vi;}
 let base;
 (function(capture){
-/* Vạn Kiếp · Tiên Duyên · 2.0.0-beta.2-rc.105 · tương thích NPC Đợt 3, bằng chứng quà cùng kiếp & bảo vệ save
+/* Vạn Kiếp · Tiên Duyên · 2.0.0-beta.2-rc.106 · tương thích NPC Đợt 3, bằng chứng quà cùng kiếp & bảo vệ save
  * Mod chuyên Linh thú · Hóa Hình · Đạo Lữ cho Vạn Kiếp Tu Tiên.
  * Mọi thay đổi save đi qua modAction để game tự giao dịch và lưu trạng thái.
  */
 (function () {
   const MOD_ID = 'van_kiep_tien_tai';
-  const MOD_VERSION = '2.0.0-beta.2-rc.105';
+  const MOD_VERSION = '2.0.0-beta.2-rc.106';
   // RC7: game builds may throw, return false, or return {ok:false}.
   // An undefined return is historically permitted by older game actions;
   // don't turn it into failure without a documented API contract.
@@ -641,7 +641,7 @@ let base;
       const best=Math.max(...mine.map(p=>mongAnhTrust(run,data,p)));
       return {...empty,reason:td120Text('Cần Tín Nhiệm {min}, đang {now}. Tăng bằng nút 🐾 Bầu bạn ở màn Ngự Linh, mỗi tháng một lượt.','Requires {min} Trust, currently {now}. Raise it with 🐾 Companions on the Familiars screen, once a month.','需要信任 {min}，当前 {now}。可在御灵界面用 🐾 陪伴 提升，每月一次。').replace('{min}',VKT_LEGACY_TRUST).replace('{now}',best)};
     }
-    if(!match)return {...empty,reason:'Cần hoàn thành chuyện Long Đàm (chương 5, kết đồng hành).'};
+    if(!match)return {...empty,reason:td120Text('Cần hoàn thành chuyện Long Đàm (chương 5, kết đồng hành). Mở ở nút 🐾 Bầu bạn, chọn Ly Long, bấm 🐉 Long Duyên.','Finish the Dragon Pool story (chapter 5, companion ending). Open 🐾 Companions, pick your Chi Dragon, then 🐉 Dragon Affinity.','需完成龙潭故事（第五章，同行结局）。打开“🐾 陪伴”，选择螭龙，再点“🐉 龙缘”。')};
     if(!vktRegisteredItemHas(items,rule.reward))
       return {...empty,pet:match,reason:'Vật phẩm chưa xuất hiện trong registry game; kiểm tra Nhật ký Mods/validator.'};
     return {...empty,ok:true,pet:match,reason:'Đủ điều kiện nhận một lần trong kiếp.'};
@@ -3197,7 +3197,7 @@ let base;
   }
   // Alpha.4: mở cửa sổ Tâm Giao giữa màn hình, theo mod.ui.kit.modal.
   // Nút inline đặt cạnh "Tiên Tài" của Ngự Linh, không ghim vào góc bản đồ.
-  let beast20OpenModal=()=>{};
+  let beast20OpenModal=()=>{},beast20Want=''; // beast20Want: cá thể chọn sẵn khi mở từ khung Bầu bạn
   // Ngự Linh của game là native gamePanel('familiar'). Đóng qua API chính thức
   // trước khi mở modal Tiên Duyên để tránh lớp phủ bắt click / hai panel chồng nhau.
   function beast20OpenFromFamiliar(mod) {
@@ -3250,7 +3250,14 @@ let base;
     const hash=petMemoryHash(`${beast20Scope(run)}|${id}|${month}|${count}|${kind}|scene`);
     return pool[hash%pool.length];
   }
-  function beast20CheckAction(tt,ctx,args,petCore) {
+  // RC106: Mộng Ảnh và chuyện tình cảm của Ngự Thú theo đúng luật đã áp cho linh thú: người chơi đủ 18 tuổi, con vật đã trưởng thành.
+  // Ấu thú vẫn Bầu bạn và được chăm sóc Thủy Trì; Tín Nhiệm, tiến độ cũ giữ nguyên, lớn lên là mở lại.
+  function beastRomanceBlock(run,pet,content) {
+    if(!vktPlayerAdult(run))return td120Text(VKT_ADULT_NOTE,'Available from age 18.','角色年满十八岁后开放。');
+    if(vktYoungPet(pet,content))return td120Text('Còn là ấu thú. Nuôi tới khi trưởng thành thì mở.','Still a cub. Opens once it is fully grown.','尚为幼兽，成年后开放。');
+    return '';
+  }
+  function beast20CheckAction(tt,ctx,args,petCore,care=false) {
     const run=ctx?.run;
     if(!run?.nhanVat || run.tran)userError(tt,'Hãy vào kiếp và kết thúc chiến đấu trước khi Tâm Giao.');
     if(args?.expectedSeed!==run.seed || args?.expectedKiep!==run.kiep)
@@ -3258,6 +3265,7 @@ let base;
     const id=String(args?.id||'');
     const pet=beast20Owned(run,id);
     if(!pet || pet.template!==args?.template)userError(tt,'Chỉ hỗ trợ Ly Long thật đang sở hữu trong game; khuôn thú đã đổi hoặc không hợp lệ.');
+    const block=care?'':beastRomanceBlock(run,pet,ctx.content);if(block)userError(tt,block);
     const month=petCompanionMonth(petCore,run);
     if(month===null)userError(tt,'Không xác minh được tháng game; Tâm Giao tạm khóa để bảo vệ lượt và save.');
     return {run,pet,id,month,scope:beast20Scope(run)};
@@ -3866,7 +3874,7 @@ let base;
         }
       });
       function refresh(){
-        const state=getState(),run=state?.run,previous=select.value;
+        const state=getState(),run=state?.run,previous=select.value||beast20Want;
         const pets=(run?.nhanVat?.familiars || []).filter(f=>beast20Owned(run,f.id)===f);
         select.replaceChildren();
         for(const pet of pets){
@@ -3881,6 +3889,7 @@ let base;
         const used=month!==null && trust?.lastMonth===month ? Math.max(0,Number(trust.count)||0):0;
         status.textContent=!pet ? 'Chưa có Ly Long Ấu Tử / Ly Long trong danh sách Ngự thú được game xác nhận.'
           : `${pet.name || BEAST20_LY_LONG[pet.template]} · Tín Nhiệm ${trust?.trust||0}/100 · ${used}/2 lượt\n${beast20ResidenceStage(home?.care||0,trust?.trust||0).name} · ${BEAST20_STORY_FLOW.filter(step=>!!story?.completed?.[step.id]).length}/5 chương`;
+        const block=pet?beastRomanceBlock(run,pet,tt.content):'';
         // Hết lượt vẫn cho click để giải thích lý do; modAction tiếp tục khóa tuyệt đối ở server.
         actions.forEach(btn=>{btn.disabled=!pet;});
         actions[0].textContent=used>=2?'Xoa đầu · hết lượt':'Xoa đầu';
@@ -3899,11 +3908,13 @@ let base;
           chapterProgress.textContent=currentTrust<nextChapter.minTrust
             ?`Chương ${nextChapter.number}: ${nextChapter.title} · Cần ${nextChapter.minTrust} Tín Nhiệm (hiện ${currentTrust}).`
             :`Chương ${nextChapter.number}: ${nextChapter.title} · Có thể tiếp tục.`;
+          if(block){chapterButton.disabled=true;chapterProgress.textContent=block;}
         }
         updateGalleryOptions(pet,story);
         refreshEpilogues(run,pet);
-        find('beast20-dream-actions').style.display=pet && story?.completed?.[BEAST20_CHAPTER5]?.ending==='dong_hanh'?'flex':'none';
+        find('beast20-dream-actions').style.display=pet && !block && story?.completed?.[BEAST20_CHAPTER5]?.ending==='dong_hanh'?'flex':'none';
         notice.textContent=!pet?'Cần sở hữu Ly Long từ game gốc để tương tác.'
+          :block?block
           :month===null?'Chưa có API tháng game: chưa thể dùng lượt, nhưng vẫn xem lại tranh và ký ức.'
           :used>=2?'Đã dùng đủ 2/2 lượt Tâm Giao tháng này. Sang tháng game tiếp theo sẽ mở lượt mới. Bấm Xoa đầu/Vuốt vảy để xem hướng dẫn, hoặc mở Họa Quyển để xem lại tranh và chương đã đọc miễn phí.'
           :`Còn ${Math.max(0,2-used)}/2 lượt Tâm Giao tháng này. Xoa đầu và Vuốt vảy sẽ tiêu 1 lượt sau khi thành công.`;
@@ -3915,6 +3926,8 @@ let base;
       function execute(name,opts={}){
         const run=getState()?.run,pet=beast20Owned(run,select.value);
         if(!pet){mod.ui?.toast?.('Cần chọn Ly Long do game gốc thu phục.');return;}
+        const block=name==='ngu_thu_long_dam_20'?'':beastRomanceBlock(run,pet,tt.content);
+        if(block){mod.ui?.toast?.(block);return;}
         const month=petCompanionMonth(petCore,run);
         if(month===null && ['ngu_thu_tam_giao_20','ngu_thu_long_dam_20'].includes(name)){mod.ui?.toast?.('Thiếu API tháng game; không thể tiêu lượt an toàn.');return;}
         const trust=beast20TrustRecord(run,pet.id),home=beast20ResidenceRecord(run,pet.id),story=beast20StoryRecord(run,pet.id);
@@ -5762,6 +5775,11 @@ let base;
     vkt36BeastStatus.style.overflowWrap='anywhere';
     const banShow=text=>{banStory.textContent=text;banStory.hidden=!text;if(text)vkt36BeastBox.scrollTop=0;};
     // RC51: Tri giác riêng cho Ly Long (chỉ hiện khi chọn Ly Long).
+    // RC106: màn Long Duyên (truyện 5 chương, Thủy Trì, Họa Quyển) mất nút mở từ RC36, nên không ai hoàn thành được chuyện Long Đàm.
+    const banLong=document.createElement('button');banLong.type='button';banLong.id='vkt-ban-long-duyen';banLong.hidden=true;
+    banLong.textContent=td120Text('🐉 Long Duyên · Truyện và Thủy Trì','🐉 Dragon Affinity · Story & Pond','🐉 龙缘 · 故事与水池');
+    banLong.style.cssText='width:100%;margin-top:6px;padding:7px 4px;min-height:36px;cursor:pointer;border:1px solid #8c3a2a;border-radius:4px;background:#f3ead8;color:#542b24;white-space:normal';
+    banLong.addEventListener('click',()=>{beast20Want=vkt36BeastSelect.value;beast20OpenFromFamiliar(mod);});
     const vkt51Tg=document.createElement('div');vkt51Tg.id='vkt51-ly-long-tri-giac';vkt51Tg.hidden=true;vkt51Tg.style.cssText='margin:8px 0 4px;padding-top:7px;border-top:1px dashed #ab9077';
     const vkt51TgTitle=document.createElement('strong');vkt51TgTitle.textContent='Tri giác · Ly Long (Mộng Ảnh)';
     const vkt51TgStatus=document.createElement('p');vkt51TgStatus.style.cssText='margin:4px 0;font-size:12px';
@@ -5868,6 +5886,11 @@ let base;
     const vkt77Refresh=(pet,run,month)=>{
       const species=pet?mongAnhSpeciesOf(pet.template):null;
       vkt77.hidden=!species;if(!species)return null;
+      const block=beastRomanceBlock(run,pet,tt.content);
+      if(block){ // Khóa thì nói lý do, không giấu lặng lẽ.
+        vkt77Title.textContent='Mộng Ảnh · '+MONG_ANH_SPECIES[species].name;vkt77Status.textContent=block;
+        vkt77Img.hidden=true;vkt77Gender.dataset.key='';vkt77Gender.replaceChildren();vkt77Buttons.replaceChildren();return null;
+      }
       const data=run?.modData?.[MOD_ID]||{},info=MONG_ANH_SPECIES[species],gi=mongAnhGender(run,data,pet,species),trust=mongAnhTrust(run,data,pet,species);
       const scope=petCompanionScope(run),a=data.lyLongTriGiacRc51?.[pet.id],b=data.mongAnhRc77?.[pet.id];
       const used=(a?.scope===scope&&a.month===month)||(b?.scope===scope&&b.month===month);
@@ -5891,7 +5914,7 @@ let base;
       }
       return gi;
     };
-    vkt36BeastBox.append(vkt36BeastTitle,vkt36BeastSelect,vkt36BeastStatus,banStory,vkt36BeastButtons,vkt51Tg,vkt77,vkt36BeastNote);
+    vkt36BeastBox.append(vkt36BeastTitle,vkt36BeastSelect,vkt36BeastStatus,banStory,vkt36BeastButtons,banLong,vkt51Tg,vkt77,vkt36BeastNote);
     portal.append(vkt36BeastBox);
     let vkt36BeastOpen=false,vkt36BeastBusy=false,banList='',banView='',banFocus='';
     const vkt36BeastPets=()=>((getState()?.run?.nhanVat?.familiars)||[]).filter(vktBan.valid);
@@ -5941,7 +5964,9 @@ let base;
         const [key,act]=choices[i];button.dataset.vkt36Beast=key;button.textContent=td120Text(...act.label);
         button.disabled=!!reason;button.title=reason;
       });
-      const isLong=pet?.kind==='thu'&&Object.prototype.hasOwnProperty.call(BEAST20_LY_LONG,String(pet.template));
+      const long=pet?.kind==='thu'&&Object.prototype.hasOwnProperty.call(BEAST20_LY_LONG,String(pet.template));
+      const isLong=long&&!beastRomanceBlock(run,pet,tt.content);
+      banLong.hidden=!long;
       vkt51Tg.hidden=!isLong;
       if(pet?.kind!=='thu'){vkt77.hidden=true;return;}
       const mongGi=vkt77Refresh(pet,run,month);
@@ -6794,8 +6819,8 @@ let base;
   const VKT_ADULT = 18;
   const VKT_ADULT_NOTE = 'Chỉ mở khi nhân vật đủ 18 tuổi (theo luật của game).';
   function vktPlayerAdult(run) { const t = Number(run?.nhanVat?.tuoi); return Number.isFinite(t) && t >= VKT_ADULT; }
-  // Khuôn thú con của game (Ấu Tử, Ấu Sồ, Ấu Thú…; Bạch Văn Thiếu Hổ và Thanh Ngưu Độc cũng là thú chưa lớn).
-  const VKT_YOUNG_EXTRA = new Set(['enemy.bach_van_thieu_ho', 'enemy.thanh_nguu_doc']);
+  // Khuôn thú con của game (Ấu Tử, Ấu Sồ, Ấu Thú…; Bạch Văn Thiếu Hổ, Thanh Ngưu Độc, Bằng Sồ cũng là thú chưa lớn).
+  const VKT_YOUNG_EXTRA = new Set(['enemy.bach_van_thieu_ho', 'enemy.thanh_nguu_doc', 'enemy.bang_so']);
   const VKT_YOUNG_NOTE = 'Linh thú còn là ấu thú. Hãy nuôi tới khi tiến hóa thành hình trưởng thành.';
   function vktYoungPet(familiar, content = frameworkRuntime?.content) {
     const id = String(familiar?.template || '');
@@ -12017,7 +12042,7 @@ let base;
       });
       // Thủy Trì ảo, không có công trình thật. Không liên kết Khai Tông nếu chưa có giao ước.
       mod.addAction('ngu_thu_long_dam_20',(ctx,args,h)=>{
-        const {run,pet,id,month,scope}=beast20CheckAction(tt,ctx,args,petCore);
+        const {run,pet,id,month,scope}=beast20CheckAction(tt,ctx,args,petCore,true);
         const data=readModData(h),old=beast20CopyObject(data.beastResidenceV1);
         const prev=old[id]?.scope===scope?beast20CopyObject(old[id]):{};
         if(prev.lastCareMonth===month)userError(tt,'Đã chăm sóc Thủy Trì tháng này.');
@@ -12178,7 +12203,8 @@ let base;
         if(args?.expectedSeed!==run.seed||args?.expectedKiep!==run.kiep)userError(tt,'Save hoặc kiếp đã đổi; hãy chọn lại Ngự thú.');
         const id=String(args?.id||''),pet=(run.nhanVat.familiars||[]).find(f=>f?.id===id&&f.kind==='thu');
         const species=pet?mongAnhSpeciesOf(pet.template):null;
-        if(!pet||pet.template!==args?.template||!species)userError(tt,'Chỉ hỗ trợ Ngự thú đang sở hữu thuộc 6 loài có Mộng Ảnh.');
+        if(!pet||pet.template!==args?.template||!species)userError(tt,'Chỉ hỗ trợ Ngự thú đang sở hữu thuộc loài có Mộng Ảnh.');
+        const block=beastRomanceBlock(run,pet,ctx.content);if(block)userError(tt,block);
         return {run,pet,id,species,scope:petCompanionScope(run)};
       };
       mod.addAction('mong_anh_gioi_tinh_rc77',(ctx,args,h)=>{
@@ -23665,7 +23691,7 @@ const rc37Shops = {
  * Phương pháp học từ Hỗ Trợ Tân Thủ (ký + băm); mã tự viết.
  */
 const VKT_UPDATE_CONFIG = {"manifestUrl": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/latest.json", "pageUrl": "https://github.com/QuocAnhTL/vktd-mod-game-Myriad-Fates", "publicKey": null, "allowedHosts": []};
-const VKT_UPDATE_VERSION = '2.0.0-beta.2-rc.105';
+const VKT_UPDATE_VERSION = '2.0.0-beta.2-rc.106';
 const vktUpdateCore = (() => {
   const MOD_ID = 'van_kiep_tien_tai';
   const MAX_MANIFEST_CHARS = 200000;
@@ -24922,7 +24948,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
   win.setAttribute('role','dialog');win.setAttribute('aria-modal','true');win.setAttribute('aria-label','Vạn Kiếp · Tiên Duyên');
   const header=element('header','top');
   const emblem=element('div','emblem');const emblemImg=element('img');emblemImg.src=VKT_HUB_EMBLEM;emblemImg.alt='';emblem.append(emblemImg);header.append(emblem);
-  const brand=element('div','brand');brand.append(element('strong','', 'Vạn Kiếp · Tiên Duyên'),element('small','',(window.vktI18n?.T?.hubSub || 'Trung tâm Tiên Duyên · Giao diện RC105')));header.append(brand);
+  const brand=element('div','brand');brand.append(element('strong','', 'Vạn Kiếp · Tiên Duyên'),element('small','',(window.vktI18n?.T?.hubSub || 'Trung tâm Tiên Duyên · Giao diện RC106')));header.append(brand);
   const reload=element('button','btn-icon','↻');reload.type='button';reload.title='Làm mới thông tin';reload.setAttribute('aria-label','Làm mới');
   const close=element('button','btn-icon','✕');close.type='button';close.title='Đóng';close.setAttribute('aria-label','Đóng');const tools=element('div','tools');header.append(tools);
   const tool=(glyph,label,fn)=>{const b=element('button','btn-icon',glyph);b.type='button';b.title=label;b.setAttribute('aria-label',label);b.onclick=fn;return b;};
@@ -24964,7 +24990,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--td-accent-text)
   side.append(search,nav,sideFoot);
   const content=element('main','content');content.id='vkt-td-content';
   workspace.append(side,content);
-  const footer=element('footer','footer');footer.append(element('span','',(window.vktI18n?.T?.hubFoot || 'RC105 · Trung tâm Tiên Duyên')),element('span','','Alt + Shift + T · Esc'));
+  const footer=element('footer','footer');footer.append(element('span','',(window.vktI18n?.T?.hubFoot || 'RC106 · Trung tâm Tiên Duyên')),element('span','','Alt + Shift + T · Esc'));
   win.append(header,settings,workspace,footer);
   const launcher=element('button','launcher');const launcherImg=element('img');launcherImg.src=VKT_HUB_EMBLEM;launcherImg.alt='';launcher.append(launcherImg);launcher.type='button';launcher.title='Mở Trung tâm Tiên Duyên';launcher.setAttribute('aria-label','Mở Trung tâm Tiên Duyên');let drag=null, suppressClick=false;
   launcher.onclick=e=>{if(suppressClick && e.detail!==0){suppressClick=false;return;}suppressClick=false;opened?closeHub():openHub();};
@@ -25282,8 +25308,8 @@ const vktI18n = (() => {
     nav: S('Bản dịch · Translation', 'Translations', '翻译'),
     navDesc: S('Chỉnh, nhập hoặc xuất bản dịch riêng cho English và 简体中文', 'Edit, import or export your own English and Simplified Chinese translations', '编辑、导入或导出你自己的英文与简体中文翻译'),
     title: S('Bản dịch', 'Translations', '翻译'),
-    hubSub: S('Trung tâm Tiên Duyên · Giao diện RC105', 'Immortal Affinity Hub · RC105 interface', '仙缘中枢 · RC105 界面'),
-    hubFoot: S('RC105 · Trung tâm Tiên Duyên', 'RC105 · Immortal Affinity Hub', 'RC105 · 仙缘中枢'),
+    hubSub: S('Trung tâm Tiên Duyên · Giao diện RC106', 'Immortal Affinity Hub · RC106 interface', '仙缘中枢 · RC106 界面'),
+    hubFoot: S('RC106 · Trung tâm Tiên Duyên', 'RC106 · Immortal Affinity Hub', 'RC106 · 仙缘中枢'),
     intro: S('Chữ trong mod đổi theo ngôn ngữ bạn chọn ở Cài đặt → Chung → Ngôn ngữ của game (game tự tải lại trang). Chỗ nào chưa có bản dịch sẽ giữ tiếng Việt.', 'Mod text follows the language chosen in the game under Settings → General → Language (the game reloads itself). Anything without a translation stays in Vietnamese.', '模组文字会跟随游戏「设置 → 通用 → 语言」中选择的语言（游戏会自动重新加载）。没有翻译的地方保持越南语。'),
     cur: S('Ngôn ngữ game đang chọn:', 'Game language currently selected:', '游戏当前语言：'),
     viNote: S('Đang là tiếng Việt: bản dịch chưa chạy. Bạn vẫn có thể soạn bản dịch riêng bên dưới.', 'Vietnamese is active, so translations are not running. You can still prepare your own translations below.', '当前为越南语，翻译未生效。你仍可在下方准备自己的翻译。'),
