@@ -60,6 +60,27 @@ function pillLife({grade=null,block=()=>undefined,chance=.2,npcEdit,familyEdit}=
     same([n.phamChat[3],n.kimDan,'diTuong' in n,n.kinhMach.huyetThem],['thuong',3,false,[4]]);
     assert.equal(x.run().family.pending.length,1);
   }
+  { // 3b. RC105: thiếu API, không đổi, đổi sai bậc, đổi thêm thứ khác, ném lỗi sau khi ghi sổ: save về y như lúc chưa gọi, chỉ mất viên đan và hai hiệu ứng kia vẫn chạy
+    const up=ctx=>{const nv=ctx.run.nhanVat;nv.phamChat[3]='hoan_my';nv.kimDan=1;nv.kinhMach.huyetThem.push(9);ctx.run.log.push({text:'Ôn dưỡng 0 năm, lên.'});(ctx.run.bienNien??={dauMoc:[]}).dauMoc.push({loai:'pham_doi'});};
+    const bads={khongDoi:()=>{},saiBac:ctx=>{ctx.run.nhanVat.phamChat[3]='ha';},tuVi:ctx=>{up(ctx);ctx.run.nhanVat.tuVi+=5;},canhGioi:ctx=>{up(ctx);ctx.run.nhanVat.canhGioi=4;},
+      phamCu:ctx=>{up(ctx);ctx.run.nhanVat.phamChat[2]='ha';},nam:ctx=>{up(ctx);ctx.run.nam+=1;},npc:ctx=>{up(ctx);ctx.run.npc.a.canhGioi=9;},onDuong:ctx=>{up(ctx);ctx.run.nhanVat.nurturedRealms.push(3);},
+      kinhMach:ctx=>{up(ctx);ctx.run.nhanVat.kinhMach.manh.push('x');},nemLoi:ctx=>{up(ctx);throw Error('hỏng');}};
+    const look=r=>{const {modData,npc,family,log,...q}=JSON.parse(JSON.stringify(r));delete q.nhanVat.tuiDo;delete q.nhanVat.dualYear;delete npc.a.conceiveYear;return JSON.stringify([q,npc,log.filter(l=>!/Âm Dương Tạo Hóa Đan · /.test(l.text))]);};
+    for(const [k,grade] of Object.entries(bads)){
+      const ok=pillLife({chance:.9,grade:()=>{}}),x=pillLife({chance:.9,grade});
+      for(const y of [ok,x]){await y.arm(true);y.e.rnd=()=>.5;} // mẫu: cùng lượt nhưng không trúng nâng phẩm
+      ok.native();const nv=x.run().nhanVat;x.e.rnd=(()=>{let n=0;return ()=>n++?.5:.00001;})();x.native();
+      assert.equal(look(x.run()),look(ok.run()),k);assert.equal(x.run().nhanVat,nv,k+': giữ nguyên đối tượng');
+      assert.equal(x.run().nhanVat.tuiDo[PILL],1,k);assert.equal(x.run().family.pending.length,1,k);
+      x.native();assert.equal(x.run().family.pending.length,1,k+': gọi lặp không thêm thai');
+    }
+    const y=pillLife({grade:5});await y.arm(false);y.e.rnd=()=>.00001;y.native();assert.equal(y.run().nhanVat.phamChat[3],'thuong');
+    // Phẩm tối đa và hai bên ngưỡng 0,0001
+    for(const [roll,top,want] of [[.0000999,'thuong','hoan_my'],[.0001,'thuong','thuong'],[.00001,'hoan_my','hoan_my']]){
+      const z=pillLife({npcEdit:r=>{r.nhanVat.phamChat[3]=top;}});await z.arm(false);z.e.rnd=()=>roll;z.native();
+      assert.equal(z.run().nhanVat.phamChat[3],want);assert.equal(z.seen.grade,want===top?0:1);
+    }
+  }
   { // 4. Cầu Tự: đúng dạng ghi của game; hụt thì cộng, trúng thì xóa số lần hụt
     const y=pillLife({npcEdit:r=>{r.npc.a.conceiveFails=3;}});await y.arm(true);y.e.rnd=()=>.259;y.native();
     same(y.run().family.pending,[{partner:'a',due:y.run().nam+1}]);

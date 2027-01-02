@@ -6,6 +6,26 @@
     const count=r=>vktBag.count(r?.nhanVat?.tuiDo,ID);
     const chance=(base,scale)=>Math.min(1,base*scale);
     const grades=['ha','trung','thuong','hoan_my'];
+    const snap=v=>{try{return structuredClone(v);}catch{return JSON.parse(JSON.stringify(v));}};
+    const text=v=>JSON.stringify(v);
+    // Trả dữ liệu về chỗ cũ mà không thay đối tượng, vì mã gọi phía trên còn giữ tham chiếu tới nhanVat, log…
+    function putBack(now,old){
+      for(const k of Object.keys(now))if(!Object.hasOwn(old,k)){if(Array.isArray(now))continue;delete now[k];}
+      if(Array.isArray(now))now.length=old.length;
+      for(const k of Object.keys(old)){
+        const a=now[k],b=old[k];if(text(a)===text(b))continue;
+        if(a&&b&&typeof a==='object'&&typeof b==='object'&&Array.isArray(a)===Array.isArray(b))putBack(a,b);else now[k]=b;
+      }
+    }
+    // Lên phẩm chỉ được đổi: phẩm của cảnh giới đang ở, kim đan, dị tượng, huyệt mở thêm, và các sổ ghi chép.
+    function onlyGrade(run,old,cg){
+      const a=run.nhanVat,b=old.nhanVat,same=(x,y)=>text(x)===text(y),books=['log','active','bienNien','nhanVat'];
+      const rest=(o,...skip)=>{const q={...o};for(const k of skip)delete q[k];return q;};
+      return Object.keys({...run,...old}).every(k=>books.includes(k)||same(run[k],old[k]))&&
+        same(rest(a,'phamChat','kimDan','diTuong','kinhMach'),rest(b,'phamChat','kimDan','diTuong','kinhMach'))&&
+        same(rest(a.phamChat,cg),rest(b.phamChat,cg))&&same(rest(a.kinhMach,'huyetThem'),rest(b.kinhMach,'huyetThem'))&&
+        same(rest(run.active,'transcript'),rest(old.active,'transcript'));
+    }
     function improve(ctx,core,random){
       const nv=ctx.run.nhanVat,cg=nv.canhGioi,grade=core?.['progress/grade'];
       const read=core?.['progress/dot_pha']?.phamDotPha||core?.['progress/breakthrough']?.breakthroughGradeOf;
@@ -17,19 +37,20 @@
       // Đo trên 0.3.6f, cảnh giới 2–5, từng bậc: chỉ đổi phamChat[cg], kimDan (Kết Đan), và khi lên Hoàn Mỹ thì mở thêm một huyệt,
       // có thể đổi dị anh. Không đụng nurturedRealms / reforgedRealms, năm, tuổi, tu vi, linh thạch, cảnh giới đã qua.
       // Trong sự kiện, game chép câu sang run.active.transcript (thứ hiện ở màn tổng kết), nên phải xem cả hai nơi.
-      const logs=[ctx.run.log,ctx.run.active?.transcript].filter(Array.isArray).map(a=>[a,a.at(-1)]),km=nv.kinhMach;
-      const keep=[nv.kimDan,nv.diTuong,km?.huyetThem?.slice?.()];
-      try{grade.changeGrade(ctx,grades[i+1],'duong_pham');}
-      catch(e){
-        nv.phamChat[cg]=old;
-        for(const [k,v] of [['kimDan',keep[0]],['diTuong',keep[1]]])if(v===undefined)delete nv[k];else nv[k]=v;
-        if(keep[2])km.huyetThem=keep[2];
-        throw e;
-      }
+      const logs=[ctx.run.log,ctx.run.active?.transcript].filter(Array.isArray).map(a=>[a,a.at(-1)]);
+      // RC105: chụp cả kiếp trước khi gọi. Chỉ tới đây khi đã trúng 0,01% nên không tốn gì lúc bình thường. Game ném lỗi, không đổi, đổi sai bậc
+      // hay đụng thứ ngoài phẩm chất (tu vi, cảnh giới, NPC, linh thú…) thì trả mọi ô về y như trước, kể cả nhật ký và biên niên.
+      const run=ctx.run,old0=snap(run);let fault=null;
+      try{
+        grade.changeGrade(ctx,grades[i+1],'duong_pham');
+        if(read(nv,cg)!==grades[i+1]||nv.phamChat[cg]!==grades[i+1])fault=Error('phẩm không lên đúng một bậc');
+        else if(!onlyGrade(run,old0,cg))fault=Error('game đổi cả phần ngoài phẩm chất');
+      }catch(e){fault=e||Error('không rõ');}
+      if(fault){putBack(run,old0);throw fault;}
       // Game ghi "Ôn dưỡng 0 năm, …" vì mượn nhánh ôn dưỡng. Sửa đúng câu vừa thêm để không tưởng mất lượt Ôn Dưỡng.
       for(const [log,last] of logs)for(const row of log.slice(log.lastIndexOf(last)+1))
         if(typeof row?.text==='string'&&/^Ôn dưỡng 0 năm, /.test(row.text))row.text=row.text.replace(/^Ôn dưỡng 0 năm, /,name()+': ');
-      return read(nv,cg)===grades[i+1];
+      return true;
     }
     // Lý do chưa Cầu Tự được, rỗng là được. Luật lấy từ conceiveBlock của game: đạo lữ, khác giới, đủ 18 tuổi, đang ở cùng nơi,
     // tuổi còn sinh được, chưa có tin vui, cách lần trước 5 năm. Mod chỉ thêm phần kiểm dữ liệu.

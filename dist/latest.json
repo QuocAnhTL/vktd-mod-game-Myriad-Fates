@@ -1,11 +1,15 @@
 {
   "schema": 1,
   "id": "van_kiep_tien_tai",
-  "version": "2.0.0-beta.2-rc.104",
-  "released": "2027-01-01",
+  "version": "2.0.0-beta.2-rc.105",
+  "released": "2027-01-02",
   "min_game": "0.3.3",
-  "notes": "Báo đúng khi Tàng Phương Các trống, tên linh thú đúng tên game khi chơi tiếng Anh, sửa gõ chữ bị hiểu thành phím tắt, trang Tự làm mod con.",
+  "notes": "Bầu bạn với Ngự Quỷ, Luyện Thi, Khôi Lỗi, Luyện Trùng, Ngự Thú. Dạy dỗ linh thú. Đủ tranh Linh Miêu, Kim Mao Thử. Sửa thông báo dịch dở khi chơi tiếng Anh, tiếng Trung.",
   "changelog": [
+    "Bầu bạn ngự linh: Ngự Quỷ, Luyện Thi, Khôi Lỗi, Luyện Trùng, Ngự Thú đều có bốn cách bầu bạn và lời kể riêng. Tín Nhiệm 30, 60, 100 có kỷ niệm và linh thạch.",
+    "Dạy dỗ linh thú: thêm một cách tương tác, mỗi tính nết một lời.",
+    "15 tranh Linh Miêu; Kim Mao Thử mở Ôm và Gối đùi; biểu tượng Âm Dương Tạo Hóa Đan.",
+    "Sửa lỗi: thông báo nhanh nửa Việt nửa ngoại ngữ khi chơi tiếng Anh, tiếng Trung.",
     "Tàng Phương Các trống: mod báo đúng nguyên nhân khi game không nạp vật phẩm của mod, và chỉ cách xử lý.",
     "Chơi tiếng Anh, tiếng Trung: gọi linh thú đúng tên trong game, dịch thêm các câu còn sót.",
     "Trang Tự làm mod con trong Trung tâm: chép sẵn lời nhờ AI, link công cụ. Mod con cho linh thú tặng món đồ riêng mà không phải viết mã.",
@@ -25,8 +29,8 @@
   "packages": {
     "install": {
       "url": "https://raw.githubusercontent.com/QuocAnhTL/vktd-mod-game-Myriad-Fates/main/dist/tien_duyen_cai_dat.zip",
-      "size": 20077957,
-      "sha256": "3cbe433dc2c5f5ba1c7751f4827de0faac0855a94e53c623f782530b3a056046"
+      "size": 23322879,
+      "sha256": "6b537fbd6a16ebc87b3e6b9f52c8d3245029fb5fe396d4f66e2cfd4f14c4bfb7"
     }
   },
   "previous": []

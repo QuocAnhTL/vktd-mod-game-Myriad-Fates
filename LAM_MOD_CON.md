@@ -1,6 +1,6 @@
 # Làm mod con cho Vạn Kiếp · Tiên Duyên
 
-> Tệp này đi kèm Tiên Duyên `2.0.0-beta.2-rc.104`. Cổng mod con: `vkt-framework/1`, bản 1.4.0.
+> Tệp này đi kèm Tiên Duyên `2.0.0-beta.2-rc.105`. Cổng mod con: `vkt-framework/1`, bản 1.5.0.
 > Viết cho người làm mod và cho trợ lý AI của họ. Mã mẫu cuối trang chạy được ngay.
 
 **Mod con** là một mod riêng, có mã riêng, cần cài kèm Tiên Duyên. Tác giả đề nghị làm mod con khi muốn thêm tính năng dựa trên Tiên Duyên, thay vì chép hay sửa `main.js`.
@@ -73,8 +73,8 @@ Gọi một lần trong `ready`. Trả về `{ ok, errors }`. Phần nào sai th
 | `khung.capabilities` | danh sách việc cổng này làm được, để kiểm trước khi gọi |
 | `window.vktTienDuyenPortraits` | tranh Thánh Tử, Thánh Nữ, Bệnh Kiều dùng chung; `discreet` cho biết Chế độ kín đáo đang bật |
 
-- `kind`: `linh_thu` là linh thú, `thu` là ngự thú, `trung` là cổ trùng.
-- `bond` là thân thiết của game. `trust` là Tín Nhiệm của Tiên Duyên (0 đến 100), chỉ tăng với ngự thú (`kind` là `thu`).
+- `kind`: `linh_thu` linh thú, `thu` ngự thú, `trung` cổ trùng, `khoi_loi` khôi lỗi, `thi` thi khôi (Luyện Thi), `hon` quỷ hồn (Ngự Quỷ).
+- `bond` là thân thiết của game, chỉ linh thú có. `trust` là Tín Nhiệm của Tiên Duyên (0 đến 100), cho năm loại còn lại, tăng khi người chơi Bầu bạn ở màn Ngự Linh. Trước RC105 chỉ ngự thú có `trust`; cần các loại kia thì kiểm `khung.capabilities.includes('companion-trust')`.
 - `human`: đã hóa hình. `young`: còn là ấu thú. `npcId`: hiện thân trong Nhân Mạch, `null` nếu chưa có.
 - Trong `mod.addAction`, truyền `ctx.run` vào `pets(ctx.run)` để đọc đúng giao dịch đang chạy.
 
@@ -92,7 +92,7 @@ gifts: [
   { item: 'item.mod_cua_toi_long_chau', trust: 80, from: ['enemy.ly_long'], note: 'Vớt dưới đáy Long Đàm.' },   // chỉ Ly Long, Tín Nhiệm 80
 ]
 ```
-`item` phải là vật phẩm của chính mod con. Linh thú dùng `bond` (thân thiết), ngự thú dùng `trust` (Tín Nhiệm).
+`item` phải là vật phẩm của chính mod con. Linh thú dùng `bond` (thân thiết), năm loại còn lại dùng `trust` (Tín Nhiệm).
 
 **Thêm loài linh thú có tranh và tương tác:** khai yêu thú trong `content/`, rồi thêm vào `species`:
 ```js
@@ -297,7 +297,7 @@ function dungTrang(el, tt) {
         if ((tt.state().run.modData?.[ID]?.ghi?.[p.id] ?? '') === o.value.trim()) tt.ui.toast('Đã lưu ghi chú.'); // modAction không trả kết quả: xem save đã đổi chưa
       } }, o, the('button', { textContent: 'Lưu' }));
       return the('div', { className: 'so-tay' }, the('b', { textContent: p.name }),
-        the('small', { textContent: `${p.kind === 'thu' ? 'Tín Nhiệm ' + p.trust : 'Thân thiết ' + p.bond}/100${p.human ? ' · đã hóa hình' : ''}${p.young ? ' · ấu thú' : ''}` }), mau);
+        the('small', { textContent: `${p.kind === 'linh_thu' ? 'Thân thiết ' + p.bond : 'Tín Nhiệm ' + p.trust}/100${p.human ? ' · đã hóa hình' : ''}${p.young ? ' · ấu thú' : ''}` }), mau);
     }) : [the('p', { textContent: 'Chưa có linh thú nào bên bạn.' })]));
   };
   ve();
@@ -357,7 +357,7 @@ script: main.js
     const kq = khung.registerMod({
       modId: 'qua_linh_thu', name: 'Quà Linh Thú', version: '1.0.0',
       gifts: [
-        // bond: thân thiết của game. Ngự thú thì dùng trust (Tín Nhiệm). Thêm from: ['enemy.cuu_vi_thien_ho'] nếu chỉ một loài mới tặng.
+        // bond: thân thiết của linh thú. Ngự thú và các ngự linh khác thì dùng trust (Tín Nhiệm). Thêm from: ['enemy.cuu_vi_thien_ho'] nếu chỉ một loài mới tặng.
         { item: 'item.qua_linh_thu_nguyet_nha_boi', bond: 60, note: 'Nhặt được bên bờ suối, nhất định không cho ai khác xem.' },
       ],
     });

@@ -74,3 +74,11 @@ Khung giả lập `integration/khung_gia_lap.cjs` đã sửa theo bảng này. T
 - `?lang=en|zh|vi` ở địa chỉ đổi ngôn ngữ cho lần mở đó. `?nomods` hiện hộp Thiếu mod: **đừng bấm gỡ nội dung**.
 - Chữ giao diện chính thức nằm ở `assets/lang-en-*.json`, khóa `/content/_ui.yaml`. Mod gửi `addUiStrings` trùng khóa thì đè lên chữ của game.
 - Vật phẩm của mod con viết khóa tiếng Anh với `content_keys: en` nạp được.
+
+## RC105 (0.3.7d, 02/01/2027)
+- Loại ngự linh: `linh_thu`, `thu`, `trung`, `khoi_loi`, `thi`, `hon` (`FAMILIAR_KINDS`). Khuôn khai ở `ngu_linh.loai`: 57, 57, 20, 35, 18, 21 khuôn.
+- `mod.ui.toast` tự thêm "<tên mod>: " trước câu. Bộ dịch phải tách phần đó ra mới khớp câu mẫu.
+- `kernel/time.passTime(ctx, năm)` trôi thời gian thật, kể cả sinh con. Thai sinh đúng ở năm `due` (có phần lẻ), không chờ nhịp 5 năm.
+- `kernel/effects.addStones(ctx, n)` cộng đúng `n`, trả `undefined`. Theo tài liệu game, trong hang nhiều tầng thì gom lại, ra khỏi hang mới tính (chưa đo).
+- Nhật ký có trần số dòng: thêm câu mới thì câu cũ rơi ra, độ dài mảng không đổi. Tìm câu vừa thêm bằng đối tượng cuối cũ, đừng so độ dài.
+- Thử một kết quả hiếm trên bản sao kiếp: lấy `tuTien.game.readCtx({live:true})`, thay `ctx.rngFor` cho đúng tên luồng ngẫu nhiên của mod.

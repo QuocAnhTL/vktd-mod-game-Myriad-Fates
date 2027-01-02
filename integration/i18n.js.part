@@ -262,7 +262,11 @@ const vktI18n = (() => {
   // RC92: phần điền vào câu mẫu có khi là nhiều câu nối nhau ("Duyên ngộ +4%. Linh thạch +900; Thần thức +1."), và câu mẫu quá chung như "{name} ×{n}" nuốt cả chuỗi.
   // Dịch cả chuỗi mà vẫn còn chữ tiếng Việt thì tách từng câu, rồi từng vế "; ", chỉ nhận khi còn ít chữ tiếng Việt hơn. Không áp dụng ở ngoài cùng (depth 0) để không đụng văn bản của game.
   const vietLeft = s => (s.match(DIACRITIC_ALL) || []).length;
+  // RC105: game tự thêm tên mod trước thông báo nhanh ("Vạn Kiếp · Tiên Duyên: …"). Tách ra dịch riêng, nếu không câu có số liệu chỉ dịch được nửa chừng.
+  const OWN_PREFIX = /^(\s*Vạn Kiếp · Tiên Duyên:\s+)(\S[\s\S]*)$/;
   function tx(text, depth = 0) {
+    const own = lang !== 'vi' && typeof text === 'string' && OWN_PREFIX.exec(text);
+    if (own) return txWhole(own[1], depth) + tx(own[2], depth);
     const whole = txWhole(text, depth);
     if (depth < 1 || typeof whole !== 'string' || lang === 'vi' || whole.length > 900 || !DIACRITIC.test(whole)) return whole;
     const [, a, core, b] = /^(\s*)([\s\S]*?)(\s*)$/.exec(text);

@@ -3,7 +3,7 @@
 const assert=require('node:assert/strict');
 const {make,saves,ROOT}=require('./khung_gia_lap.cjs');
 const stories=require('./loi_ke_tuong_tac_moi.json');
-const kinds=['cheek','chin','belly','tease'],traits=['gentle','playful','proud','calm','curious','loyal'];
+const kinds=['cheek','chin','belly','tease','teach'],traits=['gentle','playful','proud','calm','curious','loyal'];
 const care='linh_thu_cham_soc_tri_giac',talk='dao_lu_yeu_cau_tuong_tac',chat='dao_lu_noi_chuyen';
 const month=y=>Math.floor(12*y),wait=(ms=5)=>new Promise(ok=>setTimeout(ok,ms));
 const fox='enemy.cuu_vi_thien_ho',wolf='enemy.ngan_nguyet_lang';
@@ -104,7 +104,7 @@ async function matrix(lang,column){
       }
     }
   }
-  assert.equal(unique.size,144);
+  assert.equal(unique.size,180);
   const id=seen.values().next().value;
   for(const [form,templates] of Object.entries({
     vay_thu:['cam_ly','huyen_quy','thanh_ngoc_linh_xa','bich_lan_mang','ly_long'],
@@ -237,7 +237,7 @@ async function matrix(lang,column){
     const {e,r,d,snap,story,stats,done}=await fixture(run);
     const el=e.w.document.createElement('div');e.w.document.body.append(el);
     const off=e.panels.get('bang_tien_tai').mount(el);await wait(25);
-    const all=()=>el.querySelectorAll('[data-vkt-care]');assert.equal(all().length,4);
+    const all=()=>el.querySelectorAll('[data-vkt-care]');assert.equal(all().length,5);
     await story(()=>all()[0].click());await story(()=>all()[1].click());
     assert.deepEqual(Object.keys(d().petInteractionMonthly),['C1']);
     await story(()=>all()[2].click(),true);
@@ -248,6 +248,6 @@ async function matrix(lang,column){
     assert([...all()].every(b=>b.disabled));assert.equal(stats.touch,2);
     if(typeof off==='function')off();done();
   }
-  console.log('PASS 144 lời × 3 ngôn ngữ, 4 tương tác, 6 tâm tính, 2 dạng, hồ ly, 11 loài có vảy hoặc cánh, 300 con, tuổi, save cũ, hạn mức, Đạo Lữ ∞, ký ức và RNG');
+  console.log('PASS 180 lời × 3 ngôn ngữ, 5 tương tác, 6 tâm tính, 2 dạng, hồ ly, 11 loài có vảy hoặc cánh, 300 con, tuổi, save cũ, hạn mức, Đạo Lữ ∞, ký ức và RNG');
   process.exit(0);
 })().catch(err=>{console.error(err);process.exit(1);});

@@ -7,7 +7,7 @@
     const kq = khung.registerMod({
       modId: 'qua_linh_thu', name: 'Quà Linh Thú', version: '1.0.0',
       gifts: [
-        // bond: thân thiết của game. Ngự thú thì dùng trust (Tín Nhiệm). Thêm from: ['enemy.cuu_vi_thien_ho'] nếu chỉ một loài mới tặng.
+        // bond: thân thiết của linh thú. Ngự thú và các ngự linh khác thì dùng trust (Tín Nhiệm). Thêm from: ['enemy.cuu_vi_thien_ho'] nếu chỉ một loài mới tặng.
         { item: 'item.qua_linh_thu_nguyet_nha_boi', bond: 60, note: 'Nhặt được bên bờ suối, nhất định không cho ai khác xem.' },
       ],
     });

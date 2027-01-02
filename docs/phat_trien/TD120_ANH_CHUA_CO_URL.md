@@ -1,4 +1,4 @@
-# Ảnh còn chờ
+# Ảnh còn chờ: hiện không còn ảnh nào
 
 > **TD120 đã đủ 120/120.** 32 tranh đầu (DP01–DP16, BK01–BK16, RC86) nằm trong `ui/` của gói cài. 88 tranh còn lại (RC90) nằm trên Cloudinary, tên giữ nguyên, địa chỉ ở `CLOUDINARY_ART` (`integration/base.js.part`) và ở `TD120_MANIFEST_120.json`.
 
@@ -6,18 +6,9 @@
 
 **Kèm trong gói (khi cần xem không mạng):** chép tệp `td120_*.webp` vào `ui/` rồi chạy `python3 integration/build.py`; bản dựng tự đăng ký. Tên có ở cả hai nơi thì mod dùng Cloudinary.
 
-## Kim Mao Thử: 6 ảnh khai tên nhưng chưa có trên Cloudinary (đo 24/12/2026: 404)
+## Kim Mao Thử: 6 ảnh (đã đủ, RC105)
 
-Nút Ôm / Gối đùi của Kim Mao Thử đang khóa; xoa đầu, sờ đuôi vẫn chạy bằng lời kể. Có ảnh thì tải lên cùng thư mục với ảnh Kim Mao Thử khác, rồi xóa tên ảnh khỏi `PET_ART_PENDING` trong `integration/base.js.part`.
-
-| Tên tệp | Cảnh |
-|---|---|
-| `kim_mao_thu_thu_xoa_dau.webp` | Dạng thú, được xoa đầu |
-| `kim_mao_thu_thu_so_duoi.webp` | Dạng thú, được vuốt đuôi |
-| `kim_mao_thu_nu_hug.webp` | Hóa Hình nữ, ôm |
-| `kim_mao_thu_nam_hug.webp` | Hóa Hình nam, ôm |
-| `kim_mao_thu_nu_lap.webp` | Hóa Hình nữ, gối đùi |
-| `kim_mao_thu_nam_lap.webp` | Hóa Hình nam, gối đùi |
+Nằm trong `ui/kim_mao_thu_*.webp`: `thu_xoa_dau`, `thu_so_duoi`, `nam_hug`, `nam_lap`, `nu_hug`, `nu_lap`. `PET_ART_PENDING` đang trống.
 
 ## Ba tranh đã vẽ lại (xong 29/12/2026, RC96)
 

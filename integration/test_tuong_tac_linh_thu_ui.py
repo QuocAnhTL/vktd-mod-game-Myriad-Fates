@@ -87,11 +87,12 @@ with sync_playwright() as pw:
             if extra: assert page.evaluate('JSON.stringify(state)')==before
             result.locator('button').click()
         box='#vkt-care-slot'
-        assert page.locator(box+' [data-vkt-care]').count()==4
+        assert page.locator(box+' [data-vkt-care]').count()==5
         click_story(box,'cheek',False)
         click_story(box,'chin',False)
         click_story(box,'belly',True)
         click_story(box,'tease',True)
+        click_story(box,'teach',True)
         page.evaluate('vktTienDuyenHub.close()')
         page.evaluate(native)
         portal='#vkt-native-familiar-bridge'

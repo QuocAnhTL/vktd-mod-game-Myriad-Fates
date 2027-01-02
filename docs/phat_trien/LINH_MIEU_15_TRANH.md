@@ -1,4 +1,6 @@
-# Linh Miêu — 15 tranh cần vẽ
+# Linh Miêu: 15 tranh (đã đủ, RC105)
+
+> Tranh nằm trong `ui/linh_mieu_*.webp`, đã nối vào mod. Giữ trang này để tra tên tệp và ngoại hình.
 
 Loài mới nhận từ RC92, dùng chung cho 4 khuôn của game: Mặc Ngọc Linh Miêu, Tam Mệnh Linh Miêu, Lục Mệnh Linh Miêu, Cửu Mệnh Huyền Miêu.
 

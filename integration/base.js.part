@@ -384,7 +384,7 @@
       const mine=owned.filter(p=>beast.templates.includes(String(p.template)));
       if(!mine.length)return {...empty,reason:`Chưa có ${rule.name} trong Ngự Linh Đại.`};
       const best=Math.max(...mine.map(p=>mongAnhTrust(run,data,p)));
-      return {...empty,reason:`Cần Tín Nhiệm ${VKT_LEGACY_TRUST}, đang ${best}. Tăng bằng 🐾 Tương tác Ngự thú, mỗi tháng một lượt.`};
+      return {...empty,reason:td120Text('Cần Tín Nhiệm {min}, đang {now}. Tăng bằng nút 🐾 Bầu bạn ở màn Ngự Linh, mỗi tháng một lượt.','Requires {min} Trust, currently {now}. Raise it with 🐾 Companions on the Familiars screen, once a month.','需要信任 {min}，当前 {now}。可在御灵界面用 🐾 陪伴 提升，每月一次。').replace('{min}',VKT_LEGACY_TRUST).replace('{now}',best)};
     }
     if(!match)return {...empty,reason:'Cần hoàn thành chuyện Long Đàm (chương 5, kết đồng hành).'};
     if(!vktRegisteredItemHas(items,rule.reward))
@@ -699,6 +699,22 @@
   const ART_PACK_ID = 'vkt_tien_tai_hoa_quyen';
   let FOX_ART_BASE = '/mods/van_kiep_tien_tai/ui/'; // local fallback for art not moved to Cloudinary
   const CLOUDINARY_ART = Object.freeze({
+    // RC105: 15 tranh Linh Miêu và 6 tranh Kim Mao Thử nằm trong gói (ui/), xem được cả khi mất mạng. Đưa lên Cloudinary thì chỉ đổi địa chỉ ở đây.
+    'linh_mieu_hoa_hinh_nam.webp':'/mods/van_kiep_tien_tai/ui/linh_mieu_hoa_hinh_nam.webp',
+    'linh_mieu_hoa_hinh_nam_so_duoi.webp':'/mods/van_kiep_tien_tai/ui/linh_mieu_hoa_hinh_nam_so_duoi.webp',
+    'linh_mieu_hoa_hinh_nam_so_tai.webp':'/mods/van_kiep_tien_tai/ui/linh_mieu_hoa_hinh_nam_so_tai.webp',
+    'linh_mieu_hoa_hinh_nam_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/linh_mieu_hoa_hinh_nam_xoa_dau.webp',
+    'linh_mieu_hoa_hinh_nu.webp':'/mods/van_kiep_tien_tai/ui/linh_mieu_hoa_hinh_nu.webp',
+    'linh_mieu_hoa_hinh_nu_so_duoi.webp':'/mods/van_kiep_tien_tai/ui/linh_mieu_hoa_hinh_nu_so_duoi.webp',
+    'linh_mieu_hoa_hinh_nu_so_tai.webp':'/mods/van_kiep_tien_tai/ui/linh_mieu_hoa_hinh_nu_so_tai.webp',
+    'linh_mieu_hoa_hinh_nu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/linh_mieu_hoa_hinh_nu_xoa_dau.webp',
+    'linh_mieu_nam_hug.webp':'/mods/van_kiep_tien_tai/ui/linh_mieu_nam_hug.webp',
+    'linh_mieu_nam_lap.webp':'/mods/van_kiep_tien_tai/ui/linh_mieu_nam_lap.webp',
+    'linh_mieu_nu_hug.webp':'/mods/van_kiep_tien_tai/ui/linh_mieu_nu_hug.webp',
+    'linh_mieu_nu_lap.webp':'/mods/van_kiep_tien_tai/ui/linh_mieu_nu_lap.webp',
+    'linh_mieu_thu_so_duoi.webp':'/mods/van_kiep_tien_tai/ui/linh_mieu_thu_so_duoi.webp',
+    'linh_mieu_thu_so_tai.webp':'/mods/van_kiep_tien_tai/ui/linh_mieu_thu_so_tai.webp',
+    'linh_mieu_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/linh_mieu_thu_xoa_dau.webp',
     'bach_hac_hoa_hinh_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bach_hac_hoa_hinh_nam.webp',
     'bach_hac_hoa_hinh_nam_so_canh.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bach_hac_hoa_hinh_nam_so_canh.webp',
     'bach_hac_hoa_hinh_nam_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bach_hac_hoa_hinh_nam_xoa_dau.webp',
@@ -919,12 +935,12 @@
     'kim_mao_thu_hoa_hinh_nam_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/kim_mao_thu_hoa_hinh_nam_xoa_dau.webp',
     'kim_mao_thu_hoa_hinh_nu_so_duoi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/kim_mao_thu_hoa_hinh_nu_so_duoi.webp',
     'kim_mao_thu_hoa_hinh_nu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/kim_mao_thu_hoa_hinh_nu_xoa_dau.webp',
-    'kim_mao_thu_nam_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/kim_mao_thu_nam_hug.webp',
-    'kim_mao_thu_nam_lap.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/kim_mao_thu_nam_lap.webp',
-    'kim_mao_thu_nu_hug.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/kim_mao_thu_nu_hug.webp',
-    'kim_mao_thu_nu_lap.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/kim_mao_thu_nu_lap.webp',
-    'kim_mao_thu_thu_so_duoi.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/kim_mao_thu_thu_so_duoi.webp',
-    'kim_mao_thu_thu_xoa_dau.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/kim_mao_thu_thu_xoa_dau.webp',    // RC69: 19 ảnh RC68 đã lên Cloudinary (khớp từng byte với docs/anh_goc_cloud/).
+    'kim_mao_thu_nam_hug.webp':'/mods/van_kiep_tien_tai/ui/kim_mao_thu_nam_hug.webp',
+    'kim_mao_thu_nam_lap.webp':'/mods/van_kiep_tien_tai/ui/kim_mao_thu_nam_lap.webp',
+    'kim_mao_thu_nu_hug.webp':'/mods/van_kiep_tien_tai/ui/kim_mao_thu_nu_hug.webp',
+    'kim_mao_thu_nu_lap.webp':'/mods/van_kiep_tien_tai/ui/kim_mao_thu_nu_lap.webp',
+    'kim_mao_thu_thu_so_duoi.webp':'/mods/van_kiep_tien_tai/ui/kim_mao_thu_thu_so_duoi.webp',
+    'kim_mao_thu_thu_xoa_dau.webp':'/mods/van_kiep_tien_tai/ui/kim_mao_thu_thu_xoa_dau.webp',    // RC69: 19 ảnh RC68 đã lên Cloudinary (khớp từng byte với docs/anh_goc_cloud/).
     'bach_hac_nu_lap.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/bach_hac_nu_lap.webp',
     'benh_kieu_ghen_tuong_nam.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/benh_kieu_ghen_tuong_nam.webp',
     'benh_kieu_ghen_tuong_nu.webp':'https://res.cloudinary.com/y9t6jwmc/image/upload/benh_kieu_ghen_tuong_nu.webp',
@@ -1350,10 +1366,12 @@
   function listFrameworkHubPages(){return [...frameworkHubPages.values()];}
   // Ảnh chụp chỉ đọc của mọi ngự linh, để mod con khỏi phải dò cấu trúc save của Tiên Duyên (cấu trúc ấy có thể đổi).
   function frameworkPets(run=frameworkRuntime?.state?.()?.run) {
-    const data=run?.modData?.[MOD_ID]||{},list=run?.nhanVat?.familiars;
+    const data=run?.modData?.[MOD_ID]||{},list=run?.nhanVat?.familiars,scope=petCompanionScope(run);
+    // RC105: Ngự Quỷ, Luyện Thi, Khôi Lỗi, Cổ Trùng có Tín Nhiệm riêng ở nguLinhBanV1 (Bầu bạn). Linh thú, Ngự Thú đọc như trước.
+    const trust=f=>f.kind!=='thu'&&vktBan.valid(f)?vktBan.trust(vktBan.row(data,f,scope)):mongAnhTrust(run,data,f);
     return (Array.isArray(list)?list:[]).filter(f=>f && typeof f.id==='string').slice(0,512).map(f=>({
       id:f.id,template:String(f.template||''),kind:String(f.kind||''),name:String(vktPetName(f)),
-      realm:Number(f.realm)||0,bond:Number(f.bond)||0,trust:mongAnhTrust(run,data,f),
+      realm:Number(f.realm)||0,bond:Number(f.bond)||0,trust:trust(f),
       human:isPetHumanForm(f,data,run),young:vktYoungPet(f),gender:effectivePetGender(run,data,f),
       npcId:resolveSharedPetLink(run,data,f.id).npcId}));
   }
@@ -1546,7 +1564,7 @@
       }),
       registerArtPack:(id,tt)=>id===ART_PACK_ID ? activateArtPack(tt) : false,
       listSpecies:()=>Array.from(petAddonByKey.keys())});
-    const framework=Object.freeze({schema:FRAMEWORK_SCHEMA,version:'1.4.0',coreVersion:MOD_VERSION,
+    const framework=Object.freeze({schema:FRAMEWORK_SCHEMA,version:'1.5.0',coreVersion:MOD_VERSION,
       // RC103: lối vào nên dùng cho mod con mới; các hàm lẻ bên dưới giữ nguyên cho mod con cũ.
       registerMod:registerFrameworkMod,pets:frameworkPets,
       registerHubPage:registerFrameworkHubPage,listHubPages:listFrameworkHubPages,
@@ -1557,7 +1575,7 @@
       registerMenuEntry:registerFrameworkMenuEntry,listMenuEntries:listFrameworkMenuEntries,
       registerResidencePack:registerFrameworkResidencePack,listResidencePacks:listFrameworkResidencePacks,
       publishDualScene:publishFrameworkDualScene,
-      capabilities:Object.freeze(['child-registry','dual-narrative','species-vkt-addon-1','read-only-discovery','menu-entry','residence-narrative','hub-page','register-mod','read-pets','pet-gifts'])
+      capabilities:Object.freeze(['child-registry','dual-narrative','species-vkt-addon-1','read-only-discovery','menu-entry','residence-narrative','hub-page','register-mod','read-pets','pet-gifts','companion-trust'])
     });
     window.vktTienTaiFramework=framework;
     const frameworkQueue=Array.isArray(window.vktTienTaiFrameworkQueue)?window.vktTienTaiFrameworkQueue:[];
@@ -1929,6 +1947,10 @@
       nu:Object.freeze({lap:'ngan_giac_loc_nu_lap.webp',hug:'ngan_giac_loc_nu_hug.webp'}), // RC68: thêm Ôm
       nam:Object.freeze({lap:'ngan_giac_loc_nam_lap.webp',hug:'ngan_giac_loc_nam_hug.webp'}),
     }),
+    linh_mieu:Object.freeze({ // RC105
+      nam:Object.freeze({hug:'linh_mieu_nam_hug.webp',lap:'linh_mieu_nam_lap.webp'}),
+      nu:Object.freeze({hug:'linh_mieu_nu_hug.webp',lap:'linh_mieu_nu_lap.webp'}),
+    }),
     ngan_nguyet_lang:Object.freeze({
       nu:Object.freeze({lap:'ngan_nguyet_lang_nu_lap.webp',hug:'ngan_nguyet_lang_nu_hug.webp'}),
       nam:Object.freeze({hug:'ngan_nguyet_lang_nam_hug.webp',lap:'ngan_nguyet_lang_nam_lap.webp'}), // RC68
@@ -1955,10 +1977,9 @@
       nu:Object.freeze({hug:'cam_ly_nu_hug.webp',lap:'cam_ly_nu_lap.webp'}),
     }),
   });
-  // RC84: tranh đã khai tên nhưng chưa từng có trên kho ảnh (đo trong trình duyệt: 404). Nút Ôm/Gối đùi khóa và nói đúng lý do,
-  // cảnh xoa đầu/sờ đuôi vẫn chạy bằng lời kể. Có ảnh thì chỉ cần xóa dòng tương ứng.
-  const PET_ART_PENDING = Object.freeze(Object.fromEntries(['thu_xoa_dau','thu_so_duoi','nam_hug','nam_lap','nu_hug','nu_lap']
-    .map(k => ['kim_mao_thu_' + k + '.webp', 'Cảnh này chưa có tranh; tương tác vẫn có hiệu lực.'])));
+  // Tranh đã khai tên nhưng chưa có tệp: thêm 'tên.webp': 'lý do' vào đây thì nút Ôm/Gối đùi khóa và nói đúng lý do, cảnh khác vẫn chạy bằng lời kể.
+  // RC105: sáu tranh Kim Mao Thử đã có, danh sách đang trống.
+  const PET_ART_PENDING = Object.freeze({});
   function affectionArt(species,gender,kind,transformed) {
     if (!transformed || !['nam','nu'].includes(gender) || !['hug','lap'].includes(kind)) return null;
     // 1.9.45 Lite: same four Thiên Hồ scenes optimized to local WebP; scene keys and save stay unchanged.
@@ -2077,6 +2098,7 @@
   // Vẽ đúng một nhóm cho con đang chọn, kể cả khi có hàng trăm linh thú.
   // __PET_PAINT__
   // __PILL__
+  // __BAN__
   mountCreationPill=creationPill.controls;
   function createPetCarePanel(tt,mod,getState) {
     const box=document.createElement('div'),hint=document.createElement('div'),grid=document.createElement('div');
@@ -5034,28 +5056,32 @@
     // thay vì chèn button trực tiếp vào cây React của game như Alpha.5.
     const beastLauncher=document.createElement('button');
     beastLauncher.id='vkt-beast-20-entry';beastLauncher.type='button';
-    beastLauncher.textContent='🐉 Ngự thú';
-    beastLauncher.title='Mở bảng Ngự thú Tiên Duyên · hiện có Ly Long, sẽ mở rộng thêm loài';
     beastLauncher.style.cssText='pointer-events:auto;display:block;margin:4px 0 0 auto;min-height:30px;padding:5px 10px;border:1px solid #9b7560;background:#f1e7cf;color:#732d28;border-radius:5px;font:600 12px var(--ui-font,"Noto Serif"),"Noto Serif","Times New Roman",serif;cursor:pointer;box-shadow:0 2px 6px #51432c44';
     portal.append(launcher,beastLauncher,menu);
     // RC36: Compact controls in the existing native familiar portal.
     // Does NOT replace React tabs or launch narrative screens.
-    beastLauncher.textContent='🐾 Tương tác Ngự thú';
-    beastLauncher.title='Các nút trực tiếp trong Ngự Linh: vuốt ve, dạo chơi, tĩnh tọa';
+    const banTitle=()=>td120Text('🐾 Bầu bạn ngự linh','🐾 Companions','🐾 陪伴御灵');
+    beastLauncher.textContent=td120Text('🐾 Bầu bạn','🐾 Companions','🐾 陪伴'); // ngắn để nút không rớt dòng
+    beastLauncher.title=td120Text('Chọn một ngự linh để bầu bạn.','Choose a companion to spend time with.','选择一位御灵相伴。');
     const vkt36BeastBox=document.createElement('section');
     vkt36BeastBox.id='vkt36-beast-compact';vkt36BeastBox.hidden=true;
     vkt36BeastBox.style.cssText='pointer-events:auto;width:min(300px,calc(100vw - 18px));max-height:min(53vh,360px);overflow:auto;overscroll-behavior:contain;background:#f4ead5;border:1px solid #ab9077;border-radius:6px;padding:9px;box-shadow:0 6px 17px #241c1555;box-sizing:border-box';
-    const vkt36BeastTitle=document.createElement('strong');vkt36BeastTitle.textContent='Ngự thú · Tương tác nhanh';
-    const vkt36BeastSelect=document.createElement('select');vkt36BeastSelect.setAttribute('aria-label','Ngự thú đang sở hữu');
+    const vkt36BeastTitle=document.createElement('strong');
+    const vkt36BeastSelect=document.createElement('select');
     vkt36BeastSelect.style.cssText='display:block;margin:7px 0;width:100%;padding:6px;max-width:100%';
     const vkt36BeastStatus=document.createElement('p');vkt36BeastStatus.setAttribute('role','status');vkt36BeastStatus.style.cssText='margin:5px 0;font-size:12px;white-space:pre-wrap';
     const vkt36BeastButtons=document.createElement('div');vkt36BeastButtons.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px';
-    for(const [kind,label] of [['vuot_ve','Vuốt ve'],['dao_choi','Dạo chơi'],['tinh_toa','Tĩnh tọa'],['quan_sat','Quan sát']]){
-      const b=document.createElement('button');b.type='button';b.dataset.vkt36Beast=kind;
-      b.textContent=label;b.style.cssText='padding:7px 4px;min-height:36px;cursor:pointer;border:1px solid #9e8570;border-radius:4px;background:#e9dcc3;color:#542b24;white-space:normal';
+    for(let i=0;i<4;i++){
+      const b=document.createElement('button');b.type='button';
+      b.style.cssText='padding:7px 4px;min-height:36px;cursor:pointer;border:1px solid #9e8570;border-radius:4px;background:#e9dcc3;color:#542b24;white-space:normal';
       vkt36BeastButtons.append(b);
     }
-    const vkt36BeastNote=document.createElement('small');vkt36BeastNote.textContent='Mỗi cá thể 1 lượt/tháng. Ghi ký ức và tăng Tín Nhiệm trong mod, không giả lập Tri Giác gốc, không cộng tu vi/vật phẩm.';
+    const vkt36BeastNote=document.createElement('small');
+    const banStory=document.createElement('p');banStory.hidden=true;banStory.id='vkt-ban-story';
+    banStory.setAttribute('aria-live','polite');
+    banStory.style.cssText='white-space:pre-line;overflow-wrap:anywhere;margin:6px 0;line-height:1.5;font-size:14px;color:#522f20';
+    vkt36BeastStatus.style.overflowWrap='anywhere';
+    const banShow=text=>{banStory.textContent=text;banStory.hidden=!text;if(text)vkt36BeastBox.scrollTop=0;};
     // RC51: Tri giác riêng cho Ly Long (chỉ hiện khi chọn Ly Long).
     const vkt51Tg=document.createElement('div');vkt51Tg.id='vkt51-ly-long-tri-giac';vkt51Tg.hidden=true;vkt51Tg.style.cssText='margin:8px 0 4px;padding-top:7px;border-top:1px dashed #ab9077';
     const vkt51TgTitle=document.createElement('strong');vkt51TgTitle.textContent='Tri giác · Ly Long (Mộng Ảnh)';
@@ -5074,7 +5100,7 @@
     vkt52Opts.addEventListener('click',async(event)=>{
       const button=event.target.closest('button[data-vkt52-choice]');if(!button||vkt36BeastBusy)return;
       const run=getState()?.run,pet=vkt36BeastPets().find(p=>p.id===vkt36BeastSelect.value);
-      if(!pet||!run||run.tran)return;
+      if(pet?.kind!=='thu'||!run||run.tran)return;
       vkt36BeastBusy=true;vkt36BeastRefresh();
       try{const ok=await tt.game.modAction(MOD_ID,'ly_long_tam_su_rc52',{id:pet.id,template:pet.template,topic:button.dataset.vkt52Topic,choice:button.dataset.vkt52Choice,expectedSeed:run.seed,expectedKiep:run.kiep});
         if(!vktActionAccepted(ok))mod.ui?.toast?.('Game từ chối tâm sự.');
@@ -5099,7 +5125,7 @@
     vkt51TgButtons.addEventListener('click',async(event)=>{
       const button=event.target.closest('button[data-vkt51-tg]');if(!button||vkt36BeastBusy)return;
       const run=getState()?.run,pet=vkt36BeastPets().find(p=>p.id===vkt36BeastSelect.value);
-      if(!pet||!run||run.tran)return;
+      if(pet?.kind!=='thu'||!run||run.tran)return;
       const scene=LY_LONG_TRI_GIAC[button.dataset.vkt51Tg];
       vkt36BeastBusy=true;vkt36BeastRefresh();
       try{const ok=await tt.game.modAction(MOD_ID,'ly_long_tri_giac_rc51',{id:pet.id,template:pet.template,kind:button.dataset.vkt51Tg,expectedSeed:run.seed,expectedKiep:run.kiep});
@@ -5136,10 +5162,18 @@
     };
     const vkt77Act=async(action,extra,after)=>{
       const run=getState()?.run,pet=vkt36BeastPets().find(p=>p.id===vkt36BeastSelect.value);
-      if(!pet||!run||run.tran||vkt36BeastBusy)return;
+      if(pet?.kind!=='thu'||!run||run.tran||vkt36BeastBusy)return;
       vkt36BeastBusy=true;vkt36BeastRefresh();
-      try{const ok=await tt.game.modAction(MOD_ID,action,{id:pet.id,template:pet.template,expectedSeed:run.seed,expectedKiep:run.kiep,...extra});
-        if(!vktActionAccepted(ok))mod.ui?.toast?.('Game từ chối Mộng Ảnh.');else after?.(pet);
+      try{
+        const before=vktBan.snapshot(run,pet,1),scene=action==='mong_anh_tri_giac_rc77';
+        const key=scene?'mongAnhRc77':'mongAnhGenderV1';
+        const prev=run.modData?.[MOD_ID]?.[key]?.[pet.id],prior=prev?.scope===before.scope?(scene?prev.month:prev.gender):null;
+        await tt.game.modAction(MOD_ID,action,{id:pet.id,template:pet.template,expectedSeed:run.seed,expectedKiep:run.kiep,...extra});
+        const now=getState()?.run,entry=now?.modData?.[MOD_ID]?.[key]?.[pet.id];
+        if(before.scope!==petCompanionScope(now)||entry?.scope!==before.scope||vkt36BeastSelect.value!==pet.id)return;
+        if(scene?(prior===entry.month||entry.kind!==extra.kind):(prior===entry.gender||entry.gender!==extra.gender))return;
+        if(scene&&before.n&&mongAnhSpeciesOf(pet.template)!=='ly_long')banShow(vktBan.story(now,pet,before,entry.month));
+        after?.(pet);
       }catch(error){mod.ui?.toast?.('Chưa thực hiện được: '+String(error?.message||error).slice(0,120));}
       finally{vkt36BeastBusy=false;vkt36BeastRefresh();}
     };
@@ -5178,32 +5212,59 @@
       }
       return gi;
     };
-    vkt36BeastBox.append(vkt36BeastTitle,vkt36BeastSelect,vkt36BeastStatus,vkt36BeastButtons,vkt51Tg,vkt77,vkt36BeastNote);
+    vkt36BeastBox.append(vkt36BeastTitle,vkt36BeastSelect,vkt36BeastStatus,banStory,vkt36BeastButtons,vkt51Tg,vkt77,vkt36BeastNote);
     portal.append(vkt36BeastBox);
-    let vkt36BeastOpen=false,vkt36BeastBusy=false;
-    const vkt36BeastPets=()=>((getState()?.run?.nhanVat?.familiars)||[])
-      .filter(f=>f?.kind==='thu' && typeof f.id==='string' && f.id).slice(0,100);
+    let vkt36BeastOpen=false,vkt36BeastBusy=false,banList='',banView='',banFocus='';
+    const vkt36BeastPets=()=>((getState()?.run?.nhanVat?.familiars)||[]).filter(vktBan.valid);
+    const banMonth=run=>petCompanionMonth(tt.core?.['familiar/pet']||tt.core?.['familiar/index'],run);
+    const banId=(run,pet)=>JSON.stringify([petCompanionScope(run),pet?.kind,pet?.id,pet?.template]);
     function vkt36BeastRefresh(){
       if(!vkt36BeastOpen)return;
-      const pets=vkt36BeastPets(),old=vkt36BeastSelect.value;
-      const fingerprint=pets.map(p=>p.id+'|'+String(vktPetName(p))).join(';');
-      if(vkt36BeastSelect.dataset.fingerprint!==fingerprint){
-        vkt36BeastSelect.dataset.fingerprint=fingerprint;vkt36BeastSelect.replaceChildren();
-        for(const pet of pets){const o=document.createElement('option');o.value=pet.id;o.textContent=String(vktPetName(pet)).slice(0,70);vkt36BeastSelect.append(o);}
+      const pets=vkt36BeastPets(),old=vkt36BeastSelect.value,run=getState()?.run;
+      const scope=petCompanionScope(run),month=banMonth(run),data=run?.modData?.[MOD_ID];
+      const fingerprint=JSON.stringify([banTitle(),scope,pets.map(p=>[p.kind,p.id,p.template,vktPetName(p)])]);
+      if(banList!==fingerprint){
+        banList=fingerprint;vkt36BeastSelect.replaceChildren();
+        vkt36BeastTitle.textContent=banTitle();
+        vkt36BeastSelect.setAttribute('aria-label',td120Text('Chọn ngự linh','Choose a companion','选择御灵'));
+        vkt36BeastNote.textContent=td120Text('Mỗi cá thể 1 lượt/tháng, +2 Tín Nhiệm. Mốc 30, 60, 100 tặng linh thạch một lần mỗi loại trong mỗi kiếp.','Once per companion each month, +2 Trust. Spirit stones at 30, 60 and 100 once per kind per lifetime.','每位伙伴每月一次，信任 +2。每世每类在 30、60、100 点各获一次灵石。');
+        for(const [kind,info] of Object.entries(vktBan.book)){
+          const group=document.createElement('optgroup');group.label=td120Text(...info.label);
+          for(const p of pets)if(p.kind===kind){
+            const opt=document.createElement('option');opt.value=p.id;opt.textContent=String(vktPetName(p)).slice(0,70);
+            group.append(opt);
+          }
+          if(group.childElementCount)vkt36BeastSelect.append(group);
+        }
         if(pets.some(p=>p.id===old))vkt36BeastSelect.value=old;
+        vkt36BeastSelect.disabled=!pets.length;
       }
-      const pet=pets.find(p=>p.id===vkt36BeastSelect.value),run=getState()?.run;
-      const record=pet&&run?.modData?.[MOD_ID]?.beastCompanionRc36?.[pet.id];
-      const scope=petCompanionScope(run);
-      const month=petCompanionMonth(tt.core?.['familiar/pet']||tt.core?.['familiar/index'],run);
-      const valid=record?.scope===scope?record:null;
-      const used=valid?.month===month;
-      vkt36BeastStatus.textContent=!pet?'Chưa có Ngự thú được game xác nhận.':
-        `${vktPetName(pet)} · Tín Nhiệm ${Math.max(0,Math.min(100,Number(valid?.trust)||0))}/100`+
-        (month===null?' · Chưa có API tháng game':used?' · Đã tương tác trong tháng':' · Còn lượt tương tác');
-      for(const button of vkt36BeastButtons.children)button.disabled=vkt36BeastBusy||!pet||used||month===null||!!run?.tran;
-      const isLong=!!pet&&Object.prototype.hasOwnProperty.call(BEAST20_LY_LONG,String(pet.template));
+      const pet=pets.find(p=>p.id===vkt36BeastSelect.value),id=pet?.id,focus=banId(run,pet);
+      const valid=pet&&vktBan.row(data,pet,scope),used=valid?.month===month;
+      const species=pet?.kind==='thu'&&mongAnhSpeciesOf(pet.template);
+      const view=JSON.stringify([focus,month,Math.floor(run?.nam),!!run?.tran,!!run?.active,vkt36BeastBusy,
+        vktBan.trust(valid),used,pet&&vktPetName(pet),banTitle(),species&&mongAnhGender(run,data,pet,species),
+        ...['beastTrustV1','mongAnhRc77','lyLongTriGiacRc51','lyLongTamSuRc52'].map(k=>data?.[k]?.[id])]);
+      if(view===banView)return;
+      banView=view;
+      if(focus!==banFocus||!used&&month!==null&&banStory.dataset.month!==String(month)){
+        banFocus=focus;banShow('');banStory.dataset.month=String(month);
+      }
+      const reason=!pet?td120Text('Chưa có ngự linh phù hợp.','No eligible companions.','暂无可陪伴的御灵。'):
+        run.tran||run.active?td120Text('Hãy kết thúc sự kiện hoặc trận đấu trước.','Finish the event or battle first.','请先结束事件或战斗。'):
+        month===null?td120Text('Chưa xác định được tháng.','Current month unavailable.','无法确定当前月份。'):
+        used?td120Text('Đã bầu bạn trong tháng này.','Already spent time together this month.','本月已陪伴过。'):
+        vkt36BeastBusy?td120Text('Đang xử lý…','Working…','处理中…'):'';
+      vkt36BeastStatus.textContent=(pet?String(vktPetName(pet))+' · '+td120Text('Tín Nhiệm','Trust','信任')+' '+vktBan.trust(valid)+'/100 · ':'')+
+        (reason||td120Text('Còn 1 lượt','1 turn left','剩余 1 次'));
+      const choices=Object.entries(vktBan.book[pet?.kind||'thu'].acts);
+      Array.from(vkt36BeastButtons.children).forEach((button,i)=>{
+        const [key,act]=choices[i];button.dataset.vkt36Beast=key;button.textContent=td120Text(...act.label);
+        button.disabled=!!reason;button.title=reason;
+      });
+      const isLong=pet?.kind==='thu'&&Object.prototype.hasOwnProperty.call(BEAST20_LY_LONG,String(pet.template));
       vkt51Tg.hidden=!isLong;
+      if(pet?.kind!=='thu'){vkt77.hidden=true;return;}
       const mongGi=vkt77Refresh(pet,run,month);
       // Mộng Ảnh nam: ẩn 4 Tri giác nữ cũ (tranh nữ) để không dùng sai giới; giữ Tâm sự.
       vkt51TgButtons.hidden=isLong&&mongGi?.gender==='nam';
@@ -5226,18 +5287,25 @@
       }
     }
     vkt36BeastSelect.addEventListener('change',vkt36BeastRefresh);
-    vkt36BeastButtons.addEventListener('click',async(event)=>{
-      const button=event.target.closest('button[data-vkt36-beast]');if(!button||vkt36BeastBusy)return;
+    vkt36BeastButtons.addEventListener('click',event=>{
+      const button=event.target.closest('button[data-vkt36-beast]');
+      if(!button||button.disabled||!vkt36BeastOpen||vkt36BeastBusy)return;
       const run=getState()?.run,pet=vkt36BeastPets().find(p=>p.id===vkt36BeastSelect.value);
-      if(!pet||!run || run.tran)return;
-      const args={id:pet.id,template:pet.template,kind:button.dataset.vkt36Beast,
-        expectedSeed:run.seed,expectedKiep:run.kiep};
+      if(!pet||!run||run.tran||run.active||banFocus!==banId(run,pet)){vkt36BeastRefresh();return;}
+      const before=vktBan.snapshot(run,pet),month=banMonth(run),act=button.dataset.vkt36Beast;
+      if(month===null||before.month===month){vkt36BeastRefresh();return;}
+      const legacy=pet.kind==='thu',args={id:pet.id,template:pet.template,expectedSeed:run.seed,
+        expectedKiep:run.kiep,...(legacy?{kind:act}:{act})};
       vkt36BeastBusy=true;vkt36BeastRefresh();
-      try {const ok=await tt.game.modAction(MOD_ID,'ngu_thu_tuong_tac_rc36',args);
-        if(!vktActionAccepted(ok))mod.ui?.toast?.('Game từ chối tương tác Ngự thú.');
-        else mod.ui?.toast?.('Đã ghi tương tác Ngự thú vào Tín Nhiệm.');
-      }catch(error){mod.ui?.toast?.('Chưa tương tác được: '+String(error?.message||error).slice(0,120));}
-      finally{vkt36BeastBusy=false;vkt36BeastRefresh();}
+      let message='';
+      try{
+        tt.game.modAction(MOD_ID,legacy?'ngu_thu_tuong_tac_rc36':'ngu_linh_bau_ban',args);
+        message=vktBan.story(getState()?.run,pet,before,month,act);
+      }catch(_){}
+      finally{
+        vkt36BeastBusy=false;vkt36BeastRefresh();
+        if(banFocus===banId(run,pet))banShow(message||td120Text('Chưa ghi nhận lượt bầu bạn.','No companion turn recorded.','本次陪伴未记录。'));
+      }
     });
 
     // Alpha.20.7: native Dưỡng companion control. Game does not expose a
@@ -6260,7 +6328,7 @@
     if (identity.includes('thanh_ngoc_linh_xa') || identity.includes('thanh ngoc linh xa')
       || identity.includes('thanh_lan_giao') || identity.includes('thanh lan giao')) return 'thanh_ngoc_linh_xa';
     if (isFoxFamiliar(ctx || {}, familiar)) return 'thien_ho';
-    // RC92: dòng Linh Miêu của game (Mặc Ngọc → Tam Mệnh → Lục Mệnh → Cửu Mệnh Huyền Miêu) trước đây không được nhận loài nào. Chưa có tranh, lời kể và thưởng đã đủ.
+    // RC92: dòng Linh Miêu của game (Mặc Ngọc → Tam Mệnh → Lục Mệnh → Cửu Mệnh Huyền Miêu) trước đây không được nhận loài nào. RC105: đủ 15 tranh.
     if (/^enemy\.(?:[a-z_]*_)?(?:linh|huyen)_mieu$/.test(speciesTemplate)) return 'linh_mieu';
     // Existing addon claims take precedence; never hijack another mod's exact template registration.
     const addonSpecies = petAddonByTemplate.get(familiar.template);
@@ -6345,6 +6413,11 @@
       }
       // The non-gendered animal painting is also the safe fallback for unknown sex.
       return `ngan_giac_loc_thu_${action}.webp`;
+    }
+    if (scene?.species === 'linh_mieu') { // Chưa rõ giới tính ở dạng người thì để lời kể, không mượn tranh dạng mèo.
+      const form = !scene.transformed ? 'thu' : ['nam','nu'].includes(scene.gender) ? `hoa_hinh_${scene.gender}` : null;
+      const action = {head:'xoa_dau',ear:'so_tai',tail:'so_duoi'}[scene.kind];
+      return form && action ? `linh_mieu_${form}_${action}.webp` : null;
     }
     if (scene?.species === 'ngan_nguyet_lang') {
       const action = scene.kind === 'ear' ? 'so_tai' : scene.kind === 'tail' ? 'so_duoi' : 'xoa_dau';
@@ -7523,7 +7596,7 @@
       // Same-template mixed animal/human forms: do not overwrite the global .dai portrait
       // for the new three species (same rule as Ngân Nguyệt Lang).
       if (run.nhanVat.familiars.some((f) => f?.template === template
-          && ['ngan_nguyet_lang','bach_van_ho','xich_diem_cau','tam_bao_dieu','tu_dien_hau','thanh_nguu','hoa_nha','kim_mao_thu']
+          && ['ngan_nguyet_lang','linh_mieu','bach_van_ho','xich_diem_cau','tam_bao_dieu','tu_dien_hau','thanh_nguu','hoa_nha','kim_mao_thu']
             .includes(petArtSpecies({ content }, f))
           && (!isPetHumanForm(f, data, run) || data?.familiarVisualForms?.[f.id] === 'thu'))) continue;
       const pet = run.nhanVat.familiars.find((f) => f?.template === template);
@@ -7581,9 +7654,9 @@
       if (gender !== 'nam' && gender !== 'nu') return null;
       return `ngan_giac_loc_hoa_hinh_${gender}.webp`;
     }
-    if (species === 'ngan_nguyet_lang') {
+    if (species === 'ngan_nguyet_lang' || species === 'linh_mieu') {
       if (gender !== 'nam' && gender !== 'nu') return null;
-      return `ngan_nguyet_lang_hoa_hinh_${gender}.webp`;
+      return `${species}_hoa_hinh_${gender}.webp`;
     }
     if (species === 'thanh_dieu') {
       if (gender !== 'nam' && gender !== 'nu') return null;
@@ -11443,7 +11516,9 @@
           next={...next,beastTrustV1:{...all,[id]:{...prev,trust:Math.min(100,Math.max(0,Math.floor(Number(prev.trust)||0))+1)}}};
         }else{
           const all=beast20CopyObject(data.beastCompanionRc36),prev=all[id]?.scope===scope?beast20CopyObject(all[id]):{scope,month:-1,trust:0,history:[]};
-          next={...next,beastCompanionRc36:{...all,[id]:{...prev,trust:Math.min(100,Math.max(0,Math.floor(Number(prev.trust)||0))+1)}}};
+          const from=vktBan.trust(prev),to=Math.min(100,from+1);
+          const bonus=vktBan.reward(tt,ctx,h,pet,from,to);
+          next={...readModData(h),...bonus,mongAnhRc77:next.mongAnhRc77,beastCompanionRc36:{...all,[id]:{...prev,trust:to}}};
         }
         h.setData(next);
         appendJourney(h,ctx,'ngu_thu',`${String(vktPetName(pet)).slice(0,50)}: Mộng Ảnh · ${scene.label} · Tín Nhiệm ${Math.min(100,trust+1)}/100`.slice(0,145));
@@ -11483,31 +11558,8 @@
         appendJourney(h,ctx,'ngu_thu',`${String(vktPetName(pet)).slice(0,60)}: Tri giác · ${scene.label} · Tín Nhiệm ${next}/100`.slice(0,145));
         return 'khong_tick';
       });
-      mod.addAction('ngu_thu_tuong_tac_rc36',(ctx,args,h)=>{
-        const run=ctx?.run;
-        if(!run?.nhanVat || run.tran || run.active)userError(tt,'Hãy kết thúc sự kiện/chiến đấu trước.');
-        if(args?.expectedSeed!==run.seed || args?.expectedKiep!==run.kiep)
-          userError(tt,'Save hoặc kiếp đã thay đổi.');
-        const kinds={vuot_ve:'Vuốt ve',dao_choi:'Dạo chơi',tinh_toa:'Tĩnh tọa',quan_sat:'Quan sát'};
-        if(!Object.prototype.hasOwnProperty.call(kinds,args?.kind))userError(tt,'Hành động không hợp lệ.');
-        const pet=run.nhanVat.familiars?.find(f=>f?.kind==='thu' && f.id===args?.id && f.template===args?.template);
-        if(!pet)userError(tt,'Ngự thú không còn thuộc sở hữu hoặc đã đổi khuôn.');
-        const month=petCompanionMonth(petCore,run);
-        if(month===null)userError(tt,'Game không cung cấp API tháng.');
-        const data=readModData(h),scope=petCompanionScope(run);
-        const old=data.beastCompanionRc36 && typeof data.beastCompanionRc36==='object' && !Array.isArray(data.beastCompanionRc36)
-          ? data.beastCompanionRc36:{};
-        const previous=old[pet.id]?.scope===scope?old[pet.id]:{};
-        if(previous.month===month)userError(tt,'Ngự thú đã tương tác trong tháng.');
-        const trust=Math.min(100,Math.max(0,Math.floor(Number(previous.trust)||0))+2);
-        const name=String(vktPetName(pet)).slice(0,65);
-        const entry={month,year:Math.floor(Number(run.nam)||0),kind:args.kind,trust};
-        const history=Array.isArray(previous.history)?previous.history.slice(-7):[];
-        const record={scope,month,trust,history:[...history,entry]};
-        h.setData({...data,beastCompanionRc36:{...old,[pet.id]:record}});
-        appendJourney(h,ctx,'ngu_thu',`${name}: ${kinds[args.kind]} · Tín Nhiệm ${trust}/100`.slice(0,145));
-        return 'khong_tick';
-      });
+      mod.addAction('ngu_thu_tuong_tac_rc36',(ctx,args,h)=>vktBan.act(tt,ctx,args,h,petCore,true));
+      mod.addAction('ngu_linh_bau_ban',(ctx,args,h)=>vktBan.act(tt,ctx,args,h,petCore,false));
 
       mod.addAction('linh_thu_dong_hanh_1954',(ctx,args,h)=>{
         const run=ctx?.run;

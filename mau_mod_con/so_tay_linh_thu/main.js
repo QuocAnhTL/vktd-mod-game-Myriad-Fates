@@ -58,7 +58,7 @@ function dungTrang(el, tt) {
         if ((tt.state().run.modData?.[ID]?.ghi?.[p.id] ?? '') === o.value.trim()) tt.ui.toast('Đã lưu ghi chú.'); // modAction không trả kết quả: xem save đã đổi chưa
       } }, o, the('button', { textContent: 'Lưu' }));
       return the('div', { className: 'so-tay' }, the('b', { textContent: p.name }),
-        the('small', { textContent: `${p.kind === 'thu' ? 'Tín Nhiệm ' + p.trust : 'Thân thiết ' + p.bond}/100${p.human ? ' · đã hóa hình' : ''}${p.young ? ' · ấu thú' : ''}` }), mau);
+        the('small', { textContent: `${p.kind === 'linh_thu' ? 'Thân thiết ' + p.bond : 'Tín Nhiệm ' + p.trust}/100${p.human ? ' · đã hóa hình' : ''}${p.young ? ' · ấu thú' : ''}` }), mau);
     }) : [the('p', { textContent: 'Chưa có linh thú nào bên bạn.' })]));
   };
   ve();

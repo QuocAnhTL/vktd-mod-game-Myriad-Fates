@@ -6,7 +6,7 @@ assert.match(yaml,/version: 2\.0\.0-beta\.2-rc\.\d+/);
 assert.match(src,/vkt36SaveImage/);
 assert.match(src,/vkt36MountArtPanel/);
 assert.match(src,/vkt36ImageOf\('pet',familiar\.id\)/);
-assert.match(src,/beastLauncher\.textContent='🐾 Tương tác Ngự thú'/);
+assert.match(src,/beastLauncher\.textContent=td120Text\('🐾 Bầu bạn'/);
 assert.doesNotMatch(src,/\n      beast20OpenFromFamiliar\(mod\);\n/);
 // Game action must validate ownership, template, month, scope and cap without touching game state.
 const globals={window:{},console,Map,Set,Date};vm.runInNewContext(src,globals);

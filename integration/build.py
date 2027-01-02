@@ -17,7 +17,7 @@ for name, variable, marker in [
     assert source.count(marker)==1, 'Upstream loader changed: '+name
     source=source.replace(marker, 'capture(')
     if name=='base':
-        for tag,filename in [('  // __PET_PAINT__','tranh_ca_nhan'),('  // __PILL__','tao_hoa_dan')]:
+        for tag,filename in [('  // __PET_PAINT__','tranh_ca_nhan'),('  // __PILL__','tao_hoa_dan'),('  // __BAN__','ngu_linh_bau_ban')]:
             assert source.count(tag)==1
             source=source.replace(tag,(root/(filename+'.js.part')).read_text(encoding='utf-8'))
         source = source.replace('  capture({', "  readCustomNpcPortrait = id => vkt36ImageOf('npc', id);\n  capture({", 1)
@@ -29,6 +29,9 @@ for name, variable, marker in [
         stories = json.loads((root/'loi_ke_tuong_tac_moi.json').read_text(encoding='utf-8'))
         assert source.count('__VKT_PET_STORIES__') == 1
         source = source.replace('__VKT_PET_STORIES__', json.dumps(stories, ensure_ascii=False))
+        ban = json.loads((root/'loi_ke_ngu_linh.json').read_text(encoding='utf-8'))
+        assert source.count('__VKT_BAN_STORIES__') == 1
+        source = source.replace('__VKT_BAN_STORIES__', json.dumps(ban, ensure_ascii=False, separators=(',', ':')))
         anchor = '          // The HUD may clip a mod panel.'
         assert source.count(anchor) == 1, 'Tiên Tài panel mount changed'
         source = source.replace(anchor, '          installModuleShortcut(el, mod.ui, mod.options);\n          vkt36InstallArtShortcut(el, mod.ui);\n          installVkt39HubShortcut(el);\n' + anchor)

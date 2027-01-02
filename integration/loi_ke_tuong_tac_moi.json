@@ -202,5 +202,56 @@
       "curious": ["Bạn xếp tay thành bóng một đôi cánh trên vách. {ten} bay qua bay lại trước đèn, thử ghép bóng mình vào đó.", "You make a pair of wings on the wall with your hands. {ten} flies past the lamp again and again, trying to fit its shadow to yours.", "你用双手在墙上比出一对翅膀。{ten}在灯前来回飞，试着让自己的影子和它重合。"],
       "loyal": ["Bạn giả tiếng huýt gọi từ sau gốc tùng. {ten} chẳng hề mắc lừa, vẫn bay một vòng về đậu đúng vai bạn.", "You disguise your whistle behind a pine. Unfooled, {ten} circles once and lands on your shoulder as always.", "你躲在松树后换了个哨音。{ten}才不上当，绕了一圈，照旧落在你肩头。"]
     }
+  },
+  "teach": {
+    "label": ["Dạy dỗ", "Teach", "教导"],
+    "thu": {
+      "gentle": ["Bạn dạy cúi đầu chào khách. {ten} cúi thật khẽ, vừa đủ để con bướm trên đỉnh đầu khỏi giật mình.", "You teach a polite bow. {ten} dips just low enough to leave the butterfly on its head undisturbed.", "你教它向客人行礼。{ten}轻轻低头，连头顶的蝴蝶都没惊动。"],
+      "playful": ["Bạn gõ hai tiếng để dạy nhặt quả cầu. {ten} cố tình lăn cầu ra xa rồi gõ hai tiếng, mắt ngóng bạn đi nhặt.", "Two taps mean fetch. {ten} rolls the ball away, taps twice and waits for you to fetch it.", "你敲两下，示意捡球。{ten}故意把球滚远，也敲了两下，等着你去捡。"],
+      "proud": ["Bạn vạch đường vòng qua bãi sỏi. {ten} tìm ra lối ngắn hơn, ngoái đầu đợi bạn theo học.", "You trace a route around the gravel. {ten} finds a shortcut and looks back to see if you are taking notes.", "你画出绕过石滩的路线。{ten}找了条近路，回头等你跟着学。"],
+      "calm": ["Bạn dạy thở theo nhịp giọt nước rơi. Đến khi mưa tạnh, {ten} vẫn giữ đều nhịp ấy.", "You teach breathing in time with the dripping eaves. Long after the rain stops, {ten} keeps the same slow rhythm.", "你教它随檐下的滴水声吐纳。雨停了许久，{ten}的气息依旧平稳。"],
+      "curious": ["Bạn giấu hạt dẻ dưới một trong ba chiếc bát. {ten} tìm đúng ngay, rồi ghé mũi vào cả tay áo bạn.", "You hide a chestnut under one of three bowls. {ten} finds it at once, then noses into your sleeve as well.", "你把栗子藏在三只碗中的一只下面。{ten}一下就找对了，又把鼻子凑到你的袖口。"],
+      "loyal": ["Bạn dạy nhận tiếng sáo gọi về. Qua mấy rặng trúc, {ten} đã về bên bạn từ nốt đầu tiên.", "You teach a flute call for coming home. Even from beyond the bamboo groves, {ten} returns at the first note.", "你教它听笛声回家。隔着几片竹林，头一个音刚响，{ten}便回到了你身边。"]
+    },
+    "nguoi": {
+      "gentle": ["Bạn dạy cách mời trà bằng hai tay. {ten} xoay chén, để cành mai vẽ trên men hướng về phía khách.", "You teach how to offer tea with both hands. {ten} turns the cup so the painted plum branch faces the guest.", "你教它双手奉茶。{ten}轻轻转了转杯子，让釉上的梅枝朝向客人。"],
+      "playful": ["Bạn vừa dạy xong chữ nhất, {ten} đã viết thêm hai nét rồi cười hỏi hôm nay học được mấy chữ.", "You show how to write one. {ten} adds two more strokes and asks with a grin how many numbers that makes.", "你刚教完一个“一”字，{ten}又添了两横，笑问今天学了几个字。"],
+      "proud": ["Bạn thị phạm thế tay đón gió. {ten} nghiêng cổ tay bạn đi một chút, lá rụng liền nằm gọn trong lòng bàn tay.", "You demonstrate how to catch the wind. {ten} tilts your wrist a little and a falling leaf settles in your palm.", "你示范迎风的手势。{ten}把你的手腕稍稍一转，落叶便稳稳停在了掌心。"],
+      "calm": ["Bạn chỉ cách mài mực cho đều. {ten} thong thả xoay thỏi mực đến khi mặt nghiên in rõ bóng trăng.", "You show how to grind ink evenly. {ten} works the ink stick in slow circles until the moon shines in the inkstone.", "你教它匀力研墨。{ten}不紧不慢地画着圈，直到砚中映出一轮明月。"],
+      "curious": ["Bạn dạy thắt nút đồng tâm. {ten} tháo ra làm lại từ đầu bên kia, muốn biết hai đầu dây có nhớ đường về.", "You teach a knot of two hearts. {ten} unties it and starts at the other end to see if the cords remember the way.", "你教它打同心结。{ten}拆开，从另一头重新打起，想看看两根线是否还认得路。"],
+      "loyal": ["Bạn dạy đọc dấu sao để tìm đường. {ten} vẽ lại cả quãng núi từ bến đò về tới mái nhà hai người.", "You teach how to navigate by the stars. {ten} draws the whole mountain trail from the ferry to your shared home.", "你教它看星辨路。{ten}把从渡口翻山回到你们家门前的路一一画了出来。"]
+    },
+    "ho_thu": {
+      "gentle": ["Bạn dạy Bạch Hồ thổi tuyết thành hoa. {ten} giữ lại một bông trên chóp mũi, chờ bạn ngắm rồi mới thở ra.", "You teach the white fox to blow snow into blossoms. {ten} balances one on its nose until you have seen it, then exhales.", "你教白狐吹雪成花。{ten}把一朵留在鼻尖，等你看清了，才轻轻呼出一口气。"],
+      "playful": ["Bạn bảo lấy đuôi viết chữ sơn. {ten} vẽ hẳn một dãy núi trên tuyết, còn chừa con đường nhỏ cho bạn đi qua.", "You ask for the word mountain in tail strokes. {ten} draws a whole range in the snow, leaving a narrow pass for you.", "你让白狐用尾尖写个“山”字。{ten}在雪地上画了一整座山脉，还给你留了条小路。"],
+      "proud": ["Bạn dạy giấu dấu chân trên tuyết. {ten} quay lại từ bao giờ, đang dùng đuôi phủ nốt dấu giày của bạn.", "You teach how to hide tracks in snow. Somehow {ten} is already behind you, sweeping away the last of your boot prints.", "你教白狐踏雪无痕。{ten}不知何时已绕到你身后，正用尾巴扫去你最后一枚鞋印。"],
+      "calm": ["Bạn dạy gom sương bằng một hơi thở. Giữa hai tai {ten}, một vầng trăng nhỏ dần hiện trong làn hơi trắng.", "You teach how to gather mist in one breath. Between the ears of {ten}, a little moon slowly forms in the white vapor.", "你教白狐一息聚雾。{ten}双耳之间，白雾里渐渐浮出一弯小月亮。"],
+      "curious": ["Bạn vẽ chữ hồ trên tuyết. {ten} ngắm nghía hồi lâu rồi in bên cạnh một dấu chân, như hỏi chữ nào giống mình hơn.", "You write fox in the snow. {ten} studies it, then adds a paw print beside it, as if asking which looks more like a fox.", "你在雪上写了个“狐”字。{ten}端详半晌，在旁边印下一枚爪印，像在问哪个更像自己。"],
+      "loyal": ["Bạn dạy đốt một đốm hồ hỏa dẫn đường. {ten} thắp thêm một đốm phía sau, để lúc bạn quay về đường vẫn sáng.", "You teach the fox to light a wisp for the trail. {ten} leaves a second one behind to light your way back.", "你教白狐点起一簇狐火引路。{ten}又在身后留了一簇，好让你回头时也有光。"]
+    },
+    "ho_nguoi": {
+      "gentle": ["Bạn dạy cách gấp thư. {ten} khẽ rút một sợi lông đuôi trắng làm dấu, bảo người nhận mở ra sẽ thấy mùa đông.", "You teach how to fold a letter. {ten} tucks in a strand of white tail fur so the reader will find winter inside.", "你教白狐叠信。{ten}取了一根雪白的尾毛夹在里面，说收信人一展开就能看见冬天。"],
+      "playful": ["Bạn dạy phép giấu tai hồ ly. {ten} cố ý để lộ một bên, nghiêng đầu hỏi phần còn lại có phải học vào ngày mai.", "You teach how to conceal fox ears. {ten} leaves one in plain sight and asks if the other half of the lesson is tomorrow.", "你教白狐藏起狐耳。{ten}偏留着一只，歪头问另一半是不是明天才教。"],
+      "proud": ["Bạn dạy vẽ trăng bằng mực bạc. {ten} chỉ khoanh một quầng mây, chừa giấy trắng ở giữa, rồi trao bút mời bạn thử.", "You teach moon painting in silver ink. {ten} outlines a ring of clouds, leaves the paper bare at its heart and hands you the brush.", "你教白狐用银墨画月。{ten}只勾了一圈云，把中间的纸留白，递笔请你也试试。"],
+      "calm": ["Bạn dạy nghe tuyết rơi để định tâm. Qua một tuần trà, {ten} mở mắt, nhẹ giọng đếm đủ ba lần trúc ngoài hiên cúi xuống.", "You teach stillness by listening to snow. A cup of tea later, {ten} opens calm eyes and counts three bows of the bamboo outside.", "你教白狐听雪静心。一盏茶后，{ten}睁开眼，轻声说檐外的竹子一共低了三次头。"],
+      "curious": ["Bạn dạy chữ quy trong câu thơ cũ. {ten} chạm đầu bút vào nét cuối, hỏi chim về rừng thì trăng về đâu.", "You teach the word return in an old poem. Brush poised on the final stroke, {ten} asks where the moon returns when birds go home.", "你教白狐写古诗里的“归”字。{ten}把笔尖停在末笔，问鸟归林时，月亮归哪里。"],
+      "loyal": ["Bạn dạy gấp hạc giấy đưa tin. Con hạc đầu tiên của {ten} chỉ bay qua bàn, thả vào tay bạn hai chữ bình an.", "You teach paper cranes to carry letters. The first crane folded by {ten} flies just across the table to wish you peace.", "你教白狐折纸鹤传信。{ten}折的第一只只飞过了桌面，在你手中放下“平安”二字。"]
+    },
+    "vay_thu": {
+      "gentle": ["Bạn dạy đẩy một chiếc lá qua vòng lau. {ten} uốn mình thật nhẹ để giọt sương trên lá vẫn còn nguyên.", "You teach how to guide a leaf through a reed hoop. {ten} bends so gently that the dewdrop on the leaf stays whole.", "你教它把叶子推过苇环。{ten}轻轻一弯身，叶上的露珠还好端端的。"],
+      "playful": ["Bạn dạy vẽ một vòng tròn bằng đuôi. {ten} vẽ đến nửa chừng rồi hất nước, khép nửa vòng kia trên áo bạn.", "You teach a circle with the tip of a tail. Halfway round, {ten} splashes the other half onto your robe.", "你教它用尾尖画圆。{ten}画到一半，尾巴一扬，另一半便落在了你的衣襟上。"],
+      "proud": ["Bạn dạy cách lách qua ba cọng lau. {ten} lướt ngược trở ra, chẳng để một thân lau nào rung lên.", "You show a path between three reeds. {ten} glides back the other way without stirring a single stem.", "你教它穿过三根芦苇。{ten}反向游了回来，连一根苇秆都没碰动。"],
+      "calm": ["Bạn dạy thả lỏng theo dòng nước. {ten} khẽ đưa đuôi, để những vệt nắng lần lượt trôi qua từng lớp vảy.", "You teach how to yield to the current. {ten} sways its tail and lets bands of sunlight slip across its scales.", "你教它顺水放松。{ten}轻摆尾巴，任一道道日光从鳞片上流过。"],
+      "curious": ["Bạn dùng que trúc gõ nhịp trên mặt nước. {ten} thử đáp bằng đuôi ở chỗ nông, rồi lại thử ở chỗ sâu.", "You tap the water with a bamboo stick. {ten} answers with its tail in the shallows, then tries again in deeper water.", "你用竹枝敲水教节拍。{ten}先在浅水里用尾巴回应，又游到深处试了一回。"],
+      "loyal": ["Bạn dạy nhận dấu tay gọi về bờ. Dù đã khuất sau sen, {ten} vẫn rẽ nước trở lại ngay khi bạn giơ tay.", "You teach the sign for returning to shore. Hidden beyond the lotus leaves, {ten} turns back as soon as you raise a hand.", "你教它认回岸的手势。{ten}已游到荷叶后，你刚抬手，它便分水而归。"]
+    },
+    "canh_thu": {
+      "gentle": ["Bạn dạy dùng mỏ xếp cành khô. {ten} lót thêm một chiếc lông mềm vào chỗ cành cây còn xước.", "You show how to arrange twigs with a beak. {ten} tucks a soft feather over a rough spot in the wood.", "你教它用喙摆好枯枝。{ten}又在枝条扎人的地方垫上了一根软羽。"],
+      "playful": ["Bạn dạy gõ mỏ theo ba nhịp. {ten} cố tình bỏ nhịp cuối, chờ bạn cúi xuống mới gõ lên vành nón.", "You teach three taps of the beak. {ten} skips the last on purpose and waits for you to bend down to tap your hat.", "你教它用喙敲三下。{ten}故意少敲一下，等你低头才补在帽檐上。"],
+      "proud": ["Bạn chỉ cách nghiêng cánh đón gió. {ten} lượn trọn một vòng phía trên, thong thả làm mẫu lại cho bạn.", "You show how to bank a wing into the wind. {ten} circles overhead, slowly demonstrating the finer points for you.", "你教它侧翼迎风。{ten}在你头顶盘旋一周，慢悠悠地又给你示范了一遍。"],
+      "calm": ["Bạn dạy khép cánh khi đậu xuống. {ten} đáp êm đến nỗi giọt mưa cuối cành tùng mãi vẫn chưa rơi.", "You teach how to fold wings on landing. {ten} alights so softly that the last raindrop clings to the pine tip.", "你教它落下时收翅。{ten}落得极轻，松梢最后一滴雨迟迟没有落下。"],
+      "curious": ["Bạn dạy huýt một tiếng ngắn. {ten} thử nghiêng mỏ về từng vách đá, nghe xem núi nào đáp lời lâu nhất.", "You teach a short whistle. {ten} turns its beak toward each cliff to hear which mountain answers the longest.", "你教它吹一声短哨。{ten}把喙转向一面面石壁，听哪座山应得最久。"],
+      "loyal": ["Bạn dạy thả cành hoa từ trên cao. {ten} bay theo mãi, dùng cánh chắn gió cho đến khi hoa rơi vào tay bạn.", "You teach how to drop a flowering twig from above. {ten} follows it down, shielding it with a wing until it lands in your hand.", "你教它从高处放下花枝。{ten}一路跟着，用翅膀挡风，直到花枝落入你手里。"]
+    }
   }
 }

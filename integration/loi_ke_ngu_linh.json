@@ -1,0 +1,912 @@
+{
+  "thu": {
+    "label": [
+      "Ngự Thú",
+      "Beast",
+      "御兽"
+    ],
+    "acts": {
+      "vuot_ve": {
+        "label": [
+          "Vuốt ve",
+          "Pet",
+          "轻抚"
+        ],
+        "lines": [
+          [
+            "Bạn đặt tay bên tảng đá. {ten} chạm khẽ một cái rồi lui về chỗ cũ.",
+            "You rest a hand on the rock. {ten} brushes it once and retreats.",
+            "你把手搁在石上。{ten}轻轻碰了一下，又退回原处。"
+          ],
+          [
+            "Chiếc lá mắc trên lưng {ten}. Bạn gỡ lá, tiện tay vuốt đúng một lần.",
+            "A leaf clings to the back of {ten}. You pick it off with a single gentle stroke.",
+            "{ten}背上粘了片叶子。你摘下叶子，顺手轻抚了一下。"
+          ],
+          [
+            "Bạn vừa ngừng tay, {ten} đã xoay bên còn lại ra. Hóa ra phải vuốt cho đều.",
+            "As soon as you stop, {ten} turns around. Both sides deserve equal attention, apparently.",
+            "你刚停手，{ten}便转了个身。原来两边都得照顾到。"
+          ],
+          [
+            "Tay bạn còn lạnh vì sương. {ten} kiên nhẫn đợi đến lần vuốt thứ ba mới rùng mình.",
+            "Your fingers are cold with dew. {ten} politely waits until the third stroke to shiver.",
+            "你指尖还沾着寒露。{ten}忍到第三下才打了个哆嗦。"
+          ],
+          [
+            "Gió lay cửa suốt đêm. Dưới bàn tay bạn, {ten} ngủ ngon từ tiếng sấm đầu tiên.",
+            "Wind rattles the door all night. Under your hand, {ten} sleeps soundly from the first roll of thunder.",
+            "风吹门扉响了一夜。第一声雷过后，{ten}便在你掌下睡熟了。"
+          ],
+          [
+            "Hôm nay tay bạn hơi run. {ten} nằm yên cho bạn vuốt đến khi bàn tay ấy vững lại.",
+            "Your hand shakes today. {ten} stays still under your strokes until it steadies again.",
+            "今日你的手有些抖。{ten}安静地让你抚摸，直到那只手重新稳了下来。"
+          ]
+        ]
+      },
+      "dao_choi": {
+        "label": [
+          "Dạo chơi",
+          "Take a walk",
+          "散步"
+        ],
+        "lines": [
+          [
+            "Ra khỏi cổng, {ten} luôn giữ cách bạn một bóng cây. Đến cây cuối, cả hai cùng dừng.",
+            "Beyond the gate, {ten} keeps one tree behind you. At the last tree you both stop.",
+            "出了门，{ten}总与你隔着一棵树。走到最后一棵，你们都停了下来。"
+          ],
+          [
+            "Qua ngã rẽ, bạn giả vờ ngắm mây cho {ten} kịp theo. Mây hôm nay quả cũng đẹp.",
+            "At the fork you pretend to watch the clouds so {ten} can catch up. They really are lovely today.",
+            "到了岔路，你佯装看云，等{ten}跟上来。今日的云倒真好看。"
+          ],
+          [
+            "{ten} thuộc lối ra suối hơn bạn rồi. Riêng lối về thì cứ nhớ nhầm sang vườn quả.",
+            "{ten} knows the path to the brook better than you do. The way back somehow always leads to the orchard.",
+            "去溪边的路，{ten}比你还熟。只是一回去，就总记成了去果园的路。"
+          ],
+          [
+            "Bạn chọn đường rợp bóng, {ten} chọn đường đầy nắng. Hai lối gặp nhau dưới chân cầu.",
+            "You take the shady path and {ten} takes the sunny one. The paths meet at the foot of the bridge.",
+            "你走树荫下，{ten}走阳光里。两条小径在桥头相逢。"
+          ],
+          [
+            "Chỗ đường cũ sạt mất một khoảnh, {ten} đã đợi sẵn ở đầu lối vòng dễ đi nhất.",
+            "The old trail has crumbled away. {ten} is waiting at the start of the gentlest detour.",
+            "旧路塌了一截，{ten}早已在最好走的那条绕道口等你。"
+          ],
+          [
+            "Không hẹn mà cả hai cùng rẽ về cây mận già. {ten} vẫn nhớ hôm nay là ngày hoa nở.",
+            "Without a word you both turn toward the old plum tree. {ten} remembers the day it blooms.",
+            "不约而同，你们都拐向了老梅树。{ten}还记得今天是花开的日子。"
+          ]
+        ]
+      },
+      "tinh_toa": {
+        "label": [
+          "Tĩnh tọa",
+          "Meditate",
+          "静坐"
+        ],
+        "lines": [
+          [
+            "Bạn trải hai tấm đệm. {ten} chọn ngồi giữa, ngay trên nền gạch mát.",
+            "You set out two cushions. {ten} chooses the cool tiles between them.",
+            "你铺了两个蒲团。{ten}偏挑了正中间那块凉砖。"
+          ],
+          [
+            "Bạn khép mắt trước. Qua một tuần hương, tiếng động khe khẽ của {ten} cũng lắng dần.",
+            "You close your eyes first. By the time the incense burns down, even the rustling of {ten} has faded.",
+            "你先合上眼。一炷香后，{ten}那边的细响也渐渐平息。"
+          ],
+          [
+            "Cứ ba hơi thở của bạn, {ten} lại thở ra một hơi dài, đều như nhịp mõ.",
+            "For every three breaths you take, {ten} gives one long sigh, steady as a temple drum.",
+            "你每呼吸三次，{ten}便长长吐一口气，匀得像木鱼声。"
+          ],
+          [
+            "Một hạt dẻ rơi đánh cộp. Bạn và {ten} cùng mở mắt, rồi cùng vờ như chưa nghe thấy.",
+            "A chestnut drops with a knock. You and {ten} open your eyes together, then pretend you heard nothing.",
+            "一颗栗子啪嗒落地。你和{ten}同时睁眼，又一同装作没听见。"
+          ],
+          [
+            "Lúc bạn nhập định sâu nhất, {ten} lặng lẽ đổi chỗ, chắn luồng gió lùa qua cửa.",
+            "As you settle deep into meditation, {ten} quietly moves to block the draft from the door.",
+            "你入定正深时，{ten}悄悄换了个位置，替你挡住门缝里的风。"
+          ],
+          [
+            "Chưa kịp trải đệm, bạn đã nghe nhịp thở quen của {ten}. Nỗi bận lòng theo đó lắng xuống.",
+            "Even before you lay out the mat, the familiar breathing of {ten} eases your troubled mind.",
+            "蒲团还没铺开，你已听见{ten}熟悉的呼吸，心事也随之沉静下来。"
+          ]
+        ]
+      },
+      "quan_sat": {
+        "label": [
+          "Quan sát",
+          "Observe",
+          "观察"
+        ],
+        "lines": [
+          [
+            "Bạn quan sát {ten} qua khe trúc. Từ bên kia khe trúc, có kẻ cũng đang quan sát bạn.",
+            "You study {ten} through a gap in the bamboo. Someone on the other side is studying you too.",
+            "你隔着竹隙打量{ten}。竹隙那头，也有谁正打量着你。"
+          ],
+          [
+            "Mưa chưa rơi mà {ten} đã tìm mái hiên. Bạn thử tin một lần và giữ được áo khô.",
+            "Before a drop falls, {ten} finds shelter. You take the hint and keep your robe dry.",
+            "雨还没落，{ten}已寻好屋檐。你试着信了一回，果然没淋湿衣衫。"
+          ],
+          [
+            "Bạn để ý {ten} chỉ tránh những viên gạch sẫm màu. Hóa ra bên dưới có tổ kiến.",
+            "You notice that {ten} avoids only the darker bricks. An ant nest lies beneath them.",
+            "你发现{ten}专挑深色的砖绕开。原来砖下有个蚁窝。"
+          ],
+          [
+            "Trước khi nghỉ, {ten} luôn nhìn về phía đông. Hôm nay bạn nhìn theo và thấy sao mai.",
+            "Before resting, {ten} always looks east. Today you follow that gaze and find the morning star.",
+            "歇息前，{ten}总要朝东望一望。今日你循着望去，看见了启明星。"
+          ],
+          [
+            "Giữa bầy thú qua sông, bạn nhận ra {ten} chỉ nhờ một thoáng ngập ngừng trước con nước.",
+            "Among all the beasts crossing the river, you know {ten} by that little pause at the water's edge.",
+            "群兽渡河，你凭岸边那一瞬迟疑就认出了{ten}。"
+          ],
+          [
+            "Bạn cất sổ. Thói quen mới nhất của {ten} là chờ bạn ngắm xong mới chịu đi ngủ.",
+            "You put away your notebook. The latest habit of {ten} is waiting for you to finish watching before going to sleep.",
+            "你收起册子。{ten}最近添了个习惯，总要等你看够了才肯睡。"
+          ]
+        ]
+      }
+    },
+    "moments": {
+      "30": [
+        "Lần đầu tiên, {ten} qua cổng trước bạn. Đến bên kia, nó quay lại đợi.",
+        "For the first time, {ten} goes through the gate ahead of you. On the other side, your companion waits.",
+        "头一回，{ten}走在你前面出了门。到了门外，又回身等你。"
+      ],
+      "60": [
+        "Bạn lạc đường giữa màn sương. {ten} dẫn bạn về bến cũ, đi chậm vừa đủ để tiếng bước chân bạn không đứt quãng.",
+        "You lose the trail in fog. {ten} guides you to the old ferry, going just slowly enough that your footsteps never falter.",
+        "你在雾中迷了路。{ten}引你回到旧渡口，走得恰好让你的脚步声一路不断。"
+      ],
+      "100": [
+        "Năm xưa bạn từng để cổng mở, sợ {ten} nhớ rừng. Đến nay cổng vẫn mở. Đêm nào bên thềm cũng có hai cái bóng.",
+        "Years ago you left the gate open in case {ten} missed the forest. It still stands open. Every evening two shadows fall across the steps.",
+        "当年怕{ten}想念山林，你没关院门。如今门依旧开着。夜夜阶前都有两道影子。"
+      ]
+    }
+  },
+  "hon": {
+    "label": [
+      "Ngự Quỷ",
+      "Ghost",
+      "御鬼"
+    ],
+    "acts": {
+      "thap_huong": {
+        "label": [
+          "Thắp hương",
+          "Light incense",
+          "上香"
+        ],
+        "lines": [
+          [
+            "Bạn hỏi có thích hương trầm không. Khói trước mặt {ten} khẽ nghiêng sang bó hương quế.",
+            "You offer agarwood. The smoke before {ten} leans toward the cinnamon sticks instead.",
+            "你问可喜欢沉香。{ten}面前的轻烟悄悄偏向了那束桂香。"
+          ],
+          [
+            "Nén hương đầu cháy được một nửa, {ten} mới hiện ra ở phía bên kia làn khói.",
+            "Half the first stick has burned away when {ten} appears beyond the smoke.",
+            "头一炷香燃过半截，{ten}才在烟的另一头现身。"
+          ],
+          [
+            "Bạn định châm thêm một nén. {ten} lấy khói vẽ chữ “đủ” tròn trịa giữa không trung.",
+            "You reach for another stick. {ten} writes a very round “enough” in smoke.",
+            "你正要续香，{ten}便用烟在空中写了个圆滚滚的“够”字。"
+          ],
+          [
+            "Khói hương uốn thành mái ngói cong. {ten} bảo góc ấy xưa kia có đôi chim én.",
+            "Smoke curls into a tiled roof. {ten} recalls two swallows that lived under those eaves.",
+            "香烟绕成弯弯的瓦檐。{ten}说，那一角从前住着一双燕子。"
+          ],
+          [
+            "Lần này {ten} tự nhóm đốm lửa xanh. Bạn che gió, cả hai cùng đợi hương bén.",
+            "This time {ten} kindles a blue flame. You shield it from the wind until the incense catches.",
+            "这回{ten}自己点起一星青火。你挡着风，一同等那炷香燃起来。"
+          ],
+          [
+            "Mùi hương gợi bạn nhớ bếp nhà. {ten} ngồi lại nghe, dù nén hương đã tàn từ lâu.",
+            "The scent brings back your kitchen at home. Long after the incense dies out, {ten} stays to listen.",
+            "香气让你想起故乡的灶台。香早已尽了，{ten}还坐着听你讲。"
+          ]
+        ]
+      },
+      "nghe_ke": {
+        "label": [
+          "Nghe chuyện xưa",
+          "Listen to old tales",
+          "听往事"
+        ],
+        "lines": [
+          [
+            "{ten} kể về một giếng nước, đến tên làng thì ngừng. Bạn rót trà, không hỏi thêm.",
+            "{ten} tells you of a well but stops at the village name. You pour tea and let the silence rest.",
+            "{ten}讲起一口井，说到村名却停了。你斟了茶，没有追问。"
+          ],
+          [
+            "Bạn nghe {ten} kể giá bánh năm xưa. Một đồng mua được hai cái, nếu quen bà bán bánh.",
+            "{ten} recalls the price of cakes. One coin bought two, if you knew the baker.",
+            "你听{ten}说起从前的饼价。一文钱能买两个，前提是认得卖饼的婆婆。"
+          ],
+          [
+            "Đến chỗ người bán dù gặp mưa, {ten} đã cười trước cả khi kể hết câu.",
+            "When the umbrella seller gets caught in the rain, {ten} laughs before finishing the sentence.",
+            "讲到卖伞人淋了雨，{ten}话没说完就先笑了。"
+          ],
+          [
+            "Bạn đoán trúng đoạn sau. {ten} ngẫm nghĩ rồi thú nhận đã kể chuyện này ba lần.",
+            "You guess what happens next. After some thought, {ten} admits this is the third telling.",
+            "你猜中了下文。{ten}想了想，承认这故事已经讲了三回。"
+          ],
+          [
+            "Bạn đọc tên làng tìm được trên bản đồ cũ. {ten} sửa giọng bạn cho đúng âm quê.",
+            "You read a village name from an old map. {ten} teaches you how the locals say it.",
+            "你念出旧地图上的村名。{ten}一字一字教你读出家乡的口音。"
+          ],
+          [
+            "Chuyện xưa kể đến ngày hai người gặp nhau. {ten} nhường bạn kể nốt, rồi chăm chú lắng nghe.",
+            "The tale reaches the day you met. {ten} lets you finish it and listens closely.",
+            "往事讲到了你们相遇的那天。{ten}请你接着讲，自己听得格外认真。"
+          ]
+        ]
+      },
+      "tung_kinh": {
+        "label": [
+          "Tụng kinh",
+          "Chant a sutra",
+          "诵经"
+        ],
+        "lines": [
+          [
+            "Bạn đọc thật khẽ. {ten} ở ngoài rèm, chỉ bóng in trên giấy là ngồi gần hơn chút.",
+            "You chant softly. {ten} stays outside the curtain. Only a shadow draws nearer on the paper.",
+            "你轻声念经。{ten}仍在帘外，只有映在纸上的影子近了些。"
+          ],
+          [
+            "Đọc đến câu nguyện bình an, bạn nghe {ten} lặp lại hai tiếng cuối.",
+            "At the prayer for peace, you hear {ten} echo the last two words.",
+            "念到愿众生平安时，你听见{ten}轻轻跟了最后两个字。"
+          ],
+          [
+            "Bạn lật nhầm hai trang. Một ngọn gió nhỏ từ chỗ {ten} ân cần lật lại một trang.",
+            "You turn two pages at once. A courteous breeze from {ten} turns one back.",
+            "你多翻了一页。{ten}那边吹来一缕小风，殷勤地替你翻了回去。"
+          ],
+          [
+            "Mỗi khi bạn nghỉ lấy hơi, {ten} nối câu vừa đọc bằng một tiếng ngân dài.",
+            "Whenever you pause for breath, {ten} carries the verse on a long humming note.",
+            "每逢你停下来换气，{ten}便把那一句接成长长的吟声。"
+          ],
+          [
+            "Bạn khản giọng giữa chừng. {ten} tụng nốt phần còn lại, giữ nguyên nhịp chậm của bạn.",
+            "Your voice gives out halfway through. {ten} finishes the sutra at your unhurried pace.",
+            "才念一半你就哑了嗓子。{ten}照着你慢悠悠的调子，把余下的经文念完。"
+          ],
+          [
+            "Kinh đã hết, {ten} xin thêm một lời cầu an. Lần này lời ấy dành cho bạn.",
+            "The sutra ends. {ten} asks for one more blessing, this time for you.",
+            "经文念完，{ten}又求了一句平安。这次，求的是你的平安。"
+          ]
+        ]
+      },
+      "tha_den": {
+        "label": [
+          "Thả hoa đăng",
+          "Float a lantern",
+          "放花灯"
+        ],
+        "lines": [
+          [
+            "Bạn thả đèn gần bờ. {ten} dõi theo đến khi ánh nến nhỏ bằng hạt đậu.",
+            "You set a lantern by the bank. {ten} watches until the flame is the size of a bean.",
+            "你在岸边放下花灯。{ten}一直望着，直到烛光小如豆粒。"
+          ],
+          [
+            "Bạn chừa trống chỗ đề tên. {ten} ngắm mảnh giấy trắng một lát rồi khẽ gật đầu.",
+            "You leave the name blank. {ten} studies the bare paper for a moment and nods.",
+            "你把落款处留白。{ten}望着那片空白，轻轻点了点头。"
+          ],
+          [
+            "Chiếc đèn cứ quay vòng trong vũng nước. {ten} bảo chắc nó cũng thích nghe chuyện.",
+            "The lantern keeps circling in an eddy. Perhaps it likes stories too, says {ten}.",
+            "花灯在水湾里打转。{ten}说，想来它也爱听故事。"
+          ],
+          [
+            "Bạn gấp sen giấy lệch một cánh. {ten} chọn ngay bông ấy vì ở xa vẫn nhận ra.",
+            "One petal of your paper lotus is crooked. {ten} picks it out so it will be easy to spot from afar.",
+            "你折的纸莲歪了一瓣。{ten}偏挑了这朵，说离得再远也认得。"
+          ],
+          [
+            "Đèn qua khúc quanh. {ten} không nhìn theo nữa, quay sang soi đường về cho bạn.",
+            "The lantern rounds the bend. {ten} turns away to light your path home.",
+            "花灯转过河弯。{ten}没再追望，转身替你照亮了归路。"
+          ],
+          [
+            "Bạn quên mang lửa. {ten} thắp sáng cả hai đèn bằng chút ánh sáng vẫn để dành cho đêm hội.",
+            "You forgot the tinder. {ten} lights both lanterns with a glow saved for the festival.",
+            "你忘带火折子。{ten}用留给灯节的那点微光，点亮了两盏灯。"
+          ]
+        ]
+      }
+    },
+    "moments": {
+      "30": [
+        "Đêm đầu tháng, {ten} gõ ba tiếng lên cửa sổ. Bạn gõ đáp ba tiếng. Từ đó khách đến nhà đã có cách báo tin.",
+        "On the first night of the month, {ten} taps three times on the window. You tap three times in reply. Now your guest has a way to announce a visit.",
+        "月初的夜里，{ten}在窗上轻叩三声。你也回了三声。从此来客有了报信的暗号。"
+      ],
+      "60": [
+        "{ten} nhớ ra nửa bài đồng dao. Bạn chạy khắp chợ hỏi cho được nửa sau. Hát thử mới hay hai vùng chẳng giống nhau câu nào.",
+        "{ten} remembers half a nursery rhyme. You search the market for the rest. Singing it together reveals that the two villages shared not a single line.",
+        "{ten}记起了半首童谣。你跑遍集市问回后半首。一唱才知，两地竟没一句相同。"
+      ],
+      "100": [
+        "Bên sông, {ten} viết hai chữ “quê nhà” lên đèn. Bạn hỏi đèn sẽ trôi về đâu. Một ngón tay trong suốt chỉ về ô cửa còn sáng bên kia vườn.",
+        "By the river, {ten} writes “home” on a lantern. You ask where it will drift. A translucent finger points to the lit window across the garden.",
+        "河畔，{ten}在灯上写下“故乡”二字。你问灯要漂往何处。一根透明的手指，指向花园那头亮着灯的窗。"
+      ]
+    }
+  },
+  "thi": {
+    "label": [
+      "Luyện Thi",
+      "Revenant",
+      "炼尸"
+    ],
+    "acts": {
+      "lau_bui": {
+        "label": [
+          "Lau bụi",
+          "Dust off",
+          "拂尘"
+        ],
+        "lines": [
+          [
+            "Bạn giơ khăn lên hỏi ý. {ten} khẽ nghiêng vai về phía có bụi.",
+            "You hold up the cloth and wait. {ten} tips a dusty shoulder toward you.",
+            "你举起布巾询问。{ten}把沾灰的那边肩膀微微侧了过来。"
+          ],
+          [
+            "Bạn phủi sạch bụi đường, riêng cánh hoa trên vạt áo thì {ten} muốn giữ.",
+            "You brush away the road dust. {ten} wants to keep the petal on the hem.",
+            "你拂去一路风尘，衣角的那片花瓣，{ten}却想留着。"
+          ],
+          [
+            "Khăn còn chưa vắt ráo, {ten} đã quay sẵn lưng về phía bạn.",
+            "You have yet to wring out the cloth and {ten} has already turned around for you.",
+            "布巾还没拧干，{ten}已经背过身来等你了。"
+          ],
+          [
+            "Lau sạch lớp bụi, bạn nhận ra trên áo {ten} có thêu một con cá chép đang nhảy.",
+            "As the dust clears, you discover a leaping carp embroidered on the robe of {ten}.",
+            "拭去尘土，你才发现{ten}的衣上绣着一尾跃起的鲤鱼。"
+          ],
+          [
+            "Lau bụi xong, bạn thấy {ten} đã lặng lẽ đẩy đôi giày lấm đất của bạn đến cạnh chậu.",
+            "As you finish dusting, you find that {ten} has quietly nudged your muddy shoes beside the basin.",
+            "拂完尘，你发现{ten}已悄悄把你的泥鞋推到水盆边。"
+          ],
+          [
+            "Ngày giỗ làng, {ten} chọn chiếc khăn trắng nhất. Bạn lau cả tấm biển cũ hai người mang về.",
+            "On the village day of remembrance, {ten} picks the whitest cloth. You clean the old village sign you brought back together.",
+            "村里祭祖这天，{ten}挑了最白的巾子。你把一同带回来的旧村牌也擦净了。"
+          ]
+        ]
+      },
+      "chinh_phu": {
+        "label": [
+          "Chỉnh phù",
+          "Adjust talisman",
+          "理符"
+        ],
+        "lines": [
+          [
+            "Bạn chỉ vào góc phù bị quăn. {ten} đứng yên cho bạn vuốt phẳng mép giấy.",
+            "You point to the curled corner of the charm. {ten} stands still while you smooth it.",
+            "你指了指符纸卷起的一角。{ten}站定，让你把纸边抚平。"
+          ],
+          [
+            "Bạn thử dịch lá phù sang trái. {ten} nhìn thẳng được rồi, bèn gật đầu.",
+            "You shift the charm left. Able to see straight ahead again, {ten} nods.",
+            "你把符纸往左挪了挪。眼前敞亮了，{ten}便点点头。"
+          ],
+          [
+            "{ten} đã quen cúi xuống vừa tầm tay bạn. Hôm nay bạn lại quên mang hồ dán.",
+            "{ten} has learned to stoop just within reach. Today you forgot the paste.",
+            "{ten}已习惯低到你伸手可及的高度。今日你倒忘了带浆糊。"
+          ],
+          [
+            "Bạn ép lá phù bằng cuốn sách cũ. {ten} cứ nhìn vào trang có vẽ thuyền buồm.",
+            "You press the charm flat in an old book. {ten} keeps looking at a drawing of a sailboat.",
+            "你用旧书压平符纸。{ten}的目光一直停在画着帆船的那页。"
+          ],
+          [
+            "Gió thổi bay lá phù cũ. {ten} chặn lại giúp bạn, trên giấy còn nét chữ thuở bạn mới học.",
+            "Wind takes the old charm. {ten} catches it for you. It still bears your first clumsy strokes.",
+            "风卷走旧符，{ten}替你拦了下来。纸上还留着你初学时稚拙的笔迹。"
+          ],
+          [
+            "Phù mới đã ngay ngắn. {ten} chờ bạn chỉnh nốt cổ áo của chính mình, cũng lệch từ sáng.",
+            "The new charm sits straight. {ten} waits for you to fix your own collar, crooked since morning.",
+            "新符端正了。{ten}等着你理好自己的衣领，它从早上就歪着呢。"
+          ]
+        ]
+      },
+      "va_ao": {
+        "label": [
+          "Vá áo",
+          "Mend clothes",
+          "补衣"
+        ],
+        "lines": [
+          [
+            "Bạn bày mấy mảnh vải lên bàn. {ten} chọn màu chàm đã bạc nắng.",
+            "You lay out scraps of cloth. {ten} chooses the sun-faded indigo.",
+            "你在桌上摊开几块布头。{ten}选中了晒得发白的靛蓝布。"
+          ],
+          [
+            "Bạn khâu chậm để khỏi nhầm nếp. {ten} chăm chú dõi theo đầu kim sáng.",
+            "You sew slowly to keep the folds straight. {ten} follows the glint of the needle.",
+            "你怕缝错衣褶，落针很慢。{ten}专注地望着那一点针光。"
+          ],
+          [
+            "Chỉ vừa hết, {ten} đã đẩy cuộn cùng màu qua. Bạn đỡ phải xỏ nhầm chỉ đỏ lần nữa.",
+            "As your thread runs out, {ten} slides a matching spool over. No more red stitches by mistake.",
+            "线刚用完，{ten}就推来一卷同色的。你总算没再穿错红线。"
+          ],
+          [
+            "Bạn vá chỗ rách thành hình quả đào. {ten} ngắm rất lâu, có lẽ vẫn tưởng là củ cải.",
+            "You shape the patch into a peach. After a long look, {ten} may still think it is a turnip.",
+            "你把补丁缝成桃子。{ten}看了半晌，大概还当它是个萝卜。"
+          ],
+          [
+            "Từ mảnh vải vá áo cho {ten}, bạn may thêm túi thơm cho mình. Hai đường chỉ sóng đôi.",
+            "With cloth left from mending the coat of {ten}, you make yourself a sachet. Two matching seams.",
+            "给{ten}补衣剩下的布，你给自己缝了个香囊。两道针脚正好一对。"
+          ],
+          [
+            "Bạn thêu lại bông hoa theo nét vẽ của {ten}. Hóa ra đó là hoa ven đường về làng.",
+            "You stitch a flower from a sketch by {ten}. It once grew along the road back to the village.",
+            "你照着{ten}的画样绣回那朵花。原来那是回村路边开的花。"
+          ]
+        ]
+      },
+      "tap_buoc": {
+        "label": [
+          "Tập bước",
+          "Practice steps",
+          "练步"
+        ],
+        "lines": [
+          [
+            "Bạn đặt một viên sỏi làm đích. {ten} đi đến đó rồi dừng, vừa đúng một bước.",
+            "You set a pebble as a goal. {ten} reaches it and stops, exactly one step away.",
+            "你放下小石子作记号。{ten}走到那里停住，恰好一步。"
+          ],
+          [
+            "Bậc cửa hơi cao. Bạn kê tấm ván, {ten} thử đi qua hai lần.",
+            "The sill is high. You lay down a plank and {ten} tries the crossing twice.",
+            "门槛略高。你垫了块木板，{ten}试着走了两趟。"
+          ],
+          [
+            "Bạn gõ nhịp lên lan can. {ten} bước đúng nhịp, kể cả lúc bạn gõ nhầm.",
+            "You tap time on the rail. {ten} keeps perfect pace, even when you miss a beat.",
+            "你敲着栏杆打拍子。{ten}步步合拍，连你敲错的那下也没落下。"
+          ],
+          [
+            "Đến khúc rẽ thứ ba, {ten} tự tránh vũng nước. Bạn mừng quá nên giẫm ngay vào đó.",
+            "At the third turn, {ten} avoids a puddle unaided. Delighted, you step right into it.",
+            "第三个弯，{ten}自己绕开了水洼。你一高兴，倒一脚踩了进去。"
+          ],
+          [
+            "Hôm nay chân bạn đau. {ten} đi từng bước ngắn, thỉnh thoảng dừng lại ngắm cảnh cùng bạn.",
+            "Your foot aches today. {ten} takes small steps and often pauses to admire the view with you.",
+            "今日你脚疼。{ten}把步子放小了，时不时停下陪你看风景。"
+          ],
+          [
+            "Trăng lên, {ten} dẫn bạn đi một vòng sân theo điệu múa hội làng còn nhớ.",
+            "As the moon rises, {ten} leads you around the yard in a half-remembered festival dance.",
+            "月亮升起，{ten}凭着记忆里的乡间舞步，领你绕了院子一圈。"
+          ]
+        ]
+      }
+    },
+    "moments": {
+      "30": [
+        "Bạn quên lấy tấm ván kê cửa. Khi quay lại, bạn thấy {ten} đã qua được bên này. Tấm ván nằm gọn sát tường.",
+        "You forget the plank at the door. When you turn back, {ten} has already crossed. The plank rests neatly against the wall.",
+        "你忘了拿垫门槛的木板。回头时，{ten}已经过来了。木板也靠墙放得好好的。"
+      ],
+      "60": [
+        "Mưa thấm qua mái quán bỏ hoang. {ten} tìm đúng chỗ khô nhất cho bạn ngồi. Đến lúc ấy bạn mới hiểu nơi này từng rất đỗi thân quen.",
+        "Rain seeps through the roof of an empty inn. {ten} finds the driest seat for you. Only then do you realize how familiar this place once was.",
+        "雨从荒店的屋顶渗下来。{ten}为你找到了最干爽的座位。你这才明白，这地方曾经多么熟悉。"
+      ],
+      "100": [
+        "Bạn hỏi hôm nay muốn đi đâu. {ten} vạch trên đất con đường dài qua mấy ngọn đồi. Ở cuối đường có một mái nhà và hai hàng dấu chân đi về.",
+        "You ask where to go today. {ten} traces a long road over the hills in the dust. At its end are a roof and two trails of footprints leading home.",
+        "你问今天想去哪儿。{ten}在地上画了一条翻过几座山的长路。路尽头有一间屋，两行归家的足迹。"
+      ]
+    }
+  },
+  "khoi_loi": {
+    "label": [
+      "Khôi Lỗi",
+      "Puppet",
+      "傀儡"
+    ],
+    "acts": {
+      "tra_dau": {
+        "label": [
+          "Tra dầu khớp",
+          "Oil joints",
+          "润滑关节"
+        ],
+        "lines": [
+          [
+            "Một giọt dầu rơi vào khớp. {ten} cử động thử, tiếng cót két ngắn đi một nửa.",
+            "A drop of oil sinks into the joint. {ten} tries it out. The squeak is half as long.",
+            "一滴油落进关节。{ten}试着动了动，吱呀声短了一半。"
+          ],
+          [
+            "Bạn mở nắp bình dầu. {ten} nghiêng mình, soi bóng trên nắp đồng.",
+            "You open the oil flask. {ten} leans in to study a reflection in the brass cap.",
+            "你拧开油壶。{ten}俯下身，打量铜盖上的倒影。"
+          ],
+          [
+            "Bạn nghe tiếng lách cách quen thuộc. {ten} mang cả bình lẫn khăn đến rồi.",
+            "You hear a familiar clatter. {ten} has brought both flask and cloth.",
+            "熟悉的咔嗒声响了。{ten}把油壶和布巾都带来了。"
+          ],
+          [
+            "Khớp vừa trơn, {ten} thử xoay một vòng. Bạn vội dời ấm trà sang chỗ khác.",
+            "The joint turns freely. As {ten} tries a full spin, you hastily move the teapot.",
+            "关节一顺，{ten}便试着转了一圈。你赶忙挪开茶壶。"
+          ],
+          [
+            "Bạn để sót một khớp nhỏ. {ten} gõ hai tiếng đúng nhịp bạn vẫn dùng để gọi cửa.",
+            "You miss a little joint. {ten} taps twice, just the way you knock on the door.",
+            "你漏了一个小关节。{ten}轻敲两下，正是你平日敲门的节奏。"
+          ],
+          [
+            "Còn đúng một giọt dầu. {ten} nhường cho bản lề cửa phòng bạn, thứ hay đánh thức bạn lúc gần sáng.",
+            "One drop remains. {ten} saves it for the hinge that wakes you before dawn.",
+            "只剩一滴油了。{ten}把它留给了总在拂晓吵醒你的门轴。"
+          ]
+        ]
+      },
+      "khac_van": {
+        "label": [
+          "Khắc lại trận văn",
+          "Retrace array lines",
+          "重刻阵纹"
+        ],
+        "lines": [
+          [
+            "Bạn khắc thử một nét ngắn. Trên mình {ten} sáng lên một chấm nhỏ như sao.",
+            "You carve a short line. A speck of starlight appears on {ten}.",
+            "你试刻了一小笔。{ten}身上亮起一点星光。"
+          ],
+          [
+            "Mạt gỗ rơi xuống giấy. {ten} đứng im đến khi bạn đặt dao khắc xuống.",
+            "Shavings fall onto the paper. {ten} stays still until you set down the graver.",
+            "木屑落在纸上。直到你放下刻刀，{ten}才动了动。"
+          ],
+          [
+            "Bạn khắc đến đâu, {ten} thắp sáng đến đó. Đêm nay đỡ tốn một ngọn đèn.",
+            "{ten} lights each line as you carve it. One less lamp to burn tonight.",
+            "你刻到哪儿，{ten}就亮到哪儿。今晚省了一盏灯。"
+          ],
+          [
+            "Bạn nối lại đường vân cũ. {ten} rung lên, làm mạt gỗ xếp thành một vòng tròn.",
+            "You reconnect the old lines. A tremor from {ten} sends the shavings into a circle.",
+            "你接好旧纹。{ten}轻轻一震，木屑恰好围成一圈。"
+          ],
+          [
+            "Trận văn vừa khép kín, {ten} chiếu lên vách bóng cành mai bạn từng vẽ bên lề bản thảo.",
+            "As the lines meet, {ten} casts on the wall the plum branch you once drew in a margin.",
+            "阵纹刚合拢，{ten}就在墙上投出了你曾随手画在页边的梅枝。"
+          ],
+          [
+            "Bạn khắc chậm vì mắt mỏi. {ten} tự xoay theo ánh chiều, giữ từng đường nét thật rõ.",
+            "Your tired eyes slow you down. {ten} turns with the evening light to keep each line in view.",
+            "你眼酸，刻得慢了。{ten}随着斜阳转动，让每道纹路都清清楚楚。"
+          ]
+        ]
+      },
+      "day_viec": {
+        "label": [
+          "Dạy việc nhỏ",
+          "Teach a task",
+          "教小事"
+        ],
+        "lines": [
+          [
+            "Bạn chỉ cách xếp chén. {ten} xếp rất thẳng, cả những chiếc đang đựng trà.",
+            "You demonstrate how to line up cups. {ten} lines up every one, even those still full of tea.",
+            "你教排茶盏。{ten}排得笔直，连盛着茶的也排了进去。"
+          ],
+          [
+            "Bạn gấp một con hạc làm mẫu. {ten} gấp được một chiếc thuyền khá đẹp.",
+            "You fold a crane as an example. {ten} makes a rather fine boat.",
+            "你折纸鹤作示范。{ten}倒折出了一只挺漂亮的船。"
+          ],
+          [
+            "Bạn dạy phân hạt đậu. {ten} để riêng hạt có hình trái tim vào chén của bạn.",
+            "You teach bean sorting. {ten} sets the heart-shaped bean in your cup.",
+            "你教拣豆子。{ten}把那颗心形的豆子单独放进了你的茶盏。"
+          ],
+          [
+            "Học cách khép cửa xong, {ten} đợi cả con ốc sên qua ngưỡng mới chịu làm thử.",
+            "After a lesson in closing doors, {ten} waits for a snail to cross the sill before trying.",
+            "学会关门后，{ten}一直等蜗牛爬过门槛才肯试。"
+          ],
+          [
+            "Bạn mới dạy cách pha trà một lần. {ten} đã biết để chén của bạn nguội bớt mới mang ra.",
+            "One lesson in brewing tea and {ten} already lets your cup cool a little before serving it.",
+            "沏茶只教过一回，{ten}却已知道你那杯要晾一晾再端来。"
+          ],
+          [
+            "Bạn định dạy thu sách lúc mưa. {ten} đã cất hết sách, còn che cả tổ chim dưới hiên.",
+            "You plan a lesson on bringing books in from rain. {ten} has already put them away and sheltered the nest under the eaves.",
+            "你想教下雨时收书。{ten}早收好了书，还替檐下的鸟窝遮了雨。"
+          ]
+        ]
+      },
+      "son_lai": {
+        "label": [
+          "Sơn lại",
+          "Repaint",
+          "补漆"
+        ],
+        "lines": [
+          [
+            "Bạn thử hai màu lên gỗ vụn. {ten} đẩy miếng màu hạt dẻ về phía bạn.",
+            "You test two colors on scraps of wood. {ten} nudges the chestnut one toward you.",
+            "你在碎木上试了两种颜色。{ten}把栗色那块推给了你。"
+          ],
+          [
+            "Sơn mới thơm mùi nhựa thông. {ten} đứng dưới hiên chờ lớp đầu tiên khô hẳn.",
+            "Fresh lacquer smells of pine. {ten} waits under the eaves for the first coat to dry.",
+            "新漆带着松香。{ten}在檐下等头一层漆干透。"
+          ],
+          [
+            "Bạn lỡ chấm một chấm sơn lên bàn. {ten} chỉ sang bên kia, ý muốn thêm một chấm cho cân.",
+            "You dab the table by mistake. {ten} points to the other side for a matching spot.",
+            "你不慎在桌上点了一点漆。{ten}指了指另一边，示意再点一下才对称。"
+          ],
+          [
+            "Sơn vừa khô, {ten} ra bên giếng soi bóng. Bạn phải giữ gàu nước cho thật yên.",
+            "As soon as the paint dries, {ten} goes to the well for a look. You hold the bucket very still.",
+            "漆刚干，{ten}就去井边照影子。你只好把水桶端得稳稳的。"
+          ],
+          [
+            "{ten} muốn giữ lại nét sơn vụng đầu tiên của bạn. Bạn viền quanh nó một sợi vàng.",
+            "{ten} wants to keep your first clumsy brushstroke. You give it a fine gold border.",
+            "{ten}想留下你当年笨拙的第一笔。你便沿着它描了道金边。"
+          ],
+          [
+            "Bạn sơn một vầng trăng nhỏ lên vai {ten}. Tối đến, trên cửa phòng bạn có thêm nửa vầng còn lại.",
+            "You paint a little moon on the shoulder of {ten}. By evening its other half appears on your door.",
+            "你在{ten}肩头画了半弯小月亮。入夜，房门上多出了另一半。"
+          ]
+        ]
+      }
+    },
+    "moments": {
+      "30": [
+        "Đêm ấy có tiếng gõ ngập ngừng. {ten} đứng ngoài cửa với chiếc chén vừa xếp đúng. Bạn dẹp sách, dành cả mặt bàn để xem.",
+        "A hesitant knock comes that night. {ten} stands outside with a cup set just right. You clear the whole desk to admire it.",
+        "夜里响起迟疑的敲门声。{ten}带着刚摆正的茶盏站在门外。你收起书，腾出整张桌子来欣赏。"
+      ],
+      "60": [
+        "Bạn ngủ quên trên bàn. Khi tỉnh dậy, bạn thấy {ten} đang giữ trang sách mở cho mình. Ngọn đèn cũng đã được vặn nhỏ.",
+        "You fall asleep at your desk. When you wake, {ten} is holding your page open. The lamp has been turned down too.",
+        "你伏案睡着了。醒来时，{ten}还在替你按着书页。灯火也调暗了。"
+      ],
+      "100": [
+        "Bạn giở lại bản vẽ cũ, tìm mãi chẳng thấy nét nào dạy {ten} biết chờ người về. Ngoài ngõ, ngọn đèn quen đã sáng. Bạn gấp bản vẽ lại, bước nhanh hơn.",
+        "You search the old plans for the line that taught {ten} to wait for you. The familiar lamp is already glowing by the lane. You fold the plans and quicken your step.",
+        "你翻遍旧图纸，也找不到哪一笔教会了{ten}等人归来。巷口那盏熟悉的灯已经亮了。你收起图纸，加快脚步。"
+      ]
+    }
+  },
+  "trung": {
+    "label": [
+      "Luyện Trùng",
+      "Spirit insect",
+      "炼虫"
+    ],
+    "acts": {
+      "cho_mat": {
+        "label": [
+          "Cho nếm mật",
+          "Offer honey",
+          "喂蜜"
+        ],
+        "lines": [
+          [
+            "Bạn đặt giọt mật lên lá. {ten} vòng quanh ba lượt rồi mới nếm.",
+            "You leave honey on a leaf. {ten} circles it three times before tasting it.",
+            "你滴蜜在叶上。{ten}绕了三圈才尝了一口。"
+          ],
+          [
+            "Giọt mật to hơn dự tính. Bạn chia đôi, {ten} chọn nửa nhỏ.",
+            "The drop is larger than you intended. You split it and {ten} chooses the smaller half.",
+            "蜜滴大了些。你把它分开，{ten}挑了小的那半。"
+          ],
+          [
+            "Vừa nghe mở nắp hũ, {ten} đã có mặt trên chiếc lá dùng làm đĩa.",
+            "At the sound of the lid lifting, {ten} appears on the leaf that serves as a plate.",
+            "罐盖一响，{ten}就出现在当盘子用的那片叶子上。"
+          ],
+          [
+            "Bạn đổi sang mật hoa nhãn. {ten} nếm xong vẫn nấn ná bên mép thìa.",
+            "You try longan honey. Even after tasting it, {ten} lingers by the spoon.",
+            "你换了龙眼蜜。{ten}尝完还在匙边流连。"
+          ],
+          [
+            "{ten} chừa một giọt trong veo trên lá. Bạn chấm đầu đũa nếm cùng, ngọt cả chiều.",
+            "{ten} leaves a clear drop on the leaf. You share a taste on a chopstick. The sweetness lasts all afternoon.",
+            "{ten}在叶上留了一滴清蜜。你用筷尖也尝了尝，甜了整个下午。"
+          ],
+          [
+            "Hũ mật cuối đông đã cạn. {ten} dẫn bạn đến khóm hoa đầu tiên vừa nở sau nhà.",
+            "The last winter jar is empty. {ten} leads you to the first flowers blooming behind the house.",
+            "过冬的最后一罐蜜空了。{ten}领你找到屋后最早开的一丛花。"
+          ]
+        ]
+      },
+      "nghe_keu": {
+        "label": [
+          "Nghe tiếng kêu",
+          "Listen to chirps",
+          "听虫鸣"
+        ],
+        "lines": [
+          [
+            "Bạn ngồi cách ổ ba bước. Mãi đến lúc trăng lên, {ten} mới cất một tiếng nhỏ.",
+            "You sit three steps from the nest. Only at moonrise does {ten} give a tiny chirp.",
+            "你在离窝三步处坐下。直到月升，{ten}才轻轻叫了一声。"
+          ],
+          [
+            "Lẫn giữa tiếng mưa có hai nốt ngắn. Bạn ghé tai, {ten} liền im bặt.",
+            "Two short notes mingle with the rain. You lean closer and {ten} falls silent.",
+            "雨中夹着两声短鸣。你侧耳一听，{ten}立刻安静了。"
+          ],
+          [
+            "Bạn gõ hai nhịp lên chén. {ten} đáp ba tiếng, lần nào cũng muốn hơn một.",
+            "You tap twice on a cup. {ten} chirps three times, always one ahead.",
+            "你敲杯两下。{ten}回了三声，次次都要多你一下。"
+          ],
+          [
+            "{ten} chen một tiếng vào đúng lúc ấm nước reo. Bạn suýt nữa rót trà hai lần.",
+            "{ten} joins the whistle of the kettle. You nearly pour the tea twice.",
+            "水壶刚响，{ten}也跟着叫了一声。你差点倒了两回茶。"
+          ],
+          [
+            "Đêm lạ nhà khó ngủ. Từ chiếc hộp bên gối, {ten} cất tiếng quen như ở vườn xưa.",
+            "Sleep is elusive in a strange house. From a box by the pillow, {ten} brings back the sound of the old garden.",
+            "客舍难眠。枕边小匣里，{ten}鸣出了旧园里熟悉的声音。"
+          ],
+          [
+            "Bạn ngừng đọc ở cuối mỗi dòng. {ten} thêm vào một tiếng, vừa vặn như dấu chấm.",
+            "You pause at the end of each line. {ten} adds a chirp, neat as a full stop.",
+            "每读完一行你便停一停。{ten}添上一声，恰似一个句号。"
+          ]
+        ]
+      },
+      "lot_o": {
+        "label": [
+          "Lót lại ổ",
+          "Line the nest",
+          "铺窝"
+        ],
+        "lines": [
+          [
+            "Bạn đặt lá khô ở cửa ổ. {ten} đợi bạn lùi xa mới kéo vào một chiếc.",
+            "You set dry leaves at the entrance. Once you step away, {ten} pulls one inside.",
+            "你把干叶搁在窝口。等你走远，{ten}才拖进去一片。"
+          ],
+          [
+            "Bạn trải rêu thành một lớp mỏng. {ten} thử từng góc rồi chọn ngay chính giữa.",
+            "You lay down a little moss. {ten} tests each corner and settles in the very middle.",
+            "你薄薄铺了一层苔。{ten}试遍四角，最后挑了正中间。"
+          ],
+          [
+            "Bạn xếp lá theo chiều dọc. {ten} cẩn thận xoay ngang từng chiếc.",
+            "You lay the leaves lengthwise. {ten} carefully turns each one sideways.",
+            "你把叶子竖着铺好。{ten}又仔细地把每片都转横了。"
+          ],
+          [
+            "{ten} tha về một cọng cỏ dài gấp đôi ổ. Bạn uốn thành vòm cửa vừa xinh.",
+            "{ten} brings a blade of grass twice as long as the nest. You bend it into a fine arch.",
+            "{ten}拖回一根比窝长一倍的草。你把它弯成了一道小拱门。"
+          ],
+          [
+            "Ổ mới đã ấm. {ten} vẫn kéo vào mẩu vải cũ cắt từ tay áo bạn ngày đầu gặp gỡ.",
+            "The new nest is warm. {ten} still pulls in the scrap from your sleeve that dates to your first meeting.",
+            "新窝已经很暖。{ten}还是拖进了初遇那天从你袖口剪下的旧布。"
+          ],
+          [
+            "Bạn lót ổ bên cửa sổ. {ten} chừa một lỗ nhỏ nhìn thẳng về phía bàn viết của bạn.",
+            "You line the nest by the window. {ten} leaves a little opening facing your writing desk.",
+            "你在窗边铺好小窝。{ten}留了个小孔，正对着你的书案。"
+          ]
+        ]
+      },
+      "soi_den": {
+        "label": [
+          "Soi đèn ngắm cánh",
+          "Watch by lamplight",
+          "灯下观翅"
+        ],
+        "lines": [
+          [
+            "Bạn che đèn bằng lụa. {ten} từ từ bước ra khỏi bóng lá.",
+            "You veil the lamp with silk. {ten} slowly emerges from the shadow of a leaf.",
+            "你给灯罩上薄绢。{ten}慢慢走出了叶影。"
+          ],
+          [
+            "Bạn hạ bấc đèn. Sắc óng trên mình {ten} bấy giờ mới hiện rõ.",
+            "You lower the wick. Only then can you see the gleam on the back of {ten}.",
+            "你挑低灯芯。{ten}身上的微光这才显得分明。"
+          ],
+          [
+            "{ten} đi ngang trước đèn, bóng trên tường bỗng lớn bằng cả bàn tay bạn.",
+            "{ten} passes before the lamp. The shadow on the wall grows as large as your hand.",
+            "{ten}从灯前走过，墙上的影子忽然有你手掌那么大。"
+          ],
+          [
+            "Bạn xoay đèn giấy. {ten} cũng xoay theo, để lộ một vệt sáng như cầu vồng.",
+            "You turn the paper lamp. {ten} turns too, revealing a streak of rainbow light.",
+            "你转动纸灯。{ten}也跟着转，露出一道虹光。"
+          ],
+          [
+            "Bạn vẽ xong đường vân cuối cùng, {ten} mới rời quầng sáng, đi xem bức vẽ của mình.",
+            "Only when you finish the last fine line does {ten} leave the light to inspect the portrait.",
+            "等你画完最后一道细纹，{ten}才走出灯圈，去看自己的小像。"
+          ],
+          [
+            "Bấc đèn sắp tắt. {ten} vẫn ở lại, ánh trăng trên lưng lấp lánh đủ để bạn tìm thấy.",
+            "The wick is dying. {ten} stays nearby, easy to find by the glimmer of moonlight on a tiny back.",
+            "灯芯将尽。{ten}还留在身边，背上闪着月光，刚好让你寻得见。"
+          ]
+        ]
+      }
+    },
+    "moments": {
+      "30": [
+        "Sáng nay ổ trống. Bạn tìm một hồi mới thấy {ten} đợi bên nắp hũ mật. Hóa ra đã thuộc cả giờ ăn lẫn đường đi.",
+        "The nest is empty this morning. After a search you find {ten} waiting by the honey jar. Your little friend knows both the hour and the way.",
+        "清早窝里空了。你找了半天，才发现{ten}正在蜜罐盖旁等着。原来时辰和路都记熟了。"
+      ],
+      "60": [
+        "Mưa làm nhòe bản đồ. {ten} bò dọc theo một nét mực mảnh dẫn tới khe núi có hoa. Bạn nhận ra đường về.",
+        "Rain smudges your map. {ten} follows a fine ink line to a pass full of flowers. You recognize the way home.",
+        "雨水洇湿了地图。{ten}沿着一线细墨爬向开满花的山隘。你认出了回家的路。"
+      ],
+      "100": [
+        "Ngày chuyển nhà, bạn để mở nắp hộp giữa vườn hoa. Cuối chiều, {ten} trở về mang theo một hạt giống. Mùa sau, vườn mới nở đúng màu hoa cũ.",
+        "On moving day you leave the box open among the flowers. At dusk {ten} returns with a seed. Next season the new garden blooms in the colors of the old.",
+        "搬家那日，你在花丛里打开匣盖。黄昏时，{ten}带着一颗种子回来了。来年新园里，花开依旧是旧时颜色。"
+      ]
+    }
+  }
+}

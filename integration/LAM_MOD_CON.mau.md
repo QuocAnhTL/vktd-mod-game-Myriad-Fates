@@ -73,8 +73,8 @@ Gọi một lần trong `ready`. Trả về `{ ok, errors }`. Phần nào sai th
 | `khung.capabilities` | danh sách việc cổng này làm được, để kiểm trước khi gọi |
 | `window.vktTienDuyenPortraits` | tranh Thánh Tử, Thánh Nữ, Bệnh Kiều dùng chung; `discreet` cho biết Chế độ kín đáo đang bật |
 
-- `kind`: `linh_thu` là linh thú, `thu` là ngự thú, `trung` là cổ trùng.
-- `bond` là thân thiết của game. `trust` là Tín Nhiệm của Tiên Duyên (0 đến 100), chỉ tăng với ngự thú (`kind` là `thu`).
+- `kind`: `linh_thu` linh thú, `thu` ngự thú, `trung` cổ trùng, `khoi_loi` khôi lỗi, `thi` thi khôi (Luyện Thi), `hon` quỷ hồn (Ngự Quỷ).
+- `bond` là thân thiết của game, chỉ linh thú có. `trust` là Tín Nhiệm của Tiên Duyên (0 đến 100), cho năm loại còn lại, tăng khi người chơi Bầu bạn ở màn Ngự Linh. Trước RC105 chỉ ngự thú có `trust`; cần các loại kia thì kiểm `khung.capabilities.includes('companion-trust')`.
 - `human`: đã hóa hình. `young`: còn là ấu thú. `npcId`: hiện thân trong Nhân Mạch, `null` nếu chưa có.
 - Trong `mod.addAction`, truyền `ctx.run` vào `pets(ctx.run)` để đọc đúng giao dịch đang chạy.
 
@@ -92,7 +92,7 @@ gifts: [
   { item: 'item.mod_cua_toi_long_chau', trust: 80, from: ['enemy.ly_long'], note: 'Vớt dưới đáy Long Đàm.' },   // chỉ Ly Long, Tín Nhiệm 80
 ]
 ```
-`item` phải là vật phẩm của chính mod con. Linh thú dùng `bond` (thân thiết), ngự thú dùng `trust` (Tín Nhiệm).
+`item` phải là vật phẩm của chính mod con. Linh thú dùng `bond` (thân thiết), năm loại còn lại dùng `trust` (Tín Nhiệm).
 
 **Thêm loài linh thú có tranh và tương tác:** khai yêu thú trong `content/`, rồi thêm vào `species`:
 ```js

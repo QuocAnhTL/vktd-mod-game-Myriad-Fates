@@ -43,6 +43,21 @@ with sync_playwright() as p:
         page.evaluate("()=>{state.run.modData.van_kiep_tien_tai.mongAnhGenderV1={U1:{scope:'s|1',gender:'nu'}};state.run={...state.run};}")
         box.locator('select').first.select_option('Q1'); page.wait_for_timeout(100); box.locator('select').first.select_option('U1'); page.wait_for_timeout(200)
         assert ma.get_by_role('button',name='Xoa đầu').is_enabled() and ma.get_by_role('button',name='Vuốt cánh').is_enabled()
+        # Chỉ ghi lời gọi, chưa đổi save. Dù mock cũ trả {ok:true} cũng không được kể thành công.
+        ma.get_by_role('button',name='Vuốt cánh').click();page.wait_for_timeout(100)
+        assert ['modal','Ưng · Vuốt cánh'] not in page.evaluate('calls')
+        # Mô phỏng biên nhận thật trong save và giá trị trả về undefined.
+        page.evaluate("""()=>{const record=tt.game.modAction;
+          tt.game.modAction=(owner,key,args)=>{
+            record(owner,key,args);
+            if(key==='mong_anh_tri_giac_rc77'){
+              const run=state.run, d=run.modData[owner];
+              d.mongAnhRc77={[args.id]:{scope:run.seed+'|'+run.kiep,month:Math.floor(run.nam*12),kind:args.kind,gender:'nu',year:Math.floor(run.nam)}};
+              d.beastCompanionRc36[args.id].trust++;
+              tt.game.modAction=record;
+            }
+          };
+        }""")
         ma.get_by_role('button',name='Vuốt cánh').click();page.wait_for_timeout(250)
         calls=page.evaluate('calls');acts=[c for c in calls if c[0]=='action']
         assert acts[-1][2]=='mong_anh_tri_giac_rc77' and acts[-1][3]['kind']=='so_canh', acts[-1]
